@@ -441,7 +441,7 @@
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <svg class="w-20 h-20 transform -rotate-90" viewBox="0 0 36 36">
                   <path class="text-[#0A192F]" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                  <path class="text-amber-400" stroke-dasharray="74.0, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path class="text-amber-400" stroke-dasharray="74.0, 100" stroke-width="3.5" stroke-linecap="round" stroke-currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                 </svg>
                 <span class="absolute font-mono-code text-xs font-bold text-white">PASS</span>
               </div>
@@ -505,6 +505,7 @@
 
   <script>
     let lastSolvedDrafts = [];
+    let currentBatchSavedIds = new Set();
 
     function getLocalDateKey(date = new Date()) {
       const y = date.getFullYear();
@@ -514,7 +515,7 @@
     }
 
     function getDayDifference(prevKey, currKey) {
-      if (!prevKey) return 0;
+      if (!prevKey || !currKey) return 0;
       const [py, pm, pd] = prevKey.split('-').map(Number);
       const [cy, cm, cd] = currKey.split('-').map(Number);
       const prevUtc = Date.UTC(py, pm - 1, pd);
@@ -522,7 +523,9 @@
       return Math.floor((currUtc - prevUtc) / 86400000);
     }
 
-    function syncUserStreak(user, resetToZeroOnMiss = true) {
+    // Resets streak to 0 whenever 1 or more days pass without logging in
+    function syncUserStreakOnLogin(user) {
+      if (!user) return user;
       const todayKey = getLocalDateKey();
       const users = getUsers();
       const stored = users[user.email] || user;
@@ -534,15 +537,62 @@
         return stored;
       }
 
-      const diffDays = getDayDifference(stored.lastActiveDate, todayKey);
-      if (diffDays >= 1) {
-        stored.streak = resetToZeroOnMiss ? 0 : 1;
+      const missedDays = getDayDifference(stored.lastActiveDate, todayKey);
+      if (missedDays >= 1) {
+        stored.streak = 0;
         stored.lastActiveDate = todayKey;
         users[user.email] = stored;
         saveUsers(users);
       }
 
       return stored;
+    }
+
+    function touchActiveDay(user) {
+      if (!user) return user;
+      const todayKey = getLocalDateKey();
+      const users = getUsers();
+      const stored = users[user.email] || user;
+      if (stored.lastActiveDate !== todayKey) {
+        stored.lastActiveDate = todayKey;
+        users[user.email] = stored;
+        saveUsers(users);
+      }
+      return stored;
+    }
+
+    function autoSaveDraftsToWorkedGuides(drafts) {
+      if (!Array.isArray(drafts) || !drafts.length) return 0;
+      const activeUser = getActiveUser();
+      if (!activeUser) return 0;
+
+      const users = getUsers();
+      const storedUser = touchActiveDay(users[activeUser.email] || activeUser);
+      const existingItems = storedUser.workedItems || [];
+
+      const existingKeys = new Set(
+        existingItems.map(item => `${String(item.subject || '').trim()}::${String(item.question || '').trim().toLowerCase()}`)
+      );
+
+      const newUniqueItems = [];
+      drafts.forEach(draft => {
+        if (currentBatchSavedIds.has(draft.id)) return;
+        const dedupeKey = `${String(draft.subject || '').trim()}::${String(draft.question || '').trim().toLowerCase()}`;
+        if (!existingKeys.has(dedupeKey)) {
+          existingKeys.add(dedupeKey);
+          currentBatchSavedIds.add(draft.id);
+          newUniqueItems.push(draft);
+        }
+      });
+
+      if (newUniqueItems.length > 0) {
+        storedUser.workedItems = [...newUniqueItems, ...existingItems];
+        users[storedUser.email] = storedUser;
+        saveUsers(users);
+        renderWorkedSolutions(storedUser);
+      }
+
+      return newUniqueItems.length;
     }
 
     function formatSolutionText(text = '') {
@@ -684,10 +734,10 @@
           .join('\n\n');
 
         renderAutoResultCards(problems);
-        statusText.textContent = `Solved ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'}!`;
+        statusText.textContent = `Solved & saved ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'}!`;
         pctText.textContent = '100%';
         bar.style.width = '100%';
-        showToast(`Solved ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'}!`);
+        showToast(`Solved & auto-saved ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'}!`);
       } catch (err) {
         statusText.textContent = err.message || 'Could not reach /api/solve';
         pctText.textContent = '0%';
@@ -699,6 +749,7 @@
 
     function resetScanWorkspace() {
       lastSolvedDrafts = [];
+      currentBatchSavedIds = new Set();
       document.getElementById('new-item-prompt').value = '';
       document.getElementById('auto-result-wrapper').classList.add('hidden');
       document.getElementById('auto-results-container').innerHTML = '';
@@ -728,13 +779,14 @@
 
         const problems = Array.isArray(data.problems) && data.problems.length ? data.problems : [data];
         renderAutoResultCards(problems);
-        showToast(`Solved ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'}!`);
+        showToast(`Solved & auto-saved ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'}!`);
       } catch (err) {
         showToast(err.message || 'Connect /api/solve on Vercel to auto-solve');
       }
     }
 
     function renderAutoResultCards(problems) {
+      currentBatchSavedIds = new Set();
       lastSolvedDrafts = problems.map((item, idx) => ({
         id: `w_${Date.now()}_${idx}`,
         subject: ['EE', 'ESAS', 'MATH'].includes(item.subject) ? item.subject : 'EE',
@@ -746,12 +798,14 @@
         answer: item.answer || ''
       }));
 
+      const autoSavedCount = autoSaveDraftsToWorkedGuides(lastSolvedDrafts);
+
       const summary = document.getElementById('batch-solve-summary');
       const saveAllBtn = document.getElementById('save-all-btn');
       const container = document.getElementById('auto-results-container');
 
-      summary.textContent = `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved`;
-      saveAllBtn.classList.toggle('hidden', lastSolvedDrafts.length <= 1);
+      summary.textContent = `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved • Auto-Saved`;
+      saveAllBtn.classList.add('hidden');
       container.innerHTML = '';
 
       lastSolvedDrafts.forEach((draft, idx) => {
@@ -810,9 +864,9 @@
 
           ${sectionsHtml.join('')}
 
-          <button type="button" onclick="saveSingleAutoSolution(${idx})"
-            class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition">
-            ${lastSolvedDrafts.length > 1 ? `Save Problem #${idx + 1} to Worked Guides` : 'Save to Worked Guides'}
+          <button type="button" onclick="switchTab('guide'); setGuideSubView('solutions');"
+            class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-heading font-extrabold text-xs uppercase transition">
+            ${autoSavedCount > 0 ? 'Auto-Saved • View in Worked Guides →' : 'Saved in Worked Guides • View →'}
           </button>
         `;
         container.appendChild(card);
@@ -821,35 +875,6 @@
       const wrapper = document.getElementById('auto-result-wrapper');
       wrapper.classList.remove('hidden');
       typesetMath(wrapper);
-    }
-
-    function saveSingleAutoSolution(idx) {
-      const draft = lastSolvedDrafts[idx];
-      if (!draft) return;
-      const activeUser = getActiveUser();
-      if (!activeUser) return;
-
-      const users = getUsers();
-      users[activeUser.email].workedItems = [draft, ...(users[activeUser.email].workedItems || [])];
-      saveUsers(users);
-      renderWorkedSolutions(users[activeUser.email]);
-      showToast(lastSolvedDrafts.length > 1 ? `Saved Problem #${idx + 1}!` : 'Saved to Worked Guides!');
-      if (lastSolvedDrafts.length === 1) {
-        setGuideSubView('solutions');
-      }
-    }
-
-    function saveAllAutoSolutions() {
-      if (!lastSolvedDrafts.length) return;
-      const activeUser = getActiveUser();
-      if (!activeUser) return;
-
-      const users = getUsers();
-      users[activeUser.email].workedItems = [...lastSolvedDrafts, ...(users[activeUser.email].workedItems || [])];
-      saveUsers(users);
-      renderWorkedSolutions(users[activeUser.email]);
-      setGuideSubView('solutions');
-      showToast(`Saved all ${lastSolvedDrafts.length} problems!`);
     }
 
     const starterWorkedItems = () => [
@@ -1008,7 +1033,7 @@
     }
 
     function loadUserIntoPortal(user) {
-      user = syncUserStreak(user, true);
+      user = syncUserStreakOnLogin(user);
       const firstName = user.name.split(' ')[0];
       const initials = user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
 
