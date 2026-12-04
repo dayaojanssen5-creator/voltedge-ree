@@ -17,6 +17,7 @@
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,7 +69,6 @@
     .animate-view { animation: fadeSlideUp 0.22s ease-out forwards; }
     .nav-btn.active { color: var(--electric-amber); }
 
-    /* Fallback styling when Tailwind CDN is blocked or slow */
     svg { max-width: 100%; height: auto; }
     #auth-screen svg { width: 32px; height: 32px; }
     header svg, nav svg { width: 20px; height: 20px; }
@@ -119,7 +119,7 @@
 
   <div class="w-full min-h-screen bg-[#0A192F]/95 flex flex-col relative">
 
-    <!-- AUTH SCREEN -->
+    <!-- AUTH SCREEN (6-DIGIT EMAIL VERIFICATION CODE) -->
     <div id="auth-screen" class="flex-1 px-5 py-8 flex flex-col items-center justify-center">
       <div class="w-full max-w-md space-y-5">
         <div class="text-center">
@@ -132,43 +132,56 @@
 
         <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 shadow-2xl">
           <div class="grid grid-cols-2 gap-1 bg-[#0A192F] p-1 rounded-xl border border-[#1E3A5F] mb-3.5">
-            <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition">Email Sign In</button>
+            <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition">Email Code Sign In</button>
             <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')" class="py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">New Account</button>
           </div>
 
           <div id="auth-error" class="hidden mb-3 px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[11px] font-medium"></div>
 
-          <form id="login-form" onsubmit="handleEmailLogin(event)" class="space-y-3">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Email Address</label>
-              <input id="login-email" type="email" required placeholder="student@email.com"
-                class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+          <!-- SIGN IN WITH 6-DIGIT EMAIL CODE -->
+          <form id="login-form" onsubmit="handleSendLoginCode(event)" class="space-y-3">
+            <div id="login-email-step" class="space-y-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Email Address</label>
+                <input id="login-email" type="email" required placeholder="student@email.com"
+                  class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition">
+                Send Verification Code →
+              </button>
             </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Password</label>
-              <input id="login-pass" type="password" required placeholder="Enter your password"
-                class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+
+            <div id="login-otp-step" class="space-y-3 hidden">
+              <p class="text-[11px] text-slate-300">6-digit code sent to <span id="login-otp-target" class="font-mono-code text-amber-400"></span></p>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Verification Code</label>
+                <input id="login-otp-code" type="text" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8" required placeholder="123456"
+                  class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs font-mono-code tracking-widest text-white focus:outline-none focus:border-amber-400" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setOtpStep('login', false)"
+                  class="py-2 rounded-xl bg-[#0A192F] border border-[#1E3A5F] text-slate-300 font-bold text-xs">
+                  Change Email
+                </button>
+                <button type="button" onclick="handleVerifyLoginCode(event)"
+                  class="py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase">
+                  Verify Code →
+                </button>
+              </div>
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition">
-              Enter Study Portal →
-            </button>
           </form>
 
-          <form id="register-form" onsubmit="handleEmailRegister(event)" class="space-y-2.5 hidden">
-            <div>
-              <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Full Name</label>
-              <input id="reg-name" type="text" required placeholder="e.g., Juan Dela Cruz"
-                class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
-            </div>
-            <div>
-              <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Email Address</label>
-              <input id="reg-email" type="email" required placeholder="student@email.com"
-                class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
-            </div>
-            <div class="grid grid-cols-2 gap-2">
+          <!-- REGISTER WITH 6-DIGIT EMAIL CODE -->
+          <form id="register-form" onsubmit="handleSendRegisterCode(event)" class="space-y-2.5 hidden">
+            <div id="reg-details-step" class="space-y-2.5">
               <div>
-                <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Password</label>
-                <input id="reg-pass" type="password" required minlength="6" placeholder="Min 6 chars"
+                <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Full Name</label>
+                <input id="reg-name" type="text" required placeholder="e.g., Juan Dela Cruz"
+                  class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Email Address</label>
+                <input id="reg-email" type="email" required placeholder="student@email.com"
                   class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
               </div>
               <div>
@@ -178,21 +191,40 @@
                   <option value="September 2027 REE">Sep 3–4, 2027 REE</option>
                 </select>
               </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">School / University</label>
+                <input id="reg-school" type="text" required placeholder="e.g., University / College"
+                  class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition">
+                Send Verification Code →
+              </button>
             </div>
-            <div>
-              <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">School / University</label>
-              <input id="reg-school" type="text" required placeholder="e.g., University / College"
-                class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
+
+            <div id="reg-otp-step" class="space-y-2.5 hidden">
+              <p class="text-[11px] text-slate-300">6-digit code sent to <span id="reg-otp-target" class="font-mono-code text-amber-400"></span></p>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Verification Code</label>
+                <input id="reg-otp-code" type="text" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8" required placeholder="123456"
+                  class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs font-mono-code tracking-widest text-white" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setOtpStep('register', false)"
+                  class="py-2 rounded-xl bg-[#0A192F] border border-[#1E3A5F] text-slate-300 font-bold text-xs">
+                  Back
+                </button>
+                <button type="button" onclick="handleVerifyRegisterCode(event)"
+                  class="py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase">
+                  Create Account
+                </button>
+              </div>
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition">
-              Create Account
-            </button>
           </form>
         </div>
       </div>
     </div>
 
-    <!-- MAIN APP SHELL (Natural page flow so user scrolls/drags down to reach Bottom Nav) -->
+    <!-- MAIN APP SHELL -->
     <div id="main-app-shell" class="hidden flex-1 flex flex-col justify-between">
 
       <!-- Clean Header -->
@@ -224,7 +256,7 @@
         </div>
       </header>
 
-      <!-- Main Content (Flows naturally with document scroll) -->
+      <!-- Main Content -->
       <main id="screen-container" class="flex-1 px-5 py-4">
         <div class="max-w-3xl mx-auto space-y-4">
 
@@ -590,7 +622,7 @@
       <div class="w-full max-w-sm bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-4 animate-view">
         <div class="space-y-1">
           <h3 class="font-heading font-extrabold text-base text-white">Do you want to log out?</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Your saved Worked Guides and daily review progress on this browser will stay saved.</p>
+          <p class="text-xs text-slate-400 leading-relaxed">Your saved Worked Guides and daily review progress are synced to your account.</p>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="closeLogoutModal()"
@@ -609,9 +641,19 @@
   </div>
 
   <script>
+    const SUPABASE_URL = 'https://lfiuwlvkwmydpvusvxa.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_jzE5PeuwXQhXcAJrBsEgoQ_rc3nL_cM8d7rM1E4u3g8';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v3';
+
     let lastSolvedDrafts = [];
     let currentBatchSavedIds = new Set();
     const dailySessionChoicesCache = {};
+    let currentUserProfile = null;
+    let currentAuthUser = null;
+    let pendingOtpEmail = '';
+    let pendingRegMeta = null;
 
     function getLocalDateKey(date = new Date()) {
       const y = date.getFullYear();
@@ -629,41 +671,126 @@
       return Math.floor((currUtc - prevUtc) / 86400000);
     }
 
-    function syncUserStreakOnLogin(user) {
-      if (!user) return user;
-      const todayKey = getLocalDateKey();
-      const users = getUsers();
-      const stored = users[user.email] || user;
-
-      if (!stored.lastActiveDate) {
-        stored.lastActiveDate = todayKey;
-        users[user.email] = stored;
-        saveUsers(users);
-        return stored;
-      }
-
-      const missedDays = getDayDifference(stored.lastActiveDate, todayKey);
-      if (missedDays >= 1) {
-        stored.streak = 0;
-        stored.lastActiveDate = todayKey;
-        users[user.email] = stored;
-        saveUsers(users);
-      }
-
-      return stored;
+    function getActiveUser() {
+      return currentUserProfile;
     }
 
-    function touchActiveDay(user) {
+    function mapRowToProfile(row, authUser) {
+      return {
+        id: authUser.id,
+        email: row?.email || authUser.email,
+        name: row?.name || authUser.user_metadata?.name || 'Student',
+        school: row?.school || authUser.user_metadata?.school || 'University',
+        batch: row?.batch || authUser.user_metadata?.batch || 'April 2027 REE',
+        streak: Number(row?.streak ?? 1),
+        lastActiveDate: row?.last_active_date || '',
+        lastStreakAwardDate: row?.last_streak_award_date || '',
+        mathPct: Number(row?.math_pct ?? 65),
+        esasPct: Number(row?.esas_pct ?? 65),
+        eePct: Number(row?.ee_pct ?? 65),
+        workedItems: Array.isArray(row?.worked_items) && row.worked_items.length
+          ? row.worked_items
+          : starterWorkedItems(),
+        dailyDate: row?.daily_date || '',
+        dailyQuestionIds: Array.isArray(row?.daily_question_ids) ? row.daily_question_ids : [],
+        dailyReviewedIds: Array.isArray(row?.daily_reviewed_ids) ? row.daily_reviewed_ids : []
+      };
+    }
+
+    async function persistUserProfile(profile) {
+      currentUserProfile = profile;
+      if (!currentAuthUser) return;
+
+      const { error } = await supabaseClient
+        .from('user_profiles')
+        .upsert({
+          id: currentAuthUser.id,
+          email: profile.email,
+          name: profile.name,
+          school: profile.school,
+          batch: profile.batch,
+          streak: profile.streak,
+          last_active_date: profile.lastActiveDate || '',
+          last_streak_award_date: profile.lastStreakAwardDate || '',
+          math_pct: profile.mathPct,
+          esas_pct: profile.esasPct,
+          ee_pct: profile.eePct,
+          worked_items: profile.workedItems || [],
+          daily_date: profile.dailyDate || '',
+          daily_question_ids: profile.dailyQuestionIds || [],
+          daily_reviewed_ids: profile.dailyReviewedIds || [],
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'id' });
+
+      if (error) {
+        console.error('Cloud save error:', error.message);
+        showToast('Could not sync changes to cloud');
+      }
+    }
+
+    async function fetchOrCreateProfile(authUser, fallbackMeta = {}) {
+      const { data, error } = await supabaseClient
+        .from('user_profiles')
+        .select('*')
+        .eq('id', authUser.id)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (data) {
+        return mapRowToProfile(data, authUser);
+      }
+
+      const initialProfile = {
+        id: authUser.id,
+        email: authUser.email,
+        name: fallbackMeta.name || authUser.user_metadata?.name || 'Student',
+        school: fallbackMeta.school || authUser.user_metadata?.school || 'University',
+        batch: fallbackMeta.batch || authUser.user_metadata?.batch || 'April 2027 REE',
+        streak: 1,
+        lastActiveDate: getLocalDateKey(),
+        lastStreakAwardDate: '',
+        mathPct: 65,
+        esasPct: 65,
+        eePct: 65,
+        workedItems: starterWorkedItems(),
+        dailyDate: '',
+        dailyQuestionIds: [],
+        dailyReviewedIds: []
+      };
+
+      await persistUserProfile(initialProfile);
+      return initialProfile;
+    }
+
+    async function syncUserStreakOnLogin(user) {
       if (!user) return user;
       const todayKey = getLocalDateKey();
-      const users = getUsers();
-      const stored = users[user.email] || user;
-      if (stored.lastActiveDate !== todayKey) {
-        stored.lastActiveDate = todayKey;
-        users[user.email] = stored;
-        saveUsers(users);
+
+      if (!user.lastActiveDate) {
+        user.lastActiveDate = todayKey;
+        await persistUserProfile(user);
+        return user;
       }
-      return stored;
+
+      const missedDays = getDayDifference(user.lastActiveDate, todayKey);
+      if (missedDays >= 1) {
+        user.streak = 0;
+        user.lastActiveDate = todayKey;
+        await persistUserProfile(user);
+      }
+
+      return user;
+    }
+
+    async function touchActiveDay(user) {
+      if (!user) return user;
+      const todayKey = getLocalDateKey();
+      if (user.lastActiveDate !== todayKey) {
+        user.lastActiveDate = todayKey;
+        await persistUserProfile(user);
+      }
+      return user;
     }
 
     function pickRandomItems(arr, count = 10) {
@@ -745,48 +872,45 @@
       return options;
     }
 
-    function ensureDailyChallengeForToday(user, forceReshuffle = false) {
+    async function ensureDailyChallengeForToday(user, forceReshuffle = false) {
       if (!user) return user;
       const todayKey = getLocalDateKey();
-      const users = getUsers();
-      const stored = users[user.email] || user;
-      const pool = stored.workedItems && stored.workedItems.length ? stored.workedItems : starterWorkedItems();
+      const pool = user.workedItems && user.workedItems.length ? user.workedItems : starterWorkedItems();
 
-      if (!stored.workedItems || !stored.workedItems.length) {
-        stored.workedItems = pool;
+      if (!user.workedItems || !user.workedItems.length) {
+        user.workedItems = pool;
       }
 
       const existingIds = new Set(pool.map(i => i.id));
-      const validSavedIds = Array.isArray(stored.dailyQuestionIds)
-        ? stored.dailyQuestionIds.filter(id => existingIds.has(id))
+      const validSavedIds = Array.isArray(user.dailyQuestionIds)
+        ? user.dailyQuestionIds.filter(id => existingIds.has(id))
         : [];
 
       if (
         forceReshuffle ||
-        stored.dailyDate !== todayKey ||
+        user.dailyDate !== todayKey ||
         validSavedIds.length < Math.min(10, pool.length)
       ) {
         Object.keys(dailySessionChoicesCache).forEach(k => delete dailySessionChoicesCache[k]);
         const picked = pickRandomItems(pool, 10);
-        stored.dailyDate = todayKey;
-        stored.dailyQuestionIds = picked.map(i => i.id);
-        stored.dailyReviewedIds = [];
-        users[stored.email] = stored;
-        saveUsers(users);
+        user.dailyDate = todayKey;
+        user.dailyQuestionIds = picked.map(i => i.id);
+        user.dailyReviewedIds = [];
+        await persistUserProfile(user);
       }
 
-      return stored;
+      return user;
     }
 
-    function reshuffleDailyQuestions() {
+    async function reshuffleDailyQuestions() {
       const activeUser = getActiveUser();
       if (!activeUser) return;
-      const updated = ensureDailyChallengeForToday(activeUser, true);
+      const updated = await ensureDailyChallengeForToday(activeUser, true);
       renderDailyQuestions(updated);
       showToast('Picked 10 new random questions from Worked Guides!');
     }
 
-    function selectDailyChoice(itemId, idx, chosenLetter) {
+    async function selectDailyChoice(itemId, idx, chosenLetter) {
       const choicesContainer = document.getElementById(`daily-choices-${idx}`);
       const feedbackEl = document.getElementById(`daily-feedback-${idx}`);
       if (!choicesContainer) return;
@@ -831,10 +955,10 @@
         typesetMath(box);
       }
 
-      markDailyQuestionReviewed(itemId);
+      await markDailyQuestionReviewed(itemId);
     }
 
-    function toggleDailyAnswer(itemId, idx) {
+    async function toggleDailyAnswer(itemId, idx) {
       const box = document.getElementById(`daily-detail-${idx}`);
       const btn = document.getElementById(`daily-toggle-btn-${idx}`);
       if (!box || !btn) return;
@@ -845,15 +969,14 @@
 
       if (isHidden) {
         typesetMath(box);
-        markDailyQuestionReviewed(itemId);
+        await markDailyQuestionReviewed(itemId);
       }
     }
 
-    function markDailyQuestionReviewed(itemId) {
+    async function markDailyQuestionReviewed(itemId) {
       const activeUser = getActiveUser();
       if (!activeUser) return;
-      const users = getUsers();
-      const stored = ensureDailyChallengeForToday(users[activeUser.email] || activeUser, false);
+      const stored = await ensureDailyChallengeForToday(activeUser, false);
       const reviewed = new Set(stored.dailyReviewedIds || []);
 
       if (!reviewed.has(itemId)) {
@@ -869,8 +992,7 @@
           showToast(`Daily 10 Complete! Streak is now ${stored.streak}d ⚡`);
         }
 
-        users[stored.email] = stored;
-        saveUsers(users);
+        await persistUserProfile(stored);
         updateDailyProgressUI(stored);
       }
     }
@@ -890,14 +1012,13 @@
     }
 
     function renderDailyQuestions(user) {
-      user = ensureDailyChallengeForToday(user, false);
       const allPool = user.workedItems || [];
       const poolMap = new Map(allPool.map(item => [item.id, item]));
       const dailyItems = (user.dailyQuestionIds || [])
         .map(id => poolMap.get(id))
         .filter(Boolean);
 
-      document.getElementById('daily-date-label').textContent = `TODAY'S DECK • ${user.dailyDate}`;
+      document.getElementById('daily-date-label').textContent = `TODAY'S DECK • ${user.dailyDate || getLocalDateKey()}`;
       updateDailyProgressUI(user);
 
       const list = document.getElementById('daily-questions-list');
@@ -981,13 +1102,12 @@
       typesetMath(list);
     }
 
-    function autoSaveDraftsToWorkedGuides(drafts) {
+    async function autoSaveDraftsToWorkedGuides(drafts) {
       if (!Array.isArray(drafts) || !drafts.length) return 0;
       const activeUser = getActiveUser();
       if (!activeUser) return 0;
 
-      const users = getUsers();
-      const storedUser = touchActiveDay(users[activeUser.email] || activeUser);
+      const storedUser = await touchActiveDay(activeUser);
       const existingItems = storedUser.workedItems || [];
 
       const existingKeys = new Set(
@@ -1007,8 +1127,7 @@
 
       if (newUniqueItems.length > 0) {
         storedUser.workedItems = [...newUniqueItems, ...existingItems];
-        users[storedUser.email] = storedUser;
-        saveUsers(users);
+        await persistUserProfile(storedUser);
         renderWorkedSolutions(storedUser);
         renderDailyQuestions(storedUser);
       }
@@ -1154,7 +1273,7 @@
           .map((p, idx) => (problems.length > 1 ? `${idx + 1}. ${p.question}` : p.question))
           .join('\n\n');
 
-        renderAutoResultCards(problems);
+        await renderAutoResultCards(problems);
         statusText.textContent = `Solved & saved ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'}!`;
         pctText.textContent = '100%';
         bar.style.width = '100%';
@@ -1199,14 +1318,14 @@
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
         const problems = Array.isArray(data.problems) && data.problems.length ? data.problems : [data];
-        renderAutoResultCards(problems);
+        await renderAutoResultCards(problems);
         showToast(`Solved & auto-saved ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'}!`);
       } catch (err) {
         showToast(err.message || 'Connect /api/solve on Vercel to auto-solve');
       }
     }
 
-    function renderAutoResultCards(problems) {
+    async function renderAutoResultCards(problems) {
       currentBatchSavedIds = new Set();
       lastSolvedDrafts = problems.map((item, idx) => ({
         id: `w_${Date.now()}_${idx}`,
@@ -1219,7 +1338,7 @@
         answer: item.answer || ''
       }));
 
-      const autoSavedCount = autoSaveDraftsToWorkedGuides(lastSolvedDrafts);
+      const autoSavedCount = await autoSaveDraftsToWorkedGuides(lastSolvedDrafts);
 
       const summary = document.getElementById('batch-solve-summary');
       const saveAllBtn = document.getElementById('save-all-btn');
@@ -1411,37 +1530,12 @@
       }
     ];
 
-    const STORAGE_USERS_KEY = 'voltedge_ree_vercel_users_v3';
-    const STORAGE_SESSION_KEY = 'voltedge_ree_vercel_email_v3';
-    const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v3';
-
-    const defaultSeedUsers = {};
-
-    function getUsers() {
-      const raw = localStorage.getItem(STORAGE_USERS_KEY);
-      if (!raw) {
-        localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(defaultSeedUsers));
-        return {};
-      }
-      return JSON.parse(raw);
-    }
-
-    function saveUsers(usersMap) {
-      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(usersMap));
-    }
-
-    function getActiveUser() {
-      const activeEmail = localStorage.getItem(STORAGE_SESSION_KEY);
-      if (!activeEmail) return null;
-      return getUsers()[activeEmail] || null;
-    }
-
     function restoreLastLoginEmail() {
       const lastEmail = localStorage.getItem(STORAGE_LAST_EMAIL_KEY) || '';
       const emailInput = document.getElementById('login-email');
-      const passInput = document.getElementById('login-pass');
+      const codeInput = document.getElementById('login-otp-code');
       if (emailInput) emailInput.value = lastEmail;
-      if (passInput) passInput.value = '';
+      if (codeInput) codeInput.value = '';
     }
 
     function showAuthError(msg) {
@@ -1450,54 +1544,144 @@
       else { box.textContent = msg; box.classList.remove('hidden'); }
     }
 
+    function setOtpStep(mode, isCodeSent) {
+      if (mode === 'login') {
+        document.getElementById('login-email-step').classList.toggle('hidden', isCodeSent);
+        document.getElementById('login-otp-step').classList.toggle('hidden', !isCodeSent);
+      } else {
+        document.getElementById('reg-details-step').classList.toggle('hidden', isCodeSent);
+        document.getElementById('reg-otp-step').classList.toggle('hidden', !isCodeSent);
+      }
+    }
+
     function switchAuthMode(mode) {
       showAuthError('');
+      setOtpStep('login', false);
+      setOtpStep('register', false);
       document.getElementById('login-form').classList.toggle('hidden', mode !== 'login');
       document.getElementById('register-form').classList.toggle('hidden', mode !== 'register');
       document.getElementById('auth-tab-login').className = mode === 'login' ? 'py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition' : 'py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
       document.getElementById('auth-tab-register').className = mode === 'register' ? 'py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition' : 'py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
     }
 
-    function handleEmailLogin(event) {
+    async function handleSendLoginCode(event) {
       event.preventDefault();
-      const email = document.getElementById('login-email').value.trim().toLowerCase();
-      const password = document.getElementById('login-pass').value;
-      const account = getUsers()[email];
-      if (!account) { showAuthError('Email not registered. Switch to "New Account".'); return; }
-      if (account.password !== password) { showAuthError('Incorrect password.'); return; }
       showAuthError('');
-      localStorage.setItem(STORAGE_SESSION_KEY, email);
+
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      if (!email) return;
+
+      const { error } = await supabaseClient.auth.signInWithOtp({
+        email,
+        options: { shouldCreateUser: false }
+      });
+
+      if (error) {
+        showAuthError(error.message || 'Could not send sign-in code.');
+        return;
+      }
+
+      pendingOtpEmail = email;
+      pendingRegMeta = null;
       localStorage.setItem(STORAGE_LAST_EMAIL_KEY, email);
-      loadUserIntoPortal(account);
+      document.getElementById('login-otp-target').textContent = email;
+      document.getElementById('login-otp-code').value = '';
+      setOtpStep('login', true);
+      showToast('6-digit verification code sent to your email!');
     }
 
-    function handleEmailRegister(event) {
+    async function handleVerifyLoginCode(event) {
       event.preventDefault();
+      showAuthError('');
+
+      const token = document.getElementById('login-otp-code').value.trim();
+      const { data, error } = await supabaseClient.auth.verifyOtp({
+        email: pendingOtpEmail,
+        token,
+        type: 'email'
+      });
+
+      if (error || !data.user) {
+        showAuthError(error?.message || 'Invalid or expired code.');
+        return;
+      }
+
+      currentAuthUser = data.user;
+      localStorage.setItem(STORAGE_LAST_EMAIL_KEY, pendingOtpEmail);
+      setOtpStep('login', false);
+
+      try {
+        const profile = await fetchOrCreateProfile(data.user);
+        await loadUserIntoPortal(profile);
+      } catch (err) {
+        showAuthError(err.message || 'Could not load profile.');
+      }
+    }
+
+    async function handleSendRegisterCode(event) {
+      event.preventDefault();
+      showAuthError('');
+
       const name = document.getElementById('reg-name').value.trim();
       const email = document.getElementById('reg-email').value.trim().toLowerCase();
-      const password = document.getElementById('reg-pass').value;
       const batch = document.getElementById('reg-batch').value;
       const school = document.getElementById('reg-school').value.trim();
-      const users = getUsers();
-      if (users[email]) { showAuthError('That email is already registered.'); return; }
 
-      const newAccount = {
-        email, password, name, school, batch,
-        streak: 1, lastActiveDate: getLocalDateKey(),
-        lastStreakAwardDate: '',
-        mathPct: 65, esasPct: 65, eePct: 65,
-        workedItems: starterWorkedItems()
-      };
-      users[email] = newAccount;
-      saveUsers(users);
-      localStorage.setItem(STORAGE_SESSION_KEY, email);
+      const { error } = await supabaseClient.auth.signInWithOtp({
+        email,
+        options: {
+          shouldCreateUser: true,
+          data: { name, school, batch }
+        }
+      });
+
+      if (error) {
+        showAuthError(error.message || 'Could not send verification code.');
+        return;
+      }
+
+      pendingOtpEmail = email;
+      pendingRegMeta = { name, school, batch };
       localStorage.setItem(STORAGE_LAST_EMAIL_KEY, email);
-      loadUserIntoPortal(newAccount);
+      document.getElementById('reg-otp-target').textContent = email;
+      document.getElementById('reg-otp-code').value = '';
+      setOtpStep('register', true);
+      showToast('6-digit verification code sent to your email!');
     }
 
-    function loadUserIntoPortal(user) {
-      user = syncUserStreakOnLogin(user);
-      user = ensureDailyChallengeForToday(user, false);
+    async function handleVerifyRegisterCode(event) {
+      event.preventDefault();
+      showAuthError('');
+
+      const token = document.getElementById('reg-otp-code').value.trim();
+      const { data, error } = await supabaseClient.auth.verifyOtp({
+        email: pendingOtpEmail,
+        token,
+        type: 'email'
+      });
+
+      if (error || !data.user) {
+        showAuthError(error?.message || 'Invalid or expired code.');
+        return;
+      }
+
+      currentAuthUser = data.user;
+      localStorage.setItem(STORAGE_LAST_EMAIL_KEY, pendingOtpEmail);
+      setOtpStep('register', false);
+
+      try {
+        const profile = await fetchOrCreateProfile(data.user, pendingRegMeta || {});
+        pendingRegMeta = null;
+        await loadUserIntoPortal(profile);
+      } catch (err) {
+        showAuthError(err.message || 'Could not create profile.');
+      }
+    }
+
+    async function loadUserIntoPortal(user) {
+      user = await syncUserStreakOnLogin(user);
+      user = await ensureDailyChallengeForToday(user, false);
+      currentUserProfile = user;
 
       const firstName = user.name.split(' ')[0];
       const initials = user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
@@ -1539,9 +1723,15 @@
       document.getElementById('logout-modal').classList.add('hidden');
     }
 
-    function confirmLogout() {
+    async function confirmLogout() {
       closeLogoutModal();
-      localStorage.removeItem(STORAGE_SESSION_KEY);
+      await supabaseClient.auth.signOut();
+      currentAuthUser = null;
+      currentUserProfile = null;
+      pendingOtpEmail = '';
+      pendingRegMeta = null;
+      setOtpStep('login', false);
+      setOtpStep('register', false);
       restoreLastLoginEmail();
       document.getElementById('main-app-shell').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
@@ -1848,15 +2038,28 @@
       typesetMath(list);
     }
 
-    filterVault();
-    refreshPrcCountdown();
-    const existingSessionUser = getActiveUser();
-    if (existingSessionUser) {
-      loadUserIntoPortal(existingSessionUser);
-    } else {
+    async function initApp() {
+      filterVault();
+      refreshPrcCountdown();
+
+      try {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (session?.user) {
+          currentAuthUser = session.user;
+          localStorage.setItem(STORAGE_LAST_EMAIL_KEY, session.user.email.toLowerCase());
+          const profile = await fetchOrCreateProfile(session.user);
+          await loadUserIntoPortal(profile);
+          return;
+        }
+      } catch (err) {
+        console.error('Session restore error:', err.message);
+      }
+
       restoreLastLoginEmail();
       typesetMath();
     }
+
+    initApp();
   </script>
 </body>
 </html>
