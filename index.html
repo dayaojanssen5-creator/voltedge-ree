@@ -81,7 +81,7 @@
             <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </div>
           <h1 class="text-2xl font-black tracking-tight text-white">VOLT<span class="text-amber-400">EDGE</span> REE</h1>
-          <p class="text-xs text-slate-400 mt-1">Snap any problem to see formulas, calculator keys &amp; steps</p>
+          <p class="text-xs text-slate-400 mt-1">Snap one or multiple problems to see formulas, calculator keys &amp; steps</p>
         </div>
 
         <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 shadow-2xl">
@@ -227,7 +227,7 @@
               <div>
                 <span class="text-[10px] font-extrabold uppercase tracking-wider bg-slate-950/15 px-2 py-0.5 rounded">AI Student Mentor</span>
                 <h2 class="font-heading font-extrabold text-base mt-1">Auto-Solve, Calculator Keys &amp; Keypoints</h2>
-                <p id="home-guide-status" class="text-xs font-medium text-slate-900/80">Snap any question to get formulas, calculator setup &amp; steps</p>
+                <p id="home-guide-status" class="text-xs font-medium text-slate-900/80">Snap one or multiple questions to get formulas, calculator setup &amp; steps</p>
               </div>
               <div class="grid grid-cols-2 gap-2 pt-0.5">
                 <button onclick="openScannerDirectly()" class="bg-slate-950 text-amber-400 hover:bg-slate-900 font-bold text-xs py-2.5 px-3 rounded-xl shadow transition flex items-center justify-center gap-1.5">
@@ -290,7 +290,7 @@
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-3.5 flex items-center justify-between gap-3">
               <div>
                 <h2 class="font-heading font-extrabold text-base text-white">Auto-Solve &amp; Study Guide</h2>
-                <p class="text-xs text-slate-400">Scan a photo — automatically shows keypoints, formula, calculator keys &amp; steps</p>
+                <p class="text-xs text-slate-400">Scan or paste calculation or conceptual problems — 1 or multiple at once</p>
               </div>
               <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-1.5 text-center shrink-0">
                 <div id="guide-count-label" class="font-mono-code text-sm font-bold text-amber-400">3</div>
@@ -307,7 +307,7 @@
               </button>
             </div>
 
-            <!-- SUB-VIEW A: SCANNER + AUTOMATIC 4-PART BREAKDOWN -->
+            <!-- SUB-VIEW A: SCANNER + AUTOMATIC BREAKDOWN -->
             <div id="guide-scan-panel" class="space-y-3.5">
               <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3">
                 <div class="flex items-start gap-2.5">
@@ -316,7 +316,7 @@
                   </span>
                   <div>
                     <h3 class="font-heading font-bold text-sm text-white">Scan Question Photo</h3>
-                    <p class="text-xs text-slate-400">Automatically finds the formula, calculator input, keypoints &amp; solution</p>
+                    <p class="text-xs text-slate-400">Automatically adapts to math/EE calculations or conceptual/PEC questions</p>
                   </div>
                 </div>
 
@@ -337,7 +337,7 @@
                 <div id="ocr-status-box" class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 space-y-2">
                   <img id="ocr-preview-img" src="" alt="Scanned problem preview" class="hidden w-full max-h-44 object-contain rounded-lg border border-[#1E3A5F]" />
                   <div id="ocr-placeholder-note" class="text-center py-2 text-[11px] text-slate-400">
-                    Tap <span class="text-amber-400 font-semibold">Take Photo</span> or <span class="text-amber-300 font-semibold">Upload Photo</span> — or type a question below
+                    Tap <span class="text-amber-400 font-semibold">Take Photo</span> or <span class="text-amber-300 font-semibold">Upload Photo</span> — or paste 1 or multiple questions below
                   </div>
                   <div class="flex items-center justify-between text-[11px]">
                     <span id="ocr-status-text" class="text-amber-400 font-semibold">Ready to scan &amp; solve</span>
@@ -365,41 +365,20 @@
                 </div>
 
                 <div>
-                  <label class="block text-[11px] text-slate-300 mb-1">Question (Scanned from photo or typed)</label>
-                  <textarea id="new-item-prompt" rows="3" placeholder="Snap a photo above or paste any REE / ESAS / Math question here..."
+                  <label class="block text-[11px] text-slate-300 mb-1">Question(s) (Scanned from photo or typed — calculation or conceptual)</label>
+                  <textarea id="new-item-prompt" rows="4" placeholder="Snap a photo above or paste one or multiple REE / ESAS / Math questions here..."
                     class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
                 </div>
 
-                <div id="auto-result-card" class="hidden space-y-3 pt-2 border-t border-[#1E3A5F]">
+                <div id="auto-result-wrapper" class="hidden space-y-3 pt-2 border-t border-[#1E3A5F]">
                   <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <span id="res-subject-badge" class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">EE</span>
-                    <span id="res-final-answer" class="text-xs font-mono-code font-bold text-amber-400"></span>
+                    <span id="batch-solve-summary" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">1 Problem Solved</span>
+                    <button type="button" id="save-all-btn" onclick="saveAllAutoSolutions()"
+                      class="hidden px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-[11px] uppercase transition">
+                      Save All to Worked Guides
+                    </button>
                   </div>
-
-                  <div class="bg-[#0A192F] border border-sky-400/30 rounded-xl p-3 space-y-1">
-                    <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-sky-400">1. Keypoints &amp; Given Clues</div>
-                    <div id="res-keypoints" class="text-xs text-slate-200 leading-relaxed"></div>
-                  </div>
-
-                  <div class="bg-[#0A192F] border border-amber-400/30 rounded-xl p-3 space-y-1.5">
-                    <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-amber-400">2. Formula Used</div>
-                    <div id="res-formula" class="math-sheet-box text-xs"></div>
-                  </div>
-
-                  <div class="bg-[#0A192F] border border-purple-400/30 rounded-xl p-3 space-y-1">
-                    <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-purple-300">3. How to Input in Scientific Calculator</div>
-                    <div id="res-calculator" class="text-xs font-mono-code text-slate-200 leading-relaxed"></div>
-                  </div>
-
-                  <div class="bg-[#0A192F] border border-emerald-400/30 rounded-xl p-3 space-y-1.5">
-                    <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-emerald-400">4. Step-by-Step Solution</div>
-                    <div id="res-steps" class="math-sheet-box text-xs"></div>
-                  </div>
-
-                  <button type="button" onclick="saveCurrentAutoSolution()"
-                    class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition">
-                    Save to Worked Guides
-                  </button>
+                  <div id="auto-results-container" class="space-y-4"></div>
                 </div>
               </div>
             </div>
@@ -525,7 +504,7 @@
   </div>
 
   <script>
-    let lastSolvedDraft = null;
+    let lastSolvedDrafts = [];
 
     function getLocalDateKey(date = new Date()) {
       const y = date.getFullYear();
@@ -575,6 +554,11 @@
         .replace(/\n{2,}/g, '\n')
         .trim()
         .replace(/\n/g, '<br>');
+    }
+
+    function isApplicableField(val) {
+      const cleaned = String(val || '').trim();
+      return cleaned.length > 0 && !/^(n\/a|none|not applicable|no formula|no calculation)\.?$/i.test(cleaned);
     }
 
     function typesetMath(element) {
@@ -676,13 +660,13 @@
       previewImg.src = URL.createObjectURL(file);
       previewImg.classList.remove('hidden');
       placeholderNote.classList.add('hidden');
-      statusText.textContent = 'Compressing photo & solving...';
+      statusText.textContent = 'Compressing photo & scanning problems...';
       pctText.textContent = '40%';
       bar.style.width = '40%';
 
       try {
         const { base64: imageBase64, mimeType } = await fileToBase64(file);
-        statusText.textContent = 'Analyzing problem & generating 4-part guide...';
+        statusText.textContent = 'Solving all detected problems...';
         pctText.textContent = '70%';
         bar.style.width = '70%';
 
@@ -694,12 +678,16 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
-        document.getElementById('new-item-prompt').value = data.question;
-        renderAutoResultCard(data);
-        statusText.textContent = 'Solved! Ready for your next scan anytime.';
+        const problems = Array.isArray(data.problems) && data.problems.length ? data.problems : [data];
+        document.getElementById('new-item-prompt').value = problems
+          .map((p, idx) => (problems.length > 1 ? `${idx + 1}. ${p.question}` : p.question))
+          .join('\n\n');
+
+        renderAutoResultCards(problems);
+        statusText.textContent = `Solved ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'}!`;
         pctText.textContent = '100%';
         bar.style.width = '100%';
-        showToast('Solved & explained!');
+        showToast(`Solved ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'}!`);
       } catch (err) {
         statusText.textContent = err.message || 'Could not reach /api/solve';
         pctText.textContent = '0%';
@@ -710,9 +698,10 @@
     }
 
     function resetScanWorkspace() {
-      lastSolvedDraft = null;
+      lastSolvedDrafts = [];
       document.getElementById('new-item-prompt').value = '';
-      document.getElementById('auto-result-card').classList.add('hidden');
+      document.getElementById('auto-result-wrapper').classList.add('hidden');
+      document.getElementById('auto-results-container').innerHTML = '';
       document.getElementById('ocr-preview-img').src = '';
       document.getElementById('ocr-preview-img').classList.add('hidden');
       document.getElementById('ocr-placeholder-note').classList.remove('hidden');
@@ -727,7 +716,7 @@
         showToast('Enter or scan a question first');
         return;
       }
-      showToast('Generating formula, calculator keys & steps...');
+      showToast('Solving problem(s)...');
       try {
         const res = await fetch('/api/solve', {
           method: 'POST',
@@ -736,48 +725,131 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        renderAutoResultCard(data);
-        showToast('Solution ready!');
+
+        const problems = Array.isArray(data.problems) && data.problems.length ? data.problems : [data];
+        renderAutoResultCards(problems);
+        showToast(`Solved ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'}!`);
       } catch (err) {
         showToast(err.message || 'Connect /api/solve on Vercel to auto-solve');
       }
     }
 
-    function renderAutoResultCard(data) {
-      lastSolvedDraft = {
-        id: `w_${Date.now()}`,
-        subject: ['EE', 'ESAS', 'MATH'].includes(data.subject) ? data.subject : 'EE',
-        question: data.question || document.getElementById('new-item-prompt').value.trim(),
-        keypoints: data.keypoints || '',
-        formula: data.formula || '',
-        calculator: data.calculator || '',
-        steps: data.steps || '',
-        answer: data.answer || ''
-      };
+    function renderAutoResultCards(problems) {
+      lastSolvedDrafts = problems.map((item, idx) => ({
+        id: `w_${Date.now()}_${idx}`,
+        subject: ['EE', 'ESAS', 'MATH'].includes(item.subject) ? item.subject : 'EE',
+        question: item.question || document.getElementById('new-item-prompt').value.trim(),
+        keypoints: item.keypoints || '',
+        formula: isApplicableField(item.formula) ? item.formula : '',
+        calculator: isApplicableField(item.calculator) ? item.calculator : '',
+        steps: item.steps || '',
+        answer: item.answer || ''
+      }));
 
-      document.getElementById('res-subject-badge').textContent = lastSolvedDraft.subject;
-      document.getElementById('res-final-answer').textContent = `Ans: ${lastSolvedDraft.answer}`;
-      document.getElementById('res-keypoints').innerHTML = formatSolutionText(lastSolvedDraft.keypoints);
-      document.getElementById('res-formula').innerHTML = formatSolutionText(lastSolvedDraft.formula);
-      document.getElementById('res-calculator').innerHTML = formatSolutionText(lastSolvedDraft.calculator);
-      document.getElementById('res-steps').innerHTML = formatSolutionText(lastSolvedDraft.steps);
+      const summary = document.getElementById('batch-solve-summary');
+      const saveAllBtn = document.getElementById('save-all-btn');
+      const container = document.getElementById('auto-results-container');
 
-      const card = document.getElementById('auto-result-card');
-      card.classList.remove('hidden');
-      typesetMath(card);
+      summary.textContent = `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved`;
+      saveAllBtn.classList.toggle('hidden', lastSolvedDrafts.length <= 1);
+      container.innerHTML = '';
+
+      lastSolvedDrafts.forEach((draft, idx) => {
+        const badgeColor = draft.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' :
+                           draft.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15 border-sky-500/30' :
+                           'text-amber-400 bg-amber-400/15 border-amber-400/30';
+
+        let sectionNum = 1;
+        const sectionsHtml = [];
+
+        sectionsHtml.push(`
+          <div class="bg-[#0A192F] border border-sky-400/30 rounded-xl p-3 space-y-1">
+            <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-sky-400">${sectionNum++}. Keypoints &amp; Core Concept</div>
+            <div class="text-xs text-slate-200 leading-relaxed">${formatSolutionText(draft.keypoints)}</div>
+          </div>
+        `);
+
+        if (draft.formula) {
+          sectionsHtml.push(`
+            <div class="bg-[#0A192F] border border-amber-400/30 rounded-xl p-3 space-y-1.5">
+              <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-amber-400">${sectionNum++}. Formula Used</div>
+              <div class="math-sheet-box text-xs">${formatSolutionText(draft.formula)}</div>
+            </div>
+          `);
+        }
+
+        if (draft.calculator) {
+          sectionsHtml.push(`
+            <div class="bg-[#0A192F] border border-purple-400/30 rounded-xl p-3 space-y-1">
+              <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-purple-300">${sectionNum++}. How to Input in Scientific Calculator</div>
+              <div class="text-xs font-mono-code text-slate-200 leading-relaxed">${formatSolutionText(draft.calculator)}</div>
+            </div>
+          `);
+        }
+
+        const stepLabel = (draft.formula || draft.calculator) ? 'Step-by-Step Solution' : 'Explanation & Reasoning';
+        sectionsHtml.push(`
+          <div class="bg-[#0A192F] border border-emerald-400/30 rounded-xl p-3 space-y-1.5">
+            <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-emerald-400">${sectionNum++}. ${stepLabel}</div>
+            <div class="math-sheet-box text-xs">${formatSolutionText(draft.steps)}</div>
+          </div>
+        `);
+
+        const card = document.createElement('div');
+        card.className = 'bg-[#081224] border border-[#1E3A5F] rounded-2xl p-3.5 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              ${lastSolvedDrafts.length > 1 ? `<span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-amber-400 text-slate-950">#${idx + 1}</span>` : ''}
+              <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded border ${badgeColor}">${draft.subject}</span>
+            </div>
+            <span class="text-xs font-mono-code font-bold text-amber-400">Ans: ${draft.answer}</span>
+          </div>
+
+          ${lastSolvedDrafts.length > 1 ? `<p class="text-xs text-white font-semibold leading-relaxed">${draft.question}</p>` : ''}
+
+          ${sectionsHtml.join('')}
+
+          <button type="button" onclick="saveSingleAutoSolution(${idx})"
+            class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition">
+            ${lastSolvedDrafts.length > 1 ? `Save Problem #${idx + 1} to Worked Guides` : 'Save to Worked Guides'}
+          </button>
+        `;
+        container.appendChild(card);
+      });
+
+      const wrapper = document.getElementById('auto-result-wrapper');
+      wrapper.classList.remove('hidden');
+      typesetMath(wrapper);
     }
 
-    function saveCurrentAutoSolution() {
-      if (!lastSolvedDraft) return;
+    function saveSingleAutoSolution(idx) {
+      const draft = lastSolvedDrafts[idx];
+      if (!draft) return;
       const activeUser = getActiveUser();
       if (!activeUser) return;
 
       const users = getUsers();
-      users[activeUser.email].workedItems = [lastSolvedDraft, ...(users[activeUser.email].workedItems || [])];
+      users[activeUser.email].workedItems = [draft, ...(users[activeUser.email].workedItems || [])];
+      saveUsers(users);
+      renderWorkedSolutions(users[activeUser.email]);
+      showToast(lastSolvedDrafts.length > 1 ? `Saved Problem #${idx + 1}!` : 'Saved to Worked Guides!');
+      if (lastSolvedDrafts.length === 1) {
+        setGuideSubView('solutions');
+      }
+    }
+
+    function saveAllAutoSolutions() {
+      if (!lastSolvedDrafts.length) return;
+      const activeUser = getActiveUser();
+      if (!activeUser) return;
+
+      const users = getUsers();
+      users[activeUser.email].workedItems = [...lastSolvedDrafts, ...(users[activeUser.email].workedItems || [])];
       saveUsers(users);
       renderWorkedSolutions(users[activeUser.email]);
       setGuideSubView('solutions');
-      showToast('Saved to Worked Guides!');
+      showToast(`Saved all ${lastSolvedDrafts.length} problems!`);
     }
 
     const starterWorkedItems = () => [
@@ -796,9 +868,9 @@
         subject: 'ESAS',
         question: 'Under PEC recommendations, what is the maximum recommended voltage drop on a branch circuit vs. feeder + branch circuit combined?',
         keypoints: '• PEC voltage drop recommendations help maintain efficiency and equipment performance.\n• 3% max applies to the farthest outlet on a branch circuit.\n• 5% max applies to feeder + branch circuit combined.',
-        formula: '$$\\text{VD}_{\\text{branch, max}} = 3\\%, \\quad \\text{VD}_{\\text{feeder + branch, max}} = 5\\%$$',
-        calculator: 'Quick check: Multiply nominal system voltage (e.g., 230 V) × 0.03 = 6.9 V max branch drop, or × 0.05 = 11.5 V max combined drop.',
-        steps: '1. State the recommended branch circuit limit:\n$$\\text{VD}_{\\text{branch, max}} = 3\\%$$\n2. State the recommended combined feeder and branch limit:\n$$\\text{VD}_{\\text{feeder + branch, max}} = 5\\%$$',
+        formula: '',
+        calculator: '',
+        steps: '1. Recall the Philippine Electrical Code (PEC) recommended voltage drop guideline for lighting and power circuits.\n2. A branch circuit alone should not exceed 3% voltage drop to the farthest outlet.\n3. The combined voltage drop of feeder and branch circuit should not exceed 5%.',
         answer: '3% branch max; 5% combined max'
       },
       {
@@ -1057,23 +1129,23 @@
             <span class="text-[11px] font-mono-code text-emerald-400 font-bold">Ans: ${item.answer}</span>
           </div>
           <p class="text-xs text-white font-semibold leading-relaxed">${item.question}</p>
-          ${item.keypoints ? `
+          ${isApplicableField(item.keypoints) ? `
           <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
             <div class="text-[10px] font-bold uppercase text-sky-400">Keypoints</div>
             <div class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.keypoints)}</div>
           </div>` : ''}
-          ${item.formula ? `
+          ${isApplicableField(item.formula) ? `
           <div class="space-y-1">
             <div class="text-[10px] font-bold uppercase text-amber-400">Formula</div>
             <div class="math-sheet-box text-xs">${formatSolutionText(item.formula)}</div>
           </div>` : ''}
-          ${item.calculator ? `
+          ${isApplicableField(item.calculator) ? `
           <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 space-y-1">
             <div class="text-[10px] font-bold uppercase text-purple-300">Calculator Input</div>
             <div class="text-[11px] font-mono-code text-slate-300 leading-relaxed">${formatSolutionText(item.calculator)}</div>
           </div>` : ''}
           <div class="space-y-1">
-            <div class="text-[10px] font-bold uppercase text-emerald-400">How to Solve</div>
+            <div class="text-[10px] font-bold uppercase text-emerald-400">${(isApplicableField(item.formula) || isApplicableField(item.calculator)) ? 'How to Solve' : 'Explanation'}</div>
             <div class="math-sheet-box text-xs">${formatSolutionText(item.steps)}</div>
           </div>
         `;
