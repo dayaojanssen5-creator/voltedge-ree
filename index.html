@@ -117,10 +117,10 @@
 </head>
 <body class="pcb-pattern">
 
-  <div class="w-full min-h-screen bg-[#0A192F]/95 flex flex-col justify-between relative">
+  <div class="w-full min-h-screen bg-[#0A192F]/95 flex flex-col relative">
 
     <!-- AUTH SCREEN -->
-    <div id="auth-screen" class="flex-1 overflow-y-auto web-scroll px-5 py-8 flex flex-col items-center justify-center">
+    <div id="auth-screen" class="flex-1 px-5 py-8 flex flex-col items-center justify-center">
       <div class="w-full max-w-md space-y-5">
         <div class="text-center">
           <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-slate-950 shadow-xl mb-2.5">
@@ -181,7 +181,7 @@
             </div>
             <div>
               <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">School / University</label>
-              <input id="reg-school" type="text" required placeholder="e.g., Central Colleges of the Philippines"
+              <input id="reg-school" type="text" required placeholder="e.g., University / College"
                 class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
             </div>
             <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition">
@@ -192,11 +192,11 @@
       </div>
     </div>
 
-    <!-- MAIN APP SHELL -->
-    <div id="main-app-shell" class="hidden flex-1 flex flex-col">
+    <!-- MAIN APP SHELL (Natural page flow so user scrolls/drags down to reach Bottom Nav) -->
+    <div id="main-app-shell" class="hidden flex-1 flex flex-col justify-between">
 
       <!-- Clean Header -->
-      <header class="px-5 py-3.5 border-b border-[#1E3A5F]/80 bg-[#0A192F]/95 backdrop-blur-md shrink-0">
+      <header class="px-5 py-3.5 border-b border-[#1E3A5F]/80 bg-[#0A192F]/95 backdrop-blur-md">
         <div class="max-w-3xl mx-auto flex items-center justify-between">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-slate-950 font-black shadow-lg shadow-amber-500/20 shrink-0">
@@ -215,7 +215,7 @@
               <span class="text-xs">⚡</span>
               <span id="header-streak" class="text-xs font-bold text-amber-400">1d</span>
             </div>
-            <button onclick="handleLogout()" title="Log Out" class="p-1.5 rounded-full bg-[#112240] border border-[#1E3A5F] text-slate-400 hover:text-rose-400 hover:border-rose-500/40 transition">
+            <button onclick="requestLogout()" title="Log Out" class="p-1.5 rounded-full bg-[#112240] border border-[#1E3A5F] text-slate-400 hover:text-rose-400 hover:border-rose-500/40 transition">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
               </svg>
@@ -224,8 +224,8 @@
         </div>
       </header>
 
-      <!-- Scrollable Main Content -->
-      <main id="screen-container" class="flex-1 overflow-y-auto web-scroll px-5 py-4">
+      <!-- Main Content (Flows naturally with document scroll) -->
+      <main id="screen-container" class="flex-1 px-5 py-4">
         <div class="max-w-3xl mx-auto space-y-4">
 
           <!-- TAB 1: HOME -->
@@ -287,7 +287,7 @@
                 <span id="home-daily-progress" class="text-[11px] font-mono-code font-bold px-2.5 py-1 rounded-lg bg-[#0A192F] border border-[#1E3A5F] text-emerald-400">0 / 10</span>
               </div>
               <p class="text-xs text-slate-400 leading-relaxed">
-                Every day, 10 random problems are pulled from your saved Worked Guides so you retain formulas, PEC rules, and calculator tricks.
+                Every day, 10 random multiple-choice problems are pulled from your saved Worked Guides so you practice picking the right answer before viewing the solution.
               </p>
               <button onclick="switchTab('guide'); setGuideSubView('daily');"
                 class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition">
@@ -542,7 +542,7 @@
                 </div>
               </div>
 
-              <button onclick="handleLogout()" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-bold text-xs transition flex items-center justify-center gap-2">
+              <button onclick="requestLogout()" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-bold text-xs transition flex items-center justify-center gap-2">
                 <span>Log Out / Switch Account</span>
               </button>
             </div>
@@ -551,8 +551,8 @@
         </div>
       </main>
 
-      <!-- Bottom Navigation Bar -->
-      <nav class="bg-[#081224] border-t border-[#1E3A5F] px-3 py-2 shrink-0">
+      <!-- Bottom Navigation Bar (Flows at the bottom of the page so users scroll/drag down to tap it) -->
+      <nav class="bg-[#081224] border-t border-[#1E3A5F] px-3 py-3 mt-6">
         <div class="max-w-3xl mx-auto grid grid-cols-4 gap-1">
           <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center justify-center py-1 text-slate-400 hover:text-amber-300 transition">
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -585,12 +585,33 @@
       </nav>
     </div>
 
+    <!-- LOG OUT CONFIRMATION MODAL -->
+    <div id="logout-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-5 z-50">
+      <div class="w-full max-w-sm bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-4 animate-view">
+        <div class="space-y-1">
+          <h3 class="font-heading font-extrabold text-base text-white">Do you want to log out?</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Your saved Worked Guides and daily review progress on this browser will stay saved.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="closeLogoutModal()"
+            class="py-2.5 px-3 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-slate-300 font-bold text-xs transition">
+            Cancel
+          </button>
+          <button type="button" onclick="confirmLogout()"
+            class="py-2.5 px-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs transition">
+            Yes, Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div id="toast" class="hidden fixed top-5 left-1/2 transform -translate-x-1/2 bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-full shadow-xl z-50 whitespace-nowrap"></div>
   </div>
 
   <script>
     let lastSolvedDrafts = [];
     let currentBatchSavedIds = new Set();
+    const dailySessionChoicesCache = {};
 
     function getLocalDateKey(date = new Date()) {
       const y = date.getFullYear();
@@ -654,6 +675,79 @@
       return copy.slice(0, Math.min(count, copy.length));
     }
 
+    function buildChoicesForItem(item, allPoolItems = []) {
+      if (dailySessionChoicesCache[item.id]) {
+        return dailySessionChoicesCache[item.id];
+      }
+
+      const correct = String(item.answer || '').trim();
+      const seen = new Set([correct.toLowerCase()]);
+      const distractors = [];
+
+      // 1. Use curated distractors if available
+      if (Array.isArray(item.distractors)) {
+        item.distractors.forEach(d => {
+          const clean = String(d || '').trim();
+          if (clean && !seen.has(clean.toLowerCase()) && distractors.length < 3) {
+            seen.add(clean.toLowerCase());
+            distractors.push(clean);
+          }
+        });
+      }
+
+      // 2. Generate numeric variations if the answer contains numbers (for scanned problems)
+      if (distractors.length < 3) {
+        const numMatch = correct.match(/(-?\d+(?:\.\d+)?)/);
+        if (numMatch) {
+          const baseVal = parseFloat(numMatch[1]);
+          const decimals = (numMatch[1].split('.')[1] || '').length;
+          const factors = baseVal !== 0 ? [0.5, 1.25, 1.5, 2, 0.75] : [1, 2, 3, -1];
+          for (const f of factors) {
+            if (distractors.length >= 3) break;
+            const altVal = baseVal !== 0 ? (baseVal * f) : f;
+            const formattedNum = decimals > 0 ? altVal.toFixed(decimals) : String(Math.round(altVal * 100) / 100);
+            const candidate = correct.replace(numMatch[1], formattedNum);
+            if (!seen.has(candidate.toLowerCase())) {
+              seen.add(candidate.toLowerCase());
+              distractors.push(candidate);
+            }
+          }
+        }
+      }
+
+      // 3. Pull other answers from same-subject or other worked items as fallback distractors
+      if (distractors.length < 3 && Array.isArray(allPoolItems)) {
+        const shuffledPool = pickRandomItems(allPoolItems, allPoolItems.length);
+        for (const other of shuffledPool) {
+          if (distractors.length >= 3) break;
+          const alt = String(other.answer || '').trim();
+          if (alt && !seen.has(alt.toLowerCase())) {
+            seen.add(alt.toLowerCase());
+            distractors.push(alt);
+          }
+        }
+      }
+
+      const fallbackDefaults = ['None of the above', 'Cannot be determined', 'Zero (0)'];
+      for (const fb of fallbackDefaults) {
+        if (distractors.length >= 3) break;
+        if (!seen.has(fb.toLowerCase())) {
+          seen.add(fb.toLowerCase());
+          distractors.push(fb);
+        }
+      }
+
+      const combined = pickRandomItems([correct, ...distractors.slice(0, 3)], 4);
+      const options = combined.map((text, index) => ({
+        letter: ['A', 'B', 'C', 'D'][index],
+        text,
+        isCorrect: text === correct
+      }));
+
+      dailySessionChoicesCache[item.id] = options;
+      return options;
+    }
+
     function ensureDailyChallengeForToday(user, forceReshuffle = false) {
       if (!user) return user;
       const todayKey = getLocalDateKey();
@@ -675,6 +769,7 @@
         stored.dailyDate !== todayKey ||
         validSavedIds.length < Math.min(10, pool.length)
       ) {
+        Object.keys(dailySessionChoicesCache).forEach(k => delete dailySessionChoicesCache[k]);
         const picked = pickRandomItems(pool, 10);
         stored.dailyDate = todayKey;
         stored.dailyQuestionIds = picked.map(i => i.id);
@@ -694,6 +789,55 @@
       showToast('Picked 10 new random questions from Worked Guides!');
     }
 
+    function selectDailyChoice(itemId, idx, chosenLetter) {
+      const choicesContainer = document.getElementById(`daily-choices-${idx}`);
+      const feedbackEl = document.getElementById(`daily-feedback-${idx}`);
+      if (!choicesContainer) return;
+
+      const buttons = choicesContainer.querySelectorAll('button');
+      let pickedCorrect = false;
+
+      buttons.forEach(btn => {
+        const letter = btn.dataset.letter;
+        const isCorrect = btn.dataset.correct === 'true';
+        btn.disabled = true;
+
+        if (isCorrect) {
+          btn.className = 'w-full text-left px-3 py-2.5 rounded-xl border border-emerald-400 bg-emerald-500/20 text-emerald-200 text-xs font-semibold flex items-center justify-between gap-2';
+          btn.querySelector('.choice-badge').className = 'choice-badge w-6 h-6 rounded-lg bg-emerald-400 text-slate-950 font-mono-code font-bold text-xs flex items-center justify-center shrink-0';
+          btn.querySelector('.choice-status').textContent = '✓ Correct';
+          if (letter === chosenLetter) pickedCorrect = true;
+        } else if (letter === chosenLetter) {
+          btn.className = 'w-full text-left px-3 py-2.5 rounded-xl border border-rose-500 bg-rose-500/20 text-rose-200 text-xs font-semibold flex items-center justify-between gap-2';
+          btn.querySelector('.choice-badge').className = 'choice-badge w-6 h-6 rounded-lg bg-rose-500 text-white font-mono-code font-bold text-xs flex items-center justify-center shrink-0';
+          btn.querySelector('.choice-status').textContent = '✕ Your pick';
+        } else {
+          btn.className = 'w-full text-left px-3 py-2.5 rounded-xl border border-[#1E3A5F]/60 bg-[#0A192F]/50 text-slate-400 text-xs flex items-center justify-between gap-2 opacity-70';
+        }
+      });
+
+      if (feedbackEl) {
+        feedbackEl.classList.remove('hidden');
+        feedbackEl.className = pickedCorrect
+          ? 'px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold'
+          : 'px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold';
+        feedbackEl.textContent = pickedCorrect
+          ? `Spot on! Option ${chosenLetter} is correct.`
+          : `Not quite — review the right answer and breakdown below.`;
+      }
+
+      // Automatically reveal the right answer and breakdown after selecting a choice
+      const box = document.getElementById(`daily-detail-${idx}`);
+      const toggleBtn = document.getElementById(`daily-toggle-btn-${idx}`);
+      if (box && box.classList.contains('hidden')) {
+        box.classList.remove('hidden');
+        if (toggleBtn) toggleBtn.textContent = 'Hide Answer & Breakdown ▲';
+        typesetMath(box);
+      }
+
+      markDailyQuestionReviewed(itemId);
+    }
+
     function toggleDailyAnswer(itemId, idx) {
       const box = document.getElementById(`daily-detail-${idx}`);
       const btn = document.getElementById(`daily-toggle-btn-${idx}`);
@@ -701,7 +845,7 @@
 
       const isHidden = box.classList.contains('hidden');
       box.classList.toggle('hidden', !isHidden);
-      btn.textContent = isHidden ? 'Hide Answer & Breakdown ▲' : 'Show Answer & Breakdown ▼';
+      btn.textContent = isHidden ? 'Hide Answer & Breakdown ▲' : 'Reveal Right Answer & Breakdown ▼';
 
       if (isHidden) {
         typesetMath(box);
@@ -751,7 +895,8 @@
 
     function renderDailyQuestions(user) {
       user = ensureDailyChallengeForToday(user, false);
-      const poolMap = new Map((user.workedItems || []).map(item => [item.id, item]));
+      const allPool = user.workedItems || [];
+      const poolMap = new Map(allPool.map(item => [item.id, item]));
       const dailyItems = (user.dailyQuestionIds || [])
         .map(id => poolMap.get(id))
         .filter(Boolean);
@@ -769,6 +914,19 @@
                            item.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
                            'text-amber-400 bg-amber-400/15';
         const isDone = reviewedSet.has(item.id);
+        const options = buildChoicesForItem(item, allPool);
+
+        const choicesHtml = options.map(opt => `
+          <button type="button" data-letter="${opt.letter}" data-correct="${opt.isCorrect}"
+            onclick="selectDailyChoice('${item.id}', ${idx}, '${opt.letter}')"
+            class="w-full text-left px-3 py-2.5 rounded-xl border border-[#1E3A5F] bg-[#0A192F] hover:border-amber-400/60 hover:bg-[#162C52] text-slate-200 text-xs transition flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="choice-badge w-6 h-6 rounded-lg bg-[#112240] border border-[#1E3A5F] text-amber-400 font-mono-code font-bold text-xs flex items-center justify-center shrink-0">${opt.letter}</span>
+              <span class="leading-snug break-words">${opt.text}</span>
+            </span>
+            <span class="choice-status text-[10px] font-mono-code font-bold shrink-0"></span>
+          </button>
+        `).join('');
 
         const card = document.createElement('div');
         card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3';
@@ -779,20 +937,26 @@
               <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${item.subject}</span>
             </div>
             <span class="text-[10px] font-mono-code font-bold ${isDone ? 'text-emerald-400' : 'text-slate-400'}">
-              ${isDone ? '✓ Reviewed' : 'From Worked Guides'}
+              ${isDone ? '✓ Reviewed' : 'Choose an answer'}
             </span>
           </div>
 
           <p class="text-xs text-white font-semibold leading-relaxed">${item.question}</p>
 
+          <div id="daily-choices-${idx}" class="space-y-2">
+            ${choicesHtml}
+          </div>
+
+          <div id="daily-feedback-${idx}" class="hidden"></div>
+
           <button type="button" id="daily-toggle-btn-${idx}" onclick="toggleDailyAnswer('${item.id}', ${idx})"
             class="w-full py-2 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-amber-300 font-bold text-xs transition">
-            Show Answer &amp; Breakdown ▼
+            Reveal Right Answer &amp; Breakdown ▼
           </button>
 
           <div id="daily-detail-${idx}" class="hidden space-y-2.5 pt-2 border-t border-[#1E3A5F]">
             <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 text-xs font-mono-code font-bold text-emerald-300">
-              Ans: ${item.answer}
+              Right Answer: ${item.answer}
             </div>
             ${isApplicableField(item.keypoints) ? `
             <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
@@ -1147,7 +1311,8 @@
         formula: '$$P_T = W_1 + W_2, \\quad \\theta = \\arctan\\left(\\frac{\\sqrt{3}(W_1 - W_2)}{W_1 + W_2}\\right), \\quad \\text{pf} = \\cos\\theta$$',
         calculator: '1. Set calculator to DEG mode.\n2. Total Power: 18.5 + 6.2 = 24.7\n3. Angle θ: SHIFT tan( (√(3) × (18.5 - 6.2)) ÷ (18.5 + 6.2) ) = 40.78°\n4. Power Factor: cos(Ans) = 0.757 lagging',
         steps: '1. Add both wattmeter readings to get total real power:\n$$P_T = 18.5 + 6.2 = 24.7\\text{ kW}$$\n2. Solve for the phase angle using the two-wattmeter angle formula:\n$$\\theta = \\arctan\\left(\\frac{\\sqrt{3}(18.5 - 6.2)}{24.7}\\right) = 40.78^\\circ$$\n3. Take the cosine of the angle for power factor:\n$$\\text{pf} = \\cos(40.78^\\circ) \\approx 0.757\\text{ lagging}$$',
-        answer: 'P_T = 24.7 kW, pf ≈ 0.757 lagging'
+        answer: 'P_T = 24.7 kW, pf ≈ 0.757 lagging',
+        distractors: ['P_T = 12.3 kW, pf ≈ 0.500 lagging', 'P_T = 24.7 kW, pf ≈ 0.653 lagging', 'P_T = 21.3 kW, pf ≈ 0.866 lagging']
       },
       {
         id: 'w_ee_2',
@@ -1157,7 +1322,8 @@
         formula: '$$V_{ab} = V_{an} - V_{bn} = \\sqrt{3}V_p\\angle 30^\\circ$$',
         calculator: 'CMPLX Mode: Enter 1∠0 - 1∠-120 = 1.732∠30° (leads by 30°).',
         steps: '1. Set V_an = V_p∠0° and V_bn = V_p∠-120° for positive (abc) sequence.\n2. Compute V_ab = V_an - V_bn = √3 V_p∠30°.\n3. Compare angles: +30° minus 0° = +30°, so V_ab leads V_an by 30°.',
-        answer: 'V_ab leads V_an by 30°'
+        answer: 'V_ab leads V_an by 30°',
+        distractors: ['V_ab lags V_an by 30°', 'V_ab leads V_an by 120°', 'V_ab is in phase with V_an']
       },
       {
         id: 'w_ee_3',
@@ -1167,7 +1333,8 @@
         formula: '$$N_s = \\frac{120f}{P}, \\quad \\%s = \\frac{N_s - N_r}{N_s} \\times 100\\%$$',
         calculator: '1. (120 × 60) ÷ 4 = 1800\n2. ((1800 - 1746) ÷ 1800) × 100 = 3%',
         steps: '1. Calculate synchronous speed:\n$$N_s = \\frac{120(60)}{4} = 1800\\text{ rpm}$$\n2. Calculate percent slip:\n$$\\%s = \\frac{1800 - 1746}{1800} \\times 100\\% = 3.0\\%$$',
-        answer: 'N_s = 1800 rpm, slip = 3%'
+        answer: 'N_s = 1800 rpm, slip = 3%',
+        distractors: ['N_s = 1800 rpm, slip = 5%', 'N_s = 1500 rpm, slip = 3%', 'N_s = 3600 rpm, slip = 2.5%']
       },
       {
         id: 'w_ee_4',
@@ -1177,7 +1344,8 @@
         formula: '$$P_\\Delta = 3 P_Y$$',
         calculator: '',
         steps: '1. In wye, each impedance sees line-to-neutral voltage V_L / √3.\n2. In delta, each impedance sees full line-to-line voltage V_L.\n3. Since power varies with V², P_Δ = (√3)² P_Y = 3 P_Y.',
-        answer: 'Delta power is 3 times wye power'
+        answer: 'Delta power is 3 times wye power',
+        distractors: ['Delta power is √3 times wye power', 'Delta power is 1/3 of wye power', 'Delta power equals wye power']
       },
       {
         id: 'w_esas_1',
@@ -1187,7 +1355,8 @@
         formula: '',
         calculator: '',
         steps: '1. Recall the Philippine Electrical Code (PEC) recommended voltage drop guideline for lighting and power circuits.\n2. A branch circuit alone should not exceed 3% voltage drop to the farthest outlet.\n3. The combined voltage drop of feeder and branch circuit should not exceed 5%.',
-        answer: '3% branch max; 5% combined max'
+        answer: '3% branch max; 5% combined max',
+        distractors: ['2% branch max; 4% combined max', '5% branch max; 8% combined max', '1% branch max; 3% combined max']
       },
       {
         id: 'w_esas_2',
@@ -1197,7 +1366,8 @@
         formula: '$$I_{\\text{conductor}} \\ge 1.25 \\times I_{\\text{FLC}}$$',
         calculator: 'Multiply PEC Table FLC by 1.25.',
         steps: '1. Identify the motor Full-Load Current (FLC) from the applicable PEC table.\n2. Multiply FLC by 125% (1.25) to determine minimum conductor ampacity.',
-        answer: '125% of motor FLC'
+        answer: '125% of motor FLC',
+        distractors: ['100% of motor FLC', '115% of motor FLC', '250% of motor FLC']
       },
       {
         id: 'w_esas_3',
@@ -1207,7 +1377,8 @@
         formula: '',
         calculator: '',
         steps: '1. Internal arcing or overheating decomposes transformer insulating oil into gases.\n2. Slow gas buildup tilts the upper float to trigger an alarm; a violent oil surge trips the breaker.',
-        answer: 'Detects internal faults via gas accumulation and oil surge'
+        answer: 'Detects internal faults via gas accumulation and oil surge',
+        distractors: ['Protects against external transmission line overvoltage surges', 'Regulates secondary tap-changer voltage under heavy load', 'Measures winding hotspot temperature directly']
       },
       {
         id: 'w_math_1',
@@ -1217,7 +1388,8 @@
         formula: '$$\\mathcal{L}\\{e^{-at}\\} = \\frac{1}{s + a}$$',
         calculator: 'Symbolic transform: Match a = 3 from e^(-3t) and multiply numerator by 5.',
         steps: '1. Factor out the constant 5 from the Laplace transform:\n$$\\mathcal{L}\\{5e^{-3t}\\} = 5\\mathcal{L}\\{e^{-3t}\\}$$\n2. Substitute a = 3 into the standard exponential transform:\n$$\\mathcal{L}\\{5e^{-3t}\\} = 5 \\cdot \\frac{1}{s + 3} = \\frac{5}{s + 3}$$',
-        answer: '5 / (s + 3)'
+        answer: '5 / (s + 3)',
+        distractors: ['5 / (s - 3)', '3 / (s + 5)', '5s / (s + 3)']
       },
       {
         id: 'w_math_2',
@@ -1227,7 +1399,8 @@
         formula: '$$r = \\sqrt{x^2 + y^2}, \\quad \\theta = \\arctan\\left(\\frac{y}{x}\\right)$$',
         calculator: 'DEG Mode: Press SHIFT + (+) for Pol(6, 8) = r = 10, θ = 53.13°.',
         steps: '1. Compute magnitude:\n$$r = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = 10\\,\\Omega$$\n2. Compute phase angle:\n$$\\theta = \\arctan\\left(\\frac{8}{6}\\right) = 53.13^\\circ$$',
-        answer: '10∠53.13° Ω'
+        answer: '10∠53.13° Ω',
+        distractors: ['10∠36.87° Ω', '14∠53.13° Ω', '10∠-53.13° Ω']
       },
       {
         id: 'w_math_3',
@@ -1237,7 +1410,8 @@
         formula: '$$\\int_a^b \\cos(x)\\,dx = \\sin(b) - \\sin(a)$$',
         calculator: 'RAD Mode: Press ∫dx key, enter cos(X) from 0 to π÷2 = 1.',
         steps: '1. Integrate cos(x) to get sin(x).\n2. Evaluate at limits:\n$$\\sin\\left(\\frac{\\pi}{2}\\right) - \\sin(0) = 1 - 0 = 1$$',
-        answer: '1'
+        answer: '1',
+        distractors: ['0', '-1', 'π / 2']
       }
     ];
 
@@ -1350,7 +1524,16 @@
       switchTab('guide');
     }
 
-    function handleLogout() {
+    function requestLogout() {
+      document.getElementById('logout-modal').classList.remove('hidden');
+    }
+
+    function closeLogoutModal() {
+      document.getElementById('logout-modal').classList.add('hidden');
+    }
+
+    function confirmLogout() {
+      closeLogoutModal();
       localStorage.removeItem(STORAGE_SESSION_KEY);
       document.getElementById('login-email').value = '';
       document.getElementById('login-pass').value = '';
@@ -1367,7 +1550,7 @@
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabName);
       });
-      document.getElementById('screen-container').scrollTop = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       typesetMath(activeSection);
     }
 
