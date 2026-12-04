@@ -39,6 +39,19 @@ Analyze the given problem (from image or text) and return ONLY valid JSON with t
 
     const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
     const response = await fetch(geminiUrl, {
+     const models = [
+    'gemini-3.5-flash-lite',
+    'gemini-3.1-flash-lite',
+    'gemini-3.6-flash',
+    'gemini-4-neon'
+  ];
+
+  let response;
+  let lastErrorText = '';
+
+  for (const model of models) {
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    response = await fetch(geminiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -47,12 +60,18 @@ Analyze the given problem (from image or text) and return ONLY valid JSON with t
       })
     });
 
-    if (!response.ok) {
-      const errText = await response.text();
-      return res.status(response.status).json({ error: `Gemini API error: ${errText}` });
-    }
+    if (response.ok) break;
+    lastErrorText = await response.text();
+    if (![503, 429, 404].includes(response.status)) break;
+    await new Promise(r => setTimeout(r, 800));
+  }
 
-    const data = await response.json();
+  if (!response || !response.ok) {
+    return res.status(response?.status || 503).json({
+      error: `Gemini API error: ${lastErrorText || 'All models temporarily busy. Please try again.'}`
+    });
+  }
+  }    const data = await response.json();
     const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
     const parsed = JSON.parse(rawText);
 
