@@ -119,7 +119,7 @@
 
   <div class="w-full min-h-screen bg-[#0A192F]/95 flex flex-col relative">
 
-    <!-- AUTH SCREEN (6-DIGIT EMAIL VERIFICATION CODE) -->
+    <!-- AUTH SCREEN (ONE-TIME PIN ON REGISTER + PASSWORD ON EVERY LOG IN) -->
     <div id="auth-screen" class="flex-1 px-5 py-8 flex flex-col items-center justify-center">
       <div class="w-full max-w-md space-y-5">
         <div class="text-center">
@@ -132,47 +132,31 @@
 
         <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 shadow-2xl">
           <div class="grid grid-cols-2 gap-1 bg-[#0A192F] p-1 rounded-xl border border-[#1E3A5F] mb-3.5">
-            <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition">Email Code Sign In</button>
-            <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')" class="py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">New Account</button>
+            <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition">Sign In</button>
+            <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')" class="py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">New Account (PIN)</button>
           </div>
 
           <div id="auth-error" class="hidden mb-3 px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[11px] font-medium"></div>
 
-          <!-- SIGN IN WITH 6-DIGIT EMAIL CODE -->
-          <form id="login-form" onsubmit="handleSendLoginCode(event)" class="space-y-3">
-            <div id="login-email-step" class="space-y-3">
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Email Address</label>
-                <input id="login-email" type="email" required placeholder="student@email.com"
-                  class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
-              </div>
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition">
-                Send Verification Code →
-              </button>
+          <!-- LOG IN WITH EMAIL + PASSWORD EVERY TIME -->
+          <form id="login-form" onsubmit="handlePasswordLogin(event)" class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Email Address</label>
+              <input id="login-email" type="email" required placeholder="student@email.com"
+                class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
             </div>
-
-            <div id="login-otp-step" class="space-y-3 hidden">
-              <p class="text-[11px] text-slate-300">6-digit code sent to <span id="login-otp-target" class="font-mono-code text-amber-400"></span></p>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Verification Code</label>
-                <input id="login-otp-code" type="text" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8" required placeholder="123456"
-                  class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs font-mono-code tracking-widest text-white focus:outline-none focus:border-amber-400" />
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="setOtpStep('login', false)"
-                  class="py-2 rounded-xl bg-[#0A192F] border border-[#1E3A5F] text-slate-300 font-bold text-xs">
-                  Change Email
-                </button>
-                <button type="button" onclick="handleVerifyLoginCode(event)"
-                  class="py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase">
-                  Verify Code →
-                </button>
-              </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Password</label>
+              <input id="login-password" type="password" required placeholder="Enter your password"
+                class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
             </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition">
+              Sign In →
+            </button>
           </form>
 
-          <!-- REGISTER WITH 6-DIGIT EMAIL CODE -->
-          <form id="register-form" onsubmit="handleSendRegisterCode(event)" class="space-y-2.5 hidden">
+          <!-- REGISTER WITH ONE-TIME EMAIL PIN + PASSWORD -->
+          <form id="register-form" onsubmit="handleSendRegisterPin(event)" class="space-y-2.5 hidden">
             <div id="reg-details-step" class="space-y-2.5">
               <div>
                 <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Full Name</label>
@@ -182,6 +166,11 @@
               <div>
                 <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Email Address</label>
                 <input id="reg-email" type="email" required placeholder="student@email.com"
+                  class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Create Password (at least 6 characters)</label>
+                <input id="reg-password" type="password" minlength="6" required placeholder="Create a password"
                   class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
               </div>
               <div>
@@ -197,25 +186,25 @@
                   class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
               </div>
               <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition">
-                Send Verification Code →
+                Send One-Time PIN →
               </button>
             </div>
 
             <div id="reg-otp-step" class="space-y-2.5 hidden">
-              <p class="text-[11px] text-slate-300">6-digit code sent to <span id="reg-otp-target" class="font-mono-code text-amber-400"></span></p>
+              <p class="text-[11px] text-slate-300">One-time PIN sent to <span id="reg-otp-target" class="font-mono-code text-amber-400"></span></p>
               <div>
-                <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Verification Code</label>
+                <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">One-Time PIN</label>
                 <input id="reg-otp-code" type="text" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8" required placeholder="123456"
                   class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs font-mono-code tracking-widest text-white" />
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="setOtpStep('register', false)"
+                <button type="button" onclick="setRegStep(false)"
                   class="py-2 rounded-xl bg-[#0A192F] border border-[#1E3A5F] text-slate-300 font-bold text-xs">
                   Back
                 </button>
-                <button type="button" onclick="handleVerifyRegisterCode(event)"
+                <button type="button" onclick="handleVerifyRegisterPin(event)"
                   class="py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase">
-                  Create Account
+                  Verify &amp; Create
                 </button>
               </div>
             </div>
@@ -257,7 +246,7 @@
       </header>
 
       <!-- Main Content -->
-      <main id="screen-container" class="flex-1 px-5 py-4">
+      <main id="screen-container" class="flex-1 px-5 py-4 pb-24">
         <div class="max-w-3xl mx-auto space-y-4">
 
           <!-- TAB 1: HOME -->
@@ -583,8 +572,8 @@
         </div>
       </main>
 
-      <!-- Bottom Navigation Bar (Flows at the bottom of the page so users scroll/drag down to tap it) -->
-      <nav class="bg-[#081224] border-t border-[#1E3A5F] px-3 py-3 mt-6">
+      <!-- Fixed Bottom Navigation Bar -->
+      <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#081224]/95 backdrop-blur-md border-t border-[#1E3A5F] px-3 py-2.5">
         <div class="max-w-3xl mx-auto grid grid-cols-4 gap-1">
           <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center justify-center py-1 text-slate-400 hover:text-amber-300 transition">
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -645,15 +634,14 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_jzE5PeuwXQhXcAJrBsEgoQ_rc3nL_cM8d7rM1E4u3g8';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v3';
+    const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v4';
 
     let lastSolvedDrafts = [];
     let currentBatchSavedIds = new Set();
     const dailySessionChoicesCache = {};
     let currentUserProfile = null;
     let currentAuthUser = null;
-    let pendingOtpEmail = '';
-    let pendingRegMeta = null;
+    let pendingRegSignup = null;
 
     function getLocalDateKey(date = new Date()) {
       const y = date.getFullYear();
@@ -1533,9 +1521,9 @@
     function restoreLastLoginEmail() {
       const lastEmail = localStorage.getItem(STORAGE_LAST_EMAIL_KEY) || '';
       const emailInput = document.getElementById('login-email');
-      const codeInput = document.getElementById('login-otp-code');
+      const passwordInput = document.getElementById('login-password');
       if (emailInput) emailInput.value = lastEmail;
-      if (codeInput) codeInput.value = '';
+      if (passwordInput) passwordInput.value = '';
     }
 
     function showAuthError(msg) {
@@ -1544,71 +1532,39 @@
       else { box.textContent = msg; box.classList.remove('hidden'); }
     }
 
-    function setOtpStep(mode, isCodeSent) {
-      if (mode === 'login') {
-        document.getElementById('login-email-step').classList.toggle('hidden', isCodeSent);
-        document.getElementById('login-otp-step').classList.toggle('hidden', !isCodeSent);
-      } else {
-        document.getElementById('reg-details-step').classList.toggle('hidden', isCodeSent);
-        document.getElementById('reg-otp-step').classList.toggle('hidden', !isCodeSent);
-      }
+    function setRegStep(isPinSent) {
+      document.getElementById('reg-details-step').classList.toggle('hidden', isPinSent);
+      document.getElementById('reg-otp-step').classList.toggle('hidden', !isPinSent);
     }
 
     function switchAuthMode(mode) {
       showAuthError('');
-      setOtpStep('login', false);
-      setOtpStep('register', false);
+      setRegStep(false);
       document.getElementById('login-form').classList.toggle('hidden', mode !== 'login');
       document.getElementById('register-form').classList.toggle('hidden', mode !== 'register');
       document.getElementById('auth-tab-login').className = mode === 'login' ? 'py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition' : 'py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
       document.getElementById('auth-tab-register').className = mode === 'register' ? 'py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition' : 'py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
     }
 
-    async function handleSendLoginCode(event) {
+    async function handlePasswordLogin(event) {
       event.preventDefault();
       showAuthError('');
 
       const email = document.getElementById('login-email').value.trim().toLowerCase();
-      if (!email) return;
+      const password = document.getElementById('login-password').value;
 
-      const { error } = await supabaseClient.auth.signInWithOtp({
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
         email,
-        options: { shouldCreateUser: false }
-      });
-
-      if (error) {
-        showAuthError(error.message || 'Could not send sign-in code.');
-        return;
-      }
-
-      pendingOtpEmail = email;
-      pendingRegMeta = null;
-      localStorage.setItem(STORAGE_LAST_EMAIL_KEY, email);
-      document.getElementById('login-otp-target').textContent = email;
-      document.getElementById('login-otp-code').value = '';
-      setOtpStep('login', true);
-      showToast('6-digit verification code sent to your email!');
-    }
-
-    async function handleVerifyLoginCode(event) {
-      event.preventDefault();
-      showAuthError('');
-
-      const token = document.getElementById('login-otp-code').value.trim();
-      const { data, error } = await supabaseClient.auth.verifyOtp({
-        email: pendingOtpEmail,
-        token,
-        type: 'email'
+        password
       });
 
       if (error || !data.user) {
-        showAuthError(error?.message || 'Invalid or expired code.');
+        showAuthError(error?.message || 'Invalid email or password.');
         return;
       }
 
       currentAuthUser = data.user;
-      localStorage.setItem(STORAGE_LAST_EMAIL_KEY, pendingOtpEmail);
-      setOtpStep('login', false);
+      localStorage.setItem(STORAGE_LAST_EMAIL_KEY, email);
 
       try {
         const profile = await fetchOrCreateProfile(data.user);
@@ -1618,12 +1574,13 @@
       }
     }
 
-    async function handleSendRegisterCode(event) {
+    async function handleSendRegisterPin(event) {
       event.preventDefault();
       showAuthError('');
 
       const name = document.getElementById('reg-name').value.trim();
       const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const password = document.getElementById('reg-password').value;
       const batch = document.getElementById('reg-batch').value;
       const school = document.getElementById('reg-school').value.trim();
 
@@ -1636,42 +1593,62 @@
       });
 
       if (error) {
-        showAuthError(error.message || 'Could not send verification code.');
+        showAuthError(error.message || 'Could not send one-time PIN.');
         return;
       }
 
-      pendingOtpEmail = email;
-      pendingRegMeta = { name, school, batch };
+      pendingRegSignup = { name, email, password, batch, school };
       localStorage.setItem(STORAGE_LAST_EMAIL_KEY, email);
       document.getElementById('reg-otp-target').textContent = email;
       document.getElementById('reg-otp-code').value = '';
-      setOtpStep('register', true);
-      showToast('6-digit verification code sent to your email!');
+      setRegStep(true);
+      showToast('One-time PIN sent to your email!');
     }
 
-    async function handleVerifyRegisterCode(event) {
+    async function handleVerifyRegisterPin(event) {
       event.preventDefault();
       showAuthError('');
 
+      if (!pendingRegSignup) {
+        showAuthError('Enter your registration details first.');
+        setRegStep(false);
+        return;
+      }
+
       const token = document.getElementById('reg-otp-code').value.trim();
       const { data, error } = await supabaseClient.auth.verifyOtp({
-        email: pendingOtpEmail,
+        email: pendingRegSignup.email,
         token,
         type: 'email'
       });
 
       if (error || !data.user) {
-        showAuthError(error?.message || 'Invalid or expired code.');
+        showAuthError(error?.message || 'Invalid or expired PIN.');
+        return;
+      }
+
+      const { error: pwError } = await supabaseClient.auth.updateUser({
+        password: pendingRegSignup.password,
+        data: {
+          name: pendingRegSignup.name,
+          school: pendingRegSignup.school,
+          batch: pendingRegSignup.batch
+        }
+      });
+
+      if (pwError) {
+        showAuthError(pwError.message || 'PIN verified, but could not save password.');
         return;
       }
 
       currentAuthUser = data.user;
-      localStorage.setItem(STORAGE_LAST_EMAIL_KEY, pendingOtpEmail);
-      setOtpStep('register', false);
+      localStorage.setItem(STORAGE_LAST_EMAIL_KEY, pendingRegSignup.email);
+      const regMeta = { ...pendingRegSignup };
+      pendingRegSignup = null;
+      setRegStep(false);
 
       try {
-        const profile = await fetchOrCreateProfile(data.user, pendingRegMeta || {});
-        pendingRegMeta = null;
+        const profile = await fetchOrCreateProfile(data.user, regMeta);
         await loadUserIntoPortal(profile);
       } catch (err) {
         showAuthError(err.message || 'Could not create profile.');
@@ -1728,10 +1705,8 @@
       await supabaseClient.auth.signOut();
       currentAuthUser = null;
       currentUserProfile = null;
-      pendingOtpEmail = '';
-      pendingRegMeta = null;
-      setOtpStep('login', false);
-      setOtpStep('register', false);
+      pendingRegSignup = null;
+      setRegStep(false);
       restoreLastLoginEmail();
       document.getElementById('main-app-shell').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
