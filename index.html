@@ -526,7 +526,7 @@
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <svg class="w-20 h-20 transform -rotate-90" viewBox="0 0 36 36">
                   <path class="text-[#0A192F]" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                  <path class="text-amber-400" stroke-dasharray="65.0, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path class="text-amber-400" stroke-dasharray="65.0, 100" stroke-width="3.5" stroke-linecap="round" stroke-currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                 </svg>
                 <span class="absolute font-mono-code text-xs font-bold text-white">REE</span>
               </div>
@@ -684,7 +684,6 @@
       const seen = new Set([correct.toLowerCase()]);
       const distractors = [];
 
-      // 1. Use curated distractors if available
       if (Array.isArray(item.distractors)) {
         item.distractors.forEach(d => {
           const clean = String(d || '').trim();
@@ -695,7 +694,6 @@
         });
       }
 
-      // 2. Generate numeric variations if the answer contains numbers (for scanned problems)
       if (distractors.length < 3) {
         const numMatch = correct.match(/(-?\d+(?:\.\d+)?)/);
         if (numMatch) {
@@ -715,7 +713,6 @@
         }
       }
 
-      // 3. Pull other answers from same-subject or other worked items as fallback distractors
       if (distractors.length < 3 && Array.isArray(allPoolItems)) {
         const shuffledPool = pickRandomItems(allPoolItems, allPoolItems.length);
         for (const other of shuffledPool) {
@@ -826,7 +823,6 @@
           : `Not quite — review the right answer and breakdown below.`;
       }
 
-      // Automatically reveal the right answer and breakdown after selecting a choice
       const box = document.getElementById(`daily-detail-${idx}`);
       const toggleBtn = document.getElementById(`daily-toggle-btn-${idx}`);
       if (box && box.classList.contains('hidden')) {
@@ -1417,6 +1413,7 @@
 
     const STORAGE_USERS_KEY = 'voltedge_ree_vercel_users_v3';
     const STORAGE_SESSION_KEY = 'voltedge_ree_vercel_email_v3';
+    const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v3';
 
     const defaultSeedUsers = {};
 
@@ -1437,6 +1434,14 @@
       const activeEmail = localStorage.getItem(STORAGE_SESSION_KEY);
       if (!activeEmail) return null;
       return getUsers()[activeEmail] || null;
+    }
+
+    function restoreLastLoginEmail() {
+      const lastEmail = localStorage.getItem(STORAGE_LAST_EMAIL_KEY) || '';
+      const emailInput = document.getElementById('login-email');
+      const passInput = document.getElementById('login-pass');
+      if (emailInput) emailInput.value = lastEmail;
+      if (passInput) passInput.value = '';
     }
 
     function showAuthError(msg) {
@@ -1462,6 +1467,7 @@
       if (account.password !== password) { showAuthError('Incorrect password.'); return; }
       showAuthError('');
       localStorage.setItem(STORAGE_SESSION_KEY, email);
+      localStorage.setItem(STORAGE_LAST_EMAIL_KEY, email);
       loadUserIntoPortal(account);
     }
 
@@ -1485,6 +1491,7 @@
       users[email] = newAccount;
       saveUsers(users);
       localStorage.setItem(STORAGE_SESSION_KEY, email);
+      localStorage.setItem(STORAGE_LAST_EMAIL_KEY, email);
       loadUserIntoPortal(newAccount);
     }
 
@@ -1535,8 +1542,7 @@
     function confirmLogout() {
       closeLogoutModal();
       localStorage.removeItem(STORAGE_SESSION_KEY);
-      document.getElementById('login-email').value = '';
-      document.getElementById('login-pass').value = '';
+      restoreLastLoginEmail();
       document.getElementById('main-app-shell').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
     }
@@ -1848,6 +1854,7 @@
     if (existingSessionUser) {
       loadUserIntoPortal(existingSessionUser);
     } else {
+      restoreLastLoginEmail();
       typesetMath();
     }
   </script>
