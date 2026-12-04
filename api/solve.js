@@ -37,43 +37,51 @@ Analyze the given problem (from image or text) and return ONLY valid JSON with t
       parts.push({ text: `Solve and explain this problem:\n${textPrompt}` });
     }
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const response = await fetch(geminiUrl, {
-     const models = [
-    'gemini-3.5-flash-lite',
-    'gemini-3.1-flash-lite',
-    'gemini-3.6-flash',
-    'gemini-4-neon'
-  ];
+    const models = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+    let response;
+    let lastErrorText = '';
 
-  let response;
-  let lastErrorText = '';
+    for (const model of models) {
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      response = await fetch(geminiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts }],
+          generationConfig: { responseMimeType: 'application/json' }
+        })
+      });
 
-  for (const model of models) {
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    response = await fetch(geminiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts }],
-        generationConfig: { responseMimeType: 'application/json' }
-      })
-    });
+      if (response.ok) break;
+      lastErrorText = await response.text();
+      if (![503, 429, 404].includes(response.status)) break;
+      await new Promise(r => setTimeout(r, 800));
+    }
 
-    if (response.ok) break;
-    lastErrorText = await response.text();
-    if (![503, 429, 404].includes(response.status)) break;
-    await new Promise(r => setTimeout(r, 800));
-  }
+    if (!response || !response.ok) {
+      return res.status(response?.status || 503).json({
+        error: `Gemini API error: ${lastErrorText || 'Model temporarily busy. Please try again.'}`
+      });
+    }
 
-  if (!response || !response.ok) {
-    return res.status(response?.status || 503).json({
-      error: `Gemini API error: ${lastErrorText || 'All models temporarily busy. Please try again.'}`
-    });
-  }
-  }    const data = await response.json();
+    const data = await response.json();
     const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-    const parsed = JSON.parse(rawText);
+
+    let parsed = {};
+    try {
+      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+      parsed = JSON.parse(cleaned);
+    } catch {
+      parsed = {
+        subject: 'EE',
+        question: textPrompt || 'Scanned Problem',
+        keypoints: 'See solution breakdown below.',
+        formula: '',
+        calculator: '',
+        steps: rawText,
+        answer: 'See steps above'
+      };
+    }
 
     return res.status(200).json({
       subject: ['EE', 'ESAS', 'MATH'].includes(parsed.subject) ? parsed.subject : 'EE',
