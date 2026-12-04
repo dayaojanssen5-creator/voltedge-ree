@@ -14,15 +14,22 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Please provide an image or problem text.' });
     }
 
-    const promptInstruction = `You are an expert Philippine Registered Electrical Engineer (REE) board exam mentor helping students easily understand engineering and math problems.
-Analyze the given problem (from image or text) and return ONLY valid JSON with these exact keys:
-- "subject": strictly "EE", "ESAS", or "MATH"
-- "question": clean, accurate transcription of the problem statement
-- "keypoints": concise bullet points separated by \\n explaining how to recognize this problem type, given values, unit conversions, and board exam traps
-- "formula": governing formula(s) in clean LaTeX wrapped in $$...$$ separated by \\n
-- "calculator": exact scientific calculator steps separated by \\n, specifying mode (COMP, CMPLX, DEG, or RAD), keystrokes for Casio fx-991EX and Canon F-789SGA, and parentheses tips
-- "steps": numbered steps (1., 2., 3., ...) each on its own separate line (no commas joining steps), using clean LaTeX equations in $$...$$ for substitutions and calculations so any student can follow easily
-- "answer": clear final answer with proper engineering units`;
+    const promptInstruction = `You are an expert Philippine Registered Electrical Engineer (REE) board exam mentor helping students easily understand both calculation and conceptual/code (PEC/ESAS/EE) problems.
+Analyze ALL problems present in the given image or text and return ONLY valid JSON with this exact top-level structure:
+{
+  "problems": [
+    {
+      "subject": "EE" | "ESAS" | "MATH",
+      "question": "clean, accurate transcription of this single problem statement",
+      "keypoints": "concise bullet points separated by \\n explaining the core concept, PEC rule, given values, or common board exam traps",
+      "formula": "governing formula(s) in clean LaTeX wrapped in $$...$$ separated by \\n — OR empty string \\"\\" if the question is purely conceptual/theoretical with no formula",
+      "calculator": "exact scientific calculator steps separated by \\n (mode and keystrokes for Casio fx-991EX / Canon F-789SGA) — OR empty string \\"\\" if no calculation is needed",
+      "steps": "numbered steps (1., 2., 3., ...) each on its own separate line explaining either the step-by-step math (with $$...$$) OR the clear conceptual reasoning/PEC rule behind the correct answer",
+      "answer": "clear final answer (with engineering units if numerical, or the exact correct option/term if conceptual)"
+    }
+  ]
+}
+If there is only 1 problem, return a 1-element "problems" array. If there are multiple problems, return a separate object in "problems" for each one in order.`;
 
     const parts = [{ text: promptInstruction }];
     if (imageBase64) {
@@ -32,9 +39,9 @@ Analyze the given problem (from image or text) and return ONLY valid JSON with t
           data: imageBase64
         }
       });
-      parts.push({ text: 'Read the main problem from this photo and provide the complete student study breakdown.' });
+      parts.push({ text: 'Read every problem visible in this photo and provide the complete student study breakdown for each one.' });
     } else {
-      parts.push({ text: `Solve and explain this problem:\n${textPrompt}` });
+      parts.push({ text: `Solve and explain every problem in the text below:\n${textPrompt}` });
     }
 
     const models = [
@@ -75,28 +82,43 @@ Analyze the given problem (from image or text) and return ONLY valid JSON with t
 
     let parsed = {};
     try {
-      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\$/i, '').trim();
       parsed = JSON.parse(cleaned);
     } catch {
       parsed = {
-        subject: 'EE',
-        question: textPrompt || 'Scanned Problem',
-        keypoints: 'See solution breakdown below.',
-        formula: '',
-        calculator: '',
-        steps: rawText,
-        answer: 'See steps above'
+        problems: [
+          {
+            subject: 'EE',
+            question: textPrompt || 'Scanned Problem',
+            keypoints: 'See solution breakdown below.',
+            formula: '',
+            calculator: '',
+            steps: rawText,
+            answer: 'See steps above'
+          }
+        ]
       };
     }
 
+    const rawList = Array.isArray(parsed.problems)
+      ? parsed.problems
+      : Array.isArray(parsed)
+        ? parsed
+        : [parsed];
+
+    const normalized = rawList.map((item, idx) => ({
+      subject: ['EE', 'ESAS', 'MATH'].includes(item?.subject) ? item.subject : 'EE',
+      question: item?.question || (rawList.length === 1 ? (textPrompt || 'Scanned Problem') : `Problem ${idx + 1}`),
+      keypoints: item?.keypoints || '',
+      formula: item?.formula || '',
+      calculator: item?.calculator || '',
+      steps: item?.steps || '',
+      answer: item?.answer || 'See steps above'
+    }));
+
     return res.status(200).json({
-      subject: ['EE', 'ESAS', 'MATH'].includes(parsed.subject) ? parsed.subject : 'EE',
-      question: parsed.question || textPrompt || 'Scanned Problem',
-      keypoints: parsed.keypoints || '',
-      formula: parsed.formula || '',
-      calculator: parsed.calculator || '',
-      steps: parsed.steps || '',
-      answer: parsed.answer || 'See steps above'
+      problems: normalized,
+      ...normalized[0]
     });
   } catch (err) {
     return res.status(500).json({ error: err.message || 'Unable to process problem right now.' });
