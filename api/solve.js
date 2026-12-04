@@ -1,3 +1,51 @@
+function extractJsonObject(raw = '') {
+  const withoutFences = String(raw)
+    .replace(/^[\s\S]*?```(?:json)?\s*/i, '')
+    .replace(/\s*```[\s\S]*\$/i, '')
+    .trim();
+
+  const firstBrace = withoutFences.indexOf('{');
+  const lastBrace = withoutFences.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+    return withoutFences.slice(firstBrace, lastBrace + 1);
+  }
+  return withoutFences;
+}
+
+function escapeRawNewlinesInJsonStrings(jsonStr = '') {
+  let out = '';
+  let inString = false;
+  let escaped = false;
+
+  for (let i = 0; i < jsonStr.length; i++) {
+    const ch = jsonStr[i];
+    if (escaped) {
+      out += ch;
+      escaped = false;
+      continue;
+    }
+    if (ch === '\\') {
+      out += ch;
+      escaped = true;
+      continue;
+    }
+    if (ch === '"') {
+      inString = !inString;
+      out += ch;
+      continue;
+    }
+    if (inString && ch === '\n') {
+      out += '\\n';
+      continue;
+    }
+    if (inString && ch === '\r') {
+      continue;
+    }
+    out += ch;
+  }
+  return out;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -15,7 +63,7 @@ export default async function handler(req, res) {
     }
 
     const promptInstruction = `You are an expert Philippine Registered Electrical Engineer (REE) board exam mentor helping students easily understand both calculation and conceptual/code (PEC/ESAS/EE) problems.
-Analyze ALL problems present in the given image or text and return ONLY valid JSON with this exact top-level structure:
+Analyze ALL problems present in the given image or text and return ONLY raw JSON (no markdown fences, no extra commentary) with this exact top-level structure:
 {
   "problems": [
     {
@@ -55,13 +103,16 @@ If there is only 1 problem, return a 1-element "problems" array. If there are mu
     let lastErrorText = '';
 
     for (const model of models) {
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const geminiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){model}:generateContent?key=${encodeURIComponent(apiKey)}`;
       response = await fetch(geminiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{ parts }],
-          generationConfig: { responseMimeType: 'application/json' }
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.2
+          }
         })
       });
 
@@ -82,19 +133,27 @@ If there is only 1 problem, return a 1-element "problems" array. If there are mu
 
     let parsed = {};
     try {
-      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\$/i, '').trim();
-      parsed = JSON.parse(cleaned);
+      const candidateJson = extractJsonObject(rawText);
+      try {
+        parsed = JSON.parse(candidateJson);
+      } catch {
+        parsed = JSON.parse(escapeRawNewlinesInJsonStrings(candidateJson));
+      }
     } catch {
+      const readableFallback = rawText
+        .replace(/```(?:json)?/gi, '')
+        .replace(/^\s*\{\s*"problems"\s*:\s*\[\s*\{/i, '')
+        .trim();
       parsed = {
         problems: [
           {
             subject: 'EE',
             question: textPrompt || 'Scanned Problem',
-            keypoints: 'See solution breakdown below.',
+            keypoints: 'See explanation breakdown below.',
             formula: '',
             calculator: '',
-            steps: rawText,
-            answer: 'See steps above'
+            steps: readableFallback,
+            answer: 'See explanation above'
           }
         ]
       };
