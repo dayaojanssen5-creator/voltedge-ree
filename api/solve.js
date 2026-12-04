@@ -13,7 +13,8 @@ export default async function handler(req, res) {
     if (!imageBase64 && !textPrompt) {
       return res.status(400).json({ error: 'Please provide an image or problem text.' });
     }
-const promptInstruction = `You are an expert Philippine Registered Electrical Engineer (REE) board exam mentor helping students easily understand engineering and math problems.
+
+    const promptInstruction = `You are an expert Philippine Registered Electrical Engineer (REE) board exam mentor helping students easily understand engineering and math problems.
 Analyze the given problem (from image or text) and return ONLY valid JSON with these exact keys:
 - "subject": strictly "EE", "ESAS", or "MATH"
 - "question": clean, accurate transcription of the problem statement
@@ -22,6 +23,7 @@ Analyze the given problem (from image or text) and return ONLY valid JSON with t
 - "calculator": exact scientific calculator steps (specify DEG or RAD mode, POL/REC or Complex mode, SOLVE/matrix steps, and parentheses tips for Casio fx-991EX / Canon F-789SGA)
 - "steps": clear numbered step-by-step substitution and calculation using LaTeX ($$...$$)
 - "answer": clear final answer with proper engineering units`;
+
     const parts = [{ text: promptInstruction }];
     if (imageBase64) {
       parts.push({
@@ -64,6 +66,6 @@ Analyze the given problem (from image or text) and return ONLY valid JSON with t
       answer: parsed.answer || 'See steps above'
     });
   } catch (err) {
-    return res.status(500).json({ error: 'Unable to process problem right now.' });
+    return res.status(500).json({ error: err.message || 'Unable to process problem right now.' });
   }
 }
