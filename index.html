@@ -80,6 +80,8 @@
       justify-content: center;
       padding: 24px;
       box-sizing: border-box;
+      position: relative;
+      z-index: 10;
     }
 
     #auth-screen > div {
@@ -107,12 +109,17 @@
 
     #auth-screen button {
       cursor: pointer;
+      touch-action: manipulation;
       border-radius: 10px;
       padding: 8px 12px;
       font-weight: 700;
     }
 
-    .hidden { display: none !important; }
+    #toast {
+      pointer-events: none;
+    }
+
+    .hidden { display: none !important; pointer-events: none; }
   </style>
 </head>
 <body class="pcb-pattern">
@@ -185,7 +192,7 @@
                 <input id="reg-school" type="text" required placeholder="e.g., University / College"
                   class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
               </div>
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition">
+              <button id="reg-send-pin-btn" type="button" onclick="triggerRegisterPinSend(event)" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition">
                 Send One-Time PIN →
               </button>
             </div>
@@ -632,7 +639,14 @@
   <script>
     const SUPABASE_URL = 'https://lfiuwlvkwmydpvusvxa.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_jzE5PeuwXQhXcAJrBsEgoQ_rc3nL_cM8d7rM1E4u3g8';
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let supabaseClient = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (e) {
+      console.error('Supabase init error:', e);
+    }
 
     const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v4';
 
@@ -687,7 +701,7 @@
 
     async function persistUserProfile(profile) {
       currentUserProfile = profile;
-      if (!currentAuthUser) return;
+      if (!currentAuthUser || !supabaseClient) return;
 
       const { error } = await supabaseClient
         .from('user_profiles')
@@ -717,6 +731,8 @@
     }
 
     async function fetchOrCreateProfile(authUser, fallbackMeta = {}) {
+      if (!supabaseClient) return mapRowToProfile(null, authUser);
+
       const { data, error } = await supabaseClient
         .from('user_profiles')
         .select('*')
@@ -1546,9 +1562,46 @@
       document.getElementById('auth-tab-register').className = mode === 'register' ? 'py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition' : 'py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
     }
 
+    function triggerRegisterPinSend(event) {
+      if (event) event.preventDefault();
+      showAuthError('');
+
+      const nameInput = document.getElementById('reg-name');
+      const emailInput = document.getElementById('reg-email');
+      const passwordInput = document.getElementById('reg-password');
+      const schoolInput = document.getElementById('reg-school');
+
+      if (!nameInput.value.trim()) {
+        showAuthError('Please enter your Full Name.');
+        nameInput.focus();
+        return;
+      }
+      if (!emailInput.value.trim() || !emailInput.checkValidity()) {
+        showAuthError('Please enter a valid Email Address.');
+        emailInput.focus();
+        return;
+      }
+      if (passwordInput.value.length < 6) {
+        showAuthError('Password must be at least 6 characters.');
+        passwordInput.focus();
+        return;
+      }
+      if (!schoolInput.value.trim()) {
+        showAuthError('Please enter your School / University.');
+        schoolInput.focus();
+        return;
+      }
+
+      handleSendRegisterPin(event);
+    }
+
     async function handlePasswordLogin(event) {
       event.preventDefault();
       showAuthError('');
+      if (!supabaseClient) {
+        showAuthError('Authentication service is unavailable. Refresh and try again.');
+        return;
+      }
 
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const password = document.getElementById('login-password').value;
@@ -1575,8 +1628,12 @@
     }
 
     async function handleSendRegisterPin(event) {
-      event.preventDefault();
+      if (event) event.preventDefault();
       showAuthError('');
+      if (!supabaseClient) {
+        showAuthError('Authentication service is unavailable. Refresh and try again.');
+        return;
+      }
 
       const name = document.getElementById('reg-name').value.trim();
       const email = document.getElementById('reg-email').value.trim().toLowerCase();
@@ -1606,8 +1663,12 @@
     }
 
     async function handleVerifyRegisterPin(event) {
-      event.preventDefault();
+      if (event) event.preventDefault();
       showAuthError('');
+      if (!supabaseClient) {
+        showAuthError('Authentication service is unavailable. Refresh and try again.');
+        return;
+      }
 
       if (!pendingRegSignup) {
         showAuthError('Enter your registration details first.');
@@ -1702,7 +1763,9 @@
 
     async function confirmLogout() {
       closeLogoutModal();
-      await supabaseClient.auth.signOut();
+      if (supabaseClient) {
+        await supabaseClient.auth.signOut();
+      }
       currentAuthUser = null;
       currentUserProfile = null;
       pendingRegSignup = null;
@@ -2018,13 +2081,15 @@
       refreshPrcCountdown();
 
       try {
-        const { data: { session } } = await supabaseClient.auth.getSession();
-        if (session?.user) {
-          currentAuthUser = session.user;
-          localStorage.setItem(STORAGE_LAST_EMAIL_KEY, session.user.email.toLowerCase());
-          const profile = await fetchOrCreateProfile(session.user);
-          await loadUserIntoPortal(profile);
-          return;
+        if (supabaseClient) {
+          const { data: { session } } = await supabaseClient.auth.getSession();
+          if (session?.user) {
+            currentAuthUser = session.user;
+            localStorage.setItem(STORAGE_LAST_EMAIL_KEY, session.user.email.toLowerCase());
+            const profile = await fetchOrCreateProfile(session.user);
+            await loadUserIntoPortal(profile);
+            return;
+          }
         }
       } catch (err) {
         console.error('Session restore error:', err.message);
