@@ -141,12 +141,12 @@
           <form id="login-form" onsubmit="handleEmailLogin(event)" class="space-y-3">
             <div>
               <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Email Address</label>
-              <input id="login-email" type="email" required value="janssen@voltedge.ph"
+              <input id="login-email" type="email" required placeholder="student@email.com"
                 class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Password</label>
-              <input id="login-pass" type="password" required value="futureREE2026"
+              <input id="login-pass" type="password" required placeholder="Enter your password"
                 class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
             </div>
             <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition">
@@ -207,13 +207,13 @@
                 <span class="font-heading font-extrabold text-sm tracking-wider text-white">VOLT<span class="text-amber-400">EDGE</span></span>
                 <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30">REE</span>
               </div>
-              <p id="header-welcome" class="text-[11px] text-slate-400 truncate">Welcome back, <span class="text-slate-200 font-medium">Future Engr. Janssen</span></p>
+              <p id="header-welcome" class="text-[11px] text-slate-400 truncate">Welcome back, <span class="text-slate-200 font-medium">Future Engr.</span></p>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <div class="flex items-center gap-1 bg-[#112240] border border-[#1E3A5F] px-2.5 py-1 rounded-full">
               <span class="text-xs">⚡</span>
-              <span id="header-streak" class="text-xs font-bold text-amber-400">14d</span>
+              <span id="header-streak" class="text-xs font-bold text-amber-400">1d</span>
             </div>
             <button onclick="handleLogout()" title="Log Out" class="p-1.5 rounded-full bg-[#112240] border border-[#1E3A5F] text-slate-400 hover:text-rose-400 hover:border-rose-500/40 transition">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -298,7 +298,7 @@
             <div>
               <div class="flex items-center justify-between mb-2.5">
                 <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-slate-300">PRC Syllabus Weights</h3>
-                <span id="home-avg-badge" class="text-xs font-mono-code text-amber-400 font-bold">74.0% Weighted</span>
+                <span id="home-avg-badge" class="text-xs font-mono-code text-amber-400 font-bold">65.0% Weighted</span>
               </div>
               <div class="space-y-2.5">
                 <div class="bg-[#112240] border border-[#1E3A5F] rounded-xl p-3.5">
@@ -307,10 +307,10 @@
                       <span class="text-xs font-bold text-white">Mathematics</span>
                       <span class="ml-1.5 text-[10px] font-mono-code text-amber-400 bg-amber-400/10 px-1.5 py-0.5 rounded">25%</span>
                     </div>
-                    <span id="math-pct-label" class="text-xs font-mono-code font-bold text-slate-200">82%</span>
+                    <span id="math-pct-label" class="text-xs font-mono-code font-bold text-slate-200">65%</span>
                   </div>
                   <div class="w-full h-2 bg-[#0A192F] rounded-full overflow-hidden">
-                    <div id="math-pct-bar" class="h-full bg-amber-400 rounded-full" style="width: 82%"></div>
+                    <div id="math-pct-bar" class="h-full bg-amber-400 rounded-full" style="width: 65%"></div>
                   </div>
                 </div>
                 <div class="bg-[#112240] border border-[#1E3A5F] rounded-xl p-3.5">
@@ -319,10 +319,10 @@
                       <span class="text-xs font-bold text-white">ESAS</span>
                       <span class="ml-1.5 text-[10px] font-mono-code text-sky-400 bg-sky-400/10 px-1.5 py-0.5 rounded">30%</span>
                     </div>
-                    <span id="esas-pct-label" class="text-xs font-mono-code font-bold text-slate-200">71%</span>
+                    <span id="esas-pct-label" class="text-xs font-mono-code font-bold text-slate-200">65%</span>
                   </div>
                   <div class="w-full h-2 bg-[#0A192F] rounded-full overflow-hidden">
-                    <div id="esas-pct-bar" class="h-full bg-sky-400 rounded-full" style="width: 71%"></div>
+                    <div id="esas-pct-bar" class="h-full bg-sky-400 rounded-full" style="width: 65%"></div>
                   </div>
                 </div>
                 <div class="bg-[#112240] border border-[#1E3A5F] rounded-xl p-3.5">
@@ -331,10 +331,10 @@
                       <span class="text-xs font-bold text-white">EE Professional Subjects</span>
                       <span class="ml-1.5 text-[10px] font-mono-code text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded">45%</span>
                     </div>
-                    <span id="ee-pct-label" class="text-xs font-mono-code font-bold text-slate-200">69%</span>
+                    <span id="ee-pct-label" class="text-xs font-mono-code font-bold text-slate-200">65%</span>
                   </div>
                   <div class="w-full h-2 bg-[#0A192F] rounded-full overflow-hidden">
-                    <div id="ee-pct-bar" class="h-full bg-emerald-400 rounded-full" style="width: 69%"></div>
+                    <div id="ee-pct-bar" class="h-full bg-emerald-400 rounded-full" style="width: 65%"></div>
                   </div>
                 </div>
               </div>
@@ -518,7 +518,7 @@
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 flex items-center justify-between">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Projected REE Rating</span>
-                <div id="projected-rating" class="font-heading font-black text-3xl text-amber-400 mt-0.5">74.0%</div>
+                <div id="projected-rating" class="font-heading font-black text-3xl text-amber-400 mt-0.5">65.0%</div>
                 <span id="saved-guide-badge" class="inline-block mt-1 text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">
                   Saved Problems: 10
                 </span>
@@ -526,19 +526,19 @@
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <svg class="w-20 h-20 transform -rotate-90" viewBox="0 0 36 36">
                   <path class="text-[#0A192F]" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                  <path class="text-amber-400" stroke-dasharray="74.0, 100" stroke-width="3.5" stroke-linecap="round" stroke-currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path class="text-amber-400" stroke-dasharray="65.0, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                 </svg>
-                <span class="absolute font-mono-code text-xs font-bold text-white">PASS</span>
+                <span class="absolute font-mono-code text-xs font-bold text-white">REE</span>
               </div>
             </div>
 
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3">
               <div class="flex items-center gap-3">
-                <div id="profile-initials" class="w-11 h-11 rounded-full bg-amber-400/20 border border-amber-400 text-amber-400 font-heading font-extrabold flex items-center justify-center text-sm shrink-0">JK</div>
+                <div id="profile-initials" class="w-11 h-11 rounded-full bg-amber-400/20 border border-amber-400 text-amber-400 font-heading font-extrabold flex items-center justify-center text-sm shrink-0">EE</div>
                 <div class="min-w-0">
-                  <h4 id="profile-name" class="text-xs font-bold text-white truncate">Janssen Karl</h4>
-                  <p id="profile-email" class="text-[11px] font-mono-code text-amber-400 truncate">janssen@voltedge.ph</p>
-                  <p id="profile-school" class="text-[10px] text-slate-400 truncate">Central Colleges of the Philippines</p>
+                  <h4 id="profile-name" class="text-xs font-bold text-white truncate">Student</h4>
+                  <p id="profile-email" class="text-[11px] font-mono-code text-amber-400 truncate">student@email.com</p>
+                  <p id="profile-school" class="text-[10px] text-slate-400 truncate">University</p>
                 </div>
               </div>
 
@@ -1241,45 +1241,16 @@
       }
     ];
 
-    const STORAGE_USERS_KEY = 'voltedge_ree_vercel_users_v2';
-    const STORAGE_SESSION_KEY = 'voltedge_ree_vercel_email_v2';
+    const STORAGE_USERS_KEY = 'voltedge_ree_vercel_users_v3';
+    const STORAGE_SESSION_KEY = 'voltedge_ree_vercel_email_v3';
 
-    const defaultSeedUsers = {
-      'janssen@voltedge.ph': {
-        email: 'janssen@voltedge.ph',
-        password: 'futureREE2026',
-        name: 'Janssen Karl',
-        school: 'Central Colleges of the Philippines',
-        batch: 'April 2027 REE',
-        streak: 14,
-        lastActiveDate: getLocalDateKey(),
-        lastStreakAwardDate: '',
-        mathPct: 82,
-        esasPct: 71,
-        eePct: 69,
-        workedItems: starterWorkedItems()
-      },
-      'juan@voltedge.ph': {
-        email: 'juan@voltedge.ph',
-        password: 'ree2027pass',
-        name: 'Juan Dela Cruz',
-        school: 'Central Colleges of the Philippines',
-        batch: 'September 2027 REE',
-        streak: 9,
-        lastActiveDate: getLocalDateKey(),
-        lastStreakAwardDate: '',
-        mathPct: 76,
-        esasPct: 74,
-        eePct: 72,
-        workedItems: starterWorkedItems()
-      }
-    };
+    const defaultSeedUsers = {};
 
     function getUsers() {
       const raw = localStorage.getItem(STORAGE_USERS_KEY);
       if (!raw) {
         localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(defaultSeedUsers));
-        return JSON.parse(JSON.stringify(defaultSeedUsers));
+        return {};
       }
       return JSON.parse(raw);
     }
@@ -1381,6 +1352,8 @@
 
     function handleLogout() {
       localStorage.removeItem(STORAGE_SESSION_KEY);
+      document.getElementById('login-email').value = '';
+      document.getElementById('login-pass').value = '';
       document.getElementById('main-app-shell').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
     }
