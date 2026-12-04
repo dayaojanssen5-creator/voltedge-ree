@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VOLTEDGE REE | Auto-Solve &amp; Study Guide</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
 
   <script>
     window.MathJax = {
@@ -15,12 +15,12 @@
       svg: { fontCache: 'global' }
     };
   </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script id="MathJax-script" async src="[https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js](https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js)"></script>
+  <script src="[https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js](https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js)"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap)" rel="stylesheet">
   <style>
     :root {
       --navy-deep: #0A192F;
@@ -45,7 +45,7 @@
     .font-mono-code { font-family: 'JetBrains Mono', monospace; }
 
     .pcb-pattern {
-      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23FFB703' stroke-opacity='0.06' stroke-width='1.2'%3E%3Cpath d='M10 10h30l10 10h40M10 60h20l15-15h35l10 10h20M20 110V80l15-15V30M90 10v30l-15 15v45'/%3E%3Ccircle cx='10' cy='10' r='2.5' fill='%23FFB703' fill-opacity='0.08'/%3E%3Ccircle cx='90' cy='20' r='2.5' fill='%23FFB703' fill-opacity='0.08'/%3E%3Ccircle cx='35' cy='30' r='2.5' fill='%23FFB703' fill-opacity='0.08'/%3E%3Ccircle cx='75' cy='100' r='2.5' fill='%23FFB703' fill-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='[http://www.w3.org/2000/svg'%3E%3Cg](http://www.w3.org/2000/svg'%3E%3Cg) fill='none' stroke='%23FFB703' stroke-opacity='0.06' stroke-width='1.2'%3E%3Cpath d='M10 10h30l10 10h40M10 60h20l15-15h35l10 10h20M20 110V80l15-15V30M90 10v30l-15 15v45'/%3E%3Ccircle cx='10' cy='10' r='2.5' fill='%23FFB703' fill-opacity='0.08'/%3E%3Ccircle cx='90' cy='20' r='2.5' fill='%23FFB703' fill-opacity='0.08'/%3E%3Ccircle cx='35' cy='30' r='2.5' fill='%23FFB703' fill-opacity='0.08'/%3E%3Ccircle cx='75' cy='100' r='2.5' fill='%23FFB703' fill-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     .web-scroll::-webkit-scrollbar { width: 6px; }
@@ -233,10 +233,28 @@
                 <button onclick="openScannerDirectly()" class="bg-slate-950 text-amber-400 hover:bg-slate-900 font-bold text-xs py-2.5 px-3 rounded-xl shadow transition flex items-center justify-center gap-1.5">
                   <span>📷 Scan Problem</span>
                 </button>
-                <button onclick="switchTab('guide'); setGuideSubView('solutions');" class="bg-white/90 text-slate-950 hover:bg-white font-bold text-xs py-2.5 px-3 rounded-xl shadow transition">
-                  Worked Guides →
+                <button onclick="switchTab('guide'); setGuideSubView('daily');" class="bg-white/90 text-slate-950 hover:bg-white font-bold text-xs py-2.5 px-3 rounded-xl shadow transition">
+                  🎯 Daily 10 Quiz →
                 </button>
               </div>
+            </div>
+
+            <!-- DAILY 10 RANDOM QUESTIONS FROM WORKED GUIDES PREVIEW -->
+            <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">DAILY REVIEW DRILL</span>
+                  <h3 class="font-heading font-bold text-sm text-white">Today's 10 Questions from Worked Guides</h3>
+                </div>
+                <span id="home-daily-progress" class="text-[11px] font-mono-code font-bold px-2.5 py-1 rounded-lg bg-[#0A192F] border border-[#1E3A5F] text-emerald-400">0 / 10</span>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Every day, 10 random problems are pulled from your saved Worked Guides so you retain formulas, PEC rules, and calculator tricks.
+              </p>
+              <button onclick="switchTab('guide'); setGuideSubView('daily');"
+                class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition">
+                Start Today's 10 Questions →
+              </button>
             </div>
 
             <div>
@@ -285,25 +303,28 @@
             </div>
           </section>
 
-          <!-- TAB 2: SCAN & AUTO-SOLVE -->
+          <!-- TAB 2: SCAN, DAILY 10 & WORKED GUIDES -->
           <section id="tab-guide" class="space-y-3.5 animate-view">
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-3.5 flex items-center justify-between gap-3">
               <div>
                 <h2 class="font-heading font-extrabold text-base text-white">Auto-Solve &amp; Study Guide</h2>
-                <p class="text-xs text-slate-400">Scan or paste calculation or conceptual problems — 1 or multiple at once</p>
+                <p class="text-xs text-slate-400">Scan problems, drill 10 daily questions &amp; review Worked Guides</p>
               </div>
               <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-1.5 text-center shrink-0">
-                <div id="guide-count-label" class="font-mono-code text-sm font-bold text-amber-400">3</div>
+                <div id="guide-count-label" class="font-mono-code text-sm font-bold text-amber-400">10</div>
                 <div class="text-[10px] text-slate-400">Saved</div>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-1.5 bg-[#112240] p-1 rounded-xl border border-[#1E3A5F]">
-              <button type="button" id="guide-btn-scan" onclick="setGuideSubView('scan')" class="py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition flex items-center justify-center gap-1.5">
-                <span>📷 Scan &amp; Auto-Solve</span>
+            <div class="grid grid-cols-3 gap-1.5 bg-[#112240] p-1 rounded-xl border border-[#1E3A5F]">
+              <button type="button" id="guide-btn-scan" onclick="setGuideSubView('scan')" class="py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition flex items-center justify-center gap-1">
+                <span>📷 Scan</span>
+              </button>
+              <button type="button" id="guide-btn-daily" onclick="setGuideSubView('daily')" class="py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-1">
+                <span>🎯 Daily 10</span>
               </button>
               <button type="button" id="guide-btn-solutions" onclick="setGuideSubView('solutions')" class="py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
-                Worked Guides (<span id="tab-count-badge">3</span>)
+                Guides (<span id="tab-count-badge">10</span>)
               </button>
             </div>
 
@@ -383,7 +404,33 @@
               </div>
             </div>
 
-            <!-- SUB-VIEW B: WORKED GUIDES LIST -->
+            <!-- SUB-VIEW B: DAILY 10 RANDOM QUESTIONS FROM WORKED GUIDES -->
+            <div id="guide-daily-panel" class="hidden space-y-3">
+              <div class="bg-[#112240] border border-amber-400/30 rounded-2xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <span id="daily-date-label" class="text-[10px] font-mono-code font-bold uppercase text-amber-400">TODAY'S DECK</span>
+                    <h3 class="font-heading font-extrabold text-sm text-white">10 Random Questions from Worked Guides</h3>
+                  </div>
+                  <button type="button" onclick="reshuffleDailyQuestions()"
+                    class="px-3 py-1.5 rounded-lg bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-amber-300 font-bold text-[11px] transition">
+                    🔀 New Random 10
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-slate-300">Daily Review Progress</span>
+                  <span id="daily-reviewed-count" class="font-mono-code font-bold text-emerald-400">0 / 10 Reviewed</span>
+                </div>
+                <div class="w-full h-2 bg-[#0A192F] rounded-full overflow-hidden">
+                  <div id="daily-progress-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div id="daily-questions-list" class="space-y-3"></div>
+            </div>
+
+            <!-- SUB-VIEW C: WORKED GUIDES LIST -->
             <div id="guide-solutions-panel" class="hidden space-y-3">
               <div class="flex gap-1.5 overflow-x-auto pb-1">
                 <button onclick="setGuideFilter('ALL')" class="guide-filter-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950 shrink-0">All</button>
@@ -435,13 +482,13 @@
                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Projected REE Rating</span>
                 <div id="projected-rating" class="font-heading font-black text-3xl text-amber-400 mt-0.5">74.0%</div>
                 <span id="saved-guide-badge" class="inline-block mt-1 text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">
-                  Saved Problems: 3
+                  Saved Problems: 10
                 </span>
               </div>
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <svg class="w-20 h-20 transform -rotate-90" viewBox="0 0 36 36">
                   <path class="text-[#0A192F]" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                  <path class="text-amber-400" stroke-dasharray="74.0, 100" stroke-width="3.5" stroke-linecap="round" stroke-currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path class="text-amber-400" stroke-dasharray="74.0, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                 </svg>
                 <span class="absolute font-mono-code text-xs font-bold text-white">PASS</span>
               </div>
@@ -480,7 +527,7 @@
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
             </svg>
-            <span class="text-[10px] font-semibold">Scan &amp; Solve</span>
+            <span class="text-[10px] font-semibold">Scan &amp; Daily</span>
           </button>
 
           <button onclick="switchTab('vault')" data-tab="vault" class="nav-btn flex flex-col items-center justify-center py-1 text-slate-400 hover:text-amber-300 transition">
@@ -523,7 +570,6 @@
       return Math.floor((currUtc - prevUtc) / 86400000);
     }
 
-    // Resets streak to 0 whenever 1 or more days pass without logging in
     function syncUserStreakOnLogin(user) {
       if (!user) return user;
       const todayKey = getLocalDateKey();
@@ -561,6 +607,182 @@
       return stored;
     }
 
+    function pickRandomItems(arr, count = 10) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, Math.min(count, copy.length));
+    }
+
+    function ensureDailyChallengeForToday(user, forceReshuffle = false) {
+      if (!user) return user;
+      const todayKey = getLocalDateKey();
+      const users = getUsers();
+      const stored = users[user.email] || user;
+      const pool = stored.workedItems && stored.workedItems.length ? stored.workedItems : starterWorkedItems();
+
+      if (!stored.workedItems || !stored.workedItems.length) {
+        stored.workedItems = pool;
+      }
+
+      const existingIds = new Set(pool.map(i => i.id));
+      const validSavedIds = Array.isArray(stored.dailyQuestionIds)
+        ? stored.dailyQuestionIds.filter(id => existingIds.has(id))
+        : [];
+
+      if (
+        forceReshuffle ||
+        stored.dailyDate !== todayKey ||
+        validSavedIds.length < Math.min(10, pool.length)
+      ) {
+        const picked = pickRandomItems(pool, 10);
+        stored.dailyDate = todayKey;
+        stored.dailyQuestionIds = picked.map(i => i.id);
+        stored.dailyReviewedIds = [];
+        users[stored.email] = stored;
+        saveUsers(users);
+      }
+
+      return stored;
+    }
+
+    function reshuffleDailyQuestions() {
+      const activeUser = getActiveUser();
+      if (!activeUser) return;
+      const updated = ensureDailyChallengeForToday(activeUser, true);
+      renderDailyQuestions(updated);
+      showToast('Picked 10 new random questions from Worked Guides!');
+    }
+
+    function toggleDailyAnswer(itemId, idx) {
+      const box = document.getElementById(`daily-detail-${idx}`);
+      const btn = document.getElementById(`daily-toggle-btn-${idx}`);
+      if (!box || !btn) return;
+
+      const isHidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden', !isHidden);
+      btn.textContent = isHidden ? 'Hide Answer & Breakdown ▲' : 'Show Answer & Breakdown ▼';
+
+      if (isHidden) {
+        typesetMath(box);
+        markDailyQuestionReviewed(itemId);
+      }
+    }
+
+    function markDailyQuestionReviewed(itemId) {
+      const activeUser = getActiveUser();
+      if (!activeUser) return;
+      const users = getUsers();
+      const stored = ensureDailyChallengeForToday(users[activeUser.email] || activeUser, false);
+      const reviewed = new Set(stored.dailyReviewedIds || []);
+
+      if (!reviewed.has(itemId)) {
+        reviewed.add(itemId);
+        stored.dailyReviewedIds = Array.from(reviewed);
+        stored.lastActiveDate = getLocalDateKey();
+
+        const targetCount = (stored.dailyQuestionIds || []).length;
+        if (targetCount > 0 && reviewed.size === targetCount && stored.lastStreakAwardDate !== getLocalDateKey()) {
+          stored.streak = (stored.streak || 0) + 1;
+          stored.lastStreakAwardDate = getLocalDateKey();
+          document.getElementById('header-streak').textContent = `${stored.streak}d`;
+          showToast(`Daily 10 Complete! Streak is now ${stored.streak}d ⚡`);
+        }
+
+        users[stored.email] = stored;
+        saveUsers(users);
+        updateDailyProgressUI(stored);
+      }
+    }
+
+    function updateDailyProgressUI(user) {
+      const total = (user.dailyQuestionIds || []).length;
+      const done = (user.dailyReviewedIds || []).filter(id => (user.dailyQuestionIds || []).includes(id)).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const countEl = document.getElementById('daily-reviewed-count');
+      const barEl = document.getElementById('daily-progress-bar');
+      const homeEl = document.getElementById('home-daily-progress');
+
+      if (countEl) countEl.textContent = `${done} / ${total} Reviewed`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (homeEl) homeEl.textContent = `${done} / ${total}`;
+    }
+
+    function renderDailyQuestions(user) {
+      user = ensureDailyChallengeForToday(user, false);
+      const poolMap = new Map((user.workedItems || []).map(item => [item.id, item]));
+      const dailyItems = (user.dailyQuestionIds || [])
+        .map(id => poolMap.get(id))
+        .filter(Boolean);
+
+      document.getElementById('daily-date-label').textContent = `TODAY'S DECK • ${user.dailyDate}`;
+      updateDailyProgressUI(user);
+
+      const list = document.getElementById('daily-questions-list');
+      list.innerHTML = '';
+
+      const reviewedSet = new Set(user.dailyReviewedIds || []);
+
+      dailyItems.forEach((item, idx) => {
+        const badgeColor = item.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
+                           item.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
+                           'text-amber-400 bg-amber-400/15';
+        const isDone = reviewedSet.has(item.id);
+
+        const card = document.createElement('div');
+        card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-amber-400 text-slate-950">Q${idx + 1}</span>
+              <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${item.subject}</span>
+            </div>
+            <span class="text-[10px] font-mono-code font-bold ${isDone ? 'text-emerald-400' : 'text-slate-400'}">
+              ${isDone ? '✓ Reviewed' : 'From Worked Guides'}
+            </span>
+          </div>
+
+          <p class="text-xs text-white font-semibold leading-relaxed">${item.question}</p>
+
+          <button type="button" id="daily-toggle-btn-${idx}" onclick="toggleDailyAnswer('${item.id}', ${idx})"
+            class="w-full py-2 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-amber-300 font-bold text-xs transition">
+            Show Answer &amp; Breakdown ▼
+          </button>
+
+          <div id="daily-detail-${idx}" class="hidden space-y-2.5 pt-2 border-t border-[#1E3A5F]">
+            <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 text-xs font-mono-code font-bold text-emerald-300">
+              Ans: ${item.answer}
+            </div>
+            ${isApplicableField(item.keypoints) ? `
+            <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
+              <div class="text-[10px] font-bold uppercase text-sky-400">Keypoints</div>
+              <div class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.keypoints)}</div>
+            </div>` : ''}
+            ${isApplicableField(item.formula) ? `
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold uppercase text-amber-400">Formula</div>
+              <div class="math-sheet-box text-xs">${formatSolutionText(item.formula)}</div>
+            </div>` : ''}
+            ${isApplicableField(item.calculator) ? `
+            <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 space-y-1">
+              <div class="text-[10px] font-bold uppercase text-purple-300">Calculator Input</div>
+              <div class="text-[11px] font-mono-code text-slate-300 leading-relaxed">${formatSolutionText(item.calculator)}</div>
+            </div>` : ''}
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold uppercase text-emerald-400">${(isApplicableField(item.formula) || isApplicableField(item.calculator)) ? 'How to Solve' : 'Explanation'}</div>
+              <div class="math-sheet-box text-xs">${formatSolutionText(item.steps)}</div>
+            </div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      typesetMath(list);
+    }
+
     function autoSaveDraftsToWorkedGuides(drafts) {
       if (!Array.isArray(drafts) || !drafts.length) return 0;
       const activeUser = getActiveUser();
@@ -590,6 +812,7 @@
         users[storedUser.email] = storedUser;
         saveUsers(users);
         renderWorkedSolutions(storedUser);
+        renderDailyQuestions(storedUser);
       }
 
       return newUniqueItems.length;
@@ -889,6 +1112,36 @@
         answer: 'P_T = 24.7 kW, pf ≈ 0.757 lagging'
       },
       {
+        id: 'w_ee_2',
+        subject: 'EE',
+        question: 'In a balanced three-phase wye-connected source with positive (abc) phase sequence, what is the phase relationship between line-to-line voltage V_ab and line-to-neutral voltage V_an?',
+        keypoints: '• Positive (abc) sequence: V_an = V_p∠0°, V_bn = V_p∠-120°, V_cn = V_p∠120°.\n• Line-to-line voltage V_ab = V_an - V_bn = √3 V_p∠30°.\n• In positive sequence wye systems, line voltages lead phase voltages by 30°.',
+        formula: '$$V_{ab} = V_{an} - V_{bn} = \\sqrt{3}V_p\\angle 30^\\circ$$',
+        calculator: 'CMPLX Mode: Enter 1∠0 - 1∠-120 = 1.732∠30° (leads by 30°).',
+        steps: '1. Set V_an = V_p∠0° and V_bn = V_p∠-120° for positive (abc) sequence.\n2. Compute V_ab = V_an - V_bn = √3 V_p∠30°.\n3. Compare angles: +30° minus 0° = +30°, so V_ab leads V_an by 30°.',
+        answer: 'V_ab leads V_an by 30°'
+      },
+      {
+        id: 'w_ee_3',
+        subject: 'EE',
+        question: 'A 4-pole, 60 Hz three-phase induction motor runs at 1,746 rpm at full load. Determine its synchronous speed N_s and percent slip.',
+        keypoints: '• Synchronous speed depends only on supply frequency f and number of poles P.\n• Slip s = (N_s - N_r) / N_s.',
+        formula: '$$N_s = \\frac{120f}{P}, \\quad \\%s = \\frac{N_s - N_r}{N_s} \\times 100\\%$$',
+        calculator: '1. (120 × 60) ÷ 4 = 1800\n2. ((1800 - 1746) ÷ 1800) × 100 = 3%',
+        steps: '1. Calculate synchronous speed:\n$$N_s = \\frac{120(60)}{4} = 1800\\text{ rpm}$$\n2. Calculate percent slip:\n$$\\%s = \\frac{1800 - 1746}{1800} \\times 100\\% = 3.0\\%$$',
+        answer: 'N_s = 1800 rpm, slip = 3%'
+      },
+      {
+        id: 'w_ee_4',
+        subject: 'EE',
+        question: 'A balanced three-phase load is first connected in wye and then reconnected in delta across the same balanced three-phase source. How does the total active power in delta compare to wye?',
+        keypoints: '• Reconnecting identical impedances from wye to delta triples the phase voltage across each branch (√3 times) or cuts per-phase impedance by 3.\n• Total three-phase power in delta is 3 times the power in wye.',
+        formula: '$$P_\\Delta = 3 P_Y$$',
+        calculator: '',
+        steps: '1. In wye, each impedance sees line-to-neutral voltage V_L / √3.\n2. In delta, each impedance sees full line-to-line voltage V_L.\n3. Since power varies with V², P_Δ = (√3)² P_Y = 3 P_Y.',
+        answer: 'Delta power is 3 times wye power'
+      },
+      {
         id: 'w_esas_1',
         subject: 'ESAS',
         question: 'Under PEC recommendations, what is the maximum recommended voltage drop on a branch circuit vs. feeder + branch circuit combined?',
@@ -899,6 +1152,26 @@
         answer: '3% branch max; 5% combined max'
       },
       {
+        id: 'w_esas_2',
+        subject: 'ESAS',
+        question: 'Under PEC rules for a single continuous motor branch circuit, what minimum ampacity multiplier is applied to the motor Full-Load Current (FLC)?',
+        keypoints: '• PEC requires branch-circuit conductors supplying a single continuous-duty motor to have an ampacity of at least 125% of the motor FLC.\n• Always use PEC Table FLC values, not nameplate current.',
+        formula: '$$I_{\\text{conductor}} \\ge 1.25 \\times I_{\\text{FLC}}$$',
+        calculator: 'Multiply PEC Table FLC by 1.25.',
+        steps: '1. Identify the motor Full-Load Current (FLC) from the applicable PEC table.\n2. Multiply FLC by 125% (1.25) to determine minimum conductor ampacity.',
+        answer: '125% of motor FLC'
+      },
+      {
+        id: 'w_esas_3',
+        subject: 'ESAS',
+        question: 'What is the main protective function of a Buchholz relay installed on an oil-immersed power transformer?',
+        keypoints: '• Gas-actuated protection relay mounted in the pipe between the main transformer tank and the conservator tank.\n• Detects slow gas accumulation from incipient internal faults (alarm) and sudden oil surge from severe internal faults (trip).',
+        formula: '',
+        calculator: '',
+        steps: '1. Internal arcing or overheating decomposes transformer insulating oil into gases.\n2. Slow gas buildup tilts the upper float to trigger an alarm; a violent oil surge trips the breaker.',
+        answer: 'Detects internal faults via gas accumulation and oil surge'
+      },
+      {
         id: 'w_math_1',
         subject: 'MATH',
         question: 'Find the Laplace Transform of f(t) = 5e^(-3t) for s > -3.',
@@ -907,11 +1180,31 @@
         calculator: 'Symbolic transform: Match a = 3 from e^(-3t) and multiply numerator by 5.',
         steps: '1. Factor out the constant 5 from the Laplace transform:\n$$\\mathcal{L}\\{5e^{-3t}\\} = 5\\mathcal{L}\\{e^{-3t}\\}$$\n2. Substitute a = 3 into the standard exponential transform:\n$$\\mathcal{L}\\{5e^{-3t}\\} = 5 \\cdot \\frac{1}{s + 3} = \\frac{5}{s + 3}$$',
         answer: '5 / (s + 3)'
+      },
+      {
+        id: 'w_math_2',
+        subject: 'MATH',
+        question: 'Convert the rectangular complex impedance Z = 6 + j8 Ω into polar form r∠θ.',
+        keypoints: '• Magnitude r = √(x² + y²) = √(6² + 8²) = 10 Ω.\n• Angle θ = arctan(y / x) = arctan(8 / 6) = 53.13°.',
+        formula: '$$r = \\sqrt{x^2 + y^2}, \\quad \\theta = \\arctan\\left(\\frac{y}{x}\\right)$$',
+        calculator: 'DEG Mode: Press SHIFT + (+) for Pol(6, 8) = r = 10, θ = 53.13°.',
+        steps: '1. Compute magnitude:\n$$r = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = 10\\,\\Omega$$\n2. Compute phase angle:\n$$\\theta = \\arctan\\left(\\frac{8}{6}\\right) = 53.13^\\circ$$',
+        answer: '10∠53.13° Ω'
+      },
+      {
+        id: 'w_math_3',
+        subject: 'MATH',
+        question: 'Evaluate the definite integral ∫₀^(π/2) cos(x) dx.',
+        keypoints: '• Antiderivative of cos(x) is sin(x).\n• Always use RAD mode on a scientific calculator for calculus with trig functions.',
+        formula: '$$\\int_a^b \\cos(x)\\,dx = \\sin(b) - \\sin(a)$$',
+        calculator: 'RAD Mode: Press ∫dx key, enter cos(X) from 0 to π÷2 = 1.',
+        steps: '1. Integrate cos(x) to get sin(x).\n2. Evaluate at limits:\n$$\\sin\\left(\\frac{\\pi}{2}\\right) - \\sin(0) = 1 - 0 = 1$$',
+        answer: '1'
       }
     ];
 
-    const STORAGE_USERS_KEY = 'voltedge_ree_vercel_users_v1';
-    const STORAGE_SESSION_KEY = 'voltedge_ree_vercel_email_v1';
+    const STORAGE_USERS_KEY = 'voltedge_ree_vercel_users_v2';
+    const STORAGE_SESSION_KEY = 'voltedge_ree_vercel_email_v2';
 
     const defaultSeedUsers = {
       'janssen@voltedge.ph': {
@@ -922,6 +1215,7 @@
         batch: 'April 2027 REE',
         streak: 14,
         lastActiveDate: getLocalDateKey(),
+        lastStreakAwardDate: '',
         mathPct: 82,
         esasPct: 71,
         eePct: 69,
@@ -935,6 +1229,7 @@
         batch: 'September 2027 REE',
         streak: 9,
         lastActiveDate: getLocalDateKey(),
+        lastStreakAwardDate: '',
         mathPct: 76,
         esasPct: 74,
         eePct: 72,
@@ -1022,6 +1317,7 @@
       const newAccount = {
         email, password, name, school, batch,
         streak: 1, lastActiveDate: getLocalDateKey(),
+        lastStreakAwardDate: '',
         mathPct: 65, esasPct: 65, eePct: 65,
         workedItems: starterWorkedItems()
       };
@@ -1034,6 +1330,8 @@
 
     function loadUserIntoPortal(user) {
       user = syncUserStreakOnLogin(user);
+      user = ensureDailyChallengeForToday(user, false);
+
       const firstName = user.name.split(' ')[0];
       const initials = user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
 
@@ -1056,6 +1354,7 @@
       document.getElementById('ee-pct-bar').style.width = `${user.eePct}%`;
 
       renderWorkedSolutions(user);
+      renderDailyQuestions(user);
       refreshPrcCountdown();
 
       document.getElementById('auth-screen').classList.add('hidden');
@@ -1097,21 +1396,30 @@
     function setGuideSubView(view) {
       const solPanel = document.getElementById('guide-solutions-panel');
       const scanPanel = document.getElementById('guide-scan-panel');
+      const dailyPanel = document.getElementById('guide-daily-panel');
+
       const btnSol = document.getElementById('guide-btn-solutions');
       const btnScan = document.getElementById('guide-btn-scan');
+      const btnDaily = document.getElementById('guide-btn-daily');
 
-      if (view === 'solutions') {
-        solPanel.classList.remove('hidden');
-        scanPanel.classList.add('hidden');
-        btnSol.className = 'py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition';
-        btnScan.className = 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
-        typesetMath(solPanel);
-      } else {
-        scanPanel.classList.remove('hidden');
-        solPanel.classList.add('hidden');
-        btnScan.className = 'py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition';
-        btnSol.className = 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
-      }
+      solPanel.classList.toggle('hidden', view !== 'solutions');
+      scanPanel.classList.toggle('hidden', view !== 'scan');
+      dailyPanel.classList.toggle('hidden', view !== 'daily');
+
+      btnScan.className = view === 'scan'
+        ? 'py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition flex items-center justify-center gap-1'
+        : 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-1';
+
+      btnDaily.className = view === 'daily'
+        ? 'py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition flex items-center justify-center gap-1'
+        : 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-1';
+
+      btnSol.className = view === 'solutions'
+        ? 'py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition'
+        : 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+
+      if (view === 'solutions') typesetMath(solPanel);
+      if (view === 'daily') typesetMath(dailyPanel);
     }
 
     function setGuideFilter(cat) {
