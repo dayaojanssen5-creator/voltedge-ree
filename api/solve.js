@@ -103,10 +103,13 @@ If there is only 1 problem, return a 1-element "problems" array. If there are mu
     let lastErrorText = '';
 
     for (const model of models) {
-      const geminiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      response = await fetch(geminiUrl, {
+      const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent';
+      response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
         body: JSON.stringify({
           contents: [{ parts }],
           generationConfig: {
