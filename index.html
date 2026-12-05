@@ -555,8 +555,8 @@
 
                 <div>
                   <label class="block text-[11px] text-slate-300 mb-1">Question(s) (Scanned from photo or typed — calculation or conceptual)</label>
-<textarea id="new-item-prompt" rows="6" placeholder="Snap a photo above or paste one or multiple REE / ESAS / Math questions here..."
-  class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3.5 py-2.5 sm:text-sm leading-relaxed text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
+                  <textarea id="new-item-prompt" rows="6" placeholder="Snap a photo above or paste one or multiple REE / ESAS / Math questions here..."
+                    class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3.5 py-2.5 sm:text-sm leading-relaxed text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
                 </div>
 
                 <div id="auto-result-wrapper" class="hidden space-y-3 pt-2 border-t border-[#1E3A5F]">
@@ -806,6 +806,7 @@
       });
     }
     const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v4';
+    const SCANNED_IMAGE_HASHES_KEY = 'voltedge_ree_scanned_image_hashes_v1';
 
     let lastSolvedDrafts = [];
     let currentBatchSavedIds = new Set();
@@ -813,6 +814,46 @@
     let currentUserProfile = null;
     let currentAuthUser = null;
     let pendingRegSignup = null;
+
+    function getScannedImageHashes() {
+      try {
+        const raw = localStorage.getItem(SCANNED_IMAGE_HASHES_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function recordScannedImageHash(hash) {
+      if (!hash) return;
+      const hashes = getScannedImageHashes();
+      hashes.add(hash);
+      try {
+        localStorage.setItem(SCANNED_IMAGE_HASHES_KEY, JSON.stringify(Array.from(hashes).slice(-100)));
+      } catch (e) {}
+    }
+
+    async function computeFileSha256(file) {
+      const buffer = await file.arrayBuffer();
+      const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function normalizeQuestionText(text = '') {
+      return String(text || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    }
+
+    function hasAnyNewQuestion(problems, existingItems = []) {
+      const existingQuestions = new Set(
+        existingItems.map(item => normalizeQuestionText(item.question)).filter(Boolean)
+      );
+      return problems.some(p => {
+        const q = normalizeQuestionText(p.question);
+        return q && !existingQuestions.has(q);
+      });
+    }
 
     async function handleForgotPassword() {
       showAuthError('');
@@ -1329,16 +1370,16 @@
       const storedUser = await touchActiveDay(activeUser);
       const existingItems = storedUser.workedItems || [];
 
-      const existingKeys = new Set(
-        existingItems.map(item => `${String(item.subject || '').trim()}::${String(item.question || '').trim().toLowerCase()}`)
+      const existingQuestions = new Set(
+        existingItems.map(item => normalizeQuestionText(item.question)).filter(Boolean)
       );
 
       const newUniqueItems = [];
       drafts.forEach(draft => {
         if (currentBatchSavedIds.has(draft.id)) return;
-        const dedupeKey = `${String(draft.subject || '').trim()}::${String(draft.question || '').trim().toLowerCase()}`;
-        if (!existingKeys.has(dedupeKey)) {
-          existingKeys.add(dedupeKey);
+        const normalizedQ = normalizeQuestionText(draft.question);
+        if (normalizedQ && !existingQuestions.has(normalizedQ)) {
+          existingQuestions.add(normalizedQ);
           currentBatchSavedIds.add(draft.id);
           newUniqueItems.push(draft);
         }
@@ -1469,11 +1510,29 @@
       previewImg.src = URL.createObjectURL(file);
       previewImg.classList.remove('hidden');
       placeholderNote.classList.add('hidden');
-      statusText.textContent = 'Compressing photo & scanning problems...';
-      pctText.textContent = '40%';
-      bar.style.width = '40%';
+      statusText.textContent = 'Checking photo...';
+      pctText.textContent = '20%';
+      bar.style.width = '20%';
 
       try {
+        const imageHash = await computeFileSha256(file);
+        const seenHashes = getScannedImageHashes();
+        const activeUser = getActiveUser();
+        const existingItems = activeUser?.workedItems || [];
+
+        if (seenHashes.has(imageHash)) {
+          statusText.textContent = 'Same photo already scanned — no new questions to save.';
+          pctText.textContent = '100%';
+          bar.style.width = '100%';
+          showToast('Duplicate photo detected — skipped saving.');
+          event.target.value = '';
+          return;
+        }
+
+        statusText.textContent = 'Compressing photo & scanning problems...';
+        pctText.textContent = '40%';
+        bar.style.width = '40%';
+
         const { base64: imageBase64, mimeType } = await fileToBase64(file);
         statusText.textContent = 'Solving all detected problems...';
         pctText.textContent = '70%';
@@ -1492,11 +1551,21 @@
           .map((p, idx) => (problems.length > 1 ? `${idx + 1}. ${p.question}` : p.question))
           .join('\n\n');
 
-        await renderAutoResultCards(problems);
-        statusText.textContent = `Solved & saved ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'}!`;
+        recordScannedImageHash(imageHash);
+
+        const hasNew = hasAnyNewQuestion(problems, existingItems);
+        const savedCount = await renderAutoResultCards(problems);
+
+        if (hasNew && savedCount > 0) {
+          statusText.textContent = `Solved & saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}!`;
+          showToast(`Saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}!`);
+        } else {
+          statusText.textContent = 'Questions already in Worked Guides — skipped saving.';
+          showToast('No new questions — skipped saving.');
+        }
+
         pctText.textContent = '100%';
         bar.style.width = '100%';
-        showToast(`Solved & auto-saved ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'}!`);
       } catch (err) {
         statusText.textContent = err.message || 'Could not reach /api/solve';
         pctText.textContent = '0%';
@@ -1537,8 +1606,12 @@
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
         const problems = Array.isArray(data.problems) && data.problems.length ? data.problems : [data];
-        await renderAutoResultCards(problems);
-        showToast(`Solved & auto-saved ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'}!`);
+        const savedCount = await renderAutoResultCards(problems);
+        if (savedCount > 0) {
+          showToast(`Solved & saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}!`);
+        } else {
+          showToast('Already in Worked Guides — skipped saving.');
+        }
       } catch (err) {
         showToast(err.message || 'Connect /api/solve on Vercel to auto-solve');
       }
@@ -1563,7 +1636,9 @@
       const saveAllBtn = document.getElementById('save-all-btn');
       const container = document.getElementById('auto-results-container');
 
-      summary.textContent = `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved • Auto-Saved`;
+      summary.textContent = autoSavedCount > 0
+        ? `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved • ${autoSavedCount} New Saved`
+        : `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved • Already Saved`;
       saveAllBtn.classList.add('hidden');
       container.innerHTML = '';
 
@@ -1625,7 +1700,7 @@
 
           <button type="button" onclick="switchTab('guide'); setGuideSubView('solutions');"
             class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-heading font-extrabold text-xs uppercase transition">
-            ${autoSavedCount > 0 ? 'Auto-Saved • View in Worked Guides →' : 'Saved in Worked Guides • View →'}
+            ${autoSavedCount > 0 ? 'Auto-Saved • View in Worked Guides →' : 'Already in Worked Guides • View →'}
           </button>
         `;
         container.appendChild(card);
@@ -1634,6 +1709,7 @@
       const wrapper = document.getElementById('auto-result-wrapper');
       wrapper.classList.remove('hidden');
       typesetMath(wrapper);
+      return autoSavedCount;
     }
 
     const starterWorkedItems = () => [
