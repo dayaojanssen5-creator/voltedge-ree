@@ -18,8 +18,7 @@
     };
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -196,41 +195,41 @@
           <form id="login-form" onsubmit="handlePasswordLogin(event)" class="space-y-3">
             <div>
               <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Email Address</label>
-              <input id="login-email" type="email" required placeholder="Email"
+              <input id="login-email" type="email" autocomplete="email" required placeholder="Email"
                 class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Password</label>
-              <input id="login-password" type="password" required placeholder="Enter your password"
+              <input id="login-password" type="password" autocomplete="current-password" required placeholder="Enter your password"
                 class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
               <div class="flex justify-end -mt-1.5 mb-1">
-                <button type="button" onclick="handleForgotPassword()"
+                <button type="button" onclick="openResetPasswordModal()"
                   class="text-[11px] font-semibold text-amber-400 hover:text-amber-300 transition !p-0">
                   Forgot password?
                 </button>
               </div>
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition">
+            <button id="login-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition disabled:opacity-60">
               Sign In →
             </button>
           </form>
 
           <!-- REGISTER WITH ONE-TIME EMAIL PIN + PASSWORD -->
-          <form id="register-form" onsubmit="handleSendRegisterPin(event)" class="space-y-2.5 hidden">
+          <form id="register-form" onsubmit="handleRegisterFormSubmit(event)" class="space-y-2.5 hidden">
             <div id="reg-details-step" class="space-y-2.5">
               <div>
                 <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Full Name</label>
-                <input id="reg-name" type="text" required placeholder="e.g., Juan Dela Cruz"
+                <input id="reg-name" type="text" autocomplete="name" required placeholder="e.g., Juan Dela Cruz"
                   class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
               </div>
               <div>
                 <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Email Address</label>
-                <input id="reg-email" type="email" required placeholder="Email"
+                <input id="reg-email" type="email" autocomplete="email" required placeholder="Email"
                   class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
               </div>
               <div>
                 <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Create Password (at least 6 characters)</label>
-                <input id="reg-password" type="password" minlength="6" required placeholder="Create a password"
+                <input id="reg-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Create a password"
                   class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
               </div>
               <div>
@@ -242,10 +241,10 @@
               </div>
               <div>
                 <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">School / University</label>
-                <input id="reg-school" type="text" required placeholder="e.g., University / College"
+                <input id="reg-school" type="text" autocomplete="organization" required placeholder="e.g., University / College"
                   class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
               </div>
-              <button id="reg-send-pin-btn" type="button" onclick="triggerRegisterPinSend(event)" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition">
+              <button id="reg-send-pin-btn" type="button" onclick="triggerRegisterPinSend(event)" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition disabled:opacity-60">
                 Send One-Time PIN →
               </button>
             </div>
@@ -254,16 +253,23 @@
               <p class="text-[11px] text-slate-300">One-time PIN sent to <span id="reg-otp-target" class="font-mono-code text-amber-400"></span></p>
               <div>
                 <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">One-Time PIN</label>
-                <input id="reg-otp-code" type="text" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8" required placeholder="123456"
+                <input id="reg-otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" maxlength="8" placeholder="123456"
                   class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs font-mono-code tracking-widest text-white" />
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400">
+                <span id="reg-resend-status">Didn't get a code?</span>
+                <button id="reg-resend-pin-btn" type="button" onclick="triggerRegisterPinSend(event)"
+                  class="text-amber-400 hover:text-amber-300 font-bold transition !p-0 disabled:opacity-50">
+                  Resend PIN
+                </button>
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="setRegStep(false)"
                   class="py-2 rounded-xl bg-[#0A192F] border border-[#1E3A5F] text-slate-300 font-bold text-xs">
                   Back
                 </button>
-                <button type="button" onclick="handleVerifyRegisterPin(event)"
-                  class="py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase">
+                <button id="reg-verify-pin-btn" type="button" onclick="handleVerifyRegisterPin(event)"
+                  class="py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase disabled:opacity-60">
                   Verify &amp; Create
                 </button>
               </div>
@@ -429,8 +435,8 @@
 
             <div>
               <div class="flex items-center justify-between mb-2.5">
-                <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-slate-300">PRC Syllabus Weights</h3>
-                <span id="home-avg-badge" class="text-xs font-mono-code text-amber-400 font-bold">65.0% Weighted</span>
+                <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-slate-300">PRC Syllabus Weights (Quiz Estimate)</h3>
+                <span id="home-avg-badge" class="text-xs font-mono-code text-amber-400 font-bold">65.0% Estimate</span>
               </div>
               <div class="space-y-2.5">
                 <div class="bg-[#112240] border border-[#1E3A5F] rounded-xl p-3.5">
@@ -548,8 +554,8 @@
                       class="px-2.5 py-1.5 rounded-lg bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-slate-300 font-bold text-xs transition">
                       ↺ Clear
                     </button>
-                    <button type="button" onclick="solveCurrentText()"
-                      class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition">
+                    <button id="solve-text-btn" type="button" onclick="solveCurrentText()"
+                      class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition disabled:opacity-60">
                       ⚡ Solve Text Now
                     </button>
                   </div>
@@ -635,6 +641,7 @@
               <button onclick="setVaultCategory('EE')" class="vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">EE Prof (45%)</button>
               <button onclick="setVaultCategory('ESAS')" class="vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">ESAS &amp; PEC (30%)</button>
               <button onclick="setVaultCategory('MATH')" class="vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Math (25%)</button>
+              <button onclick="setVaultCategory('MY')" class="vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">My formulas</button>
             </div>
 
             <div id="vault-list" class="space-y-3"></div>
@@ -644,12 +651,12 @@
           <section id="tab-analytics" class="hidden space-y-4 animate-view">
             <div>
               <h2 class="font-heading font-extrabold text-base text-white">Account &amp; Readiness</h2>
-              <p class="text-xs text-slate-400">PRC Passing Requirement: 70% Gen. Avg (No grade less than 50%)</p>
+              <p class="text-xs text-slate-400">PRC Passing Requirement: 70% Gen. Avg (No grade less than 50%) • Rating shown is a Daily Quiz estimate</p>
             </div>
 
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 flex items-center justify-between">
               <div>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Projected REE Rating</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Projected REE Rating (Estimate)</span>
                 <div id="projected-rating" class="font-heading font-black text-3xl text-amber-400 mt-0.5">65.0%</div>
                 <span id="saved-guide-badge" class="inline-block mt-1 text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">
                   Saved Problems: 10
@@ -658,7 +665,7 @@
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <svg class="w-20 h-20 transform -rotate-90" viewBox="0 0 36 36">
                   <path class="text-[#0A192F]" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                  <path class="text-amber-400" stroke-dasharray="65.0, 100" stroke-width="3.5" stroke-linecap="round" stroke-currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path id="ring-progress" class="text-amber-400" stroke-dasharray="0, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                 </svg>
                 <span class="absolute font-mono-code text-xs font-bold text-white">REE</span>
               </div>
@@ -682,6 +689,64 @@
 
         </div>
       </main>
+    </div>
+
+    <!-- RESET PASSWORD MODAL (TIKTOK IN-APP BROWSER SAFE) -->
+    <div id="reset-password-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div class="w-full max-w-md bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 animate-view">
+        <div class="flex items-center justify-between pb-2.5 border-b border-[#1E3A5F]">
+          <h3 class="font-heading font-extrabold text-sm text-white">Reset Password</h3>
+          <button type="button" onclick="closeResetPasswordModal()"
+            class="px-2.5 py-1 rounded-lg bg-[#0A192F] text-slate-300 hover:text-white text-xs font-bold">
+            ✕
+          </button>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Enter your registered email address and we will send a password reset link.
+        </p>
+        <div>
+          <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Email Address</label>
+          <input id="reset-password-email" type="email" autocomplete="email" placeholder="Enter your email"
+            class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div id="reset-password-feedback" class="hidden px-3 py-2 rounded-xl text-xs font-medium"></div>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="closeResetPasswordModal()"
+            class="py-2 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-slate-300 font-bold text-xs transition">
+            Cancel
+          </button>
+          <button id="reset-password-submit-btn" type="button" onclick="handleSendResetLink()"
+            class="py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition disabled:opacity-60">
+            Send Link
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SET NEW PASSWORD MODAL AFTER RECOVERY LINK -->
+    <div id="new-password-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div class="w-full max-w-md bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 animate-view">
+        <div class="flex items-center justify-between pb-2.5 border-b border-[#1E3A5F]">
+          <h3 class="font-heading font-extrabold text-sm text-white">Create New Password</h3>
+          <button type="button" onclick="closeNewPasswordModal()"
+            class="px-2.5 py-1 rounded-lg bg-[#0A192F] text-slate-300 hover:text-white text-xs font-bold">
+            ✕
+          </button>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Enter your new password (at least 6 characters).
+        </p>
+        <div>
+          <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">New Password</label>
+          <input id="recovery-new-password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters"
+            class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div id="new-password-feedback" class="hidden px-3 py-2 rounded-xl text-xs font-medium"></div>
+        <button id="new-password-submit-btn" type="button" onclick="handleSaveNewRecoveryPassword()"
+          class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition disabled:opacity-60">
+          Update Password
+        </button>
+      </div>
     </div>
 
     <!-- EDIT SAVED WORKED GUIDE MODAL -->
@@ -797,9 +862,9 @@
         </div>
 
         <div class="bg-[#0A192F] border border-purple-400/30 rounded-xl p-3 space-y-1">
-          <div class="text-[10px] font-heading font-bold uppercase text-purple-300">Calculator Input (Casio fx-991EX / Canon F-789SGA)</div>
+          <div class="text-[10px] font-heading font-bold uppercase text-purple-300">Calculator Input (Casio fx-991EX)</div>
           <div class="text-xs font-mono-code text-slate-200 leading-relaxed">
-            CMPLX Mode: ( 400 ÷ √3 ) ÷ ( 12 + 16i ) = → OPTN ▼ 1 (r∠θ) =
+            MENU → 2 (Complex): ( 400 ÷ √3 ) ÷ ( 12 + 16i ) = → OPTN ▼ 1 (r∠θ) =
           </div>
         </div>
 
@@ -867,23 +932,60 @@
     } catch (e) {
       console.error('Supabase init error:', e);
     }
+
+    function openNewPasswordModal() {
+      const fb = document.getElementById('new-password-feedback');
+      if (fb) { fb.classList.add('hidden'); fb.textContent = ''; }
+      const inp = document.getElementById('recovery-new-password');
+      if (inp) inp.value = '';
+      document.getElementById('new-password-modal').classList.remove('hidden');
+    }
+
+    function closeNewPasswordModal() {
+      document.getElementById('new-password-modal').classList.add('hidden');
+    }
+
+    async function handleSaveNewRecoveryPassword() {
+      const inp = document.getElementById('recovery-new-password');
+      const fb = document.getElementById('new-password-feedback');
+      const btn = document.getElementById('new-password-submit-btn');
+      const newPassword = inp ? inp.value : '';
+
+      fb.classList.remove('hidden');
+      if (!newPassword || newPassword.length < 6) {
+        fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-300';
+        fb.textContent = 'Password must be at least 6 characters.';
+        return;
+      }
+      if (!supabaseClient || !supabaseClient.auth) {
+        fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-300';
+        fb.textContent = 'Authentication service is unavailable.';
+        return;
+      }
+
+      btn.disabled = true;
+      const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
+      btn.disabled = false;
+
+      if (error) {
+        fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-300';
+        fb.textContent = 'Failed to update password: ' + error.message;
+        return;
+      }
+
+      fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 border border-emerald-500/40 text-emerald-300';
+      fb.textContent = 'Password updated! You can now sign in with your new password.';
+      setTimeout(() => closeNewPasswordModal(), 1400);
+    }
+
     if (supabaseClient && supabaseClient.auth) {
-      supabaseClient.auth.onAuthStateChange(async (event, session) => {
+      supabaseClient.auth.onAuthStateChange(async (event) => {
         if (event === 'PASSWORD_RECOVERY') {
-          const newPassword = prompt('Enter your new password (at least 6 characters):');
-          if (newPassword && newPassword.length >= 6) {
-            const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
-            if (error) {
-              alert('Failed to update password: ' + error.message);
-            } else {
-              alert('Password updated! You can now sign in with your new password.');
-            }
-          } else if (newPassword !== null) {
-            alert('Password must be at least 6 characters.');
-          }
+          openNewPasswordModal();
         }
       });
     }
+
     const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v4';
     const SCANNED_IMAGE_HASHES_KEY = 'voltedge_ree_scanned_image_hashes_v1';
 
@@ -893,6 +995,15 @@
     let currentUserProfile = null;
     let currentAuthUser = null;
     let pendingRegSignup = null;
+    let otpCooldownSeconds = 0;
+    let otpCooldownTimer = null;
+
+    function escapeHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
 
     function getScannedImageHashes() {
       try {
@@ -969,32 +1080,54 @@
       });
     }
 
-    async function handleForgotPassword() {
+    function openResetPasswordModal() {
       showAuthError('');
-      const emailInput = document.getElementById('login-email');
+      const loginEmail = document.getElementById('login-email')?.value.trim().toLowerCase() || '';
+      const modalEmail = document.getElementById('reset-password-email');
+      const fb = document.getElementById('reset-password-feedback');
+      if (modalEmail) modalEmail.value = loginEmail;
+      if (fb) { fb.classList.add('hidden'); fb.textContent = ''; }
+      document.getElementById('reset-password-modal').classList.remove('hidden');
+    }
+
+    function closeResetPasswordModal() {
+      document.getElementById('reset-password-modal').classList.add('hidden');
+    }
+
+    async function handleSendResetLink() {
+      const emailInput = document.getElementById('reset-password-email');
+      const fb = document.getElementById('reset-password-feedback');
+      const btn = document.getElementById('reset-password-submit-btn');
       const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
 
+      fb.classList.remove('hidden');
       if (!email) {
-        showAuthError('Enter your registered email address above first, then click "Forgot password?".');
+        fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-300';
+        fb.textContent = 'Enter your registered email address first.';
         if (emailInput) emailInput.focus();
         return;
       }
 
       if (!supabaseClient || !supabaseClient.auth) {
-        showAuthError('Authentication service is unavailable. Refresh and try again.');
+        fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-300';
+        fb.textContent = 'Authentication service is unavailable. Refresh and try again.';
         return;
       }
 
+      btn.disabled = true;
       const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-        redirectTo: 'https://voltedge-ree.vercel.app'
+        redirectTo: window.location.origin
       });
+      btn.disabled = false;
 
       if (error) {
-        showAuthError(error.message || 'Could not send reset email.');
+        fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-300';
+        fb.textContent = error.message || 'Could not send reset email.';
         return;
       }
 
-      showToast('Password reset link sent to your email!');
+      fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 border border-emerald-500/40 text-emerald-300';
+      fb.textContent = 'Password reset link sent! Check your email inbox or spam folder.';
     }
 
     function toggleSamplePreview(show) {
@@ -1011,13 +1144,13 @@
       if (!modal || !title || !body) return;
 
       if (type === 'privacy') {
-        title.textContent = 'Privacy Policy';
+        title.textContent = 'Privacy Notice';
         body.textContent =
-          'VOLTEDGE REE uses your email address for account authentication and stores your scanned problems and review progress privately in your account profile.';
+          'VOLTEDGE REE stores your account profile, study notes, and quiz progress in Supabase, and hosts the app on Vercel. When you scan or submit a problem, the image or question text is sent to /api/solve for AI-generated study breakdowns. Please consult legal counsel for formal compliance under the Philippine Data Privacy Act.';
       } else {
         title.textContent = 'Terms of Use';
         body.textContent =
-          'VOLTEDGE REE is an REE licensure review study aid. Always verify calculations, board exam rules, and Philippine Electrical Code (PEC) provisions against official reference standards.';
+          'VOLTEDGE REE is an REE licensure review study aid. AI-generated solutions are marked Unverified until you confirm them—always verify calculations, board exam rules, and Philippine Electrical Code (PEC) provisions against official reference standards.';
       }
       modal.classList.remove('hidden');
     }
@@ -1047,8 +1180,54 @@
       return currentUserProfile;
     }
 
+    function computeSubjectRating(stats, fallbackPct = 65) {
+      const attempts = Number(stats?.attempts || 0);
+      const correct = Number(stats?.correct || 0);
+      if (attempts <= 0) return Number(fallbackPct ?? 65);
+      return Math.round((correct / attempts) * 100);
+    }
+
+    function syncRatingDisplay(user) {
+      const mathPct = computeSubjectRating(user.subjectStats?.MATH, user.mathPct);
+      const esasPct = computeSubjectRating(user.subjectStats?.ESAS, user.esasPct);
+      const eePct = computeSubjectRating(user.subjectStats?.EE, user.eePct);
+
+      user.mathPct = mathPct;
+      user.esasPct = esasPct;
+      user.eePct = eePct;
+
+      const avg = ((mathPct * 0.25) + (esasPct * 0.30) + (eePct * 0.45)).toFixed(1);
+      const avgNum = Math.max(0, Math.min(100, parseFloat(avg)));
+
+      document.getElementById('home-avg-badge').textContent = `${avg}% Estimate`;
+      document.getElementById('projected-rating').textContent = `${avg}%`;
+      document.getElementById('math-pct-label').textContent = `${mathPct}%`;
+      document.getElementById('math-pct-bar').style.width = `${mathPct}%`;
+      document.getElementById('esas-pct-label').textContent = `${esasPct}%`;
+      document.getElementById('esas-pct-bar').style.width = `${esasPct}%`;
+      document.getElementById('ee-pct-label').textContent = `${eePct}%`;
+      document.getElementById('ee-pct-bar').style.width = `${eePct}%`;
+
+      const ringEl = document.getElementById('ring-progress');
+      if (ringEl) {
+        ringEl.setAttribute('stroke-dasharray', `${avgNum}, 100`);
+      }
+    }
+
     function mapRowToProfile(row, authUser) {
       const hasRowWorkedItems = Array.isArray(row?.worked_items);
+      const subjectStats = row?.subject_stats && typeof row.subject_stats === 'object'
+        ? {
+            MATH: { attempts: Number(row.subject_stats.MATH?.attempts || 0), correct: Number(row.subject_stats.MATH?.correct || 0) },
+            ESAS: { attempts: Number(row.subject_stats.ESAS?.attempts || 0), correct: Number(row.subject_stats.ESAS?.correct || 0) },
+            EE: { attempts: Number(row.subject_stats.EE?.attempts || 0), correct: Number(row.subject_stats.EE?.correct || 0) }
+          }
+        : {
+            MATH: { attempts: 0, correct: 0 },
+            ESAS: { attempts: 0, correct: 0 },
+            EE: { attempts: 0, correct: 0 }
+          };
+
       return {
         id: authUser.id,
         email: row?.email || authUser.email,
@@ -1061,6 +1240,7 @@
         mathPct: Number(row?.math_pct ?? 65),
         esasPct: Number(row?.esas_pct ?? 65),
         eePct: Number(row?.ee_pct ?? 65),
+        subjectStats,
         workedItems: hasRowWorkedItems
           ? row.worked_items
           : starterWorkedItems(),
@@ -1089,6 +1269,11 @@
         math_pct: profile.mathPct,
         esas_pct: profile.esasPct,
         ee_pct: profile.eePct,
+        subject_stats: profile.subjectStats || {
+          MATH: { attempts: 0, correct: 0 },
+          ESAS: { attempts: 0, correct: 0 },
+          EE: { attempts: 0, correct: 0 }
+        },
         worked_items: profile.workedItems || [],
         daily_date: profile.dailyDate || '',
         daily_question_ids: profile.dailyQuestionIds || [],
@@ -1104,8 +1289,9 @@
         .from('user_profiles')
         .upsert(payload, { onConflict: 'id' });
 
-      if (error && /custom_vault_items/i.test(error.message)) {
+      if (error && /(custom_vault_items|subject_stats)/i.test(error.message)) {
         delete payload.custom_vault_items;
+        delete payload.subject_stats;
         const retry = await supabaseClient
           .from('user_profiles')
           .upsert(payload, { onConflict: 'id' });
@@ -1145,6 +1331,11 @@
         mathPct: 65,
         esasPct: 65,
         eePct: 65,
+        subjectStats: {
+          MATH: { attempts: 0, correct: 0 },
+          ESAS: { attempts: 0, correct: 0 },
+          EE: { attempts: 0, correct: 0 }
+        },
         workedItems: starterWorkedItems(),
         customVaultItems: [],
         dailyDate: '',
@@ -1159,16 +1350,19 @@
     async function syncUserStreakOnLogin(user) {
       if (!user) return user;
       const todayKey = getLocalDateKey();
+      const anchorDate = user.lastStreakAwardDate || user.lastActiveDate;
 
-      if (!user.lastActiveDate) {
+      if (!anchorDate) {
         user.lastActiveDate = todayKey;
         await persistUserProfile(user);
         return user;
       }
 
-      const missedDays = getDayDifference(user.lastActiveDate, todayKey);
-      if (missedDays >= 1) {
+      const gap = getDayDifference(anchorDate, todayKey);
+      if (gap > 1) {
         user.streak = 0;
+      }
+      if (user.lastActiveDate !== todayKey) {
         user.lastActiveDate = todayKey;
         await persistUserProfile(user);
       }
@@ -1332,7 +1526,7 @@
           ? 'px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold'
           : 'px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold';
         feedbackEl.textContent = pickedCorrect
-          ? `Spot on! Option ${chosenLetter} is correct.`
+          ? `Spot on! Option ${escapeHtml(chosenLetter)} is correct.`
           : `Not quite — review the right answer and breakdown below.`;
       }
 
@@ -1342,6 +1536,22 @@
         box.classList.remove('hidden');
         if (toggleBtn) toggleBtn.textContent = 'Hide Answer & Breakdown ▲';
         typesetMath(box);
+      }
+
+      const activeUser = getActiveUser();
+      const item = activeUser?.workedItems?.find(i => i.id === itemId);
+      const subj = ['EE', 'ESAS', 'MATH'].includes(item?.subject) ? item.subject : 'EE';
+      if (activeUser) {
+        activeUser.subjectStats = activeUser.subjectStats || {
+          MATH: { attempts: 0, correct: 0 },
+          ESAS: { attempts: 0, correct: 0 },
+          EE: { attempts: 0, correct: 0 }
+        };
+        activeUser.subjectStats[subj].attempts = Number(activeUser.subjectStats[subj].attempts || 0) + 1;
+        if (pickedCorrect) {
+          activeUser.subjectStats[subj].correct = Number(activeUser.subjectStats[subj].correct || 0) + 1;
+        }
+        syncRatingDisplay(activeUser);
       }
 
       await markDailyQuestionReviewed(itemId);
@@ -1366,12 +1576,16 @@
       const activeUser = getActiveUser();
       if (!activeUser) return;
       const stored = await ensureDailyChallengeForToday(activeUser, false);
-      const reviewed = new Set(stored.dailyReviewedIds || []);
+      stored.subjectStats = activeUser.subjectStats || stored.subjectStats;
+      syncRatingDisplay(stored);
 
+      const reviewed = new Set(stored.dailyReviewedIds || []);
+      let newlyReviewed = false;
       if (!reviewed.has(itemId)) {
         reviewed.add(itemId);
         stored.dailyReviewedIds = Array.from(reviewed);
         stored.lastActiveDate = getLocalDateKey();
+        newlyReviewed = true;
 
         const targetCount = (stored.dailyQuestionIds || []).length;
         if (targetCount > 0 && reviewed.size === targetCount && stored.lastStreakAwardDate !== getLocalDateKey()) {
@@ -1380,7 +1594,9 @@
           document.getElementById('header-streak').textContent = `${stored.streak}d`;
           showToast(`Daily 10 Complete! Streak is now ${stored.streak}d ⚡`);
         }
+      }
 
+      if (newlyReviewed || stored.subjectStats) {
         await persistUserProfile(stored);
         updateDailyProgressUI(stored);
       }
@@ -1437,12 +1653,12 @@
         const options = buildChoicesForItem(item, allPool);
 
         const choicesHtml = options.map(opt => `
-          <button type="button" data-letter="${opt.letter}" data-correct="${opt.isCorrect}"
-            onclick="selectDailyChoice('${item.id}', ${idx}, '${opt.letter}')"
+          <button type="button" data-letter="${escapeHtml(opt.letter)}" data-correct="${opt.isCorrect}"
+            onclick="selectDailyChoice('${escapeHtml(item.id)}', ${idx}, '${escapeHtml(opt.letter)}')"
             class="w-full text-left px-3 py-2.5 rounded-xl border border-[#1E3A5F] bg-[#0A192F] hover:border-amber-400/60 hover:bg-[#162C52] text-slate-200 text-xs transition flex items-center justify-between gap-2">
             <span class="flex items-center gap-2.5 min-w-0">
-              <span class="choice-badge w-6 h-6 rounded-lg bg-[#112240] border border-[#1E3A5F] text-amber-400 font-mono-code font-bold text-xs flex items-center justify-center shrink-0">${opt.letter}</span>
-              <span class="leading-snug break-words">${opt.text}</span>
+              <span class="choice-badge w-6 h-6 rounded-lg bg-[#112240] border border-[#1E3A5F] text-amber-400 font-mono-code font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml(opt.letter)}</span>
+              <span class="leading-snug break-words">${escapeHtml(opt.text)}</span>
             </span>
             <span class="choice-status text-[10px] font-mono-code font-bold shrink-0"></span>
           </button>
@@ -1454,14 +1670,15 @@
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-1.5">
               <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-amber-400 text-slate-950">Q${idx + 1}</span>
-              <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${item.subject}</span>
+              <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${escapeHtml(item.subject)}</span>
+              ${item.unverified ? `<span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">Unverified</span>` : ''}
             </div>
             <span class="text-[10px] font-mono-code font-bold ${isDone ? 'text-emerald-400' : 'text-slate-400'}">
               ${isDone ? '✓ Reviewed' : 'Choose an answer'}
             </span>
           </div>
 
-          <p class="text-xs text-white font-semibold leading-relaxed">${item.question}</p>
+          <p class="text-xs text-white font-semibold leading-relaxed">${escapeHtml(item.question)}</p>
 
           <div id="daily-choices-${idx}" class="space-y-2">
             ${choicesHtml}
@@ -1469,14 +1686,14 @@
 
           <div id="daily-feedback-${idx}" class="hidden"></div>
 
-          <button type="button" id="daily-toggle-btn-${idx}" onclick="toggleDailyAnswer('${item.id}', ${idx})"
+          <button type="button" id="daily-toggle-btn-${idx}" onclick="toggleDailyAnswer('${escapeHtml(item.id)}', ${idx})"
             class="w-full py-2 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-amber-300 font-bold text-xs transition">
             Reveal Right Answer &amp; Breakdown ▼
           </button>
 
           <div id="daily-detail-${idx}" class="hidden space-y-2.5 pt-2 border-t border-[#1E3A5F]">
             <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 text-xs font-mono-code font-bold text-emerald-300">
-              Right Answer: ${item.answer}
+              Right Answer: ${escapeHtml(item.answer)}
             </div>
             ${isApplicableField(item.keypoints) ? `
             <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
@@ -1575,7 +1792,7 @@
       return candidateKeys.some(k => existingFormulaKeys.has(k));
     }
 
-    function addScannedFormulasToVault(user, newDrafts) {
+    function addScannedFormulasToUserList(user, newDrafts) {
       if (!user || !Array.isArray(newDrafts) || !newDrafts.length) return { added: 0, skippedDuplicate: 0 };
 
       const existingCustom = Array.isArray(user.customVaultItems) ? user.customVaultItems : [];
@@ -1602,7 +1819,7 @@
 
         extractFormulaSubKeys(extractedFormula).forEach(k => existingFormulaKeys.add(k));
 
-        const cat = ['EE', 'ESAS', 'MATH'].includes(draft.subject) ? draft.subject : 'EE';
+        const subjectCat = ['EE', 'ESAS', 'MATH'].includes(draft.subject) ? draft.subject : 'EE';
         const keypointLine = String(draft.keypoints || '').split(/\r?\n/)[0].trim();
         const calcText = isApplicableField(draft.calculator)
           ? String(draft.calculator).replace(/\r?\n/g, ' • ')
@@ -1610,13 +1827,14 @@
 
         addedItems.push({
           id: `vf_${Date.now()}_${idx}`,
-          cat,
+          cat: 'MY',
+          subjectTag: subjectCat,
           title: buildFormulaTitleFromDraft(draft),
           formula: extractedFormula,
           calc: calcText,
           note: keypointLine
-            ? `From scan (${cat}): ${keypointLine}`
-            : `Added automatically from new ${cat} scan.`
+            ? `Unverified scan (${subjectCat}): ${keypointLine}`
+            : `Added from unverified ${subjectCat} scan.`
         });
       });
 
@@ -1646,12 +1864,12 @@
         if (q && !isDuplicateQuestion(q, existingNormalizedSet, existingItems)) {
           existingNormalizedSet.add(normalizeQuestionText(q));
           currentBatchSavedIds.add(draft.id);
-          newUniqueItems.push(draft);
+          newUniqueItems.push({ ...draft, unverified: true });
         }
       });
 
       if (newUniqueItems.length > 0) {
-        const formulaResult = addScannedFormulasToVault(storedUser, newUniqueItems);
+        const formulaResult = addScannedFormulasToUserList(storedUser, newUniqueItems);
         storedUser.workedItems = [...newUniqueItems, ...existingItems];
         await persistUserProfile(storedUser);
         renderWorkedSolutions(storedUser);
@@ -1659,9 +1877,7 @@
         filterVault();
 
         if (formulaResult.added > 0) {
-          showToast(`Added ${formulaResult.added} new ${formulaResult.added === 1 ? 'formula' : 'formulas'} to Formula Vault!`);
-        } else if (formulaResult.skippedDuplicate > 0) {
-          showToast('Saved problem — formula already exists in Vault.');
+          showToast(`Saved ${newUniqueItems.length} unverified + ${formulaResult.added} in My formulas`);
         }
       }
 
@@ -1669,8 +1885,26 @@
     }
 
     /* =========================================================================
-       EDIT SAVED WORKED GUIDES
+       CONFIRM / EDIT SAVED WORKED GUIDES
        ========================================================================= */
+
+    async function confirmWorkedGuide(guideId) {
+      const user = getActiveUser();
+      if (!user || !Array.isArray(user.workedItems)) return;
+
+      let updated = false;
+      user.workedItems = user.workedItems.map(item => {
+        if (item.id !== guideId) return item;
+        updated = true;
+        return { ...item, unverified: false };
+      });
+
+      if (!updated) return;
+      renderWorkedSolutions(user);
+      renderDailyQuestions(user);
+      await persistUserProfile(user);
+      showToast('Solution marked as confirmed!');
+    }
 
     function openEditWorkedGuide(guideId) {
       const user = getActiveUser();
@@ -1729,7 +1963,8 @@
           keypoints,
           formula: isApplicableField(formula) ? formula : '',
           calculator: isApplicableField(calculator) ? calculator : '',
-          steps
+          steps,
+          unverified: false
         };
       });
 
@@ -1744,13 +1979,14 @@
       renderWorkedSolutions(user);
       renderDailyQuestions(user);
       await persistUserProfile(user);
-      showToast('Worked Guide updated!');
+      showToast('Worked Guide updated & confirmed!');
     }
 
     function formatSolutionText(text = '') {
-      return String(text)
+      const safe = escapeHtml(text);
+      return safe
         .replace(/\r\n/g, '\n')
-        .replace(/\.\s*,?\s*(\d+\.\s+)/g, '\n$1')
+        .replace(/\.\s+(\d+\.\s+)/g, '.\n$1')
         .replace(/(^|\n)\s*[.,':]+\s*(?=\n|$)/g, '$1')
         .replace(/,\s*\n/g, '\n')
         .replace(/\n{2,}/g, '\n')
@@ -1814,7 +2050,7 @@
     }
     setInterval(refreshPrcCountdown, 1000);
 
-    function fileToBase64(file, maxWidth = 1024, quality = 0.78) {
+    function fileToBase64(file, maxWidth = 1500, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const img = new Image();
         const objectUrl = URL.createObjectURL(file);
@@ -1849,6 +2085,24 @@
       });
     }
 
+    async function callSolveApi(payload) {
+      const headers = { 'Content-Type': 'application/json' };
+      if (supabaseClient?.auth) {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (session?.access_token) {
+          headers.Authorization = `Bearer ${session.access_token}`;
+        }
+      }
+      const res = await fetch('/api/solve', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
     async function handleImageScanAndSolve(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1869,17 +2123,7 @@
       try {
         const imageHash = await computeFileSha256(file);
         const seenHashes = getScannedImageHashes();
-        const activeUser = getActiveUser();
-        const existingItems = activeUser?.workedItems || [];
-
-        if (seenHashes.has(imageHash)) {
-          statusText.textContent = 'Repeated question photo — skipped saving.';
-          pctText.textContent = '100%';
-          bar.style.width = '100%';
-          showToast('Repeated scan detected — not saved.');
-          event.target.value = '';
-          return;
-        }
+        const isRepeatedPhoto = seenHashes.has(imageHash);
 
         statusText.textContent = 'Compressing photo & scanning problems...';
         pctText.textContent = '40%';
@@ -1890,13 +2134,7 @@
         pctText.textContent = '70%';
         bar.style.width = '70%';
 
-        const res = await fetch('/api/solve', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ imageBase64, mimeType })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        const data = await callSolveApi({ imageBase64, mimeType });
 
         const problems = Array.isArray(data.problems) && data.problems.length ? data.problems : [data];
         document.getElementById('new-item-prompt').value = problems
@@ -1905,15 +2143,16 @@
 
         recordScannedImageHash(imageHash);
 
-        const hasNew = hasAnyNewQuestion(problems, existingItems);
         const savedCount = await renderAutoResultCards(problems);
 
-        if (hasNew && savedCount > 0) {
-          statusText.textContent = `Solved & saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}!`;
-          showToast(`Saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}!`);
+        if (savedCount > 0) {
+          statusText.textContent = `Solved & saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'} (Unverified)!`;
+          showToast(`Saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'} (Unverified)`);
         } else {
-          statusText.textContent = 'Repeated question — automatically not saved.';
-          showToast('Repeated question — not saved.');
+          statusText.textContent = isRepeatedPhoto
+            ? 'Repeated photo — solution shown, duplicate save skipped.'
+            : 'Already in Worked Guides — solution shown, duplicate save skipped.';
+          showToast('Solution shown — duplicate problem not saved.');
         }
 
         pctText.textContent = '100%';
@@ -1947,25 +2186,23 @@
         showToast('Enter or scan a question first');
         return;
       }
+      const btn = document.getElementById('solve-text-btn');
+      if (btn) btn.disabled = true;
       showToast('Solving problem(s)...');
       try {
-        const res = await fetch('/api/solve', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ textPrompt })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        const data = await callSolveApi({ textPrompt });
 
         const problems = Array.isArray(data.problems) && data.problems.length ? data.problems : [data];
         const savedCount = await renderAutoResultCards(problems);
         if (savedCount > 0) {
-          showToast(`Solved & saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}!`);
+          showToast(`Solved & saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'} (Unverified)`);
         } else {
-          showToast('Repeated question — not saved.');
+          showToast('Solution shown — duplicate problem not saved.');
         }
       } catch (err) {
         showToast(err.message || 'Connect /api/solve on Vercel to auto-solve');
+      } finally {
+        if (btn) btn.disabled = false;
       }
     }
 
@@ -1979,7 +2216,9 @@
         formula: isApplicableField(item.formula) ? item.formula : '',
         calculator: isApplicableField(item.calculator) ? item.calculator : '',
         steps: item.steps || '',
-        answer: item.answer || ''
+        answer: item.answer || '',
+        distractors: Array.isArray(item.distractors) ? item.distractors : [],
+        unverified: true
       }));
 
       const autoSavedCount = await autoSaveDraftsToWorkedGuides(lastSolvedDrafts);
@@ -1989,8 +2228,8 @@
       const container = document.getElementById('auto-results-container');
 
       summary.textContent = autoSavedCount > 0
-        ? `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved • ${autoSavedCount} New Saved`
-        : `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved • Repeated (Not Saved)`;
+        ? `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved • ${autoSavedCount} New Saved (Unverified)`
+        : `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved • Duplicate Not Saved`;
       saveAllBtn.classList.add('hidden');
       container.innerHTML = '';
 
@@ -2041,18 +2280,19 @@
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-1.5">
               ${lastSolvedDrafts.length > 1 ? `<span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-amber-400 text-slate-950">#${idx + 1}</span>` : ''}
-              <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded border ${badgeColor}">${draft.subject}</span>
+              <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded border ${badgeColor}">${escapeHtml(draft.subject)}</span>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">Unverified</span>
             </div>
-            <span class="text-xs font-mono-code font-bold text-amber-400">Ans: ${draft.answer}</span>
+            <span class="text-xs font-mono-code font-bold text-amber-400">Ans: ${escapeHtml(draft.answer)}</span>
           </div>
 
-          ${lastSolvedDrafts.length > 1 ? `<p class="text-xs text-white font-semibold leading-relaxed">${draft.question}</p>` : ''}
+          ${lastSolvedDrafts.length > 1 ? `<p class="text-xs text-white font-semibold leading-relaxed">${escapeHtml(draft.question)}</p>` : ''}
 
           ${sectionsHtml.join('')}
 
           <button type="button" onclick="switchTab('guide'); setGuideSubView('solutions');"
             class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-heading font-extrabold text-xs uppercase transition">
-            ${autoSavedCount > 0 ? 'Auto-Saved • View in Worked Guides →' : 'Repeated Question (Not Saved) • View Guides →'}
+            ${autoSavedCount > 0 ? 'Saved as Unverified • View in Worked Guides →' : 'Duplicate Not Saved • View Guides →'}
           </button>
         `;
         container.appendChild(card);
@@ -2082,7 +2322,7 @@
         question: 'In a balanced three-phase wye-connected source with positive (abc) phase sequence, what is the phase relationship between line-to-line voltage V_ab and line-to-neutral voltage V_an?',
         keypoints: '• Positive (abc) sequence: V_an = V_p∠0°, V_bn = V_p∠-120°, V_cn = V_p∠120°.\n• Line-to-line voltage V_ab = V_an - V_bn = √3 V_p∠30°.\n• In positive sequence wye systems, line voltages lead phase voltages by 30°.',
         formula: '$$V_{ab} = V_{an} - V_{bn} = \\sqrt{3}V_p\\angle 30^\\circ$$',
-        calculator: 'CMPLX Mode: Enter 1∠0 - 1∠-120 = 1.732∠30° (leads by 30°).',
+        calculator: 'MENU → 2 (Complex): Enter 1∠0 - 1∠-120 = 1.732∠30° (leads by 30°).',
         steps: '1. Set V_an = V_p∠0° and V_bn = V_p∠-120° for positive (abc) sequence.\n2. Compute V_ab = V_an - V_bn = √3 V_p∠30°.\n3. Compare angles: +30° minus 0° = +30°, so V_ab leads V_an by 30°.',
         answer: 'V_ab leads V_an by 30°',
         distractors: ['V_ab lags V_an by 30°', 'V_ab leads V_an by 120°', 'V_ab is in phase with V_an']
@@ -2102,7 +2342,7 @@
         id: 'w_ee_4',
         subject: 'EE',
         question: 'A balanced three-phase load is first connected in wye and then reconnected in delta across the same balanced three-phase source. How does the total active power in delta compare to wye?',
-        keypoints: '• Reconnecting identical impedances from wye to delta triples the phase voltage across each branch (√3 times) or cuts per-phase impedance by 3.\n• Total three-phase power in delta is 3 times the power in wye.',
+        keypoints: '• Reconnecting identical impedances from wye to delta increases the phase voltage across each branch by √3.\n• Because power is proportional to V², total three-phase power in delta rises 3× compared to wye.',
         formula: '$$P_\\Delta = 3 P_Y$$',
         calculator: '',
         steps: '1. In wye, each impedance sees line-to-neutral voltage V_L / √3.\n2. In delta, each impedance sees full line-to-line voltage V_L.\n3. Since power varies with V², P_Δ = (√3)² P_Y = 3 P_Y.',
@@ -2205,6 +2445,39 @@
       document.getElementById('auth-tab-register').className = mode === 'register' ? 'py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition' : 'py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
     }
 
+    function startOtpCooldown(seconds = 60) {
+      otpCooldownSeconds = seconds;
+      if (otpCooldownTimer) clearInterval(otpCooldownTimer);
+      const resendBtn = document.getElementById('reg-resend-pin-btn');
+      const statusEl = document.getElementById('reg-resend-status');
+
+      const updateUi = () => {
+        if (otpCooldownSeconds > 0) {
+          if (resendBtn) resendBtn.disabled = true;
+          if (statusEl) statusEl.textContent = `Resend in ${otpCooldownSeconds}s`;
+          otpCooldownSeconds -= 1;
+        } else {
+          if (resendBtn) resendBtn.disabled = false;
+          if (statusEl) statusEl.textContent = "Didn't get a code?";
+          clearInterval(otpCooldownTimer);
+          otpCooldownTimer = null;
+        }
+      };
+
+      updateUi();
+      otpCooldownTimer = setInterval(updateUi, 1000);
+    }
+
+    function handleRegisterFormSubmit(event) {
+      if (event) event.preventDefault();
+      const otpStepVisible = !document.getElementById('reg-otp-step').classList.contains('hidden');
+      if (otpStepVisible) {
+        handleVerifyRegisterPin(event);
+      } else {
+        triggerRegisterPinSend(event);
+      }
+    }
+
     function triggerRegisterPinSend(event) {
       if (event) event.preventDefault();
       showAuthError('');
@@ -2246,15 +2519,18 @@
         return;
       }
 
+      const btn = document.getElementById('login-submit-btn');
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const password = document.getElementById('login-password').value;
 
+      if (btn) btn.disabled = true;
       const { data, error } = await supabaseClient.auth.signInWithPassword({
         email,
         password
       });
 
       if (error || !data.user) {
+        if (btn) btn.disabled = false;
         showAuthError(error?.message || 'Invalid email or password.');
         return;
       }
@@ -2267,16 +2543,27 @@
         await loadUserIntoPortal(profile);
       } catch (err) {
         showAuthError(err.message || 'Could not load profile.');
+      } finally {
+        if (btn) btn.disabled = false;
       }
     }
 
     async function handleSendRegisterPin(event) {
       if (event) event.preventDefault();
       showAuthError('');
+      if (otpCooldownSeconds > 0) {
+        showAuthError(`Please wait ${otpCooldownSeconds}s before requesting another PIN.`);
+        return;
+      }
       if (!supabaseClient) {
         showAuthError('Authentication service is unavailable. Refresh and try again.');
         return;
       }
+
+      const sendBtn = document.getElementById('reg-send-pin-btn');
+      const resendBtn = document.getElementById('reg-resend-pin-btn');
+      if (sendBtn) sendBtn.disabled = true;
+      if (resendBtn) resendBtn.disabled = true;
 
       const name = document.getElementById('reg-name').value.trim();
       const email = document.getElementById('reg-email').value.trim().toLowerCase();
@@ -2292,7 +2579,10 @@
         }
       });
 
+      if (sendBtn) sendBtn.disabled = false;
+
       if (error) {
+        if (resendBtn) resendBtn.disabled = false;
         showAuthError(error.message || 'Could not send one-time PIN.');
         return;
       }
@@ -2302,6 +2592,7 @@
       document.getElementById('reg-otp-target').textContent = email;
       document.getElementById('reg-otp-code').value = '';
       setRegStep(true);
+      startOtpCooldown(60);
       showToast('One-time PIN sent to your email!');
     }
 
@@ -2320,6 +2611,15 @@
       }
 
       const token = document.getElementById('reg-otp-code').value.trim();
+      if (!/^[0-9]{6,8}$/.test(token)) {
+        showAuthError('Enter the 6-to-8 digit one-time PIN from your email.');
+        document.getElementById('reg-otp-code').focus();
+        return;
+      }
+
+      const btn = document.getElementById('reg-verify-pin-btn');
+      if (btn) btn.disabled = true;
+
       const { data, error } = await supabaseClient.auth.verifyOtp({
         email: pendingRegSignup.email,
         token,
@@ -2327,6 +2627,7 @@
       });
 
       if (error || !data.user) {
+        if (btn) btn.disabled = false;
         showAuthError(error?.message || 'Invalid or expired PIN.');
         return;
       }
@@ -2341,6 +2642,7 @@
       });
 
       if (pwError) {
+        if (btn) btn.disabled = false;
         showAuthError(pwError.message || 'PIN verified, but could not save password.');
         return;
       }
@@ -2356,6 +2658,8 @@
         await loadUserIntoPortal(profile);
       } catch (err) {
         showAuthError(err.message || 'Could not create profile.');
+      } finally {
+        if (btn) btn.disabled = false;
       }
     }
 
@@ -2364,26 +2668,22 @@
       user = await ensureDailyChallengeForToday(user, false);
       currentUserProfile = user;
 
-      const firstName = user.name.split(' ')[0];
-      const initials = user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+      const firstName = escapeHtml(user.name.split(' ')[0]);
+      const initials = escapeHtml(user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'EE');
 
       document.getElementById('header-welcome').innerHTML = `Welcome back, <span class="text-slate-200 font-medium">Future Engr. ${firstName}</span>`;
       document.getElementById('header-streak').textContent = `${user.streak}d`;
 
-      document.getElementById('profile-initials').textContent = initials || 'EE';
+      document.getElementById('profile-initials').textContent = initials;
       document.getElementById('profile-name').textContent = user.name;
       document.getElementById('profile-email').textContent = user.email;
       document.getElementById('profile-school').textContent = user.school;
 
-      const avg = ((user.mathPct * 0.25) + (user.esasPct * 0.30) + (user.eePct * 0.45)).toFixed(1);
-      document.getElementById('home-avg-badge').textContent = `${avg}% Weighted`;
-      document.getElementById('projected-rating').textContent = `${avg}%`;
-      document.getElementById('math-pct-label').textContent = `${user.mathPct}%`;
-      document.getElementById('math-pct-bar').style.width = `${user.mathPct}%`;
-      document.getElementById('esas-pct-label').textContent = `${user.esasPct}%`;
-      document.getElementById('esas-pct-bar').style.width = `${user.esasPct}%`;
-      document.getElementById('ee-pct-label').textContent = `${user.eePct}%`;
-      document.getElementById('ee-pct-bar').style.width = `${user.eePct}%`;
+      document.getElementById('exam-schedule-select').value =
+        String(user.batch || '').startsWith('September') ? '2027-09-03T08:00:00+08:00' : '2027-04-26T08:00:00+08:00';
+      updateTargetExam();
+
+      syncRatingDisplay(user);
 
       renderWorkedSolutions(user);
       renderDailyQuestions(user);
@@ -2538,10 +2838,16 @@
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-2">
               <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-[#0A192F] border border-[#1E3A5F] text-slate-300">#${idx + 1}</span>
-              <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${item.subject}</span>
+              <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${escapeHtml(item.subject)}</span>
+              ${item.unverified ? `<span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">Unverified</span>` : ''}
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="openEditWorkedGuide('${item.id}')" title="Edit Worked Guide"
+              ${item.unverified ? `
+              <button type="button" onclick="confirmWorkedGuide('${escapeHtml(item.id)}')" title="Confirm Solution"
+                class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-[10px] font-bold transition flex items-center gap-1">
+                <span>✓ Confirm</span>
+              </button>` : ''}
+              <button type="button" onclick="openEditWorkedGuide('${escapeHtml(item.id)}')" title="Edit Worked Guide"
                 class="px-2.5 py-1 rounded-lg bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-amber-300 text-[10px] font-bold transition flex items-center gap-1">
                 <span>✏️ Edit</span>
               </button>
@@ -2556,12 +2862,12 @@
           </div>
 
           <div onclick="toggleWorkedGuideCard(${idx})" class="cursor-pointer select-none">
-            <p class="text-xs text-white font-semibold leading-relaxed hover:text-amber-200 transition">${item.question}</p>
+            <p class="text-xs text-white font-semibold leading-relaxed hover:text-amber-200 transition">${escapeHtml(item.question)}</p>
           </div>
 
           <div id="guide-details-${idx}" class="hidden space-y-2.5 pt-2.5 border-t border-[#1E3A5F]">
             <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 text-xs font-mono-code font-bold text-emerald-300">
-              Ans: ${item.answer}
+              Ans: ${escapeHtml(item.answer)}
             </div>
             ${isApplicableField(item.keypoints) ? `
             <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
@@ -2595,7 +2901,7 @@
         cat: "EE",
         title: "Ohm's Law & DC / Single-Phase AC Power",
         formula: "$$V = IR, \\quad P = VI\\cos\\theta = I^2R, \\quad Q = VI\\sin\\theta, \\quad S = VI$$",
-        calc: "Complex Mode (CMPLX): Enter V∠θ_v × conj(I∠θ_i) to get P + jQ directly.",
+        calc: "Complex Mode (MENU → 2): Enter V∠θ_v × conj(I∠θ_i) to get P + jQ directly.",
         note: "Keypoint: Real power P (Watts) is dissipated only in resistance; reactive power Q (VAR) is positive for inductive loads."
       },
       {
@@ -2637,14 +2943,14 @@
         cat: "EE",
         title: "Transmission Line ABCD & Voltage Regulation",
         formula: "$$V_S = A V_R + B I_R, \\quad \\%\\text{VR} = \\frac{|V_{R,\\text{NL}}| - |V_{R,\\text{FL}}|}{|V_{R,\\text{FL}}|} \\times 100\\%$$",
-        calc: "CMPLX Mode: V_S = A × (V_R∠0°) + B × (I_R∠-θ). Use SHIFT + (Abs) for magnitude |V_S|.",
+        calc: "Complex Mode (MENU → 2): V_S = A × (V_R∠0°) + B × (I_R∠-θ). Use SHIFT + (Abs) for magnitude |V_S|.",
         note: "Keypoint: For a short line, A = 1, B = Z, C = 0, D = 1, so |V_R,NL| = |V_S|."
       },
       {
         cat: "EE",
         title: "Symmetrical Components (a-Operator)",
         formula: "$$a = 1\\angle 120^\\circ = -0.5 + j0.866, \\quad a^2 = 1\\angle 240^\\circ, \\quad 1 + a + a^2 = 0$$",
-        calc: "CMPLX Mode: Store 1∠120 into variable A and 1∠240 into variable B for instant sequence math.",
+        calc: "Complex Mode (MENU → 2): Store 1∠120 into variable A and 1∠240 into variable B for instant sequence math.",
         note: "Keypoint: Zero-sequence current I_a0 = (1/3)(I_a + I_b + I_c) is zero in ungrounded 3-wire systems."
       },
       {
@@ -2686,7 +2992,7 @@
         cat: "MATH",
         title: "Quadratic Formula & Discriminant",
         formula: "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\quad \\Delta = b^2 - 4ac$$",
-        calc: "Equation Mode (MODE → 5 → 3 on Casio fx-991EX / Canon F-789SGA): Enter a, b, c directly.",
+        calc: "Equation Mode (MENU → A → 2 on fx-991EX): Select Polynomial degree 2 and enter a, b, c.",
         note: "Keypoint: Δ greater than 0 gives two real roots; Δ = 0 gives equal roots; Δ less than 0 gives complex conjugate roots."
       },
       {
@@ -2714,15 +3020,18 @@
         cat: "MATH",
         title: "Complex Numbers: Euler's & De Moivre's Theorem",
         formula: "$$z = x + jy = r\\angle\\theta = r e^{j\\theta}, \\quad (r\\angle\\theta)^n = r^n\\angle(n\\theta)$$",
-        calc: "CMPLX Mode: Press SHIFT + (+) for Pol(x, y) to get r and θ; press SHIFT + (-) for Rec(r, θ) to get x and y.",
+        calc: "Complex Mode (MENU → 2): Press SHIFT + (+) for Pol(x, y) to get r and θ; press SHIFT + (-) for Rec(r, θ) to get x and y.",
         note: "Keypoint: In Euler's formula r·e^(jθ), θ must be in radians when converting manually."
       }
     ];
 
-    function getAllVaultItems() {
+    function getMyFormulas() {
       const user = getActiveUser();
-      const custom = Array.isArray(user?.customVaultItems) ? user.customVaultItems : [];
-      return [...custom, ...vaultData];
+      return Array.isArray(user?.customVaultItems) ? user.customVaultItems : [];
+    }
+
+    function getAllVaultItems() {
+      return [...vaultData, ...getMyFormulas()];
     }
 
     let activeVaultCat = 'ALL';
@@ -2733,7 +3042,8 @@
         const isMatch = (cat === 'ALL' && btn.textContent === 'All') ||
                         (cat === 'EE' && btn.textContent.includes('EE')) ||
                         (cat === 'ESAS' && btn.textContent.includes('ESAS')) ||
-                        (cat === 'MATH' && btn.textContent.includes('Math'));
+                        (cat === 'MATH' && btn.textContent.includes('Math')) ||
+                        (cat === 'MY' && btn.textContent.includes('My formulas'));
         btn.className = isMatch
           ? "vault-cat-btn active px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950 shrink-0"
           : "vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0";
@@ -2762,9 +3072,9 @@
       const list = document.getElementById('vault-list');
       list.innerHTML = '';
 
-      const combinedVault = getAllVaultItems();
-      const filtered = combinedVault.filter(item => {
-        const matchesCat = activeVaultCat === 'ALL' || item.cat === activeVaultCat;
+      const sourceItems = activeVaultCat === 'MY' ? getMyFormulas() : getAllVaultItems();
+      const filtered = sourceItems.filter(item => {
+        const matchesCat = activeVaultCat === 'ALL' || activeVaultCat === 'MY' || item.cat === activeVaultCat;
         const matchesText = item.title.toLowerCase().includes(query) ||
                             item.formula.toLowerCase().includes(query) ||
                             item.note.toLowerCase().includes(query) ||
@@ -2772,10 +3082,25 @@
         return matchesCat && matchesText;
       });
 
-      document.getElementById('vault-count-badge').textContent = `${filtered.length} Formulas`;
+      const badgeLabel = activeVaultCat === 'MY' ? `${filtered.length} My Formulas` : `${filtered.length} Formulas`;
+      document.getElementById('vault-count-badge').textContent = badgeLabel;
+
+      if (!filtered.length) {
+        list.innerHTML = `
+          <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-6 text-center space-y-1.5">
+            <p class="text-xs font-bold text-white">${activeVaultCat === 'MY' ? 'No formulas in My formulas yet' : 'No matching formulas found'}</p>
+            <p class="text-[11px] text-slate-400">${activeVaultCat === 'MY' ? 'Scan a problem with a formula to add it here.' : 'Try another keyword or switch categories.'}</p>
+          </div>
+        `;
+        return;
+      }
 
       filtered.forEach((item, idx) => {
-        const badgeColor = item.cat === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
+        const displayTag = item.cat === 'MY'
+          ? `MY${item.subjectTag ? ` • ${item.subjectTag}` : ''}`
+          : item.cat;
+        const badgeColor = item.cat === 'MY' ? 'text-purple-300 bg-purple-500/15 border border-purple-400/30' :
+                           item.cat === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
                            item.cat === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
                            'text-amber-400 bg-amber-400/15';
         const card = document.createElement('div');
@@ -2784,7 +3109,7 @@
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-2">
               <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-[#0A192F] border border-[#1E3A5F] text-slate-300">#${idx + 1}</span>
-              <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${item.cat}</span>
+              <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${escapeHtml(displayTag)}</span>
             </div>
             <button type="button" onclick="toggleVaultCard(${idx})" aria-label="Toggle formula details"
               class="px-2.5 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-amber-300 text-[10px] font-bold transition flex items-center gap-1 shrink-0">
@@ -2796,15 +3121,15 @@
           </div>
 
           <div onclick="toggleVaultCard(${idx})" class="cursor-pointer select-none">
-            <h4 class="text-xs font-bold text-white leading-relaxed hover:text-amber-200 transition">${item.title}</h4>
+            <h4 class="text-xs font-bold text-white leading-relaxed hover:text-amber-200 transition">${escapeHtml(item.title)}</h4>
           </div>
 
           <div id="vault-details-${idx}" class="hidden space-y-2.5 pt-2.5 border-t border-[#1E3A5F]">
             <div class="math-sheet-box text-xs">${item.formula}</div>
             <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 text-[11px] font-mono-code text-purple-200">
-              <span class="font-bold text-purple-300">Calculator:</span> ${item.calc}
+              <span class="font-bold text-purple-300">Calculator:</span> ${escapeHtml(item.calc)}
             </div>
-            <p class="text-[11px] text-slate-300 leading-relaxed">${item.note}</p>
+            <p class="text-[11px] text-slate-300 leading-relaxed">${escapeHtml(item.note)}</p>
           </div>
         `;
         list.appendChild(card);
