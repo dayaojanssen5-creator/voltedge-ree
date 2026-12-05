@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>VOLTEDGE REE | Auto-Solve &amp; Study Guide</title>
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -31,6 +31,12 @@
       --slate-light: #CCD6F6;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       font-family: 'Inter', sans-serif;
       background-color: #050C17;
@@ -40,6 +46,31 @@
       color: var(--slate-light);
       min-height: 100vh;
       margin: 0;
+    }
+
+    mjx-container {
+      max-width: 100% !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      padding: 4px 0;
+    }
+
+    input, textarea, select {
+      font-size: 16px;
+    }
+
+    @media (min-width: 640px) {
+      input, textarea, select {
+        font-size: 14px;
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
     h1, h2, h3, .font-heading { font-family: 'Montserrat', sans-serif; }
@@ -92,7 +123,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 16px;
       box-sizing: border-box;
       position: relative;
       z-index: 10;
@@ -104,7 +135,7 @@
       background: #112240;
       border: 1px solid #1E3A5F;
       border-radius: 16px;
-      padding: 24px;
+      padding: 20px;
       box-sizing: border-box;
     }
 
@@ -138,10 +169,10 @@
 </head>
 <body class="pcb-pattern">
 
-  <div class="w-full min-h-screen bg-[#0A192F]/95 flex flex-col relative">
+  <div class="w-full min-h-screen bg-[#0A192F]/95 flex flex-col relative overflow-x-hidden">
 
     <!-- AUTH SCREEN (ONE-TIME PIN ON REGISTER + PASSWORD ON EVERY LOG IN) -->
-    <div id="auth-screen" class="flex-1 px-5 py-8 flex flex-col items-center justify-center">
+    <div id="auth-screen" class="flex-1 px-4 sm:px-5 py-6 sm:py-8 flex flex-col items-center justify-center">
       <div class="w-full max-w-md space-y-5">
         <div class="text-center">
           <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-slate-950 shadow-xl mb-2.5">
@@ -163,13 +194,19 @@
           <form id="login-form" onsubmit="handlePasswordLogin(event)" class="space-y-3">
             <div>
               <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Email Address</label>
-              <input id="login-email" type="email" required placeholder="Email"
+              <input id="login-email" type="email" required placeholder="student@email.com"
                 class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Password</label>
               <input id="login-password" type="password" required placeholder="Enter your password"
                 class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+              <div class="flex justify-end -mt-1.5 mb-1">
+                <button type="button" onclick="handleForgotPassword()"
+                  class="text-[11px] font-semibold text-amber-400 hover:text-amber-300 transition !p-0">
+                  Forgot password?
+                </button>
+              </div>
             </div>
             <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition">
               Sign In →
@@ -230,6 +267,24 @@
               </div>
             </div>
           </form>
+
+          <!-- Sample Preview Trigger -->
+          <div class="mt-4 pt-3.5 border-t border-[#1E3A5F]/80 text-center">
+            <button type="button" onclick="toggleSamplePreview(true)"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-xs font-semibold text-amber-400 transition">
+              ⚡ Try a sample REE problem
+            </button>
+            <p class="text-[11px] text-slate-400 mt-1.5">
+              See calculator keystrokes &amp; step-by-step output before signing up
+            </p>
+          </div>
+
+          <!-- Tiny Trust Footer -->
+          <div class="mt-4 pt-3 border-t border-[#1E3A5F]/60 flex items-center justify-center gap-2 text-[11px] text-slate-400">
+            <button type="button" onclick="openLegalModal('terms')" class="hover:text-slate-200 transition !p-0">Terms</button>
+            <span>&bull;</span>
+            <button type="button" onclick="openLegalModal('privacy')" class="hover:text-slate-200 transition !p-0">Privacy</button>
+          </div>
         </div>
       </div>
     </div>
@@ -238,8 +293,8 @@
     <div id="main-app-shell" class="hidden flex-1 flex flex-col">
 
       <!-- Clean Header -->
-      <header class="px-5 py-3 border-b border-[#1E3A5F]/60 bg-[#0A192F]">
-        <div class="max-w-3xl mx-auto flex items-center justify-between">
+      <header class="px-3 sm:px-5 py-3 border-b border-[#1E3A5F]/60 bg-[#0A192F]">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-slate-950 font-black shadow-lg shadow-amber-500/20 shrink-0">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
@@ -267,70 +322,70 @@
       </header>
 
       <!-- Sticky Top Navigation Bar (Stays Accessible While Scrolling) -->
-      <nav class="sticky top-0 z-40 bg-[#081224]/95 backdrop-blur-md border-b border-[#1E3A5F] px-4 py-2 shadow-md">
-        <div class="max-w-3xl mx-auto grid grid-cols-4 gap-1.5">
-          <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+      <nav class="sticky top-0 z-40 bg-[#081224]/95 backdrop-blur-md border-b border-[#1E3A5F] px-2.5 sm:px-4 py-2 shadow-md">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
+          <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex-1 min-w-[72px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
             </svg>
-            <span class="truncate">Home</span>
+            <span>Home</span>
           </button>
 
-          <button onclick="switchTab('guide')" data-tab="guide" class="nav-btn active flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+          <button onclick="switchTab('guide')" data-tab="guide" class="nav-btn active flex-1 min-w-[92px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
             </svg>
-            <span class="truncate">Scan &amp; Daily</span>
+            <span>Scan &amp; Daily</span>
           </button>
 
-          <button onclick="switchTab('vault')" data-tab="vault" class="nav-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+          <button onclick="switchTab('vault')" data-tab="vault" class="nav-btn flex-1 min-w-[82px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
             </svg>
-            <span class="truncate">Formulas</span>
+            <span>Formulas</span>
           </button>
 
-          <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+          <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-btn flex-1 min-w-[82px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
             </svg>
-            <span class="truncate">Analytics</span>
+            <span>Analytics</span>
           </button>
         </div>
       </nav>
 
       <!-- Main Content -->
-      <main id="screen-container" class="flex-1 px-5 py-4 pb-8">
+      <main id="screen-container" class="flex-1 px-3 sm:px-5 py-4 pb-8">
         <div class="max-w-3xl mx-auto space-y-4">
 
           <!-- TAB 1: HOME -->
           <section id="tab-home" class="hidden space-y-4 animate-view">
-            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#112240] via-[#162C52] to-[#0D1E3A] border border-amber-400/30 p-4 shadow-lg">
+            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#112240] via-[#162C52] to-[#0D1E3A] border border-amber-400/30 p-3.5 sm:p-4 shadow-lg">
               <div class="flex items-center justify-between gap-2 mb-2">
-                <div>
+                <div class="min-w-0">
                   <span id="batch-badge" class="text-[10px] font-bold uppercase tracking-widest text-amber-400">PRC APRIL 26–27, 2027 REE EXAM</span>
-                  <p id="filing-info" class="text-[10px] text-slate-400 mt-0.5">LERIS Filing: Jan 26 – Mar 29, 2027 • Day 1 Starts 8:00 AM PHT</p>
+                  <p id="filing-info" class="text-[10px] text-slate-400 mt-0.5 truncate">LERIS Filing: Jan 26 – Mar 29, 2027 • Day 1 Starts 8:00 AM PHT</p>
                 </div>
-                <select id="exam-schedule-select" onchange="updateTargetExam()" class="bg-[#0A192F] border border-[#1E3A5F] rounded-lg px-2 py-1 text-[10px] font-bold text-amber-300 focus:outline-none">
+                <select id="exam-schedule-select" onchange="updateTargetExam()" class="bg-[#0A192F] border border-[#1E3A5F] rounded-lg px-2 py-1 text-[10px] font-bold text-amber-300 focus:outline-none shrink-0">
                   <option value="2027-04-26T08:00:00+08:00">Apr 26, 2027</option>
                   <option value="2027-09-03T08:00:00+08:00">Sep 3, 2027</option>
                 </select>
               </div>
-              <div class="grid grid-cols-4 gap-2 text-center my-2">
-                <div class="bg-[#0A192F]/80 rounded-xl py-2.5 border border-[#1E3A5F]">
-                  <div id="cd-days" class="font-mono-code text-xl font-bold text-white">--</div>
+              <div class="grid grid-cols-4 gap-1.5 sm:gap-2 text-center my-2">
+                <div class="bg-[#0A192F]/80 rounded-xl py-2 sm:py-2.5 border border-[#1E3A5F]">
+                  <div id="cd-days" class="font-mono-code text-lg sm:text-xl font-bold text-white">--</div>
                   <div class="text-[9px] uppercase text-slate-400">Days</div>
                 </div>
-                <div class="bg-[#0A192F]/80 rounded-xl py-2.5 border border-[#1E3A5F]">
-                  <div id="cd-hours" class="font-mono-code text-xl font-bold text-white">--</div>
+                <div class="bg-[#0A192F]/80 rounded-xl py-2 sm:py-2.5 border border-[#1E3A5F]">
+                  <div id="cd-hours" class="font-mono-code text-lg sm:text-xl font-bold text-white">--</div>
                   <div class="text-[9px] uppercase text-slate-400">Hrs</div>
                 </div>
-                <div class="bg-[#0A192F]/80 rounded-xl py-2.5 border border-[#1E3A5F]">
-                  <div id="cd-mins" class="font-mono-code text-xl font-bold text-white">--</div>
+                <div class="bg-[#0A192F]/80 rounded-xl py-2 sm:py-2.5 border border-[#1E3A5F]">
+                  <div id="cd-mins" class="font-mono-code text-lg sm:text-xl font-bold text-white">--</div>
                   <div class="text-[9px] uppercase text-slate-400">Min</div>
                 </div>
-                <div class="bg-[#0A192F]/80 rounded-xl py-2.5 border border-amber-400/40">
-                  <div id="cd-secs" class="font-mono-code text-xl font-bold text-amber-400">--</div>
+                <div class="bg-[#0A192F]/80 rounded-xl py-2 sm:py-2.5 border border-amber-400/40">
+                  <div id="cd-secs" class="font-mono-code text-lg sm:text-xl font-bold text-amber-400">--</div>
                   <div class="text-[9px] uppercase text-amber-400/80">Sec</div>
                 </div>
               </div>
@@ -342,7 +397,7 @@
                 <h2 class="font-heading font-extrabold text-base mt-1">Auto-Solve, Calculator Keys &amp; Keypoints</h2>
                 <p id="home-guide-status" class="text-xs font-medium text-slate-900/80">Snap one or multiple questions to get formulas, calculator setup &amp; steps</p>
               </div>
-              <div class="grid grid-cols-2 gap-2 pt-0.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
                 <button onclick="openScannerDirectly()" class="bg-slate-950 text-amber-400 hover:bg-slate-900 font-bold text-xs py-2.5 px-3 rounded-xl shadow transition flex items-center justify-center gap-1.5">
                   <span>📷 Scan Problem</span>
                 </button>
@@ -457,7 +512,7 @@
                 <input id="ocr-camera-input" type="file" accept="image/*" capture="environment" onchange="handleImageScanAndSolve(event)" class="hidden" />
                 <input id="ocr-gallery-input" type="file" accept="image/*" onchange="handleImageScanAndSolve(event)" class="hidden" />
 
-                <div class="grid grid-cols-2 gap-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <button type="button" onclick="document.getElementById('ocr-camera-input').click()"
                     class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5">
                     <span>📷 Take Photo</span>
@@ -484,7 +539,7 @@
               </div>
 
               <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3">
-                <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
                   <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-amber-400">PROBLEM &amp; AUTO-SOLUTION</h3>
                   <div class="flex items-center gap-1.5">
                     <button type="button" onclick="resetScanWorkspace()"
@@ -601,7 +656,7 @@
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <svg class="w-20 h-20 transform -rotate-90" viewBox="0 0 36 36">
                   <path class="text-[#0A192F]" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                  <path class="text-amber-400" stroke-dasharray="65.0, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path class="text-amber-400" stroke-dasharray="65.0, 100" stroke-width="3.5" stroke-linecap="round" stroke-color="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                 </svg>
                 <span class="absolute font-mono-code text-xs font-bold text-white">REE</span>
               </div>
@@ -625,6 +680,78 @@
 
         </div>
       </main>
+    </div>
+
+    <!-- SAMPLE REE PROBLEM PREVIEW MODAL -->
+    <div id="sample-preview-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div class="w-full max-w-lg bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto animate-view">
+        <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#1E3A5F]">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30">
+              EE PROFESSIONAL SUBJECTS • SAMPLE
+            </span>
+            <h3 class="font-heading font-extrabold text-sm sm:text-base text-white mt-1">3-Phase Balanced Wye Load Current</h3>
+          </div>
+          <button type="button" onclick="toggleSamplePreview(false)"
+            class="px-2.5 py-1 rounded-lg bg-[#0A192F] text-slate-300 hover:text-white text-xs font-bold">
+            ✕
+          </button>
+        </div>
+
+        <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
+          <strong class="text-white block mb-1">Problem:</strong>
+          A balanced 3-phase, 400 V (line-to-line) system supplies a Y-connected load with impedance \( Z = 12 + j16\ \Omega \) per phase. Find the line current \( I_L \).
+        </div>
+
+        <div class="bg-[#0A192F] border border-sky-400/30 rounded-xl p-3 space-y-1">
+          <div class="text-[10px] font-heading font-bold uppercase text-sky-400">Keypoints</div>
+          <div class="text-xs text-slate-300 leading-relaxed">
+            In a balanced Wye load, \( V_\phi = \frac{V_L}{\sqrt{3}} \) and \( I_L = I_\phi = \frac{V_\phi}{|Z_\phi|} \).
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="text-[10px] font-heading font-bold uppercase text-amber-400">Formula</div>
+          <div class="math-sheet-box text-xs">
+            $$V_\phi = \frac{V_L}{\sqrt{3}}, \quad I_L = \frac{V_\phi}{Z_\phi}$$
+          </div>
+        </div>
+
+        <div class="bg-[#0A192F] border border-purple-400/30 rounded-xl p-3 space-y-1">
+          <div class="text-[10px] font-heading font-bold uppercase text-purple-300">Calculator Input (Casio fx-991EX / Canon F-789SGA)</div>
+          <div class="text-xs font-mono-code text-slate-200 leading-relaxed">
+            CMPLX Mode: ( 400 ÷ √3 ) ÷ ( 12 + 16i ) = → OPTN ▼ 1 (r∠θ) =
+          </div>
+        </div>
+
+        <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+          <span class="font-bold text-emerald-300">Final Answer:</span>
+          <span class="font-mono-code font-bold text-white">11.55 A &ang; &minus;53.13&deg;</span>
+        </div>
+
+        <button type="button" onclick="toggleSamplePreview(false)"
+          class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition">
+          Got it — Back to Sign In
+        </button>
+      </div>
+    </div>
+
+    <!-- TERMS & PRIVACY MODAL -->
+    <div id="legal-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div class="w-full max-w-md bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 animate-view">
+        <div class="flex items-center justify-between pb-2.5 border-b border-[#1E3A5F]">
+          <h3 id="legal-modal-title" class="font-heading font-extrabold text-sm text-white">Terms of Use</h3>
+          <button type="button" onclick="closeLegalModal()"
+            class="px-2.5 py-1 rounded-lg bg-[#0A192F] text-slate-300 hover:text-white text-xs font-bold">
+            ✕
+          </button>
+        </div>
+        <p id="legal-modal-body" class="text-xs text-slate-300 leading-relaxed"></p>
+        <button type="button" onclick="closeLegalModal()"
+          class="w-full py-2 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-white font-bold text-xs transition">
+          Close
+        </button>
+      </div>
     </div>
 
     <!-- LOG OUT CONFIRMATION MODAL -->
@@ -661,23 +788,23 @@
     } catch (e) {
       console.error('Supabase init error:', e);
     }
-if (supabaseClient && supabaseClient.auth) {
-  supabaseClient.auth.onAuthStateChange(async (event, session) => {
-    if (event === 'PASSWORD_RECOVERY') {
-      const newPassword = prompt('Enter your new password (at least 6 characters):');
-      if (newPassword && newPassword.length >= 6) {
-        const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
-        if (error) {
-          alert('Failed to update password: ' + error.message);
-        } else {
-          alert('Password updated! You can now sign in with your new password.');
+    if (supabaseClient && supabaseClient.auth) {
+      supabaseClient.auth.onAuthStateChange(async (event, session) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          const newPassword = prompt('Enter your new password (at least 6 characters):');
+          if (newPassword && newPassword.length >= 6) {
+            const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
+            if (error) {
+              alert('Failed to update password: ' + error.message);
+            } else {
+              alert('Password updated! You can now sign in with your new password.');
+            }
+          } else if (newPassword !== null) {
+            alert('Password must be at least 6 characters.');
+          }
         }
-      } else if (newPassword !== null) {
-        alert('Password must be at least 6 characters.');
-      }
+      });
     }
-  });
-}
     const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v4';
 
     let lastSolvedDrafts = [];
@@ -686,6 +813,64 @@ if (supabaseClient && supabaseClient.auth) {
     let currentUserProfile = null;
     let currentAuthUser = null;
     let pendingRegSignup = null;
+
+    async function handleForgotPassword() {
+      showAuthError('');
+      const emailInput = document.getElementById('login-email');
+      const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
+
+      if (!email) {
+        showAuthError('Enter your registered email address above first, then click "Forgot password?".');
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      if (!supabaseClient || !supabaseClient.auth) {
+        showAuthError('Authentication service is unavailable. Refresh and try again.');
+        return;
+      }
+
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: 'https://voltedge-ree.vercel.app'
+      });
+
+      if (error) {
+        showAuthError(error.message || 'Could not send reset email.');
+        return;
+      }
+
+      showToast('Password reset link sent to your email!');
+    }
+
+    function toggleSamplePreview(show) {
+      const modal = document.getElementById('sample-preview-modal');
+      if (!modal) return;
+      modal.classList.toggle('hidden', !show);
+      if (show) typesetMath(modal);
+    }
+
+    function openLegalModal(type) {
+      const modal = document.getElementById('legal-modal');
+      const title = document.getElementById('legal-modal-title');
+      const body = document.getElementById('legal-modal-body');
+      if (!modal || !title || !body) return;
+
+      if (type === 'privacy') {
+        title.textContent = 'Privacy Policy';
+        body.textContent =
+          'VOLTEDGE REE uses your email address for account authentication and stores your scanned problems and review progress privately in your account profile.';
+      } else {
+        title.textContent = 'Terms of Use';
+        body.textContent =
+          'VOLTEDGE REE is an REE licensure review study aid. Always verify calculations, board exam rules, and Philippine Electrical Code (PEC) provisions against official reference standards.';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeLegalModal() {
+      const modal = document.getElementById('legal-modal');
+      if (modal) modal.classList.add('hidden');
+    }
 
     function getLocalDateKey(date = new Date()) {
       const y = date.getFullYear();
@@ -1777,10 +1962,10 @@ if (supabaseClient && supabaseClient.auth) {
       refreshPrcCountdown();
 
       document.getElementById('auth-screen').classList.add('hidden');
-const appShell = document.getElementById('main-app-shell');
-appShell.classList.remove('hidden');
-appShell.classList.add('animate-view');
-switchTab('home');
+      const appShell = document.getElementById('main-app-shell');
+      appShell.classList.remove('hidden');
+      appShell.classList.add('animate-view');
+      switchTab('home');
     }
 
     function requestLogout() {
