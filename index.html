@@ -67,11 +67,25 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-view { animation: fadeSlideUp 0.22s ease-out forwards; }
-    .nav-btn.active { color: var(--electric-amber); }
+
+    .nav-btn {
+      color: #94A3B8;
+      border-color: transparent;
+      background-color: transparent;
+    }
+    .nav-btn:hover {
+      color: #FCD34D;
+      background-color: rgba(17, 34, 64, 0.7);
+    }
+    .nav-btn.active {
+      color: #FFB703;
+      background-color: rgba(255, 183, 3, 0.12);
+      border-color: rgba(255, 183, 3, 0.35);
+    }
 
     svg { max-width: 100%; height: auto; }
     #auth-screen svg { width: 32px; height: 32px; }
-    header svg, nav svg { width: 20px; height: 20px; }
+    header svg, nav svg { width: 16px; height: 16px; }
 
     #auth-screen {
       min-height: 100vh;
@@ -221,10 +235,10 @@
     </div>
 
     <!-- MAIN APP SHELL -->
-    <div id="main-app-shell" class="hidden flex-1 flex flex-col justify-between">
+    <div id="main-app-shell" class="hidden flex-1 flex flex-col">
 
       <!-- Clean Header -->
-      <header class="px-5 py-3.5 border-b border-[#1E3A5F]/80 bg-[#0A192F]/95 backdrop-blur-md">
+      <header class="px-5 py-3 border-b border-[#1E3A5F]/60 bg-[#0A192F]">
         <div class="max-w-3xl mx-auto flex items-center justify-between">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-slate-950 font-black shadow-lg shadow-amber-500/20 shrink-0">
@@ -252,8 +266,41 @@
         </div>
       </header>
 
+      <!-- Sticky Top Navigation Bar (Stays Accessible While Scrolling) -->
+      <nav class="sticky top-0 z-40 bg-[#081224]/95 backdrop-blur-md border-b border-[#1E3A5F] px-4 py-2 shadow-md">
+        <div class="max-w-3xl mx-auto grid grid-cols-4 gap-1.5">
+          <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            <span class="truncate">Home</span>
+          </button>
+
+          <button onclick="switchTab('guide')" data-tab="guide" class="nav-btn active flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span class="truncate">Scan &amp; Daily</span>
+          </button>
+
+          <button onclick="switchTab('vault')" data-tab="vault" class="nav-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+            <span class="truncate">Formulas</span>
+          </button>
+
+          <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+            <span class="truncate">Analytics</span>
+          </button>
+        </div>
+      </nav>
+
       <!-- Main Content -->
-      <main id="screen-container" class="flex-1 px-5 py-4 pb-24">
+      <main id="screen-container" class="flex-1 px-5 py-4 pb-8">
         <div class="max-w-3xl mx-auto space-y-4">
 
           <!-- TAB 1: HOME -->
@@ -578,39 +625,6 @@
 
         </div>
       </main>
-
-      <!-- Fixed Bottom Navigation Bar -->
-      <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#081224]/95 backdrop-blur-md border-t border-[#1E3A5F] px-3 py-2.5">
-        <div class="max-w-3xl mx-auto grid grid-cols-4 gap-1">
-          <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center justify-center py-1 text-slate-400 hover:text-amber-300 transition">
-            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-            </svg>
-            <span class="text-[10px] font-semibold">Home</span>
-          </button>
-
-          <button onclick="switchTab('guide')" data-tab="guide" class="nav-btn active flex flex-col items-center justify-center py-1 text-slate-400 hover:text-amber-300 transition">
-            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-            <span class="text-[10px] font-semibold">Scan &amp; Daily</span>
-          </button>
-
-          <button onclick="switchTab('vault')" data-tab="vault" class="nav-btn flex flex-col items-center justify-center py-1 text-slate-400 hover:text-amber-300 transition">
-            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-            </svg>
-            <span class="text-[10px] font-semibold">Formulas</span>
-          </button>
-
-          <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-btn flex flex-col items-center justify-center py-1 text-slate-400 hover:text-amber-300 transition">
-            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-            </svg>
-            <span class="text-[10px] font-semibold">Analytics</span>
-          </button>
-        </div>
-      </nav>
     </div>
 
     <!-- LOG OUT CONFIRMATION MODAL -->
