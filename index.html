@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>VOLTEDGE REE | Auto-Solve &amp; Study Guide</title>
   <link rel="icon" type="image/webp" href="/logo.png.webp" />
   <link rel="apple-touch-icon" href="/logo.png.webp" />
   <script src="https://cdn.tailwindcss.com"></script>
+
   <script>
     window.MathJax = {
       tex: {
@@ -1548,28 +1549,58 @@
     function normalizeFormulaKey(formula = '') {
       return formatFormulaForVault(formula)
         .replace(/\$\$|\\\[|\\\]|\\\(|\\\)/g, '')
-        .replace(/\s+/g, '')
+        .replace(/\\(?:text|mathrm|mathbf|mathit|left|right|quad|qquad|,|;|:|!)\b/g, '')
+        .replace(/[{}\s]/g, '')
         .toLowerCase();
     }
 
+    function extractFormulaSubKeys(formula = '') {
+      const base = formatFormulaForVault(formula)
+        .replace(/\$\$|\\\[|\\\]|\\\(|\\\)/g, '')
+        .replace(/\\(?:text|mathrm|mathbf|mathit|left|right|quad|qquad|,|;|:|!)\b/g, '');
+
+      const parts = base
+        .split(/,|;|\n/)
+        .map(part => part.replace(/[{}\s]/g, '').toLowerCase())
+        .filter(part => part.includes('=') && part.length >= 4);
+
+      const fullKey = normalizeFormulaKey(formula);
+      if (fullKey) parts.push(fullKey);
+      return Array.from(new Set(parts));
+    }
+
+    function isDuplicateFormula(candidateFormula, existingFormulaKeys) {
+      const candidateKeys = extractFormulaSubKeys(candidateFormula);
+      if (!candidateKeys.length) return true;
+      return candidateKeys.some(k => existingFormulaKeys.has(k));
+    }
+
     function addScannedFormulasToVault(user, newDrafts) {
-      if (!user || !Array.isArray(newDrafts) || !newDrafts.length) return 0;
+      if (!user || !Array.isArray(newDrafts) || !newDrafts.length) return { added: 0, skippedDuplicate: 0 };
 
       const existingCustom = Array.isArray(user.customVaultItems) ? user.customVaultItems : [];
-      const existingFormulaKeys = new Set(
-        [...vaultData, ...existingCustom]
-          .map(item => normalizeFormulaKey(item.formula))
-          .filter(Boolean)
-      );
+      const existingWorked = Array.isArray(user.workedItems) ? user.workedItems : [];
+
+      const existingFormulaKeys = new Set();
+      [...vaultData, ...existingCustom, ...existingWorked].forEach(item => {
+        if (isApplicableField(item.formula)) {
+          extractFormulaSubKeys(item.formula).forEach(k => existingFormulaKeys.add(k));
+        }
+      });
 
       const addedItems = [];
+      let skippedDuplicate = 0;
+
       newDrafts.forEach((draft, idx) => {
         const extractedFormula = extractFormulaFromDraft(draft);
         if (!extractedFormula) return;
 
-        const fKey = normalizeFormulaKey(extractedFormula);
-        if (!fKey || existingFormulaKeys.has(fKey)) return;
-        existingFormulaKeys.add(fKey);
+        if (isDuplicateFormula(extractedFormula, existingFormulaKeys)) {
+          skippedDuplicate++;
+          return;
+        }
+
+        extractFormulaSubKeys(extractedFormula).forEach(k => existingFormulaKeys.add(k));
 
         const cat = ['EE', 'ESAS', 'MATH'].includes(draft.subject) ? draft.subject : 'EE';
         const keypointLine = String(draft.keypoints || '').split(/\r?\n/)[0].trim();
@@ -1591,9 +1622,9 @@
 
       if (addedItems.length > 0) {
         user.customVaultItems = [...addedItems, ...existingCustom];
-        return addedItems.length;
       }
-      return 0;
+
+      return { added: addedItems.length, skippedDuplicate };
     }
 
     async function autoSaveDraftsToWorkedGuides(drafts) {
@@ -1620,14 +1651,17 @@
       });
 
       if (newUniqueItems.length > 0) {
+        const formulaResult = addScannedFormulasToVault(storedUser, newUniqueItems);
         storedUser.workedItems = [...newUniqueItems, ...existingItems];
-        const addedFormulas = addScannedFormulasToVault(storedUser, newUniqueItems);
         await persistUserProfile(storedUser);
         renderWorkedSolutions(storedUser);
         renderDailyQuestions(storedUser);
         filterVault();
-        if (addedFormulas > 0) {
-          showToast(`Added ${addedFormulas} new ${addedFormulas === 1 ? 'formula' : 'formulas'} to Formula Vault!`);
+
+        if (formulaResult.added > 0) {
+          showToast(`Added ${formulaResult.added} new ${formulaResult.added === 1 ? 'formula' : 'formulas'} to Formula Vault!`);
+        } else if (formulaResult.skippedDuplicate > 0) {
+          showToast('Saved problem — formula already exists in Vault.');
         }
       }
 
@@ -2707,6 +2741,22 @@
       filterVault();
     }
 
+    function toggleVaultCard(idx) {
+      const details = document.getElementById(`vault-details-${idx}`);
+      const arrow = document.getElementById(`vault-arrow-${idx}`);
+      const hint = document.getElementById(`vault-hint-${idx}`);
+      if (!details || !arrow) return;
+
+      const isHidden = details.classList.contains('hidden');
+      details.classList.toggle('hidden', !isHidden);
+      arrow.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+      if (hint) hint.textContent = isHidden ? 'Hide' : 'Open';
+
+      if (isHidden) {
+        typesetMath(details);
+      }
+    }
+
     function filterVault() {
       const query = document.getElementById('vault-search').value.toLowerCase();
       const list = document.getElementById('vault-list');
@@ -2724,22 +2774,38 @@
 
       document.getElementById('vault-count-badge').textContent = `${filtered.length} Formulas`;
 
-      filtered.forEach(item => {
+      filtered.forEach((item, idx) => {
         const badgeColor = item.cat === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
                            item.cat === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
                            'text-amber-400 bg-amber-400/15';
         const card = document.createElement('div');
-        card.className = "bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-2.5";
+        card.className = "bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3";
         card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="text-xs font-bold text-white">${item.title}</h4>
-            <span class="text-[9px] font-bold px-2 py-0.5 rounded ${badgeColor} shrink-0">${item.cat}</span>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-[#0A192F] border border-[#1E3A5F] text-slate-300">#${idx + 1}</span>
+              <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${item.cat}</span>
+            </div>
+            <button type="button" onclick="toggleVaultCard(${idx})" aria-label="Toggle formula details"
+              class="px-2.5 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-amber-300 text-[10px] font-bold transition flex items-center gap-1 shrink-0">
+              <span id="vault-hint-${idx}">Open</span>
+              <svg id="vault-arrow-${idx}" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
           </div>
-          <div class="math-sheet-box text-xs">${item.formula}</div>
-          <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 text-[11px] font-mono-code text-purple-200">
-            <span class="font-bold text-purple-300">Calculator:</span> ${item.calc}
+
+          <div onclick="toggleVaultCard(${idx})" class="cursor-pointer select-none">
+            <h4 class="text-xs font-bold text-white leading-relaxed hover:text-amber-200 transition">${item.title}</h4>
           </div>
-          <p class="text-[11px] text-slate-300 leading-relaxed">${item.note}</p>
+
+          <div id="vault-details-${idx}" class="hidden space-y-2.5 pt-2.5 border-t border-[#1E3A5F]">
+            <div class="math-sheet-box text-xs">${item.formula}</div>
+            <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 text-[11px] font-mono-code text-purple-200">
+              <span class="font-bold text-purple-300">Calculator:</span> ${item.calc}
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">${item.note}</p>
+          </div>
         `;
         list.appendChild(card);
       });
