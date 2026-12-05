@@ -321,7 +321,7 @@
         </div>
       </header>
 
-      <!-- Sticky Top Navigation Bar (Stays Accessible While Scrolling) -->
+      <!-- Sticky Top Navigation Bar -->
       <nav class="sticky top-0 z-40 bg-[#081224]/95 backdrop-blur-md border-b border-[#1E3A5F] px-2.5 sm:px-4 py-2 shadow-md">
         <div class="max-w-3xl mx-auto flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
           <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex-1 min-w-[72px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
@@ -656,7 +656,7 @@
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <svg class="w-20 h-20 transform -rotate-90" viewBox="0 0 36 36">
                   <path class="text-[#0A192F]" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                  <path class="text-amber-400" stroke-dasharray="65.0, 100" stroke-width="3.5" stroke-linecap="round" stroke-color="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path class="text-amber-400" stroke-dasharray="65.0, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                 </svg>
                 <span class="absolute font-mono-code text-xs font-bold text-white">REE</span>
               </div>
@@ -1581,7 +1581,6 @@
         return;
       }
 
-      // Clear cached multiple-choice options for this item so updated answer reflects immediately
       delete dailySessionChoicesCache[id];
 
       closeEditGuideModal();
@@ -1622,7 +1621,6 @@
       delete dailySessionChoicesCache[guideId];
       clearScannedImageHashes();
 
-      // Remove from today's Daily 10 deck and backfill with another available guide if possible
       const existingDailyIds = Array.isArray(user.dailyQuestionIds) ? user.dailyQuestionIds : [];
       if (existingDailyIds.includes(guideId)) {
         const remainingDaily = existingDailyIds.filter(id => id !== guideId);
@@ -2384,6 +2382,22 @@
       if (user) renderWorkedSolutions(user);
     }
 
+    function toggleWorkedGuideCard(idx) {
+      const details = document.getElementById(`guide-details-${idx}`);
+      const arrow = document.getElementById(`guide-arrow-${idx}`);
+      const hint = document.getElementById(`guide-hint-${idx}`);
+      if (!details || !arrow) return;
+
+      const isHidden = details.classList.contains('hidden');
+      details.classList.toggle('hidden', !isHidden);
+      arrow.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+      if (hint) hint.textContent = isHidden ? 'Hide' : 'Open';
+
+      if (isHidden) {
+        typesetMath(details);
+      }
+    }
+
     function renderWorkedSolutions(user) {
       const items = Array.isArray(user.workedItems) ? user.workedItems : starterWorkedItems();
       document.getElementById('guide-count-label').textContent = items.length;
@@ -2411,7 +2425,7 @@
         return;
       }
 
-      filtered.forEach(item => {
+      filtered.forEach((item, idx) => {
         const badgeColor = item.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
                            item.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
                            'text-amber-400 bg-amber-400/15';
@@ -2419,9 +2433,9 @@
         card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3';
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-[#0A192F] border border-[#1E3A5F] text-slate-300">#${idx + 1}</span>
               <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${item.subject}</span>
-              <span class="text-[11px] font-mono-code text-emerald-400 font-bold">Ans: ${item.answer}</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" onclick="openEditWorkedGuide('${item.id}')" title="Edit Worked Guide"
@@ -2432,27 +2446,43 @@
                 class="px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-[10px] font-bold transition flex items-center gap-1">
                 <span>🗑️ Delete</span>
               </button>
+              <button type="button" onclick="toggleWorkedGuideCard(${idx})" aria-label="Toggle solution"
+                class="px-2.5 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-amber-300 text-[10px] font-bold transition flex items-center gap-1">
+                <span id="guide-hint-${idx}">Open</span>
+                <svg id="guide-arrow-${idx}" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
             </div>
           </div>
-          <p class="text-xs text-white font-semibold leading-relaxed">${item.question}</p>
-          ${isApplicableField(item.keypoints) ? `
-          <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
-            <div class="text-[10px] font-bold uppercase text-sky-400">Keypoints</div>
-            <div class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.keypoints)}</div>
-          </div>` : ''}
-          ${isApplicableField(item.formula) ? `
-          <div class="space-y-1">
-            <div class="text-[10px] font-bold uppercase text-amber-400">Formula</div>
-            <div class="math-sheet-box text-xs">${formatSolutionText(item.formula)}</div>
-          </div>` : ''}
-          ${isApplicableField(item.calculator) ? `
-          <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 space-y-1">
-            <div class="text-[10px] font-bold uppercase text-purple-300">Calculator Input</div>
-            <div class="text-[11px] font-mono-code text-slate-300 leading-relaxed">${formatSolutionText(item.calculator)}</div>
-          </div>` : ''}
-          <div class="space-y-1">
-            <div class="text-[10px] font-bold uppercase text-emerald-400">${(isApplicableField(item.formula) || isApplicableField(item.calculator)) ? 'How to Solve' : 'Explanation'}</div>
-            <div class="math-sheet-box text-xs">${formatSolutionText(item.steps)}</div>
+
+          <div onclick="toggleWorkedGuideCard(${idx})" class="cursor-pointer select-none">
+            <p class="text-xs text-white font-semibold leading-relaxed hover:text-amber-200 transition">${item.question}</p>
+          </div>
+
+          <div id="guide-details-${idx}" class="hidden space-y-2.5 pt-2.5 border-t border-[#1E3A5F]">
+            <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 text-xs font-mono-code font-bold text-emerald-300">
+              Ans: ${item.answer}
+            </div>
+            ${isApplicableField(item.keypoints) ? `
+            <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
+              <div class="text-[10px] font-bold uppercase text-sky-400">Keypoints</div>
+              <div class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.keypoints)}</div>
+            </div>` : ''}
+            ${isApplicableField(item.formula) ? `
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold uppercase text-amber-400">Formula</div>
+              <div class="math-sheet-box text-xs">${formatSolutionText(item.formula)}</div>
+            </div>` : ''}
+            ${isApplicableField(item.calculator) ? `
+            <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 space-y-1">
+              <div class="text-[10px] font-bold uppercase text-purple-300">Calculator Input</div>
+              <div class="text-[11px] font-mono-code text-slate-300 leading-relaxed">${formatSolutionText(item.calculator)}</div>
+            </div>` : ''}
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold uppercase text-emerald-400">${(isApplicableField(item.formula) || isApplicableField(item.calculator)) ? 'How to Solve' : 'Explanation'}</div>
+              <div class="math-sheet-box text-xs">${formatSolutionText(item.steps)}</div>
+            </div>
           </div>
         `;
         list.appendChild(card);
