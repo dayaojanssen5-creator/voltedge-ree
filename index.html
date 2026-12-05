@@ -656,7 +656,7 @@
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <svg class="w-20 h-20 transform -rotate-90" viewBox="0 0 36 36">
                   <path class="text-[#0A192F]" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                  <path class="text-amber-400" stroke-dasharray="65.0, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path class="text-amber-400" stroke-dasharray="65.0, 100" stroke-width="3.5" stroke-linecap="round" stroke-currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                 </svg>
                 <span class="absolute font-mono-code text-xs font-bold text-white">REE</span>
               </div>
@@ -756,27 +756,6 @@
             </button>
           </div>
         </form>
-      </div>
-    </div>
-
-    <!-- DELETE WORKED GUIDE CONFIRMATION MODAL -->
-    <div id="delete-guide-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-5 z-50">
-      <div class="w-full max-w-sm bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-4 animate-view">
-        <div class="space-y-1.5">
-          <h3 class="font-heading font-extrabold text-base text-white">Delete this Worked Guide?</h3>
-          <p id="delete-guide-preview" class="text-xs text-slate-300 line-clamp-3 bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-2.5"></p>
-          <p class="text-[11px] text-slate-400">This will permanently remove the problem from your Worked Guides and Daily 10 pool.</p>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="closeDeleteGuideModal()"
-            class="py-2.5 px-3 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-slate-300 font-bold text-xs transition">
-            Cancel
-          </button>
-          <button type="button" onclick="confirmDeleteWorkedGuide()"
-            class="py-2.5 px-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs transition">
-            Yes, Delete
-          </button>
-        </div>
       </div>
     </div>
 
@@ -912,7 +891,6 @@
     let currentUserProfile = null;
     let currentAuthUser = null;
     let pendingRegSignup = null;
-    let pendingDeleteGuideId = null;
 
     function getScannedImageHashes() {
       try {
@@ -933,12 +911,6 @@
       } catch (e) {}
     }
 
-    function clearScannedImageHashes() {
-      try {
-        localStorage.removeItem(SCANNED_IMAGE_HASHES_KEY);
-      } catch (e) {}
-    }
-
     async function computeFileSha256(file) {
       const buffer = await file.arrayBuffer();
       const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
@@ -947,16 +919,51 @@
     }
 
     function normalizeQuestionText(text = '') {
-      return String(text || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      return String(text || '')
+        .toLowerCase()
+        .replace(/^\s*(?:q\s*\d+|question\s*\d+|\d+)\s*[:.)-]\s*/i, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function questionTokens(text = '') {
+      const stopWords = new Set(['the', 'a', 'an', 'of', 'in', 'on', 'at', 'to', 'for', 'is', 'are', 'was', 'were', 'find', 'what', 'which', 'how', 'with', 'from', 'by']);
+      return normalizeQuestionText(text)
+        .split(' ')
+        .filter(tok => tok.length > 1 && !stopWords.has(tok));
+    }
+
+    function isDuplicateQuestion(candidateText, existingNormalizedSet, existingItems = []) {
+      const norm = normalizeQuestionText(candidateText);
+      if (!norm) return false;
+      if (existingNormalizedSet.has(norm)) return true;
+
+      const candTokens = questionTokens(candidateText);
+      if (candTokens.length < 4) return false;
+      const candSet = new Set(candTokens);
+
+      return existingItems.some(item => {
+        const itemNorm = normalizeQuestionText(item.question);
+        if (!itemNorm) return false;
+        if (itemNorm.includes(norm) || norm.includes(itemNorm)) return true;
+
+        const itemTokens = questionTokens(item.question);
+        if (!itemTokens.length) return false;
+        let overlap = 0;
+        itemTokens.forEach(t => { if (candSet.has(t)) overlap++; });
+        const similarity = overlap / Math.max(candTokens.length, itemTokens.length);
+        return similarity >= 0.85;
+      });
     }
 
     function hasAnyNewQuestion(problems, existingItems = []) {
-      const existingQuestions = new Set(
+      const existingNormalizedSet = new Set(
         existingItems.map(item => normalizeQuestionText(item.question)).filter(Boolean)
       );
       return problems.some(p => {
-        const q = normalizeQuestionText(p.question);
-        return q && !existingQuestions.has(q);
+        const q = String(p.question || '').trim();
+        return q && !isDuplicateQuestion(q, existingNormalizedSet, existingItems);
       });
     }
 
@@ -1055,6 +1062,9 @@
         workedItems: hasRowWorkedItems
           ? row.worked_items
           : starterWorkedItems(),
+        customVaultItems: Array.isArray(row?.custom_vault_items)
+          ? row.custom_vault_items
+          : [],
         dailyDate: row?.daily_date || '',
         dailyQuestionIds: Array.isArray(row?.daily_question_ids) ? row.daily_question_ids : [],
         dailyReviewedIds: Array.isArray(row?.daily_reviewed_ids) ? row.daily_reviewed_ids : []
@@ -1065,26 +1075,40 @@
       currentUserProfile = profile;
       if (!currentAuthUser || !supabaseClient) return;
 
-      const { error } = await supabaseClient
+      const payload = {
+        id: currentAuthUser.id,
+        email: profile.email,
+        name: profile.name,
+        school: profile.school,
+        batch: profile.batch,
+        streak: profile.streak,
+        last_active_date: profile.lastActiveDate || '',
+        last_streak_award_date: profile.lastStreakAwardDate || '',
+        math_pct: profile.mathPct,
+        esas_pct: profile.esasPct,
+        ee_pct: profile.eePct,
+        worked_items: profile.workedItems || [],
+        daily_date: profile.dailyDate || '',
+        daily_question_ids: profile.dailyQuestionIds || [],
+        daily_reviewed_ids: profile.dailyReviewedIds || [],
+        updated_at: new Date().toISOString()
+      };
+
+      if (Array.isArray(profile.customVaultItems)) {
+        payload.custom_vault_items = profile.customVaultItems;
+      }
+
+      let { error } = await supabaseClient
         .from('user_profiles')
-        .upsert({
-          id: currentAuthUser.id,
-          email: profile.email,
-          name: profile.name,
-          school: profile.school,
-          batch: profile.batch,
-          streak: profile.streak,
-          last_active_date: profile.lastActiveDate || '',
-          last_streak_award_date: profile.lastStreakAwardDate || '',
-          math_pct: profile.mathPct,
-          esas_pct: profile.esasPct,
-          ee_pct: profile.eePct,
-          worked_items: profile.workedItems || [],
-          daily_date: profile.dailyDate || '',
-          daily_question_ids: profile.dailyQuestionIds || [],
-          daily_reviewed_ids: profile.dailyReviewedIds || [],
-          updated_at: new Date().toISOString()
-        }, { onConflict: 'id' });
+        .upsert(payload, { onConflict: 'id' });
+
+      if (error && /custom_vault_items/i.test(error.message)) {
+        delete payload.custom_vault_items;
+        const retry = await supabaseClient
+          .from('user_profiles')
+          .upsert(payload, { onConflict: 'id' });
+        error = retry.error;
+      }
 
       if (error) {
         console.error('Cloud save error:', error.message);
@@ -1120,6 +1144,7 @@
         esasPct: 65,
         eePct: 65,
         workedItems: starterWorkedItems(),
+        customVaultItems: [],
         dailyDate: '',
         dailyQuestionIds: [],
         dailyReviewedIds: []
@@ -1478,6 +1503,98 @@
       typesetMath(list);
     }
 
+    function formatFormulaForVault(rawFormula = '') {
+      const trimmed = String(rawFormula || '').trim();
+      if (!trimmed) return '';
+      if (/^\$\$[\s\S]*\$\$$/.test(trimmed) || /^\\\[[\s\S]*\\\]$/.test(trimmed)) {
+        return trimmed;
+      }
+      if (/^\\\(.*\\\)$/.test(trimmed)) {
+        return `$$${trimmed.slice(2, -2).trim()}$$`;
+      }
+      return `$$${trimmed}$$`;
+    }
+
+    function extractFormulaFromDraft(draft) {
+      if (isApplicableField(draft.formula)) {
+        return formatFormulaForVault(draft.formula);
+      }
+      const stepsStr = String(draft.steps || '');
+      const mathBlockMatch = stepsStr.match(/\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]/);
+      if (mathBlockMatch && isApplicableField(mathBlockMatch[0])) {
+        return formatFormulaForVault(mathBlockMatch[0]);
+      }
+      const eqLine = stepsStr
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .find(line => /^[A-Za-z0-9_\\]+(?:\s*\([^)]*\))?\s*=\s*[^=\n]+$/.test(line.replace(/^\d+\.\s*/, '')));
+      if (eqLine) {
+        return formatFormulaForVault(eqLine.replace(/^\d+\.\s*/, ''));
+      }
+      return '';
+    }
+
+    function buildFormulaTitleFromDraft(draft) {
+      const cleanQ = String(draft.question || '')
+        .replace(/^\s*(?:q\s*\d+|question\s*\d+|\d+)\s*[:.)-]\s*/i, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!cleanQ) return `${draft.subject} Scanned Formula`;
+      const shortTitle = cleanQ.length > 68 ? `${cleanQ.slice(0, 65).trim()}...` : cleanQ;
+      return `Scanned: ${shortTitle}`;
+    }
+
+    function normalizeFormulaKey(formula = '') {
+      return formatFormulaForVault(formula)
+        .replace(/\$\$|\\\[|\\\]|\\\(|\\\)/g, '')
+        .replace(/\s+/g, '')
+        .toLowerCase();
+    }
+
+    function addScannedFormulasToVault(user, newDrafts) {
+      if (!user || !Array.isArray(newDrafts) || !newDrafts.length) return 0;
+
+      const existingCustom = Array.isArray(user.customVaultItems) ? user.customVaultItems : [];
+      const existingFormulaKeys = new Set(
+        [...vaultData, ...existingCustom]
+          .map(item => normalizeFormulaKey(item.formula))
+          .filter(Boolean)
+      );
+
+      const addedItems = [];
+      newDrafts.forEach((draft, idx) => {
+        const extractedFormula = extractFormulaFromDraft(draft);
+        if (!extractedFormula) return;
+
+        const fKey = normalizeFormulaKey(extractedFormula);
+        if (!fKey || existingFormulaKeys.has(fKey)) return;
+        existingFormulaKeys.add(fKey);
+
+        const cat = ['EE', 'ESAS', 'MATH'].includes(draft.subject) ? draft.subject : 'EE';
+        const keypointLine = String(draft.keypoints || '').split(/\r?\n/)[0].trim();
+        const calcText = isApplicableField(draft.calculator)
+          ? String(draft.calculator).replace(/\r?\n/g, ' • ')
+          : `Answer: ${draft.answer || 'See solution'}`;
+
+        addedItems.push({
+          id: `vf_${Date.now()}_${idx}`,
+          cat,
+          title: buildFormulaTitleFromDraft(draft),
+          formula: extractedFormula,
+          calc: calcText,
+          note: keypointLine
+            ? `From scan (${cat}): ${keypointLine}`
+            : `Added automatically from new ${cat} scan.`
+        });
+      });
+
+      if (addedItems.length > 0) {
+        user.customVaultItems = [...addedItems, ...existingCustom];
+        return addedItems.length;
+      }
+      return 0;
+    }
+
     async function autoSaveDraftsToWorkedGuides(drafts) {
       if (!Array.isArray(drafts) || !drafts.length) return 0;
       const activeUser = getActiveUser();
@@ -1486,16 +1603,16 @@
       const storedUser = await touchActiveDay(activeUser);
       const existingItems = storedUser.workedItems || [];
 
-      const existingQuestions = new Set(
+      const existingNormalizedSet = new Set(
         existingItems.map(item => normalizeQuestionText(item.question)).filter(Boolean)
       );
 
       const newUniqueItems = [];
       drafts.forEach(draft => {
         if (currentBatchSavedIds.has(draft.id)) return;
-        const normalizedQ = normalizeQuestionText(draft.question);
-        if (normalizedQ && !existingQuestions.has(normalizedQ)) {
-          existingQuestions.add(normalizedQ);
+        const q = String(draft.question || '').trim();
+        if (q && !isDuplicateQuestion(q, existingNormalizedSet, existingItems)) {
+          existingNormalizedSet.add(normalizeQuestionText(q));
           currentBatchSavedIds.add(draft.id);
           newUniqueItems.push(draft);
         }
@@ -1503,16 +1620,21 @@
 
       if (newUniqueItems.length > 0) {
         storedUser.workedItems = [...newUniqueItems, ...existingItems];
+        const addedFormulas = addScannedFormulasToVault(storedUser, newUniqueItems);
         await persistUserProfile(storedUser);
         renderWorkedSolutions(storedUser);
         renderDailyQuestions(storedUser);
+        filterVault();
+        if (addedFormulas > 0) {
+          showToast(`Added ${addedFormulas} new ${addedFormulas === 1 ? 'formula' : 'formulas'} to Formula Vault!`);
+        }
       }
 
       return newUniqueItems.length;
     }
 
     /* =========================================================================
-       EDIT & DELETE SAVED WORKED GUIDES
+       EDIT SAVED WORKED GUIDES
        ========================================================================= */
 
     function openEditWorkedGuide(guideId) {
@@ -1588,61 +1710,6 @@
       renderDailyQuestions(user);
       await persistUserProfile(user);
       showToast('Worked Guide updated!');
-    }
-
-    function requestDeleteWorkedGuide(guideId) {
-      const user = getActiveUser();
-      if (!user || !Array.isArray(user.workedItems)) return;
-
-      const item = user.workedItems.find(i => i.id === guideId);
-      if (!item) return;
-
-      pendingDeleteGuideId = guideId;
-      const previewEl = document.getElementById('delete-guide-preview');
-      if (previewEl) previewEl.textContent = item.question;
-      document.getElementById('delete-guide-modal').classList.remove('hidden');
-    }
-
-    function closeDeleteGuideModal() {
-      pendingDeleteGuideId = null;
-      const modal = document.getElementById('delete-guide-modal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    async function confirmDeleteWorkedGuide() {
-      const guideId = pendingDeleteGuideId;
-      closeDeleteGuideModal();
-      if (!guideId) return;
-
-      const user = getActiveUser();
-      if (!user || !Array.isArray(user.workedItems)) return;
-
-      user.workedItems = user.workedItems.filter(item => item.id !== guideId);
-      delete dailySessionChoicesCache[guideId];
-      clearScannedImageHashes();
-
-      const existingDailyIds = Array.isArray(user.dailyQuestionIds) ? user.dailyQuestionIds : [];
-      if (existingDailyIds.includes(guideId)) {
-        const remainingDaily = existingDailyIds.filter(id => id !== guideId);
-        const dailySet = new Set(remainingDaily);
-        const candidates = user.workedItems.filter(item => !dailySet.has(item.id));
-        const targetSize = Math.min(10, user.workedItems.length);
-        while (remainingDaily.length < targetSize && candidates.length > 0) {
-          const randIdx = Math.floor(Math.random() * candidates.length);
-          const [picked] = candidates.splice(randIdx, 1);
-          remainingDaily.push(picked.id);
-        }
-        user.dailyQuestionIds = remainingDaily;
-      }
-
-      if (Array.isArray(user.dailyReviewedIds)) {
-        user.dailyReviewedIds = user.dailyReviewedIds.filter(id => id !== guideId);
-      }
-
-      renderWorkedSolutions(user);
-      renderDailyQuestions(user);
-      await persistUserProfile(user);
-      showToast('Worked Guide deleted');
     }
 
     function formatSolutionText(text = '') {
@@ -1771,10 +1838,10 @@
         const existingItems = activeUser?.workedItems || [];
 
         if (seenHashes.has(imageHash)) {
-          statusText.textContent = 'Same photo already scanned — no new questions to save.';
+          statusText.textContent = 'Repeated question photo — skipped saving.';
           pctText.textContent = '100%';
           bar.style.width = '100%';
-          showToast('Duplicate photo detected — skipped saving.');
+          showToast('Repeated scan detected — not saved.');
           event.target.value = '';
           return;
         }
@@ -1810,8 +1877,8 @@
           statusText.textContent = `Solved & saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}!`;
           showToast(`Saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}!`);
         } else {
-          statusText.textContent = 'Questions already in Worked Guides — skipped saving.';
-          showToast('No new questions — skipped saving.');
+          statusText.textContent = 'Repeated question — automatically not saved.';
+          showToast('Repeated question — not saved.');
         }
 
         pctText.textContent = '100%';
@@ -1860,7 +1927,7 @@
         if (savedCount > 0) {
           showToast(`Solved & saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}!`);
         } else {
-          showToast('Already in Worked Guides — skipped saving.');
+          showToast('Repeated question — not saved.');
         }
       } catch (err) {
         showToast(err.message || 'Connect /api/solve on Vercel to auto-solve');
@@ -1888,7 +1955,7 @@
 
       summary.textContent = autoSavedCount > 0
         ? `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved • ${autoSavedCount} New Saved`
-        : `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved • Already Saved`;
+        : `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved • Repeated (Not Saved)`;
       saveAllBtn.classList.add('hidden');
       container.innerHTML = '';
 
@@ -1950,7 +2017,7 @@
 
           <button type="button" onclick="switchTab('guide'); setGuideSubView('solutions');"
             class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-heading font-extrabold text-xs uppercase transition">
-            ${autoSavedCount > 0 ? 'Auto-Saved • View in Worked Guides →' : 'Already in Worked Guides • View →'}
+            ${autoSavedCount > 0 ? 'Auto-Saved • View in Worked Guides →' : 'Repeated Question (Not Saved) • View Guides →'}
           </button>
         `;
         container.appendChild(card);
@@ -2285,6 +2352,7 @@
 
       renderWorkedSolutions(user);
       renderDailyQuestions(user);
+      filterVault();
       refreshPrcCountdown();
 
       document.getElementById('auth-screen').classList.add('hidden');
@@ -2441,10 +2509,6 @@
               <button type="button" onclick="openEditWorkedGuide('${item.id}')" title="Edit Worked Guide"
                 class="px-2.5 py-1 rounded-lg bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-amber-300 text-[10px] font-bold transition flex items-center gap-1">
                 <span>✏️ Edit</span>
-              </button>
-              <button type="button" onclick="requestDeleteWorkedGuide('${item.id}')" title="Delete Worked Guide"
-                class="px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-[10px] font-bold transition flex items-center gap-1">
-                <span>🗑️ Delete</span>
               </button>
               <button type="button" onclick="toggleWorkedGuideCard(${idx})" aria-label="Toggle solution"
                 class="px-2.5 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-amber-300 text-[10px] font-bold transition flex items-center gap-1">
@@ -2620,6 +2684,12 @@
       }
     ];
 
+    function getAllVaultItems() {
+      const user = getActiveUser();
+      const custom = Array.isArray(user?.customVaultItems) ? user.customVaultItems : [];
+      return [...custom, ...vaultData];
+    }
+
     let activeVaultCat = 'ALL';
 
     function setVaultCategory(cat) {
@@ -2641,7 +2711,8 @@
       const list = document.getElementById('vault-list');
       list.innerHTML = '';
 
-      const filtered = vaultData.filter(item => {
+      const combinedVault = getAllVaultItems();
+      const filtered = combinedVault.filter(item => {
         const matchesCat = activeVaultCat === 'ALL' || item.cat === activeVaultCat;
         const matchesText = item.title.toLowerCase().includes(query) ||
                             item.formula.toLowerCase().includes(query) ||
