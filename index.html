@@ -436,7 +436,7 @@
             <div>
               <div class="flex items-center justify-between mb-2.5">
                 <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-slate-300">PRC Syllabus Weights (Quiz Estimate)</h3>
-                <span id="home-avg-badge" class="text-xs font-mono-code text-amber-400 font-bold">65.0% Estimate</span>
+                <span id="home-avg-badge" class="text-xs font-mono-code text-amber-400 font-bold">0.0% Estimate</span>
               </div>
               <div class="space-y-2.5">
                 <div class="bg-[#112240] border border-[#1E3A5F] rounded-xl p-3.5">
@@ -445,10 +445,10 @@
                       <span class="text-xs font-bold text-white">Mathematics</span>
                       <span class="ml-1.5 text-[10px] font-mono-code text-amber-400 bg-amber-400/10 px-1.5 py-0.5 rounded">25%</span>
                     </div>
-                    <span id="math-pct-label" class="text-xs font-mono-code font-bold text-slate-200">65%</span>
+                    <span id="math-pct-label" class="text-xs font-mono-code font-bold text-slate-200">0%</span>
                   </div>
                   <div class="w-full h-2 bg-[#0A192F] rounded-full overflow-hidden">
-                    <div id="math-pct-bar" class="h-full bg-amber-400 rounded-full" style="width: 65%"></div>
+                    <div id="math-pct-bar" class="h-full bg-amber-400 rounded-full" style="width: 0%"></div>
                   </div>
                 </div>
                 <div class="bg-[#112240] border border-[#1E3A5F] rounded-xl p-3.5">
@@ -457,10 +457,10 @@
                       <span class="text-xs font-bold text-white">ESAS</span>
                       <span class="ml-1.5 text-[10px] font-mono-code text-sky-400 bg-sky-400/10 px-1.5 py-0.5 rounded">30%</span>
                     </div>
-                    <span id="esas-pct-label" class="text-xs font-mono-code font-bold text-slate-200">65%</span>
+                    <span id="esas-pct-label" class="text-xs font-mono-code font-bold text-slate-200">0%</span>
                   </div>
                   <div class="w-full h-2 bg-[#0A192F] rounded-full overflow-hidden">
-                    <div id="esas-pct-bar" class="h-full bg-sky-400 rounded-full" style="width: 65%"></div>
+                    <div id="esas-pct-bar" class="h-full bg-sky-400 rounded-full" style="width: 0%"></div>
                   </div>
                 </div>
                 <div class="bg-[#112240] border border-[#1E3A5F] rounded-xl p-3.5">
@@ -469,10 +469,10 @@
                       <span class="text-xs font-bold text-white">EE Professional Subjects</span>
                       <span class="ml-1.5 text-[10px] font-mono-code text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded">45%</span>
                     </div>
-                    <span id="ee-pct-label" class="text-xs font-mono-code font-bold text-slate-200">65%</span>
+                    <span id="ee-pct-label" class="text-xs font-mono-code font-bold text-slate-200">0%</span>
                   </div>
                   <div class="w-full h-2 bg-[#0A192F] rounded-full overflow-hidden">
-                    <div id="ee-pct-bar" class="h-full bg-emerald-400 rounded-full" style="width: 65%"></div>
+                    <div id="ee-pct-bar" class="h-full bg-emerald-400 rounded-full" style="width: 0%"></div>
                   </div>
                 </div>
               </div>
@@ -657,7 +657,7 @@
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 flex items-center justify-between">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Projected REE Rating (Estimate)</span>
-                <div id="projected-rating" class="font-heading font-black text-3xl text-amber-400 mt-0.5">65.0%</div>
+                <div id="projected-rating" class="font-heading font-black text-3xl text-amber-400 mt-0.5">0.0%</div>
                 <span id="saved-guide-badge" class="inline-block mt-1 text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">
                   Saved Problems: 10
                 </span>
@@ -1180,17 +1180,17 @@
       return currentUserProfile;
     }
 
-    function computeSubjectRating(stats, fallbackPct = 65) {
+    function computeSubjectRating(stats) {
       const attempts = Number(stats?.attempts || 0);
       const correct = Number(stats?.correct || 0);
-      if (attempts <= 0) return Number(fallbackPct ?? 65);
+      if (attempts <= 0) return 0;
       return Math.round((correct / attempts) * 100);
     }
 
     function syncRatingDisplay(user) {
-      const mathPct = computeSubjectRating(user.subjectStats?.MATH, user.mathPct);
-      const esasPct = computeSubjectRating(user.subjectStats?.ESAS, user.esasPct);
-      const eePct = computeSubjectRating(user.subjectStats?.EE, user.eePct);
+      const mathPct = computeSubjectRating(user.subjectStats?.MATH);
+      const esasPct = computeSubjectRating(user.subjectStats?.ESAS);
+      const eePct = computeSubjectRating(user.subjectStats?.EE);
 
       user.mathPct = mathPct;
       user.esasPct = esasPct;
@@ -1237,9 +1237,9 @@
         streak: Number(row?.streak ?? 1),
         lastActiveDate: row?.last_active_date || '',
         lastStreakAwardDate: row?.last_streak_award_date || '',
-        mathPct: Number(row?.math_pct ?? 65),
-        esasPct: Number(row?.esas_pct ?? 65),
-        eePct: Number(row?.ee_pct ?? 65),
+        mathPct: computeSubjectRating(subjectStats.MATH),
+        esasPct: computeSubjectRating(subjectStats.ESAS),
+        eePct: computeSubjectRating(subjectStats.EE),
         subjectStats,
         workedItems: hasRowWorkedItems
           ? row.worked_items
@@ -1328,9 +1328,9 @@
         streak: 1,
         lastActiveDate: getLocalDateKey(),
         lastStreakAwardDate: '',
-        mathPct: 65,
-        esasPct: 65,
-        eePct: 65,
+        mathPct: 0,
+        esasPct: 0,
+        eePct: 0,
         subjectStats: {
           MATH: { attempts: 0, correct: 0 },
           ESAS: { attempts: 0, correct: 0 },
