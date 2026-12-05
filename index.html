@@ -661,7 +661,23 @@
     } catch (e) {
       console.error('Supabase init error:', e);
     }
-
+if (supabaseClient && supabaseClient.auth) {
+  supabaseClient.auth.onAuthStateChange(async (event, session) => {
+    if (event === 'PASSWORD_RECOVERY') {
+      const newPassword = prompt('Enter your new password (at least 6 characters):');
+      if (newPassword && newPassword.length >= 6) {
+        const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
+        if (error) {
+          alert('Failed to update password: ' + error.message);
+        } else {
+          alert('Password updated! You can now sign in with your new password.');
+        }
+      } else if (newPassword !== null) {
+        alert('Password must be at least 6 characters.');
+      }
+    }
+  });
+}
     const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v4';
 
     let lastSolvedDrafts = [];
