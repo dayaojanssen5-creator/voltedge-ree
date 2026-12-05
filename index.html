@@ -682,6 +682,104 @@
       </main>
     </div>
 
+    <!-- EDIT SAVED WORKED GUIDE MODAL -->
+    <div id="edit-guide-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div class="w-full max-w-xl bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto web-scroll animate-view">
+        <div class="flex items-center justify-between pb-2.5 border-b border-[#1E3A5F]">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">WORKED GUIDE EDITOR</span>
+            <h3 class="font-heading font-extrabold text-sm sm:text-base text-white">Edit Saved Problem</h3>
+          </div>
+          <button type="button" onclick="closeEditGuideModal()"
+            class="px-2.5 py-1 rounded-lg bg-[#0A192F] text-slate-300 hover:text-white text-xs font-bold">
+            ✕
+          </button>
+        </div>
+
+        <form id="edit-guide-form" onsubmit="handleSaveEditedGuide(event)" class="space-y-3">
+          <input type="hidden" id="edit-guide-id" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="edit-guide-subject" class="block text-[10px] font-bold uppercase tracking-wider text-slate-300 mb-1">Subject</label>
+              <select id="edit-guide-subject" class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                <option value="EE">EE Professional Subjects (45%)</option>
+                <option value="ESAS">ESAS &amp; PEC (30%)</option>
+                <option value="MATH">Mathematics (25%)</option>
+              </select>
+            </div>
+            <div>
+              <label for="edit-guide-answer" class="block text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Final Answer</label>
+              <input id="edit-guide-answer" type="text" required placeholder="e.g., 11.55 A ∠ -53.13°"
+                class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs font-mono-code text-white focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <div>
+            <label for="edit-guide-question" class="block text-[10px] font-bold uppercase tracking-wider text-slate-300 mb-1">Problem Statement</label>
+            <textarea id="edit-guide-question" rows="3" required
+              class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div>
+            <label for="edit-guide-keypoints" class="block text-[10px] font-bold uppercase tracking-wider text-sky-400 mb-1">Keypoints (Optional)</label>
+            <textarea id="edit-guide-keypoints" rows="2"
+              class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div>
+            <label for="edit-guide-formula" class="block text-[10px] font-bold uppercase tracking-wider text-amber-400 mb-1">Formula (LaTeX / Optional)</label>
+            <textarea id="edit-guide-formula" rows="2"
+              class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs font-mono-code text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div>
+            <label for="edit-guide-calculator" class="block text-[10px] font-bold uppercase tracking-wider text-purple-300 mb-1">Calculator Input (Optional)</label>
+            <textarea id="edit-guide-calculator" rows="2"
+              class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs font-mono-code text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div>
+            <label for="edit-guide-steps" class="block text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Step-by-Step Solution / Explanation</label>
+            <textarea id="edit-guide-steps" rows="4" required
+              class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button type="button" onclick="closeEditGuideModal()"
+              class="py-2.5 px-3 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-slate-300 font-bold text-xs transition">
+              Cancel
+            </button>
+            <button type="submit"
+              class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition">
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- DELETE WORKED GUIDE CONFIRMATION MODAL -->
+    <div id="delete-guide-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-5 z-50">
+      <div class="w-full max-w-sm bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-4 animate-view">
+        <div class="space-y-1.5">
+          <h3 class="font-heading font-extrabold text-base text-white">Delete this Worked Guide?</h3>
+          <p id="delete-guide-preview" class="text-xs text-slate-300 line-clamp-3 bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-2.5"></p>
+          <p class="text-[11px] text-slate-400">This will permanently remove the problem from your Worked Guides and Daily 10 pool.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="closeDeleteGuideModal()"
+            class="py-2.5 px-3 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-slate-300 font-bold text-xs transition">
+            Cancel
+          </button>
+          <button type="button" onclick="confirmDeleteWorkedGuide()"
+            class="py-2.5 px-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs transition">
+            Yes, Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- SAMPLE REE PROBLEM PREVIEW MODAL -->
     <div id="sample-preview-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
       <div class="w-full max-w-lg bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto animate-view">
@@ -814,6 +912,7 @@
     let currentUserProfile = null;
     let currentAuthUser = null;
     let pendingRegSignup = null;
+    let pendingDeleteGuideId = null;
 
     function getScannedImageHashes() {
       try {
@@ -831,6 +930,12 @@
       hashes.add(hash);
       try {
         localStorage.setItem(SCANNED_IMAGE_HASHES_KEY, JSON.stringify(Array.from(hashes).slice(-100)));
+      } catch (e) {}
+    }
+
+    function clearScannedImageHashes() {
+      try {
+        localStorage.removeItem(SCANNED_IMAGE_HASHES_KEY);
       } catch (e) {}
     }
 
@@ -934,6 +1039,7 @@
     }
 
     function mapRowToProfile(row, authUser) {
+      const hasRowWorkedItems = Array.isArray(row?.worked_items);
       return {
         id: authUser.id,
         email: row?.email || authUser.email,
@@ -946,7 +1052,7 @@
         mathPct: Number(row?.math_pct ?? 65),
         esasPct: Number(row?.esas_pct ?? 65),
         eePct: Number(row?.ee_pct ?? 65),
-        workedItems: Array.isArray(row?.worked_items) && row.worked_items.length
+        workedItems: hasRowWorkedItems
           ? row.worked_items
           : starterWorkedItems(),
         dailyDate: row?.daily_date || '',
@@ -1135,11 +1241,7 @@
     async function ensureDailyChallengeForToday(user, forceReshuffle = false) {
       if (!user) return user;
       const todayKey = getLocalDateKey();
-      const pool = user.workedItems && user.workedItems.length ? user.workedItems : starterWorkedItems();
-
-      if (!user.workedItems || !user.workedItems.length) {
-        user.workedItems = pool;
-      }
+      const pool = Array.isArray(user.workedItems) ? user.workedItems : [];
 
       const existingIds = new Set(pool.map(i => i.id));
       const validSavedIds = Array.isArray(user.dailyQuestionIds)
@@ -1284,6 +1386,20 @@
       const list = document.getElementById('daily-questions-list');
       list.innerHTML = '';
 
+      if (!dailyItems.length) {
+        list.innerHTML = `
+          <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-6 text-center space-y-2.5">
+            <p class="text-xs font-bold text-white">No Worked Guides saved yet</p>
+            <p class="text-[11px] text-slate-400">Scan or paste a problem first so Daily 10 can pull random questions from your collection.</p>
+            <button type="button" onclick="setGuideSubView('scan')"
+              class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
+              📷 Scan a Problem
+            </button>
+          </div>
+        `;
+        return;
+      }
+
       const reviewedSet = new Set(user.dailyReviewedIds || []);
 
       dailyItems.forEach((item, idx) => {
@@ -1393,6 +1509,142 @@
       }
 
       return newUniqueItems.length;
+    }
+
+    /* =========================================================================
+       EDIT & DELETE SAVED WORKED GUIDES
+       ========================================================================= */
+
+    function openEditWorkedGuide(guideId) {
+      const user = getActiveUser();
+      if (!user || !Array.isArray(user.workedItems)) return;
+
+      const item = user.workedItems.find(i => i.id === guideId);
+      if (!item) return;
+
+      document.getElementById('edit-guide-id').value = item.id;
+      document.getElementById('edit-guide-subject').value = ['EE', 'ESAS', 'MATH'].includes(item.subject) ? item.subject : 'EE';
+      document.getElementById('edit-guide-answer').value = item.answer || '';
+      document.getElementById('edit-guide-question').value = item.question || '';
+      document.getElementById('edit-guide-keypoints').value = item.keypoints || '';
+      document.getElementById('edit-guide-formula').value = item.formula || '';
+      document.getElementById('edit-guide-calculator').value = item.calculator || '';
+      document.getElementById('edit-guide-steps').value = item.steps || '';
+
+      document.getElementById('edit-guide-modal').classList.remove('hidden');
+    }
+
+    function closeEditGuideModal() {
+      const modal = document.getElementById('edit-guide-modal');
+      if (modal) modal.classList.add('hidden');
+      const form = document.getElementById('edit-guide-form');
+      if (form) form.reset();
+    }
+
+    async function handleSaveEditedGuide(event) {
+      if (event) event.preventDefault();
+      const user = getActiveUser();
+      if (!user || !Array.isArray(user.workedItems)) return;
+
+      const id = document.getElementById('edit-guide-id').value;
+      const subject = document.getElementById('edit-guide-subject').value;
+      const answer = document.getElementById('edit-guide-answer').value.trim();
+      const question = document.getElementById('edit-guide-question').value.trim();
+      const keypoints = document.getElementById('edit-guide-keypoints').value.trim();
+      const formula = document.getElementById('edit-guide-formula').value.trim();
+      const calculator = document.getElementById('edit-guide-calculator').value.trim();
+      const steps = document.getElementById('edit-guide-steps').value.trim();
+
+      if (!question || !answer || !steps) {
+        showToast('Question, Answer, and Steps are required');
+        return;
+      }
+
+      let found = false;
+      user.workedItems = user.workedItems.map(item => {
+        if (item.id !== id) return item;
+        found = true;
+        return {
+          ...item,
+          subject: ['EE', 'ESAS', 'MATH'].includes(subject) ? subject : 'EE',
+          question,
+          answer,
+          keypoints,
+          formula: isApplicableField(formula) ? formula : '',
+          calculator: isApplicableField(calculator) ? calculator : '',
+          steps
+        };
+      });
+
+      if (!found) {
+        closeEditGuideModal();
+        return;
+      }
+
+      // Clear cached multiple-choice options for this item so updated answer reflects immediately
+      delete dailySessionChoicesCache[id];
+
+      closeEditGuideModal();
+      renderWorkedSolutions(user);
+      renderDailyQuestions(user);
+      await persistUserProfile(user);
+      showToast('Worked Guide updated!');
+    }
+
+    function requestDeleteWorkedGuide(guideId) {
+      const user = getActiveUser();
+      if (!user || !Array.isArray(user.workedItems)) return;
+
+      const item = user.workedItems.find(i => i.id === guideId);
+      if (!item) return;
+
+      pendingDeleteGuideId = guideId;
+      const previewEl = document.getElementById('delete-guide-preview');
+      if (previewEl) previewEl.textContent = item.question;
+      document.getElementById('delete-guide-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteGuideModal() {
+      pendingDeleteGuideId = null;
+      const modal = document.getElementById('delete-guide-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    async function confirmDeleteWorkedGuide() {
+      const guideId = pendingDeleteGuideId;
+      closeDeleteGuideModal();
+      if (!guideId) return;
+
+      const user = getActiveUser();
+      if (!user || !Array.isArray(user.workedItems)) return;
+
+      user.workedItems = user.workedItems.filter(item => item.id !== guideId);
+      delete dailySessionChoicesCache[guideId];
+      clearScannedImageHashes();
+
+      // Remove from today's Daily 10 deck and backfill with another available guide if possible
+      const existingDailyIds = Array.isArray(user.dailyQuestionIds) ? user.dailyQuestionIds : [];
+      if (existingDailyIds.includes(guideId)) {
+        const remainingDaily = existingDailyIds.filter(id => id !== guideId);
+        const dailySet = new Set(remainingDaily);
+        const candidates = user.workedItems.filter(item => !dailySet.has(item.id));
+        const targetSize = Math.min(10, user.workedItems.length);
+        while (remainingDaily.length < targetSize && candidates.length > 0) {
+          const randIdx = Math.floor(Math.random() * candidates.length);
+          const [picked] = candidates.splice(randIdx, 1);
+          remainingDaily.push(picked.id);
+        }
+        user.dailyQuestionIds = remainingDaily;
+      }
+
+      if (Array.isArray(user.dailyReviewedIds)) {
+        user.dailyReviewedIds = user.dailyReviewedIds.filter(id => id !== guideId);
+      }
+
+      renderWorkedSolutions(user);
+      renderDailyQuestions(user);
+      await persistUserProfile(user);
+      showToast('Worked Guide deleted');
     }
 
     function formatSolutionText(text = '') {
@@ -2133,7 +2385,7 @@
     }
 
     function renderWorkedSolutions(user) {
-      const items = user.workedItems || starterWorkedItems();
+      const items = Array.isArray(user.workedItems) ? user.workedItems : starterWorkedItems();
       document.getElementById('guide-count-label').textContent = items.length;
       document.getElementById('tab-count-badge').textContent = items.length;
       document.getElementById('saved-guide-badge').textContent = `Saved Problems: ${items.length}`;
@@ -2145,6 +2397,20 @@
       const list = document.getElementById('worked-solutions-list');
       list.innerHTML = '';
 
+      if (!filtered.length) {
+        list.innerHTML = `
+          <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-6 text-center space-y-2.5">
+            <p class="text-xs font-bold text-white">No Worked Guides in this view</p>
+            <p class="text-[11px] text-slate-400">Scan or paste a problem to automatically save it here.</p>
+            <button type="button" onclick="setGuideSubView('scan')"
+              class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
+              📷 Scan a Problem
+            </button>
+          </div>
+        `;
+        return;
+      }
+
       filtered.forEach(item => {
         const badgeColor = item.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
                            item.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
@@ -2153,8 +2419,20 @@
         card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3';
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${item.subject}</span>
-            <span class="text-[11px] font-mono-code text-emerald-400 font-bold">Ans: ${item.answer}</span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${item.subject}</span>
+              <span class="text-[11px] font-mono-code text-emerald-400 font-bold">Ans: ${item.answer}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="openEditWorkedGuide('${item.id}')" title="Edit Worked Guide"
+                class="px-2.5 py-1 rounded-lg bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-amber-300 text-[10px] font-bold transition flex items-center gap-1">
+                <span>✏️ Edit</span>
+              </button>
+              <button type="button" onclick="requestDeleteWorkedGuide('${item.id}')" title="Delete Worked Guide"
+                class="px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-[10px] font-bold transition flex items-center gap-1">
+                <span>🗑️ Delete</span>
+              </button>
+            </div>
           </div>
           <p class="text-xs text-white font-semibold leading-relaxed">${item.question}</p>
           ${isApplicableField(item.keypoints) ? `
