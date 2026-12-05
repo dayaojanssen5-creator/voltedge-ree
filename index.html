@@ -6,7 +6,7 @@
   <title>VOLTEDGE REE | Auto-Solve &amp; Study Guide</title>
   <link rel="icon" type="image/webp" href="/logo.png.webp" />
   <link rel="apple-touch-icon" href="/logo.png.webp" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
   <script>
     window.MathJax = {
@@ -17,7 +17,7 @@
       svg: { fontCache: 'global' }
     };
   </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -372,7 +372,7 @@
               <div class="flex items-center justify-between gap-2 mb-2">
                 <div class="min-w-0">
                   <span id="batch-badge" class="text-[10px] font-bold uppercase tracking-widest text-amber-400">PRC APRIL 26–27, 2027 REE EXAM</span>
-                  <p id="filing-info" class="text-[10px] text-slate-400 mt-0.5 truncate">LERIS Filing: Jan 26 – Mar 29, 2027 • Day 1 Starts 8:00 AM PHT</p>
+                  <p id="filing-info" class="text-[10px] text-slate-400 mt-0.5">LERIS Filing: Jan 26 – Mar 29, 2027 • Day 1 Starts 8:00 AM PHT</p>
                 </div>
                 <select id="exam-schedule-select" onchange="updateTargetExam()" class="bg-[#0A192F] border border-[#1E3A5F] rounded-lg px-2 py-1 text-[10px] font-bold text-amber-300 focus:outline-none shrink-0">
                   <option value="2027-04-26T08:00:00+08:00">Apr 26, 2027</option>
@@ -422,12 +422,12 @@
                   <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">DAILY REVIEW DRILL</span>
                   <h3 class="font-heading font-bold text-sm text-white">Today's 10 Questions from Worked Guides</h3>
                 </div>
-                <span id="home-daily-progress" class="text-[11px] font-mono-code font-bold px-2.5 py-1 rounded-lg bg-[#0A192F] border border-[#1E3A5F] text-emerald-400">0 / 10</span>
+                <span id="home-daily-progress" class="whitespace-nowrap shrink-0 text-[11px] font-mono-code font-bold px-2.5 py-1 rounded-lg bg-[#0A192F] border border-[#1E3A5F] text-emerald-400">0 / 10</span>
               </div>
               <p class="text-xs text-slate-400 leading-relaxed">
-                Every day, 10 random multiple-choice problems are pulled from your saved Worked Guides so you practice picking the right answer before viewing the solution.
+                Every day, 10 random multiple-choice problems are pulled from your saved Worked Guides. Once all 10 are answered, the quiz locks and resets at 24:00.
               </p>
-              <button onclick="switchTab('guide'); setGuideSubView('daily');"
+              <button id="home-daily-cta" onclick="switchTab('guide'); setGuideSubView('daily');"
                 class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition">
                 Start Today's 10 Questions →
               </button>
@@ -436,7 +436,7 @@
             <div>
               <div class="flex items-center justify-between mb-2.5">
                 <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-slate-300">PRC Syllabus Weights (Quiz Estimate)</h3>
-                <span id="home-avg-badge" class="text-xs font-mono-code text-amber-400 font-bold">0.0% Estimate</span>
+                <span id="home-avg-badge" class="text-xs font-mono-code text-amber-400 font-bold">Answer 10+ questions</span>
               </div>
               <div class="space-y-2.5">
                 <div class="bg-[#112240] border border-[#1E3A5F] rounded-xl p-3.5">
@@ -445,7 +445,7 @@
                       <span class="text-xs font-bold text-white">Mathematics</span>
                       <span class="ml-1.5 text-[10px] font-mono-code text-amber-400 bg-amber-400/10 px-1.5 py-0.5 rounded">25%</span>
                     </div>
-                    <span id="math-pct-label" class="text-xs font-mono-code font-bold text-slate-200">0%</span>
+                    <span id="math-pct-label" class="text-xs font-mono-code font-bold text-slate-200">—</span>
                   </div>
                   <div class="w-full h-2 bg-[#0A192F] rounded-full overflow-hidden">
                     <div id="math-pct-bar" class="h-full bg-amber-400 rounded-full" style="width: 0%"></div>
@@ -457,7 +457,7 @@
                       <span class="text-xs font-bold text-white">ESAS</span>
                       <span class="ml-1.5 text-[10px] font-mono-code text-sky-400 bg-sky-400/10 px-1.5 py-0.5 rounded">30%</span>
                     </div>
-                    <span id="esas-pct-label" class="text-xs font-mono-code font-bold text-slate-200">0%</span>
+                    <span id="esas-pct-label" class="text-xs font-mono-code font-bold text-slate-200">—</span>
                   </div>
                   <div class="w-full h-2 bg-[#0A192F] rounded-full overflow-hidden">
                     <div id="esas-pct-bar" class="h-full bg-sky-400 rounded-full" style="width: 0%"></div>
@@ -469,7 +469,7 @@
                       <span class="text-xs font-bold text-white">EE Professional Subjects</span>
                       <span class="ml-1.5 text-[10px] font-mono-code text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded">45%</span>
                     </div>
-                    <span id="ee-pct-label" class="text-xs font-mono-code font-bold text-slate-200">0%</span>
+                    <span id="ee-pct-label" class="text-xs font-mono-code font-bold text-slate-200">—</span>
                   </div>
                   <div class="w-full h-2 bg-[#0A192F] rounded-full overflow-hidden">
                     <div id="ee-pct-bar" class="h-full bg-emerald-400 rounded-full" style="width: 0%"></div>
@@ -588,10 +588,25 @@
                     <span id="daily-date-label" class="text-[10px] font-mono-code font-bold uppercase text-amber-400">TODAY'S DECK</span>
                     <h3 class="font-heading font-extrabold text-sm text-white">10 Random Questions from Worked Guides</h3>
                   </div>
-                  <button type="button" onclick="reshuffleDailyQuestions()"
+                  <button type="button" id="daily-reshuffle-btn" onclick="reshuffleDailyQuestions()"
                     class="px-3 py-1.5 rounded-lg bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-amber-300 font-bold text-[11px] transition">
                     🔀 New Random 10
                   </button>
+                </div>
+
+                <!-- DAILY LOCK BANNER (SHOWN ONCE ALL 10 ARE ANSWERED UNTIL 24:00) -->
+                <div id="daily-lock-banner" class="hidden rounded-xl bg-amber-400/10 border border-amber-400/40 p-3 flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-2">
+                    <span class="text-base">🔒</span>
+                    <div>
+                      <div class="text-xs font-extrabold text-amber-300">Daily Quiz Completed &amp; Locked</div>
+                      <p class="text-[11px] text-slate-300">All questions answered for today. Unlocks automatically at 24:00.</p>
+                    </div>
+                  </div>
+                  <div class="bg-[#0A192F] border border-amber-400/30 rounded-lg px-2.5 py-1.5 text-right shrink-0">
+                    <div class="text-[9px] uppercase text-slate-400">Resets at 24:00</div>
+                    <div id="daily-reset-countdown" class="font-mono-code text-xs font-bold text-amber-400">--:--:--</div>
+                  </div>
                 </div>
 
                 <div class="flex items-center justify-between text-[11px]">
@@ -629,7 +644,7 @@
             </div>
 
             <div class="relative">
-              <input id="vault-search" type="text" oninput="filterVault()" placeholder="Search ohm, transformer, synchronous, per-unit, laplace, PEC, thermo..."
+              <input id="vault-search" type="text" oninput="filterVault()" placeholder="Search formulas…"
                 class="w-full bg-[#112240] border border-[#1E3A5F] rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
               <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
@@ -657,7 +672,7 @@
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 flex items-center justify-between">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Projected REE Rating (Estimate)</span>
-                <div id="projected-rating" class="font-heading font-black text-3xl text-amber-400 mt-0.5">0.0%</div>
+                <div id="projected-rating" class="font-heading font-black text-3xl text-amber-400 mt-0.5">—</div>
                 <span id="saved-guide-badge" class="inline-block mt-1 text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">
                   Saved Problems: 10
                 </span>
@@ -691,7 +706,7 @@
       </main>
     </div>
 
-    <!-- RESET PASSWORD MODAL (TIKTOK IN-APP BROWSER SAFE) -->
+    <!-- RESET PASSWORD MODAL -->
     <div id="reset-password-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
       <div class="w-full max-w-md bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 animate-view">
         <div class="flex items-center justify-between pb-2.5 border-b border-[#1E3A5F]">
@@ -864,7 +879,7 @@
         <div class="bg-[#0A192F] border border-purple-400/30 rounded-xl p-3 space-y-1">
           <div class="text-[10px] font-heading font-bold uppercase text-purple-300">Calculator Input (Casio fx-991EX)</div>
           <div class="text-xs font-mono-code text-slate-200 leading-relaxed">
-            MENU → 2 (Complex): ( 400 ÷ √3 ) ÷ ( 12 + 16i ) = → OPTN ▼ 1 (r∠θ) =
+            MENU → 2 (Complex): ( 400 ÷ √(3) ) ÷ ( 12 + 16i ) = → OPTN ▼ 1 (r∠θ) =
           </div>
         </div>
 
@@ -988,6 +1003,7 @@
 
     const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v4';
     const SCANNED_IMAGE_HASHES_KEY = 'voltedge_ree_scanned_image_hashes_v1';
+    const DAILY_QUIZ_LOCK_KEY = 'voltedge_daily_quiz_lock_v1';
 
     let lastSolvedDrafts = [];
     let currentBatchSavedIds = new Set();
@@ -997,6 +1013,135 @@
     let pendingRegSignup = null;
     let otpCooldownSeconds = 0;
     let otpCooldownTimer = null;
+    let dailyResetCountdownTimer = null;
+
+    // --- 24:00 (MIDNIGHT) LOCK & RESET HELPERS ---
+    function getNextMidnightTimestamp(now = new Date()) {
+      return new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+        0,
+        0,
+        0,
+        0
+      ).getTime();
+    }
+
+    function getDailyLockStorageKey(user) {
+      const uid = user?.id || user?.email || 'guest';
+      return `${DAILY_QUIZ_LOCK_KEY}_${uid}`;
+    }
+
+    function readLocalDailyQuizState(user) {
+      const key = getDailyLockStorageKey(user);
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed.expiresAt || Date.now() >= parsed.expiresAt) {
+          localStorage.removeItem(key);
+          return null;
+        }
+        return parsed;
+      } catch {
+        localStorage.removeItem(key);
+        return null;
+      }
+    }
+
+    function saveLocalDailyQuizState(user) {
+      if (!user) return;
+      const key = getDailyLockStorageKey(user);
+      const total = (user.dailyQuestionIds || []).length;
+      const reviewed = (user.dailyReviewedIds || []).filter(id => (user.dailyQuestionIds || []).includes(id));
+      const completed = total > 0 && reviewed.length >= total;
+      const payload = {
+        dailyDate: user.dailyDate || getLocalDateKey(),
+        dailyQuestionIds: user.dailyQuestionIds || [],
+        dailyReviewedIds: reviewed,
+        dailyAnswers: user.dailyAnswers || {},
+        completed,
+        expiresAt: getNextMidnightTimestamp()
+      };
+      try {
+        localStorage.setItem(key, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function isDailyQuizLocked(user) {
+      if (!user) return false;
+      const total = (user.dailyQuestionIds || []).length;
+      if (total === 0) return false;
+
+      const localState = readLocalDailyQuizState(user);
+      if (localState && localState.completed && Date.now() < localState.expiresAt) {
+        return true;
+      }
+
+      const todayKey = getLocalDateKey();
+      const reviewedCount = (user.dailyReviewedIds || []).filter(id => (user.dailyQuestionIds || []).includes(id)).length;
+      return user.dailyDate === todayKey && reviewedCount >= total;
+    }
+
+    function formatRemainingUntil24(ms) {
+      const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+      const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+      const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+      const seconds = String(totalSeconds % 60).padStart(2, '0');
+      return `${hours}:${minutes}:${seconds}`;
+    }
+
+    function syncDailyLockCountdown(user) {
+      const bannerEl = document.getElementById('daily-lock-banner');
+      const countdownEl = document.getElementById('daily-reset-countdown');
+      const reshuffleBtn = document.getElementById('daily-reshuffle-btn');
+      const homeCta = document.getElementById('home-daily-cta');
+
+      if (dailyResetCountdownTimer) {
+        clearInterval(dailyResetCountdownTimer);
+        dailyResetCountdownTimer = null;
+      }
+
+      const locked = isDailyQuizLocked(user);
+      if (reshuffleBtn) {
+        reshuffleBtn.classList.toggle('hidden', locked);
+      }
+      if (homeCta) {
+        homeCta.textContent = locked
+          ? '🔒 Completed Today (Resets at 24:00) • View Summary →'
+          : "Start Today's 10 Questions →";
+      }
+
+      if (!locked) {
+        if (bannerEl) bannerEl.classList.add('hidden');
+        return;
+      }
+
+      if (bannerEl) bannerEl.classList.remove('hidden');
+
+      const localState = readLocalDailyQuizState(user);
+      const expiresAt = localState?.expiresAt || getNextMidnightTimestamp();
+
+      const tick = async () => {
+        const remaining = expiresAt - Date.now();
+        if (remaining <= 0) {
+          clearInterval(dailyResetCountdownTimer);
+          dailyResetCountdownTimer = null;
+          localStorage.removeItem(getDailyLockStorageKey(user));
+          const refreshed = await ensureDailyChallengeForToday(user, false);
+          renderDailyQuestions(refreshed);
+          showToast('24:00 Reset! Today\'s new 10 questions are unlocked.');
+          return;
+        }
+        if (countdownEl) {
+          countdownEl.textContent = formatRemainingUntil24(remaining);
+        }
+      };
+
+      tick();
+      dailyResetCountdownTimer = setInterval(tick, 1000);
+    }
 
     function escapeHtml(s) {
       return String(s ?? '')
@@ -1070,16 +1215,6 @@
       });
     }
 
-    function hasAnyNewQuestion(problems, existingItems = []) {
-      const existingNormalizedSet = new Set(
-        existingItems.map(item => normalizeQuestionText(item.question)).filter(Boolean)
-      );
-      return problems.some(p => {
-        const q = String(p.question || '').trim();
-        return q && !isDuplicateQuestion(q, existingNormalizedSet, existingItems);
-      });
-    }
-
     function openResetPasswordModal() {
       showAuthError('');
       const loginEmail = document.getElementById('login-email')?.value.trim().toLowerCase() || '';
@@ -1146,7 +1281,7 @@
       if (type === 'privacy') {
         title.textContent = 'Privacy Notice';
         body.textContent =
-          'VOLTEDGE REE stores your account profile, study notes, and quiz progress in Supabase, and hosts the app on Vercel. When you scan or submit a problem, the image or question text is sent to /api/solve for AI-generated study breakdowns. Please consult legal counsel for formal compliance under the Philippine Data Privacy Act.';
+          'VOLTEDGE REE stores your account details (name, email, school, target exam), saved Worked Guides, custom formulas, and daily quiz progress in Supabase while your account is active, and processes scanned or typed problems through /api/solve to generate study breakdowns. To request account or data deletion, email privacy@voltedge.app.';
       } else {
         title.textContent = 'Terms of Use';
         body.textContent =
@@ -1188,29 +1323,44 @@
     }
 
     function syncRatingDisplay(user) {
-      const mathPct = computeSubjectRating(user.subjectStats?.MATH);
-      const esasPct = computeSubjectRating(user.subjectStats?.ESAS);
-      const eePct = computeSubjectRating(user.subjectStats?.EE);
+      const W = { MATH: 0.25, ESAS: 0.30, EE: 0.45 };
+      const ids = { MATH: 'math', ESAS: 'esas', EE: 'ee' };
+      let num = 0;
+      let den = 0;
+      let total = 0;
 
-      user.mathPct = mathPct;
-      user.esasPct = esasPct;
-      user.eePct = eePct;
+      Object.keys(W).forEach(k => {
+        const st = user.subjectStats?.[k] || { attempts: 0, correct: 0 };
+        const attempts = Number(st.attempts || 0);
+        const pct = attempts > 0 ? computeSubjectRating(st) : null;
+        total += attempts;
+        user[ids[k] + 'Pct'] = pct ?? 0;
 
-      const avg = ((mathPct * 0.25) + (esasPct * 0.30) + (eePct * 0.45)).toFixed(1);
-      const avgNum = Math.max(0, Math.min(100, parseFloat(avg)));
+        const labelEl = document.getElementById(ids[k] + '-pct-label');
+        const barEl = document.getElementById(ids[k] + '-pct-bar');
+        if (labelEl) labelEl.textContent = pct == null ? '—' : `${pct}%`;
+        if (barEl) barEl.style.width = `${pct ?? 0}%`;
 
-      document.getElementById('home-avg-badge').textContent = `${avg}% Estimate`;
-      document.getElementById('projected-rating').textContent = `${avg}%`;
-      document.getElementById('math-pct-label').textContent = `${mathPct}%`;
-      document.getElementById('math-pct-bar').style.width = `${mathPct}%`;
-      document.getElementById('esas-pct-label').textContent = `${esasPct}%`;
-      document.getElementById('esas-pct-bar').style.width = `${esasPct}%`;
-      document.getElementById('ee-pct-label').textContent = `${eePct}%`;
-      document.getElementById('ee-pct-bar').style.width = `${eePct}%`;
+        if (pct != null) {
+          num += W[k] * pct;
+          den += W[k];
+        }
+      });
 
+      const avg = total >= 10 && den ? num / den : null;
+      const homeBadge = document.getElementById('home-avg-badge');
+      const projEl = document.getElementById('projected-rating');
       const ringEl = document.getElementById('ring-progress');
+
+      if (homeBadge) {
+        homeBadge.textContent = avg == null ? 'Answer 10+ questions' : `${avg.toFixed(1)}% Estimate`;
+      }
+      if (projEl) {
+        projEl.textContent = avg == null ? '—' : `${avg.toFixed(1)}%`;
+      }
       if (ringEl) {
-        ringEl.setAttribute('stroke-dasharray', `${avgNum}, 100`);
+        const clamped = avg == null ? 0 : Math.max(0, Math.min(100, avg));
+        ringEl.setAttribute('stroke-dasharray', `${clamped}, 100`);
       }
     }
 
@@ -1249,12 +1399,14 @@
           : [],
         dailyDate: row?.daily_date || '',
         dailyQuestionIds: Array.isArray(row?.daily_question_ids) ? row.daily_question_ids : [],
-        dailyReviewedIds: Array.isArray(row?.daily_reviewed_ids) ? row.daily_reviewed_ids : []
+        dailyReviewedIds: Array.isArray(row?.daily_reviewed_ids) ? row.daily_reviewed_ids : [],
+        dailyAnswers: {}
       };
     }
 
     async function persistUserProfile(profile) {
       currentUserProfile = profile;
+      saveLocalDailyQuizState(profile);
       if (!currentAuthUser || !supabaseClient) return;
 
       const payload = {
@@ -1340,7 +1492,8 @@
         customVaultItems: [],
         dailyDate: '',
         dailyQuestionIds: [],
-        dailyReviewedIds: []
+        dailyReviewedIds: [],
+        dailyAnswers: {}
       };
 
       await persistUserProfile(initialProfile);
@@ -1463,8 +1616,30 @@
       if (!user) return user;
       const todayKey = getLocalDateKey();
       const pool = Array.isArray(user.workedItems) ? user.workedItems : [];
-
       const existingIds = new Set(pool.map(i => i.id));
+
+      // Rehydrate from localStorage if valid for today so restarting/refreshing keeps lock & progress intact
+      const localState = readLocalDailyQuizState(user);
+      if (localState && localState.dailyDate === todayKey && Date.now() < localState.expiresAt) {
+        const localValidIds = (localState.dailyQuestionIds || []).filter(id => existingIds.has(id));
+        if (localValidIds.length > 0) {
+          user.dailyDate = todayKey;
+          user.dailyQuestionIds = localValidIds;
+          const mergedReviewed = new Set([
+            ...(user.dailyReviewedIds || []),
+            ...(localState.dailyReviewedIds || [])
+          ]);
+          user.dailyReviewedIds = Array.from(mergedReviewed).filter(id => existingIds.has(id));
+          user.dailyAnswers = localState.dailyAnswers || user.dailyAnswers || {};
+        }
+      }
+
+      // Prevent reshuffling if today's quiz is already locked until 24:00
+      if (forceReshuffle && isDailyQuizLocked(user)) {
+        showToast('Daily Quiz is locked until 24:00.');
+        return user;
+      }
+
       const validSavedIds = Array.isArray(user.dailyQuestionIds)
         ? user.dailyQuestionIds.filter(id => existingIds.has(id))
         : [];
@@ -1475,11 +1650,15 @@
         validSavedIds.length < Math.min(10, pool.length)
       ) {
         Object.keys(dailySessionChoicesCache).forEach(k => delete dailySessionChoicesCache[k]);
+        localStorage.removeItem(getDailyLockStorageKey(user));
         const picked = pickRandomItems(pool, 10);
         user.dailyDate = todayKey;
         user.dailyQuestionIds = picked.map(i => i.id);
         user.dailyReviewedIds = [];
+        user.dailyAnswers = {};
         await persistUserProfile(user);
+      } else {
+        saveLocalDailyQuizState(user);
       }
 
       return user;
@@ -1488,23 +1667,41 @@
     async function reshuffleDailyQuestions() {
       const activeUser = getActiveUser();
       if (!activeUser) return;
+      if (isDailyQuizLocked(activeUser)) {
+        showToast('Daily Quiz is completed and locked until 24:00!');
+        return;
+      }
       const updated = await ensureDailyChallengeForToday(activeUser, true);
       renderDailyQuestions(updated);
       showToast('Picked 10 new random questions from Worked Guides!');
     }
 
     async function selectDailyChoice(itemId, idx, chosenLetter) {
+      const activeUser = getActiveUser();
+      if (!activeUser) return;
+
+      // Guard: Block answering if quiz is locked for today or this question was already answered
+      if (isDailyQuizLocked(activeUser) || (activeUser.dailyReviewedIds || []).includes(itemId)) {
+        showToast('This question is already locked for today.');
+        return;
+      }
+
       const choicesContainer = document.getElementById(`daily-choices-${idx}`);
       const feedbackEl = document.getElementById(`daily-feedback-${idx}`);
       if (!choicesContainer) return;
 
       const buttons = choicesContainer.querySelectorAll('button');
       let pickedCorrect = false;
+      let chosenText = '';
 
       buttons.forEach(btn => {
         const letter = btn.dataset.letter;
         const isCorrect = btn.dataset.correct === 'true';
         btn.disabled = true;
+
+        if (letter === chosenLetter) {
+          chosenText = btn.dataset.text || '';
+        }
 
         if (isCorrect) {
           btn.className = 'w-full text-left px-3 py-2.5 rounded-xl border border-emerald-400 bg-emerald-500/20 text-emerald-200 text-xs font-semibold flex items-center justify-between gap-2';
@@ -1538,10 +1735,18 @@
         typesetMath(box);
       }
 
-      const activeUser = getActiveUser();
+      activeUser.dailyAnswers = activeUser.dailyAnswers || {};
+      activeUser.dailyAnswers[itemId] = {
+        chosenText,
+        pickedCorrect
+      };
+
       const item = activeUser?.workedItems?.find(i => i.id === itemId);
-      const subj = ['EE', 'ESAS', 'MATH'].includes(item?.subject) ? item.subject : 'EE';
-      if (activeUser) {
+      const alreadyReviewed = (activeUser?.dailyReviewedIds || []).includes(itemId);
+      const canCountStat = Boolean(activeUser && !alreadyReviewed && !item?.unverified);
+
+      if (canCountStat) {
+        const subj = ['EE', 'ESAS', 'MATH'].includes(item?.subject) ? item.subject : 'EE';
         activeUser.subjectStats = activeUser.subjectStats || {
           MATH: { attempts: 0, correct: 0 },
           ESAS: { attempts: 0, correct: 0 },
@@ -1577,6 +1782,7 @@
       if (!activeUser) return;
       const stored = await ensureDailyChallengeForToday(activeUser, false);
       stored.subjectStats = activeUser.subjectStats || stored.subjectStats;
+      stored.dailyAnswers = activeUser.dailyAnswers || stored.dailyAnswers || {};
       syncRatingDisplay(stored);
 
       const reviewed = new Set(stored.dailyReviewedIds || []);
@@ -1588,17 +1794,24 @@
         newlyReviewed = true;
 
         const targetCount = (stored.dailyQuestionIds || []).length;
-        if (targetCount > 0 && reviewed.size === targetCount && stored.lastStreakAwardDate !== getLocalDateKey()) {
-          stored.streak = (stored.streak || 0) + 1;
-          stored.lastStreakAwardDate = getLocalDateKey();
-          document.getElementById('header-streak').textContent = `${stored.streak}d`;
-          showToast(`Daily 10 Complete! Streak is now ${stored.streak}d ⚡`);
+        if (targetCount > 0 && reviewed.size >= targetCount) {
+          if (stored.lastStreakAwardDate !== getLocalDateKey()) {
+            stored.streak = (stored.streak || 0) + 1;
+            stored.lastStreakAwardDate = getLocalDateKey();
+            document.getElementById('header-streak').textContent = `${stored.streak}d`;
+            showToast(`Daily 10 Complete! Locked until 24:00 • Streak: ${stored.streak}d ⚡`);
+          } else {
+            showToast('Daily 10 Complete! Quiz locked until 24:00 🔒');
+          }
         }
       }
 
       if (newlyReviewed || stored.subjectStats) {
         await persistUserProfile(stored);
         updateDailyProgressUI(stored);
+        if (isDailyQuizLocked(stored)) {
+          renderDailyQuestions(stored);
+        }
       }
     }
 
@@ -1606,14 +1819,17 @@
       const total = (user.dailyQuestionIds || []).length;
       const done = (user.dailyReviewedIds || []).filter(id => (user.dailyQuestionIds || []).includes(id)).length;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      const locked = isDailyQuizLocked(user);
 
       const countEl = document.getElementById('daily-reviewed-count');
       const barEl = document.getElementById('daily-progress-bar');
       const homeEl = document.getElementById('home-daily-progress');
 
-      if (countEl) countEl.textContent = `${done} / ${total} Reviewed`;
+      if (countEl) countEl.textContent = locked ? `${done} / ${total} Completed (Locked)` : `${done} / ${total} Reviewed`;
       if (barEl) barEl.style.width = `${pct}%`;
-      if (homeEl) homeEl.textContent = `${done} / ${total}`;
+      if (homeEl) homeEl.textContent = locked ? `🔒 ${done} / ${total}` : `${done} / ${total}`;
+
+      syncDailyLockCountdown(user);
     }
 
     function renderDailyQuestions(user) {
@@ -1644,25 +1860,58 @@
       }
 
       const reviewedSet = new Set(user.dailyReviewedIds || []);
+      const quizLocked = isDailyQuizLocked(user);
+      const savedAnswers = user.dailyAnswers || {};
 
       dailyItems.forEach((item, idx) => {
         const badgeColor = item.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
                            item.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
                            'text-amber-400 bg-amber-400/15';
-        const isDone = reviewedSet.has(item.id);
+        const isDone = reviewedSet.has(item.id) || quizLocked;
         const options = buildChoicesForItem(item, allPool);
+        const savedPick = savedAnswers[item.id];
 
-        const choicesHtml = options.map(opt => `
-          <button type="button" data-letter="${escapeHtml(opt.letter)}" data-correct="${opt.isCorrect}"
-            onclick="selectDailyChoice('${escapeHtml(item.id)}', ${idx}, '${escapeHtml(opt.letter)}')"
-            class="w-full text-left px-3 py-2.5 rounded-xl border border-[#1E3A5F] bg-[#0A192F] hover:border-amber-400/60 hover:bg-[#162C52] text-slate-200 text-xs transition flex items-center justify-between gap-2">
-            <span class="flex items-center gap-2.5 min-w-0">
-              <span class="choice-badge w-6 h-6 rounded-lg bg-[#112240] border border-[#1E3A5F] text-amber-400 font-mono-code font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml(opt.letter)}</span>
-              <span class="leading-snug break-words">${escapeHtml(opt.text)}</span>
-            </span>
-            <span class="choice-status text-[10px] font-mono-code font-bold shrink-0"></span>
-          </button>
-        `).join('');
+        const choicesHtml = options.map(opt => {
+          if (isDone) {
+            const isPickedThis = savedPick && savedPick.chosenText === opt.text;
+            let btnClass = 'w-full text-left px-3 py-2.5 rounded-xl border border-[#1E3A5F]/60 bg-[#0A192F]/50 text-slate-400 text-xs flex items-center justify-between gap-2 opacity-75 cursor-not-allowed';
+            let badgeClass = 'choice-badge w-6 h-6 rounded-lg bg-[#112240] border border-[#1E3A5F] text-slate-400 font-mono-code font-bold text-xs flex items-center justify-center shrink-0';
+            let statusLabel = '';
+
+            if (opt.isCorrect) {
+              btnClass = 'w-full text-left px-3 py-2.5 rounded-xl border border-emerald-400/70 bg-emerald-500/15 text-emerald-200 text-xs font-semibold flex items-center justify-between gap-2 cursor-not-allowed';
+              badgeClass = 'choice-badge w-6 h-6 rounded-lg bg-emerald-400 text-slate-950 font-mono-code font-bold text-xs flex items-center justify-center shrink-0';
+              statusLabel = '✓ Correct';
+            } else if (isPickedThis) {
+              btnClass = 'w-full text-left px-3 py-2.5 rounded-xl border border-rose-500/70 bg-rose-500/15 text-rose-200 text-xs font-semibold flex items-center justify-between gap-2 cursor-not-allowed';
+              badgeClass = 'choice-badge w-6 h-6 rounded-lg bg-rose-500 text-white font-mono-code font-bold text-xs flex items-center justify-center shrink-0';
+              statusLabel = '✕ Your pick';
+            }
+
+            return `
+              <button type="button" disabled data-letter="${escapeHtml(opt.letter)}" data-correct="${opt.isCorrect}" data-text="${escapeHtml(opt.text)}"
+                class="${btnClass}">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <span class="${badgeClass}">${escapeHtml(opt.letter)}</span>
+                  <span class="leading-snug break-words">${escapeHtml(opt.text)}</span>
+                </span>
+                <span class="choice-status text-[10px] font-mono-code font-bold shrink-0">${statusLabel}</span>
+              </button>
+            `;
+          }
+
+          return `
+            <button type="button" data-letter="${escapeHtml(opt.letter)}" data-correct="${opt.isCorrect}" data-text="${escapeHtml(opt.text)}"
+              onclick="selectDailyChoice('${escapeHtml(item.id)}', ${idx}, '${escapeHtml(opt.letter)}')"
+              class="w-full text-left px-3 py-2.5 rounded-xl border border-[#1E3A5F] bg-[#0A192F] hover:border-amber-400/60 hover:bg-[#162C52] text-slate-200 text-xs transition flex items-center justify-between gap-2">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <span class="choice-badge w-6 h-6 rounded-lg bg-[#112240] border border-[#1E3A5F] text-amber-400 font-mono-code font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml(opt.letter)}</span>
+                <span class="leading-snug break-words">${escapeHtml(opt.text)}</span>
+              </span>
+              <span class="choice-status text-[10px] font-mono-code font-bold shrink-0"></span>
+            </button>
+          `;
+        }).join('');
 
         const card = document.createElement('div');
         card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3';
@@ -1674,7 +1923,7 @@
               ${item.unverified ? `<span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">Unverified</span>` : ''}
             </div>
             <span class="text-[10px] font-mono-code font-bold ${isDone ? 'text-emerald-400' : 'text-slate-400'}">
-              ${isDone ? '✓ Reviewed' : 'Choose an answer'}
+              ${isDone ? '🔒 Answered' : 'Choose an answer'}
             </span>
           </div>
 
@@ -1688,10 +1937,10 @@
 
           <button type="button" id="daily-toggle-btn-${idx}" onclick="toggleDailyAnswer('${escapeHtml(item.id)}', ${idx})"
             class="w-full py-2 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-amber-300 font-bold text-xs transition">
-            Reveal Right Answer &amp; Breakdown ▼
+            ${isDone ? 'Hide Answer & Breakdown ▲' : 'Reveal Right Answer & Breakdown ▼'}
           </button>
 
-          <div id="daily-detail-${idx}" class="hidden space-y-2.5 pt-2 border-t border-[#1E3A5F]">
+          <div id="daily-detail-${idx}" class="${isDone ? '' : 'hidden'} space-y-2.5 pt-2 border-t border-[#1E3A5F]">
             <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 text-xs font-mono-code font-bold text-emerald-300">
               Right Answer: ${escapeHtml(item.answer)}
             </div>
@@ -1883,10 +2132,6 @@
 
       return newUniqueItems.length;
     }
-
-    /* =========================================================================
-       CONFIRM / EDIT SAVED WORKED GUIDES
-       ========================================================================= */
 
     async function confirmWorkedGuide(guideId) {
       const user = getActiveUser();
@@ -2098,7 +2343,13 @@
         headers,
         body: JSON.stringify(payload)
       });
-      const data = await res.json();
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        throw new Error('Server error, please try again');
+      }
       if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
       return data;
     }
@@ -2707,6 +2958,10 @@
 
     async function confirmLogout() {
       closeLogoutModal();
+      if (dailyResetCountdownTimer) {
+        clearInterval(dailyResetCountdownTimer);
+        dailyResetCountdownTimer = null;
+      }
       if (supabaseClient) {
         await supabaseClient.auth.signOut();
       }
@@ -2767,7 +3022,13 @@
         : 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
 
       if (view === 'solutions') typesetMath(solPanel);
-      if (view === 'daily') typesetMath(dailyPanel);
+      if (view === 'daily') {
+        const user = getActiveUser();
+        if (user) {
+          ensureDailyChallengeForToday(user, false).then(u => renderDailyQuestions(u));
+        }
+        typesetMath(dailyPanel);
+      }
     }
 
     function setGuideFilter(cat) {
@@ -3125,7 +3386,7 @@
           </div>
 
           <div id="vault-details-${idx}" class="hidden space-y-2.5 pt-2.5 border-t border-[#1E3A5F]">
-            <div class="math-sheet-box text-xs">${item.formula}</div>
+            <div class="math-sheet-box text-xs">${escapeHtml(item.formula)}</div>
             <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 text-[11px] font-mono-code text-purple-200">
               <span class="font-bold text-purple-300">Calculator:</span> ${escapeHtml(item.calc)}
             </div>
