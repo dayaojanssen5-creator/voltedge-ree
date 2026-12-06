@@ -159,8 +159,8 @@ If there is only 1 problem, return a 1-element "problems" array. If there are mu
     }
 
     const models = [
-      'gemini-2.5-flash',
-      'gemini-2.5-flash-lite'
+      process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+      'gemini-3.1-flash-lite'
     ];
 
     let response;
