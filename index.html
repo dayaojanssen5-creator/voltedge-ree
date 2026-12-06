@@ -1198,11 +1198,19 @@
       const todayKey = getLocalDateKey();
       const answeredToday = hasAnsweredAnyToday(user);
       const committed = hasDailyCommitmentToday(user);
-      const hasDeckToday = user && user.dailyDate === todayKey && Array.isArray(user.dailyItems) && user.dailyItems.length > 0;
-      const showGate = !answeredToday && (!dailyDeckOpenedToday || !hasDeckToday);
+      const chosenLevel = normalizeDifficulty(user?.dailyDifficulty || activeDailyDifficulty);
+      const hasDeckToday =
+        user &&
+        user.dailyDate === todayKey &&
+        Boolean(chosenLevel) &&
+        Array.isArray(user.dailyItems) &&
+        user.dailyItems.length > 0;
+
+      // Require choosing Easy/Medium/Hard first unless they already answered today OR explicitly opened a level
+      const showGate = !answeredToday && (!dailyDeckOpenedToday || !chosenLevel || !hasDeckToday);
 
       if (showGate) {
-        syncGatePickerUI(null);
+        syncGatePickerUI(selectedGateDifficulty);
         gateEl.classList.remove('hidden');
         headerEl.classList.add('hidden');
         listEl.classList.add('hidden');
@@ -1211,7 +1219,7 @@
         headerEl.classList.remove('hidden');
         listEl.classList.remove('hidden');
         if (changeLevelBtn) {
-          changeLevelBtn.classList.toggle('hidden', committed || isDailyQuizLocked(user));
+          changeLevelBtn.classList.toggle('hidden', answeredToday || isDailyQuizLocked(user));
         }
       }
     }
@@ -2051,6 +2059,7 @@
         formula: isApplicableField(q.formula) ? String(q.formula).trim() : '',
         calculator: isApplicableField(q.calculator) ? String(q.calculator).trim() : '',
         steps: String(q.steps || '').trim(),
+        solution: isApplicableField(q.solution) ? String(q.solution).trim() : '',
         answer: String(q.answer || '').trim(),
         distractors: Array.isArray(q.distractors)
           ? q.distractors.map(d => String(d || '').trim()).filter(Boolean).slice(0, 3)
@@ -2185,10 +2194,13 @@
       if (!activeUser) return;
 
       const committedLevel = normalizeDifficulty(activeUser.dailyDifficulty || activeDailyDifficulty);
-      if (!committedLevel) return;
+      if (!dailyDeckOpenedToday || !committedLevel) {
+        showToast('Please choose Easy, Medium, or Hard first before answering!');
+        syncDailyGateVisibility(activeUser);
+        return;
+      }
       activeDailyDifficulty = committedLevel;
       activeUser.dailyDifficulty = committedLevel;
-      dailyDeckOpenedToday = true;
 
       if (
         isDailyQuizLocked(activeUser) ||
@@ -2230,14 +2242,88 @@
         }
       });
 
+      const candidateItems = [
+        ...(Array.isArray(activeUser?.dailyItems) ? activeUser.dailyItems : []),
+        ...(Array.isArray(activeUser?.workedItems) ? activeUser.workedItems : [])
+      ];
+      const item = candidateItems.find(i => i.id === itemId);
+
       if (feedbackEl) {
         feedbackEl.classList.remove('hidden');
-        feedbackEl.className = pickedCorrect
-          ? 'px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold'
-          : 'px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold';
-        feedbackEl.textContent = pickedCorrect
-          ? `Spot on! Option ${escapeHtml(chosenLetter)} is correct.`
-          : `Not quite — review the right answer and breakdown below.`;
+        if (pickedCorrect) {
+          feedbackEl.className = 'px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold';
+          feedbackEl.textContent = `Spot on! Option ${escapeHtml(chosenLetter)} is correct.`;
+        } else {
+          const modes = ['hint', 'trap', 'practice'];
+          const randomMode = modes[Math.floor(Math.random() * modes.length)];
+          const actionId = `random-interact-${idx}-${Date.now()}`;
+
+          feedbackEl.className = 'px-3 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-200 text-xs space-y-2';
+          feedbackEl.innerHTML = `
+            <div class="font-bold text-rose-300">Not quite — try a random quick drill while reviewing below:</div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" id="${actionId}-btn"
+                class="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-[11px] transition">
+                ${
+                  randomMode === 'hint'
+                    ? '🎲 Random Keypoint Hint'
+                    : randomMode === 'trap'
+                    ? '🎲 Common Board Trap Check'
+                    : '🎲 Generate Similar Practice Q'
+                }
+              </button>
+            </div>
+            <div id="${actionId}-out" class="hidden pt-1 text-[11px] text-slate-200 leading-relaxed"></div>
+          `;
+
+          const actionBtn = document.getElementById(`${actionId}-btn`);
+          const actionOut = document.getElementById(`${actionId}-out`);
+          if (actionBtn && actionOut) {
+            actionBtn.addEventListener('click', async () => {
+              actionOut.classList.remove('hidden');
+              if (randomMode === 'hint') {
+                const hintText = isApplicableField(item?.keypoints)
+                  ? item.keypoints
+                  : `Focus on the core rule for ${item?.subject || 'REE'} and re-check the units in: ${item?.question || ''}`;
+                actionOut.innerHTML = `<div class="bg-[#0A192F] border border-sky-400/30 rounded-lg p-2.5">${formatSolutionText(hintText)}</div>`;
+                typesetMath(actionOut);
+              } else if (randomMode === 'trap') {
+                const traps = [
+                  'Check unit conversions first (e.g., mA to A, kW to W, deg vs. rad, or line vs. phase values).',
+                  'Re-read whether the question asks for total, per-phase, maximum, or remaining/added value.',
+                  'Verify calculator angle mode (DEG for phasors/angles, RAD for calculus/trig integrals).'
+                ];
+                const pickedTrap = traps[Math.floor(Math.random() * traps.length)];
+                actionOut.innerHTML = `<div class="bg-[#0A192F] border border-amber-400/30 rounded-lg p-2.5 text-amber-200">⚡ ${escapeHtml(pickedTrap)}</div>`;
+              } else {
+                actionOut.innerHTML = `<div class="text-slate-400">Generating 1 similar ${escapeHtml(item?.subject || 'EE')} practice item...</div>`;
+                try {
+                  const data = await callSolveApi({
+                    mode: 'generate_daily',
+                    difficulty: normalizeDifficulty(activeUser.dailyDifficulty) || 'MEDIUM',
+                    includeConceptual: true,
+                    excludeQuestions: [item?.question || ''].filter(Boolean)
+                  });
+                  const extra = Array.isArray(data.questions) ? data.questions[0] : null;
+                  if (!extra) {
+                    actionOut.textContent = 'Could not load a bonus question right now.';
+                    return;
+                  }
+                  actionOut.innerHTML = `
+                    <div class="bg-[#0A192F] border border-emerald-400/30 rounded-lg p-2.5 space-y-1.5">
+                      <div class="font-bold text-emerald-300">Bonus Drill (${escapeHtml(extra.subject || item?.subject || 'EE')}):</div>
+                      <div class="text-white">${escapeHtml(extra.question)}</div>
+                      <div class="font-mono-code text-[11px] text-amber-300">Answer: ${escapeHtml(extra.answer)}</div>
+                    </div>
+                  `;
+                  typesetMath(actionOut);
+                } catch {
+                  actionOut.textContent = 'Bonus question unavailable offline — review the steps below.';
+                }
+              }
+            });
+          }
+        }
       }
 
       const box = document.getElementById(`daily-detail-${idx}`);
@@ -2256,11 +2342,6 @@
       syncDifficultyButtonsUI(committedLevel, true);
       saveLocalDailyQuizState(activeUser);
 
-      const candidateItems = [
-        ...(Array.isArray(activeUser?.dailyItems) ? activeUser.dailyItems : []),
-        ...(Array.isArray(activeUser?.workedItems) ? activeUser.workedItems : [])
-      ];
-      const item = candidateItems.find(i => i.id === itemId);
       const alreadyReviewed = (activeUser?.dailyReviewedIds || []).includes(itemId);
       const canCountStat = Boolean(activeUser && !alreadyReviewed && !item?.unverified);
 
@@ -2282,6 +2363,14 @@
     }
 
     async function toggleDailyAnswer(itemId, idx) {
+      const activeUser = getActiveUser();
+      const committedLevel = normalizeDifficulty(activeUser?.dailyDifficulty || activeDailyDifficulty);
+      if (!dailyDeckOpenedToday || !committedLevel) {
+        showToast('Please choose Easy, Medium, or Hard first!');
+        if (activeUser) syncDailyGateVisibility(activeUser);
+        return;
+      }
+
       const box = document.getElementById(`daily-detail-${idx}`);
       const btn = document.getElementById(`daily-toggle-btn-${idx}`);
       if (!box || !btn) return;
@@ -2473,25 +2562,35 @@
             <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 text-xs font-mono-code font-bold text-emerald-300">
               Right Answer: ${escapeHtml(item.answer)}
             </div>
-            ${isApplicableField(item.keypoints) ? `
-            <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
-              <div class="text-[10px] font-bold uppercase text-sky-400">Keypoints</div>
-              <div class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.keypoints)}</div>
-            </div>` : ''}
+
             ${isApplicableField(item.formula) ? `
             <div class="space-y-1">
               <div class="text-[10px] font-bold uppercase text-amber-400">Formula</div>
               <div class="math-sheet-box text-xs">${formatSolutionText(item.formula)}</div>
             </div>` : ''}
+
+            ${isApplicableField(item.keypoints) ? `
+            <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
+              <div class="text-[10px] font-bold uppercase text-sky-400">Keypoint</div>
+              <div class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.keypoints)}</div>
+            </div>` : ''}
+
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold uppercase text-emerald-400">Solution</div>
+              <div class="math-sheet-box text-xs">
+                ${formatSolutionText(
+                  isApplicableField(item.solution)
+                    ? item.solution
+                    : [item.steps, item.answer ? `Answer: ${item.answer}` : ''].filter(Boolean).join('\n')
+                )}
+              </div>
+            </div>
+
             ${isApplicableField(item.calculator) ? `
             <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 space-y-1">
               <div class="text-[10px] font-bold uppercase text-purple-300">Calculator Input</div>
               <div class="text-[11px] font-mono-code text-slate-300 leading-relaxed">${formatSolutionText(item.calculator)}</div>
             </div>` : ''}
-            <div class="space-y-1">
-              <div class="text-[10px] font-bold uppercase text-emerald-400">${(isApplicableField(item.formula) || isApplicableField(item.calculator)) ? 'How to Solve' : 'Explanation'}</div>
-              <div class="math-sheet-box text-xs">${formatSolutionText(item.steps)}</div>
-            </div>
           </div>
         `;
         list.appendChild(card);
@@ -3445,7 +3544,6 @@
     async function loadUserIntoPortal(user) {
       user = await syncUserStreakOnLogin(user);
       const localState = readLocalDailyQuizState(user);
-      const todayKey = getLocalDateKey();
       const answeredToday = hasAnsweredAnyToday(user);
 
       if (answeredToday) {
@@ -3453,6 +3551,8 @@
         dailyDeckOpenedToday = true;
         user = await ensureDailyChallengeForToday(user, false);
       } else {
+        // Nothing answered yet today -> force the Easy / Medium / Hard gate first
+        localStorage.removeItem(getDailyLockStorageKey(user));
         activeDailyDifficulty = null;
         selectedGateDifficulty = null;
         dailyDeckOpenedToday = false;
@@ -3782,7 +3882,7 @@
       {
         cat: "EE",
         title: "Per-Unit Impedance & Base Change",
-        formula: "$$Z_{\\text{base}} = \\frac{\\text{kV}_{\\text{base}}^2}{\\text{MVA}_{\\text{base}}}, \\quad Z_{\\text{pu,new}} = Z_{\\text{pu,old}}\\left(\\frac{\\text{kV}_{\\text{old}}}{\\text{kV}_{\\text{new}}}\\right)^2\\left(\\frac{\\text{MVA}_{\\text{new}}}{\\text{MVA}_{\\text{old}}}\\right)$$",
+        formula: "$$Z_{\\text{base}} = \\frac{\\text{kV}_{\\text{base}}^2}{\\text{MVA}_{\\text{base}}}, \\quad Z_{\\text{pu,new}} = Z_{\\text{pu,old}}\\left(\\frac{\\text{kV}_{\\text{old}}}{\\text{kV}_{\\text{new}}}\\right)^2\\left(\\frac{\\text{MVA}_{\\text{new}}}\\right)$$",
         calc: "Square the voltage ratio and keep MVA ratio linear when changing per-unit base.",
         note: "Keypoint: Three-phase base impedance uses line-to-line kV and three-phase MVA."
       },
@@ -4096,136 +4196,157 @@
       },
       {
         cat: "MATH",
-        title: "Second-Order Homogeneous Linear ODE (Constant Coeff.)",
-        formula: "$$a\\frac{d^2y}{dx^2} + b\\frac{dy}{dx} + cy = 0 \\implies ar^2 + br + c = 0$$",
-        calc: "Solve characteristic equation ar² + br + c = 0 using polynomial solver (MENU → A → 2).",
-        note: "Keypoint: Distinct real roots r₁, r₂ give y = C₁e^{r₁x} + C₂e^{r₂x}; repeated root r gives y = (C₁ + C₂x)e^{rx}."
+        title: "Second-Order Homogeneous Linear ODE (Characteristic Roots)",
+        formula: "$$a r^2 + b r + c = 0 \\implies y = C_1 e^{r_1 x} + C_2 e^{r_2 x} \\text{ or } e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x)$$",
+        calc: "Solve the auxiliary quadratic equation a r² + b r + c = 0 in Equation Mode.",
+        note: "Keypoint: Repeated real root r gives y = (C₁ + C₂ x)e^(rx)."
       },
       {
         cat: "MATH",
-        title: "Laplace Transform Standard Pairs",
-        formula: "$$\\mathcal{L}\\{1\\} = \\frac{1}{s}, \\quad \\mathcal{L}\\{e^{-at}\\} = \\frac{1}{s+a}, \\quad \\mathcal{L}\\{\\sin(\\omega t)\\} = \\frac{\\omega}{s^2+\\omega^2}, \\quad \\mathcal{L}\\{\\cos(\\omega t)\\} = \\frac{s}{s^2+\\omega^2}$$",
-        calc: "Check poles/denominators and test s = 1 or s = 2 against the Laplace integral definition when stuck.",
-        note: "Keypoint: sin(ωt) puts ω in the numerator; cos(ωt) puts s in the numerator."
+        title: "Common Laplace Transform Pairs",
+        formula: "$$\\mathcal{L}\\{1\\} = \\frac{1}{s}, \\quad \\mathcal{L}\\{t^n\\} = \\frac{n!}{s^{n+1}}, \\quad \\mathcal{L}\\{e^{-at}\\} = \\frac{1}{s+a}, \\quad \\mathcal{L}\\{\\sin(\\omega t)\\} = \\frac{\\omega}{s^2+\\omega^2}$$",
+        calc: "Remember cos(ωt) has s in the numerator: s / (s² + ω²), while sin(ωt) has ω in the numerator.",
+        note: "Keypoint: First shifting theorem: L{e^(-at) f(t)} = F(s + a)."
       },
       {
         cat: "MATH",
         title: "Complex Numbers: Polar, Rectangular & Euler's Form",
-        formula: "$$z = x + jy = r\\angle\\theta = r e^{j\\theta}, \\quad (r\\angle\\theta)^n = r^n\\angle(n\\theta)$$",
-        calc: "Complex Mode (MENU → 2): SHIFT + (+) for Pol(x, y); SHIFT + (-) for Rec(r, θ).",
-        note: "Keypoint: In Euler's form r·e^{jθ}, θ is in radians; in r∠θ, θ is typically in degrees for AC circuits."
+        formula: "$$z = x + jy = r(\\cos\\theta + j\\sin\\theta) = r e^{j\\theta}, \\quad r = \\sqrt{x^2+y^2}, \\quad \\theta = \\arctan\\left(\\frac{y}{x}\\right)$$",
+        calc: "Use Pol(x, y) and Rec(r, θ) or Complex Mode (MENU → 2) for instant rectangular-polar conversion.",
+        note: "Keypoint: De Moivre's Theorem: (r∠θ)^n = r^n ∠ (nθ)."
       },
       {
         cat: "MATH",
-        title: "Matrices: 2×2 Determinant & Cramer's Rule",
-        formula: "$$\\det\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} = ad - bc, \\quad x = \\frac{\\det(A_x)}{\\det(A)}$$",
-        calc: "Equation/Func Mode (MENU → A → 1): Solve 2-variable or 3-variable linear systems directly.",
-        note: "Keypoint: A system has a unique solution when the coefficient determinant det(A) ≠ 0."
+        title: "2×2 and 3×3 Matrix Determinant & Inverse",
+        formula: "$$\\det\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} = ad - bc, \\quad A^{-1} = \\frac{1}{\\det(A)}\\text{adj}(A)$$",
+        calc: "Matrix Mode (MENU → 4): Define MatA, then press OPTN → Det(MatA) or MatA⁻¹.",
+        note: "Keypoint: A square matrix is singular (non-invertible) if and only if det(A) = 0."
       },
       {
         cat: "MATH",
-        title: "Vector Dot Product, Cross Product & Magnitude",
-        formula: "$$\\mathbf{A} \\cdot \\mathbf{B} = |\\mathbf{A}||\\mathbf{B}|\\cos\\theta = A_x B_x + A_y B_y + A_z B_z, \\quad |\\mathbf{A} \\times \\mathbf{B}| = |\\mathbf{A}||\\mathbf{B}|\\sin\\theta$$",
-        calc: "Vector Mode (MENU → 5 on fx-991EX): Define VctA and VctB to compute dot and cross products directly.",
-        note: "Keypoint: Dot product is a scalar (zero if perpendicular); cross product is a vector perpendicular to both."
+        title: "Vector Dot Product, Cross Product & Angle",
+        formula: "$$\\mathbf{A}\\cdot\\mathbf{B} = |A||B|\\cos\\theta = A_x B_x + A_y B_y + A_z B_z, \\quad |\\mathbf{A}\\times\\mathbf{B}| = |A||B|\\sin\\theta$$",
+        calc: "Vector Mode (MENU → 5): Define VctA and VctB to compute dot and cross products directly.",
+        note: "Keypoint: Two non-zero vectors are orthogonal (perpendicular) when A · B = 0."
+      },
+      {
+        cat: "MATH",
+        title: "Probability, Bayes' Rule & Binomial Distribution",
+        formula: "$$P(A\\cup B) = P(A)+P(B)-P(A\\cap B), \\quad P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k}$$",
+        calc: "Use nCr × p^k × (1 - p)^(n - k) for exact binomial probability of k successes in n trials.",
+        note: "Keypoint: Mean of binomial distribution is μ = np and variance is σ² = np(1 - p)."
+      },
+      {
+        cat: "MATH",
+        title: "Mean, Variance, Standard Deviation & Z-Score",
+        formula: "$$\\bar{x} = \\frac{\\sum x_i}{n}, \\quad s^2 = \\frac{\\sum(x_i - \\bar{x})^2}{n - 1}, \\quad z = \\frac{x - \\mu}{\\sigma}$$",
+        calc: "Statistics Mode (MENU → 6 → 1-Variable): Enter data points to read x̄, σx, and sx.",
+        note: "Keypoint: Sample variance divides by (n - 1); population variance divides by N."
+      },
+      {
+        cat: "MATH",
+        title: "Euler's Formula, Newton-Raphson & Trapezoidal Rule",
+        formula: "$$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}, \\quad \\int_a^b f(x)\\,dx \\approx \\frac{h}{2}\\left[f(x_0) + 2\\sum_{i=1}^{n-1} f(x_i) + f(x_n)\\right]$$",
+        calc: "Step size h = (b - a) / n. Store iteration x_n in Ans to repeat Newton-Raphson quickly.",
+        note: "Keypoint: Simpson's 1/3 rule requires an even number of subintervals n with weights 1, 4, 2, 4, ..., 1."
       }
     ];
-
-    function getMyFormulas() {
-      const user = getActiveUser();
-      return Array.isArray(user?.customVaultItems) ? user.customVaultItems : [];
-    }
-
-    function getAllVaultItems() {
-      return [...vaultData, ...getMyFormulas()];
-    }
 
     let activeVaultCat = 'ALL';
 
     function setVaultCategory(cat) {
       activeVaultCat = cat;
       document.querySelectorAll('.vault-cat-btn').forEach(btn => {
-        const isMatch = (cat === 'ALL' && btn.textContent === 'All') ||
-                        (cat === 'EE' && btn.textContent.includes('EE')) ||
-                        (cat === 'ESAS' && btn.textContent.includes('ESAS')) ||
-                        (cat === 'MATH' && btn.textContent.includes('Math')) ||
-                        (cat === 'MY' && btn.textContent.includes('My formulas'));
-        btn.className = isMatch
-          ? "vault-cat-btn active px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950 shrink-0"
-          : "vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0";
+        const match = (cat === 'ALL' && btn.textContent === 'All') ||
+                      (cat === 'EE' && btn.textContent.startsWith('EE')) ||
+                      (cat === 'ESAS' && btn.textContent.startsWith('ESAS')) ||
+                      (cat === 'MATH' && btn.textContent.startsWith('Math')) ||
+                      (cat === 'MY' && btn.textContent === 'My formulas');
+        btn.className = match
+          ? 'vault-cat-btn active px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950 shrink-0'
+          : 'vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0';
       });
       filterVault();
     }
 
     function filterVault() {
-      const q = (document.getElementById('vault-search')?.value || '').toLowerCase().trim();
-      const myFormulas = getMyFormulas();
-      const allItems = getAllVaultItems();
+      const q = document.getElementById('vault-search').value.toLowerCase();
+      const user = getActiveUser();
+      const customItems = Array.isArray(user?.customVaultItems) ? user.customVaultItems : [];
+      const allItems = [...customItems, ...vaultData];
 
-      const badge = document.getElementById('vault-count-badge');
-      if (badge) {
-        badge.textContent = `${allItems.length} Formulas` + (myFormulas.length ? ` (${myFormulas.length} Mine)` : '');
+      const filtered = allItems.filter(item => {
+        const isMyItem = item.cat === 'MY';
+        const matchCat =
+          activeVaultCat === 'ALL' ||
+          (activeVaultCat === 'MY' && isMyItem) ||
+          (!isMyItem && item.cat === activeVaultCat);
+        const matchText =
+          item.title.toLowerCase().includes(q) ||
+          item.note.toLowerCase().includes(q) ||
+          item.formula.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      const countBadge = document.getElementById('vault-count-badge');
+      if (countBadge) {
+        countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Formula' : 'Formulas'}`;
       }
 
       const list = document.getElementById('vault-list');
       list.innerHTML = '';
 
-      const filtered = allItems.filter(item => {
-        const matchCat = activeVaultCat === 'ALL' || item.cat === activeVaultCat;
-        const matchText = !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.formula.toLowerCase().includes(q) ||
-          (item.calc || '').toLowerCase().includes(q) ||
-          item.note.toLowerCase().includes(q) ||
-          (item.subjectTag || '').toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
-
       if (!filtered.length) {
         list.innerHTML = `
           <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-6 text-center space-y-2">
-            <p class="text-xs font-bold text-white">${activeVaultCat === 'MY' ? 'No scanned formulas in My formulas yet' : 'No matching formulas found'}</p>
-            <p class="text-[11px] text-slate-400">${activeVaultCat === 'MY' ? 'Scan or solve a math/EE problem — new formulas will automatically appear here.' : 'Try another keyword or switch category.'}</p>
+            <p class="text-xs font-bold text-white">${activeVaultCat === 'MY' ? 'No scanned formulas saved yet' : 'No matching formulas found'}</p>
+            <p class="text-[11px] text-slate-400">
+              ${activeVaultCat === 'MY'
+                ? 'Scan or solve a math/EE problem — its formula will automatically appear here.'
+                : 'Try clearing your search or switching category.'}
+            </p>
           </div>
         `;
         return;
       }
 
       filtered.forEach(item => {
-        const isMine = item.cat === 'MY';
-        const pillText = isMine
-          ? `MY FORMULA • ${item.subjectTag || 'EE'}`
-          : item.cat;
-        const pillStyle = isMine
-          ? 'text-emerald-300 bg-emerald-500/15 border border-emerald-400/35'
-          : (item.cat === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
-             item.cat === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
-             'text-amber-400 bg-amber-400/15');
-
+        const isMyItem = item.cat === 'MY';
+        const badgeLabel = isMyItem ? `MY FORMULAS • ${item.subjectTag || 'SCAN'}` : item.cat;
+        const badgeColor = isMyItem
+          ? 'text-purple-300 bg-purple-500/15 border border-purple-400/30'
+          : item.cat === 'EE'
+          ? 'text-emerald-400 bg-emerald-500/15'
+          : item.cat === 'ESAS'
+          ? 'text-sky-400 bg-sky-500/15'
+          : 'text-amber-400 bg-amber-400/15';
         const card = document.createElement('div');
-        card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-2.5';
+        card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-3.5 space-y-2';
         card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="font-heading font-bold text-xs text-white">${escapeHtml(item.title)}</h4>
-            <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded shrink-0 ${pillStyle}">${escapeHtml(pillText)}</span>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${escapeHtml(badgeLabel)}</span>
+            <span class="text-[10px] text-slate-400">REE Formula Sheet</span>
           </div>
+          <h4 class="text-xs font-bold text-white">${escapeHtml(item.title)}</h4>
           <div class="math-sheet-box text-xs">${escapeHtml(item.formula)}</div>
-          <p class="text-[11px] font-mono-code text-purple-300 bg-[#0A192F] px-2.5 py-1.5 rounded-lg border border-[#1E3A5F]">${escapeHtml(item.calc)}</p>
-          <p class="text-[11px] text-slate-300 leading-relaxed">${escapeHtml(item.note)}</p>
+          <div class="bg-[#0A192F] border border-purple-400/20 rounded-lg p-2 text-[11px] font-mono-code text-purple-200">
+            <span class="text-purple-400 font-bold">Calc:</span> ${escapeHtml(item.calc)}
+          </div>
+          <p class="text-[11px] text-slate-400">${escapeHtml(item.note)}</p>
         `;
         list.appendChild(card);
       });
-
       typesetMath(list);
     }
 
-    async function bootstrapApp() {
+    window.addEventListener('DOMContentLoaded', async () => {
       restoreLastLoginEmail();
       if (!supabaseClient) return;
 
       const { data: { session } } = await supabaseClient.auth.getSession();
       if (session && session.user) {
         currentAuthUser = session.user;
+        localStorage.setItem(STORAGE_LAST_EMAIL_KEY, session.user.email || '');
         try {
           const profile = await fetchOrCreateProfile(session.user);
           await loadUserIntoPortal(profile);
@@ -4233,9 +4354,7 @@
           console.error('Session restore error:', err);
         }
       }
-    }
-
-    window.addEventListener('DOMContentLoaded', bootstrapApp);
+    });
   </script>
 </body>
 </html>
