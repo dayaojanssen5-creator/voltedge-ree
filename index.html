@@ -1256,7 +1256,8 @@
       user.dailyDifficulty = chosen;
       dailyDeckOpenedToday = true;
 
-      const updated = await ensureDailyChallengeForToday(user, true);
+      // Check cloud first in case another device already generated today's set for this level
+      const updated = await ensureDailyChallengeForToday(user, false);
       renderDailyQuestions(updated);
     }
 
@@ -2116,6 +2117,34 @@
       if (forceReshuffle && (isDailyQuizLocked(user) || hasDailyCommitmentToday(user))) {
         showToast(`Today's Daily Quiz is locked to ${level} until 24:00.`);
         return user;
+      }
+
+      // Check latest cloud profile before generating new questions so phone & laptop share today's set
+      if (!forceReshuffle && currentAuthUser) {
+        const latestRow = await pullLatestCloudProfile(currentAuthUser.id);
+        if (
+          latestRow &&
+          latestRow.daily_date === todayKey &&
+          Array.isArray(latestRow.daily_items) &&
+          latestRow.daily_items.length > 0
+        ) {
+          const cloudLevel = normalizeDifficulty(latestRow.daily_difficulty) || level;
+          user.dailyDate = todayKey;
+          user.dailyDifficulty = cloudLevel;
+          activeDailyDifficulty = cloudLevel;
+          user.dailyItems = latestRow.daily_items;
+          user.dailyQuestionIds = latestRow.daily_items.map(i => i.id);
+          user.dailyReviewedIds = Array.isArray(latestRow.daily_reviewed_ids)
+            ? latestRow.daily_reviewed_ids
+            : [];
+          user.dailyAnswers =
+            latestRow.daily_answers && typeof latestRow.daily_answers === 'object'
+              ? latestRow.daily_answers
+              : {};
+          saveLocalDailyQuizState(user);
+          syncDifficultyButtonsUI(cloudLevel, hasDailyCommitmentToday(user) || isDailyQuizLocked(user));
+          return user;
+        }
       }
 
       const hasValidCloudItems =
@@ -3543,15 +3572,21 @@
 
     async function loadUserIntoPortal(user) {
       user = await syncUserStreakOnLogin(user);
+      const todayKey = getLocalDateKey();
       const localState = readLocalDailyQuizState(user);
       const answeredToday = hasAnsweredAnyToday(user);
+      const cloudDeckToday =
+        user.dailyDate === todayKey &&
+        Boolean(normalizeDifficulty(user.dailyDifficulty)) &&
+        Array.isArray(user.dailyItems) &&
+        user.dailyItems.length > 0;
 
-      if (answeredToday) {
+      if (answeredToday || cloudDeckToday) {
         activeDailyDifficulty = normalizeDifficulty(localState?.difficulty) || normalizeDifficulty(user.dailyDifficulty);
         dailyDeckOpenedToday = true;
         user = await ensureDailyChallengeForToday(user, false);
       } else {
-        // Nothing answered yet today -> force the Easy / Medium / Hard gate first
+        // Nothing generated or answered yet today -> show the Easy / Medium / Hard gate first
         localStorage.removeItem(getDailyLockStorageKey(user));
         activeDailyDifficulty = null;
         selectedGateDifficulty = null;
@@ -3672,7 +3707,7 @@
       if (view === 'daily') {
         const user = getActiveUser();
         if (user) {
-          if (hasAnsweredAnyToday(user)) {
+          if (hasAnsweredAnyToday(user) || dailyDeckOpenedToday) {
             ensureDailyChallengeForToday(user, false).then(u => renderDailyQuestions(u));
           } else {
             renderDailyQuestions(user);
@@ -4178,77 +4213,56 @@
         title: "Basic Integration & Integration by Parts",
         formula: "$$\\int x^n dx = \\frac{x^{n+1}}{n+1} + C\\text{ (}n \\ne -1\\text{)}, \\quad \\int u\\,dv = uv - \\int v\\,du$$",
         calc: "Check definite integrals numerically with the calculator's ∫dx key in RAD mode.",
-        note: "Keypoint: For integration by parts (LIATE: Log, Inverse trig, Algebraic, Trig, Exponential) helps pick u."
+        note: "Keypoint: For integration by parts (LIATE), pick u in order: Logs, Inverse trig, Algebraic, Trig, Exponential."
       },
       {
         cat: "MATH",
-        title: "Area Between Curves & Volume of Revolution (Disk/Washer)",
-        formula: "$$A = \\int_a^b [f(x) - g(x)]\\,dx, \\quad V = \\pi \\int_a^b [R(x)^2 - r(x)^2]\\,dx$$",
-        calc: "Integrate top minus bottom for area; square outer and inner radii before subtracting for washer volume.",
-        note: "Keypoint: Sketch or evaluate sample points to be sure which curve is on top over [a, b]."
+        title: "Area Under Curve & Volume of Revolution",
+        formula: "$$A = \\int_a^b [f(x) - g(x)]\\,dx, \\quad V_{\\text{disk}} = \\pi\\int_a^b [R(x)]^2\\,dx$$",
+        calc: "Evaluate the definite integral in RAD mode and multiply by π for disk/washer volumes.",
+        note: "Keypoint: Washer method uses π ∫ ([R_outer]² - [R_inner]²) dx."
       },
       {
         cat: "MATH",
-        title: "Separable & First-Order Linear Differential Equations",
-        formula: "$$\\int \\frac{dy}{g(y)} = \\int f(x)\\,dx, \\quad \\frac{dy}{dx} + P(x)y = Q(x), \\quad \\text{IF} = e^{\\int P(x)\\,dx}$$",
-        calc: "Test candidate answers on multiple-choice items by differentiating y(x) and substituting into the ODE.",
-        note: "Keypoint: Normalize coefficient of dy/dx to 1 before computing integrating factor IF."
+        title: "First-Order Linear Differential Equations",
+        formula: "$$\\frac{dy}{dx} + P(x)y = Q(x), \\quad I(x) = e^{\\int P(x)\\,dx}, \\quad y\\cdot I(x) = \\int Q(x)I(x)\\,dx + C$$",
+        calc: "Write the ODE in standard form dy/dx + P(x)y = Q(x) first so the coefficient of dy/dx is 1.",
+        note: "Keypoint: Commonly appears in RL and RC transient circuit charging/discharging equations."
       },
       {
         cat: "MATH",
-        title: "Second-Order Homogeneous Linear ODE (Characteristic Roots)",
-        formula: "$$a r^2 + b r + c = 0 \\implies y = C_1 e^{r_1 x} + C_2 e^{r_2 x} \\text{ or } e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x)$$",
-        calc: "Solve the auxiliary quadratic equation a r² + b r + c = 0 in Equation Mode.",
-        note: "Keypoint: Repeated real root r gives y = (C₁ + C₂ x)e^(rx)."
+        title: "Second-Order Homogeneous Linear ODE (Constant Coefficients)",
+        formula: "$$ar^2 + br + c = 0 \\implies y = C_1 e^{r_1 x} + C_2 e^{r_2 x} \\text{ or } e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x)$$",
+        calc: "Solve characteristic quadratic ar² + br + c = 0 using Equation Mode (MENU → A → 2).",
+        note: "Keypoint: Repeated root r gives y = (C₁ + C₂x)e^(rx); complex roots α ± jβ give damped sinusoids."
       },
       {
         cat: "MATH",
         title: "Common Laplace Transform Pairs",
-        formula: "$$\\mathcal{L}\\{1\\} = \\frac{1}{s}, \\quad \\mathcal{L}\\{t^n\\} = \\frac{n!}{s^{n+1}}, \\quad \\mathcal{L}\\{e^{-at}\\} = \\frac{1}{s+a}, \\quad \\mathcal{L}\\{\\sin(\\omega t)\\} = \\frac{\\omega}{s^2+\\omega^2}$$",
-        calc: "Remember cos(ωt) has s in the numerator: s / (s² + ω²), while sin(ωt) has ω in the numerator.",
-        note: "Keypoint: First shifting theorem: L{e^(-at) f(t)} = F(s + a)."
+        formula: "$$\\mathcal{L}\\{1\\} = \\frac{1}{s}, \\quad \\mathcal{L}\\{t^n\\} = \\frac{n!}{s^{n+1}}, \\quad \\mathcal{L}\\{e^{-at}\\} = \\frac{1}{s+a}, \\quad \\mathcal{L}\\{\\sin\\omega t\\} = \\frac{\\omega}{s^2+\\omega^2}$$",
+        calc: "Match standard s-domain denominators (s + a) or (s² + ω²) before taking inverse Laplace transforms.",
+        note: "Keypoint: Cosine transform has s in the numerator: L{cos ωt} = s / (s² + ω²)."
       },
       {
         cat: "MATH",
-        title: "Complex Numbers: Polar, Rectangular & Euler's Form",
-        formula: "$$z = x + jy = r(\\cos\\theta + j\\sin\\theta) = r e^{j\\theta}, \\quad r = \\sqrt{x^2+y^2}, \\quad \\theta = \\arctan\\left(\\frac{y}{x}\\right)$$",
-        calc: "Use Pol(x, y) and Rec(r, θ) or Complex Mode (MENU → 2) for instant rectangular-polar conversion.",
-        note: "Keypoint: De Moivre's Theorem: (r∠θ)^n = r^n ∠ (nθ)."
+        title: "De Moivre's Theorem & Complex Roots",
+        formula: "$$(r\\angle\\theta)^n = r^n\\angle(n\\theta), \\quad z_k = r^{1/n}\\angle\\left(\\frac{\\theta + 360^\\circ k}{n}\\right), \\quad k = 0, 1, \\dots, n-1$$",
+        calc: "Complex Mode (MENU → 2): Convert a + bi to r∠θ, raise r to power n, and multiply angle θ by n.",
+        note: "Keypoint: The n nth roots of a complex number are equally spaced by 360° / n around a circle of radius r^(1/n)."
       },
       {
         cat: "MATH",
-        title: "2×2 and 3×3 Matrix Determinant & Inverse",
-        formula: "$$\\det\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} = ad - bc, \\quad A^{-1} = \\frac{1}{\\det(A)}\\text{adj}(A)$$",
-        calc: "Matrix Mode (MENU → 4): Define MatA, then press OPTN → Det(MatA) or MatA⁻¹.",
-        note: "Keypoint: A square matrix is singular (non-invertible) if and only if det(A) = 0."
+        title: "2×2 and 3×3 Matrix Determinant & Cramer's Rule",
+        formula: "$$\\det\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} = ad - bc, \\quad x_i = \\frac{\\det(A_i)}{\\det(A)}$$",
+        calc: "Matrix Mode (MENU → 4) or Simultaneous Equations (MENU → A → 1) solves up to 4×4 systems directly.",
+        note: "Keypoint: A square matrix is invertible (non-singular) if and only if det(A) ≠ 0."
       },
       {
         cat: "MATH",
         title: "Vector Dot Product, Cross Product & Angle",
-        formula: "$$\\mathbf{A}\\cdot\\mathbf{B} = |A||B|\\cos\\theta = A_x B_x + A_y B_y + A_z B_z, \\quad |\\mathbf{A}\\times\\mathbf{B}| = |A||B|\\sin\\theta$$",
-        calc: "Vector Mode (MENU → 5): Define VctA and VctB to compute dot and cross products directly.",
+        formula: "$$\\mathbf{A}\\cdot\\mathbf{B} = |\\mathbf{A}||\\mathbf{B}|\\cos\\theta = A_x B_x + A_y B_y + A_z B_z, \\quad |\\mathbf{A}\\times\\mathbf{B}| = |\\mathbf{A}||\\mathbf{B}|\\sin\\theta$$",
+        calc: "Vector Mode (MENU → 5): Define VctA and VctB, then use OPTN for Dot Product or × for Cross Product.",
         note: "Keypoint: Two non-zero vectors are orthogonal (perpendicular) when A · B = 0."
-      },
-      {
-        cat: "MATH",
-        title: "Probability, Bayes' Rule & Binomial Distribution",
-        formula: "$$P(A\\cup B) = P(A)+P(B)-P(A\\cap B), \\quad P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k}$$",
-        calc: "Use nCr × p^k × (1 - p)^(n - k) for exact binomial probability of k successes in n trials.",
-        note: "Keypoint: Mean of binomial distribution is μ = np and variance is σ² = np(1 - p)."
-      },
-      {
-        cat: "MATH",
-        title: "Mean, Variance, Standard Deviation & Z-Score",
-        formula: "$$\\bar{x} = \\frac{\\sum x_i}{n}, \\quad s^2 = \\frac{\\sum(x_i - \\bar{x})^2}{n - 1}, \\quad z = \\frac{x - \\mu}{\\sigma}$$",
-        calc: "Statistics Mode (MENU → 6 → 1-Variable): Enter data points to read x̄, σx, and sx.",
-        note: "Keypoint: Sample variance divides by (n - 1); population variance divides by N."
-      },
-      {
-        cat: "MATH",
-        title: "Euler's Formula, Newton-Raphson & Trapezoidal Rule",
-        formula: "$$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}, \\quad \\int_a^b f(x)\\,dx \\approx \\frac{h}{2}\\left[f(x_0) + 2\\sum_{i=1}^{n-1} f(x_i) + f(x_n)\\right]$$",
-        calc: "Step size h = (b - a) / n. Store iteration x_n in Ans to repeat Newton-Raphson quickly.",
-        note: "Keypoint: Simpson's 1/3 rule requires an even number of subintervals n with weights 1, 4, 2, 4, ..., 1."
       }
     ];
 
@@ -4258,10 +4272,10 @@
       activeVaultCat = cat;
       document.querySelectorAll('.vault-cat-btn').forEach(btn => {
         const match = (cat === 'ALL' && btn.textContent === 'All') ||
-                      (cat === 'EE' && btn.textContent.startsWith('EE')) ||
-                      (cat === 'ESAS' && btn.textContent.startsWith('ESAS')) ||
-                      (cat === 'MATH' && btn.textContent.startsWith('Math')) ||
-                      (cat === 'MY' && btn.textContent === 'My formulas');
+                      (cat === 'EE' && btn.textContent.includes('EE')) ||
+                      (cat === 'ESAS' && btn.textContent.includes('ESAS')) ||
+                      (cat === 'MATH' && btn.textContent.includes('Math')) ||
+                      (cat === 'MY' && btn.textContent.includes('My formulas'));
         btn.className = match
           ? 'vault-cat-btn active px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950 shrink-0'
           : 'vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0';
@@ -4273,24 +4287,20 @@
       const q = document.getElementById('vault-search').value.toLowerCase();
       const user = getActiveUser();
       const customItems = Array.isArray(user?.customVaultItems) ? user.customVaultItems : [];
-      const allItems = [...customItems, ...vaultData];
+      const combinedPool = [...customItems, ...vaultData];
 
-      const filtered = allItems.filter(item => {
-        const isMyItem = item.cat === 'MY';
-        const matchCat =
-          activeVaultCat === 'ALL' ||
-          (activeVaultCat === 'MY' && isMyItem) ||
-          (!isMyItem && item.cat === activeVaultCat);
-        const matchText =
-          item.title.toLowerCase().includes(q) ||
-          item.note.toLowerCase().includes(q) ||
-          item.formula.toLowerCase().includes(q);
+      const filtered = combinedPool.filter(item => {
+        const matchCat = activeVaultCat === 'ALL' || item.cat === activeVaultCat;
+        const matchText = item.title.toLowerCase().includes(q) ||
+                          item.formula.toLowerCase().includes(q) ||
+                          item.calc.toLowerCase().includes(q) ||
+                          item.note.toLowerCase().includes(q);
         return matchCat && matchText;
       });
 
-      const countBadge = document.getElementById('vault-count-badge');
-      if (countBadge) {
-        countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Formula' : 'Formulas'}`;
+      const badge = document.getElementById('vault-count-badge');
+      if (badge) {
+        badge.textContent = `${filtered.length} Formula${filtered.length === 1 ? '' : 's'}`;
       }
 
       const list = document.getElementById('vault-list');
@@ -4300,61 +4310,56 @@
         list.innerHTML = `
           <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-6 text-center space-y-2">
             <p class="text-xs font-bold text-white">${activeVaultCat === 'MY' ? 'No scanned formulas saved yet' : 'No matching formulas found'}</p>
-            <p class="text-[11px] text-slate-400">
-              ${activeVaultCat === 'MY'
-                ? 'Scan or solve a math/EE problem — its formula will automatically appear here.'
-                : 'Try clearing your search or switching category.'}
-            </p>
+            <p class="text-[11px] text-slate-400">${activeVaultCat === 'MY' ? 'Scan a problem with a formula to automatically add it to My formulas.' : 'Try another keyword or switch category tabs.'}</p>
           </div>
         `;
         return;
       }
 
       filtered.forEach(item => {
-        const isMyItem = item.cat === 'MY';
-        const badgeLabel = isMyItem ? `MY FORMULAS • ${item.subjectTag || 'SCAN'}` : item.cat;
-        const badgeColor = isMyItem
-          ? 'text-purple-300 bg-purple-500/15 border border-purple-400/30'
-          : item.cat === 'EE'
-          ? 'text-emerald-400 bg-emerald-500/15'
-          : item.cat === 'ESAS'
-          ? 'text-sky-400 bg-sky-500/15'
-          : 'text-amber-400 bg-amber-400/15';
+        const badgeColor = item.cat === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
+                           item.cat === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
+                           item.cat === 'MY' ? 'text-purple-300 bg-purple-500/15 border border-purple-400/30' :
+                           'text-amber-400 bg-amber-400/15';
+        const badgeLabel = item.cat === 'MY'
+          ? `My formula${item.subjectTag ? ` • ${item.subjectTag}` : ''}`
+          : item.cat;
         const card = document.createElement('div');
         card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-3.5 space-y-2';
         card.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${escapeHtml(badgeLabel)}</span>
-            <span class="text-[10px] text-slate-400">REE Formula Sheet</span>
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-bold text-white">${escapeHtml(item.title)}</h4>
+            <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded shrink-0 ${badgeColor}">${escapeHtml(badgeLabel)}</span>
           </div>
-          <h4 class="text-xs font-bold text-white">${escapeHtml(item.title)}</h4>
           <div class="math-sheet-box text-xs">${escapeHtml(item.formula)}</div>
-          <div class="bg-[#0A192F] border border-purple-400/20 rounded-lg p-2 text-[11px] font-mono-code text-purple-200">
-            <span class="text-purple-400 font-bold">Calc:</span> ${escapeHtml(item.calc)}
+          <div class="bg-[#0A192F] border border-purple-400/25 rounded-lg px-2.5 py-1.5 text-[11px] font-mono-code text-purple-200">
+            <strong>Calc:</strong> ${escapeHtml(item.calc)}
           </div>
-          <p class="text-[11px] text-slate-400">${escapeHtml(item.note)}</p>
+          <p class="text-[11px] text-slate-400 leading-relaxed">${escapeHtml(item.note)}</p>
         `;
         list.appendChild(card);
       });
+
       typesetMath(list);
     }
 
-    window.addEventListener('DOMContentLoaded', async () => {
+    (async function initPortal() {
       restoreLastLoginEmail();
-      if (!supabaseClient) return;
+      refreshPrcCountdown();
 
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (session && session.user) {
-        currentAuthUser = session.user;
-        localStorage.setItem(STORAGE_LAST_EMAIL_KEY, session.user.email || '');
-        try {
-          const profile = await fetchOrCreateProfile(session.user);
-          await loadUserIntoPortal(profile);
-        } catch (err) {
-          console.error('Session restore error:', err);
+      if (supabaseClient) {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (session?.user) {
+          currentAuthUser = session.user;
+          try {
+            const profile = await fetchOrCreateProfile(session.user);
+            await loadUserIntoPortal(profile);
+          } catch (e) {
+            console.error(e);
+          }
         }
       }
-    });
+    })();
   </script>
 </body>
 </html>
