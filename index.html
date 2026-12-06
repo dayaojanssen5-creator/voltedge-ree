@@ -698,7 +698,7 @@
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <svg class="w-20 h-20 transform -rotate-90" viewBox="0 0 36 36">
                   <path class="text-[#0A192F]" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                  <path id="ring-progress" class="text-amber-400" stroke-dasharray="0, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path id="ring-progress" class="text-amber-400" stroke-dasharray="0, 100" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0, 100" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                 </svg>
                 <span class="absolute font-mono-code text-xs font-bold text-white">REE</span>
               </div>
@@ -1051,12 +1051,15 @@
 
     async function setDailyDifficulty(diff) {
       const user = getActiveUser();
-      activeDailyDifficulty = normalizeDifficulty(diff);
+      const nextLevel = normalizeDifficulty(diff);
+      const prevLevel = normalizeDifficulty(user?.dailyDifficulty || activeDailyDifficulty);
+      activeDailyDifficulty = nextLevel;
       syncDifficultyButtonsUI(activeDailyDifficulty);
       if (!user) return;
 
-      user.dailyDifficulty = activeDailyDifficulty;
-      const updated = await ensureDailyChallengeForToday(user, false);
+      const difficultyChanged = nextLevel !== prevLevel;
+      user.dailyDifficulty = nextLevel;
+      const updated = await ensureDailyChallengeForToday(user, difficultyChanged);
       renderDailyQuestions(updated);
     }
 
@@ -1464,40 +1467,127 @@
       };
     }
 
+    async function pullLatestCloudProfile(authUserId) {
+      if (!supabaseClient || !authUserId) return null;
+      const { data, error } = await supabaseClient
+        .from('user_profiles')
+        .select('*')
+        .eq('id', authUserId)
+        .maybeSingle();
+      if (error) {
+        console.error('Cloud fetch error:', error.message);
+        return null;
+      }
+      return data || null;
+    }
+
+    function mergeProfilesWithCloud(cloudRow, localProfile) {
+      if (!cloudRow) return localProfile;
+      const cloudProfile = mapRowToProfile(cloudRow, currentAuthUser || { id: localProfile.id, email: localProfile.email });
+
+      const todayKey = getLocalDateKey();
+      const cloudDiff = normalizeDifficulty(cloudProfile.dailyDifficulty);
+      const localDiff = normalizeDifficulty(localProfile.dailyDifficulty);
+      const sameDayAndDiff = cloudProfile.dailyDate === todayKey && localProfile.dailyDate === todayKey && cloudDiff === localDiff;
+
+      let mergedReviewedIds = cloudProfile.dailyReviewedIds || [];
+      let mergedAnswers = cloudProfile.dailyAnswers || {};
+      let mergedItems = cloudProfile.dailyItems || [];
+
+      if (sameDayAndDiff) {
+        mergedReviewedIds = Array.from(new Set([...(cloudProfile.dailyReviewedIds || []), ...(localProfile.dailyReviewedIds || [])]));
+        mergedAnswers = { ...(cloudProfile.dailyAnswers || {}), ...(localProfile.dailyAnswers || {}) };
+        if (!mergedItems.length && (localProfile.dailyItems || []).length) {
+          mergedItems = localProfile.dailyItems;
+        }
+      }
+
+      const mergedStats = {
+        MATH: {
+          attempts: Math.max(Number(cloudProfile.subjectStats?.MATH?.attempts || 0), Number(localProfile.subjectStats?.MATH?.attempts || 0)),
+          correct: Math.max(Number(cloudProfile.subjectStats?.MATH?.correct || 0), Number(localProfile.subjectStats?.MATH?.correct || 0))
+        },
+        ESAS: {
+          attempts: Math.max(Number(cloudProfile.subjectStats?.ESAS?.attempts || 0), Number(localProfile.subjectStats?.ESAS?.attempts || 0)),
+          correct: Math.max(Number(cloudProfile.subjectStats?.ESAS?.correct || 0), Number(localProfile.subjectStats?.ESAS?.correct || 0))
+        },
+        EE: {
+          attempts: Math.max(Number(cloudProfile.subjectStats?.EE?.attempts || 0), Number(localProfile.subjectStats?.EE?.attempts || 0)),
+          correct: Math.max(Number(cloudProfile.subjectStats?.EE?.correct || 0), Number(localProfile.subjectStats?.EE?.correct || 0))
+        }
+      };
+
+      const workedMap = new Map();
+      [...(cloudProfile.workedItems || []), ...(localProfile.workedItems || [])].forEach((w, idx) => {
+        const key = w?.id || normalizeQuestionText(w?.question) || `wg_${idx}`;
+        workedMap.set(key, { ...workedMap.get(key), ...w });
+      });
+
+      const vaultMap = new Map();
+      [...(cloudProfile.customVaultItems || []), ...(localProfile.customVaultItems || [])].forEach((v, idx) => {
+        const key = v?.id || normalizeFormulaKey(v?.formula) || `vf_${idx}`;
+        vaultMap.set(key, { ...vaultMap.get(key), ...v });
+      });
+
+      return {
+        ...cloudProfile,
+        name: localProfile.name || cloudProfile.name,
+        school: localProfile.school || cloudProfile.school,
+        batch: localProfile.batch || cloudProfile.batch,
+        streak: Math.max(Number(cloudProfile.streak || 0), Number(localProfile.streak || 0)),
+        lastActiveDate: localProfile.lastActiveDate || cloudProfile.lastActiveDate,
+        lastStreakAwardDate: localProfile.lastStreakAwardDate || cloudProfile.lastStreakAwardDate,
+        subjectStats: mergedStats,
+        workedItems: Array.from(workedMap.values()),
+        customVaultItems: Array.from(vaultMap.values()),
+        dailyDate: localProfile.dailyDate === todayKey ? localProfile.dailyDate : cloudProfile.dailyDate,
+        dailyDifficulty: localProfile.dailyDate === todayKey ? localDiff : cloudDiff,
+        dailyItems: sameDayAndDiff ? mergedItems : (localProfile.dailyDate === todayKey && (localProfile.dailyItems || []).length ? localProfile.dailyItems : cloudProfile.dailyItems),
+        dailyQuestionIds: sameDayAndDiff ? mergedReviewedIds : (localProfile.dailyDate === todayKey ? localProfile.dailyQuestionIds : cloudProfile.dailyQuestionIds),
+        dailyReviewedIds: mergedReviewedIds,
+        dailyAnswers: mergedAnswers
+      };
+    }
+
     async function persistUserProfile(profile) {
       currentUserProfile = profile;
       saveLocalDailyQuizState(profile);
       if (!currentAuthUser || !supabaseClient) return;
 
+      const latestRow = await pullLatestCloudProfile(currentAuthUser.id);
+      const merged = mergeProfilesWithCloud(latestRow, profile);
+      currentUserProfile = merged;
+      saveLocalDailyQuizState(merged);
+
       const payload = {
         id: currentAuthUser.id,
-        email: profile.email,
-        name: profile.name,
-        school: profile.school,
-        batch: profile.batch,
-        streak: profile.streak,
-        last_active_date: profile.lastActiveDate || '',
-        last_streak_award_date: profile.lastStreakAwardDate || '',
-        math_pct: profile.mathPct,
-        esas_pct: profile.esasPct,
-        ee_pct: profile.eePct,
-        subject_stats: profile.subjectStats || {
+        email: merged.email,
+        name: merged.name,
+        school: merged.school,
+        batch: merged.batch,
+        streak: merged.streak,
+        last_active_date: merged.lastActiveDate || '',
+        last_streak_award_date: merged.lastStreakAwardDate || '',
+        math_pct: merged.mathPct,
+        esas_pct: merged.esasPct,
+        ee_pct: merged.eePct,
+        subject_stats: merged.subjectStats || {
           MATH: { attempts: 0, correct: 0 },
           ESAS: { attempts: 0, correct: 0 },
           EE: { attempts: 0, correct: 0 }
         },
-        worked_items: profile.workedItems || [],
-        daily_date: profile.dailyDate || '',
-        daily_difficulty: normalizeDifficulty(profile.dailyDifficulty || activeDailyDifficulty),
-        daily_items: Array.isArray(profile.dailyItems) ? profile.dailyItems : [],
-        daily_question_ids: profile.dailyQuestionIds || [],
-        daily_reviewed_ids: profile.dailyReviewedIds || [],
-        daily_answers: profile.dailyAnswers || {},
+        worked_items: merged.workedItems || [],
+        daily_date: merged.dailyDate || '',
+        daily_difficulty: normalizeDifficulty(merged.dailyDifficulty || activeDailyDifficulty),
+        daily_items: Array.isArray(merged.dailyItems) ? merged.dailyItems : [],
+        daily_question_ids: merged.dailyQuestionIds || [],
+        daily_reviewed_ids: merged.dailyReviewedIds || [],
+        daily_answers: merged.dailyAnswers || {},
         updated_at: new Date().toISOString()
       };
 
-      if (Array.isArray(profile.customVaultItems)) {
-        payload.custom_vault_items = profile.customVaultItems;
+      if (Array.isArray(merged.customVaultItems)) {
+        payload.custom_vault_items = merged.customVaultItems;
       }
 
       let { error } = await supabaseClient
@@ -1960,10 +2050,7 @@
 
       if (newlyReviewed || stored.subjectStats) {
         await persistUserProfile(stored);
-        updateDailyProgressUI(stored);
-        if (isDailyQuizLocked(stored)) {
-          renderDailyQuestions(stored);
-        }
+        renderDailyQuestions(currentUserProfile || stored);
       }
     }
 
@@ -2280,8 +2367,9 @@
         const formulaResult = addScannedFormulasToUserList(storedUser, newUniqueItems);
         storedUser.workedItems = [...newUniqueItems, ...existingItems];
         await persistUserProfile(storedUser);
-        renderWorkedSolutions(storedUser);
-        renderDailyQuestions(storedUser);
+        const latest = currentUserProfile || storedUser;
+        renderWorkedSolutions(latest);
+        renderDailyQuestions(latest);
         filterVault();
 
         if (formulaResult.added > 0) {
@@ -3315,9 +3403,6 @@
     }
 
     const vaultData = [
-      // ==========================================
-      // EE PROFESSIONAL SUBJECTS (20 FORMULAS)
-      // ==========================================
       {
         cat: "EE",
         title: "Ohm's Law & DC / Single-Phase AC Power",
@@ -3384,7 +3469,7 @@
       {
         cat: "EE",
         title: "Transformer Efficiency & Maximum Efficiency Load",
-        formula: "$$\\eta = \\frac{P_{\\text{out}}}{P_{\\text{out}} + P_{\\text{core}} + P_{\\text{cu}}}, \\quad I_{\\eta\\max} = I_{\\text{FL}}\\sqrt{\\frac{P_{\\text{core}}}{P_{\\text{cu,FL}}}}$$",
+        formula: "$$\\eta = \\frac{P_{\\text{out}}}{P_{\\text{out}} + P_{\\core} + P_{\\text{cu}}}, \\quad I_{\\eta\\max} = I_{\\text{FL}}\\sqrt{\\frac{P_{\\core}}{P_{\\text{cu,FL}}}}$$",
         calc: "At max efficiency, copper loss equals constant core loss (P_cu = P_core).",
         note: "Keypoint: Express power in the same units (kW) before computing efficiency percentage."
       },
@@ -3458,10 +3543,6 @@
         calc: "DEG Mode: Ensure power angle δ is entered in degrees when evaluating sin(δ).",
         note: "Keypoint: Maximum steady-state power transfer occurs at electrical power angle δ = 90°."
       },
-
-      // ==========================================
-      // ESAS & PEC SUBJECTS (20 FORMULAS)
-      // ==========================================
       {
         cat: "ESAS",
         title: "PEC Voltage Drop (Single-Phase & Three-Phase)",
@@ -3602,10 +3683,6 @@
         calc: "Compute R_f ÷ R_in first, then add negative sign for inverting or +1 for non-inverting.",
         note: "Keypoint: Ideal op-amp assumes infinite input impedance, zero output impedance, and virtual short at inputs."
       },
-
-      // ==========================================
-      // MATHEMATICS (20 FORMULAS)
-      // ==========================================
       {
         cat: "MATH",
         title: "Quadratic Formula & Discriminant",
@@ -3860,6 +3937,25 @@
 
       typesetMath(list);
     }
+
+    async function refreshActiveUserFromCloud() {
+      if (!currentAuthUser || !currentUserProfile || !supabaseClient) return;
+      const latestRow = await pullLatestCloudProfile(currentAuthUser.id);
+      if (!latestRow) return;
+      const merged = mergeProfilesWithCloud(latestRow, currentUserProfile);
+      currentUserProfile = merged;
+      saveLocalDailyQuizState(merged);
+      syncRatingDisplay(merged);
+      renderWorkedSolutions(merged);
+      renderDailyQuestions(merged);
+      filterVault();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        refreshActiveUserFromCloud();
+      }
+    });
 
     async function initApp() {
       filterVault();
