@@ -1,2332 +1,283 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VOLTEDGE REE — Auto-Solve & Study Guide</title>
+function extractJsonObject(raw = '') {
+  const withoutFences = String(raw)
+    .replace(/^[\s\S]*?```(?:json)?\s*/i, '')
+    .replace(/\s*```[\s\S]*\$/i, '')
+    .trim();
 
-  <!-- Google Fonts: Inter & JetBrains Mono for technical formulas -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  const firstBrace = withoutFences.indexOf('{');
+  const lastBrace = withoutFences.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+    return withoutFences.slice(firstBrace, lastBrace + 1);
+  }
+  return withoutFences;
+}
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+function escapeRawNewlinesInJsonStrings(jsonStr = '') {
+  let out = '';
+  let inString = false;
+  let escaped = false;
 
-  <!-- Supabase JS v2 -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  for (let i = 0; i < jsonStr.length; i++) {
+    const ch = jsonStr[i];
+    if (escaped) {
+      out += ch;
+      escaped = false;
+      continue;
+    }
+    if (ch === '\\') {
+      out += ch;
+      escaped = true;
+      continue;
+    }
+    if (ch === '"') {
+      inString = !inString;
+      out += ch;
+      continue;
+    }
+    if (inString && ch === '\n') {
+      out += '\\n';
+      continue;
+    }
+    if (inString && ch === '\r') {
+      continue;
+    }
+    out += ch;
+  }
+  return out;
+}
 
-  <!-- MathJax v3 for crisp LaTeX & engineering equations -->
-  <script>
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true
-      },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-      },
-      startup: {
-        typeset: false
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+function parseJsonLoose(rawText = '') {
+  const candidateJson = extractJsonObject(rawText);
+  try {
+    return JSON.parse(candidateJson);
+  } catch {
+    const escapedNewlines = escapeRawNewlinesInJsonStrings(candidateJson);
+    try {
+      return JSON.parse(escapedNewlines);
+    } catch {
+      const repairedBackslashes = escapedNewlines.replace(/\\(?!["\\/bfnrtu])/g, '\\\\');
+      return JSON.parse(repairedBackslashes);
+    }
+  }
+}
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#1e1b4b'
-            },
-            volt: {
-              400: '#facc15',
-              500: '#eab308',
-              600: '#ca8a04'
-            }
+export default async function handler(req, res) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return res.status(500).json({ error: 'Server missing GEMINI_API_KEY environment variable.' });
+  }
+
+  try {
+    const body = typeof req.body === 'string'
+      ? JSON.parse(req.body || '{}')
+      : (req.body || {});
+
+    const {
+      mode,
+      difficulty,
+      includeConceptual,
+      excludeQuestions,
+      imageBase64,
+      mimeType,
+      textPrompt
+    } = body;
+
+    const isDailyMode = mode === 'generate_daily';
+
+    if (!isDailyMode && !imageBase64 && !textPrompt) {
+      return res.status(400).json({ error: 'Please provide an image or problem text.' });
+    }
+
+    const parts = [];
+
+    if (isDailyMode) {
+      const level = ['EASY', 'MEDIUM', 'HARD'].includes(String(difficulty || '').toUpperCase())
+        ? String(difficulty).toUpperCase()
+        : 'MEDIUM';
+      const excluded = Array.isArray(excludeQuestions)
+        ? excludeQuestions.slice(0, 15).join(' | ')
+        : '';
+
+      const dailyPrompt = `You are an expert Philippine Registered Electrical Engineer (REE) board exam mentor.
+Generate exactly 10 PRC-style REE board exam multiple-choice practice questions at ${level} difficulty.
+Mix calculation/solving problems and conceptual/theory/Philippine Electrical Code (PEC) items (${includeConceptual !== false ? 'include conceptual & PEC items' : 'focus on solving'}).
+Subjects must be one of "EE", "ESAS", or "MATH".
+Do NOT repeat or closely paraphrase these questions: ${excluded || 'none'}.
+In JSON strings, properly escape backslashes (use \\\\ for LaTeX commands) and use \\n for line breaks.
+
+Return ONLY raw JSON (no markdown fences, no extra commentary) with this exact top-level structure:
+{
+  "questions": [
+    {
+      "subject": "EE",
+      "question": "Clear PRC REE board exam question text",
+      "keypoints": "Concise bullet points separated by \\n explaining key concepts, PEC rules, given values, or traps",
+      "formula": "Governing LaTeX formula wrapped in $$...$$, or empty string \\"\\" if purely conceptual",
+      "calculator": "Exact scientific calculator steps separated by \\n (Casio fx-991EX / Canon F-789SGA), or empty string \\"\\" if not applicable",
+      "steps": "Numbered steps (1., 2., 3., ...) each on its own line separated by \\n",
+      "answer": "Concise right answer (with units if numerical)",
+      "distractors": ["Plausible wrong option 1", "Plausible wrong option 2", "Plausible wrong option 3"]
+    }
+  ]
+}`;
+      parts.push({ text: dailyPrompt });
+    } else {
+      const promptInstruction = `You are an expert Philippine Registered Electrical Engineer (REE) board exam mentor helping students easily understand both calculation and conceptual/code (PEC/ESAS/EE) problems.
+Analyze ALL problems present in the given image or text and return ONLY raw JSON (no markdown fences, no extra commentary) with this exact top-level structure:
+{
+  "problems": [
+    {
+      "subject": "EE" | "ESAS" | "MATH",
+      "question": "clean, accurate transcription of this single problem statement",
+      "keypoints": "concise bullet points separated by \\n explaining the core concept, PEC rule, given values, or common board exam traps",
+      "formula": "governing formula(s) in clean LaTeX wrapped in $$...$$ separated by \\n — OR empty string \\"\\" if the question is purely conceptual/theoretical with no formula",
+      "calculator": "exact scientific calculator steps separated by \\n (mode and keystrokes for Casio fx-991EX / Canon F-789SGA) — OR empty string \\"\\" if no calculation is needed",
+      "steps": "numbered steps (1., 2., 3., ...) each on its own separate line explaining either the step-by-step math (with $$...$$) OR the clear conceptual reasoning/PEC rule behind the correct answer",
+      "answer": "clear final answer (with engineering units if numerical, or the exact correct option/term if conceptual)",
+      "distractors": ["wrong choice 1", "wrong choice 2", "wrong choice 3"]
+    }
+  ]
+}
+If there is only 1 problem, return a 1-element "problems" array. If there are multiple problems, return a separate object in "problems" for each one in order.`;
+
+      parts.push({ text: promptInstruction });
+      if (imageBase64) {
+        parts.push({
+          inlineData: {
+            mimeType: mimeType || 'image/jpeg',
+            data: imageBase64
           }
-        }
+        });
+        parts.push({ text: 'Read every problem visible in this photo and provide the complete student study breakdown for each one.' });
+      } else {
+        parts.push({ text: `Solve and explain every problem in the text below:\n${textPrompt}` });
       }
-    };
-  </script>
-
-  <style>
-    /* Custom subtle scrollbars and smooth transitions */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
     }
 
-    .glass-nav {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      background-color: rgba(255, 255, 255, 0.9);
-    }
-
-    @keyframes pulseSubtle {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.55; }
-    }
-    .animate-pulse-subtle {
-      animation: pulseSubtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    }
-  </style>
-</head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
-
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 gap-3">
-        <!-- Brand Logo -->
-        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-amber-500 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="font-extrabold tracking-tight text-slate-900 text-base sm:text-lg">VOLTEDGE</span>
-              <span class="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200">REE</span>
-            </div>
-            <p class="hidden sm:block text-[11px] text-slate-500 font-medium leading-none mt-0.5">Auto-Solve &amp; Study Guide</p>
-          </div>
-        </button>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/70" aria-label="Primary Navigation">
-          <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">Home</button>
-          <button type="button" data-nav="scanner" onclick="navigateTo('scanner')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">Scan &amp; Quiz</button>
-          <button type="button" data-nav="vault" onclick="navigateTo('vault')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">Vault</button>
-          <button type="button" data-nav="analytics" onclick="navigateTo('analytics')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">Analytics</button>
-        </nav>
-
-        <!-- Right Controls: Auth / Profile & Shortcuts Hint -->
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="openShortcutsModal()" title="Keyboard Shortcuts (?)" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 hover:text-slate-900 transition">
-            <span>Keys</span>
-            <kbd class="px-1.5 py-0.5 text-[10px] font-mono bg-slate-100 border border-slate-300 rounded">?</kbd>
-          </button>
-
-          <div id="authHeaderSlot" class="flex items-center gap-2">
-            <!-- Populated dynamically by JS -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Mobile Navigation Strip -->
-      <div class="flex md:hidden items-center justify-between gap-1 pb-2.5 overflow-x-auto">
-        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-center whitespace-nowrap transition">Home</button>
-        <button type="button" data-nav="scanner" onclick="navigateTo('scanner')" class="nav-btn flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-center whitespace-nowrap transition">Scan &amp; Quiz</button>
-        <button type="button" data-nav="vault" onclick="navigateTo('vault')" class="nav-btn flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-center whitespace-nowrap transition">Vault</button>
-        <button type="button" data-nav="analytics" onclick="navigateTo('analytics')" class="nav-btn flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-center whitespace-nowrap transition">Analytics</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Toast / Status Banner Container -->
-  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none" aria-live="polite"></div>
-
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-
-    <!-- ==================== VIEW 1: HOME ==================== -->
-    <section id="view-home" class="space-y-6">
-      <!-- Hero & PRC Countdown Banner -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-8 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden">
-          <div class="absolute -right-12 -top-12 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="absolute -left-12 -bottom-12 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
-
-          <div class="relative z-10 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-amber-300">
-              <span>⚡ PRC Registered Electrical Engineer (REE) Prep</span>
-            </div>
-
-            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-              Snap Board Problems. Verify Derivations. Master Every Subject.
-            </h1>
-
-            <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-              Upload up to 5 problem photos or type any REE question in Mathematics, Engineering Sciences &amp; Allied Subjects, or Electrical Engineering. Edit and confirm worked guides before locking in mastery.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <button type="button" onclick="navigateTo('scanner')" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow transition flex items-center gap-2">
-                <span>Open Scanner &amp; Solver</span>
-                <span>→</span>
-              </button>
-              <button type="button" onclick="switchScannerTab('quiz')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition">
-                Take Daily Quiz
-              </button>
-              <button type="button" onclick="navigateTo('vault')" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-semibold text-sm transition">
-                Formula Vault
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- PRC Countdown Card -->
-        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">PRC REE Exam Countdown</span>
-              <button type="button" onclick="toggleTargetDateEditor()" class="text-xs font-semibold text-slate-500 hover:text-indigo-600 underline">
-                Set Target
-              </button>
-            </div>
-
-            <div id="targetDateDisplay" class="text-xs text-slate-500 mb-4">
-              Target Date: <span id="prcTargetLabel" class="font-semibold text-slate-700">April 2027 REE</span>
-            </div>
-
-            <div id="targetDateEditor" class="hidden mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-              <label for="prcDateInput" class="block text-xs font-semibold text-slate-700">Target Exam Date</label>
-              <input id="prcDateInput" type="date" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white" />
-              <div class="flex justify-end gap-2">
-                <button type="button" onclick="toggleTargetDateEditor()" class="px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
-                <button type="button" onclick="saveTargetExamDate()" class="px-3 py-1 text-xs font-semibold bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Save Date</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-4 gap-2 text-center my-2">
-              <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
-                <div id="cdDays" class="text-xl sm:text-2xl font-extrabold text-slate-900 font-mono">--</div>
-                <div class="text-[10px] font-semibold uppercase text-slate-500 mt-0.5">Days</div>
-              </div>
-              <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
-                <div id="cdHours" class="text-xl sm:text-2xl font-extrabold text-slate-900 font-mono">--</div>
-                <div class="text-[10px] font-semibold uppercase text-slate-500 mt-0.5">Hrs</div>
-              </div>
-              <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
-                <div id="cdMins" class="text-xl sm:text-2xl font-extrabold text-slate-900 font-mono">--</div>
-                <div class="text-[10px] font-semibold uppercase text-slate-500 mt-0.5">Min</div>
-              </div>
-              <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
-                <div id="cdSecs" class="text-xl sm:text-2xl font-extrabold text-indigo-600 font-mono">--</div>
-                <div class="text-[10px] font-semibold uppercase text-slate-500 mt-0.5">Sec</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
-            <span>Daily Streak: <strong id="homeStreakBadge" class="text-slate-900">0 days</strong></span>
-            <span>Confirmed Guides: <strong id="homeConfirmedBadge" class="text-indigo-600">0</strong></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick KPI Summary Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500">Problems Solved</div>
-          <div id="kpiSolvedCount" class="text-2xl font-extrabold text-slate-900 mt-1 font-mono">0</div>
-          <div class="text-[11px] text-emerald-600 font-medium mt-1">Auto-Solve &amp; Scanner</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500">Confirmed Worked Guides</div>
-          <div id="kpiGuidesCount" class="text-2xl font-extrabold text-indigo-600 mt-1 font-mono">0</div>
-          <div class="text-[11px] text-slate-500 font-medium mt-1">Verified &amp; Saved</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500">Daily Quiz Status</div>
-          <div id="kpiQuizStatus" class="text-lg font-extrabold text-slate-900 mt-1">Available</div>
-          <div id="kpiQuizSub" class="text-[11px] text-slate-500 font-medium mt-1">Resets at 24:00</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500">Formula Vault Items</div>
-          <div id="kpiVaultCount" class="text-2xl font-extrabold text-amber-600 mt-1 font-mono">0</div>
-          <div class="text-[11px] text-slate-500 font-medium mt-1">Math · ESAS · EE</div>
-        </div>
-      </div>
-
-      <!-- Recent Worked Guides Preview -->
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 class="text-lg font-bold text-slate-900">Recent Worked Guides</h2>
-            <p class="text-xs text-slate-500">Review or edit step-by-step derivations generated from your problems.</p>
-          </div>
-          <button type="button" onclick="navigateTo('scanner')" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700">
-            + Solve New Problem
-          </button>
-        </div>
-
-        <div id="homeRecentGuides" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <!-- Populated dynamically -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 2: SCAN & QUIZ ==================== -->
-    <section id="view-scanner" class="hidden space-y-6">
-      <!-- Sub-tab Switcher -->
-      <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-3 rounded-2xl border border-slate-200/90 shadow-sm">
-        <div class="flex items-center gap-2">
-          <button type="button" id="subtab-solver" onclick="switchScannerTab('solver')" class="px-4 py-2 rounded-xl text-sm font-bold transition">
-            📷 Multi-Image Scanner &amp; Auto-Solve
-          </button>
-          <button type="button" id="subtab-quiz" onclick="switchScannerTab('quiz')" class="px-4 py-2 rounded-xl text-sm font-bold transition">
-            🧠 Daily REE Quiz
-          </button>
-        </div>
-        <div class="text-xs text-slate-500 flex items-center gap-2">
-          <span class="hidden sm:inline">Shortcut:</span>
-          <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-mono text-[11px]">Ctrl/Cmd + Enter</kbd>
-          <span>to Solve</span>
-        </div>
-      </div>
-
-      <!-- SUB-PANEL A: MULTI-IMAGE SCANNER + AUTO-SOLVE + WORKED GUIDE EDITOR -->
-      <div id="panel-solver" class="space-y-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Left Column: Input, Multi-Image Upload (Up to 5), Sample Loader -->
-          <div class="lg:col-span-5 space-y-5">
-            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm space-y-4">
-              <div class="flex items-center justify-between">
-                <h2 class="text-base font-bold text-slate-900">Problem Input</h2>
-                <span id="photoCountBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
-                  0 / 5 Photos
-                </span>
-              </div>
-
-              <!-- Subject Selector -->
-              <div>
-                <label for="problemSubject" class="block text-xs font-semibold text-slate-700 mb-1.5">REE Board Subject</label>
-                <select id="problemSubject" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-                  <option value="Electrical Engineering (EE)">Electrical Engineering (Circuits, Machines, Power)</option>
-                  <option value="Engineering Sciences & Allied (ESAS)">Engineering Sciences &amp; Allied (Thermodynamics, Electromagnetics, Electronics)</option>
-                  <option value="Mathematics">Mathematics (Differential Equations, Complex Numbers, Laplace)</option>
-                </select>
-              </div>
-
-              <!-- Multi-Image Dropzone (Up to 5 Photos) -->
-              <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <label for="multiImageInput" class="block text-xs font-semibold text-slate-700">Upload Problem Photos (Max 5)</label>
-                  <button type="button" onclick="clearAllPhotos()" class="text-xs font-semibold text-rose-600 hover:text-rose-700">Clear Photos</button>
-                </div>
-
-                <label id="dropzoneLabel" for="multiImageInput" class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-slate-50/70 hover:bg-indigo-50/40 rounded-xl cursor-pointer transition text-center">
-                  <svg class="w-7 h-7 text-indigo-600 mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  </svg>
-                  <span class="text-xs font-semibold text-slate-700">Click to select or drag &amp; drop up to 5 images</span>
-                  <span class="text-[11px] text-slate-500 mt-0.5">PNG, JPG, WEBP • Multi-page problems supported</span>
-                  <input id="multiImageInput" type="file" accept="image/*" multiple class="hidden" onchange="handleImageFiles(event)" />
-                </label>
-
-                <!-- Thumbnails Strip -->
-                <div id="imagePreviewGrid" class="grid grid-cols-5 gap-2 mt-3"></div>
-              </div>
-
-              <!-- Problem Text / Notes -->
-              <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <label for="problemTextInput" class="block text-xs font-semibold text-slate-700">Problem Statement or OCR Notes</label>
-                  <button type="button" onclick="loadSampleREEProblem()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 underline">
-                    Load Sample Problem
-                  </button>
-                </div>
-                <textarea id="problemTextInput" rows="5" placeholder="Type or paste the REE problem here (e.g., A 3-phase, 60 Hz, 13.8 kV transmission line delivers 25 MVA at 0.85 lagging power factor...)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
-              </div>
-
-              <!-- Action Buttons -->
-              <div class="flex items-center gap-2.5 pt-1">
-                <button type="button" id="solveBtn" onclick="runAutoSolve()" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
-                  <span id="solveBtnSpinner" class="hidden w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
-                  <span id="solveBtnLabel">⚡ Auto-Solve Problem</span>
-                </button>
-                <button type="button" onclick="resetSolverForm()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition">
-                  Reset
-                </button>
-              </div>
-
-              <!-- Inline Error / Info Box -->
-              <div id="solverErrorBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium"></div>
-            </div>
-          </div>
-
-          <!-- Right Column: Worked Guide Editor & Confirmation -->
-          <div class="lg:col-span-7 space-y-5">
-            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                <div>
-                  <h2 class="text-base font-bold text-slate-900">Worked Guide Editor &amp; Verification</h2>
-                  <p class="text-xs text-slate-500">Edit equations, steps, or final answer before confirming into your study log.</p>
-                </div>
-                <span id="guideStatusPill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
-                  Draft / Unconfirmed
-                </span>
-              </div>
-
-              <!-- Empty State -->
-              <div id="guideEmptyState" class="py-12 text-center space-y-2">
-                <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto font-bold text-xl">∫</div>
-                <p class="text-sm font-semibold text-slate-700">No worked guide generated yet</p>
-                <p class="text-xs text-slate-500 max-w-md mx-auto">
-                  Upload up to 5 images or enter an REE problem on the left and click <strong>Auto-Solve Problem</strong> to generate an editable derivation.
-                </p>
-              </div>
-
-              <!-- Active Editor -->
-              <div id="guideEditorContainer" class="hidden space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div class="sm:col-span-2">
-                    <label for="guideTitleInput" class="block text-xs font-semibold text-slate-700 mb-1">Guide Title</label>
-                    <input id="guideTitleInput" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900" />
-                  </div>
-                  <div>
-                    <label for="guideFinalAnswerInput" class="block text-xs font-semibold text-slate-700 mb-1">Final Answer</label>
-                    <input id="guideFinalAnswerInput" type="text" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/40 text-sm font-mono font-bold text-emerald-900" />
-                  </div>
-                </div>
-
-                <!-- Step-by-step Editable Markdown/LaTeX Body -->
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <label for="guideStepsEditor" class="block text-xs font-semibold text-slate-700">Step-by-Step Derivation (Editable LaTeX &amp; Notes)</label>
-                    <button type="button" onclick="typesetMathTarget('guideRenderedPreview')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700">
-                      Refresh MathJax Preview
-                    </button>
-                  </div>
-                  <textarea id="guideStepsEditor" rows="8" oninput="syncLiveGuidePreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-xs sm:text-sm text-slate-800 leading-relaxed focus:ring-2 focus:ring-indigo-500"></textarea>
-                </div>
-
-                <!-- Live Rendered MathJax Preview -->
-                <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2">
-                  <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Live Rendered Preview</span>
-                    <span id="guidePreviewAnswerBadge" class="text-xs font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded"></span>
-                  </div>
-                  <div id="guideRenderedPreview" class="text-sm text-slate-800 space-y-2 whitespace-pre-line leading-relaxed"></div>
-                </div>
-
-                <!-- Confirmation & Save Bar -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-                  <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                    <input id="guideVerifyCheckbox" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
-                    <span>I have reviewed the formula steps and units for REE accuracy</span>
-                  </label>
-
-                  <div class="flex items-center gap-2">
-                    <button type="button" onclick="copyCurrentGuideText()" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
-                      Copy Guide
-                    </button>
-                    <button type="button" id="confirmGuideBtn" onclick="confirmWorkedGuide()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-                      ✓ Confirm &amp; Save Guide
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Saved / Confirmed Guides Archive -->
-            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold text-slate-900">Confirmed Worked Guides Library</h3>
-                <span id="confirmedGuidesCounter" class="text-xs font-semibold text-slate-500">0 saved</span>
-              </div>
-              <div id="confirmedGuidesList" class="space-y-2.5"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUB-PANEL B: DAILY QUIZ WITH DIFFICULTY GATE & 24:00 LOCK -->
-      <div id="panel-quiz" class="hidden space-y-6">
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
-            <div>
-              <h2 class="text-xl font-bold text-slate-900">Daily REE Drill Quiz</h2>
-              <p class="text-xs sm:text-sm text-slate-500">Select your difficulty gate, complete today's drill, and lock in your daily streak until 24:00.</p>
-            </div>
-
-            <!-- 24:00 Reset Countdown Pill -->
-            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
-              <span class="text-xs font-bold">24:00 Lock Reset:</span>
-              <span id="midnightCountdown" class="font-mono text-sm font-extrabold">--:--:--</span>
-            </div>
-          </div>
-
-          <!-- Difficulty Gate Selector -->
-          <div id="quizGateSection" class="space-y-4">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Step 1: Choose Difficulty Gate</div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <button type="button" data-diff="Board Foundation" onclick="selectQuizDifficulty('Board Foundation')" class="quiz-diff-card text-left p-4 rounded-2xl border-2 transition">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="font-bold text-slate-900">Board Foundation</span>
-                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">1.0x XP</span>
-                </div>
-                <p class="text-xs text-slate-600">Core formulas, standard circuit laws, and direct PRC board-style definitions.</p>
-              </button>
-
-              <button type="button" data-diff="Intermediate Drill" onclick="selectQuizDifficulty('Intermediate Drill')" class="quiz-diff-card text-left p-4 rounded-2xl border-2 transition">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="font-bold text-slate-900">Intermediate Drill</span>
-                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">1.5x XP</span>
-                </div>
-                <p class="text-xs text-slate-600">Multi-step phasor power, transformer per-unit, and differential equation setups.</p>
-              </button>
-
-              <button type="button" data-diff="Board Master" onclick="selectQuizDifficulty('Board Master')" class="quiz-diff-card text-left p-4 rounded-2xl border-2 transition">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="font-bold text-slate-900">Board Master</span>
-                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">2.0x XP</span>
-                </div>
-                <p class="text-xs text-slate-600">High-rigor symmetrical components, transients, and tricky board distractor traps.</p>
-              </button>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <div class="text-xs text-slate-600">
-                Selected Gate: <strong id="selectedDiffLabel" class="text-indigo-700">Board Foundation</strong> • 5 Questions
-              </div>
-              <button type="button" id="startQuizBtn" onclick="startDailyQuiz()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition">
-                Start Today's Quiz →
-              </button>
-            </div>
-          </div>
-
-          <!-- Active Quiz Stage -->
-          <div id="quizActiveStage" class="hidden space-y-5">
-            <div class="flex items-center justify-between text-xs font-bold text-slate-600 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200">
-              <span id="quizProgressLabel">Question 1 of 5</span>
-              <span id="quizActiveDiffBadge" class="text-indigo-700">Board Foundation</span>
-            </div>
-
-            <div id="quizQuestionCard" class="p-5 rounded-2xl bg-slate-50/70 border border-slate-200 space-y-4">
-              <div id="quizSubjectTag" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-indigo-100 text-indigo-800"></div>
-              <h3 id="quizQuestionPrompt" class="text-base sm:text-lg font-bold text-slate-900 leading-snug"></h3>
-              <div id="quizOptionsList" class="space-y-2.5"></div>
-            </div>
-
-            <div class="flex items-center justify-between">
-              <button type="button" onclick="prevQuizQuestion()" id="quizPrevBtn" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40">
-                ← Previous
-              </button>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="nextQuizQuestion()" id="quizNextBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-xs font-bold text-white">
-                  Next →
-                </button>
-                <button type="button" onclick="submitDailyQuiz()" id="quizSubmitBtn" class="hidden px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs sm:text-sm font-bold text-white shadow">
-                  Submit Daily Quiz
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 24:00 Locked / Completed Summary -->
-          <div id="quizLockedBanner" class="hidden p-6 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-600 text-white mb-1">
-                  🔒 Completed &amp; Locked Until 24:00
-                </span>
-                <h3 id="quizResultScoreTitle" class="text-xl font-extrabold text-slate-900"></h3>
-                <p id="quizResultMeta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
-              </div>
-              <div class="text-right">
-                <div class="text-xs font-semibold text-slate-500">Next Drill Unlocks In</div>
-                <div id="quizLockTimerBig" class="text-2xl font-extrabold font-mono text-emerald-700">--:--:--</div>
-              </div>
-            </div>
-
-            <div id="quizReviewBreakdown" class="space-y-2.5 pt-2 border-t border-emerald-200/70"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 3: FORMULA & THEORY VAULT ==================== -->
-    <section id="view-vault" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Formula &amp; Theory Vault</h1>
-            <p class="text-xs sm:text-sm text-slate-500">Quick-reference REE formulas, board theorems, and derivations with live MathJax rendering.</p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <input id="vaultSearchInput" type="search" oninput="renderVault()" placeholder="Search formulas, keywords..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm w-full sm:w-64 focus:ring-2 focus:ring-indigo-500" />
-          </div>
-        </div>
-
-        <!-- Category Filter Pills -->
-        <div id="vaultCategoryPills" class="flex flex-wrap items-center gap-2 pt-1">
-          <button type="button" data-vault-cat="All" onclick="setVaultCategory('All')" class="vault-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition">All</button>
-          <button type="button" data-vault-cat="EE" onclick="setVaultCategory('EE')" class="vault-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition">Electrical Engineering</button>
-          <button type="button" data-vault-cat="ESAS" onclick="setVaultCategory('ESAS')" class="vault-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition">ESAS &amp; Allied</button>
-          <button type="button" data-vault-cat="Math" onclick="setVaultCategory('Math')" class="vault-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition">Mathematics</button>
-        </div>
-      </div>
-
-      <!-- Vault Cards Grid -->
-      <div id="vaultCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-    </section>
-
-    <!-- ==================== VIEW 4: ANALYTICS ==================== -->
-    <section id="view-analytics" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
-          <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Study &amp; Mastery Analytics</h1>
-            <p class="text-xs sm:text-sm text-slate-500">Track subject coverage, confirmed worked guides, XP earned, and quiz performance.</p>
-          </div>
-          <span id="syncModeBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">Local Storage Mode</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div class="text-xs font-semibold text-slate-500">Total Study XP</div>
-            <div id="analyticsXp" class="text-2xl font-extrabold text-indigo-600 font-mono mt-1">0</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div class="text-xs font-semibold text-slate-500">Confirmed Guides</div>
-            <div id="analyticsGuides" class="text-2xl font-extrabold text-emerald-600 font-mono mt-1">0</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div class="text-xs font-semibold text-slate-500">Quizzes Completed</div>
-            <div id="analyticsQuizzes" class="text-2xl font-extrabold text-slate-900 font-mono mt-1">0</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div class="text-xs font-semibold text-slate-500">Best Quiz Accuracy</div>
-            <div id="analyticsBestAcc" class="text-2xl font-extrabold text-amber-600 font-mono mt-1">0%</div>
-          </div>
-        </div>
-
-        <!-- Subject Mastery Bars -->
-        <div class="space-y-4">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-600">Subject Activity Breakdown</h2>
-          <div id="subjectBreakdownBars" class="space-y-3"></div>
-        </div>
-      </div>
-
-      <!-- Quiz History Table -->
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm">
-        <h2 class="text-base font-bold text-slate-900 mb-3">Recent Daily Quiz Logs</h2>
-        <div id="quizHistoryList" class="divide-y divide-slate-100 text-sm"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="border-t border-slate-200 bg-white py-5 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <div>VOLTEDGE REE • Auto-Solve, Editable Worked Guides &amp; Daily Drill Companion</div>
-      <div class="flex items-center gap-4">
-        <button type="button" onclick="openShortcutsModal()" class="hover:text-slate-800 font-semibold">Shortcuts (?)</button>
-        <button type="button" onclick="openAuthModal()" class="hover:text-slate-800 font-semibold">Account &amp; Sync</button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ==================== MODAL: SUPABASE AUTH & PROFILE ==================== -->
-  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 id="authModalTitle" class="text-lg font-extrabold text-slate-900">VOLTEDGE Account &amp; Profile</h2>
-        <button type="button" onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">✕</button>
-      </div>
-
-      <!-- Supabase Config Status -->
-      <div id="supabaseConfigNotice" class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900 space-y-2">
-        <div class="font-bold">Cloud Sync Configuration</div>
-        <p class="text-[11px] text-indigo-800">
-          Connect a Supabase project URL &amp; anon key to sync profiles and study logs, or continue seamlessly with local persistence.
-        </p>
-        <div class="grid grid-cols-1 gap-2 pt-1">
-          <input id="sbUrlInput" type="url" placeholder="https://your-project.supabase.co" class="px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-white text-xs" />
-          <input id="sbKeyInput" type="password" placeholder="Supabase anon public key" class="px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-white text-xs" />
-          <button type="button" onclick="saveSupabaseCredentials()" class="py-1.5 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">
-            Save &amp; Connect Supabase
-          </button>
-        </div>
-      </div>
-
-      <!-- Signed-In Profile View -->
-      <div id="signedInProfileBox" class="hidden space-y-3">
-        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-          <div class="text-xs font-bold text-emerald-800">Signed In</div>
-          <div id="profileEmailDisplay" class="text-sm font-bold text-slate-900 mt-0.5"></div>
-        </div>
-        <div>
-          <label for="profileDisplayNameInput" class="block text-xs font-semibold text-slate-700 mb-1">Examinee Display Name</label>
-          <div class="flex gap-2">
-            <input id="profileDisplayNameInput" type="text" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-            <button type="button" onclick="updateProfileName()" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">
-              Update
-            </button>
-          </div>
-        </div>
-        <button type="button" onclick="signOutUser()" class="w-full py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs">
-          Sign Out
-        </button>
-      </div>
-
-      <!-- Sign In / Sign Up Tabs -->
-      <div id="authFormsBox" class="space-y-3">
-        <div class="flex gap-2 bg-slate-100 p-1 rounded-xl">
-          <button type="button" id="authTabLogin" onclick="setAuthMode('login')" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs">Sign In</button>
-          <button type="button" id="authTabSignup" onclick="setAuthMode('signup')" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-slate-600">Create Account</button>
-        </div>
-
-        <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-3">
-          <div>
-            <label for="authEmailInput" class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
-            <input id="authEmailInput" type="email" required placeholder="examinee@example.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <div>
-            <label for="authPasswordInput" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
-            <input id="authPasswordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <div id="authFeedback" class="hidden text-xs font-semibold p-2.5 rounded-lg"></div>
-          <button type="submit" id="authSubmitBtn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">
-            Sign In
-          </button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: KEYBOARD SHORTCUTS ==================== -->
-  <div id="shortcutsModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 id="shortcutsModalTitle" class="text-lg font-extrabold text-slate-900">Keyboard Shortcuts</h2>
-        <button type="button" onclick="closeShortcutsModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
-      </div>
-      <div class="space-y-2.5 text-xs sm:text-sm">
-        <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
-          <span class="text-slate-700">Solve Problem (in Scanner)</span>
-          <kbd class="px-2 py-0.5 bg-slate-100 border border-slate-300 rounded font-mono text-xs">Ctrl / ⌘ + Enter</kbd>
-        </div>
-        <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
-          <span class="text-slate-700">Go to Home</span>
-          <kbd class="px-2 py-0.5 bg-slate-100 border border-slate-300 rounded font-mono text-xs">Alt + 1</kbd>
-        </div>
-        <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
-          <span class="text-slate-700">Go to Scan &amp; Quiz</span>
-          <kbd class="px-2 py-0.5 bg-slate-100 border border-slate-300 rounded font-mono text-xs">Alt + 2</kbd>
-        </div>
-        <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
-          <span class="text-slate-700">Go to Formula Vault</span>
-          <kbd class="px-2 py-0.5 bg-slate-100 border border-slate-300 rounded font-mono text-xs">Alt + 3</kbd>
-        </div>
-        <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
-          <span class="text-slate-700">Go to Analytics</span>
-          <kbd class="px-2 py-0.5 bg-slate-100 border border-slate-300 rounded font-mono text-xs">Alt + 4</kbd>
-        </div>
-        <div class="flex items-center justify-between py-1.5">
-          <span class="text-slate-700">Open Shortcuts / Close Modal</span>
-          <span class="font-mono text-xs"><kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded">?</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded">Esc</kbd></span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
-  <script>
-    /**
-     * VOLTEDGE REE — Complete Client Architecture & State Management
-     * Handles:
-     * 1. Navigation & keyboard shortcuts
-     * 2. PRC target exam live countdown
-     * 3. Multi-image upload (up to 5 images) + /api/solve integration with smart offline REE fallback
-     * 4. Editable Worked Guide with live MathJax preview & explicit confirmation
-     * 5. Daily Quiz with difficulty gate + 24:00 lock & countdown timer
-     * 6. Formula & Theory Vault with search, category filter, and MathJax typesetting
-     * 7. Analytics & Supabase Auth + Profile persistence with localStorage fallback
-     */
-
-    const STORAGE_KEY = 'voltedge_ree_state_v1';
-    const MAX_PHOTOS = 5;
-
-    // Curated REE Formula & Theory Vault entries
-    const VAULT_ITEMS = [
-      {
-        id: 'ee-3ph-power',
-        category: 'EE',
-        title: 'Three-Phase Complex & Apparent Power',
-        topic: 'AC Circuits & Power Systems',
-        formula: '$$S = \\sqrt{3}\\,V_L I_L^* = P + jQ, \\quad P = \\sqrt{3}\\,V_L I_L \\cos\\theta, \\quad Q = \\sqrt{3}\\,V_L I_L \\sin\\theta$$',
-        notes: 'Use line-to-line voltage $V_L$ and line current $I_L$. Lagging PF gives $+Q$ (inductive); leading PF gives $-Q$ (capacitive).'
-      },
-      {
-        id: 'ee-sync-speed',
-        category: 'EE',
-        title: 'Synchronous Speed & Slip of Induction Motor',
-        topic: 'Electrical Machines',
-        formula: '$$n_s = \\frac{120f}{P_{\\text{poles}}} \\text{ (rpm)}, \\quad s = \\frac{n_s - n_r}{n_s}, \\quad P_{\\text{ag}} = \\frac{P_{\\text{conv}}}{1 - s}$$',
-        notes: 'Rotor frequency is $f_r = s f$. Air-gap power $P_{\\text{ag}}$ minus rotor $I^2R$ loss equals converted mechanical power $P_{\\text{conv}}$.'
-      },
-      {
-        id: 'ee-per-unit',
-        category: 'EE',
-        title: 'Per-Unit Impedance Base Change',
-        topic: 'Power System Analysis',
-        formula: '$$Z_{\\text{pu,new}} = Z_{\\text{pu,old}} \\left(\\frac{V_{\\text{base,old}}}{V_{\\text{base,new}}}\\right)^2 \\left(\\frac{S_{\\text{base,new}}}{S_{\\text{base,old}}}\\right)$$',
-        notes: 'Always convert transformer and generator per-unit reactances to a common system MVA and kV base before fault calculations.'
-      },
-      {
-        id: 'esas-poynting',
-        category: 'ESAS',
-        title: 'Poynting Vector & Wave Propagation',
-        topic: 'Electromagnetics',
-        formula: '$$\\mathbf{S} = \\mathbf{E} \\times \\mathbf{H}, \\quad v_p = \\frac{\\omega}{\\beta} = \\frac{1}{\\sqrt{\\mu\\varepsilon}}$$',
-        notes: 'Instantaneous power flow density is $\\mathbf{S}$ in $\\text{W/m}^2$. In lossless media, time-average power density is $\\frac{1}{2}\\text{Re}(\\mathbf{E}\\times\\mathbf{H}^*)$.'
-      },
-      {
-        id: 'esas-carnot',
-        category: 'ESAS',
-        title: 'Carnot Thermal Efficiency & COP',
-        topic: 'Thermodynamics',
-        formula: '$$\\eta_{\\text{th,Carnot}} = 1 - \\frac{T_L}{T_H}, \\quad \\text{COP}_{\\text{HP}} = \\frac{1}{1 - T_L/T_H}, \\quad \\text{COP}_R = \\frac{T_L}{T_H - T_L}$$',
-        notes: 'Temperatures $T_L$ and $T_H$ must be expressed in absolute Kelvin ($\\text{K}$) or Rankine ($^\\circ\\text{R}$).'
-      },
-      {
-        id: 'math-laplace',
-        category: 'Math',
-        title: 'Key Laplace Transforms for Circuits',
-        topic: 'Differential Equations',
-        formula: '$$\\mathcal{L}\\{e^{-at}\\sin(\\omega t)\\} = \\frac{\\omega}{(s+a)^2 + \\omega^2}, \\quad \\mathcal{L}\\{e^{-at}\\cos(\\omega t)\\} = \\frac{s+a}{(s+a)^2 + \\omega^2}$$',
-        notes: 'Essential for s-domain transient analysis of RLC networks and transfer function poles/zeros.'
-      }
+    const models = [
+      'gemini-2.5-flash',
+      'gemini-2.5-flash-lite'
     ];
 
-    // Daily Quiz Question Bank by Difficulty Gate
-    const QUIZ_BANK = {
-      'Board Foundation': [
-        {
-          subject: 'Electrical Engineering',
-          prompt: 'A 3-phase, 60 Hz, 4-pole induction motor operates at a slip of 0.04. What is its synchronous speed?',
-          options: ['1800 rpm', '1728 rpm', '1200 rpm', '3600 rpm'],
-          answerIndex: 0,
-          explanation: '$n_s = \\frac{120 \\times 60}{4} = 1800\\text{ rpm}$. Rotor speed is $1800(1-0.04) = 1728\\text{ rpm}$.'
+    let response;
+    let lastErrorText = '';
+
+    for (const model of models) {
+      const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent';
+      response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
         },
-        {
-          subject: 'Mathematics',
-          prompt: 'What is the Laplace transform of $f(t) = u(t) - u(t-a)$ for $a > 0$?',
-          options: ['$\\frac{1 - e^{-as}}{s}$', '$\\frac{e^{-as}}{s}$', '$\\frac{1 + e^{-as}}{s}$', '$\\frac{s}{1 - e^{-as}}$'],
-          answerIndex: 0,
-          explanation: '$\\mathcal{L}\\{u(t)\\} - \\mathcal{L}\\{u(t-a)\\} = \\frac{1}{s} - \\frac{e^{-as}}{s} = \\frac{1 - e^{-as}}{s}$.'
-        },
-        {
-          subject: 'ESAS',
-          prompt: 'Which law states that the algebraic sum of currents entering a node equals zero?',
-          options: ['Kirchhoff’s Current Law', 'Faraday’s Law', 'Coulomb’s Law', 'Ampere’s Circuital Law'],
-          answerIndex: 0,
-          explanation: 'Kirchhoff’s Current Law (KCL) expresses conservation of electric charge at a circuit node.'
-        },
-        {
-          subject: 'Electrical Engineering',
-          prompt: 'In a balanced 3-phase Y-connected system, how does line voltage $V_L$ relate to phase voltage $V_p$?',
-          options: ['$V_L = \\sqrt{3}\\,V_p$', '$V_L = V_p / \\sqrt{3}$', '$V_L = 3V_p$', '$V_L = V_p$'],
-          answerIndex: 0,
-          explanation: 'In a wye connection, line voltage leads phase voltage by $30^\\circ$ and has magnitude $\\sqrt{3}\\,V_p$.'
-        },
-        {
-          subject: 'ESAS',
-          prompt: 'What is the SI unit of magnetic flux density $\\mathbf{B}$?',
-          options: ['Tesla (T)', 'Weber (Wb)', 'Henry (H)', 'Ampere-turn'],
-          answerIndex: 0,
-          explanation: 'Magnetic flux density is measured in Tesla ($1\\text{ T} = 1\\text{ Wb/m}^2$).'
-        }
-      ],
-      'Intermediate Drill': [
-        {
-          subject: 'Electrical Engineering',
-          prompt: 'A balanced 3-phase load draws $P = 120\\text{ kW}$ at $0.80$ lagging PF from a $480\\text{ V}$ line. What is the magnitude of the line current?',
-          options: ['180.4 A', '144.3 A', '225.5 A', '104.2 A'],
-          answerIndex: 0,
-          explanation: '$I_L = \\frac{P}{\\sqrt{3}\\,V_L \\cos\\theta} = \\frac{120000}{\\sqrt{3}(480)(0.80)} \\approx 180.42\\text{ A}$.'
-        },
-        {
-          subject: 'Mathematics',
-          prompt: 'Find the modulus $|z|$ of the complex number $z = 6 - j8$.',
-          options: ['10', '14', '2', '100'],
-          answerIndex: 0,
-          explanation: '$|z| = \\sqrt{6^2 + (-8)^2} = \\sqrt{36 + 64} = 10$.'
-        },
-        {
-          subject: 'ESAS',
-          prompt: 'A Carnot heat engine operates between $T_H = 600\\text{ K}$ and $T_L = 300\\text{ K}$. What is its thermal efficiency?',
-          options: ['50%', '33.3%', '66.7%', '25%'],
-          answerIndex: 0,
-          explanation: '$\\eta_{\\text{th}} = 1 - \\frac{300}{600} = 0.50$ or $50\\%$.'
-        },
-        {
-          subject: 'Electrical Engineering',
-          prompt: 'A $50\\text{ kVA}$ transformer has $X_{\\text{pu}} = 0.05$ on its own base. What is its per-unit reactance on a $100\\text{ kVA}$ base (same voltage)?',
-          options: ['0.10 pu', '0.025 pu', '0.05 pu', '0.20 pu'],
-          answerIndex: 0,
-          explanation: '$X_{\\text{new}} = 0.05 \\times (100/50) = 0.10\\text{ pu}$.'
-        },
-        {
-          subject: 'Mathematics',
-          prompt: 'What is the characteristic equation of $\\frac{d^2y}{dt^2} + 5\\frac{dy}{dt} + 6y = 0$?',
-          options: ['$r^2 + 5r + 6 = 0$', '$r^2 - 5r + 6 = 0$', '$5r^2 + 6r + 1 = 0$', '$r + 5 + 6/r = 0$'],
-          answerIndex: 0,
-          explanation: 'Substituting $y = e^{rt}$ yields the auxiliary quadratic $r^2 + 5r + 6 = 0$ with roots $r = -2, -3$.'
-        }
-      ],
-      'Board Master': [
-        {
-          subject: 'Electrical Engineering',
-          prompt: 'In symmetrical components, if a line-to-ground fault occurs on phase $a$ of an unloaded generator with sequence impedances $Z_1, Z_2, Z_0$, what is $I_{a1}$ for pre-fault voltage $E_a$?',
-          options: ['$\\frac{E_a}{Z_1 + Z_2 + Z_0}$', '$\\frac{3E_a}{Z_1 + Z_2 + Z_0}$', '$\\frac{E_a}{Z_1 + Z_2}$', '$\\frac{j\\sqrt{3}\\,E_a}{Z_1 + Z_2}$'],
-          answerIndex: 0,
-          explanation: 'For an SLG fault, sequence networks connect in series: $I_{a1} = I_{a2} = I_{a0} = \\frac{E_a}{Z_1 + Z_2 + Z_0}$.'
-        },
-        {
-          subject: 'ESAS',
-          prompt: 'A series RLC circuit has $R = 10\\,\\Omega$, $L = 0.1\\text{ H}$, and $C = 100\\,\\mu\\text{F}$. What is its resonant frequency $f_0$?',
-          options: ['50.33 Hz', '316.2 Hz', '15.92 Hz', '100.0 Hz'],
-          answerIndex: 0,
-          explanation: '$f_0 = \\frac{1}{2\\pi\\sqrt{LC}} = \\frac{1}{2\\pi\\sqrt{0.1 \\times 10^{-4}}} = \\frac{1}{2\\pi(0.003162)} \\approx 50.33\\text{ Hz}$.'
-        },
-        {
-          subject: 'Electrical Engineering',
-          prompt: 'A synchronous generator delivers $0.8\\text{ pu}$ real power at $0.6\\text{ pu}$ reactive power. What is its per-unit apparent power magnitude?',
-          options: ['1.00 pu', '1.40 pu', '0.48 pu', '0.20 pu'],
-          answerIndex: 0,
-          explanation: '$|S_{\\text{pu}}| = \\sqrt{0.8^2 + 0.6^2} = \\sqrt{0.64 + 0.36} = 1.00\\text{ pu}$.'
-        },
-        {
-          subject: 'Mathematics',
-          prompt: 'Evaluate $\\lim_{x \\to 0} \\frac{\\sin(3x)}{x}$.',
-          options: ['3', '1', '0', '$\\infty$'],
-          answerIndex: 0,
-          explanation: '$\\lim_{x\\to 0} \\frac{\\sin(3x)}{3x} \\cdot 3 = 1 \\cdot 3 = 3$.'
-        },
-        {
-          subject: 'ESAS',
-          prompt: 'In a lossless transmission line with characteristic impedance $Z_0 = 50\\,\\Omega$ terminated by $Z_L = 150\\,\\Omega$, what is the voltage reflection coefficient $\\Gamma$?',
-          options: ['0.50', '-0.50', '0.25', '0.75'],
-          answerIndex: 0,
-          explanation: '$\\Gamma = \\frac{Z_L - Z_0}{Z_L + Z_0} = \\frac{150 - 50}{150 + 50} = \\frac{100}{200} = 0.50$.'
-        }
-      ]
-    };
-
-    // Default application state
-    function getDefaultState() {
-      const nextYear = new Date().getFullYear() + 1;
-      return {
-        activeView: 'home',
-        scannerTab: 'solver',
-        prcTargetDate: `${nextYear}-04-15`,
-        xp: 0,
-        streak: 0,
-        lastActiveDateKey: null,
-        solvedCount: 0,
-        confirmedGuides: [],
-        quiz: {
-          selectedDifficulty: 'Board Foundation',
-          lastCompletedDateKey: null,
-          lastResult: null,
-          history: []
-        },
-        vaultCategory: 'All',
-        supabaseConfig: {
-          url: '',
-          anonKey: ''
-        },
-        userProfile: {
-          displayName: 'REE Examinee'
-        }
-      };
-    }
-
-    let appState = loadState();
-    let uploadedPhotos = []; // Array of { name, dataUrl } up to 5
-    let currentDraftGuide = null;
-    let quizSession = {
-      active: false,
-      difficulty: 'Board Foundation',
-      questions: [],
-      index: 0,
-      answers: {}
-    };
-    let authMode = 'login';
-    let supabaseClient = null;
-    let currentAuthUser = null;
-
-    // ==================== PERSISTENCE & SAFE STORAGE ====================
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return getDefaultState();
-        const parsed = JSON.parse(raw);
-        const def = getDefaultState();
-        return {
-          ...def,
-          ...parsed,
-          quiz: { ...def.quiz, ...(parsed.quiz || {}) },
-          supabaseConfig: { ...def.supabaseConfig, ...(parsed.supabaseConfig || {}) },
-          userProfile: { ...def.userProfile, ...(parsed.userProfile || {}) }
-        };
-      } catch (err) {
-        console.warn('Failed to parse saved state, resetting to defaults:', err);
-        return getDefaultState();
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (err) {
-        console.warn('Could not persist state to localStorage:', err);
-      }
-      syncCloudProfileIfConnected();
-    }
-
-    function getTodayDateKey() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function updateDailyStreak() {
-      const todayKey = getTodayDateKey();
-      if (appState.lastActiveDateKey === todayKey) return;
-
-      if (appState.lastActiveDateKey) {
-        const prev = new Date(`${appState.lastActiveDateKey}T00:00:00`);
-        const curr = new Date(`${todayKey}T00:00:00`);
-        const diffDays = Math.round((curr - prev) / (1000 * 60 * 60 * 24));
-        if (diffDays === 1) {
-          appState.streak = (appState.streak || 0) + 1;
-        } else if (diffDays > 1) {
-          appState.streak = 1;
-        }
-      } else {
-        appState.streak = 1;
-      }
-      appState.lastActiveDateKey = todayKey;
-      saveState();
-    }
-
-    // ==================== TOAST NOTIFICATIONS ====================
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toastContainer');
-      if (!container) return;
-
-      const styles = {
-        info: 'bg-slate-900 text-white border-slate-700',
-        success: 'bg-emerald-900 text-emerald-50 border-emerald-700',
-        warning: 'bg-amber-900 text-amber-50 border-amber-700',
-        error: 'bg-rose-900 text-rose-50 border-rose-700'
-      };
-
-      const toast = document.createElement('div');
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all ${styles[type] || styles.info}`;
-      toast.innerHTML = `<span>${escapeHtml(message)}</span><button type="button" class="text-white/70 hover:text-white font-bold">✕</button>`;
-      toast.querySelector('button').addEventListener('click', () => toast.remove());
-
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(6px)';
-        setTimeout(() => toast.remove(), 220);
-      }, 3600);
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    // ==================== MATHJAX TYPESETTING HELPER ====================
-    function typesetMathTarget(elementId) {
-      const el = document.getElementById(elementId);
-      if (!el) return;
-      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
-        window.MathJax.typesetClear([el]);
-        window.MathJax.typesetPromise([el]).catch((err) => {
-          console.debug('MathJax typeset deferred:', err);
-        });
-      }
-    }
-
-    function typesetAllVisibleMath() {
-      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
-        window.MathJax.typesetPromise().catch((err) => {
-          console.debug('MathJax global typeset deferred:', err);
-        });
-      }
-    }
-
-    // ==================== NAVIGATION ====================
-    function navigateTo(viewName) {
-      const validViews = ['home', 'scanner', 'vault', 'analytics'];
-      const target = validViews.includes(viewName) ? viewName : 'home';
-      appState.activeView = target;
-      saveState();
-
-      validViews.forEach((v) => {
-        const section = document.getElementById(`view-${v}`);
-        if (section) section.classList.toggle('hidden', v !== target);
-      });
-
-      document.querySelectorAll('.nav-btn').forEach((btn) => {
-        const isActive = btn.getAttribute('data-nav') === target;
-        btn.className = isActive
-          ? 'nav-btn px-3.5 py-1.5 rounded-lg text-sm font-bold bg-indigo-600 text-white shadow-2xs transition-all'
-          : 'nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition-all';
-      });
-
-      if (target === 'home') renderHomeView();
-      if (target === 'scanner') switchScannerTab(appState.scannerTab || 'solver');
-      if (target === 'vault') renderVault();
-      if (target === 'analytics') renderAnalytics();
-
-      setTimeout(typesetAllVisibleMath, 60);
-    }
-
-    function switchScannerTab(tabName) {
-      const tab = tabName === 'quiz' ? 'quiz' : 'solver';
-      appState.scannerTab = tab;
-      saveState();
-
-      const solverBtn = document.getElementById('subtab-solver');
-      const quizBtn = document.getElementById('subtab-quiz');
-      const solverPanel = document.getElementById('panel-solver');
-      const quizPanel = document.getElementById('panel-quiz');
-
-      if (tab === 'solver') {
-        solverBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-2xs transition';
-        quizBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition';
-        solverPanel.classList.remove('hidden');
-        quizPanel.classList.add('hidden');
-        renderConfirmedGuidesList();
-      } else {
-        quizBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-2xs transition';
-        solverBtn.className = 'px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition';
-        solverPanel.classList.add('hidden');
-        quizPanel.classList.remove('hidden');
-        refreshDailyQuizStateUI();
-      }
-
-      setTimeout(typesetAllVisibleMath, 60);
-    }
-
-    // ==================== PRC COUNTDOWN & 24:00 TIMER ====================
-    function toggleTargetDateEditor() {
-      const editor = document.getElementById('targetDateEditor');
-      const input = document.getElementById('prcDateInput');
-      if (!editor || !input) return;
-      editor.classList.toggle('hidden');
-      input.value = appState.prcTargetDate || '';
-    }
-
-    function saveTargetExamDate() {
-      const input = document.getElementById('prcDateInput');
-      if (!input || !input.value) {
-        showToast('Please choose a valid exam date.', 'warning');
-        return;
-      }
-      appState.prcTargetDate = input.value;
-      saveState();
-      toggleTargetDateEditor();
-      updateCountdowns();
-      showToast('PRC REE target date updated.', 'success');
-    }
-
-    function formatDurationParts(ms) {
-      const clamped = Math.max(0, ms);
-      const totalSeconds = Math.floor(clamped / 1000);
-      const days = Math.floor(totalSeconds / 86400);
-      const hours = Math.floor((totalSeconds % 86400) / 3600);
-      const mins = Math.floor((totalSeconds % 3600) / 60);
-      const secs = totalSeconds % 60;
-      return { days, hours, mins, secs };
-    }
-
-    function formatHms(ms) {
-      const clamped = Math.max(0, ms);
-      const totalSeconds = Math.floor(clamped / 1000);
-      const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
-      const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
-      const s = String(totalSeconds % 60).padStart(2, '0');
-      return `${h}:${m}:${s}`;
-    }
-
-    function updateCountdowns() {
-      const now = new Date();
-
-      // 1. PRC Exam Countdown
-      const targetStr = appState.prcTargetDate || '';
-      const targetDate = new Date(`${targetStr}T08:00:00`);
-      const labelEl = document.getElementById('prcTargetLabel');
-      if (labelEl && !isNaN(targetDate.getTime())) {
-        labelEl.textContent = targetDate.toLocaleDateString('en-US', {
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric'
-        });
-      }
-
-      const diffPrc = !isNaN(targetDate.getTime()) ? targetDate.getTime() - now.getTime() : 0;
-      const parts = formatDurationParts(diffPrc);
-      const elDays = document.getElementById('cdDays');
-      const elHours = document.getElementById('cdHours');
-      const elMins = document.getElementById('cdMins');
-      const elSecs = document.getElementById('cdSecs');
-      if (elDays) elDays.textContent = String(parts.days);
-      if (elHours) elHours.textContent = String(parts.hours).padStart(2, '0');
-      if (elMins) elMins.textContent = String(parts.mins).padStart(2, '0');
-      if (elSecs) elSecs.textContent = String(parts.secs).padStart(2, '0');
-
-      // 2. Midnight (24:00) Quiz Reset Countdown
-      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
-      const msToMidnight = nextMidnight.getTime() - now.getTime();
-      const hmsStr = formatHms(msToMidnight);
-
-      const midEl = document.getElementById('midnightCountdown');
-      const bigLockEl = document.getElementById('quizLockTimerBig');
-      if (midEl) midEl.textContent = hmsStr;
-      if (bigLockEl) bigLockEl.textContent = hmsStr;
-
-      // If day changed while page is open, unlock quiz automatically
-      const todayKey = getTodayDateKey();
-      if (appState.quiz.lastCompletedDateKey && appState.quiz.lastCompletedDateKey !== todayKey) {
-        refreshDailyQuizStateUI();
-      }
-    }
-
-    // ==================== MULTI-IMAGE SCANNER (UP TO 5 PHOTOS) ====================
-    function handleImageFiles(event) {
-      const files = Array.from(event.target.files || []);
-      if (!files.length) return;
-
-      const remainingSlots = MAX_PHOTOS - uploadedPhotos.length;
-      if (remainingSlots <= 0) {
-        showToast(`Maximum of ${MAX_PHOTOS} photos allowed per problem.`, 'warning');
-        event.target.value = '';
-        return;
-      }
-
-      const selected = files.slice(0, remainingSlots);
-      if (files.length > remainingSlots) {
-        showToast(`Added ${remainingSlots} photo(s). Limit is ${MAX_PHOTOS} per problem.`, 'info');
-      }
-
-      selected.forEach((file) => {
-        if (!file.type.startsWith('image/')) return;
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          if (uploadedPhotos.length < MAX_PHOTOS) {
-            uploadedPhotos.push({
-              name: file.name,
-              dataUrl: e.target.result
-            });
-            renderPhotoThumbnails();
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: isDailyMode ? 0.45 : 0.2
           }
-        };
-        reader.readAsDataURL(file);
-      });
-
-      event.target.value = '';
-    }
-
-    function removePhotoAt(index) {
-      uploadedPhotos.splice(index, 1);
-      renderPhotoThumbnails();
-    }
-
-    function clearAllPhotos() {
-      uploadedPhotos = [];
-      renderPhotoThumbnails();
-    }
-
-    function renderPhotoThumbnails() {
-      const grid = document.getElementById('imagePreviewGrid');
-      const badge = document.getElementById('photoCountBadge');
-      if (badge) badge.textContent = `${uploadedPhotos.length} / ${MAX_PHOTOS} Photos`;
-      if (!grid) return;
-
-      grid.innerHTML = '';
-      for (let i = 0; i < MAX_PHOTOS; i++) {
-        const photo = uploadedPhotos[i];
-        const slot = document.createElement('div');
-        slot.className = 'relative aspect-square rounded-xl border border-slate-200 bg-slate-50 overflow-hidden flex items-center justify-center';
-
-        if (photo) {
-          slot.innerHTML = `
-            <img src="${photo.dataUrl}" alt="${escapeHtml(photo.name)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/120x120/e2e8f0/475569?text=Img'" />
-            <button type="button" onclick="removePhotoAt(${i})" aria-label="Remove photo ${i + 1}" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-slate-900/80 text-white text-[10px] font-bold flex items-center justify-center hover:bg-rose-600">
-              ✕
-            </button>
-          `;
-        } else {
-          slot.innerHTML = `<span class="text-[10px] font-mono text-slate-400">#${i + 1}</span>`;
-        }
-        grid.appendChild(slot);
-      }
-    }
-
-    // Drag & Drop support on dropzone
-    function setupDropzoneDragAndDrop() {
-      const dropzone = document.getElementById('dropzoneLabel');
-      if (!dropzone) return;
-
-      ['dragenter', 'dragover'].forEach((evtName) => {
-        dropzone.addEventListener(evtName, (e) => {
-          e.preventDefault();
-          dropzone.classList.add('border-indigo-500', 'bg-indigo-50/60');
-        });
-      });
-
-      ['dragleave', 'drop'].forEach((evtName) => {
-        dropzone.addEventListener(evtName, (e) => {
-          e.preventDefault();
-          dropzone.classList.remove('border-indigo-500', 'bg-indigo-50/60');
-        });
-      });
-
-      dropzone.addEventListener('drop', (e) => {
-        const dtFiles = Array.from(e.dataTransfer?.files || []).filter((f) => f.type.startsWith('image/'));
-        if (!dtFiles.length) return;
-        const fakeEvent = { target: { files: dtFiles, value: '' } };
-        handleImageFiles(fakeEvent);
-      });
-    }
-
-    function loadSampleREEProblem() {
-      document.getElementById('problemSubject').value = 'Electrical Engineering (EE)';
-      document.getElementById('problemTextInput').value =
-        'A balanced 3-phase, 60 Hz wye-connected load has a line voltage of 4160 V and draws 60 A per line at a lagging power factor of 0.85. Calculate the real power P (in kW), reactive power Q (in kVAR), and apparent power S (in kVA).';
-      clearSolverError();
-      showToast('Loaded sample 3-phase REE problem.', 'info');
-    }
-
-    function resetSolverForm() {
-      document.getElementById('problemTextInput').value = '';
-      clearAllPhotos();
-      clearSolverError();
-    }
-
-    function showSolverError(msg) {
-      const box = document.getElementById('solverErrorBox');
-      if (!box) return;
-      box.textContent = msg;
-      box.classList.remove('hidden');
-    }
-
-    function clearSolverError() {
-      const box = document.getElementById('solverErrorBox');
-      if (!box) return;
-      box.textContent = '';
-      box.classList.add('hidden');
-    }
-
-    // ==================== /api/solve INTEGRATION + SMART FALLBACK ====================
-    async function runAutoSolve() {
-      clearSolverError();
-      const subject = document.getElementById('problemSubject').value;
-      const problemText = document.getElementById('problemTextInput').value.trim();
-
-      if (!problemText && uploadedPhotos.length === 0) {
-        showSolverError('Please enter a problem statement or attach up to 5 problem photos before solving.');
-        return;
-      }
-
-      setSolvingLoading(true);
-      try {
-        let solvedPayload = null;
-
-        // Attempt backend /api/solve endpoint first
-        try {
-          const response = await fetch('/api/solve', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              subject,
-              problemText,
-              images: uploadedPhotos.map((p) => ({ name: p.name, dataUrl: p.dataUrl }))
-            })
-          });
-
-          if (response.ok) {
-            const data = await response.json();
-            if (data && (data.steps || data.solution || data.finalAnswer)) {
-              solvedPayload = {
-                title: data.title || `${subject} — Solved Problem`,
-                subject,
-                finalAnswer: data.finalAnswer || data.answer || 'See worked steps',
-                stepsText: data.steps || data.solution || ''
-              };
-            }
-          }
-        } catch (networkErr) {
-          // Expected when running purely static or without /api/solve backend
-          console.debug('Using local REE solver engine fallback:', networkErr.message);
-        }
-
-        if (!solvedPayload) {
-          solvedPayload = buildLocalReeSolution(subject, problemText, uploadedPhotos.length);
-        }
-
-        appState.solvedCount = (appState.solvedCount || 0) + 1;
-        appState.xp = (appState.xp || 0) + 15;
-        updateDailyStreak();
-        saveState();
-        renderHomeView();
-
-        loadDraftGuideIntoEditor(solvedPayload);
-        showToast('Worked guide generated! Review & confirm it below.', 'success');
-      } catch (err) {
-        showSolverError(`Unable to generate worked guide: ${err.message || 'Unknown error'}`);
-      } finally {
-        setSolvingLoading(false);
-      }
-    }
-
-    function setSolvingLoading(isLoading) {
-      const btn = document.getElementById('solveBtn');
-      const spinner = document.getElementById('solveBtnSpinner');
-      const label = document.getElementById('solveBtnLabel');
-      if (btn) btn.disabled = isLoading;
-      if (spinner) spinner.classList.toggle('hidden', !isLoading);
-      if (label) label.textContent = isLoading ? 'Solving & Deriving...' : '⚡ Auto-Solve Problem';
-    }
-
-    function buildLocalReeSolution(subject, text, photoCount) {
-      const cleanText = text || `Multi-photo problem (${photoCount} image${photoCount === 1 ? '' : 's'} scanned)`;
-
-      // Extract numeric hints if present for helpful calculation
-      const vlMatch = cleanText.match(/(\d+(?:\.\d+)?)\s*(?:k?V|V)\b/i);
-      const currentMatch = cleanText.match(/(\d+(?:\.\d+)?)\s*A\b/i);
-      const pfMatch = cleanText.match(/(?:pf|power factor)[^\d]*(\d(?:\.\d+)?)/i);
-
-      if (vlMatch && currentMatch) {
-        let vl = parseFloat(vlMatch[1]);
-        if (/kv/i.test(vlMatch[0])) vl *= 1000;
-        const il = parseFloat(currentMatch[1]);
-        const pf = pfMatch ? Math.min(1, Math.max(0.01, parseFloat(pfMatch[1]))) : 0.85;
-        const sinTheta = Math.sqrt(Math.max(0, 1 - pf * pf));
-
-        const sKva = (Math.sqrt(3) * vl * il) / 1000;
-        const pKw = sKva * pf;
-        const qKvar = sKva * sinTheta;
-
-        return {
-          title: `3-Phase Power Analysis (${subject})`,
-          subject,
-          finalAnswer: `P = ${pKw.toFixed(2)} kW, Q = ${qKvar.toFixed(2)} kVAR, S = ${sKva.toFixed(2)} kVA`,
-          stepsText: [
-            `Given extracted parameters: $V_L = ${vl}\\text{ V}$, $I_L = ${il}\\text{ A}$, $\\cos\\theta = ${pf.toFixed(2)}$ (${photoCount} photo(s) attached).`,
-            `Step 1 — Apparent Power: $$S = \\frac{\\sqrt{3}\\,V_L I_L}{1000} = \\frac{1.73205 \\times ${vl} \\times ${il}}{1000} = ${sKva.toFixed(2)}\\text{ kVA}$$`,
-            `Step 2 — Real Power: $$P = S \\cos\\theta = ${sKva.toFixed(2)} \\times ${pf.toFixed(2)} = ${pKw.toFixed(2)}\\text{ kW}$$`,
-            `Step 3 — Reactive Power: $$\\sin\\theta = \\sqrt{1 - (${pf.toFixed(2)})^2} = ${sinTheta.toFixed(4)}, \\quad Q = S\\sin\\theta = ${qKvar.toFixed(2)}\\text{ kVAR}$$`
-          ].join('\n\n')
-        };
-      }
-
-      return {
-        title: `${subject} — Worked Study Guide`,
-        subject,
-        finalAnswer: 'Verify units & substitute given values',
-        stepsText: [
-          `Problem Statement: "${cleanText}"`,
-          `Images Attached: ${photoCount} of ${MAX_PHOTOS}.`,
-          `Step 1 — Identify Governing Law & Unknowns: List all given quantities in consistent SI/REE units and identify the target variable.`,
-          `Step 2 — Formula Setup: Select the governing relation (e.g., $$S = \\sqrt{3}\\,V_L I_L$$, $$\\eta = 1 - \\frac{T_L}{T_H}$$, or Laplace/ODE model) and isolate the unknown.`,
-          `Step 3 — Substitution & Sanity Check: Plug in numerical values, verify significant digits, and confirm physical direction/sign.`
-        ].join('\n\n')
-      };
-    }
-
-    // ==================== WORKED GUIDE EDITOR & CONFIRMATION ====================
-    function loadDraftGuideIntoEditor(guide) {
-      currentDraftGuide = {
-        id: `guide-${Date.now()}`,
-        title: guide.title,
-        subject: guide.subject,
-        finalAnswer: guide.finalAnswer,
-        stepsText: guide.stepsText,
-        confirmed: false
-      };
-
-      document.getElementById('guideEmptyState').classList.add('hidden');
-      document.getElementById('guideEditorContainer').classList.remove('hidden');
-
-      document.getElementById('guideTitleInput').value = currentDraftGuide.title;
-      document.getElementById('guideFinalAnswerInput').value = currentDraftGuide.finalAnswer;
-      document.getElementById('guideStepsEditor').value = currentDraftGuide.stepsText;
-      document.getElementById('guideVerifyCheckbox').checked = false;
-
-      const statusPill = document.getElementById('guideStatusPill');
-      statusPill.textContent = 'Draft / Ready to Confirm';
-      statusPill.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
-
-      syncLiveGuidePreview();
-    }
-
-    function syncLiveGuidePreview() {
-      const stepsVal = document.getElementById('guideStepsEditor')?.value || '';
-      const ansVal = document.getElementById('guideFinalAnswerInput')?.value || '';
-      const previewEl = document.getElementById('guideRenderedPreview');
-      const badgeEl = document.getElementById('guidePreviewAnswerBadge');
-
-      if (badgeEl) badgeEl.textContent = ansVal ? `Answer: ${ansVal}` : '';
-      if (previewEl) {
-        previewEl.textContent = stepsVal;
-        typesetMathTarget('guideRenderedPreview');
-      }
-    }
-
-    function confirmWorkedGuide() {
-      if (!currentDraftGuide) {
-        showToast('Generate or load a worked guide first.', 'warning');
-        return;
-      }
-
-      const title = document.getElementById('guideTitleInput').value.trim();
-      const finalAnswer = document.getElementById('guideFinalAnswerInput').value.trim();
-      const stepsText = document.getElementById('guideStepsEditor').value.trim();
-      const verified = document.getElementById('guideVerifyCheckbox').checked;
-
-      if (!title || !stepsText) {
-        showToast('Please provide both a guide title and derivation steps.', 'warning');
-        return;
-      }
-
-      if (!verified) {
-        showToast('Please check the REE accuracy verification box before confirming.', 'warning');
-        return;
-      }
-
-      const confirmedEntry = {
-        id: currentDraftGuide.id || `guide-${Date.now()}`,
-        title,
-        subject: currentDraftGuide.subject || document.getElementById('problemSubject').value,
-        finalAnswer: finalAnswer || 'Confirmed',
-        stepsText,
-        confirmedAt: new Date().toISOString()
-      };
-
-      // Replace if already exists, else prepend
-      const existingIdx = appState.confirmedGuides.findIndex((g) => g.id === confirmedEntry.id);
-      if (existingIdx >= 0) {
-        appState.confirmedGuides[existingIdx] = confirmedEntry;
-      } else {
-        appState.confirmedGuides.unshift(confirmedEntry);
-        appState.xp = (appState.xp || 0) + 25;
-      }
-
-      updateDailyStreak();
-      saveState();
-
-      const statusPill = document.getElementById('guideStatusPill');
-      statusPill.textContent = '✓ Confirmed Guide';
-      statusPill.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
-
-      renderConfirmedGuidesList();
-      renderHomeView();
-      showToast('Worked guide confirmed and saved to your library!', 'success');
-    }
-
-    function editSavedGuide(guideId) {
-      const found = appState.confirmedGuides.find((g) => g.id === guideId);
-      if (!found) return;
-      navigateTo('scanner');
-      switchScannerTab('solver');
-      loadDraftGuideIntoEditor(found);
-      document.getElementById('guideVerifyCheckbox').checked = true;
-      showToast('Loaded saved guide into editor.', 'info');
-    }
-
-    function deleteSavedGuide(guideId) {
-      appState.confirmedGuides = appState.confirmedGuides.filter((g) => g.id !== guideId);
-      saveState();
-      renderConfirmedGuidesList();
-      renderHomeView();
-      showToast('Removed worked guide.', 'info');
-    }
-
-    function copyCurrentGuideText() {
-      const title = document.getElementById('guideTitleInput')?.value || '';
-      const ans = document.getElementById('guideFinalAnswerInput')?.value || '';
-      const steps = document.getElementById('guideStepsEditor')?.value || '';
-      const combined = `${title}\nFinal Answer: ${ans}\n\n${steps}`;
-
-      const temp = document.createElement('textarea');
-      temp.value = combined;
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        showToast('Worked guide copied to clipboard.', 'success');
-      } catch (err) {
-        showToast('Could not copy automatically.', 'warning');
-      } finally {
-        temp.remove();
-      }
-    }
-
-    function renderConfirmedGuidesList() {
-      const listEl = document.getElementById('confirmedGuidesList');
-      const counterEl = document.getElementById('confirmedGuidesCounter');
-      const guides = appState.confirmedGuides || [];
-
-      if (counterEl) counterEl.textContent = `${guides.length} saved`;
-      if (!listEl) return;
-
-      if (!guides.length) {
-        listEl.innerHTML = `<p class="text-xs text-slate-500 py-3">No confirmed worked guides yet. Confirm a generated guide above to save it here.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = guides
-        .map(
-          (g) => `
-          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1 min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">${escapeHtml(g.subject)}</span>
-                <span class="text-xs font-mono font-bold text-emerald-700">${escapeHtml(g.finalAnswer)}</span>
-              </div>
-              <div class="text-sm font-bold text-slate-900 truncate">${escapeHtml(g.title)}</div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="editSavedGuide('${escapeHtml(g.id)}')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700">
-                Edit
-              </button>
-              <button type="button" onclick="deleteSavedGuide('${escapeHtml(g.id)}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-rose-200 hover:bg-rose-50 text-xs font-bold text-rose-600">
-                Delete
-              </button>
-            </div>
-          </div>
-        `
-        )
-        .join('');
-    }
-
-    // ==================== DAILY QUIZ: DIFFICULTY GATE & 24:00 LOCK ====================
-    function selectQuizDifficulty(diffName) {
-      appState.quiz.selectedDifficulty = diffName;
-      saveState();
-      highlightQuizDifficultyCards();
-    }
-
-    function highlightQuizDifficultyCards() {
-      const selected = appState.quiz.selectedDifficulty || 'Board Foundation';
-      const label = document.getElementById('selectedDiffLabel');
-      if (label) label.textContent = selected;
-
-      document.querySelectorAll('.quiz-diff-card').forEach((card) => {
-        const isSel = card.getAttribute('data-diff') === selected;
-        card.className = isSel
-          ? 'quiz-diff-card text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 shadow-2xs transition'
-          : 'quiz-diff-card text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-300 bg-white transition';
-      });
-    }
-
-    function isDailyQuizLockedToday() {
-      const todayKey = getTodayDateKey();
-      return appState.quiz.lastCompletedDateKey === todayKey && Boolean(appState.quiz.lastResult);
-    }
-
-    function refreshDailyQuizStateUI() {
-      highlightQuizDifficultyCards();
-      updateCountdowns();
-
-      const gateSection = document.getElementById('quizGateSection');
-      const activeStage = document.getElementById('quizActiveStage');
-      const lockedBanner = document.getElementById('quizLockedBanner');
-
-      if (isDailyQuizLockedToday()) {
-        gateSection.classList.add('hidden');
-        activeStage.classList.add('hidden');
-        lockedBanner.classList.remove('hidden');
-        renderQuizResultBreakdown(appState.quiz.lastResult);
-      } else if (quizSession.active) {
-        gateSection.classList.add('hidden');
-        lockedBanner.classList.add('hidden');
-        activeStage.classList.remove('hidden');
-        renderActiveQuizQuestion();
-      } else {
-        gateSection.classList.remove('hidden');
-        activeStage.classList.add('hidden');
-        lockedBanner.classList.add('hidden');
-      }
-    }
-
-    function startDailyQuiz() {
-      if (isDailyQuizLockedToday()) {
-        showToast("Today's quiz is already completed and locked until 24:00.", 'info');
-        refreshDailyQuizStateUI();
-        return;
-      }
-
-      const diff = appState.quiz.selectedDifficulty || 'Board Foundation';
-      const bank = QUIZ_BANK[diff] || QUIZ_BANK['Board Foundation'];
-
-      quizSession = {
-        active: true,
-        difficulty: diff,
-        questions: bank.slice(0, 5),
-        index: 0,
-        answers: {}
-      };
-
-      refreshDailyQuizStateUI();
-      showToast(`Started ${diff} drill!`, 'info');
-    }
-
-    function renderActiveQuizQuestion() {
-      const q = quizSession.questions[quizSession.index];
-      if (!q) return;
-
-      const total = quizSession.questions.length;
-      document.getElementById('quizProgressLabel').textContent = `Question ${quizSession.index + 1} of ${total}`;
-      document.getElementById('quizActiveDiffBadge').textContent = quizSession.difficulty;
-      document.getElementById('quizSubjectTag').textContent = q.subject;
-      document.getElementById('quizQuestionPrompt').innerHTML = q.prompt;
-
-      const optionsContainer = document.getElementById('quizOptionsList');
-      const chosenIdx = quizSession.answers[quizSession.index];
-
-      optionsContainer.innerHTML = q.options
-        .map((optText, idx) => {
-          const isPicked = chosenIdx === idx;
-          const letter = String.fromCharCode(65 + idx);
-          return `
-            <button type="button" onclick="chooseQuizOption(${idx})" class="w-full text-left p-3.5 rounded-xl border-2 flex items-center gap-3 transition ${
-              isPicked
-                ? 'border-indigo-600 bg-indigo-50 text-indigo-950 font-semibold'
-                : 'border-slate-200 bg-white hover:border-slate-300 text-slate-800'
-            }">
-              <span class="w-6 h-6 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 ${
-                isPicked ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'
-              }">${letter}</span>
-              <span class="text-sm">${optText}</span>
-            </button>
-          `;
         })
-        .join('');
-
-      document.getElementById('quizPrevBtn').disabled = quizSession.index === 0;
-      const isLast = quizSession.index === total - 1;
-      document.getElementById('quizNextBtn').classList.toggle('hidden', isLast);
-      document.getElementById('quizSubmitBtn').classList.toggle('hidden', !isLast);
-
-      typesetMathTarget('quizQuestionCard');
-    }
-
-    function chooseQuizOption(optionIndex) {
-      quizSession.answers[quizSession.index] = optionIndex;
-      renderActiveQuizQuestion();
-    }
-
-    function prevQuizQuestion() {
-      if (quizSession.index > 0) {
-        quizSession.index -= 1;
-        renderActiveQuizQuestion();
-      }
-    }
-
-    function nextQuizQuestion() {
-      if (quizSession.index < quizSession.questions.length - 1) {
-        quizSession.index += 1;
-        renderActiveQuizQuestion();
-      }
-    }
-
-    function submitDailyQuiz() {
-      const total = quizSession.questions.length;
-      const answeredCount = Object.keys(quizSession.answers).length;
-      if (answeredCount < total) {
-        showToast(`Please answer all ${total} questions before submitting (${answeredCount}/${total} answered).`, 'warning');
-        return;
-      }
-
-      let correctCount = 0;
-      const breakdown = quizSession.questions.map((q, idx) => {
-        const userPick = quizSession.answers[idx];
-        const isCorrect = userPick === q.answerIndex;
-        if (isCorrect) correctCount += 1;
-        return {
-          prompt: q.prompt,
-          userPick,
-          userAnswerText: q.options[userPick],
-          correctAnswerText: q.options[q.answerIndex],
-          isCorrect,
-          explanation: q.explanation
-        };
       });
 
-      const multiplierMap = {
-        'Board Foundation': 1.0,
-        'Intermediate Drill': 1.5,
-        'Board Master': 2.0
-      };
-      const mult = multiplierMap[quizSession.difficulty] || 1.0;
-      const earnedXp = Math.round((20 + correctCount * 15) * mult);
-      const accuracyPct = Math.round((correctCount / total) * 100);
-      const todayKey = getTodayDateKey();
-
-      const resultObj = {
-        dateKey: todayKey,
-        difficulty: quizSession.difficulty,
-        score: correctCount,
-        total,
-        accuracyPct,
-        earnedXp,
-        breakdown
-      };
-
-      appState.quiz.lastCompletedDateKey = todayKey;
-      appState.quiz.lastResult = resultObj;
-      appState.quiz.history = [resultObj, ...(appState.quiz.history || [])].slice(0, 20);
-      appState.xp = (appState.xp || 0) + earnedXp;
-      updateDailyStreak();
-      saveState();
-
-      quizSession.active = false;
-      renderHomeView();
-      refreshDailyQuizStateUI();
-      showToast(`Daily Quiz locked until 24:00! Earned +${earnedXp} XP.`, 'success');
+      if (response.ok) break;
+      lastErrorText = await response.text();
+      if (![503, 429, 404].includes(response.status)) break;
+      await new Promise(r => setTimeout(r, 800));
     }
 
-    function renderQuizResultBreakdown(result) {
-      if (!result) return;
-      document.getElementById('quizResultScoreTitle').textContent =
-        `Score: ${result.score} / ${result.total} (${result.accuracyPct}%) • ${result.difficulty}`;
-      document.getElementById('quizResultMeta').textContent =
-        `Earned +${result.earnedXp} XP on ${result.dateKey}. Your daily drill is locked until midnight (24:00).`;
-
-      const listEl = document.getElementById('quizReviewBreakdown');
-      listEl.innerHTML = (result.breakdown || [])
-        .map(
-          (item, i) => `
-          <div class="p-3 rounded-xl bg-white/90 border ${item.isCorrect ? 'border-emerald-200' : 'border-rose-200'} text-xs space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-slate-900">Q${i + 1}: ${item.prompt}</span>
-              <span class="font-bold px-2 py-0.5 rounded ${item.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
-                ${item.isCorrect ? 'Correct' : 'Incorrect'}
-              </span>
-            </div>
-            <div class="text-slate-600">Your choice: <strong>${item.userAnswerText}</strong> • Correct: <strong class="text-emerald-700">${item.correctAnswerText}</strong></div>
-            <div class="text-slate-500">${item.explanation}</div>
-          </div>
-        `
-        )
-        .join('');
-
-      typesetMathTarget('quizReviewBreakdown');
-    }
-
-    // ==================== FORMULA & THEORY VAULT ====================
-    function setVaultCategory(cat) {
-      appState.vaultCategory = cat;
-      saveState();
-      renderVault();
-    }
-
-    function renderVault() {
-      const activeCat = appState.vaultCategory || 'All';
-      const query = (document.getElementById('vaultSearchInput')?.value || '').trim().toLowerCase();
-
-      document.querySelectorAll('.vault-cat-btn').forEach((btn) => {
-        const isSel = btn.getAttribute('data-vault-cat') === activeCat;
-        btn.className = isSel
-          ? 'vault-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-2xs transition'
-          : 'vault-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+    if (!response || !response.ok) {
+      return res.status(response?.status || 503).json({
+        error: `Gemini API error: ${lastErrorText || 'All models temporarily busy. Please try again.'}`
       });
+    }
 
-      const filtered = VAULT_ITEMS.filter((item) => {
-        const catOk = activeCat === 'All' || item.category === activeCat;
-        const textOk =
-          !query ||
-          item.title.toLowerCase().includes(query) ||
-          item.topic.toLowerCase().includes(query) ||
-          item.notes.toLowerCase().includes(query) ||
-          item.formula.toLowerCase().includes(query);
-        return catOk && textOk;
-      });
+    const data = await response.json();
+    const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
 
-      const grid = document.getElementById('vaultCardsGrid');
-      if (!grid) return;
+    if (isDailyMode) {
+      const parsedDaily = parseJsonLoose(rawText);
+      const rawQuestions = Array.isArray(parsedDaily.questions)
+        ? parsedDaily.questions
+        : Array.isArray(parsedDaily.problems)
+          ? parsedDaily.problems
+          : Array.isArray(parsedDaily)
+            ? parsedDaily
+            : [];
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No formulas match your filter.</div>`;
-        return;
+      const normalizedQuestions = rawQuestions
+        .map(q => ({
+          subject: ['EE', 'ESAS', 'MATH'].includes(q?.subject) ? q.subject : 'EE',
+          question: String(q?.question || '').trim(),
+          keypoints: String(q?.keypoints || '').trim(),
+          formula: String(q?.formula || '').trim(),
+          calculator: String(q?.calculator || '').trim(),
+          steps: String(q?.steps || '').trim(),
+          answer: String(q?.answer || '').trim(),
+          distractors: Array.isArray(q?.distractors)
+            ? q.distractors.map(d => String(d || '').trim()).filter(Boolean).slice(0, 3)
+            : []
+        }))
+        .filter(q => q.question && q.answer);
+
+      if (!normalizedQuestions.length) {
+        return res.status(502).json({ error: 'Gemini returned an empty daily question list.' });
       }
 
-      grid.innerHTML = filtered
-        .map(
-          (item) => `
-          <article class="vault-card bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col justify-between gap-4">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100">${escapeHtml(item.category)}</span>
-                <span class="text-xs font-medium text-slate-500">${escapeHtml(item.topic)}</span>
-              </div>
-              <h2 class="text-base font-bold text-slate-900">${escapeHtml(item.title)}</h2>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-slate-900 overflow-x-auto">
-                ${item.formula}
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">${item.notes}</p>
-            </div>
-            <div class="flex justify-end pt-2 border-t border-slate-100">
-              <button type="button" onclick="practiceFormulaInScanner('${escapeHtml(item.title)}')" class="text-xs font-bold text-indigo-600 hover:text-indigo-700">
-                Practice in Scanner →
-              </button>
-            </div>
-          </article>
-        `
-        )
-        .join('');
-
-      typesetAllVisibleMath();
+      return res.status(200).json({ questions: normalizedQuestions });
     }
 
-    function practiceFormulaInScanner(title) {
-      navigateTo('scanner');
-      switchScannerTab('solver');
-      const ta = document.getElementById('problemTextInput');
-      if (ta && !ta.value.trim()) {
-        ta.value = `Apply "${title}" to solve a standard REE board examination problem.`;
-      }
-      showToast(`Ready to solve using ${title}.`, 'info');
-    }
-
-    // ==================== HOME & ANALYTICS VIEWS ====================
-    function renderHomeView() {
-      const guides = appState.confirmedGuides || [];
-      const lockedToday = isDailyQuizLockedToday();
-
-      const streakEl = document.getElementById('homeStreakBadge');
-      const confEl = document.getElementById('homeConfirmedBadge');
-      if (streakEl) streakEl.textContent = `${appState.streak || 0} day${appState.streak === 1 ? '' : 's'}`;
-      if (confEl) confEl.textContent = String(guides.length);
-
-      document.getElementById('kpiSolvedCount').textContent = String(appState.solvedCount || 0);
-      document.getElementById('kpiGuidesCount').textContent = String(guides.length);
-      document.getElementById('kpiQuizStatus').textContent = lockedToday ? 'Locked (Done)' : 'Available';
-      document.getElementById('kpiQuizSub').textContent = lockedToday
-        ? `Score: ${appState.quiz.lastResult?.score || 0}/${appState.quiz.lastResult?.total || 5}`
-        : 'Resets at 24:00';
-      document.getElementById('kpiVaultCount').textContent = String(VAULT_ITEMS.length);
-
-      const recentContainer = document.getElementById('homeRecentGuides');
-      if (!recentContainer) return;
-
-      if (!guides.length) {
-        recentContainer.innerHTML = `
-          <div class="col-span-full p-6 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2">
-            <p class="text-sm font-semibold text-slate-700">Your confirmed worked guides will appear here</p>
-            <p class="text-xs text-slate-500">Solve a problem in Scan &amp; Quiz and confirm the steps to build your personal REE guide deck.</p>
-          </div>
-        `;
-        return;
-      }
-
-      recentContainer.innerHTML = guides
-        .slice(0, 3)
-        .map(
-          (g) => `
-          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3">
-            <div>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">${escapeHtml(g.subject)}</span>
-              <h3 class="text-sm font-bold text-slate-900 mt-2 line-clamp-2">${escapeHtml(g.title)}</h3>
-              <p class="text-xs font-mono font-semibold text-emerald-700 mt-1">${escapeHtml(g.finalAnswer)}</p>
-            </div>
-            <button type="button" onclick="editSavedGuide('${escapeHtml(g.id)}')" class="self-start text-xs font-bold text-indigo-600 hover:text-indigo-700">
-              Open in Editor →
-            </button>
-          </div>
-        `
-        )
-        .join('');
-    }
-
-    function renderAnalytics() {
-      const history = appState.quiz.history || [];
-      const guides = appState.confirmedGuides || [];
-      const bestAcc = history.length ? Math.max(...history.map((h) => h.accuracyPct || 0)) : 0;
-
-      document.getElementById('analyticsXp').textContent = String(appState.xp || 0);
-      document.getElementById('analyticsGuides').textContent = String(guides.length);
-      document.getElementById('analyticsQuizzes').textContent = String(history.length);
-      document.getElementById('analyticsBestAcc').textContent = `${bestAcc}%`;
-
-      const syncBadge = document.getElementById('syncModeBadge');
-      if (syncBadge) {
-        syncBadge.textContent = currentAuthUser
-          ? `Synced: ${currentAuthUser.email}`
-          : supabaseClient
-          ? 'Supabase Ready (Signed Out)'
-          : 'Local Storage Mode';
-      }
-
-      // Subject breakdown bars
-      const subjects = [
-        { key: 'Electrical Engineering', label: 'Electrical Engineering (EE)', color: 'bg-indigo-600' },
-        { key: 'ESAS', label: 'Engineering Sciences & Allied (ESAS)', color: 'bg-amber-500' },
-        { key: 'Mathematics', label: 'Mathematics', color: 'bg-emerald-600' }
-      ];
-
-      const barsEl = document.getElementById('subjectBreakdownBars');
-      if (barsEl) {
-        const totalItems = Math.max(1, guides.length + history.length * 2);
-        barsEl.innerHTML = subjects
-          .map((s) => {
-            const guideCount = guides.filter((g) => g.subject.includes(s.key) || g.subject.includes(s.label.split(' ')[0])).length;
-            const quizHits = history.reduce(
-              (acc, h) => acc + (h.breakdown || []).filter((b) => b.isCorrect && (b.prompt || '').toLowerCase().includes(s.key.toLowerCase())).length,
-              0
-            );
-            const pct = Math.min(100, Math.max(12, Math.round(((guideCount + quizHits + 1) / (totalItems + 2)) * 100)));
-            return `
-              <div class="space-y-1">
-                <div class="flex justify-between text-xs font-semibold">
-                  <span class="text-slate-700">${escapeHtml(s.label)}</span>
-                  <span class="text-slate-500 font-mono">${guideCount} guide(s) • ${pct}% index</span>
-                </div>
-                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div class="h-full ${s.color} rounded-full transition-all" style="width: ${pct}%"></div>
-                </div>
-              </div>
-            `;
-          })
-          .join('');
-      }
-
-      const histEl = document.getElementById('quizHistoryList');
-      if (histEl) {
-        if (!history.length) {
-          histEl.innerHTML = `<p class="py-4 text-xs text-slate-500">No daily quizzes completed yet. Head to Scan &amp; Quiz → Daily REE Quiz to start.</p>`;
-        } else {
-          histEl.innerHTML = history
-            .map(
-              (h) => `
-              <div class="py-3 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div class="font-bold text-slate-900">${escapeHtml(h.difficulty)}</div>
-                  <div class="text-xs text-slate-500">${escapeHtml(h.dateKey)}</div>
-                </div>
-                <div class="text-right">
-                  <span class="font-mono font-bold text-indigo-700">${h.score}/${h.total} (${h.accuracyPct}%)</span>
-                  <div class="text-xs font-semibold text-emerald-600">+${h.earnedXp} XP</div>
-                </div>
-              </div>
-            `
-            )
-            .join('');
-        }
-      }
-    }
-
-    // ==================== SUPABASE AUTH & PROFILE PERSISTENCE ====================
-    function initSupabaseIfConfigured() {
-      const url = (appState.supabaseConfig?.url || '').trim();
-      const key = (appState.supabaseConfig?.anonKey || '').trim();
-      const urlInput = document.getElementById('sbUrlInput');
-      const keyInput = document.getElementById('sbKeyInput');
-      if (urlInput) urlInput.value = url;
-      if (keyInput) keyInput.value = key;
-
-      if (!url || !key || !window.supabase || typeof window.supabase.createClient !== 'function') {
-        supabaseClient = null;
-        renderAuthHeader();
-        return;
-      }
-
-      try {
-        supabaseClient = window.supabase.createClient(url, key);
-        supabaseClient.auth.getSession().then(({ data }) => {
-          currentAuthUser = data?.session?.user || null;
-          renderAuthHeader();
-          refreshAuthModalState();
-          if (currentAuthUser) loadCloudProfile();
-        });
-
-        supabaseClient.auth.onAuthStateChange((_event, session) => {
-          currentAuthUser = session?.user || null;
-          renderAuthHeader();
-          refreshAuthModalState();
-          if (currentAuthUser) loadCloudProfile();
-        });
-      } catch (err) {
-        console.warn('Supabase client init error:', err);
-        supabaseClient = null;
-        renderAuthHeader();
-      }
-    }
-
-    function saveSupabaseCredentials() {
-      const url = document.getElementById('sbUrlInput').value.trim();
-      const anonKey = document.getElementById('sbKeyInput').value.trim();
-      appState.supabaseConfig = { url, anonKey };
-      saveState();
-      initSupabaseIfConfigured();
-      showToast(url && anonKey ? 'Supabase configuration saved.' : 'Cleared Supabase configuration.', 'info');
-    }
-
-    async function loadCloudProfile() {
-      if (!supabaseClient || !currentAuthUser) return;
-      try {
-        const { data } = await supabaseClient
-          .from('profiles')
-          .select('display_name, xp, streak')
-          .eq('id', currentAuthUser.id)
-          .maybeSingle();
-
-        if (data) {
-          if (data.display_name) appState.userProfile.displayName = data.display_name;
-          if (typeof data.xp === 'number' && data.xp > (appState.xp || 0)) appState.xp = data.xp;
-          if (typeof data.streak === 'number' && data.streak > (appState.streak || 0)) appState.streak = data.streak;
-          saveState();
-          renderAuthHeader();
-          renderHomeView();
-          renderAnalytics();
-        }
-      } catch (err) {
-        console.debug('Profile table fetch skipped/unavailable:', err.message);
-      }
-    }
-
-    async function syncCloudProfileIfConnected() {
-      if (!supabaseClient || !currentAuthUser) return;
-      try {
-        await supabaseClient.from('profiles').upsert({
-          id: currentAuthUser.id,
-          display_name: appState.userProfile?.displayName || currentAuthUser.email,
-          xp: appState.xp || 0,
-          streak: appState.streak || 0,
-          updated_at: new Date().toISOString()
-        });
-      } catch (err) {
-        console.debug('Cloud profile sync deferred:', err.message);
-      }
-    }
-
-    function renderAuthHeader() {
-      const slot = document.getElementById('authHeaderSlot');
-      if (!slot) return;
-
-      if (currentAuthUser) {
-        const label = appState.userProfile?.displayName || currentAuthUser.email || 'Examinee';
-        slot.innerHTML = `
-          <button type="button" onclick="openAuthModal()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-bold text-indigo-900 transition">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span class="max-w-[120px] truncate">${escapeHtml(label)}</span>
-          </button>
-        `;
-      } else {
-        slot.innerHTML = `
-          <button type="button" onclick="openAuthModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-2xs">
-            <span>Sign In</span>
-          </button>
-        `;
-      }
-    }
-
-    function openAuthModal() {
-      refreshAuthModalState();
-      document.getElementById('authModal').classList.remove('hidden');
-    }
-
-    function closeAuthModal() {
-      document.getElementById('authModal').classList.add('hidden');
-    }
-
-    function setAuthMode(mode) {
-      authMode = mode === 'signup' ? 'signup' : 'login';
-      const loginBtn = document.getElementById('authTabLogin');
-      const signupBtn = document.getElementById('authTabSignup');
-      const submitBtn = document.getElementById('authSubmitBtn');
-      const feedback = document.getElementById('authFeedback');
-      if (feedback) feedback.classList.add('hidden');
-
-      if (authMode === 'login') {
-        loginBtn.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs';
-        signupBtn.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold text-slate-600';
-        submitBtn.textContent = 'Sign In';
-      } else {
-        signupBtn.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs';
-        loginBtn.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold text-slate-600';
-        submitBtn.textContent = 'Create Account';
-      }
-    }
-
-    function refreshAuthModalState() {
-      const signedInBox = document.getElementById('signedInProfileBox');
-      const formsBox = document.getElementById('authFormsBox');
-      if (!signedInBox || !formsBox) return;
-
-      if (currentAuthUser) {
-        signedInBox.classList.remove('hidden');
-        formsBox.classList.add('hidden');
-        document.getElementById('profileEmailDisplay').textContent = currentAuthUser.email || '';
-        document.getElementById('profileDisplayNameInput').value = appState.userProfile?.displayName || '';
-      } else {
-        signedInBox.classList.add('hidden');
-        formsBox.classList.remove('hidden');
-      }
-    }
-
-    async function handleAuthSubmit(event) {
-      event.preventDefault();
-      const email = document.getElementById('authEmailInput').value.trim();
-      const password = document.getElementById('authPasswordInput').value;
-      const feedback = document.getElementById('authFeedback');
-
-      if (!supabaseClient) {
-        // Local fallback profile sign-in when no Supabase project is configured
-        currentAuthUser = { id: `local-${btoa(email).slice(0, 12)}`, email };
-        if (!appState.userProfile.displayName || appState.userProfile.displayName === 'REE Examinee') {
-          appState.userProfile.displayName = email.split('@')[0];
-        }
-        saveState();
-        renderAuthHeader();
-        refreshAuthModalState();
-        showToast('Signed in with local profile persistence.', 'success');
-        return;
-      }
-
-      try {
-        feedback.classList.add('hidden');
-        if (authMode === 'signup') {
-          const { error } = await supabaseClient.auth.signUp({ email, password });
-          if (error) throw error;
-          feedback.textContent = 'Account created! Check your email if confirmation is enabled.';
-          feedback.className = 'text-xs font-semibold p-2.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200';
-          feedback.classList.remove('hidden');
-        } else {
-          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-          if (error) throw error;
-          currentAuthUser = data?.user || null;
-          renderAuthHeader();
-          refreshAuthModalState();
-          showToast('Signed in to VOLTEDGE REE.', 'success');
-        }
-      } catch (err) {
-        feedback.textContent = err.message || 'Authentication failed.';
-        feedback.className = 'text-xs font-semibold p-2.5 rounded-lg bg-rose-50 text-rose-800 border border-rose-200';
-        feedback.classList.remove('hidden');
-      }
-    }
-
-    function updateProfileName() {
-      const input = document.getElementById('profileDisplayNameInput');
-      const val = (input?.value || '').trim();
-      if (!val) return;
-      appState.userProfile.displayName = val;
-      saveState();
-      renderAuthHeader();
-      showToast('Display name updated.', 'success');
-    }
-
-    async function signOutUser() {
-      if (supabaseClient) {
-        try {
-          await supabaseClient.auth.signOut();
-        } catch (err) {
-          console.debug('Sign out error:', err);
-        }
-      }
-      currentAuthUser = null;
-      renderAuthHeader();
-      refreshAuthModalState();
-      renderAnalytics();
-      showToast('Signed out.', 'info');
-    }
-
-    // ==================== SHORTCUTS MODAL & GLOBAL KEYBOARD LISTENER ====================
-    function openShortcutsModal() {
-      document.getElementById('shortcutsModal').classList.remove('hidden');
-    }
-
-    function closeShortcutsModal() {
-      document.getElementById('shortcutsModal').classList.add('hidden');
-    }
-
-    function setupKeyboardShortcuts() {
-      document.addEventListener('keydown', (e) => {
-        const tag = (e.target?.tagName || '').toLowerCase();
-        const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable;
-
-        // Escape closes open modals
-        if (e.key === 'Escape') {
-          closeAuthModal();
-          closeShortcutsModal();
-          return;
-        }
-
-        // Ctrl/Cmd + Enter triggers Auto-Solve when in scanner
-        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-          if (appState.activeView === 'scanner' && appState.scannerTab === 'solver') {
-            e.preventDefault();
-            runAutoSolve();
+    let parsed = {};
+    try {
+      parsed = parseJsonLoose(rawText);
+    } catch {
+      const readableFallback = rawText
+        .replace(/```(?:json)?/gi, '')
+        .replace(/^\s*\{\s*"problems"\s*:\s*\[\s*\{/i, '')
+        .trim();
+      parsed = {
+        problems: [
+          {
+            subject: 'EE',
+            question: textPrompt || 'Scanned Problem',
+            keypoints: 'See explanation breakdown below.',
+            formula: '',
+            calculator: '',
+            steps: readableFallback,
+            answer: 'See explanation above',
+            distractors: []
           }
-          return;
-        }
-
-        // Alt + 1..4 navigates primary views
-        if (e.altKey && !e.ctrlKey && !e.metaKey) {
-          if (e.key === '1') { e.preventDefault(); navigateTo('home'); }
-          if (e.key === '2') { e.preventDefault(); navigateTo('scanner'); }
-          if (e.key === '3') { e.preventDefault(); navigateTo('vault'); }
-          if (e.key === '4') { e.preventDefault(); navigateTo('analytics'); }
-          return;
-        }
-
-        // '?' opens shortcuts modal when not typing
-        if (!isTyping && e.key === '?') {
-          e.preventDefault();
-          openShortcutsModal();
-        }
-      });
+        ]
+      };
     }
 
-    // ==================== INITIALIZATION ====================
-    document.addEventListener('DOMContentLoaded', () => {
-      updateDailyStreak();
-      setupDropzoneDragAndDrop();
-      setupKeyboardShortcuts();
-      renderPhotoThumbnails();
-      initSupabaseIfConfigured();
+    const rawList = Array.isArray(parsed.problems)
+      ? parsed.problems
+      : Array.isArray(parsed)
+        ? parsed
+        : [parsed];
 
-      updateCountdowns();
-      setInterval(updateCountdowns, 1000);
+    const normalized = rawList.map((item, idx) => ({
+      subject: ['EE', 'ESAS', 'MATH'].includes(item?.subject) ? item.subject : 'EE',
+      question: item?.question || (rawList.length === 1 ? (textPrompt || 'Scanned Problem') : `Problem ${idx + 1}`),
+      keypoints: item?.keypoints || '',
+      formula: item?.formula || '',
+      calculator: item?.calculator || '',
+      steps: item?.steps || '',
+      answer: item?.answer || 'See steps above',
+      distractors: Array.isArray(item?.distractors) ? item.distractors : []
+    }));
 
-      navigateTo(appState.activeView || 'home');
+    return res.status(200).json({
+      problems: normalized,
+      ...normalized[0]
     });
-  </script>
-</body>
-</html>
+  } catch (err) {
+    return res.status(500).json({ error: err.message || 'Unable to process problem right now.' });
+  }
+}
+
+Add here
