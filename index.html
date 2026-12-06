@@ -346,7 +346,7 @@
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
             </svg>
-            <span>Scan &amp; Daily</span>
+            <span>Scan &amp; Quiz</span>
           </button>
 
           <button onclick="switchTab('vault')" data-tab="vault" class="nav-btn flex-1 min-w-[82px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
@@ -413,26 +413,26 @@
                   <span>📷 Scan Problem</span>
                 </button>
                 <button onclick="switchTab('guide'); setGuideSubView('daily');" class="bg-white/90 text-slate-950 hover:bg-white font-bold text-xs py-2.5 px-3 rounded-xl shadow transition">
-                  🎯 Daily 10 Quiz →
+                  🎯 Daily Quiz →
                 </button>
               </div>
             </div>
 
-            <!-- DAILY 10 PRC BOARD PRACTICE PREVIEW -->
+            <!-- DAILY QUIZ PRC BOARD PRACTICE PREVIEW -->
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <div>
                   <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">DAILY PRC BOARD DRILL</span>
-                  <h3 class="font-heading font-bold text-sm text-white">Today's 10 PRC-Style REE Questions</h3>
+                  <h3 class="font-heading font-bold text-sm text-white">Today's PRC-Style REE Daily Quiz</h3>
                 </div>
                 <span id="home-daily-progress" class="whitespace-nowrap shrink-0 text-[11px] font-mono-code font-bold px-2.5 py-1 rounded-lg bg-[#0A192F] border border-[#1E3A5F] text-emerald-400">0 / 10</span>
               </div>
               <p class="text-xs text-slate-400 leading-relaxed">
-                Choose your difficulty (Easy, Medium, or Hard) before opening today's 10 PRC-style REE questions. Once you start or answer in one level, today's quiz is locked to that level until 24:00.
+                Choose your difficulty (Easy, Medium, or Hard) before opening today's Daily Quiz questions. Once you answer in one level, switching to another level to answer is locked until 24:00.
               </p>
               <button id="home-daily-cta" onclick="switchTab('guide'); setGuideSubView('daily');"
                 class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition">
-                Choose Level &amp; Start Daily 10 →
+                Choose Level &amp; Open Daily Quiz →
               </button>
             </div>
 
@@ -482,12 +482,12 @@
             </div>
           </section>
 
-          <!-- TAB 2: SCAN, DAILY 10 & WORKED GUIDES -->
+          <!-- TAB 2: SCAN, DAILY QUIZ & WORKED GUIDES -->
           <section id="tab-guide" class="space-y-3.5 animate-view">
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-3.5 flex items-center justify-between gap-3">
               <div>
                 <h2 class="font-heading font-extrabold text-base text-white">Auto-Solve &amp; Study Guide</h2>
-                <p class="text-xs text-slate-400">Scan problems, drill 10 PRC daily questions &amp; review Worked Guides</p>
+                <p class="text-xs text-slate-400">Scan problems, take the Daily Quiz &amp; review Worked Guides</p>
               </div>
               <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-1.5 text-center shrink-0">
                 <div id="guide-count-label" class="font-mono-code text-sm font-bold text-amber-400">10</div>
@@ -500,7 +500,7 @@
                 <span>📷 Scan</span>
               </button>
               <button type="button" id="guide-btn-daily" onclick="setGuideSubView('daily')" class="py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-1">
-                <span>🎯 Daily 10</span>
+                <span>🎯 Daily Quiz</span>
               </button>
               <button type="button" id="guide-btn-solutions" onclick="setGuideSubView('solutions')" class="py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
                 Guides (<span id="tab-count-badge">10</span>)
@@ -579,15 +579,15 @@
               </div>
             </div>
 
-            <!-- SUB-VIEW B: DAILY 10 PRC-STYLE QUESTIONS -->
+            <!-- SUB-VIEW B: DAILY QUIZ PRC-STYLE QUESTIONS -->
             <div id="guide-daily-panel" class="hidden space-y-3">
-              <!-- FRONT LEVEL PICKER SCREEN (SHOWN BEFORE OPENING TODAY'S DECK) -->
+              <!-- FRONT LEVEL PICKER SCREEN (SHOWN BEFORE OPENING TODAY'S DAILY QUIZ) -->
               <div id="daily-level-gate" class="bg-[#112240] border border-amber-400/35 rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="space-y-1">
-                  <span class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-amber-400">DAILY PRC QUIZ • STEP 1 OF 1</span>
-                  <h3 class="font-heading font-extrabold text-base text-white">Choose What Kind of Level You Want Today</h3>
+                  <span class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-amber-400">DAILY QUIZ • CHOOSE LEVEL FIRST</span>
+                  <h3 class="font-heading font-extrabold text-base text-white">Select Easy, Medium, or Hard Before Opening Questions</h3>
                   <p class="text-xs text-slate-400 leading-relaxed">
-                    Pick <strong class="text-slate-200">Easy</strong>, <strong class="text-slate-200">Medium</strong>, or <strong class="text-slate-200">Hard</strong> before opening today's 10 questions. Once you open or answer in one level, switching to another level to answer is locked until <strong class="text-amber-300">24:00</strong>.
+                    Choose a difficulty level below first. Once you open or answer in one level, switching to another level to answer is locked until <strong class="text-amber-300">24:00</strong>.
                   </p>
                 </div>
 
@@ -602,12 +602,12 @@
                   </button>
 
                   <button type="button" id="gate-card-MEDIUM" onclick="previewGateLevel('MEDIUM')"
-                    class="gate-level-card text-left p-3.5 rounded-xl border border-amber-400 bg-amber-400/10 transition space-y-1">
+                    class="gate-level-card text-left p-3.5 rounded-xl border border-[#1E3A5F] bg-[#0A192F] hover:border-amber-400/60 transition space-y-1">
                     <div class="flex items-center justify-between">
                       <span class="text-xs font-heading font-extrabold text-amber-400">MEDIUM</span>
-                      <span class="text-[10px] font-mono-code text-amber-300">PRC Standard</span>
+                      <span class="text-[10px] font-mono-code text-slate-400">PRC Standard</span>
                     </div>
-                    <p class="text-[11px] text-slate-300 leading-snug">Typical REE board problems, unit conversions &amp; applied theory.</p>
+                    <p class="text-[11px] text-slate-400 leading-snug">Typical REE board problems, unit conversions &amp; applied theory.</p>
                   </button>
 
                   <button type="button" id="gate-card-HARD" onclick="previewGateLevel('HARD')"
@@ -620,9 +620,9 @@
                   </button>
                 </div>
 
-                <button type="button" id="open-selected-daily-btn" onclick="openDailyDeckWithSelectedLevel()"
-                  class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs uppercase tracking-wide shadow-lg transition">
-                  Open Medium Daily 10 Quiz →
+                <button type="button" id="open-selected-daily-btn" disabled onclick="openDailyDeckWithSelectedLevel()"
+                  class="w-full py-3 rounded-xl bg-[#0A192F] border border-[#1E3A5F] text-slate-500 font-heading font-extrabold text-xs uppercase tracking-wide transition cursor-not-allowed">
+                  Choose Easy, Medium, or Hard to Open Daily Quiz
                 </button>
               </div>
 
@@ -630,8 +630,8 @@
               <div id="daily-deck-header-card" class="hidden bg-[#112240] border border-amber-400/30 rounded-2xl p-4 space-y-2.5">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                   <div>
-                    <span id="daily-date-label" class="text-[10px] font-mono-code font-bold uppercase text-amber-400">TODAY'S DECK</span>
-                    <h3 class="font-heading font-extrabold text-sm text-white">10 PRC Board-Style Practice Questions</h3>
+                    <span id="daily-date-label" class="text-[10px] font-mono-code font-bold uppercase text-amber-400">TODAY'S DAILY QUIZ</span>
+                    <h3 class="font-heading font-extrabold text-sm text-white">Daily Quiz — PRC Board-Style Questions</h3>
                   </div>
                   <div class="flex items-center gap-1.5">
                     <button type="button" id="daily-change-level-btn" onclick="returnToLevelPicker()"
@@ -654,7 +654,7 @@
                       Easy
                     </button>
                     <button type="button" data-diff="MEDIUM" onclick="setDailyDifficulty('MEDIUM')"
-                      class="daily-diff-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950 transition">
+                      class="daily-diff-btn px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition">
                       Medium
                     </button>
                     <button type="button" data-diff="HARD" onclick="setDailyDifficulty('HARD')"
@@ -680,7 +680,7 @@
                 </div>
 
                 <div class="flex items-center justify-between text-[11px]">
-                  <span class="text-slate-300">Daily Review Progress</span>
+                  <span class="text-slate-300">Daily Quiz Progress</span>
                   <span id="daily-reviewed-count" class="font-mono-code font-bold text-emerald-400">0 / 10 Reviewed</span>
                 </div>
                 <div class="w-full h-2 bg-[#0A192F] rounded-full overflow-hidden">
@@ -988,7 +988,7 @@
       <div class="w-full max-w-sm bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-4 animate-view">
         <div class="space-y-1">
           <h3 class="font-heading font-extrabold text-base text-white">Do you want to log out?</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Your saved Worked Guides and daily review progress are synced to your account.</p>
+          <p class="text-xs text-slate-400 leading-relaxed">Your saved Worked Guides and daily quiz progress are synced to your account.</p>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="closeLogoutModal()"
@@ -1073,7 +1073,7 @@
 
     const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v4';
     const SCANNED_IMAGE_HASHES_KEY = 'voltedge_ree_scanned_image_hashes_v1';
-    const DAILY_QUIZ_LOCK_KEY = 'voltedge_daily_quiz_lock_v3';
+    const DAILY_QUIZ_LOCK_KEY = 'voltedge_daily_quiz_lock_v4';
 
     let lastSolvedDrafts = [];
     let currentBatchSavedIds = new Set();
@@ -1084,29 +1084,39 @@
     let otpCooldownSeconds = 0;
     let otpCooldownTimer = null;
     let dailyResetCountdownTimer = null;
-    let activeDailyDifficulty = 'MEDIUM';
-    let pendingGateDifficulty = 'MEDIUM';
+
+    // Starts unselected so the user must choose Easy, Medium, or Hard before opening questions
+    let activeDailyDifficulty = null;
+    let selectedGateDifficulty = null;
     let dailyDeckOpenedToday = false;
 
     function normalizeDifficulty(diff) {
-      const clean = String(diff || 'MEDIUM').toUpperCase();
-      return ['EASY', 'MEDIUM', 'HARD'].includes(clean) ? clean : 'MEDIUM';
+      if (!diff) return null;
+      const clean = String(diff).toUpperCase();
+      return ['EASY', 'MEDIUM', 'HARD'].includes(clean) ? clean : null;
+    }
+
+    function hasAnsweredAnyToday(user) {
+      if (!user) return false;
+      const todayKey = getLocalDateKey();
+      if (user.dailyDate !== todayKey) return false;
+      return (
+        (Array.isArray(user.dailyReviewedIds) && user.dailyReviewedIds.length > 0) ||
+        (user.dailyAnswers && typeof user.dailyAnswers === 'object' && Object.keys(user.dailyAnswers).length > 0)
+      );
     }
 
     function hasDailyCommitmentToday(user) {
       if (!user) return false;
       const todayKey = getLocalDateKey();
       if (user.dailyDate !== todayKey) return false;
-      const hasAnsweredAny =
-        (Array.isArray(user.dailyReviewedIds) && user.dailyReviewedIds.length > 0) ||
-        (user.dailyAnswers && typeof user.dailyAnswers === 'object' && Object.keys(user.dailyAnswers).length > 0);
-      return Boolean(dailyDeckOpenedToday || hasAnsweredAny);
+      return Boolean(dailyDeckOpenedToday || hasAnsweredAnyToday(user));
     }
 
     function syncDifficultyButtonsUI(diff, lockedToLevel = false) {
       const current = normalizeDifficulty(diff);
       document.querySelectorAll('.daily-diff-btn').forEach(btn => {
-        const isSelected = btn.dataset.diff === current;
+        const isSelected = current && btn.dataset.diff === current;
         if (lockedToLevel) {
           btn.disabled = !isSelected;
           btn.className = isSelected
@@ -1122,14 +1132,14 @@
 
       const lockNote = document.getElementById('daily-level-lock-note');
       if (lockNote) {
-        lockNote.textContent = lockedToLevel
+        lockNote.textContent = lockedToLevel && current
           ? `🔒 Locked to ${current} Today`
           : 'PRC Exam Difficulty';
       }
     }
 
     function syncGatePickerUI(diff) {
-      pendingGateDifficulty = normalizeDifficulty(diff);
+      selectedGateDifficulty = normalizeDifficulty(diff);
       const colors = {
         EASY: {
           active: 'gate-level-card text-left p-3.5 rounded-xl border border-emerald-400 bg-emerald-500/15 transition space-y-1',
@@ -1148,14 +1158,22 @@
       ['EASY', 'MEDIUM', 'HARD'].forEach(lvl => {
         const card = document.getElementById(`gate-card-${lvl}`);
         if (card) {
-          card.className = lvl === pendingGateDifficulty ? colors[lvl].active : colors[lvl].idle;
+          card.className = lvl === selectedGateDifficulty ? colors[lvl].active : colors[lvl].idle;
         }
       });
 
       const openBtn = document.getElementById('open-selected-daily-btn');
       if (openBtn) {
-        const niceName = pendingGateDifficulty[0] + pendingGateDifficulty.slice(1).toLowerCase();
-        openBtn.textContent = `Open ${niceName} Daily 10 Quiz →`;
+        if (!selectedGateDifficulty) {
+          openBtn.disabled = true;
+          openBtn.className = 'w-full py-3 rounded-xl bg-[#0A192F] border border-[#1E3A5F] text-slate-500 font-heading font-extrabold text-xs uppercase tracking-wide transition cursor-not-allowed';
+          openBtn.textContent = 'Choose Easy, Medium, or Hard to Open Daily Quiz';
+        } else {
+          openBtn.disabled = false;
+          openBtn.className = 'w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs uppercase tracking-wide shadow-lg transition cursor-pointer';
+          const niceName = selectedGateDifficulty[0] + selectedGateDifficulty.slice(1).toLowerCase();
+          openBtn.textContent = `Open ${niceName} Daily Quiz →`;
+        }
       }
     }
 
@@ -1163,7 +1181,7 @@
       const user = getActiveUser();
       if (user && hasDailyCommitmentToday(user)) {
         const committed = normalizeDifficulty(user.dailyDifficulty || activeDailyDifficulty);
-        showToast(`Today's quiz is locked to ${committed} until 24:00.`);
+        showToast(`Today's Daily Quiz is locked to ${committed} until 24:00.`);
         syncGatePickerUI(committed);
         return;
       }
@@ -1178,12 +1196,13 @@
       if (!gateEl || !headerEl || !listEl) return;
 
       const todayKey = getLocalDateKey();
-      const hasDeckToday = user && user.dailyDate === todayKey && Array.isArray(user.dailyItems) && user.dailyItems.length > 0;
+      const answeredToday = hasAnsweredAnyToday(user);
       const committed = hasDailyCommitmentToday(user);
-      const showGate = !dailyDeckOpenedToday && !committed && !hasDeckToday;
+      const hasDeckToday = user && user.dailyDate === todayKey && Array.isArray(user.dailyItems) && user.dailyItems.length > 0;
+      const showGate = !answeredToday && (!dailyDeckOpenedToday || !hasDeckToday);
 
       if (showGate) {
-        syncGatePickerUI(user?.dailyDifficulty || activeDailyDifficulty || pendingGateDifficulty);
+        syncGatePickerUI(null);
         gateEl.classList.remove('hidden');
         headerEl.classList.add('hidden');
         listEl.classList.add('hidden');
@@ -1205,6 +1224,13 @@
         return;
       }
       dailyDeckOpenedToday = false;
+      activeDailyDifficulty = null;
+      selectedGateDifficulty = null;
+      if (user) {
+        user.dailyDifficulty = '';
+        user.dailyItems = [];
+        user.dailyQuestionIds = [];
+      }
       saveLocalDailyQuizState(user);
       syncDailyGateVisibility(user);
     }
@@ -1212,25 +1238,28 @@
     async function openDailyDeckWithSelectedLevel() {
       const user = getActiveUser();
       if (!user) return;
-      const chosen = normalizeDifficulty(pendingGateDifficulty);
-      const prevLevel = normalizeDifficulty(user.dailyDifficulty || activeDailyDifficulty);
-      const levelChanged = chosen !== prevLevel;
+      const chosen = normalizeDifficulty(selectedGateDifficulty);
+      if (!chosen) {
+        showToast('Please choose Easy, Medium, or Hard first.');
+        return;
+      }
 
       activeDailyDifficulty = chosen;
       user.dailyDifficulty = chosen;
       dailyDeckOpenedToday = true;
 
-      const updated = await ensureDailyChallengeForToday(user, levelChanged);
+      const updated = await ensureDailyChallengeForToday(user, true);
       renderDailyQuestions(updated);
     }
 
     async function setDailyDifficulty(diff) {
       const user = getActiveUser();
       const nextLevel = normalizeDifficulty(diff);
+      if (!nextLevel) return;
       const prevLevel = normalizeDifficulty(user?.dailyDifficulty || activeDailyDifficulty);
 
       if (user && (hasDailyCommitmentToday(user) || isDailyQuizLocked(user))) {
-        if (nextLevel !== prevLevel) {
+        if (prevLevel && nextLevel !== prevLevel) {
           showToast(`Already started in ${prevLevel} today! Other levels are locked until 24:00.`);
         }
         syncDifficultyButtonsUI(prevLevel, true);
@@ -1293,7 +1322,7 @@
       const completed = total > 0 && reviewed.length >= total;
       const payload = {
         dailyDate: user.dailyDate || getLocalDateKey(),
-        difficulty: level,
+        difficulty: level || '',
         dailyDeckOpenedToday,
         dailyItems,
         dailyQuestionIds: Array.from(validIds),
@@ -1354,9 +1383,11 @@
           homeCta.textContent = '🔒 Completed Today (Resets at 24:00) • View Summary →';
         } else if (committed) {
           const lvl = normalizeDifficulty(user?.dailyDifficulty || activeDailyDifficulty);
-          homeCta.textContent = `Continue Today's ${lvl} Daily 10 Quiz →`;
+          homeCta.textContent = lvl
+            ? `Continue Today's ${lvl} Daily Quiz →`
+            : `Continue Today's Daily Quiz →`;
         } else {
-          homeCta.textContent = 'Choose Level & Start Daily 10 →';
+          homeCta.textContent = 'Choose Level & Open Daily Quiz →';
         }
       }
 
@@ -1377,7 +1408,10 @@
           dailyResetCountdownTimer = null;
           localStorage.removeItem(getDailyLockStorageKey(user));
           dailyDeckOpenedToday = false;
+          activeDailyDifficulty = null;
+          selectedGateDifficulty = null;
           user.dailyDate = '';
+          user.dailyDifficulty = '';
           user.dailyItems = [];
           user.dailyQuestionIds = [];
           user.dailyReviewedIds = [];
@@ -1385,7 +1419,7 @@
           Object.keys(dailySessionChoicesCache).forEach(k => delete dailySessionChoicesCache[k]);
           await persistUserProfile(user);
           renderDailyQuestions(user);
-          showToast('24:00 Reset! Choose your difficulty for today’s new 10 PRC questions.');
+          showToast('24:00 Reset! Choose Easy, Medium, or Hard for today’s Daily Quiz.');
           return;
         }
         if (countdownEl) {
@@ -1652,7 +1686,7 @@
           ? row.custom_vault_items
           : [],
         dailyDate: row?.daily_date || '',
-        dailyDifficulty: normalizeDifficulty(row?.daily_difficulty || activeDailyDifficulty),
+        dailyDifficulty: normalizeDifficulty(row?.daily_difficulty) || '',
         dailyItems: Array.isArray(row?.daily_items) ? row.daily_items : [],
         dailyQuestionIds: Array.isArray(row?.daily_question_ids) ? row.daily_question_ids : [],
         dailyReviewedIds: Array.isArray(row?.daily_reviewed_ids) ? row.daily_reviewed_ids : [],
@@ -1691,15 +1725,11 @@
         (localProfile.dailyReviewedIds || []).length > 0 ||
         Object.keys(localProfile.dailyAnswers || {}).length > 0;
 
-      let committedDiff = normalizeDifficulty(localProfile.dailyDifficulty || cloudProfile.dailyDifficulty);
+      let committedDiff = normalizeDifficulty(localProfile.dailyDifficulty) || normalizeDifficulty(cloudProfile.dailyDifficulty) || '';
       if (cloudSameDay && cloudHasAnswers) {
-        committedDiff = normalizeDifficulty(cloudProfile.dailyDifficulty);
+        committedDiff = normalizeDifficulty(cloudProfile.dailyDifficulty) || committedDiff;
       } else if (localSameDay && localHasAnswers) {
-        committedDiff = normalizeDifficulty(localProfile.dailyDifficulty);
-      } else if (localSameDay) {
-        committedDiff = normalizeDifficulty(localProfile.dailyDifficulty);
-      } else if (cloudSameDay) {
-        committedDiff = normalizeDifficulty(cloudProfile.dailyDifficulty);
+        committedDiff = normalizeDifficulty(localProfile.dailyDifficulty) || committedDiff;
       }
 
       let mergedReviewedIds = [];
@@ -1802,7 +1832,7 @@
         },
         worked_items: merged.workedItems || [],
         daily_date: merged.dailyDate || '',
-        daily_difficulty: normalizeDifficulty(merged.dailyDifficulty || activeDailyDifficulty),
+        daily_difficulty: normalizeDifficulty(merged.dailyDifficulty) || '',
         daily_items: Array.isArray(merged.dailyItems) ? merged.dailyItems : [],
         daily_question_ids: merged.dailyQuestionIds || [],
         daily_reviewed_ids: merged.dailyReviewedIds || [],
@@ -1871,7 +1901,7 @@
         workedItems: starterWorkedItems(),
         customVaultItems: [],
         dailyDate: '',
-        dailyDifficulty: 'MEDIUM',
+        dailyDifficulty: '',
         dailyItems: [],
         dailyQuestionIds: [],
         dailyReviewedIds: [],
@@ -1994,8 +2024,9 @@
       return options;
     }
 
-    async function fetchGeminiDailyQuestions(user, difficulty = 'MEDIUM') {
+    async function fetchGeminiDailyQuestions(user, difficulty) {
       const level = normalizeDifficulty(difficulty);
+      if (!level) return [];
       const excludeQuestions = [
         ...(user.dailyItems || []).map(q => q.question),
         ...(user.workedItems || []).slice(0, 15).map(q => q.question)
@@ -2031,31 +2062,25 @@
     async function ensureDailyChallengeForToday(user, forceReshuffle = false) {
       if (!user) return user;
       const todayKey = getLocalDateKey();
-      const level = normalizeDifficulty(user.dailyDifficulty || activeDailyDifficulty);
-      activeDailyDifficulty = level;
-      user.dailyDifficulty = level;
-
       const localState = readLocalDailyQuizState(user);
+
+      let level = normalizeDifficulty(activeDailyDifficulty) || normalizeDifficulty(user.dailyDifficulty);
       if (
         localState &&
         localState.dailyDate === todayKey &&
         Date.now() < localState.expiresAt
       ) {
-        if (typeof localState.dailyDeckOpenedToday === 'boolean') {
-          dailyDeckOpenedToday = localState.dailyDeckOpenedToday;
-        }
         const localHasAnswers =
           (Array.isArray(localState.dailyReviewedIds) && localState.dailyReviewedIds.length > 0) ||
           (localState.dailyAnswers && Object.keys(localState.dailyAnswers).length > 0);
-        const committedLevel = localHasAnswers
-          ? normalizeDifficulty(localState.difficulty || level)
-          : level;
-
-        if (!forceReshuffle && Array.isArray(localState.dailyItems) && localState.dailyItems.length > 0) {
+        if (localHasAnswers) {
+          level = normalizeDifficulty(localState.difficulty) || level;
+        }
+        if (!forceReshuffle && Array.isArray(localState.dailyItems) && localState.dailyItems.length > 0 && level) {
           const localValidIds = new Set(localState.dailyItems.map(i => i.id));
           user.dailyDate = todayKey;
-          user.dailyDifficulty = committedLevel;
-          activeDailyDifficulty = committedLevel;
+          user.dailyDifficulty = level;
+          activeDailyDifficulty = level;
           user.dailyItems = localState.dailyItems;
           user.dailyQuestionIds = Array.from(localValidIds);
           const mergedReviewed = new Set([
@@ -2072,8 +2097,15 @@
         }
       }
 
+      if (!level) {
+        return user;
+      }
+
+      activeDailyDifficulty = level;
+      user.dailyDifficulty = level;
+
       if (forceReshuffle && (isDailyQuizLocked(user) || hasDailyCommitmentToday(user))) {
-        showToast(`Today's quiz is locked to ${level} until 24:00.`);
+        showToast(`Today's Daily Quiz is locked to ${level} until 24:00.`);
         return user;
       }
 
@@ -2090,7 +2122,7 @@
           listEl.classList.remove('hidden');
           listEl.innerHTML = `
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-6 text-center space-y-2">
-              <div class="text-xs font-bold text-amber-400">⚡ Generating 10 ${level} PRC REE questions with Gemini...</div>
+              <div class="text-xs font-bold text-amber-400">⚡ Generating ${level} Daily Quiz questions with Gemini...</div>
               <p class="text-[11px] text-slate-400">Mixing solving problems &amp; theoretical/PEC board questions with choices &amp; calculator keys.</p>
             </div>
           `;
@@ -2140,12 +2172,12 @@
       if (!activeUser) return;
       if (isDailyQuizLocked(activeUser) || hasDailyCommitmentToday(activeUser)) {
         const lvl = normalizeDifficulty(activeUser.dailyDifficulty || activeDailyDifficulty);
-        showToast(`Today's ${lvl} quiz is locked until 24:00 🔒`);
+        showToast(`Today's ${lvl} Daily Quiz is locked until 24:00 🔒`);
         return;
       }
       const updated = await ensureDailyChallengeForToday(activeUser, true);
       renderDailyQuestions(updated);
-      showToast(`Generated 10 new ${normalizeDifficulty(updated.dailyDifficulty)} PRC questions!`);
+      showToast(`Generated new ${normalizeDifficulty(updated.dailyDifficulty)} Daily Quiz questions!`);
     }
 
     async function selectDailyChoice(itemId, idx, chosenLetter) {
@@ -2153,6 +2185,7 @@
       if (!activeUser) return;
 
       const committedLevel = normalizeDifficulty(activeUser.dailyDifficulty || activeDailyDifficulty);
+      if (!committedLevel) return;
       activeDailyDifficulty = committedLevel;
       activeUser.dailyDifficulty = committedLevel;
       dailyDeckOpenedToday = true;
@@ -2289,9 +2322,9 @@
             stored.streak = (stored.streak || 0) + 1;
             stored.lastStreakAwardDate = getLocalDateKey();
             document.getElementById('header-streak').textContent = `${stored.streak}d`;
-            showToast(`Daily 10 Complete! Locked until 24:00 • Streak: ${stored.streak}d ⚡`);
+            showToast(`Daily Quiz Complete! Locked until 24:00 • Streak: ${stored.streak}d ⚡`);
           } else {
-            showToast('Daily 10 Complete! Quiz locked until 24:00 🔒');
+            showToast('Daily Quiz Complete! Locked until 24:00 🔒');
           }
         }
       }
@@ -2333,7 +2366,7 @@
         dailyItems = (user.dailyQuestionIds || []).map(id => poolMap.get(id)).filter(Boolean);
       }
 
-      document.getElementById('daily-date-label').textContent = `TODAY'S DECK • ${level} • ${user.dailyDate || getLocalDateKey()}`;
+      document.getElementById('daily-date-label').textContent = `DAILY QUIZ • ${level || 'UNSELECTED'} • ${user.dailyDate || getLocalDateKey()}`;
       updateDailyProgressUI(user);
 
       const list = document.getElementById('daily-questions-list');
@@ -2342,11 +2375,11 @@
       if (!dailyItems.length) {
         list.innerHTML = `
           <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-6 text-center space-y-2.5">
-            <p class="text-xs font-bold text-white">No Daily Questions loaded yet</p>
-            <p class="text-[11px] text-slate-400">Tap below to generate 10 PRC-style REE practice questions with Gemini.</p>
+            <p class="text-xs font-bold text-white">No Daily Quiz questions loaded yet</p>
+            <p class="text-[11px] text-slate-400">Tap below to generate PRC-style REE Daily Quiz questions with Gemini.</p>
             <button type="button" onclick="reshuffleDailyQuestions()"
               class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
-              ⚡ Generate 10 PRC Questions
+              ⚡ Generate Daily Quiz Questions
             </button>
           </div>
         `;
@@ -3411,23 +3444,21 @@
 
     async function loadUserIntoPortal(user) {
       user = await syncUserStreakOnLogin(user);
-      activeDailyDifficulty = normalizeDifficulty(user.dailyDifficulty || 'MEDIUM');
-      pendingGateDifficulty = activeDailyDifficulty;
-
       const localState = readLocalDailyQuizState(user);
       const todayKey = getLocalDateKey();
-      const hasAnsweredToday =
-        user.dailyDate === todayKey &&
-        ((Array.isArray(user.dailyReviewedIds) && user.dailyReviewedIds.length > 0) ||
-         (user.dailyAnswers && Object.keys(user.dailyAnswers).length > 0));
+      const answeredToday = hasAnsweredAnyToday(user);
 
-      dailyDeckOpenedToday = Boolean(
-        hasAnsweredToday ||
-        (localState && localState.dailyDate === todayKey && localState.dailyDeckOpenedToday)
-      );
-
-      if (dailyDeckOpenedToday || hasAnsweredToday) {
+      if (answeredToday) {
+        activeDailyDifficulty = normalizeDifficulty(localState?.difficulty) || normalizeDifficulty(user.dailyDifficulty);
+        dailyDeckOpenedToday = true;
         user = await ensureDailyChallengeForToday(user, false);
+      } else {
+        activeDailyDifficulty = null;
+        selectedGateDifficulty = null;
+        dailyDeckOpenedToday = false;
+        user.dailyDifficulty = '';
+        user.dailyItems = [];
+        user.dailyQuestionIds = [];
       }
 
       currentUserProfile = user;
@@ -3482,6 +3513,8 @@
       currentUserProfile = null;
       pendingRegSignup = null;
       dailyDeckOpenedToday = false;
+      activeDailyDifficulty = null;
+      selectedGateDifficulty = null;
       setRegStep(false);
       restoreLastLoginEmail();
       document.getElementById('main-app-shell').classList.add('hidden');
@@ -3539,14 +3572,7 @@
       if (view === 'daily') {
         const user = getActiveUser();
         if (user) {
-          const todayKey = getLocalDateKey();
-          const alreadyOpenedOrAnswered =
-            dailyDeckOpenedToday ||
-            (user.dailyDate === todayKey &&
-             ((Array.isArray(user.dailyReviewedIds) && user.dailyReviewedIds.length > 0) ||
-              (user.dailyAnswers && Object.keys(user.dailyAnswers).length > 0)));
-
-          if (alreadyOpenedOrAnswered) {
+          if (hasAnsweredAnyToday(user)) {
             ensureDailyChallengeForToday(user, false).then(u => renderDailyQuestions(u));
           } else {
             renderDailyQuestions(user);
@@ -4131,115 +4157,85 @@
       filterVault();
     }
 
-    function toggleVaultCard(idx) {
-      const details = document.getElementById(`vault-details-${idx}`);
-      const arrow = document.getElementById(`vault-arrow-${idx}`);
-      const hint = document.getElementById(`vault-hint-${idx}`);
-      if (!details || !arrow) return;
-
-      const isHidden = details.classList.contains('hidden');
-      details.classList.toggle('hidden', !isHidden);
-      arrow.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
-      if (hint) hint.textContent = isHidden ? 'Hide' : 'Open';
-
-      if (isHidden) {
-        typesetMath(details);
-      }
-    }
-
     function filterVault() {
-      const q = document.getElementById('vault-search').value.toLowerCase();
+      const q = (document.getElementById('vault-search')?.value || '').toLowerCase().trim();
+      const myFormulas = getMyFormulas();
       const allItems = getAllVaultItems();
-      const myCount = getMyFormulas().length;
 
       const badge = document.getElementById('vault-count-badge');
       if (badge) {
-        badge.textContent = activeVaultCat === 'MY'
-          ? `${myCount} My Formulas`
-          : `${allItems.length} Formulas`;
+        badge.textContent = `${allItems.length} Formulas` + (myFormulas.length ? ` (${myFormulas.length} Mine)` : '');
       }
-
-      const sourceList = activeVaultCat === 'MY' ? getMyFormulas() : allItems;
-
-      const filtered = sourceList.filter(item => {
-        const matchCat = activeVaultCat === 'ALL' || activeVaultCat === 'MY' || item.cat === activeVaultCat;
-        const matchText = item.title.toLowerCase().includes(q) ||
-                          item.formula.toLowerCase().includes(q) ||
-                          item.note.toLowerCase().includes(q) ||
-                          (item.subjectTag || '').toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
 
       const list = document.getElementById('vault-list');
       list.innerHTML = '';
+
+      const filtered = allItems.filter(item => {
+        const matchCat = activeVaultCat === 'ALL' || item.cat === activeVaultCat;
+        const matchText = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.formula.toLowerCase().includes(q) ||
+          (item.calc || '').toLowerCase().includes(q) ||
+          item.note.toLowerCase().includes(q) ||
+          (item.subjectTag || '').toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
 
       if (!filtered.length) {
         list.innerHTML = `
           <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-6 text-center space-y-2">
             <p class="text-xs font-bold text-white">${activeVaultCat === 'MY' ? 'No scanned formulas in My formulas yet' : 'No matching formulas found'}</p>
-            <p class="text-[11px] text-slate-400">${activeVaultCat === 'MY' ? 'Scan a problem with a formula to automatically add it here.' : 'Try another keyword or switch category filter.'}</p>
+            <p class="text-[11px] text-slate-400">${activeVaultCat === 'MY' ? 'Scan or solve a math/EE problem — new formulas will automatically appear here.' : 'Try another keyword or switch category.'}</p>
           </div>
         `;
         return;
       }
 
-      filtered.forEach((item, idx) => {
-        const isMyFormula = item.cat === 'MY';
-        const displayCat = isMyFormula ? (item.subjectTag || 'EE') : item.cat;
-        const badgeColor = displayCat === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
-                           displayCat === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
-                           'text-amber-400 bg-amber-400/15';
+      filtered.forEach(item => {
+        const isMine = item.cat === 'MY';
+        const pillText = isMine
+          ? `MY FORMULA • ${item.subjectTag || 'EE'}`
+          : item.cat;
+        const pillStyle = isMine
+          ? 'text-emerald-300 bg-emerald-500/15 border border-emerald-400/35'
+          : (item.cat === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
+             item.cat === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
+             'text-amber-400 bg-amber-400/15');
+
         const card = document.createElement('div');
         card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-2.5';
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded shrink-0 ${badgeColor}">${escapeHtml(displayCat)}</span>
-              ${isMyFormula ? `<span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded shrink-0 bg-purple-500/15 text-purple-300 border border-purple-400/30">My formula</span>` : ''}
-              <h4 onclick="toggleVaultCard(${idx})" class="text-xs font-bold text-white truncate cursor-pointer hover:text-amber-200 transition">${escapeHtml(item.title)}</h4>
-            </div>
-            <button type="button" onclick="toggleVaultCard(${idx})" aria-label="Toggle formula details"
-              class="px-2.5 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-amber-300 text-[10px] font-bold transition flex items-center gap-1 shrink-0">
-              <span id="vault-hint-${idx}">Open</span>
-              <svg id="vault-arrow-${idx}" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
+            <h4 class="font-heading font-bold text-xs text-white">${escapeHtml(item.title)}</h4>
+            <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded shrink-0 ${pillStyle}">${escapeHtml(pillText)}</span>
           </div>
-
-          <div id="vault-details-${idx}" class="hidden space-y-2.5 pt-2 border-t border-[#1E3A5F]">
-            <div class="math-sheet-box text-xs">${escapeHtml(item.formula)}</div>
-            <div class="bg-[#0A192F] rounded-lg px-3 py-2 text-[11px] font-mono-code text-amber-300 border border-[#1E3A5F]">
-              Calc: ${escapeHtml(item.calc)}
-            </div>
-            <p class="text-[11px] text-slate-400 leading-relaxed">${escapeHtml(item.note)}</p>
-          </div>
+          <div class="math-sheet-box text-xs">${escapeHtml(item.formula)}</div>
+          <p class="text-[11px] font-mono-code text-purple-300 bg-[#0A192F] px-2.5 py-1.5 rounded-lg border border-[#1E3A5F]">${escapeHtml(item.calc)}</p>
+          <p class="text-[11px] text-slate-300 leading-relaxed">${escapeHtml(item.note)}</p>
         `;
         list.appendChild(card);
       });
+
+      typesetMath(list);
     }
 
     async function bootstrapApp() {
       restoreLastLoginEmail();
-      syncGatePickerUI(pendingGateDifficulty);
-      if (supabaseClient && supabaseClient.auth) {
-        const { data: { session } } = await supabaseClient.auth.getSession();
-        if (session && session.user) {
-          currentAuthUser = session.user;
-          try {
-            const profile = await fetchOrCreateProfile(session.user);
-            await loadUserIntoPortal(profile);
-            return;
-          } catch (err) {
-            console.error('Session restore error:', err);
-          }
+      if (!supabaseClient) return;
+
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session && session.user) {
+        currentAuthUser = session.user;
+        try {
+          const profile = await fetchOrCreateProfile(session.user);
+          await loadUserIntoPortal(profile);
+        } catch (err) {
+          console.error('Session restore error:', err);
         }
       }
-      document.getElementById('auth-screen').classList.remove('hidden');
-      document.getElementById('main-app-shell').classList.add('hidden');
     }
 
-    bootstrapApp();
+    window.addEventListener('DOMContentLoaded', bootstrapApp);
   </script>
 </body>
 </html>
