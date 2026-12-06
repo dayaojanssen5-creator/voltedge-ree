@@ -732,9 +732,9 @@
             <div class="flex items-center justify-between">
               <div>
                 <h2 class="font-heading font-extrabold text-base text-white">Complete REE Formula &amp; Theory Vault</h2>
-                <p class="text-xs text-slate-400">75 formulas (with shortcuts, practice Qs &amp; → How to use) + 60 PRC 2023–2026 board concepts</p>
+                <p class="text-xs text-slate-400">87 formulas (with shortcuts, practice Qs &amp; → How to use) + 60 PRC 2023–2026 board concepts</p>
               </div>
-              <span id="vault-count-badge" class="text-[10px] font-mono-code px-2 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30 font-bold">135 Items</span>
+              <span id="vault-count-badge" class="text-[10px] font-mono-code px-2 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30 font-bold">147 Items</span>
             </div>
 
             <div class="relative">
@@ -757,7 +757,7 @@
             <!-- TYPE FILTER (ALL / FORMULAS / THEORY) -->
             <div class="flex gap-1.5 overflow-x-auto pb-1">
               <button onclick="setVaultType('ALL')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-sky-400 text-slate-950 shrink-0">All Types</button>
-              <button onclick="setVaultType('FORMULA')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Formulas (75)</button>
+              <button onclick="setVaultType('FORMULA')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Formulas (87)</button>
               <button onclick="setVaultType('THEORY')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Theoretical + PRC Qs (60)</button>
             </div>
 
@@ -4305,7 +4305,7 @@
       typesetMath(list);
     }
 
-    // ==================== COMPLETE REE VAULT: 75 FORMULAS + 60 THEORETICAL CONCEPTS ====================
+    // ==================== COMPLETE REE VAULT: 87 FORMULAS + 60 THEORETICAL CONCEPTS ====================
     const vaultData = [
       // ===================== 75 FORMULAS (EE: 30, ESAS: 20, MATH: 25) =====================
       // --- EE FORMULAS (30) ---
@@ -4340,6 +4340,70 @@
       { type: 'FORMULA', cat: 'EE', title: 'Resistance Temperature Correction Formula', formula: '$$R_2 = R_1\\left(\\frac{T + t_2}{T + t_1}\\right) = R_1[1 + \\alpha_1(t_2 - t_1)]$$', calc: 'For annealed copper, inferred zero-resistance temp T = 234.5 °C', note: 'For aluminum, T ≈ 228 °C; α₁ = 1 / (T + t₁).' },
       { type: 'FORMULA', cat: 'EE', title: 'Faraday’s Law & Self-Inductance of a Solenoid', formula: '$$e = -N\\frac{d\\Phi}{dt}, \\quad L = \\frac{N\\Phi}{I} = \\frac{\\mu_0 \\mu_r N^2 A}{\\ell}$$', calc: 'μ₀ = 4π × 10⁻⁷ H/m', note: 'Coupled coils: M = k√(L₁ L₂) where 0 ≤ k ≤ 1.' },
 
+      // --- NEW EE FORMULAS (9) ---
+{ type: 'FORMULA', cat: 'EE', title: 'Magnetic Circuits: MMF, Reluctance & Inductance',
+  formula: String.raw`$$\mathcal{F} = NI = \Phi\,\mathcal{R}, \quad \mathcal{R} = \frac{\ell}{\mu_0\mu_r A}, \quad L = \frac{N^2}{\mathcal{R}}$$`,
+  calc: 'R = l ÷ (4π×10⁻⁷ × μr × A); Φ = N × I ÷ R',
+  note: 'Analogy to Ohm\'s Law: MMF ↔ V, flux Φ ↔ I, reluctance ℛ ↔ R. Air gaps dominate total reluctance.',
+  practiceQ: 'A 100-turn coil carries 2 A in a core with reluctance 5×10⁵ A-t/Wb. Find the core flux.',
+  howToUse: '1) MMF = N × I = 100 × 2 = 200 A-t.\n2) Φ = MMF ÷ ℛ = 200 ÷ 5×10⁵ = 0.4 mWb.' },
+
+{ type: 'FORMULA', cat: 'EE', title: 'CT & PT Ratios (Metering)',
+  formula: String.raw`$$I_{p} = I_{s}\times \text{CTR}, \quad V_{p} = V_{s}\times \text{PTR}, \quad P_{\text{actual}} = P_{\text{meter}}\times \text{CTR}\times \text{PTR}$$`,
+  calc: 'CTR = primary rating ÷ secondary rating (400:5 → 80); PTR = 13800 ÷ 120 = 115',
+  note: 'Never open-circuit the secondary of an energized CT; never short-circuit a PT secondary.',
+  practiceQ: 'A wattmeter reads 320 W using a 400:5 CT and a 13,800:120 V PT. Find actual power.',
+  howToUse: '1) CTR = 80, PTR = 115.\n2) P = 320 × 80 × 115 = 2.944 MW.' },
+
+{ type: 'FORMULA', cat: 'EE', title: 'Battery Capacity & Backup Time',
+  formula: String.raw`$$E_{\text{usable}} = V_{\text{nom}}\, Ah \cdot \text{DoD}\cdot \eta_{\text{inv}}, \quad t = \frac{E_{\text{usable}}}{P_{\text{load}}}$$`,
+  calc: 'V × Ah × DoD × η ÷ P_load',
+  note: 'DoD ≈ 0.50 for lead-acid, 0.80–0.90 for LiFePO₄. Peukert effect reduces capacity at high discharge rates.',
+  practiceQ: 'A 48 V, 100 Ah LiFePO₄ bank (DoD 0.8, inverter 90%) feeds a 600 W load. Find backup time.',
+  howToUse: '1) E = 48 × 100 × 0.8 × 0.9 = 3,456 Wh.\n2) t = 3,456 ÷ 600 = 5.76 hours.' },
+
+{ type: 'FORMULA', cat: 'EE', title: 'Harmonics, RMS & Total Harmonic Distortion',
+  formula: String.raw`$$I_{\text{rms}} = \sqrt{I_1^2 + I_2^2 + I_3^2 + \cdots}, \quad \%\text{THD} = \frac{\sqrt{I_2^2 + I_3^2 + \cdots}}{I_1}\times 100\%$$`,
+  calc: '√(I2² + I3² + …) ÷ I1 × 100',
+  note: 'Triplen harmonics (3rd, 9th, 15th) add arithmetically in the neutral of 3-phase 4-wire systems.',
+  practiceQ: 'I₁ = 100 A, I₃ = 20 A, I₅ = 15 A. Find %THD.',
+  howToUse: '1) √(20² + 15²) = 25 A.\n2) %THD = 25 ÷ 100 × 100 = 25%.' },
+
+{ type: 'FORMULA', cat: 'EE', title: 'Bundled Conductor GMR',
+  formula: String.raw`$$\text{GMR}_2 = \sqrt{r'd}, \quad \text{GMR}_3 = \sqrt[3]{r'd^2}, \quad \text{GMR}_4 = 1.09\sqrt[4]{r'd^3}$$`,
+  calc: '√(r\' × d) for 2-conductor bundles',
+  note: 'r\' = 0.7788 r for a solid round sub-conductor. Bundling lowers inductive reactance and corona.',
+  practiceQ: 'Two-conductor bundle with r\' = 0.01 m and spacing d = 0.4 m. Find GMR.',
+  howToUse: '1) GMR = √(0.01 × 0.4).\n2) GMR = 0.0632 m.' },
+
+{ type: 'FORMULA', cat: 'EE', title: 'Unsymmetrical Faults: Line-to-Line & Double Line-to-Ground',
+  formula: String.raw`$$I_{a1}^{LL} = \frac{E_a}{Z_1 + Z_2 + Z_f}, \; |I_f^{LL}| = \sqrt{3}\,|I_{a1}|, \quad I_{a1}^{DLG} = \frac{E_a}{Z_1 + \dfrac{Z_2(Z_0 + 3Z_f)}{Z_2 + Z_0 + 3Z_f}}$$`,
+  calc: 'MENU → 2 (Complex) for sequence impedance arithmetic',
+  note: 'LL fault: sequence networks in series (no zero sequence). DLG: Z2 parallel with (Z0 + 3Zf), then in series with Z1.',
+  practiceQ: 'E_a = 1 pu, Z₁ = Z₂ = j0.15 pu, Z_f = 0 (LL fault). Find fault current magnitude.',
+  howToUse: '1) I_a1 = 1 ÷ j0.30 = -j3.33 pu.\n2) |I_f| = √3 × 3.33 = 5.77 pu.' },
+
+{ type: 'FORMULA', cat: 'EE', title: 'Transformer Maximum & All-Day Efficiency',
+  formula: String.raw`$$x_{\eta_{\max}} = \sqrt{\frac{P_{\text{core}}}{P_{\text{cu,FL}}}}, \quad \eta_{\text{all-day}} = \frac{\text{kWh}_{\text{out}}(24\text{h})}{\text{kWh}_{\text{in}}(24\text{h})}$$`,
+  calc: '√(P_core ÷ P_cu,FL) gives the per-unit load for max efficiency',
+  note: 'Core loss runs 24 h; copper loss only while loaded. Distribution transformers are designed for peak efficiency around 50–60% load.',
+  practiceQ: 'P_core = 400 W, P_cu,FL = 1,600 W. At what load fraction is efficiency maximum?',
+  howToUse: '1) x = √(400 ÷ 1600) = 0.5.\n2) Maximum efficiency occurs at 50% load.' },
+
+{ type: 'FORMULA', cat: 'EE', title: 'RMS of Periodic Waveforms',
+  formula: String.raw`$$V_{\text{rms}} = \sqrt{\frac{1}{T}\int_0^T v(t)^2\,dt}, \quad \text{Half-wave: } \frac{V_m}{2}, \quad \text{Full-wave: } \frac{V_m}{\sqrt{2}}$$`,
+  calc: 'DC + AC: √(V_dc² + (V_m ÷ √2)²)',
+  note: 'Harmonics of different frequencies are orthogonal, so their RMS values add in quadrature.',
+  practiceQ: 'Find V_rms of v(t) = 10 + 20 sin(ωt) volts.',
+  howToUse: '1) AC part RMS = 20 ÷ √2 = 14.14 V.\n2) V_rms = √(10² + 14.14²) = √300 = 17.32 V.' },
+
+{ type: 'FORMULA', cat: 'EE', title: 'PEC Motor Branch Circuit Sizing',
+  formula: String.raw`$$I_{\text{cond}} \ge 1.25\,I_{FLC}, \quad I_{\text{feeder}} \ge 1.25\,I_{FLC,\max} + \sum I_{FLC,\text{others}}, \quad I_{\text{breaker (inverse time)}} \le 2.50\,I_{FLC}$$`,
+  calc: '1.25 × FLC (conductor); 2.5 × FLC (max breaker)',
+  note: 'Use PEC table FLC values, not nameplate current, for conductors and OCPD sizing. Overload relays use nameplate FLA.',
+  practiceQ: 'A 3-phase motor has table FLC = 28 A. Find minimum conductor ampacity and maximum inverse-time breaker.',
+  howToUse: '1) Conductor ≥ 1.25 × 28 = 35 A.\n2) Breaker ≤ 2.5 × 28 = 70 A.' },
+
       // --- ESAS & PEC FORMULAS (20) ---
       { type: 'FORMULA', cat: 'ESAS', title: 'PEC Voltage Drop (1-Phase & 3-Phase)', formula: '$$\\text{VD}_{1\\phi} = \\frac{2 K I L}{\\text{CM}}, \\quad \\text{VD}_{3\\phi} = \\frac{\\sqrt{3} K I L}{\\text{CM}}$$', calc: 'Copper K ≈ 12.9 Ω·CM/ft; Aluminum K ≈ 21.2 Ω·CM/ft; L = one-way ft', note: 'PEC recommends ≤ 3% voltage drop on branch circuits and ≤ 5% total (feeder + branch).' },
       { type: 'FORMULA', cat: 'ESAS', title: 'PEC Continuous Load & Motor Conductor Sizing', formula: '$$I_{\\text{OCPD}} \\ge 1.25 I_{\\text{cont}} + I_{\\text{non-cont}}, \\quad I_{\\text{cond,motor}} \\ge 1.25 I_{\\text{FLC}}$$', calc: 'Multiply continuous load and motor FLC by 1.25', note: 'Continuous load operates for 3 hours or more. Always use PEC table FLC for motor sizing.' },
@@ -4361,6 +4425,28 @@
       { type: 'FORMULA', cat: 'ESAS', title: 'Decibels (Power & Voltage Ratios) & Nyquist Rate', formula: '$$G_{\\text{dB}} = 10\\log_{10}\\left(\\frac{P_2}{P_1}\\right) = 20\\log_{10}\\left(\\frac{V_2}{V_1}\\right), \\quad f_s \\ge 2 f_{\\max}$$', calc: '+3 dB ≈ 2× power; +6 dB ≈ 2× voltage; +20 dB = 10× voltage', note: 'Shannon-Hartley channel capacity C = B log₂(1 + SNR).' },
       { type: 'FORMULA', cat: 'ESAS', title: 'pH, Molarity & Ideal Gas Stoichiometry', formula: '$$\\text{pH} = -\\log_{10}[\\text{H}^+], \\quad \\text{pH} + \\text{pOH} = 14, \\quad M = \\frac{\\text{moles of solute}}{\\text{Liters of solution}}$$', calc: 'At STP (0 °C, 1 atm), 1 mole of ideal gas occupies 22.414 L', note: 'Dilution formula: M₁ V₁ = M₂ V₂.' },
       { type: 'FORMULA', cat: 'ESAS', title: 'Boolean Algebra & De Morgan’s Theorems', formula: '$$\\overline{A \\cdot B} = \\bar{A} + \\bar{B}, \\quad \\overline{A + B} = \\bar{A} \\cdot \\bar{B}, \\quad A + \\bar{A}B = A + B$$', calc: 'NAND and NOR are universal gates capable of implementing any logic function', note: 'Break the bar and change the operator (AND ↔ OR).' },
+
+      // --- NEW ESAS FORMULAS (3) ---
+{ type: 'FORMULA', cat: 'ESAS', title: 'Rotational Dynamics & Centripetal Force',
+  formula: String.raw`$$F_c = \frac{mv^2}{r} = m\omega^2 r, \quad \tau = I\alpha, \quad KE_{\text{rot}} = \frac{1}{2}I\omega^2, \quad \omega = \frac{2\pi N}{60}$$`,
+  calc: 'm × v² ÷ r',
+  note: '1 revolution = 2π rad. Moment of inertia of solid disk = ½mr²; of a point mass = mr².',
+  practiceQ: 'A 2 kg mass moves at 4 m/s on a 0.5 m string. Find the centripetal force.',
+  howToUse: '1) F = 2 × 4² ÷ 0.5.\n2) F = 64 N.' },
+
+{ type: 'FORMULA', cat: 'ESAS', title: 'Hydraulic Turbine & Pump Power',
+  formula: String.raw`$$P_{\text{water}} = \gamma Q H = \rho g Q H, \quad P_{\text{elec}} = P_{\text{water}}\,\eta_{\text{total}}$$`,
+  calc: '9.81 × Q × H × η (kW, with Q in m³/s and H in m)',
+  note: 'For a pump, input power = γQH ÷ η. For water, γ = 9.81 kN/m³; 1 hp = 746 W.',
+  practiceQ: 'Q = 2 m³/s, H = 50 m, overall efficiency 85%. Find the electrical output of the turbine.',
+  howToUse: '1) P = 9.81 × 2 × 50 × 0.85.\n2) P ≈ 833.85 kW.' },
+
+{ type: 'FORMULA', cat: 'ESAS', title: 'Capitalized Cost & Perpetuity',
+  formula: String.raw`$$P = \frac{A}{i}, \quad CC = FC + \frac{OM}{i} + \frac{FC - SV}{(1+i)^n - 1}$$`,
+  calc: 'A ÷ i for perpetuity',
+  note: 'Used for dams, bridges, and other infinite-life infrastructure. The last term is the cost of renewing the asset every n years.',
+  practiceQ: 'How much must be invested at 5% to fund a ₱50,000 yearly scholarship forever?',
+  howToUse: '1) P = A ÷ i.\n2) P = 50,000 ÷ 0.05 = ₱1,000,000.' },
 
       // --- MATH FORMULAS (25) ---
       { type: 'FORMULA', cat: 'MATH', title: 'Quadratic Formula & Discriminant Rules', formula: '$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\quad x_1 + x_2 = -\\frac{b}{a}, \\quad x_1 x_2 = \\frac{c}{a}$$', calc: 'Casio fx-991EX: MENU → A (Equation/Func) → 2 (Polynomial) → Degree 2', note: 'b² - 4ac > 0: 2 real roots; = 0: 1 repeated real root; < 0: complex conjugate roots.' },
@@ -4585,4 +4671,4 @@
     })();
   </script>
 </body>
-</html> 
+</html>
