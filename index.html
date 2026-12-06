@@ -1488,19 +1488,31 @@
       const todayKey = getLocalDateKey();
       const cloudDiff = normalizeDifficulty(cloudProfile.dailyDifficulty);
       const localDiff = normalizeDifficulty(localProfile.dailyDifficulty);
-      const sameDayAndDiff = cloudProfile.dailyDate === todayKey && localProfile.dailyDate === todayKey && cloudDiff === localDiff;
+      const sameDay = cloudProfile.dailyDate === todayKey && localProfile.dailyDate === todayKey;
+      const sameDayAndDiff = sameDay && cloudDiff === localDiff;
 
-      let mergedReviewedIds = cloudProfile.dailyReviewedIds || [];
-      let mergedAnswers = cloudProfile.dailyAnswers || {};
+      let mergedReviewedIds = sameDay
+        ? Array.from(new Set([...(cloudProfile.dailyReviewedIds || []), ...(localProfile.dailyReviewedIds || [])]))
+        : (localProfile.dailyDate === todayKey ? (localProfile.dailyReviewedIds || []) : (cloudProfile.dailyReviewedIds || []));
+
+      let mergedAnswers = sameDay
+        ? { ...(cloudProfile.dailyAnswers || {}), ...(localProfile.dailyAnswers || {}) }
+        : (localProfile.dailyDate === todayKey ? (localProfile.dailyAnswers || {}) : (cloudProfile.dailyAnswers || {}));
+
       let mergedItems = cloudProfile.dailyItems || [];
-
-      if (sameDayAndDiff) {
-        mergedReviewedIds = Array.from(new Set([...(cloudProfile.dailyReviewedIds || []), ...(localProfile.dailyReviewedIds || [])]));
-        mergedAnswers = { ...(cloudProfile.dailyAnswers || {}), ...(localProfile.dailyAnswers || {}) };
-        if (!mergedItems.length && (localProfile.dailyItems || []).length) {
-          mergedItems = localProfile.dailyItems;
-        }
+      if (sameDayAndDiff && !mergedItems.length && (localProfile.dailyItems || []).length) {
+        mergedItems = localProfile.dailyItems;
       }
+
+      const activeDailyItems = sameDayAndDiff
+        ? mergedItems
+        : (localProfile.dailyDate === todayKey && (localProfile.dailyItems || []).length
+            ? localProfile.dailyItems
+            : cloudProfile.dailyItems);
+
+      const activeQuestionIds = Array.isArray(activeDailyItems) && activeDailyItems.length
+        ? activeDailyItems.map(i => i.id)
+        : (localProfile.dailyDate === todayKey ? localProfile.dailyQuestionIds : cloudProfile.dailyQuestionIds);
 
       const mergedStats = {
         MATH: {
@@ -1542,8 +1554,8 @@
         customVaultItems: Array.from(vaultMap.values()),
         dailyDate: localProfile.dailyDate === todayKey ? localProfile.dailyDate : cloudProfile.dailyDate,
         dailyDifficulty: localProfile.dailyDate === todayKey ? localDiff : cloudDiff,
-        dailyItems: sameDayAndDiff ? mergedItems : (localProfile.dailyDate === todayKey && (localProfile.dailyItems || []).length ? localProfile.dailyItems : cloudProfile.dailyItems),
-        dailyQuestionIds: sameDayAndDiff ? mergedReviewedIds : (localProfile.dailyDate === todayKey ? localProfile.dailyQuestionIds : cloudProfile.dailyQuestionIds),
+        dailyItems: activeDailyItems,
+        dailyQuestionIds: activeQuestionIds,
         dailyReviewedIds: mergedReviewedIds,
         dailyAnswers: mergedAnswers
       };
@@ -1914,7 +1926,11 @@
       const activeUser = getActiveUser();
       if (!activeUser) return;
 
-      if (isDailyQuizLocked(activeUser) || (activeUser.dailyReviewedIds || []).includes(itemId)) {
+      if (
+        isDailyQuizLocked(activeUser) ||
+        (activeUser.dailyReviewedIds || []).includes(itemId) ||
+        Boolean(activeUser.dailyAnswers?.[itemId])
+      ) {
         showToast('This question is already locked for today.');
         return;
       }
@@ -2112,7 +2128,7 @@
         const badgeColor = item.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
                            item.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
                            'text-amber-400 bg-amber-400/15';
-        const isDone = reviewedSet.has(item.id) || quizLocked;
+        const isDone = reviewedSet.has(item.id) || Boolean(savedAnswers[item.id]) || quizLocked;
         const isConceptual = !isApplicableField(item.formula) && !isApplicableField(item.calculator);
         const options = buildChoicesForItem(item, distractorPool);
         const savedPick = savedAnswers[item.id];
