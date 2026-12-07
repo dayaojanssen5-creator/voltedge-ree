@@ -196,16 +196,19 @@ ${PRC_CONVENTIONS_RULES}`;
     }
 
     const models = [
-      process.env.GEMINI_MODEL || 'gemini-2.5-flash',
-      'gemini-2.5-flash-lite'
-    ];
+  process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+  'gemini-3.5-flash-lite'
+];
 
-    let response;
-    let lastErrorText = '';
+let response;
+let lastErrorText = '';
 
-    for (const model of models) {
-      const endpoint = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){model}:generateContent`;
-      response = await fetch(endpoint, {
+for (const rawModel of models) {
+  const model = String(rawModel || '').trim().replace(/^models\//i, '');
+  if (!model) continue;
+
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
