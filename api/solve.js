@@ -63,12 +63,16 @@ function parseJsonLoose(rawText = '') {
 
 const PRC_CONVENTIONS_RULES = `
 PRC / Philippine REE Review-Center Conventions (Follow strictly unless the problem explicitly specifies otherwise):
-1. Wind Turbine Developed Power: Use the empirical PRC review formula P_dev = 2.46e-3 * D^2 * v^3 (in watts, with diameter D in feet and wind speed v in mph). When a wind-speed range (e.g., v1 to v2) is given, compute power at each speed and take the average unless otherwise specified.
-2. Demand & Load Factor: Know the difference between maximum/peak demand (P_max) and average demand (P_avg). Load Factor LF = P_avg / P_max, so P_avg = LF * P_max. When both Diversity Factor (DF) and Load Factor (LF) are given, compute P_max first and ALSO compute P_avg = LF * P_max in the steps so both values are clearly visible, noting whether the question/choices ask for demand/P_max or average demand/P_avg.
-3. Power Plant & Single-Unit Ratings: Follow standard Philippine power engineering / PRC review conventions and single-unit MW tiers/classifications.
-4. PEC & RA 7920: Apply Philippine Electrical Code (PEC Part 1 / Part 2) and RA 7920 rules/limits accurately.
-5. Board Exam Trap Checks: Explicitly flag common traps in "keypoints" (e.g., DF vs. LF, P_max vs. P_avg, line vs. phase voltage, radius vs. diameter, hp to kW using 0.746 kW/hp, or unit conversions).
-6. Clean Text & Math Formatting:
+1. Careful Analysis & Formula Source Labeling: Analyze every given value, unit, and exact question asked before computing. Explicitly identify what each formula does and state whether it comes from a standard textbook/fundamental relation or a PRC / REE review-center convention so learners understand why it is used.
+2. Wind Turbine Developed Power (PRC Review Convention): Use the empirical PRC review formula P_dev = 2.46e-3 * D^2 * v^3 (in watts, with diameter D in feet and wind speed v in mph), noting it as a PRC review-center empirical formula. When a wind-speed range (e.g., v1 to v2) is given, compute power at each speed and take the average unless otherwise specified.
+3. Demand, Load Factor, Capacity Factor & Use Factor:
+   - Distinguish Maximum Demand (P_max), Average Demand (P_avg = LF * P_max), and Energy (E = P_avg * t).
+   - When both Diversity Factor (DF) and Load Factor (LF) are given, compute P_max first and ALSO compute P_avg = LF * P_max in the steps so both values are clearly visible, noting whether the question/choices ask for demand/P_max or average demand/P_avg.
+   - When Plant Capacity Factor (PCF) and Plant Use Factor (PUF) are given alongside LF and P_max for energy/hours, note the PRC review-center relation t = (PCF / PUF) * 8760 (and E = P_avg * t) alongside the standard 8760-hour reference so there is zero confusion.
+4. Power Plant & Single-Unit Ratings: Follow standard Philippine power engineering / PRC review conventions and single-unit MW tiers/classifications, noting when a convention comes from review materials.
+5. PEC & RA 7920: Apply Philippine Electrical Code (PEC Part 1 / Part 2) and RA 7920 rules/limits accurately.
+6. Board Exam Trap Checks & Accuracy: Keep full unrounded intermediate values during calculations, round only at the final step, and explicitly flag common traps in "keypoints" (e.g., DF vs. LF, P_max vs. P_avg, PCF/PUF operating hours vs. 8760 hrs, line vs. phase voltage, radius vs. diameter, hp to kW using 0.746 kW/hp, or unit conversions).
+7. Clean Text & Math Formatting:
   - Never put line breaks inside parentheses or right around a single variable/symbol (write "(D)" or "(kW)", never "(\\nD\\n)").
   - In "calculator" and "keypoints", write plain text with standard math symbols (×, ÷, =, ±, √, °C) instead of raw LaTeX commands like \\times, \\text{...}, or $$.
   - In "formula", wrap each equation cleanly in $$...$$ separated by \\n, or use "N/A" if purely conceptual/theoretical.
@@ -116,6 +120,8 @@ function applyTrickyReeGuardrails(problem = {}) {
 
   const hasDF = /\b(diversity\s*factor|df)\b/i.test(qText);
   const hasLF = /\b(load\s*factor|lf)\b/i.test(qText);
+  const hasPCF = /\b(plant\s*capacity\s*factor|capacity\s*factor|pcf)\b/i.test(qText);
+  const hasPUF = /\b(plant\s*use\s*factor|use\s*factor|puf)\b/i.test(qText);
 
   if (hasDF && hasLF) {
     if (!/p_?avg/i.test(stepsText)) {
@@ -132,6 +138,15 @@ function applyTrickyReeGuardrails(problem = {}) {
     if (!answerText.toLowerCase().includes('p_avg') && /\b21\.(3|4)\s*kw\b/i.test(stepsText)) {
       problem.answer = `${answerText} (P_avg ≈ 21.4 kW with LF)`;
     }
+  }
+
+  if (hasPCF && hasPUF && !/pcf\s*\/\s*puf|puf/i.test(stepsText)) {
+    problem.steps = `${stepsText}\nPRC Review Note: When both Capacity Factor (PCF) and Use Factor (PUF) are given, operating hours can also be found via t = (PCF / PUF) × 8760, giving E = P_avg × t.`.trim();
+
+    problem.keypoints = [
+      problem.keypoints && problem.keypoints !== 'N/A' ? problem.keypoints : '',
+      'Trap check: Both Capacity Factor and Use Factor are given—check whether the solution uses 8760 hours or operating hours t = (PCF / PUF) × 8760.'
+    ].filter(Boolean).join('\n');
   }
 
   return problem;
