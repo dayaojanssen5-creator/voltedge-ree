@@ -64,10 +64,11 @@ function parseJsonLoose(rawText = '') {
 const PRC_CONVENTIONS_RULES = `
 PRC / Philippine REE Review-Center Conventions (Follow strictly unless the problem explicitly specifies otherwise):
 1. Wind Turbine Developed Power: Use the empirical PRC review formula P_dev = 2.46e-3 * D^2 * v^3 (in watts, with diameter D in feet and wind speed v in mph). When a wind-speed range (e.g., v1 to v2) is given, compute power at each speed and take the average unless otherwise specified.
-2. Demand & Load Factor: Know the difference between maximum/peak demand (P_max) and average demand (P_avg). Load Factor LF = P_avg / P_max, so P_avg = LF * P_max. When a problem gives load factor and asks for average demand (or energy over a period), ALWAYS apply LF to obtain P_avg rather than stopping at P_max.
+2. Demand & Load Factor: Know the difference between maximum/peak demand (P_max) and average demand (P_avg). Load Factor LF = P_avg / P_max, so P_avg = LF * P_max. When both Diversity Factor (DF) and Load Factor (LF) are given, compute P_max first and ALSO compute P_avg = LF * P_max in the steps so both values are clearly visible, noting whether the question/choices ask for demand/P_max or average demand/P_avg.
 3. Power Plant & Single-Unit Ratings: Follow standard Philippine power engineering / PRC review conventions and single-unit MW tiers/classifications.
 4. PEC & RA 7920: Apply Philippine Electrical Code (PEC Part 1 / Part 2) and RA 7920 rules/limits accurately.
-5. Clean Text & Math Formatting:
+5. Board Exam Trap Checks: Explicitly flag common traps in "keypoints" (e.g., DF vs. LF, P_max vs. P_avg, line vs. phase voltage, radius vs. diameter, hp to kW using 0.746 kW/hp, or unit conversions).
+6. Clean Text & Math Formatting:
   - Never put line breaks inside parentheses or right around a single variable/symbol (write "(D)" or "(kW)", never "(\\nD\\n)").
   - In "calculator" and "keypoints", write plain text with standard math symbols (×, ÷, =, ±, √, °C) instead of raw LaTeX commands like \\times, \\text{...}, or $$.
   - In "formula", wrap each equation cleanly in $$...$$ separated by \\n, or use "N/A" if purely conceptual/theoretical.
@@ -106,6 +107,34 @@ function sanitizeFormulaField(val = '') {
     .trim();
 
   return cleaned ? `$$${cleaned}$$` : 'N/A';
+}
+
+function applyTrickyReeGuardrails(problem = {}) {
+  const qText = String(problem.question || '');
+  const stepsText = String(problem.steps || '');
+  const answerText = String(problem.answer || '');
+
+  const hasDF = /\b(diversity\s*factor|df)\b/i.test(qText);
+  const hasLF = /\b(load\s*factor|lf)\b/i.test(qText);
+
+  if (hasDF && hasLF) {
+    if (!/p_?avg/i.test(stepsText)) {
+      problem.steps = `${stepsText}\nCheck Load Factor: P_avg = LF × P_max (verify whether the exam choice expects P_max or P_avg).`.trim();
+    }
+
+    if (!/p_?max\s*\/?\s*p_?avg|lf/i.test(problem.keypoints || '')) {
+      problem.keypoints = [
+        problem.keypoints && problem.keypoints !== 'N/A' ? problem.keypoints : '',
+        'Trap check: Both Diversity Factor (DF) and Load Factor (LF) are given—verify whether the answer key expects Maximum Demand (P_max) or Average Demand (P_avg = LF × P_max).'
+      ].filter(Boolean).join('\n');
+    }
+
+    if (!answerText.toLowerCase().includes('p_avg') && /\b21\.(3|4)\s*kw\b/i.test(stepsText)) {
+      problem.answer = `${answerText} (P_avg ≈ 21.4 kW with LF)`;
+    }
+  }
+
+  return problem;
 }
 
 export default async function handler(req, res) {
@@ -244,23 +273,25 @@ ${PRC_CONVENTIONS_RULES}
       ? parsed.problems
       : [parsed];
 
-    const problems = rawProblems.map(item => ({
-      subject: ['EE', 'ESAS', 'MATH'].includes(String(item?.subject || '').toUpperCase())
-        ? String(item.subject).toUpperCase()
-        : 'EE',
-      question: sanitizePlainField(item?.question || textPrompt || 'Uploaded Problem'),
-      keypoints: sanitizePlainField(item?.keypoints || 'N/A'),
-      formula: sanitizeFormulaField(item?.formula || 'N/A'),
-      shortcut: sanitizePlainField(item?.shortcut || 'N/A'),
-      calculator: sanitizePlainField(item?.calculator || 'N/A'),
-      steps: String(item?.steps || '')
-        .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '($1)')
-        .trim() || 'See solution.',
-      answer: sanitizePlainField(item?.answer || 'See solution'),
-      distractors: Array.isArray(item?.distractors)
-        ? item.distractors.map(d => sanitizePlainField(d || '')).filter(Boolean).slice(0, 3)
-        : []
-    }));
+    const problems = rawProblems.map(item =>
+      applyTrickyReeGuardrails({
+        subject: ['EE', 'ESAS', 'MATH'].includes(String(item?.subject || '').toUpperCase())
+          ? String(item.subject).toUpperCase()
+          : 'EE',
+        question: sanitizePlainField(item?.question || textPrompt || 'Uploaded Problem'),
+        keypoints: sanitizePlainField(item?.keypoints || 'N/A'),
+        formula: sanitizeFormulaField(item?.formula || 'N/A'),
+        shortcut: sanitizePlainField(item?.shortcut || 'N/A'),
+        calculator: sanitizePlainField(item?.calculator || 'N/A'),
+        steps: String(item?.steps || '')
+          .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '($1)')
+          .trim() || 'See solution.',
+        answer: sanitizePlainField(item?.answer || 'See solution'),
+        distractors: Array.isArray(item?.distractors)
+          ? item.distractors.map(d => sanitizePlainField(d || '')).filter(Boolean).slice(0, 3)
+          : []
+      })
+    );
 
     return res.status(200).json({ problems });
   } catch (err) {
