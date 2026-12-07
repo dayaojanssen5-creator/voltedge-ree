@@ -68,10 +68,10 @@ PRC / Philippine REE Review-Center Conventions (Follow strictly unless the probl
 3. Power Plant & Single-Unit Ratings: Follow standard Philippine power engineering / PRC review conventions and single-unit MW tiers/classifications.
 4. PEC & RA 7920: Apply Philippine Electrical Code (PEC Part 1 / Part 2) and RA 7920 rules/limits accurately.
 5. Clean Text & Math Formatting:
-   - Never put line breaks inside parentheses or right around a single variable/symbol (write "(D)" or "(kW)", never "(\\nD\\n)").
-   - In "calculator" and "keypoints", write plain text with standard math symbols (×, ÷, =, ±, √, °C) instead of raw LaTeX commands like \\times, \\text{...}, or $$.
-   - In "formula", wrap each equation cleanly in $$...$$ separated by \\n, or use "" if purely conceptual/theoretical.
-   - Properly escape backslashes in JSON strings (use \\\\ for LaTeX backslashes) and use \\n for newlines.
+  - Never put line breaks inside parentheses or right around a single variable/symbol (write "(D)" or "(kW)", never "(\\nD\\n)").
+  - In "calculator" and "keypoints", write plain text with standard math symbols (×, ÷, =, ±, √, °C) instead of raw LaTeX commands like \\times, \\text{...}, or $$.
+  - In "formula", wrap each equation cleanly in $$...$$ separated by \\n, or use "" if purely conceptual/theoretical.
+  - Properly escape backslashes in JSON strings (use \\\\ for LaTeX backslashes) and use \\n for newlines.
 `.trim();
 
 function sanitizePlainField(val = '') {
@@ -196,15 +196,15 @@ ${PRC_CONVENTIONS_RULES}`;
     }
 
     const models = [
-      process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
-      'gemini-3.1-flash-lite'
+      process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+      'gemini-2.5-flash-lite'
     ];
 
     let response;
     let lastErrorText = '';
 
     for (const model of models) {
-      const endpoint = '[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)' + model + ':generateContent';
+      const endpoint = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){model}:generateContent`;
       response = await fetch(endpoint, {
         method: 'POST',
         headers: {
