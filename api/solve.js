@@ -165,10 +165,17 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: 'GEMINI_API_KEY is not configured on the server.' });
     }
 
-    const models = [
+    const rawCandidates = [
       process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
-      'gemini-3.5-flash-lite'
+      'gemini-3.5-flash-lite',
+      'gemini-2.5-flash'
     ];
+
+    const models = [...new Set(
+      rawCandidates
+        .map(m => String(m || '').trim().replace(/^models\//i, ''))
+        .filter(Boolean)
+    )];
 
     if (!imageBase64 && (!textPrompt || !String(textPrompt).trim())) {
       return res.status(400).json({ error: 'Provide an image or text prompt to solve.' });
@@ -224,29 +231,33 @@ ${PRC_CONVENTIONS_RULES}
     let response;
     let lastErrorText = '';
 
-    for (const rawModel of models) {
-      const model = String(rawModel || '').trim().replace(/^models\//i, '');
-      if (!model) continue;
-
+    for (const model of models) {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
-      response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey
-        },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts }],
-          generationConfig: {
-            temperature: 0,
-            responseMimeType: 'application/json'
-          }
-        })
-      });
+      for (let attempt = 0; attempt < 2; attempt++) {
+        response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts }],
+            generationConfig: {
+              temperature: 0,
+              responseMimeType: 'application/json'
+            }
+          })
+        });
 
-      if (response.ok) break;
-      lastErrorText = await response.text();
+        if (response.ok) break;
+        lastErrorText = await response.text();
+
+        if (![503, 429].includes(response.status) || attempt === 1) break;
+        await new Promise(r => setTimeout(r, 900));
+      }
+
+      if (response && response.ok) break;
     }
 
     if (!response || !response.ok) {
