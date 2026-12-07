@@ -3610,7 +3610,7 @@ function cleanTheoryTextNode(text = "") {
       }
     }
 
-    async function renderAutoResultCards(problems) {
+async function renderAutoResultCards(problems) {
       currentBatchSavedIds = new Set();
       lastSolvedDrafts = problems.map((item, idx) => ({
         id: `w_${Date.now()}_${idx}`,
@@ -3621,10 +3621,6 @@ function cleanTheoryTextNode(text = "") {
         shortcut: isApplicableField(item.shortcut) ? item.shortcut : '',
         formulaQuestion: item.formula_question || '',
         formulaHowToUse: item.formula_how_to_use || '',
-        prcQuestion: item.prc_possible_question || '',
-        prcChoices: Array.isArray(item.prc_choices) ? item.prc_choices : [],
-        prcAnswer: item.prc_answer || '',
-        prcRationale: item.prc_rationale || '',
         calculator: isApplicableField(item.calculator) ? item.calculator : '',
         steps: item.steps || '',
         answer: item.answer || '',
@@ -3650,13 +3646,14 @@ function cleanTheoryTextNode(text = "") {
         let sectionNum = 1;
         const sectionsHtml = [];
 
-        sectionsHtml.push(`
-          <div class="bg-[#0A192F] border border-sky-400/30 rounded-xl p-3 space-y-2">
-            <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-sky-400">${sectionNum++}. Theoretical &amp; PRC Board Exam Concept</div>
-            <div class="text-xs text-slate-200 leading-relaxed">${formatSolutionText(draft.keypoints)}</div>
-            ${buildPrcTheoryBoxHtml(draft, `scan-${idx}`)}
-          </div>
-        `);
+        if (isApplicableField(draft.keypoints)) {
+          sectionsHtml.push(`
+            <div class="bg-[#0A192F] border border-sky-400/30 rounded-xl p-3 space-y-2">
+              <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-sky-400">${sectionNum++}. Keypoints &amp; Core Concept</div>
+              <div class="text-xs text-slate-200 leading-relaxed">${formatSolutionText(draft.keypoints)}</div>
+            </div>
+          `);
+        }
 
         if (draft.formula) {
           sectionsHtml.push(`
@@ -3708,6 +3705,19 @@ function cleanTheoryTextNode(text = "") {
 
           ${sectionsHtml.join('')}
 
+          <button type="button" onclick="switchTab('guide'); setGuideSubView('solutions');"
+            class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-heading font-extrabold text-xs uppercase transition">
+            ${autoSavedCount > 0 ? 'Saved as Unverified • View in Worked Guides →' : 'Duplicate Not Saved • View Guides →'}
+          </button>
+        `;
+        container.appendChild(card);
+      });
+
+      const wrapper = document.getElementById('auto-result-wrapper');
+      wrapper.classList.remove('hidden');
+      typesetMath(wrapper);
+      return autoSavedCount;
+    }
           <button type="button" onclick="switchTab('guide'); setGuideSubView('solutions');"
             class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-heading font-extrabold text-xs uppercase transition">
             ${autoSavedCount > 0 ? 'Saved as Unverified • View in Worked Guides →' : 'Duplicate Not Saved • View Guides →'}
