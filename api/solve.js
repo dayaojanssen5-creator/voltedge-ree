@@ -80,7 +80,7 @@ PRC / Philippine REE Review-Center Conventions (Follow strictly unless the probl
    - In "formula", wrap each equation cleanly in $$...$$ separated by \\n, or use "N/A" if purely conceptual/theoretical.
 `.trim();
 
-async function fetchLearnedConventions() {
+async function fetchLearnedConventions(queryText = '') {
   const supabaseUrl = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
   const supabaseKey = (
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
@@ -92,7 +92,7 @@ async function fetchLearnedConventions() {
   if (!supabaseUrl || !supabaseKey) return '';
 
   try {
-    const url = `${supabaseUrl}/rest/v1/learned_conventions?verified=eq.true&select=topic,rule_text,example_question,example_answer&order=created_at.desc&limit=30`;
+    const url = `${supabaseUrl}/rest/v1/learned_conventions?verified=eq.true&select=topic,keywords,rule_text,example_question,example_answer&order=created_at.desc&limit=40`;
     const res = await fetch(url, {
       headers: {
         apikey: supabaseKey,
@@ -104,8 +104,21 @@ async function fetchLearnedConventions() {
     const rows = await res.json();
     if (!Array.isArray(rows) || !rows.length) return '';
 
-    return rows
-      .map((row, idx) => {
+    const qLower = String(queryText || '').toLowerCase();
+
+    const scored = rows.map((row, idx) => {
+      const kws = Array.isArray(row.keywords) ? row.keywords.map(k => String(k).toLowerCase()) : [];
+      const hits = qLower
+        ? kws.filter(kw => kw && qLower.includes(kw)).length
+        : 0;
+      return { row, idx, hits };
+    });
+
+    scored.sort((a, b) => (b.hits - a.hits) || (a.idx - b.idx));
+
+    return scored
+      .slice(0, 20)
+      .map(({ row }, idx) => {
         const example = row.example_question && row.example_answer
           ? ` | Verified Example: "${row.example_question}" -> "${row.example_answer}"`
           : '';
@@ -169,7 +182,7 @@ function attachChoiceLetterIfMissing(problem = {}) {
   const ans = String(problem.answer || '').trim();
   if (!qText || !ans || /^[A-D]\.\s*/i.test(ans)) return problem;
 
-  const choiceRegex = /(?:^|\n|\s)([A-D])[.)]\s*([^\n]+?)(?=\s+[B-D][.)]\s|\n|$)/g;
+  const choiceRegex = /(?:^|\n|\s{2,})([A-D])[.)]\s*([^\n]+?)(?=(?:\s{2,}|\n)[B-D][.)]\s|\n|$)/g;
   const choices = [];
   let match;
   while ((match = choiceRegex.exec(qText)) !== null) {
@@ -270,7 +283,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Provide an image or text prompt to solve.' });
     }
 
-    const learnedRules = await fetchLearnedConventions();
+    const learnedRules = await fetchLearnedConventions(textPrompt || '');
     const learnedSection = learnedRules
       ? `\n\nLearned PRC / Review-Center Conventions From Verified History (Apply strictly when relevant):\n${learnedRules}`
       : '';
