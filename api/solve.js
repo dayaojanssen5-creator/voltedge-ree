@@ -1,7 +1,7 @@
 function extractJsonObject(raw = '') {
   const withoutFences = String(raw)
     .replace(/^[\s\S]*?```(?:json)?\s*/i, '')
-    .replace(/\s*```[\s\S]*\$/i, '')
+    .replace(/\s*```[\s\S]*$/i, '')
     .trim();
 
   const firstBrace = withoutFences.indexOf('{');
@@ -70,23 +70,42 @@ PRC / Philippine REE Review-Center Conventions (Follow strictly unless the probl
 5. Clean Text & Math Formatting:
   - Never put line breaks inside parentheses or right around a single variable/symbol (write "(D)" or "(kW)", never "(\\nD\\n)").
   - In "calculator" and "keypoints", write plain text with standard math symbols (×, ÷, =, ±, √, °C) instead of raw LaTeX commands like \\times, \\text{...}, or $$.
-  - In "formula", wrap each equation cleanly in $$...$$ separated by \\n, or use "" if purely conceptual/theoretical.
-  - Properly escape backslashes in JSON strings (use \\\\ for LaTeX backslashes) and use \\n for newlines.
+  - In "formula", wrap each equation cleanly in $$...$$ separated by \\n, or use "N/A" if purely conceptual/theoretical.
 `.trim();
 
 function sanitizePlainField(val = '') {
-  return String(val || '')
+  const cleaned = String(val || '')
     .replace(/\$\$/g, '')
-    .replace(/\\text\{([^{}]*)\}/g, '\$1')
-    .replace(/\\mathrm\{([^{}]*)\}/g, '$1') .replace(/\\times/g, '×') .replace(/\\div/g, '÷') .replace(/\\cdot/g, '·') .replace(/\\pm/g, '±') .replace(/\\approx/g, '≈') .replace(/\\le/g, '≤') .replace(/\\ge/g, '≥') .replace(/\\neq/g, '≠') .replace(/\\sqrt\{([^{}]*)\}/g, '√($1)')
-    .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '(\$1)')
+    .replace(/\\text\{([^{}]*)\}/g, '$1')
+    .replace(/\\mathrm\{([^{}]*)\}/g, '$1')
+    .replace(/\\times/g, '×')
+    .replace(/\\div/g, '÷')
+    .replace(/\\cdot/g, '·')
+    .replace(/\\pm/g, '±')
+    .replace(/\\approx/g, '≈')
+    .replace(/\\le/g, '≤')
+    .replace(/\\ge/g, '≥')
+    .replace(/\\neq/g, '≠')
+    .replace(/\\sqrt\{([^{}]*)\}/g, '√($1)')
+    .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '($1)')
     .trim();
+
+  return cleaned || 'N/A';
 }
 
 function sanitizeFormulaField(val = '') {
-  const cleaned = String(val || '')
-    .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '($1)') .trim(); if (!cleaned) return ''; if (cleaned.includes('$\$')) return cleaned;
-  return `$$${cleaned}$$`;
+  let cleaned = String(val || '')
+    .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '($1)')
+    .trim();
+
+  if (!cleaned || /^(n\/a|none|not applicable)$/i.test(cleaned)) return 'N/A';
+
+  cleaned = cleaned
+    .replace(/^\$\$\s*|\s*\$\$$/g, '')
+    .replace(/^\\\[\s*|\s*\\\]$/g, '')
+    .trim();
+
+  return cleaned ? `$$${cleaned}$$` : 'N/A';
 }
 
 export default async function handler(req, res) {
@@ -94,121 +113,80 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return res.status(500).json({ error: 'Server missing GEMINI_API_KEY environment variable.' });
-  }
-
   try {
-    const body = typeof req.body === 'string'
-      ? JSON.parse(req.body || '{}')
-      : (req.body || {});
+    const { imageBase64, mimeType, textPrompt, verifyAccuracy } = req.body || {};
+    const apiKey = (process.env.GEMINI_API_KEY || '').trim();
 
-    const {
-      mode,
-      difficulty,
-      includeConceptual,
-      excludeQuestions,
-      imageBase64,
-      mimeType,
-      textPrompt
-    } = body;
-
-    const isDailyMode = mode === 'generate_daily';
-
-    if (!isDailyMode && !imageBase64 && !textPrompt) {
-      return res.status(400).json({ error: 'Please provide an image or problem text.' });
+    if (!apiKey) {
+      return res.status(500).json({ error: 'GEMINI_API_KEY is not configured on the server.' });
     }
 
-    const parts = [];
+    const models = [
+      process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+      'gemini-3.5-flash-lite'
+    ];
 
-    if (isDailyMode) {
-      const level = ['EASY', 'MEDIUM', 'HARD'].includes(String(difficulty || '').toUpperCase())
-        ? String(difficulty).toUpperCase()
-        : 'MEDIUM';
-      const excluded = Array.isArray(excludeQuestions)
-        ? excludeQuestions.slice(0, 15).join(' | ')
-        : '';
-
-      const dailyPrompt = `You are an expert Philippine Registered Electrical Engineer (REE) board exam mentor.
-Generate exactly 10 PRC-style REE board exam multiple-choice practice questions at ${level} difficulty.
-Mix calculation/solving problems and conceptual/theory/Philippine Electrical Code (PEC) items (${includeConceptual !== false ? 'include conceptual & PEC items' : 'focus on solving'}).
-Subjects must be one of "EE", "ESAS", or "MATH".
-Do NOT repeat or closely paraphrase these questions: ${excluded || 'none'}.
-
-${PRC_CONVENTIONS_RULES}
-
-Return ONLY raw JSON (no markdown fences, no extra commentary) with this exact top-level structure:
-{
-  "questions": [
-    {
-      "subject": "EE",
-      "topic": "[EE Prof • Power Distribution]",
-      "itemType": "FORMULA",
-      "question": "Clear PRC REE board exam question text",
-      "keypoints": "Concise plain-text bullet points separated by \\n explaining key concepts, PEC rules, given values, or traps",
-      "formula": "Governing LaTeX formula wrapped in $$...$$, or empty string \\"\\" if purely conceptual",
-      "formula_reasoning": "Short explanation of why this PRC formula or convention applies",
-      "calculator": "Plain-text calculator steps separated by \\n (Casio fx-991EX / Canon F-789SGA), or empty string \\"\\" if not applicable",
-      "steps": "Numbered steps (1., 2., 3., ...) each on its own line separated by \\n",
-      "answer": "Concise right answer (with units if numerical)",
-      "distractors": ["Plausible wrong option 1", "Plausible wrong option 2", "Plausible wrong option 3"]
+    if (!imageBase64 && (!textPrompt || !String(textPrompt).trim())) {
+      return res.status(400).json({ error: 'Provide an image or text prompt to solve.' });
     }
-  ]
-}`;
-      parts.push({ text: dailyPrompt });
-    } else {
-      const promptInstruction = `You are an expert Philippine Registered Electrical Engineer (REE) board exam mentor helping students easily understand both calculation and conceptual/code (PEC/ESAS/EE) problems.
-Analyze ALL problems present in the given image or text and return ONLY raw JSON (no markdown fences, no extra commentary) with this exact top-level structure:
+
+    const systemInstruction = `
+You are an expert Registered Electrical Engineer (REE) licensure board exam tutor in the Philippines.
+Analyze the uploaded image(s) or text prompt and detect all engineering/math/EE/ESAS questions present.
+Follow these strict consistency rules:
+1. Keep full unrounded intermediate values during calculations and round only at the final answer.
+2. When both Diversity Factor (DF) and Load Factor (LF) are given in demand/load problems, clearly compute and state BOTH Maximum Demand (P_max = P_conn / DF or from I_max = sum(I) / DF) AND Average Demand (P_avg = LF * P_max), and pick the one directly matching what the question asks ("kW demand" or "maximum demand" -> P_max; "average demand" -> P_avg).
+3. Return ONLY valid JSON (no markdown fences) matching this exact structure:
 {
   "problems": [
     {
       "subject": "EE" | "ESAS" | "MATH",
-      "topic": "Syllabus tag such as [EE Prof • Power Distribution] or [ESAS • Thermodynamics]",
-      "itemType": "FORMULA" | "THEORY",
-      "question": "clean, accurate transcription of this single problem statement",
-      "keypoints": "concise plain-text bullet points separated by \\n explaining the core concept, PEC rule, given values, or common board exam traps",
-      "formula": "governing formula(s) in clean LaTeX wrapped in $$...$$ separated by \\n — OR empty string \\"\\" if purely conceptual/theoretical",
-      "formula_reasoning": "brief explanation of why this formula or PRC convention is used",
-      "calculator": "plain-text calculator steps separated by \\n (mode and keystrokes for Casio fx-991EX / Canon F-789SGA) — OR empty string \\"\\" if no calculation is needed",
-      "steps": "numbered steps (1., 2., 3., ...) each on its own separate line explaining either the step-by-step math (with $$...$$) OR the clear conceptual reasoning/PEC rule behind the correct answer",
-      "answer": "clear final answer (with engineering units if numerical, or the exact correct option/term if conceptual)",
-      "distractors": ["wrong choice 1", "wrong choice 2", "wrong choice 3"]
+      "question": "Clear full question text",
+      "keypoints": "Concise key concepts, PEC/RA 7920 rules, or traps (note P_max vs P_avg if applicable)",
+      "formula": "Primary formula(s) in LaTeX or N/A if purely conceptual",
+      "shortcut": "Board exam shortcut formula/trick or N/A",
+      "calculator": "Step-by-step scientific calculator keystrokes (e.g. Casio fx-991EX) or N/A",
+      "steps": "Numbered step-by-step solution or clear theoretical explanation",
+      "answer": "Concise final answer with units",
+      "distractors": ["Plausible wrong option 1", "Plausible wrong option 2", "Plausible wrong option 3"]
     }
   ]
 }
-If there is only 1 problem, return a 1-element "problems" array. If there are multiple problems, return a separate object in "problems" for each one in order.
+${verifyAccuracy ? 'Double-check all arithmetic, unit conversions, complex angles, and board rules before returning.' : ''}
 
-${PRC_CONVENTIONS_RULES}`;
+${PRC_CONVENTIONS_RULES}
+`.trim();
 
-      parts.push({ text: promptInstruction });
-      if (imageBase64) {
-        parts.push({
-          inlineData: {
-            mimeType: mimeType || 'image/jpeg',
-            data: imageBase64
-          }
-        });
-        parts.push({ text: 'Read every problem visible in this photo and provide the complete student study breakdown for each one.' });
-      } else {
-        parts.push({ text: `Solve and explain every problem in the text below:\n${textPrompt}` });
-      }
+    const parts = [{ text: systemInstruction }];
+
+    if (imageBase64) {
+      parts.push({
+        inlineData: {
+          mimeType: mimeType || 'image/jpeg',
+          data: imageBase64
+        }
+      });
+      parts.push({
+        text: 'Extract and solve all questions shown in this image accurately and consistently.'
+      });
     }
 
-    const models = [
-  process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
-  'gemini-3.5-flash-lite'
-];
+    if (textPrompt && String(textPrompt).trim()) {
+      parts.push({
+        text: `Solve the following problem(s) accurately and consistently:\n${String(textPrompt).trim()}`
+      });
+    }
 
-let response;
-let lastErrorText = '';
+    let response;
+    let lastErrorText = '';
 
-for (const rawModel of models) {
-  const model = String(rawModel || '').trim().replace(/^models\//i, '');
-  if (!model) continue;
+    for (const rawModel of models) {
+      const model = String(rawModel || '').trim().replace(/^models\//i, '');
+      if (!model) continue;
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-  response = await fetch(endpoint, {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
+      response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -217,136 +195,75 @@ for (const rawModel of models) {
         body: JSON.stringify({
           contents: [{ role: 'user', parts }],
           generationConfig: {
-            responseMimeType: 'application/json',
-            temperature: isDailyMode ? 0.45 : 0.2
+            temperature: 0,
+            responseMimeType: 'application/json'
           }
         })
       });
 
       if (response.ok) break;
       lastErrorText = await response.text();
-      if (![503, 429, 404].includes(response.status)) break;
-      await new Promise(r => setTimeout(r, 800));
     }
 
     if (!response || !response.ok) {
-      return res.status(response?.status || 503).json({
-        error: `Gemini API error: ${lastErrorText || 'All models temporarily busy. Please try again.'}`
+      return res.status(response?.status || 500).json({
+        error: lastErrorText || `Gemini API error (${response?.status || 500})`
       });
     }
 
-    const data = await response.json();
-    const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+    const geminiData = await response.json();
 
-    if (isDailyMode) {
-      const parsedDaily = parseJsonLoose(rawText);
-      const rawQuestions = Array.isArray(parsedDaily.questions)
-        ? parsedDaily.questions
-        : Array.isArray(parsedDaily.problems)
-          ? parsedDaily.problems
-          : Array.isArray(parsedDaily)
-            ? parsedDaily
-            : [];
+    const rawText =
+      geminiData?.candidates?.[0]?.content?.parts
+        ?.map(p => p.text || '')
+        .join('')
+        .trim() || '';
 
-      const normalizedQuestions = rawQuestions
-        .map(q => {
-          const formula = sanitizeFormulaField(q?.formula || '');
-          return {
-            subject: ['EE', 'ESAS', 'MATH'].includes(String(q?.subject || '').toUpperCase())
-              ? String(q.subject).toUpperCase()
-              : 'EE',
-            topic: sanitizePlainField(q?.topic || ''),
-            itemType: q?.itemType === 'THEORY' || (!formula && q?.itemType !== 'FORMULA')
-              ? 'THEORY'
-              : 'FORMULA',
-            question: sanitizePlainField(q?.question || ''),
-            keypoints: sanitizePlainField(q?.keypoints || ''),
-            formula,
-            formula_reasoning: sanitizePlainField(q?.formula_reasoning || ''),
-            calculator: sanitizePlainField(q?.calculator || ''),
-            steps: String(q?.steps || '')
-              .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '(\$1)')
-              .trim(),
-            answer: sanitizePlainField(q?.answer || ''),
-            distractors: Array.isArray(q?.distractors)
-              ? q.distractors.map(d => sanitizePlainField(d || '')).filter(Boolean).slice(0, 3)
-              : []
-          };
-        })
-        .filter(q => q.question && q.answer);
-
-      if (!normalizedQuestions.length) {
-        return res.status(502).json({ error: 'Gemini returned an empty daily question list.' });
-      }
-
-      return res.status(200).json({ questions: normalizedQuestions });
-    }
-
-    let parsed = {};
+    let parsed;
     try {
       parsed = parseJsonLoose(rawText);
     } catch {
-      const readableFallback = rawText
-        .replace(/```(?:json)?/gi, '')
-        .replace(/^\s*\{\s*"problems"\s*:\s*\[\s*\{/i, '')
-        .trim();
-      parsed = {
+      return res.status(200).json({
         problems: [
           {
             subject: 'EE',
-            topic: '',
-            itemType: 'FORMULA',
-            question: textPrompt || 'Scanned Problem',
-            keypoints: 'See explanation breakdown below.',
-            formula: '',
-            formula_reasoning: '',
-            calculator: '',
-            steps: readableFallback,
-            answer: 'See explanation above',
+            question: textPrompt || 'Uploaded Problem',
+            keypoints: 'Review steps below.',
+            formula: 'N/A',
+            shortcut: 'N/A',
+            calculator: 'N/A',
+            steps: rawText || 'Unable to parse structured steps.',
+            answer: 'See solution',
             distractors: []
           }
         ]
-      };
+      });
     }
 
-    const rawList = Array.isArray(parsed.problems)
+    const rawProblems = Array.isArray(parsed?.problems) && parsed.problems.length
       ? parsed.problems
-      : Array.isArray(parsed)
-        ? parsed
-        : [parsed];
+      : [parsed];
 
-    const normalized = rawList.map((item, idx) => {
-      const formula = sanitizeFormulaField(item?.formula || '');
-      return {
-        subject: ['EE', 'ESAS', 'MATH'].includes(String(item?.subject || '').toUpperCase())
-          ? String(item.subject).toUpperCase()
-          : 'EE',
-        topic: sanitizePlainField(item?.topic || ''),
-        itemType: item?.itemType === 'THEORY' || (!formula && item?.itemType !== 'FORMULA')
-          ? 'THEORY'
-          : 'FORMULA',
-        question: sanitizePlainField(
-          item?.question || (rawList.length === 1 ? (textPrompt || 'Scanned Problem') : `Problem ${idx + 1}`)
-        ),
-        keypoints: sanitizePlainField(item?.keypoints || ''),
-        formula,
-        formula_reasoning: sanitizePlainField(item?.formula_reasoning || ''),
-        calculator: sanitizePlainField(item?.calculator || ''),
-        steps: String(item?.steps || '')
-          .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '($1)')
-          .trim(),
-        answer: sanitizePlainField(item?.answer || 'See steps above'),
-        distractors: Array.isArray(item?.distractors)
-          ? item.distractors.map(d => sanitizePlainField(d || '')).filter(Boolean)
-          : []
-      };
-    });
+    const problems = rawProblems.map(item => ({
+      subject: ['EE', 'ESAS', 'MATH'].includes(String(item?.subject || '').toUpperCase())
+        ? String(item.subject).toUpperCase()
+        : 'EE',
+      question: sanitizePlainField(item?.question || textPrompt || 'Uploaded Problem'),
+      keypoints: sanitizePlainField(item?.keypoints || 'N/A'),
+      formula: sanitizeFormulaField(item?.formula || 'N/A'),
+      shortcut: sanitizePlainField(item?.shortcut || 'N/A'),
+      calculator: sanitizePlainField(item?.calculator || 'N/A'),
+      steps: String(item?.steps || '')
+        .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '($1)')
+        .trim() || 'See solution.',
+      answer: sanitizePlainField(item?.answer || 'See solution'),
+      distractors: Array.isArray(item?.distractors)
+        ? item.distractors.map(d => sanitizePlainField(d || '')).filter(Boolean).slice(0, 3)
+        : []
+    }));
 
-    return res.status(200).json({
-      problems: normalized,
-      ...normalized[0]
-    });
+    return res.status(200).json({ problems });
   } catch (err) {
-    return res.status(500).json({ error: err.message || 'Unable to process problem right now.' });
+    return res.status(500).json({ error: err?.message || 'Internal server error in /api/solve' });
   }
 }
