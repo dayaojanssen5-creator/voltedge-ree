@@ -1583,19 +1583,36 @@
         .replace(/>/g, '&gt;');
     }
 
-    function normalizeInlineMathText(text = '') {
-      return String(text || '')
+   function normalizeInlineMathText(text = '') {
+      let out = String(text || '')
         .replace(/\r\n/g, '\n')
-        // Strip legacy "Unverified scan (XX):" prefix from older cloud-saved notes
-        .replace(/^Unverified scan\s*\(([^)]+)\):\s*/i, '$1: ')
-        // Convert display $$...$$ or \[...\] inside parentheses to inline $...$
-        .replace(/\(\s*(?:\$\$|\\\[)\s*([^\n]+?)\s*(?:\$\$|\\\])\s*\)/g, (_, expr) => `($${expr.trim()}$)`)
-        // Convert inline-embedded $$...$$ or \[...\] surrounded by text on the same line to $...$
-        .replace(/([^\n])\s*(?:\$\$|\\\[)\s*([^\n]+?)\s*(?:\$\$|\\\])\s*([^\n])/g, (_, before, expr, after) => `${before} $${expr.trim()}$ ${after}`)
-        // Collapse accidental newlines inside parenthesized symbols: "(\n E_b \n)" -> "(E_b)"
-        .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '($1)')
-        // Pull orphaned closing punctuation back onto the preceding line
-        .replace(/\n+\s*([).,;:])/g, '$1');
+        .replace(/^Unverified scan\s*\(([^)]+)\):\s*/i, '$1: ');
+
+      // Convert short/inline $$...$$ (up to 60 chars, no newlines) into single-dollar $...$
+      out = out.replace(/\$\$([^$\n]{1,60}?)\$\$/g, (_, expr) => `$${expr.trim()}$`);
+
+      // Convert short/inline \[...\] into single-dollar $...$
+      out = out.replace(/\\\[([^\]\n]{1,60}?)\\\]/g, (_, expr) => `$${expr.trim()}$`);
+
+      // Normalize \(...\) to $...$
+      out = out.replace(/\\\(([^)\n]+?)\\\)/g, (_, expr) => `$${expr.trim()}$`);
+
+      // Trim stray spaces inside inline $ ... $
+      out = out.replace(/\$\s+([^$\n]+?)\s+\$/g, '$$1$');
+
+      // Collapse newlines/spaces around parenthesized math: "(\n $a$ \n)" -> "($a$)"
+      out = out
+        .replace(/\(\s*\n*\s*(\$[^$\n]+?\$)\s*\n*\s*\)/g, '($1)')
+        .replace(/\(\s*\n*\s*(\$[^$\n]+?\$)/g, '($1')
+        .replace(/(\$[^$\n]+?\$)\s*\n*\s*\)/g, '$1)');
+
+      // Collapse accidental newlines inside plain parenthesized symbols: "(\n E_b \n)" -> "(E_b)"
+      out = out.replace(/\(\s*\n+\s*([^()\n]{1,25}?)\s*\n+\s*\)/g, '($1)');
+
+      // Pull orphaned closing punctuation back onto the preceding line
+      out = out.replace(/\n+\s*([).,;:]+)/g, '$1');
+
+      return out;
     }
 
     function formatSolutionText(text = '') {
