@@ -80,20 +80,24 @@ PRC / Philippine REE Review-Center Conventions (Follow strictly unless the probl
    - In "formula", wrap each equation cleanly in $$...$$ separated by \\n, or use "N/A" if purely conceptual/theoretical.
 `.trim();
 
-async function fetchLearnedConventions(queryText = '') {
-  const supabaseUrl = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
-  const supabaseKey = (
+function getSupabaseServerConfig() {
+  const url = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
+  const key = (
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
     process.env.SUPABASE_ANON_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
     ''
   ).trim();
+  return { url, key };
+}
 
+async function fetchLearnedConventions(queryText = '') {
+  const { url: supabaseUrl, key: supabaseKey } = getSupabaseServerConfig();
   if (!supabaseUrl || !supabaseKey) return '';
 
   try {
-    const url = `${supabaseUrl}/rest/v1/learned_conventions?verified=eq.true&select=topic,keywords,rule_text,example_question,example_answer&order=created_at.desc&limit=40`;
-    const res = await fetch(url, {
+    const endpoint = `${supabaseUrl}/rest/v1/learned_conventions?verified=eq.true&select=topic,keywords,rule_text,example_question,example_answer&order=created_at.desc&limit=40`;
+    const res = await fetch(endpoint, {
       headers: {
         apikey: supabaseKey,
         Authorization: `Bearer ${supabaseKey}`
@@ -127,6 +131,113 @@ async function fetchLearnedConventions(queryText = '') {
       .join('\n');
   } catch {
     return '';
+  }
+}
+
+function shouldAutoLearn({ textPrompt = '', verifiedSolution = null, autoLearn = false, solvedProblems = [] }) {
+  if (autoLearn && solvedProblems.length) return true;
+  if (verifiedSolution && (verifiedSolution.question || verifiedSolution.answer)) return true;
+
+  const text = String(textPrompt || '');
+  return (
+    solvedProblems.length > 0 &&
+    /\b(correct answer|answer is|actual answer|review center|board formula|use formula|formula is|instead of|typo|wrong answer)\b/i.test(text)
+  );
+}
+
+async function autoLearnConvention({ apiKey, model, textPrompt = '', verifiedSolution = null, solvedProblems = [] }) {
+  const { url: supabaseUrl, key: supabaseKey } = getSupabaseServerConfig();
+  if (!apiKey || !supabaseUrl || !supabaseKey) return;
+
+  const sample = verifiedSolution || solvedProblems[0];
+  if (!sample) return;
+
+  try {
+    const extractPrompt = `
+Extract a reusable Philippine REE review-center convention from this verified solve/correction.
+Return ONLY valid JSON with keys:
+{
+  "shouldSave": true or false,
+  "topic": "short_snake_case_topic",
+  "keywords": ["word1", "word2", "word3", "word4", "word5"],
+  "rule_text": "Concise rule explaining when and how to apply the convention/formula",
+  "example_question": "Short summary of the question",
+  "example_answer": "Verified final answer"
+}
+Set "shouldSave": false if this is just a routine calculation with no special convention or correction.
+
+Context Prompt: ${String(textPrompt || '').slice(0, 1200)}
+Solved Problem: ${JSON.stringify({
+  subject: sample.subject,
+  question: String(sample.question || '').slice(0, 600),
+  formula: String(sample.formula || '').slice(0, 300),
+  steps: String(sample.steps || '').slice(0, 800),
+  answer: String(sample.answer || '').slice(0, 200)
+})}
+`.trim();
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+    const genRes = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: extractPrompt }] }],
+        generationConfig: {
+          temperature: 0,
+          responseMimeType: 'application/json'
+        }
+      })
+    });
+
+    if (!genRes.ok) return;
+    const genData = await genRes.json();
+    const raw = genData?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim() || '';
+    const ruleObj = parseJsonLoose(raw);
+
+    if (!ruleObj?.shouldSave || !ruleObj?.topic || !ruleObj?.rule_text) return;
+
+    const cleanTopic = String(ruleObj.topic).toLowerCase().replace(/[^a-z0-9_]+/g, '_').slice(0, 60);
+    const cleanQuestion = String(ruleObj.example_question || sample.question || '').slice(0, 400);
+
+    // Avoid duplicate rules for the same topic/example
+    const checkUrl = `${supabaseUrl}/rest/v1/learned_conventions?topic=eq.${encodeURIComponent(cleanTopic)}&select=id&limit=1`;
+    const existingRes = await fetch(checkUrl, {
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`
+      }
+    });
+    if (existingRes.ok) {
+      const existingRows = await existingRes.json();
+      if (Array.isArray(existingRows) && existingRows.length > 0) return;
+    }
+
+    const keywords = Array.isArray(ruleObj.keywords)
+      ? ruleObj.keywords.map(k => String(k).toLowerCase().trim()).filter(Boolean).slice(0, 12)
+      : cleanQuestion.toLowerCase().split(/\W+/).filter(w => w.length > 3).slice(0, 8);
+
+    await fetch(`${supabaseUrl}/rest/v1/learned_conventions`, {
+      method: 'POST',
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal'
+      },
+      body: JSON.stringify({
+        topic: cleanTopic,
+        keywords,
+        rule_text: String(ruleObj.rule_text).slice(0, 800),
+        example_question: cleanQuestion,
+        example_answer: String(ruleObj.example_answer || sample.answer || '').slice(0, 200),
+        verified: true
+      })
+    });
+  } catch {
+    // Non-blocking: never fail a solve response if auto-learning encounters an issue
   }
 }
 
@@ -261,7 +372,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { imageBase64, mimeType, textPrompt, verifyAccuracy } = req.body || {};
+    const { imageBase64, mimeType, textPrompt, verifyAccuracy, verifiedSolution, autoLearn } = req.body || {};
     const apiKey = (process.env.GEMINI_API_KEY || '').trim();
 
     if (!apiKey) {
@@ -339,8 +450,10 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
 
     let response;
     let lastErrorText = '';
+    let activeModel = models[0] || 'gemini-3.5-flash-lite';
 
     for (const model of models) {
+      activeModel = model;
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
       for (let attempt = 0; attempt < 3; attempt++) {
@@ -438,6 +551,16 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
           : []
       });
     });
+
+    if (shouldAutoLearn({ textPrompt, verifiedSolution, autoLearn, solvedProblems: problems })) {
+      await autoLearnConvention({
+        apiKey,
+        model: activeModel,
+        textPrompt,
+        verifiedSolution,
+        solvedProblems: problems
+      });
+    }
 
     return res.status(200).json({ problems });
   } catch (err) {
