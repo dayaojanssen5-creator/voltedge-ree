@@ -61,6 +61,34 @@ function parseJsonLoose(rawText = '') {
   }
 }
 
+const PRC_CONVENTIONS_RULES = `
+PRC / Philippine REE Review-Center Conventions (Follow strictly unless the problem explicitly specifies otherwise):
+1. Wind Turbine Developed Power: Use the empirical PRC review formula P_dev = 2.46e-3 * D^2 * v^3 (in watts, with diameter D in feet and wind speed v in mph). When a wind-speed range (e.g., v1 to v2) is given, compute power at each speed and take the average unless otherwise specified.
+2. Demand & Load Factor: Know the difference between maximum/peak demand (P_max) and average demand (P_avg). Load Factor LF = P_avg / P_max, so P_avg = LF * P_max. When a problem gives load factor and asks for average demand (or energy over a period), ALWAYS apply LF to obtain P_avg rather than stopping at P_max.
+3. Power Plant & Single-Unit Ratings: Follow standard Philippine power engineering / PRC review conventions and single-unit MW tiers/classifications.
+4. PEC & RA 7920: Apply Philippine Electrical Code (PEC Part 1 / Part 2) and RA 7920 rules/limits accurately.
+5. Clean Text & Math Formatting:
+   - Never put line breaks inside parentheses or right around a single variable/symbol (write "(D)" or "(kW)", never "(\\nD\\n)").
+   - In "calculator" and "keypoints", write plain text with standard math symbols (×, ÷, =, ±, √, °C) instead of raw LaTeX commands like \\times, \\text{...}, or $$.
+   - In "formula", wrap each equation cleanly in $$...$$ separated by \\n, or use "" if purely conceptual/theoretical.
+   - Properly escape backslashes in JSON strings (use \\\\ for LaTeX backslashes) and use \\n for newlines.
+`.trim();
+
+function sanitizePlainField(val = '') {
+  return String(val || '')
+    .replace(/\$\$/g, '')
+    .replace(/\\text\{([^{}]*)\}/g, '\$1')
+    .replace(/\\mathrm\{([^{}]*)\}/g, '$1') .replace(/\\times/g, '×') .replace(/\\div/g, '÷') .replace(/\\cdot/g, '·') .replace(/\\pm/g, '±') .replace(/\\approx/g, '≈') .replace(/\\le/g, '≤') .replace(/\\ge/g, '≥') .replace(/\\neq/g, '≠') .replace(/\\sqrt\{([^{}]*)\}/g, '√($1)')
+    .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '(\$1)')
+    .trim();
+}
+
+function sanitizeFormulaField(val = '') {
+  const cleaned = String(val || '')
+    .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '($1)') .trim(); if (!cleaned) return ''; if (cleaned.includes('$\$')) return cleaned;
+  return `$$${cleaned}$$`;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -107,17 +135,21 @@ Generate exactly 10 PRC-style REE board exam multiple-choice practice questions 
 Mix calculation/solving problems and conceptual/theory/Philippine Electrical Code (PEC) items (${includeConceptual !== false ? 'include conceptual & PEC items' : 'focus on solving'}).
 Subjects must be one of "EE", "ESAS", or "MATH".
 Do NOT repeat or closely paraphrase these questions: ${excluded || 'none'}.
-In JSON strings, properly escape backslashes (use \\\\ for LaTeX commands) and use \\n for line breaks.
+
+${PRC_CONVENTIONS_RULES}
 
 Return ONLY raw JSON (no markdown fences, no extra commentary) with this exact top-level structure:
 {
   "questions": [
     {
       "subject": "EE",
+      "topic": "[EE Prof • Power Distribution]",
+      "itemType": "FORMULA",
       "question": "Clear PRC REE board exam question text",
-      "keypoints": "Concise bullet points separated by \\n explaining key concepts, PEC rules, given values, or traps",
+      "keypoints": "Concise plain-text bullet points separated by \\n explaining key concepts, PEC rules, given values, or traps",
       "formula": "Governing LaTeX formula wrapped in $$...$$, or empty string \\"\\" if purely conceptual",
-      "calculator": "Exact scientific calculator steps separated by \\n (Casio fx-991EX / Canon F-789SGA), or empty string \\"\\" if not applicable",
+      "formula_reasoning": "Short explanation of why this PRC formula or convention applies",
+      "calculator": "Plain-text calculator steps separated by \\n (Casio fx-991EX / Canon F-789SGA), or empty string \\"\\" if not applicable",
       "steps": "Numbered steps (1., 2., 3., ...) each on its own line separated by \\n",
       "answer": "Concise right answer (with units if numerical)",
       "distractors": ["Plausible wrong option 1", "Plausible wrong option 2", "Plausible wrong option 3"]
@@ -132,17 +164,22 @@ Analyze ALL problems present in the given image or text and return ONLY raw JSON
   "problems": [
     {
       "subject": "EE" | "ESAS" | "MATH",
+      "topic": "Syllabus tag such as [EE Prof • Power Distribution] or [ESAS • Thermodynamics]",
+      "itemType": "FORMULA" | "THEORY",
       "question": "clean, accurate transcription of this single problem statement",
-      "keypoints": "concise bullet points separated by \\n explaining the core concept, PEC rule, given values, or common board exam traps",
-      "formula": "governing formula(s) in clean LaTeX wrapped in $$...$$ separated by \\n — OR empty string \\"\\" if the question is purely conceptual/theoretical with no formula",
-      "calculator": "exact scientific calculator steps separated by \\n (mode and keystrokes for Casio fx-991EX / Canon F-789SGA) — OR empty string \\"\\" if no calculation is needed",
+      "keypoints": "concise plain-text bullet points separated by \\n explaining the core concept, PEC rule, given values, or common board exam traps",
+      "formula": "governing formula(s) in clean LaTeX wrapped in $$...$$ separated by \\n — OR empty string \\"\\" if purely conceptual/theoretical",
+      "formula_reasoning": "brief explanation of why this formula or PRC convention is used",
+      "calculator": "plain-text calculator steps separated by \\n (mode and keystrokes for Casio fx-991EX / Canon F-789SGA) — OR empty string \\"\\" if no calculation is needed",
       "steps": "numbered steps (1., 2., 3., ...) each on its own separate line explaining either the step-by-step math (with $$...$$) OR the clear conceptual reasoning/PEC rule behind the correct answer",
       "answer": "clear final answer (with engineering units if numerical, or the exact correct option/term if conceptual)",
       "distractors": ["wrong choice 1", "wrong choice 2", "wrong choice 3"]
     }
   ]
 }
-If there is only 1 problem, return a 1-element "problems" array. If there are multiple problems, return a separate object in "problems" for each one in order.`;
+If there is only 1 problem, return a 1-element "problems" array. If there are multiple problems, return a separate object in "problems" for each one in order.
+
+${PRC_CONVENTIONS_RULES}`;
 
       parts.push({ text: promptInstruction });
       if (imageBase64) {
@@ -167,7 +204,7 @@ If there is only 1 problem, return a 1-element "problems" array. If there are mu
     let lastErrorText = '';
 
     for (const model of models) {
-      const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent';
+      const endpoint = '[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)' + model + ':generateContent';
       response = await fetch(endpoint, {
         method: 'POST',
         headers: {
@@ -209,18 +246,30 @@ If there is only 1 problem, return a 1-element "problems" array. If there are mu
             : [];
 
       const normalizedQuestions = rawQuestions
-        .map(q => ({
-          subject: ['EE', 'ESAS', 'MATH'].includes(q?.subject) ? q.subject : 'EE',
-          question: String(q?.question || '').trim(),
-          keypoints: String(q?.keypoints || '').trim(),
-          formula: String(q?.formula || '').trim(),
-          calculator: String(q?.calculator || '').trim(),
-          steps: String(q?.steps || '').trim(),
-          answer: String(q?.answer || '').trim(),
-          distractors: Array.isArray(q?.distractors)
-            ? q.distractors.map(d => String(d || '').trim()).filter(Boolean).slice(0, 3)
-            : []
-        }))
+        .map(q => {
+          const formula = sanitizeFormulaField(q?.formula || '');
+          return {
+            subject: ['EE', 'ESAS', 'MATH'].includes(String(q?.subject || '').toUpperCase())
+              ? String(q.subject).toUpperCase()
+              : 'EE',
+            topic: sanitizePlainField(q?.topic || ''),
+            itemType: q?.itemType === 'THEORY' || (!formula && q?.itemType !== 'FORMULA')
+              ? 'THEORY'
+              : 'FORMULA',
+            question: sanitizePlainField(q?.question || ''),
+            keypoints: sanitizePlainField(q?.keypoints || ''),
+            formula,
+            formula_reasoning: sanitizePlainField(q?.formula_reasoning || ''),
+            calculator: sanitizePlainField(q?.calculator || ''),
+            steps: String(q?.steps || '')
+              .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '(\$1)')
+              .trim(),
+            answer: sanitizePlainField(q?.answer || ''),
+            distractors: Array.isArray(q?.distractors)
+              ? q.distractors.map(d => sanitizePlainField(d || '')).filter(Boolean).slice(0, 3)
+              : []
+          };
+        })
         .filter(q => q.question && q.answer);
 
       if (!normalizedQuestions.length) {
@@ -242,9 +291,12 @@ If there is only 1 problem, return a 1-element "problems" array. If there are mu
         problems: [
           {
             subject: 'EE',
+            topic: '',
+            itemType: 'FORMULA',
             question: textPrompt || 'Scanned Problem',
             keypoints: 'See explanation breakdown below.',
             formula: '',
+            formula_reasoning: '',
             calculator: '',
             steps: readableFallback,
             answer: 'See explanation above',
@@ -260,16 +312,32 @@ If there is only 1 problem, return a 1-element "problems" array. If there are mu
         ? parsed
         : [parsed];
 
-    const normalized = rawList.map((item, idx) => ({
-      subject: ['EE', 'ESAS', 'MATH'].includes(item?.subject) ? item.subject : 'EE',
-      question: item?.question || (rawList.length === 1 ? (textPrompt || 'Scanned Problem') : `Problem ${idx + 1}`),
-      keypoints: item?.keypoints || '',
-      formula: item?.formula || '',
-      calculator: item?.calculator || '',
-      steps: item?.steps || '',
-      answer: item?.answer || 'See steps above',
-      distractors: Array.isArray(item?.distractors) ? item.distractors : []
-    }));
+    const normalized = rawList.map((item, idx) => {
+      const formula = sanitizeFormulaField(item?.formula || '');
+      return {
+        subject: ['EE', 'ESAS', 'MATH'].includes(String(item?.subject || '').toUpperCase())
+          ? String(item.subject).toUpperCase()
+          : 'EE',
+        topic: sanitizePlainField(item?.topic || ''),
+        itemType: item?.itemType === 'THEORY' || (!formula && item?.itemType !== 'FORMULA')
+          ? 'THEORY'
+          : 'FORMULA',
+        question: sanitizePlainField(
+          item?.question || (rawList.length === 1 ? (textPrompt || 'Scanned Problem') : `Problem ${idx + 1}`)
+        ),
+        keypoints: sanitizePlainField(item?.keypoints || ''),
+        formula,
+        formula_reasoning: sanitizePlainField(item?.formula_reasoning || ''),
+        calculator: sanitizePlainField(item?.calculator || ''),
+        steps: String(item?.steps || '')
+          .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '($1)')
+          .trim(),
+        answer: sanitizePlainField(item?.answer || 'See steps above'),
+        distractors: Array.isArray(item?.distractors)
+          ? item.distractors.map(d => sanitizePlainField(d || '')).filter(Boolean)
+          : []
+      };
+    });
 
     return res.status(200).json({
       problems: normalized,
