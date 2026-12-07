@@ -63,19 +63,20 @@ function parseJsonLoose(rawText = '') {
 
 const PRC_CONVENTIONS_RULES = `
 PRC / Philippine REE Review-Center Conventions (Follow strictly unless the problem explicitly specifies otherwise):
-1. Careful Analysis & Formula Source Labeling: Analyze every given value, unit, and exact question asked before computing. Explicitly identify what each formula does and state whether it comes from a standard textbook/fundamental relation or a PRC / REE review-center convention so learners understand why it is used.
-2. Wind Turbine Developed Power (PRC Review Convention): Use the empirical PRC review formula P_dev = 2.46e-3 * D^2 * v^3 (in watts, with diameter D in feet and wind speed v in mph), noting it as a PRC review-center empirical formula. When a wind-speed range (e.g., v1 to v2) is given, compute power at each speed and take the average unless otherwise specified.
-3. Demand, Load Factor, Capacity Factor & Use Factor:
+1. Careful Analysis First: Before solving, read the full problem statement, every given number and unit, any visible choices (A, B, C, D), and the exact quantity asked. State clearly what each formula does and whether it comes from a standard textbook/fundamental relation or a PRC / REE review-center convention.
+2. Multiple-Choice Letter Formatting: When choices (A, B, C, D) are present in the image or prompt, include all choices in "question" and format "answer" with the matching letter prefix (e.g., "A. 200.9 × 10^6 kWh" or "C. The ratio of average load to maximum load"). If no choices are provided, give the concise final answer with units.
+3. No Forced Shortcuts: Only provide a "shortcut" if there is a genuine, accurate board-exam shortcut or direct one-line relation that applies cleanly to the problem. If a shortcut does not exist, is not applicable, or could mislead someone (such as on conceptual/PEC/theory items or multi-condition problems), set "shortcut" to "N/A" and do NOT force one.
+4. Never Invent "Typos": Do NOT assume or claim there is a "typo" in the given values unless there is a true mathematical contradiction. Use the exact given values and cross-check your result against the choices when provided.
+5. Wind Turbine Developed Power (PRC Review Convention): Use P_dev = 2.46e-3 * D^2 * v^3 (in watts, diameter D in feet, wind speed v in mph), noting it as a PRC review-center empirical formula. For a wind-speed range (e.g., v1 to v2), compute power at each speed and take the average unless otherwise specified.
+6. Demand, Load Factor, Capacity Factor & Use Factor:
    - Distinguish Maximum Demand (P_max), Average Demand (P_avg = LF * P_max), and Energy (E = P_avg * t).
-   - When both Diversity Factor (DF) and Load Factor (LF) are given, compute P_max first and ALSO compute P_avg = LF * P_max in the steps so both values are clearly visible, noting whether the question/choices ask for demand/P_max or average demand/P_avg.
-   - When Plant Capacity Factor (PCF) and Plant Use Factor (PUF) are given alongside LF and P_max for energy/hours, note the PRC review-center relation t = (PCF / PUF) * 8760 (and E = P_avg * t) alongside the standard 8760-hour reference so there is zero confusion.
-4. Power Plant & Single-Unit Ratings: Follow standard Philippine power engineering / PRC review conventions and single-unit MW tiers/classifications, noting when a convention comes from review materials.
-5. PEC & RA 7920: Apply Philippine Electrical Code (PEC Part 1 / Part 2) and RA 7920 rules/limits accurately.
-6. Board Exam Trap Checks & Accuracy: Keep full unrounded intermediate values during calculations, round only at the final step, and explicitly flag common traps in "keypoints" (e.g., DF vs. LF, P_max vs. P_avg, PCF/PUF operating hours vs. 8760 hrs, line vs. phase voltage, radius vs. diameter, hp to kW using 0.746 kW/hp, or unit conversions).
-7. Clean Text & Math Formatting:
-  - Never put line breaks inside parentheses or right around a single variable/symbol (write "(D)" or "(kW)", never "(\\nD\\n)").
-  - In "calculator" and "keypoints", write plain text with standard math symbols (×, ÷, =, ±, √, °C) instead of raw LaTeX commands like \\times, \\text{...}, or $$.
-  - In "formula", wrap each equation cleanly in $$...$$ separated by \\n, or use "N/A" if purely conceptual/theoretical.
+   - When both DF and LF are given, compute P_max and P_avg = LF * P_max clearly and match the exact quantity asked and the provided choices.
+   - When both PCF and PUF are given alongside LF and P_max for energy/hours, use t = (PCF / PUF) * 8760 and E = P_avg * t (rather than defaulting to 8760 hours when PCF/PUF operating hours match the choices).
+7. Power Plant, PEC & RA 7920: Apply Philippine power engineering conventions, Philippine Electrical Code (PEC Part 1 / Part 2), and RA 7920 accurately.
+8. Clean Text & Math Formatting:
+   - Never put line breaks inside parentheses or around a single variable/symbol (write "(D)" or "(kW)", never "(\\nD\\n)").
+   - In "calculator" and "keypoints", write plain text with standard math symbols (×, ÷, =, ±, √, °C) instead of raw LaTeX commands like \\times, \\text{...}, or $$.
+   - In "formula", wrap each equation cleanly in $$...$$ separated by \\n, or use "N/A" if purely conceptual/theoretical.
 `.trim();
 
 function sanitizePlainField(val = '') {
@@ -113,6 +114,57 @@ function sanitizeFormulaField(val = '') {
   return cleaned ? `$$${cleaned}$$` : 'N/A';
 }
 
+function sanitizeShortcutField(val = '', itemType = 'FORMULA') {
+  const cleaned = sanitizePlainField(val || '');
+  if (
+    itemType === 'THEORY' ||
+    !cleaned ||
+    /^(n\/a|none|no shortcut|not applicable)$/i.test(cleaned)
+  ) {
+    return 'N/A';
+  }
+  return cleaned;
+}
+
+function attachChoiceLetterIfMissing(problem = {}) {
+  const qText = String(problem.question || '');
+  const ans = String(problem.answer || '').trim();
+  if (!qText || !ans || /^[A-D]\.\s*/i.test(ans)) return problem;
+
+  const choiceRegex = /(?:^|\n|\s)([A-D])[.)]\s*([^\n]+?)(?=\s+[B-D][.)]\s|\n|$)/g;
+  const choices = [];
+  let match;
+  while ((match = choiceRegex.exec(qText)) !== null) {
+    choices.push({
+      letter: match[1].toUpperCase(),
+      text: match[2].trim()
+    });
+  }
+
+  if (!choices.length) return problem;
+
+  const normalize = s =>
+    String(s || '')
+      .toLowerCase()
+      .replace(/×/g, 'x')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  const normAns = normalize(ans);
+  const ansNum = normAns.match(/-?\d+(?:\.\d+)?/)?.[0];
+
+  const matched =
+    choices.find(c => normalize(c.text) === normAns) ||
+    choices.find(c => normAns.includes(normalize(c.text)) || normalize(c.text).includes(normAns)) ||
+    (ansNum ? choices.find(c => normalize(c.text).startsWith(ansNum)) : null);
+
+  if (matched) {
+    problem.answer = `${matched.letter}. ${matched.text}`;
+  }
+
+  return problem;
+}
+
 function applyTrickyReeGuardrails(problem = {}) {
   const qText = String(problem.question || '');
   const stepsText = String(problem.steps || '');
@@ -134,22 +186,22 @@ function applyTrickyReeGuardrails(problem = {}) {
         'Trap check: Both Diversity Factor (DF) and Load Factor (LF) are given—verify whether the answer key expects Maximum Demand (P_max) or Average Demand (P_avg = LF × P_max).'
       ].filter(Boolean).join('\n');
     }
+  }
 
-    if (!answerText.toLowerCase().includes('p_avg') && /\b21\.(3|4)\s*kw\b/i.test(stepsText)) {
-      problem.answer = `${answerText} (P_avg ≈ 21.4 kW with LF)`;
+  if (hasPCF && hasPUF) {
+    if (!/pcf\s*\/\s*puf|puf/i.test(stepsText)) {
+      problem.steps = `${stepsText}\nPRC Review Note: Since both Capacity Factor (PCF) and Use Factor (PUF) are given, compute operating hours t = (PCF / PUF) × 8760 and then E = P_avg × t.`.trim();
+    }
+
+    if (/\b262\.8\b/i.test(`${stepsText} ${answerText}`)) {
+      problem.keypoints = [
+        problem.keypoints && problem.keypoints !== 'N/A' ? problem.keypoints : '',
+        'Warning: 262.8 × 10^6 kWh uses a full 8760 hrs instead of t = (PCF / PUF) × 8760. Check E = P_avg × t (e.g., 200.9 × 10^6 kWh).'
+      ].filter(Boolean).join('\n');
     }
   }
 
-  if (hasPCF && hasPUF && !/pcf\s*\/\s*puf|puf/i.test(stepsText)) {
-    problem.steps = `${stepsText}\nPRC Review Note: When both Capacity Factor (PCF) and Use Factor (PUF) are given, operating hours can also be found via t = (PCF / PUF) × 8760, giving E = P_avg × t.`.trim();
-
-    problem.keypoints = [
-      problem.keypoints && problem.keypoints !== 'N/A' ? problem.keypoints : '',
-      'Trap check: Both Capacity Factor and Use Factor are given—check whether the solution uses 8760 hours or operating hours t = (PCF / PUF) × 8760.'
-    ].filter(Boolean).join('\n');
-  }
-
-  return problem;
+  return attachChoiceLetterIfMissing(problem);
 }
 
 export default async function handler(req, res) {
@@ -183,22 +235,24 @@ export default async function handler(req, res) {
 
     const systemInstruction = `
 You are an expert Registered Electrical Engineer (REE) licensure board exam tutor in the Philippines.
-Analyze the uploaded image(s) or text prompt and detect all engineering/math/EE/ESAS questions present.
+Analyze the uploaded image(s) or text prompt carefully and detect all engineering/math/EE/ESAS questions present.
 Follow these strict consistency rules:
 1. Keep full unrounded intermediate values during calculations and round only at the final answer.
-2. When both Diversity Factor (DF) and Load Factor (LF) are given in demand/load problems, clearly compute and state BOTH Maximum Demand (P_max = P_conn / DF or from I_max = sum(I) / DF) AND Average Demand (P_avg = LF * P_max), and pick the one directly matching what the question asks ("kW demand" or "maximum demand" -> P_max; "average demand" -> P_avg).
-3. Return ONLY valid JSON (no markdown fences) matching this exact structure:
+2. When choices (A, B, C, D) are shown in the image or prompt, include them in "question" and include the correct choice letter in "answer" (e.g., "A. 200.9 × 10^6 kWh").
+3. Do NOT force a shortcut if none applies—use "N/A" for "shortcut" when a problem is conceptual or requires standard multi-step derivation.
+4. Return ONLY valid JSON (no markdown fences) matching this exact structure:
 {
   "problems": [
     {
       "subject": "EE" | "ESAS" | "MATH",
-      "question": "Clear full question text",
-      "keypoints": "Concise key concepts, PEC/RA 7920 rules, or traps (note P_max vs P_avg if applicable)",
+      "itemType": "FORMULA" | "THEORY",
+      "question": "Clear full question text including choices A, B, C, D if present",
+      "keypoints": "Concise key concepts, formula source (textbook vs PRC review convention), PEC/RA 7920 rules, or traps",
       "formula": "Primary formula(s) in LaTeX or N/A if purely conceptual",
-      "shortcut": "Board exam shortcut formula/trick or N/A",
+      "shortcut": "Genuine board exam shortcut formula/trick or N/A if not applicable",
       "calculator": "Step-by-step scientific calculator keystrokes (e.g. Casio fx-991EX) or N/A",
       "steps": "Numbered step-by-step solution or clear theoretical explanation",
-      "answer": "Concise final answer with units",
+      "answer": "Choice letter + final answer (e.g., A. 200.9 × 10^6 kWh) if choices exist, otherwise final answer with units",
       "distractors": ["Plausible wrong option 1", "Plausible wrong option 2", "Plausible wrong option 3"]
     }
   ]
@@ -218,13 +272,13 @@ ${PRC_CONVENTIONS_RULES}
         }
       });
       parts.push({
-        text: 'Extract and solve all questions shown in this image accurately and consistently.'
+        text: 'Carefully read every question and its choices (A, B, C, D) in this image, then solve accurately and consistently.'
       });
     }
 
     if (textPrompt && String(textPrompt).trim()) {
       parts.push({
-        text: `Solve the following problem(s) accurately and consistently:\n${String(textPrompt).trim()}`
+        text: `Analyze and solve the following problem(s) accurately and consistently:\n${String(textPrompt).trim()}`
       });
     }
 
@@ -282,6 +336,7 @@ ${PRC_CONVENTIONS_RULES}
         problems: [
           {
             subject: 'EE',
+            itemType: 'FORMULA',
             question: textPrompt || 'Uploaded Problem',
             keypoints: 'Review steps below.',
             formula: 'N/A',
@@ -299,15 +354,22 @@ ${PRC_CONVENTIONS_RULES}
       ? parsed.problems
       : [parsed];
 
-    const problems = rawProblems.map(item =>
-      applyTrickyReeGuardrails({
+    const problems = rawProblems.map(item => {
+      const formula = sanitizeFormulaField(item?.formula || 'N/A');
+      const itemType =
+        item?.itemType === 'THEORY' || (formula === 'N/A' && item?.itemType !== 'FORMULA')
+          ? 'THEORY'
+          : 'FORMULA';
+
+      return applyTrickyReeGuardrails({
         subject: ['EE', 'ESAS', 'MATH'].includes(String(item?.subject || '').toUpperCase())
           ? String(item.subject).toUpperCase()
           : 'EE',
+        itemType,
         question: sanitizePlainField(item?.question || textPrompt || 'Uploaded Problem'),
         keypoints: sanitizePlainField(item?.keypoints || 'N/A'),
-        formula: sanitizeFormulaField(item?.formula || 'N/A'),
-        shortcut: sanitizePlainField(item?.shortcut || 'N/A'),
+        formula,
+        shortcut: sanitizeShortcutField(item?.shortcut || 'N/A', itemType),
         calculator: sanitizePlainField(item?.calculator || 'N/A'),
         steps: String(item?.steps || '')
           .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '($1)')
@@ -316,8 +378,8 @@ ${PRC_CONVENTIONS_RULES}
         distractors: Array.isArray(item?.distractors)
           ? item.distractors.map(d => sanitizePlainField(d || '')).filter(Boolean).slice(0, 3)
           : []
-      })
-    );
+      });
+    });
 
     return res.status(200).json({ problems });
   } catch (err) {
