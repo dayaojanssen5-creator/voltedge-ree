@@ -68,16 +68,54 @@ PRC / Philippine REE Review-Center Conventions (Follow strictly unless the probl
 3. No Forced Shortcuts: Only provide a "shortcut" if there is a genuine, accurate board-exam shortcut or direct one-line relation that applies cleanly to the problem. If a shortcut does not exist, is not applicable, or could mislead someone (such as on conceptual/PEC/theory items or multi-condition problems), set "shortcut" to "N/A" and do NOT force one.
 4. Never Invent "Typos": Do NOT assume or claim there is a "typo" in the given values unless there is a true mathematical contradiction. Use the exact given values and cross-check your result against the choices when provided.
 5. Wind Turbine Developed Power (PRC Review Convention): Use P_dev = 2.46e-3 * D^2 * v^3 (in watts, diameter D in feet, wind speed v in mph), noting it as a PRC review-center empirical formula. For a wind-speed range (e.g., v1 to v2), compute power at each speed and take the average unless otherwise specified.
-6. Demand, Load Factor, Capacity Factor & Use Factor:
+6. Tidal Power (PRC Review Convention): For REE board problems giving tidal head h (or H) in meters, area A in km^2 (sq km), and power P in MW, use the PRC review-center formula P = 0.219 * A * h^2 (noting 0.219 is a review-center coefficient for MW, km^2, and m), solve for A, and select the matching choice.
+7. Demand, Load Factor, Capacity Factor & Use Factor:
    - Distinguish Maximum Demand (P_max), Average Demand (P_avg = LF * P_max), and Energy (E = P_avg * t).
    - When both DF and LF are given, compute P_max and P_avg = LF * P_max clearly and match the exact quantity asked and the provided choices.
    - When both PCF and PUF are given alongside LF and P_max for energy/hours, use t = (PCF / PUF) * 8760 and E = P_avg * t (rather than defaulting to 8760 hours when PCF/PUF operating hours match the choices).
-7. Power Plant, PEC & RA 7920: Apply Philippine power engineering conventions, Philippine Electrical Code (PEC Part 1 / Part 2), and RA 7920 accurately.
-8. Clean Text & Math Formatting:
+8. Power Plant, PEC & RA 7920: Apply Philippine power engineering conventions, Philippine Electrical Code (PEC Part 1 / Part 2), and RA 7920 accurately.
+9. Clean Text & Math Formatting:
    - Never put line breaks inside parentheses or around a single variable/symbol (write "(D)" or "(kW)", never "(\\nD\\n)").
    - In "calculator" and "keypoints", write plain text with standard math symbols (×, ÷, =, ±, √, °C) instead of raw LaTeX commands like \\times, \\text{...}, or $$.
    - In "formula", wrap each equation cleanly in $$...$$ separated by \\n, or use "N/A" if purely conceptual/theoretical.
 `.trim();
+
+async function fetchLearnedConventions() {
+  const supabaseUrl = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
+  const supabaseKey = (
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    ''
+  ).trim();
+
+  if (!supabaseUrl || !supabaseKey) return '';
+
+  try {
+    const url = `${supabaseUrl}/rest/v1/learned_conventions?verified=eq.true&select=topic,rule_text,example_question,example_answer&order=created_at.desc&limit=30`;
+    const res = await fetch(url, {
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`
+      }
+    });
+
+    if (!res.ok) return '';
+    const rows = await res.json();
+    if (!Array.isArray(rows) || !rows.length) return '';
+
+    return rows
+      .map((row, idx) => {
+        const example = row.example_question && row.example_answer
+          ? ` | Verified Example: "${row.example_question}" -> "${row.example_answer}"`
+          : '';
+        return `${idx + 1}. [${row.topic}] ${row.rule_text}${example}`;
+      })
+      .join('\n');
+  } catch {
+    return '';
+  }
+}
 
 function sanitizePlainField(val = '') {
   const cleaned = String(val || '')
@@ -219,19 +257,23 @@ export default async function handler(req, res) {
 
     const rawCandidates = [
       process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
-      'gemini-3.5-flash-lite',
-      'gemini-3.5-flash'
+      'gemini-3.5-flash-lite'
     ];
 
     const models = [...new Set(
       rawCandidates
         .map(m => String(m || '').trim().replace(/^models\//i, ''))
-        .filter(Boolean)
+        .filter(m => m && m !== 'gemini-2.5-flash')
     )];
 
     if (!imageBase64 && (!textPrompt || !String(textPrompt).trim())) {
       return res.status(400).json({ error: 'Provide an image or text prompt to solve.' });
     }
+
+    const learnedRules = await fetchLearnedConventions();
+    const learnedSection = learnedRules
+      ? `\n\nLearned PRC / Review-Center Conventions From Verified History (Apply strictly when relevant):\n${learnedRules}`
+      : '';
 
     const systemInstruction = `
 You are an expert Registered Electrical Engineer (REE) licensure board exam tutor in the Philippines.
@@ -259,7 +301,7 @@ Follow these strict consistency rules:
 }
 ${verifyAccuracy ? 'Double-check all arithmetic, unit conversions, complex angles, and board rules before returning.' : ''}
 
-${PRC_CONVENTIONS_RULES}
+${PRC_CONVENTIONS_RULES}${learnedSection}
 `.trim();
 
     const parts = [{ text: systemInstruction }];
@@ -288,7 +330,7 @@ ${PRC_CONVENTIONS_RULES}
     for (const model of models) {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
-      for (let attempt = 0; attempt < 2; attempt++) {
+      for (let attempt = 0; attempt < 3; attempt++) {
         response = await fetch(endpoint, {
           method: 'POST',
           headers: {
@@ -307,16 +349,19 @@ ${PRC_CONVENTIONS_RULES}
         if (response.ok) break;
         lastErrorText = await response.text();
 
-        if (![503, 429].includes(response.status) || attempt === 1) break;
-        await new Promise(r => setTimeout(r, 900));
+        if (![503, 429].includes(response.status) || attempt === 2) break;
+        await new Promise(r => setTimeout(r, 900 * (attempt + 1)));
       }
 
       if (response && response.ok) break;
     }
 
     if (!response || !response.ok) {
+      const isBusy = [503, 429].includes(response?.status);
       return res.status(response?.status || 500).json({
-        error: lastErrorText || `Gemini API error (${response?.status || 500})`
+        error: isBusy
+          ? 'Gemini is experiencing a temporary traffic spike (503). Please tap Solve again in a few seconds.'
+          : (lastErrorText || `Gemini API error (${response?.status || 500})`)
       });
     }
 
