@@ -56,6 +56,10 @@
       padding: 4px 0;
     }
 
+    mjx-container[display="true"] {
+      margin: 0.4em 0 !important;
+    }
+
     input, textarea, select {
       font-size: 16px;
     }
@@ -711,9 +715,9 @@
             <div class="flex items-center justify-between">
               <div>
                 <h2 class="font-heading font-extrabold text-base text-white">Complete REE Formula &amp; Theory Vault</h2>
-                <p class="text-xs text-slate-400">87 formulas (with shortcuts, practice Qs &amp; → How to use) + 60 theoretical concepts</p>
+                <p class="text-xs text-slate-400">Formulas (with shortcuts, practice Qs &amp; → How to use) + theoretical concepts</p>
               </div>
-              <span id="vault-count-badge" class="text-[10px] font-mono-code px-2 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30 font-bold">147 Items</span>
+              <span id="vault-count-badge" class="text-[10px] font-mono-code px-2 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30 font-bold">128 Items</span>
             </div>
 
             <div class="relative">
@@ -736,8 +740,8 @@
             <!-- TYPE FILTER (ALL / FORMULAS / THEORETICAL) -->
             <div class="flex gap-1.5 overflow-x-auto pb-1">
               <button onclick="setVaultType('ALL')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-sky-400 text-slate-950 shrink-0">All Types</button>
-              <button onclick="setVaultType('FORMULA')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Formulas (87)</button>
-              <button onclick="setVaultType('THEORY')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Theoretical (60)</button>
+              <button onclick="setVaultType('FORMULA')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Formulas</button>
+              <button onclick="setVaultType('THEORY')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Theoretical</button>
             </div>
 
             <div id="vault-list" class="space-y-3"></div>
@@ -1169,7 +1173,6 @@
     let activeExerciseDifficulty = 'MEDIUM';
     let exerciseDeckOpened = false;
 
-    // ==================== BETA MEDIUM 50-ITEM QUESTION BANK (POPULATED IN NEXT STEP) ====================
     const BETA_MEDIUM_QUESTION_BANK = {
       ESAS: [],
       MATH: [],
@@ -1324,13 +1327,13 @@
             <span class="text-[9px] font-mono-code text-emerald-300">Board Time-Saver</span>
           </div>
           <div class="math-sheet-box text-xs">${formatSolutionText(shortcutText)}</div>
-          ${shortcutNote ? `<p class="text-[11px] text-emerald-200/90 leading-relaxed">${escapeHtml(shortcutNote)}</p>` : ''}
+          ${shortcutNote ? `<p class="text-[11px] text-emerald-200/90 leading-relaxed">${formatSolutionText(shortcutNote)}</p>` : ''}
         </div>` : ''}
 
         ${includePractice ? `
         <div class="bg-[#0A192F] border border-sky-400/30 rounded-xl p-2.5 space-y-1.5">
           <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-sky-400">Practice Question for this Formula</div>
-          <p class="text-xs text-slate-200 leading-relaxed">${escapeHtml(practiceQ)}</p>
+          <p class="text-xs text-slate-200 leading-relaxed">${formatSolutionText(practiceQ)}</p>
 
           <button type="button" id="howto-btn-${uid}" aria-expanded="false"
             onclick="toggleArrowPanel('howto-btn-${uid}', 'howto-panel-${uid}')"
@@ -1578,6 +1581,32 @@
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
+    }
+
+    function normalizeInlineMathText(text = '') {
+      return String(text || '')
+        .replace(/\r\n/g, '\n')
+        // Strip legacy "Unverified scan (XX):" prefix from older cloud-saved notes
+        .replace(/^Unverified scan\s*\(([^)]+)\):\s*/i, '$1: ')
+        // Convert display $$...$$ or \[...\] inside parentheses to inline $...$
+        .replace(/\(\s*(?:\$\$|\\\[)\s*([^\n]+?)\s*(?:\$\$|\\\])\s*\)/g, (_, expr) => `($${expr.trim()}$)`)
+        // Convert inline-embedded $$...$$ or \[...\] surrounded by text on the same line to $...$
+        .replace(/([^\n])\s*(?:\$\$|\\\[)\s*([^\n]+?)\s*(?:\$\$|\\\])\s*([^\n])/g, (_, before, expr, after) => `${before} $${expr.trim()}$ ${after}`)
+        // Collapse accidental newlines inside parenthesized symbols: "(\n E_b \n)" -> "(E_b)"
+        .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '($1)')
+        // Pull orphaned closing punctuation back onto the preceding line
+        .replace(/\n+\s*([).,;:])/g, '$1');
+    }
+
+    function formatSolutionText(text = '') {
+      const safe = escapeHtml(normalizeInlineMathText(text));
+      return safe
+        .replace(/\.\s+(\d+\.\s+)/g, '.\n$1')
+        .replace(/(^|\n)\s*[.,':]+\s*(?=\n|$)/g, '$1')
+        .replace(/,\s*\n/g, '\n')
+        .replace(/\n{2,}/g, '\n')
+        .trim()
+        .replace(/\n/g, '<br>');
     }
 
     function getScannedImageHashes() {
@@ -2466,7 +2495,6 @@
         }
       }
 
-      // Unlock and show solution breakdown only AFTER picking an option
       const box = document.getElementById(`exercise-detail-${idx}`);
       const toggleBtn = document.getElementById(`exercise-toggle-btn-${idx}`);
       if (toggleBtn) {
@@ -2519,7 +2547,6 @@
         return;
       }
 
-      // Enforce Answer-First Lock: cannot open solution until an option is selected
       const hasAnswered =
         (activeUser?.dailyReviewedIds || []).includes(itemId) ||
         Boolean(activeUser?.dailyAnswers?.[itemId]);
@@ -2706,7 +2733,7 @@
             </span>
           </div>
 
-          <p class="text-xs text-white font-semibold leading-relaxed">${escapeHtml(item.question)}</p>
+          <p class="text-xs text-white font-semibold leading-relaxed">${formatSolutionText(item.question)}</p>
 
           <div id="exercise-choices-${idx}" class="space-y-2">
             ${choicesHtml}
@@ -2865,7 +2892,9 @@
         extractFormulaSubKeys(extractedFormula).forEach(k => existingFormulaKeys.add(k));
 
         const subjectCat = ['EE', 'ESAS', 'MATH'].includes(draft.subject) ? draft.subject : 'EE';
-        const keypointLine = String(draft.keypoints || '').split(/\r?\n/)[0].trim();
+        const keypointLine = normalizeInlineMathText(
+          String(draft.keypoints || '').split(/\r?\n/)[0].trim()
+        );
         const calcText = isApplicableField(draft.calculator)
           ? String(draft.calculator).replace(/\r?\n/g, ' • ')
           : `Answer: ${draft.answer || 'See solution'}`;
@@ -3007,19 +3036,6 @@
       renderExerciseQuestions(user);
       await persistUserProfile(user);
       showToast('Worked Guide updated!');
-    }
-
-    function formatSolutionText(text = '') {
-      const safe = escapeHtml(text);
-      return safe
-        .replace(/\r\n/g, '\n')
-        .replace(/\(\s*\n+\s*([^()\n]+?)\s*\n+\s*\)/g, '($1)')
-        .replace(/\.\s+(\d+\.\s+)/g, '.\n$1')
-        .replace(/(^|\n)\s*[.,':]+\s*(?=\n|$)/g, '$1')
-        .replace(/,\s*\n/g, '\n')
-        .replace(/\n{2,}/g, '\n')
-        .trim()
-        .replace(/\n/g, '<br>');
     }
 
     function isApplicableField(val) {
@@ -3406,7 +3422,7 @@
             </button>
           </div>
 
-          <p class="text-xs text-white font-semibold leading-relaxed">${escapeHtml(draft.question)}</p>
+          <p class="text-xs text-white font-semibold leading-relaxed">${formatSolutionText(draft.question)}</p>
 
           <div id="scan-reveal-panel-${idx}" class="hidden space-y-3 pt-2 border-t border-[#1E3A5F]">
             ${sectionsHtml.join('')}
@@ -3973,7 +3989,7 @@
             <span class="text-[11px] font-mono-code font-bold text-amber-400">Ans: ${escapeHtml(item.answer)}</span>
           </div>
 
-          <p class="text-xs text-white font-semibold leading-relaxed">${escapeHtml(item.question)}</p>
+          <p class="text-xs text-white font-semibold leading-relaxed">${formatSolutionText(item.question)}</p>
 
           ${isApplicableField(item.keypoints) ? `
           <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
@@ -4010,9 +4026,8 @@
       typesetMath(list);
     }
 
-    // ==================== COMPLETE REE VAULT: 87 FORMULAS + 60 THEORETICAL CONCEPTS ====================
+    // ==================== COMPLETE REE VAULT: 68 FORMULAS + 60 THEORETICAL CONCEPTS ====================
     const vaultData = [
-      // ===================== 87 FORMULAS (EE: 39, ESAS: 23, MATH: 25) =====================
       // --- EE FORMULAS (30) ---
       { type: 'FORMULA', cat: 'EE', title: 'Balanced Three-Phase Power (Line Values)', formula: '$$P_{3\\phi} = \\sqrt{3}\\, V_L I_L \\cos\\theta, \\quad Q_{3\\phi} = \\sqrt{3}\\, V_L I_L \\sin\\theta, \\quad S_{3\\phi} = \\sqrt{3}\\, V_L I_L$$', calc: 'DEG mode: √(3) × V_L × I_L × cos(θ)', note: 'Applies to both Wye and Delta balanced loads when V_L and I_L are line-to-line voltage and line current.' },
       { type: 'FORMULA', cat: 'EE', title: 'Two-Wattmeter Method (Power & Angle)', formula: '$$P_T = W_1 + W_2, \\quad \\tan\\theta = \\sqrt{3}\\left(\\frac{W_1 - W_2}{W_1 + W_2}\\right)$$', calc: 'DEG mode: SHIFT tan( √(3) × (W1 - W2) ÷ (W1 + W2) )', note: 'If pf < 0.5, one wattmeter reads negative; if pf = 0.5, one reads zero; if pf = 1, W₁ = W₂.' },
@@ -4029,140 +4044,251 @@
       { type: 'FORMULA', cat: 'EE', title: 'DC Generator EMF & Motor Back-EMF', formula: '$$E_g = \\frac{P \\Phi Z N}{60 A}, \\quad V_t = E_g - I_a R_a\\text{ (Gen)}, \\quad V_t = E_b + I_a R_a\\text{ (Motor)}$$', calc: 'Lap winding: A = P; Wave winding: A = 2.', note: 'Developed electromagnetic torque T = (P Φ Z I_a) / (2π A) = E_b I_a / ω_m.' },
       { type: 'FORMULA', cat: 'EE', title: 'Synchronous Generator Power-Angle Equation', formula: '$$P = \\frac{|E_f||V_t|}{X_s} \\sin\\delta$$', calc: 'DEG mode: (Ef × Vt ÷ Xs) × sin(δ); P_max occurs at δ = 90°', note: 'δ is the torque/power angle between internal excitation voltage E_f and terminal voltage V_t.' },
       { type: 'FORMULA', cat: 'EE', title: 'Transmission Line GMD & GMR (Inductance & Capacitance)', formula: '$$L = 2 \\times 10^{-7} \\ln\\left(\\frac{\\text{GMD}}{\\text{GMR}_L}\\right)\\text{ H/m}, \\quad C_n = \\frac{2\\pi\\varepsilon_0}{\\ln(\\text{GMD}/r)}\\text{ F/m}$$', calc: 'Equilateral spacing D: GMD = D; Flat spacing D: GMD = ∛(2) D ≈ 1.26 D', note: 'GMR_L = 0.7788 r for a solid round non-magnetic conductor.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Surge Impedance Loading (SIL) & ABCD Parameters', formula: '$$Z_c = \\sqrt{\\frac{L}{C}}, \\quad \\text{SIL} = \\frac{V_L^2}{Z_c}, \\quad A D - B C = 1$$', calc: 'SIL in MW when V_L is in kV and Z_c is in ohms.', note: 'At SIL, reactive power absorbed by line inductance equals reactive power generated by line capacitance.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Delta-Wye & Wye-Delta Impedance Transformation', formula: '$$Z_1 = \\frac{Z_b Z_c}{Z_a + Z_b + Z_c}, \\quad Z_a = \\frac{Z_1 Z_2 + Z_2 Z_3 + Z_3 Z_1}{Z_1}$$', calc: 'Balanced equal impedances: Z_Y = Z_Δ ÷ 3; Z_Δ = 3 × Z_Y', note: 'Delta-to-Wye divides by the sum of all three delta impedances; Wye-to-Delta divides by the opposite wye branch.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Open-Delta (V-V) Transformer Bank Capacity', formula: '$$S_{V\\text{-}V} = \\sqrt{3}\\, S_{1\\phi} = 0.5774\\, S_{\\Delta\\text{-}\\Delta}$$', calc: '57.74% of closed delta capacity; each remaining unit carries 86.6% of its kVA at unity pf.', note: 'Removing one transformer from a closed 3-unit delta bank reduces total 3-phase capacity to 57.7%.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Illumination: Inverse Square & Cosine Law', formula: '$$E = \\frac{I \\cos\\theta}{d^2} = \\frac{I \\cos^3\\theta}{h^2}, \\quad E_{\\text{avg}} = \\frac{\\Phi_{\\text{total}} \\times \\text{CU} \\times \\text{MF}}{A}$$', calc: '1 foot-candle = 10.764 lux (lm/m²); 1 lumen/ft² = 1 fc.', note: 'CU = Coefficient of Utilization; MF = Maintenance Factor (Light Loss Factor).' },
-      { type: 'FORMULA', cat: 'EE', title: 'Skin Effect & AC Resistance Ratio', formula: '$$\\delta = \\sqrt{\\frac{2\\rho}{\\omega\\mu}}, \\quad R_{\\text{ac}} \\approx k_{\\text{skin}} R_{\\text{dc}}$$', calc: 'Skin depth δ decreases as frequency f or permeability μ increases.', note: 'Higher frequency concentrates AC current near the conductor surface, increasing effective resistance.' },
-      { type: 'FORMULA', cat: 'EE', title: 'RC & RL First-Order Transient Response', formula: '$$x(t) = x(\\infty) + [x(0^+) - x(\\infty)]e^{-t/\\tau}, \\quad \\tau_{RC} = RC, \\quad \\tau_{RL} = \\frac{L}{R}$$', calc: 'At t = τ: 63.2% change; at t = 5τ: 99.3% (steady state).', note: 'Capacitor voltage v_C(t) and inductor current i_L(t) cannot change instantaneously.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Economic Dispatch & Incremental Fuel Cost', formula: '$$\\frac{dC_1}{dP_1} = \\frac{dC_2}{dP_2} = \\lambda, \\quad P_1 + P_2 = P_D$$', calc: 'Differentiate each cost curve C_i(P_i) with respect to P_i and equate to system λ.', note: 'Neglecting transmission losses, optimal generation occurs when all units operate at equal incremental cost λ.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Symmetrical Components Operator (a-Operator)', formula: '$$a = 1\\angle 120^\\circ = -0.5 + j0.866, \\quad a^2 = 1\\angle 240^\\circ, \\quad 1 + a + a^2 = 0$$', calc: 'MENU → 2 (Complex): Store 1∠120 into memory A for fast matrix multiplies.', note: 'V_a = V_a0 + V_a1 + V_a2; zero-sequence V_a0 = (1/3)(V_a + V_b + V_c).' },
-      { type: 'FORMULA', cat: 'EE', title: 'Line-to-Line & Double Line-to-Ground Faults', formula: '$$I_{f,\\text{LL}} = \\frac{\\sqrt{3}\\, V_f}{Z_1 + Z_2 + Z_f}, \\quad Z_{\\text{eq,LLG}} = Z_1 + [Z_2 \\parallel (Z_0 + 3Z_f)]$$', calc: 'LL fault uses only positive & negative sequence networks (no Z0).', note: 'Zero-sequence current flows only when ground is involved in the fault.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Load Factor, Demand Factor & Diversity Factor', formula: '$$\\text{DF} = \\frac{\\text{Max Demand}}{\\text{Connected Load}}, \\quad \\text{LF} = \\frac{\\text{Avg Load}}{\\text{Peak Demand}}, \\quad \\text{DivF} = \\frac{\\sum \\text{Indiv. Max Demands}}{\\text{Coincident Max Demand}}$$', calc: 'Demand Factor ≤ 1; Load Factor ≤ 1; Diversity Factor ≥ 1.', note: 'Average Load = Total kWh consumed over period ÷ Total hours in period.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Alternator Pitch Factor & Distribution Factor', formula: '$$k_p = \\cos\\left(\\frac{\\rho}{2}\\right), \\quad k_d = \\frac{\\sin(n\\gamma/2)}{n\\sin(\\gamma/2)}, \\quad E = 4.44 k_p k_d f N \\Phi$$', calc: 'DEG mode: ρ = short-pitch angle in electrical degrees; γ = slot angle = 180° / slots per pole.', note: 'Winding factor k_w = k_p × k_d reduces harmonic distortion in generated EMF.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Auto-Transformer kVA Rating & Conductive Power', formula: '$$S_{\\text{auto}} = \\left(\\frac{V_H}{V_H - V_L}\\right) S_{2\\text{-winding}}, \\quad P_{\\text{cond}} = \\left(1 - \\frac{1}{a}\\right) P_{\\text{total}}$$', calc: 'Step-down ratio a = V_H / V_L > 1.', note: 'An autotransformer transfers power both inductively (transformed) and conductively.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Corona Disruptive Critical Voltage (Peek’s Formula)', formula: '$$V_d = 21.2\\, m_0\\, \\delta\\, r\\, \\ln\\left(\\frac{D}{r}\\right)\\text{ kV}_{\\text{rms, phase}}$$', calc: 'Air density factor δ = (3.92 b) / (273 + t°C), with barometric pressure b in cmHg.', note: 'Increasing conductor radius r (e.g., ACSR or bundled conductors) raises V_d and reduces corona loss.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Transmission Line Charging Current & Reactive Power', formula: '$$I_c = 2\\pi f C_n V_\\phi, \\quad Q_c = 3 V_\\phi I_c = \\omega C_n V_L^2$$', calc: 'C_n is phase-to-neutral capacitance; V_L is line-to-line voltage.', note: 'Line charging current leads phase voltage by 90° and causes Ferranti voltage rise at light load.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Power System Swing Equation & Inertia Constant H', formula: '$$M = \\frac{G H}{\\pi f}, \\quad M \\frac{d^2\\delta}{dt^2} = P_m - P_e = P_a$$', calc: 'Stored kinetic energy at synchronous speed = G × H (in MJ).', note: 'G is machine MVA rating; H is inertia constant in MJ/MVA (seconds).' },
+      { type: 'FORMULA', cat: 'EE', title: 'Surge Impedance Loading (SIL) & ABCD Parameters', formula: '$$Z_c = \\sqrt{\\frac{L}{C}}, \\quad \\text{SIL} = \\frac{V_L^2}{Z_c}, \\quad A D - B C = 1$$', calc: 'SIL in MW when V_L is in kV and Z_c is in Ohms.', note: 'At SIL, reactive power generated by line capacitance equals reactive power absorbed by line inductance (flat voltage profile).' },
+      { type: 'FORMULA', cat: 'EE', title: 'Economic Dispatch (Equal Incremental Cost)', formula: '$$\\frac{dC_1}{dP_1} = \\frac{dC_2}{dP_2} = \\lambda, \\quad P_1 + P_2 = P_D$$', calc: 'Differentiate each cost curve C_i(P_i), equate to λ, and solve with total load P_D.', note: 'When transmission losses are included, multiply each incremental cost by its penalty factor L_i = 1 / (1 - ∂P_L/∂P_i).' },
+      { type: 'FORMULA', cat: 'EE', title: 'Delta-Wye & Wye-Delta Impedance Transformation', formula: '$$Z_1 = \\frac{Z_b Z_c}{Z_a + Z_b + Z_c}, \\quad Z_a = \\frac{Z_1 Z_2 + Z_2 Z_3 + Z_3 Z_1}{Z_1}$$', calc: 'For three equal impedances: Z_Y = Z_Δ ÷ 3 and Z_Δ = 3 × Z_Y.', note: 'Z_1 is the Wye branch connected to the node between Delta branches Z_b and Z_c.' },
+      { type: 'FORMULA', cat: 'EE', title: 'First-Order RC & RL Transient Response', formula: '$$x(t) = x(\\infty) + [x(0^+) - x(\\infty)] e^{-t/\\tau}, \\quad \\tau_{RC} = RC, \\quad \\tau_{RL} = \\frac{L}{R}$$', calc: 'Capacitor voltage v_C(0⁺) = v_C(0⁻); Inductor current i_L(0⁺) = i_L(0⁻).', note: 'Transient reaches ~99.3% of steady state after 5 time constants (5τ).' },
+      { type: 'FORMULA', cat: 'EE', title: 'Illumination: Inverse Square & Cosine Law', formula: '$$E = \\frac{I}{d^2}\\cos\\theta = \\frac{I h}{(h^2 + r^2)^{3/2}}, \\quad N_{\\text{lamps}} = \\frac{E \\times A}{\\Phi_{\\text{lamp}} \\times \\text{UF} \\times \\text{MF}}$$', calc: 'h = mounting height, r = horizontal distance from directly below lamp.', note: '1 lux = 1 lumen/m²; 1 foot-candle = 1 lumen/ft² ≈ 10.764 lux.' },
+      { type: 'FORMULA', cat: 'EE', title: 'Skin Effect & DC-to-AC Resistance Ratio', formula: '$$\\delta = \\sqrt{\\frac{2}{\\omega \\mu \\sigma}} = \\frac{1}{\\sqrt{\\pi f \\mu \\sigma}}, \\quad R_{\\text{AC}} \\approx k_{\\text{skin}} R_{\\text{DC}}$$', calc: 'At 60 Hz in copper, skin depth δ ≈ 8.5 mm; R_AC is ~2% higher than R_DC for typical ACSR.', note: 'Skin depth decreases as frequency f, permeability μ, or conductivity σ increases.' },
+      { type: 'FORMULA', cat: 'EE', title: 'Conductor Resistance & Temperature Coefficient', formula: '$$R = \\rho\\frac{L}{A}, \\quad R_2 = R_1\\left[1 + \\alpha_1(T_2 - T_1)\\right] = R_1\\left(\\frac{T_0 + T_2}{T_0 + T_1}\\right)$$', calc: 'Inferred absolute zero T₀ = 234.5 °C for annealed copper; 228.1 °C for aluminum.', note: '1 circular mil (CM) = (π/4) mil²; 1000 CM = 1 kcmil (MCM).' },
+      { type: 'FORMULA', cat: 'EE', title: 'Insulator String Efficiency (Suspension Discs)', formula: '$$\\eta_{\\text{string}} = \\frac{V_{\\text{string}}}{n \\times V_{\\text{disc,nearest}}}$$', calc: 'n = number of suspension discs; V_disc,nearest is the disc closest to the line conductor.', note: 'Grading rings or longer cross-arms equalize shunt capacitance currents and raise string efficiency.' },
+      { type: 'FORMULA', cat: 'EE', title: 'Corona Disruptive Critical Voltage (Peek\'s Formula)', formula: '$$V_d = m_0 g_0 \\delta r \\ln\\left(\\frac{D}{r}\\right), \\quad \\delta = \\frac{3.92 b}{273 + t}$$', calc: 'g₀ = 21.21 kV_rms/cm (30 kV_peak/cm) in air at 25 °C and 76 cmHg.', note: 'Bundled conductors increase effective radius, raising V_d and reducing corona power loss.' },
+      { type: 'FORMULA', cat: 'EE', title: 'Short, Medium & Long Transmission Line Models', formula: '$$V_S = A V_R + B I_R, \\quad I_S = C V_R + D I_R, \\quad \\%\\%\\text{VR} = \\frac{|V_S|/|A| - |V_R|}{|V_R|} \\times 100\\%$$', calc: 'Short line (<80 km): A = D = 1, B = Z, C = 0. Nominal-π: A = D = 1 + YZ/2.', note: 'Ferranti effect occurs at light/no load on long lines when |V_R| > |V_S|.' },
+      { type: 'FORMULA', cat: 'EE', title: 'Symmetrical Components Operator (a-Operator)', formula: '$$a = 1\\angle 120^\\circ = -0.5 + j0.866, \\quad a^2 = 1\\angle 240^\\circ, \\quad 1 + a + a^2 = 0$$', calc: 'V_a0 = (V_a + V_b + V_c)/3; V_a1 = (V_a + a V_b + a² V_c)/3.', note: 'Zero-sequence currents can only flow to ground if there is a grounded neutral path.' },
+      { type: 'FORMULA', cat: 'EE', title: 'Synchronous Condenser & V-Curve Excitation', formula: '$$Q = \\frac{|V_t|}{X_s}\\left(|E_f|\\cos\\delta - |V_t|\\right)$$', calc: 'Over-excited (|E_f|cosδ > |V_t|) → supplies lagging kVAR (acts like capacitor).', note: 'Under-excited synchronous motor operates at lagging pf and absorbs reactive power.' },
+      { type: 'FORMULA', cat: 'EE', title: 'Autotransformer Power Transformed vs. Conducted', formula: '$$S_{\\text{transformed}} = S_{\\text{total}}\\left(1 - \\frac{V_L}{V_H}\\right), \\quad S_{\\text{conducted}} = S_{\\text{total}}\\left(\\frac{V_L}{V_H}\\right)$$', calc: 'A small voltage step (V_L / V_H close to 1) gives huge kVA rating advantage over a two-winding transformer.', note: 'Autotransformers lack electrical isolation between primary and secondary.' },
+      { type: 'FORMULA', cat: 'EE', title: 'Current Transformer (CT) & Potential Transformer (PT) Burden', formula: '$$S_{\\text{burden}} = I_2^2 Z_{\\text{burden}}\\text{ (CT)}, \\quad S_{\\text{burden}} = \\frac{V_2^2}{Z_{\\text{burden}}}\\text{ (PT)}$$', calc: 'Standard CT secondary rating is 5 A (or 1 A); standard PT secondary rating is 115 V or 120 V.', note: 'Never open-circuit the secondary of an energized CT—dangerous high voltage develops across open terminals.' },
+      { type: 'FORMULA', cat: 'EE', title: 'Energy Meter (Watthour Meter) Constant & Speed', formula: '$$P\\text{ (kW)} = \\frac{3600 \\times N_{\\text{rev}}}{K_h \\times t\\text{ (sec)}}$$', calc: 'K_h = meter constant in rev/kWh; N_rev = disc revolutions in t seconds.', note: 'Compare measured kW against V I cosθ to find percent registration error.' },
 
       // --- ESAS & PEC FORMULAS (18) ---
-      { type: 'FORMULA', cat: 'ESAS', title: 'PEC Voltage Drop (1-Phase & 3-Phase Copper)', formula: '$$\\text{VD}_{1\\phi} = \\frac{2 K I L}{\\text{CM}}, \\quad \\text{VD}_{3\\phi} = \\frac{\\sqrt{3}\\, K I L}{\\text{CM}}$$', calc: 'K ≈ 12.9 Ω·CM/ft for Copper (21.2 for Aluminum); L = one-way length in ft.', note: 'PEC recommends ≤ 3% drop on branch circuits and ≤ 5% combined feeder + branch drop.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Conductor Resistance & Temperature Coefficient', formula: '$$R = \\rho \\frac{L}{A}, \\quad R_2 = R_1[1 + \\alpha_1(T_2 - T_1)] = R_1\\left(\\frac{T + T_2}{T + T_1}\\right)$$', calc: 'Annealed copper inferred zero-resistance temp T ≈ 234.5°C.', note: 'If a wire is drawn to n times its original length with constant volume, R_new = n² R_old.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'PEC Continuous Load & Motor Branch Sizing', formula: '$$I_{\\text{ampacity}} \\ge 1.25\\, I_{\\text{continuous}} + I_{\\text{non-cont}}, \\quad I_{\\text{motor,wire}} \\ge 1.25\\, I_{\\text{FLC}}$$', calc: 'For multiple motors: 125% of largest motor FLC + 100% of all other motors.', note: 'Always use PEC Table FLC values (not nameplate amperes) when sizing branch conductors and OCPD.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Ideal Gas Laws & Polytropic Processes', formula: '$$P V = m R T, \\quad \\frac{P_1 V_1}{T_1} = \\frac{P_2 V_2}{T_2}, \\quad P_1 V_1^n = P_2 V_2^n$$', calc: 'Always convert T to Kelvin (T_K = °C + 273.15) and P to absolute pressure.', note: 'n = 0 (isobaric), n = 1 (isothermal), n = k = c_p/c_v (isentropic), n = ∞ (isochoric).' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Carnot Heat Engine & Refrigeration COP', formula: '$$\\eta_{\\text{Carnot}} = 1 - \\frac{T_L}{T_H}, \\quad \\text{COP}_R = \\frac{T_L}{T_H - T_L}, \\quad \\text{COP}_{HP} = \\text{COP}_R + 1$$', calc: 'Temperatures T_L and T_H MUST be in Kelvin or Rankine.', note: '1 Ton of Refrigeration = 3.517 kW = 12,000 BTU/hr = 200 BTU/min.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'First Law of Thermodynamics (Steady-Flow Energy)', formula: '$$\\dot{Q} - \\dot{W}_s = \\dot{m}\\left[(h_2 - h_1) + \\frac{v_2^2 - v_1^2}{2} + g(z_2 - z_1)\\right]$$', calc: 'Watch units: v²/2 is in J/kg; divide by 1000 to match enthalpy h in kJ/kg.', note: 'For an adiabatic turbine with negligible KE/PE change: w_t = h_1 - h_2.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Bernoulli Equation & Hydroelectric Power', formula: '$$\\frac{P_1}{\\gamma} + \\frac{v_1^2}{2g} + z_1 = \\frac{P_2}{\\gamma} + \\frac{v_2^2}{2g} + z_2 + h_L, \\quad P_{\\text{hydro}} = \\eta \\rho g Q H$$', calc: 'Water: ρ = 1000 kg/m³, g = 9.81 m/s², γ = 9810 N/m³.', note: 'Continuity equation for incompressible flow: A_1 v_1 = A_2 v_2 = Q.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Projectile Motion & Uniformly Accelerated Kinematics', formula: '$$v = v_0 + a t, \\quad s = v_0 t + \\frac{1}{2}a t^2, \\quad R = \\frac{v_0^2 \\sin(2\\theta)}{g}, \\quad H_{\\max} = \\frac{v_0^2 \\sin^2\\theta}{2g}$$', calc: 'DEG mode: Maximum horizontal range occurs at launch angle θ = 45°.', note: 'Total time of flight on level ground: T = (2 v_0 sin θ) / g.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Work, Kinetic/Potential Energy & Impulse-Momentum', formula: '$$\\text{KE} = \\frac{1}{2} m v^2, \\quad \\text{PE} = m g h, \\quad F\\,\\Delta t = m(v_2 - v_1), \\quad e = \\frac{v_{2B} - v_{2A}}{v_{1A} - v_{1B}}$$', calc: 'Coefficient of restitution e = 1 (elastic), e = 0 (perfectly inelastic).', note: 'Linear momentum is conserved in all collisions with zero net external impulse.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Strength of Materials: Stress, Strain & Torsion', formula: '$$\\sigma = \\frac{P}{A}, \\quad \\delta = \\frac{P L}{A E}, \\quad \\tau_{\\max} = \\frac{T r}{J} = \\frac{16 T}{\\pi d^3}, \\quad \\sigma_b = \\frac{M y}{I}$$', calc: 'Solid circular shaft polar moment J = π d⁴ / 32; area moment I = π d⁴ / 64.', note: 'Factor of Safety FS = Ultimate (or Yield) Strength ÷ Working Stress.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Engineering Economy: Compound Interest & Annuities', formula: '$$F = P(1 + i)^n, \\quad P = A\\left[\\frac{(1+i)^n - 1}{i(1+i)^n}\\right], \\quad i_{\\text{eff}} = \\left(1 + \\frac{r}{m}\\right)^m - 1$$', calc: 'Capitalized Cost (n → ∞): P = A / i.', note: 'Always match interest rate i per period with total number of compounding periods n.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Depreciation: Straight-Line, Sum-of-Years & Declining', formula: '$$d_{\\text{SL}} = \\frac{FC - SV}{n}, \\quad d_k = \\frac{n - k + 1}{n(n+1)/2}(FC - SV), \\quad r_{\\text{DB}} = 1 - \\left(\\frac{SV}{FC}\\right)^{1/n}$$', calc: 'Book value at year k: BV_k = FC - accumulated depreciation.', note: 'FC = First Cost, SV = Salvage Value, n = useful economic life in years.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'BJT & MOSFET Amplifier Gain & Biasing', formula: '$$I_C = \\beta I_B, \\quad I_E = (\\beta + 1)I_B, \\quad A_v = -g_m R_C, \\quad g_m = \\frac{I_C}{V_T}\\;(V_T \\approx 26\\text{ mV})$$', calc: 'α = β / (β + 1); β = α / (1 - α).', note: 'In saturation mode for silicon BJT, V_BE ≈ 0.7 V and V_CE(sat) ≈ 0.2 V.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Operational Amplifier (Inverting & Non-Inverting)', formula: '$$A_{v,\\text{inv}} = -\\frac{R_f}{R_{\\text{in}}}, \\quad A_{v,\\text{non-inv}} = 1 + \\frac{R_f}{R_1}, \\quad \\text{dB} = 20\\log_{10}|A_v|$$', calc: 'Power gain in dB = 10 log₁₀(P_out / P_in); Voltage/Current gain in dB = 20 log₁₀(A).', note: 'Ideal op-amp assumptions: infinite input impedance, zero output impedance, and V_+ = V_-.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Ideal Gas & Chemical Stoichiometry (Molarity & pH)', formula: '$$n = \\frac{m}{\\text{MW}}, \\quad M = \\frac{\\text{moles solute}}{\\text{L solution}}, \\quad \\text{pH} = -\\log_{10}[H^+], \\quad \\text{pH} + \\text{pOH} = 14$$', calc: 'STP: 1 mole of ideal gas occupies 22.414 L at 0°C (273.15 K) and 1 atm.', note: 'Dilution formula: M_1 V_1 = M_2 V_2.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Heat Transfer: Conduction, Convection & Radiation', formula: '$$\\dot{Q}_{\\text{cond}} = \\frac{k A \\Delta T}{L}, \\quad \\dot{Q}_{\\text{conv}} = h A (T_s - T_\\infty), \\quad \\dot{Q}_{\\text{rad}} = \\varepsilon \\sigma A (T_s^4 - T_{\\text{surr}}^4)$$', calc: 'Stefan-Boltzmann constant σ = 5.67 × 10⁻⁸ W/(m²·K⁴); T must be in Kelvin.', note: 'Thermal resistances in series add directly: R_total = L₁/(k₁A) + L₂/(k₂A).' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Boolean Algebra & Digital Logic Identities', formula: '$$\\overline{A \\cdot B} = \\overline{A} + \\overline{B}, \\quad \\overline{A + B} = \\overline{A} \\cdot \\overline{B}, \\quad A + \\overline{A}B = A + B$$', calc: 'N-bit binary unsigned range: 0 to 2^N - 1; 2’s complement: -2^(N-1) to 2^(N-1) - 1.', note: 'De Morgan’s Theorems: Break the bar and change the operator (AND ↔ OR).' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Centrifugal Force, Banking Angle & Rotational Dynamics', formula: '$$F_c = \\frac{m v^2}{r} = m \\omega^2 r, \\quad \\tan\\theta = \\frac{v^2}{g r}, \\quad \\tau = I \\alpha, \\quad \\text{KE}_{\\text{rot}} = \\frac{1}{2} I \\omega^2$$', calc: 'Solid cylinder/disk I = (1/2) m r²; Solid sphere I = (2/5) m r².', note: 'Ideal banking angle θ requires zero friction force to keep a vehicle from skidding.' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'PEC Voltage Drop (Single-Phase & Three-Phase)', formula: '$$\\text{VD}_{1\\phi} = \\frac{2 K I L}{\\text{CM}}, \\quad \\text{VD}_{3\\phi} = \\frac{\\sqrt{3}\\, K I L}{\\text{CM}}$$', calc: 'Copper K ≈ 12.9 Ω·CM/ft; Aluminum K ≈ 21.2 Ω·CM/ft (L is one-way length in ft).', note: 'PEC recommends max 3% voltage drop on branch circuits and max 5% combined (feeder + branch).' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'PEC Motor Branch Circuit & Feeder Sizing', formula: '$$I_{\\text{cond}} \\ge 1.25\\, I_{\\text{FLC}}, \\quad I_{\\text{feeder}} \\ge 1.25\\, I_{\\text{largest}} + \\sum I_{\\text{others}}$$', calc: 'Use PEC Table FLC values, NOT motor nameplate current, for conductor sizing.', note: 'Inverse-time breaker max rating is typically 250% of motor FLC.' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'PEC Continuous vs. Non-Continuous Load Sizing', formula: '$$I_{\\text{OCPD/cond}} \\ge 1.25\\, I_{\\text{continuous}} + 1.00\\, I_{\\text{non-continuous}}$$', calc: 'Continuous load = expected to run at maximum current for 3 hours or more.', note: 'Apply temperature and conduit-fill derating factors to base conductor ampacity.' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'Thermodynamics: First Law & Ideal Gas Laws', formula: '$$Q - W = \\Delta U + \\Delta KE + \\Delta PE, \\quad P V = m R T, \\quad \\frac{P_1 V_1}{T_1} = \\frac{P_2 V_2}{T_2}$$', calc: 'Always convert T to Kelvin (K = °C + 273.15) and P to absolute pressure (P_abs = P_gauge + P_atm).', note: 'For air: R = 0.287 kJ/(kg·K), k = c_p / c_v = 1.4.' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'Carnot Heat Engine & Refrigeration COP', formula: '$$\\eta_{\\text{Carnot}} = 1 - \\frac{T_L}{T_H}, \\quad \\text{COP}_R = \\frac{T_L}{T_H - T_L}, \\quad \\text{COP}_{HP} = \\frac{T_H}{T_H - T_L}$$', calc: 'Temperatures T_L and T_H MUST be in Kelvin or Rankine.', note: '1 Ton of Refrigeration (TOR) = 3.517 kW = 12,000 BTU/hr = 200 BTU/min.' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'Fluid Mechanics: Continuity, Bernoulli & Head Loss', formula: '$$Q = A_1 v_1 = A_2 v_2, \\quad \\frac{P_1}{\\gamma} + \\frac{v_1^2}{2g} + z_1 = \\frac{P_2}{\\gamma} + \\frac{v_2^2}{2g} + z_2 + h_L, \\quad h_f = f \\frac{L}{D} \\frac{v^2}{2g}$$', calc: 'Hydraulic power P = γ Q H = ρ g Q H (in Watts when ρ in kg/m³, Q in m³/s, H in m).', note: 'Reynolds number Re = ρ v D / μ; laminar flow in pipes when Re < 2,100.' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'Engineering Economy: Compound Interest & Annuities', formula: '$$F = P(1 + i)^n, \\quad P = A\\left[\\frac{(1 + i)^n - 1}{i(1 + i)^n}\\right], \\quad i_{\\text{eff}} = \\left(1 + \\frac{r}{m}\\right)^m - 1$$', calc: 'Perpetuity present worth: P = A ÷ i. Continuous compounding: F = P e^(r n).', note: 'Match interest period i with payment period n (e.g., monthly rate = r/12, n = 12 × years).' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'Depreciation: Straight-Line, Sinking Fund & DB', formula: '$$d_{\\text{SL}} = \\frac{C_0 - C_L}{n}, \\quad d_{\\text{SF}} = \\frac{(C_0 - C_L)\\, i}{(1 + i)^n - 1}, \\quad k_{\\text{DB}} = 1 - \\left(\\frac{C_L}{C_0}\\right)^{1/n}$$', calc: 'Book value after m years: BV_m = C₀ - Σ d_j (or C₀(1 - k)^m for Declining Balance).', note: 'Sum-of-the-Years-Digits (SOYD) sum = n(n + 1)/2.' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'Strength of Materials: Axial Stress, Strain & Torsion', formula: '$$\\sigma = \\frac{P}{A}, \\quad \\delta = \\frac{P L}{A E}, \\quad \\tau_{\\max} = \\frac{T r}{J} = \\frac{16 T}{\\pi d^3}, \\quad \\theta = \\frac{T L}{J G}$$', calc: 'Solid circular shaft polar moment J = π d⁴ / 32; Power P_shaft = 2π N T / 60.', note: 'Factor of Safety FS = Ultimate (or Yield) Stress ÷ Working Stress.' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'Projectile Motion & Uniform Acceleration', formula: '$$v = v_0 + a t, \\quad s = v_0 t + \\frac{1}{2}a t^2, \\quad v^2 = v_0^2 + 2 a s, \\quad R = \\frac{v_0^2 \\sin(2\\theta)}{g}$$', calc: 'Max projectile range occurs at θ = 45°; max height H = (v₀ sinθ)² ÷ (2g).', note: 'g = 9.81 m/s² = 32.2 ft/s².' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'Work, Kinetic Energy, Potential Energy & Impulse', formula: '$$KE = \\frac{1}{2}m v^2, \\quad PE = m g h, \\quad F\\,\\Delta t = m(v_2 - v_1), \\quad e = \\frac{v_{B2} - v_{A2}}{v_{A1} - v_{B1}}$$', calc: 'Coefficient of restitution e = 1 for perfectly elastic collision; e = 0 for perfectly plastic.', note: 'Efficiency η = P_out / P_in.' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'Heat Transfer: Conduction, Convection & Radiation', formula: '$$\\dot{Q}_{\\text{cond}} = \\frac{k A \\Delta T}{L}, \\quad \\dot{Q}_{\\text{conv}} = h A (T_s - T_\\infty), \\quad \\dot{Q}_{\\text{rad}} = \\varepsilon \\sigma A (T_s^4 - T_{\\text{surr}}^4)$$', calc: 'Stefan-Boltzmann constant σ = 5.67 × 10⁻⁸ W/(m²·K⁴); T must be in Kelvin for radiation.', note: 'Thermal resistances in series add directly: R_th,total = Σ (L_i / k_i A).' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'Chemistry: Ideal Gas, Molarity & Faraday Electrolysis', formula: '$$M = \\frac{\\text{moles solute}}{\\text{L solution}}, \\quad M_1 V_1 = M_2 V_2, \\quad m = \\frac{I\\, t\\, M_{\\text{molar}}}{n\\, F}$$', calc: 'Faraday constant F = 96,485 C/mol; STP = 0 °C (273.15 K) and 1 atm (101.325 kPa), 1 mol = 22.4 L.', note: 'pH = -log₁₀[H⁺] and pH + pOH = 14 at 25 °C.' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'BJT Transistor Biasing & Op-Amp Gain', formula: '$$I_E = I_B + I_C, \\quad I_C = \\beta I_B, \\quad A_{v,\\text{inv}} = -\\frac{R_f}{R_{\\text{in}}}, \\quad A_{v,\\text{non-inv}} = 1 + \\frac{R_f}{R_1}$$', calc: 'Silicon BJT active V_BE ≈ 0.7 V; Germanium V_BE ≈ 0.3 V.', note: 'Ideal op-amp has infinite input impedance, zero output impedance, and virtual short (V_+ = V_-) with negative feedback.' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'Digital Logic: Boolean Laws & Base Conversion', formula: '$$\\overline{A \\cdot B} = \\overline{A} + \\overline{B}, \\quad \\overline{A + B} = \\overline{A} \\cdot \\overline{B}, \\quad A + \\overline{A}B = A + B$$', calc: 'Casio BASE-N mode (MENU → 3) converts DEC, HEX, BIN, OCT directly.', note: 'n-bit unsigned binary represents numbers from 0 to 2ⁿ - 1.' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'Break-Even Analysis & Capitalized Cost', formula: '$$Q_{\\text{BE}} = \\frac{\\text{FC}}{P - \\text{VC}}, \\quad \\text{CC} = \\text{FC} + \\frac{\\text{OM}}{i} + \\frac{C_R}{(1 + i)^k - 1}$$', calc: 'FC = fixed cost, VC = variable cost per unit, P = selling price per unit.', note: 'Capitalized cost is the present worth of providing a project perpetually (n → ∞).' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'Centrifugal Pump Affinity Laws', formula: '$$\\frac{Q_2}{Q_1} = \\frac{N_2}{N_1}, \\quad \\frac{H_2}{H_1} = \\left(\\frac{N_2}{N_1}\\right)^2, \\quad \\frac{P_2}{P_1} = \\left(\\frac{N_2}{N_1}\\right)^3$$', calc: 'Flow scales linearly with speed N, head scales with N², and shaft power scales with N³.', note: 'Also applies to centrifugal fans and blowers at constant fluid density.' },
+      { type: 'FORMULA', cat: 'ESAS', title: 'PEC Grounding Electrode & Equipment Grounding', formula: '$$R_{\\text{ground}} \\le 25\\,\\Omega\\text{ (single made electrode per PEC)}$$', calc: 'If a single rod/pipe/plate electrode exceeds 25 Ω, augment with one additional electrode.', note: 'Equipment grounding conductor (EGC) size is determined by the rating of the overcurrent device protecting the circuit.' },
 
-      // --- MATH FORMULAS (20) ---
-      { type: 'FORMULA', cat: 'MATH', title: 'Complex Number Polar & Rectangular Conversion', formula: '$$z = x + jy = r\\angle\\theta, \\quad r = \\sqrt{x^2 + y^2}, \\quad \\theta = \\arctan\\left(\\frac{y}{x}\\right)$$', calc: 'Casio fx-991EX: SHIFT + (+) for Pol(x,y); SHIFT + (-) for Rec(r,θ).', note: 'De Moivre’s Theorem: (r∠θ)^n = r^n ∠ (nθ); Euler’s formula: e^(jθ) = cos θ + j sin θ.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Quadratic Equation & Vieta’s Sum/Product of Roots', formula: '$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\quad r_1 + r_2 = -\\frac{b}{a}, \\quad r_1 r_2 = \\frac{c}{a}$$', calc: 'MENU → A (Equation/Func) → 2 (Polynomial) → Degree 2.', note: 'Discriminant D = b² - 4ac: D > 0 (2 real roots), D = 0 (1 double real root), D < 0 (complex conjugates).' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Arithmetic & Geometric Progressions', formula: '$$a_n = a_1 + (n-1)d, \\quad S_n = \\frac{n}{2}(a_1 + a_n), \\quad g_n = g_1 r^{n-1}, \\quad S_\\infty = \\frac{g_1}{1 - r}\\;(|r|<1)$$', calc: 'Infinite geometric series converges only when |r| < 1.', note: 'Harmonic progression terms are reciprocals of an arithmetic progression.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Permutations, Combinations & Binomial Theorem', formula: '$$_nP_r = \\frac{n!}{(n-r)!}, \\quad _nC_r = \\frac{n!}{r!(n-r)!}, \\quad T_{r+1} = {_nC_r}\\, a^{n-r} b^r$$', calc: 'Use nPr (SHIFT ×) when order matters; nCr (SHIFT ÷) when order does not matter.', note: 'Circular permutation of n distinct objects = (n - 1)!.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Law of Sines, Law of Cosines & Triangle Area', formula: '$$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}, \\quad c^2 = a^2 + b^2 - 2ab\\cos C, \\quad K = \\sqrt{s(s-a)(s-b)(s-c)}$$', calc: 'DEG mode: Heron’s semi-perimeter s = (a + b + c) / 2; also K = (1/2)ab sin C.', note: 'Inscribed circle radius r = K / s; Circumscribed circle radius R = abc / (4K).' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Conic Sections: Eccentricity & Standard Forms', formula: '$$e = \\frac{c}{a}, \\quad \\text{Ellipse: } c^2 = a^2 - b^2\\;(e<1), \\quad \\text{Hyperbola: } c^2 = a^2 + b^2\\;(e>1)$$', calc: 'Circle: e = 0; Parabola: e = 1; Latus rectum of ellipse/hyperbola = 2b²/a.', note: 'General conic Ax² + Bxy + Cy² + Dx + Ey + F = 0: check discriminant B² - 4AC.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Differentiation Rules & Optimization', formula: '$$\\frac{d}{dx}(u v) = u v\' + v u\', \\quad \\frac{d}{dx}\\left(\\frac{u}{v}\\right) = \\frac{v u\' - u v\'}{v^2}, \\quad \\frac{d}{dx}(\\ln u) = \\frac{u\'}{u}$$', calc: 'Use SHIFT + ∫dx (d/dx) in RAD mode to verify numerical derivatives.', note: 'Critical points occur where f\'(x) = 0; f\'\'(x) < 0 gives local max, f\'\'(x) > 0 gives local min.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Related Rates & Curvature / Radius of Curvature', formula: '$$\\kappa = \\frac{|y\'\'|}{(1 + (y\')^2)^{3/2}}, \\quad \\rho = \\frac{1}{\\kappa} = \\frac{(1 + (y\')^2)^{3/2}}{|y\'\'|}$$', calc: 'Evaluate y\' and y\'\' at the given point (x₀, y₀) before substituting into ρ.', note: 'For related rates, differentiate the geometric equation with respect to time t before plugging in values.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Integration by Parts & Trig Substitution', formula: '$$\\int u\\,dv = u v - \\int v\\,du, \\quad \\int \\frac{dx}{a^2 + x^2} = \\frac{1}{a}\\arctan\\left(\\frac{x}{a}\\right) + C$$', calc: 'LIATE priority for u: Logarithmic, Inverse trig, Algebraic, Trigonometric, Exponential.', note: 'Verify definite integrals directly using the calculator ∫dx key in RAD mode.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Area Between Curves & Volume of Revolution', formula: '$$A = \\int_a^b [f(x) - g(x)]\\,dx, \\quad V_{\\text{disk}} = \\pi \\int_a^b [R(x)^2 - r(x)^2]\\,dx, \\quad V_{\\text{shell}} = 2\\pi \\int_a^b x\\,h(x)\\,dx$$', calc: 'Pappus Centroid Theorem: V = 2π r̄ A; Surface area S = 2π r̄ L.', note: 'Use disk/washer when slice is perpendicular to axis; cylindrical shell when slice is parallel.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'First-Order Linear Differential Equations', formula: '$$\\frac{dy}{dx} + P(x)y = Q(x), \\quad \\mu(x) = e^{\\int P(x)\\,dx}, \\quad y\\,\\mu(x) = \\int Q(x)\\mu(x)\\,dx + C$$', calc: 'Put ODE into standard form with dy/dx coefficient equal to 1 first.', note: 'Separable ODEs: group all y terms with dy and all x terms with dx, then integrate both sides.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Second-Order Linear Homogeneous ODEs', formula: '$$a r^2 + b r + c = 0 \\implies y = C_1 e^{r_1 x} + C_2 e^{r_2 x}\\text{ (or } e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x)\\text{)}$$', calc: 'Repeated real root r: y = (C₁ + C₂ x) e^(r x).', note: 'Roots r = α ± jβ produce damped sinusoidal oscillations with frequency β.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Laplace Transform Table (Core REE Pairs)', formula: '$$\\mathcal{L}\\{1\\} = \\frac{1}{s}, \\quad \\mathcal{L}\\{t^n\\} = \\frac{n!}{s^{n+1}}, \\quad \\mathcal{L}\\{e^{-at}\\} = \\frac{1}{s+a}, \\quad \\mathcal{L}\\{\\sin\\omega t\\} = \\frac{\\omega}{s^2+\\omega^2}$$', calc: 'First shifting theorem: L{e^(-at) f(t)} = F(s + a).', note: 'L{f\'(t)} = s F(s) - f(0); Initial value theorem: f(0⁺) = lim_{s→∞} s F(s).' },
-      { type: 'FORMULA', cat: 'MATH', title: '3×3 Matrix Determinant, Inverse & Cramer’s Rule', formula: '$$A^{-1} = \\frac{1}{\\det(A)}\\,\\text{adj}(A), \\quad x_i = \\frac{\\det(A_i)}{\\det(A)}$$', calc: 'Casio fx-991EX: MENU → 4 (Matrix) → Define MatA → OPTN → 2 (Determinant).', note: 'A square matrix is invertible (non-singular) if and only if det(A) ≠ 0.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Vector Dot Product, Cross Product & Projection', formula: '$$\\mathbf{A}\\cdot\\mathbf{B} = |A||B|\\cos\\theta = A_x B_x + A_y B_y + A_z B_z, \\quad |\\mathbf{A}\\times\\mathbf{B}| = |A||B|\\sin\\theta$$', calc: 'Casio fx-991EX: MENU → 5 (Vector) → OPTN → 2 (Dot Product) or × key for Cross Product.', note: 'Two non-zero vectors are orthogonal if A · B = 0 and parallel if A × B = 0.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Binomial, Poisson & Normal Probability Distributions', formula: '$$P(X=k) = {_nC_k}\\, p^k (1-p)^{n-k}, \\quad P(X=k) = \\frac{\\lambda^k e^{-\\lambda}}{k!}, \\quad z = \\frac{x - \\mu}{\\sigma}$$', calc: 'Casio fx-991EX: MENU → 7 (Distribution) → Binomial PD / Poisson PD / Normal CD.', note: 'Binomial mean μ = np, variance σ² = np(1-p); Poisson mean = variance = λ.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Sample Mean, Variance & Standard Deviation', formula: '$$\\bar{x} = \\frac{\\sum x_i}{n}, \\quad s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n - 1}, \\quad \\sigma^2 = \\frac{\\sum (x_i - \\mu)^2}{N}$$', calc: 'Casio fx-991EX: MENU → 6 (Statistics) → 1-Variable → Enter data → OPTN → 2 (1-Var Calc).', note: 'Sample variance divides by (n - 1); population variance divides by N.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Newton-Raphson & Trapezoidal / Simpson’s Rule', formula: '$$x_{n+1} = x_n - \\frac{f(x_n)}{f\'(x_n)}, \\quad \\int_a^b f(x)\\,dx \\approx \\frac{h}{3}[y_0 + 4y_1 + 2y_2 + \\dots + y_n]$$', calc: 'Simpson’s 1/3 Rule requires an EVEN number of subintervals n (h = (b - a)/n).', note: 'Trapezoidal Rule: (h/2)[y₀ + 2y₁ + 2y₂ + ... + y_n] works for any integer n.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'L’Hôpital’s Rule & Fundamental Trig Limits', formula: '$$\\lim_{x\\to a}\\frac{f(x)}{g(x)} = \\lim_{x\\to a}\\frac{f\'(x)}{g\'(x)}\\;(\\tfrac{0}{0}\\text{ or }\\tfrac{\\infty}{\\infty}), \\quad \\lim_{x\\to 0}\\frac{\\sin x}{x} = 1, \\quad \\lim_{x\\to\\infty}\\left(1 + \\frac{1}{x}\\right)^x = e$$', calc: 'RAD mode: Test limits numerically by substituting x = a + 0.0001.', note: 'Always check that the limit is truly an indeterminate form (0/0 or ∞/∞) before differentiating.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Spherical & Cylindrical Coordinates + Solid Geometry', formula: '$$V_{\\text{sphere}} = \\frac{4}{3}\\pi r^3, \\quad A_{\\text{sphere}} = 4\\pi r^2, \\quad V_{\\text{cone}} = \\frac{1}{3}\\pi r^2 h, \\quad V_{\\text{frustum}} = \\frac{h}{3}(A_1 + A_2 + \\sqrt{A_1 A_2})$$', calc: 'Prismatoid formula: V = (L / 6)(A₁ + 4 A_m + A₂).', note: 'Spherical to Cartesian: x = ρ sin φ cos θ, y = ρ sin φ sin θ, z = ρ cos φ.' },
+      // --- MATHEMATICS FORMULAS (20) ---
+      { type: 'FORMULA', cat: 'MATH', title: 'Complex Number Polar & Rectangular Conversion', formula: '$$z = x + jy = r\\angle\\theta = r(\\cos\\theta + j\\sin\\theta) = r e^{j\\theta}$$', calc: 'Casio: SHIFT + (+) for Pol(x, y) → r, θ; SHIFT + (-) for Rec(r, θ) → x, y.', note: 'When multiplying/dividing complex numbers, use polar form; when adding/subtracting, use rectangular form.' },
+      { type: 'FORMULA', cat: 'MATH', title: 'De Moivre\'s Theorem & Roots of Complex Numbers', formula: '$$(r\\angle\\theta)^n = r^n\\angle(n\\theta), \\quad z_k = r^{1/n}\\angle\\left(\\frac{\\theta + 360^\\circ k}{n}\\right),\\; k = 0, 1, \\dots, n-1$$', calc: 'Principal root uses k = 0 (angle = θ ÷ n); all n roots are spaced 360°/n apart.', note: 'Euler\'s identity: e^(jπ) + 1 = 0.' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Laplace Transform Standard Table', formula: '$$\\mathcal{L}\\{1\\}=\\frac{1}{s},\\; \\mathcal{L}\\{t^n\\}=\\frac{n!}{s^{n+1}},\\; \\mathcal{L}\\{e^{-at}\\}=\\frac{1}{s+a},\\; \\mathcal{L}\\{\\sin\\omega t\\}=\\frac{\\omega}{s^2+\\omega^2},\\; \\mathcal{L}\\{\\cos\\omega t\\}=\\frac{s}{s^2+\\omega^2}$$', calc: 'First shifting theorem: L{e^(-at) f(t)} = F(s + a).', note: 'Derivative property: L{f\'(t)} = sF(s) - f(0).' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Initial & Final Value Theorems (Laplace)', formula: '$$f(0^+) = \\lim_{s\\to\\infty} s F(s), \\quad f(\\infty) = \\lim_{s\\to 0} s F(s)$$', calc: 'Final value theorem holds only if all poles of sF(s) lie strictly in the left half-plane.', note: 'Useful for finding steady-state circuit response directly from the s-domain transfer function.' },
+      { type: 'FORMULA', cat: 'MATH', title: 'First-Order Linear Differential Equation', formula: '$$\\frac{dy}{dx} + P(x)y = Q(x) \\implies y\\,\\mu(x) = \\int Q(x)\\mu(x)\\,dx + C, \\quad \\mu(x) = e^{\\int P(x)\\,dx}$$', calc: 'Always normalize the coefficient of dy/dx to 1 before finding integrating factor μ(x).', note: 'Separable ODEs integrate directly after grouping f(y)dy = g(x)dx.' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Second-Order Homogeneous Linear ODE (Constant Coeff.)', formula: '$$a y\'\' + b y\' + c y = 0 \\implies a r^2 + b r + c = 0$$', calc: 'Real distinct r₁, r₂: y = C₁e^(r₁x) + C₂e^(r₂x); Complex α ± jβ: y = e^(αx)(C₁cosβx + C₂sinβx).', note: 'Repeated root r: y = (C₁ + C₂x)e^(rx).' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Definite Integral & Numerical Simpson\'s Rule', formula: '$$\\int_a^b f(x)\\,dx \\approx \\frac{\\Delta x}{3}\\left[y_0 + 4y_1 + 2y_2 + \\dots + 4y_{n-1} + y_n\\right], \\quad \\Delta x = \\frac{b - a}{n}$$', calc: 'Casio ∫dx button evaluates definite integrals directly (set RAD mode for trig functions!).', note: 'Simpson\'s 1/3 rule requires an even number of subintervals n.' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Derivatives, Maxima/Minima & Related Rates', formula: '$$\\frac{d}{dx}(u^n) = n u^{n-1}u\', \\quad \\frac{d}{dx}(\\ln u) = \\frac{u\'}{u}, \\quad \\frac{d}{dx}(e^u) = e^u u\'$$', calc: 'Casio d/dx(f(X), a) checks derivative values at X = a.', note: 'Critical points occur where f\'(x) = 0 or undefined; f\'\'(x) < 0 indicates local maximum.' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Arc Length, Area & Volume of Revolution', formula: '$$s = \\int_a^b \\sqrt{1 + (y\')^2}\\,dx, \\quad V_{\\text{disk}} = \\pi\\int_a^b [f(x)]^2\\,dx, \\quad V_{\\text{shell}} = 2\\pi\\int_a^b x f(x)\\,dx$$', calc: 'Verify whether rotation is about the x-axis or y-axis before picking disk vs. cylindrical shell.', note: 'Pappus-Guldinus Theorem: Surface area = L × 2π r̄; Volume = A × 2π r̄.' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Matrices: Determinant, Inverse & Eigenvalues', formula: '$$A^{-1} = \\frac{1}{\\det(A)}\\,\\text{adj}(A), \\quad \\det(A - \\lambda I) = 0$$', calc: 'Casio MENU → 4 (Matrix) computes 2×2, 3×3, and 4×4 determinants and inverses.', note: 'Sum of eigenvalues = trace(A); product of eigenvalues = det(A).' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Vector Dot Product, Cross Product & Divergence/Curl', formula: '$$\\mathbf{A}\\cdot\\mathbf{B} = |A||B|\\cos\\theta, \\quad |\\mathbf{A}\\times\\mathbf{B}| = |A||B|\\sin\\theta, \\quad \\nabla\\cdot\\mathbf{F} = \\frac{\\partial F_x}{\\partial x}+\\frac{\\partial F_y}{\\partial y}+\\frac{\\partial F_z}{\\partial z}$$', calc: 'Casio MENU → 5 (Vector) computes dot and cross products in 3D.', note: 'Two non-zero vectors are orthogonal iff A · B = 0; parallel iff A × B = 0.' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Arithmetic & Geometric Progressions (Series)', formula: '$$a_n = a_1 + (n-1)d, \\quad S_n = \\frac{n}{2}(a_1 + a_n); \\quad g_n = g_1 r^{n-1}, \\quad S_\\infty = \\frac{g_1}{1 - r}\\;(|r|<1)$$', calc: 'Arithmetic mean = (a + b)/2; Geometric mean = √(a b); Harmonic mean = 2ab / (a + b).', note: 'Infinite geometric series converges only when |r| < 1.' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Quadratic Equation, Discriminant & Vieta\'s Formulas', formula: '$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\quad r_1 + r_2 = -\\frac{b}{a}, \\quad r_1 r_2 = \\frac{c}{a}$$', calc: 'Casio MENU → A (Equation/Func) → 2 (Polynomial) → Degree 2 solves roots instantly.', note: 'Discriminant D = b² - 4ac: D > 0 real unequal, D = 0 real equal, D < 0 complex conjugates.' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Logarithm & Exponential Identities', formula: '$$\\log_b(xy) = \\log_b x + \\log_b y, \\quad \\log_b(x^k) = k\\log_b x, \\quad \\log_b x = \\frac{\\ln x}{\\ln b}$$', calc: 'Common log is base 10; natural log ln is base e ≈ 2.71828.', note: 'ln(1) = 0, ln(e) = 1, and e^(ln x) = x for x > 0.' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Trigonometric & Hyperbolic Identities', formula: '$$\\sin(A\\pm B)=\\sin A\\cos B \\pm \\cos A\\sin B, \\quad \\cos(2A)=\\cos^2 A - \\sin^2 A, \\quad \\cosh^2 x - \\sinh^2 x = 1$$', calc: 'sinh(x) = (e^x - e^(-x))/2; cosh(x) = (e^x + e^(-x))/2.', note: 'Law of Sines: a/sin A = b/sin B = c/sin C = 2R. Law of Cosines: c² = a² + b² - 2ab cos C.' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Analytic Geometry: Line, Circle & Conic Sections', formula: '$$d = \\frac{|Ax_1 + By_1 + C|}{\\sqrt{A^2 + B^2}}, \\quad (x - h)^2 + (y - k)^2 = r^2, \\quad e = \\frac{c}{a}$$', calc: 'Eccentricity e: Circle e = 0, Ellipse 0 < e < 1, Parabola e = 1, Hyperbola e > 1.', note: 'For an ellipse, c² = a² - b²; for a hyperbola, c² = a² + b².' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Plane & Solid Mensuration (Triangles, Polygons, Solids)', formula: '$$A_{\\Delta} = \\sqrt{s(s-a)(s-b)(s-c)}, \\quad V_{\\text{sphere}} = \\frac{4}{3}\\pi r^3, \\quad V_{\\text{cone}} = \\frac{1}{3}\\pi r^2 h$$', calc: 'Sum of interior angles of an n-gon = (n - 2) × 180°; number of diagonals = n(n - 3)/2.', note: 'Semiperimeter s = (a + b + c)/2 (Heron\'s formula).' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Permutations, Combinations & Binomial Theorem', formula: '$$_nP_r = \\frac{n!}{(n-r)!}, \\quad _nC_r = \\frac{n!}{r!(n-r)!}, \\quad T_{r+1} = {_nC_r}\\, a^{n-r} b^r$$', calc: 'Casio: SHIFT × (nPr) and SHIFT ÷ (nCr). Circular permutation of n distinct items = (n - 1)!.', note: 'In (a + b)ⁿ, there are n + 1 terms; the middle term for even n is r = n/2.' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Probability: Bayes\' Theorem & Binomial Distribution', formula: '$$P(A\\cup B) = P(A)+P(B)-P(A\\cap B), \\quad P(X = k) = {_nC_k}\\, p^k q^{n-k}$$', calc: 'Mean of binomial distribution μ = n p; variance σ² = n p q (where q = 1 - p).', note: 'Independent events satisfy P(A ∩ B) = P(A) P(B).' },
+      { type: 'FORMULA', cat: 'MATH', title: 'Statistics: Mean, Variance, Standard Deviation & Z-Score', formula: '$$\\sigma^2 = \\frac{\\sum(x_i - \\mu)^2}{N}, \\quad s^2 = \\frac{\\sum(x_i - \\bar{x})^2}{n - 1}, \\quad z = \\frac{x - \\mu}{\\sigma}$$', calc: 'Casio MENU → 6 (Statistics) → 1 (1-Variable) computes x̄, σx, and sx automatically.', note: 'Empirical rule (normal curve): ~68% within ±1σ, ~95% within ±2σ, ~99.7% within ±3σ.' },
 
-      // ===================== 60 THEORETICAL CONCEPTS (EE: 20, ESAS: 20, MATH: 20) =====================
-      // --- EE THEORETICAL (20) ---
-      { type: 'THEORY', cat: 'EE', title: 'Armature Reaction in DC Machines', calc: 'Cross-magnetizing + demagnetizing flux distortion', note: 'Armature current creates a magnetic field that distorts and weakens main pole flux, shifting the magnetic neutral plane (MNP) forward in a generator and backward in a motor. Compensated using interpoles and compensating windings.' },
-      { type: 'THEORY', cat: 'EE', title: 'DC Series Motor Runaway Hazard', calc: 'Never start unloaded or belt-driven', note: 'In a DC series motor, field flux Φ is proportional to armature current I_a. At no load, I_a and Φ drop near zero, causing speed (N ∝ E_b / Φ) to surge dangerously to destructive runaway speeds.' },
-      { type: 'THEORY', cat: 'EE', title: 'Synchronous Motor V-Curves & Power Factor Control', calc: 'Over-excited = Leading PF (Synchronous Condenser)', note: 'Varying DC field excitation changes reactive power while real power stays constant: under-excited draws lagging kVAR, normal excitation gives unity PF, and over-excited supplies leading kVAR to the grid.' },
-      { type: 'THEORY', cat: 'EE', title: 'Hunting & Damper (Amortisseur) Windings', calc: 'Damping rotor oscillations + starting torque', note: 'Sudden load changes cause a synchronous machine rotor to oscillate around synchronous speed ("hunting"). Copper damper bars embedded in pole faces develop induction torque that damps oscillations and provides starting torque.' },
-      { type: 'THEORY', cat: 'EE', title: 'Induction Motor Crawling & Cogging', calc: '7th harmonic crawling; skewed rotor slots prevent cogging', note: 'Crawling occurs when a squirrel-cage motor runs stably at ~1/7 synchronous speed due to 7th space harmonics. Cogging (magnetic locking at zero speed) happens when stator and rotor slot numbers are equal or integer multiples.' },
-      { type: 'THEORY', cat: 'EE', title: 'Transformer Open-Circuit & Short-Circuit Tests', calc: 'OC test → Core loss (LV side); SC test → Copper loss (HV side)', note: 'The Open-Circuit test applies rated voltage at no load to find core (iron) losses and shunt magnetizing branch parameters. The Short-Circuit test circulates rated current at reduced voltage to find full-load copper loss and series impedance.' },
-      { type: 'THEORY', cat: 'EE', title: 'Parallel Operation of Transformers (Conditions)', calc: 'Mandatory: Same polarity & phase sequence', note: 'Required conditions: (1) identical voltage ratio/turns ratio, (2) identical polarity, (3) identical phase sequence and zero relative phase displacement (e.g., Dyn11 with Dyn11), and (4) equal per-unit impedance for proportional kVA sharing.' },
-      { type: 'THEORY', cat: 'EE', title: 'Buchholz Relay Protection in Oil Transformers', calc: 'Installed between main tank and conservator', note: 'A gas- and oil-actuated relay mounted in the pipe connecting the main transformer tank to the conservator tank. Slow gas accumulation from minor internal arcing triggers an alarm; sudden oil surge from severe faults trips the circuit breaker.' },
-      { type: 'THEORY', cat: 'EE', title: 'Ferranti Effect on Long Transmission Lines', calc: 'V_receiving > V_sending under light/no load', note: 'On medium and long overhead lines under light load or open-circuit conditions, leading line-charging capacitive current flowing through the line’s series inductance produces a voltage rise from sending end to receiving end.' },
-      { type: 'THEORY', cat: 'EE', title: 'Skin Effect, Proximity Effect & Line Transposition', calc: 'Transposition balances unequal phase inductances', note: 'Skin effect pushes AC current toward the conductor surface at higher frequencies. Transposition physically swaps conductor positions along a 3-phase line so each phase experiences equal average inductance and capacitance, preventing voltage unbalance.' },
-      { type: 'THEORY', cat: 'EE', title: 'Symmetrical Components: Zero-Sequence Network Rules', calc: 'Requires physical path to ground & neutral', note: 'Zero-sequence currents (I_a0 = I_b0 = I_c0) are co-phasal and can only flow into a transformer winding if it is wye-connected with a grounded neutral. An ungrounded wye blocks zero-sequence current; a delta winding traps circulating zero-sequence current.' },
-      { type: 'THEORY', cat: 'EE', title: 'Directional Overcurrent Relay (Device 67)', calc: 'Trips only for fault power flowing in target direction', note: 'Used in ring mains, parallel feeders, and multi-source systems where fault current can flow in both directions. Uses a polarizing voltage (or current) reference to distinguish forward faults from reverse faults.' },
-      { type: 'THEORY', cat: 'EE', title: 'Differential Protection (Device 87) for Transformers & Generators', calc: 'Compares entering vs. leaving current (I₁ - I₂)', note: 'Internal faults create a difference current that flows through the operating coil to trip immediately, while external (through) faults cancel out. Restraining coils and harmonic restraint prevent false trips during CT saturation or magnetizing inrush.' },
-      { type: 'THEORY', cat: 'EE', title: 'Circuit Breaker Arc Interruption & Restriking Voltage', calc: 'SF₆ & Vacuum interrupt at natural current zero', note: 'AC circuit breakers extinguish arcs at the natural current zero crossing by rapidly increasing dielectric strength in the contact gap faster than the Transient Recovery Voltage (TRV) rises.' },
-      { type: 'THEORY', cat: 'EE', title: 'Current Transformer (CT) Open-Secondary Hazard', calc: 'NEVER open-circuit an energized CT secondary', note: 'With the secondary open, primary current acts entirely as magnetizing current, driving the core into deep saturation and inducing dangerously high peak voltages that can destroy insulation and injure personnel.' },
-      { type: 'THEORY', cat: 'EE', title: 'Equal-Area Criterion for Transient Stability', calc: 'Accelerating area A₁ ≤ Decelerating area A₂', note: 'A graphical stability method for a single machine connected to an infinite bus: the system remains transiently stable after a fault if the kinetic energy gained during fault acceleration (A₁) can be absorbed during post-fault deceleration (A₂).' },
-      { type: 'THEORY', cat: 'EE', title: 'Substation Busbar Arrangements (Single, Double, Breaker-and-a-Half)', calc: 'Breaker-and-a-Half offers highest reliability + maintenance flexibility', note: 'Single bus is lowest cost but has a single point of failure. Ring bus isolates any breaker for maintenance without service loss. Breaker-and-a-half uses 3 breakers per 2 circuits for high EHV reliability.' },
-      { type: 'THEORY', cat: 'EE', title: 'DC Shunt vs. Compound Motor Speed-Torque Characteristics', calc: 'Shunt = constant speed; Cumulative compound = high starting torque', note: 'DC shunt motors maintain nearly constant speed from no load to full load. Differential compound motors have poor stability because series flux opposes shunt flux, risking speed rise or reversal at heavy load.' },
-      { type: 'THEORY', cat: 'EE', title: 'Alternator Synchronizing Conditions (Dark/Bright Lamp Method)', calc: 'Equal V, equal f, same phase sequence, zero phase difference', note: 'Before closing the synchronizing breaker: (1) terminal voltage magnitude matches bus voltage, (2) incoming frequency matches bus frequency, (3) phase sequence matches, and (4) phase angle difference is zero.' },
-      { type: 'THEORY', cat: 'EE', title: 'Surge Arresters & Basic Impulse Insulation Level (BIL)', calc: 'Metal-Oxide Varistor (MOV) ZnO arresters', note: 'Surge arresters divert lightning and switching overvoltage surges to ground and reseal against normal power-frequency follow current. Equipment BIL must exceed the arrester protective level with an adequate safety margin.' },
+      // --- THEORETICAL CONCEPTS: EE PROF (22) ---
+      { type: 'THEORY', cat: 'EE', title: 'Ferranti Effect in Long Transmission Lines', calc: 'Occurs at light load or open-circuited receiving end', note: 'Receiving-end voltage exceeds sending-end voltage (|V_R| > |V_S|) because line shunt charging current flowing through series inductive reactance produces a voltage rise.' },
+      { type: 'THEORY', cat: 'EE', title: 'Buchholz Relay Operation on Power Transformers', calc: 'Gas-actuated relay between main tank and conservator', note: 'Slow gas accumulation from incipient insulation breakdown tilts the upper float (alarm), while a sudden oil surge from a severe internal fault trips the lower float (breaker trip).' },
+      { type: 'THEORY', cat: 'EE', title: 'Differential Protection (87) & Percentage Bias', calc: 'Compares secondary currents entering and leaving protected zone', note: 'Trips instantaneously for internal faults inside the CT zone while remaining restrained during external through-faults; harmonic restraint prevents false tripping on transformer magnetizing inrush.' },
+      { type: 'THEORY', cat: 'EE', title: 'Distance (Impedance / Mho) Relaying for Lines', calc: 'Measures Z = V / I to determine fault distance', note: 'Zone 1 is typically set to 80–85% of the protected line with instantaneous tripping; Zone 2 covers 100% of the line plus ~20–50% of the next section with a coordinating time delay.' },
+      { type: 'THEORY', cat: 'EE', title: 'Overcurrent Relay Coordination (50 / 51)', calc: '50 = Instantaneous OC; 51 = Inverse-Time OC', note: 'Downstream relays closer to the load must have lower time-dial settings (faster operating time) than upstream relays so only the faulted section is isolated.' },
+      { type: 'THEORY', cat: 'EE', title: 'Parallel Operation of Transformers (Conditions)', calc: 'Same voltage ratio, polarity, phase sequence & per-unit impedance', note: 'Unequal per-unit impedances cause transformers to share load inversely proportional to their per-unit impedances; mismatched polarity causes a dead short circuit.' },
+      { type: 'THEORY', cat: 'EE', title: 'Transformer Connections (Dy11, Yy0, Open-Delta)', calc: 'Delta winding traps third-harmonic magnetizing currents', note: 'An Open-Delta (V-V) bank formed from two identical transformers supplies 57.7% (1/√3 = 58%) of the full three-transformer closed-delta kVA capacity.' },
+      { type: 'THEORY', cat: 'EE', title: 'Synchronous Motor V-Curves & Inverted V-Curves', calc: 'Armature current I_a vs. DC field current I_f at constant load', note: 'Minimum armature current occurs at unity power factor; under-excitation gives lagging pf, while over-excitation gives leading pf (synchronous condenser mode).' },
+      { type: 'THEORY', cat: 'EE', title: 'Damper (Amortisseur) Windings in Synchronous Machines', calc: 'Short-circuited copper bars embedded in rotor pole faces', note: 'In synchronous motors, damper windings provide starting torque by induction action; in synchronous generators, they damp out rotor hunting/oscillations during load transients.' },
+      { type: 'THEORY', cat: 'EE', title: 'Armature Reaction in DC Generators & Motors', calc: 'Cross-magnetizing and demagnetizing distortion of main flux', note: 'Shifts the Magnetic Neutral Axis (MNA) forward in the direction of rotation for a generator and backward against rotation for a motor; interpoles and compensating windings neutralize it.' },
+      { type: 'THEORY', cat: 'EE', title: 'DC Motor Speed Control & Starting Resistance', calc: 'Never open the shunt field circuit of a running DC shunt motor', note: 'Because speed N ∝ (V_t - I_a R_a)/Φ, loss of shunt field flux Φ causes dangerous overspeeding ("runaway"); DC series motors must never be started without mechanical load.' },
+      { type: 'THEORY', cat: 'EE', title: 'Three-Phase Induction Motor Starting Methods', calc: 'DOL, Star-Delta, Autotransformer & Rotor Resistance', note: 'Star-Delta starting reduces starting line current and starting torque to 1/3 (33.3%) of Direct-On-Line (DOL) values; wound-rotor motors add external rotor resistance for high starting torque.' },
+      { type: 'THEORY', cat: 'EE', title: 'Cogging and Crawling in Squirrel-Cage Induction Motors', calc: 'Caused by slot alignment and 7th space harmonic torque dip', note: 'Crawling makes the motor run stably at ~1/7 of synchronous speed due to 7th harmonic; skewing rotor bars eliminates both cogging (magnetic locking) and harmonic crawling.' },
+      { type: 'THEORY', cat: 'EE', title: 'Single-Phase Induction Motor Starting Types', calc: 'Split-phase, Capacitor-start, PSC & Shaded-pole', note: 'A single-phase stator produces two counter-rotating magnetic fields with zero net starting torque; auxiliary phase-shifted windings create a revolving field at standstill.' },
+      { type: 'THEORY', cat: 'EE', title: 'Circuit Breaker Arc Interruption & SF6 / Vacuum', calc: 'Extinguishes arc at natural AC current zero crossing', note: 'Restriking voltage (TRV) across breaker contacts must build up slower than the dielectric recovery strength of the medium (SF6 gas or high vacuum).' },
+      { type: 'THEORY', cat: 'EE', title: 'Lightning Arresters & Surge Absorbers (BIL)', calc: 'Metal-Oxide Varistor (MOV) ZnO gapless surge arresters', note: 'Conducts surge current harmlessly to ground during lightning/switching overvoltages and immediately returns to high-impedance insulating state at normal system voltage.' },
+      { type: 'THEORY', cat: 'EE', title: 'Substation Busbar Schemes (Single, Double, Breaker-and-a-Half)', calc: 'Trade-off between cost, switching flexibility & reliability', note: 'Breaker-and-a-half scheme uses 3 breakers for 2 circuits, allowing any breaker to be maintained without interrupting service to either feeder.' },
+      { type: 'THEORY', cat: 'EE', title: 'Power System Stability (Steady-State, Dynamic & Transient)', calc: 'Equal-area criterion governs transient rotor angle stability', note: 'Fast fault clearing, high-speed excitation, series capacitors, and single-pole auto-reclosing improve transient stability limits.' },
+      { type: 'THEORY', cat: 'EE', title: 'Load Flow Bus Classifications (Slack, PV & PQ Buses)', calc: 'Slack bus specifies |V| and δ (usually 1.0∠0° pu)', note: 'Generator (PV) buses specify P and |V|; Load (PQ) buses specify P and Q; the slack bus balances total system real and reactive power losses.' },
+      { type: 'THEORY', cat: 'EE', title: 'Corona Effect, Radio Interference & Bundle Conductors', calc: 'Ionization of air around conductor surface at high voltage gradients', note: 'Produces violet glow, hissing noise, ozone, and power loss; bundled conductors reduce surface electric field stress and lower line inductive reactance.' },
+      { type: 'THEORY', cat: 'EE', title: 'Power Quality: Harmonics, Sag, Swell & Flicker', calc: 'Non-linear loads (VFDs, rectifiers) inject odd harmonics (3rd, 5th, 7th)', note: 'Triplen harmonics (3rd, 9th) are zero-sequence and add in the neutral conductor of 3-phase 4-wire wye systems; delta windings block triplen harmonics from upstream lines.' },
+      { type: 'THEORY', cat: 'EE', title: 'Illumination Terms: Luminous Flux, Intensity & Efficacy', calc: 'Candela (cd), Lumen (lm), Lux (lx) & Efficacy (lm/W)', note: 'Maintenance Factor (MF) accounts for lamp lumen depreciation and luminaire dirt accumulation over time; Coefficient of Utilization (CU) depends on room cavity ratio and surface reflectances.' },
 
-      // --- ESAS & PEC THEORETICAL (20) ---
-      { type: 'THEORY', cat: 'ESAS', title: 'RA 7920: Scope of Practice (PEE, REE, RME)', calc: 'RME limit: ≤ 600 V and ≤ 500 kVA', note: 'Under Republic Act No. 7920 (New Electrical Engineering Law), only a Professional Electrical Engineer (PEE) may sign and seal electrical plans. An RME may install/supervise systems up to 600 V and 500 kVA; anything exceeding either requires an REE or PEE.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'RA 9136 (EPIRA): Generation, Transmission, Distribution & Supply', calc: 'TRANSCO / NGCP = Transmission; ERC = Regulator', note: 'EPIRA restructured the Philippine electric power industry into four sectors: Generation (competitive), Transmission (regulated common carrier), Distribution (franchised utilities), and Supply. ERC regulates rates and enforces the Philippine Grid and Distribution Codes.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'RA 11285 (Energy Efficiency & Conservation Act) & RA 9513 (RE Act)', calc: 'Designated Establishments require Energy Managers/Auditors', note: 'RA 11285 institutionalizes energy efficiency and conservation, requiring Type 1 and Type 2 designated establishments to submit annual energy consumption reports. RA 9513 promotes renewable energy through Net-Metering, RPS, and Green Energy Option.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'PEC Grounding vs. Bonding & Color Coding', calc: 'Neutral = White/Gray; Equipment Ground = Green or Bare', note: 'System grounding connects the neutral to earth to stabilize voltage during lightning/line surges. Equipment bonding connects non-current-carrying metal enclosures together to create a low-impedance fault path that trips the OCPD.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'PEC GFCI vs. AFCI Protection Requirements', calc: 'GFCI = shock (4–6 mA imbalance); AFCI = arc fire prevention', note: 'Ground-Fault Circuit Interrupters (GFCI) protect people from electric shock in wet locations (bathrooms, kitchens, outdoors, garages) by tripping at ~5 mA ground imbalance. Arc-Fault Circuit Interrupters (AFCI) detect dangerous series/parallel arcing in dwelling bedrooms/living areas.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'PEC Hazardous (Classified) Locations: Class I, II, III', calc: 'Class I = Gases/Vapors; Class II = Combustible Dust; Class III = Fibers', note: 'Division 1 means hazardous concentrations exist under normal operating conditions; Division 2 means hazardous materials are normally confined in closed containers/systems and only escape during accidental rupture or breakdown.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'PEC Conductor Insulation Ratings (THHN, THWN, XHHW)', calc: 'THHN = 90°C Dry; THWN = 75°C Wet; THWN-2 = 90°C Wet/Dry', note: 'T = Thermoplastic, H = Heat-resistant (75°C), HH = High heat-resistant (90°C), W = Wet-location rated, N = Nylon outer jacket for oil/gasoline resistance and abrasion protection.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'PEC Clear Working Spaces & Dedicated Equipment Space', calc: 'Minimum width 750 mm (30 in); height 2.0 m (6.5 ft)', note: 'PEC requires clear unobstructed working space in front of live electrical panels/switchboards (depth 900 mm to 1,200 mm depending on voltage to ground and wall condition) with doors opening at least 90°.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'PEC Conductor Ampacity Derating Factors', calc: 'Ambient temperature > 30°C & > 3 current-carrying conductors', note: 'When more than 3 current-carrying conductors are bundled in a raceway or cable, or when ambient temperature exceeds 30°C, ampacity must be multiplied by PEC adjustment and correction factors.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'PEC Motor Overload vs. Short-Circuit/Ground-Fault Protection', calc: 'Overload = running overcurrent; OCPD = locked-rotor/fault', note: 'Thermal overload relays protect the motor windings and controller against sustained running overloads (typically 115%–125% of nameplate FLA), whereas branch-circuit fuses/breakers protect against short circuits and ground faults.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'Laws of Thermodynamics: Zeroth, First, Second & Third Laws', calc: 'Entropy of an isolated system never decreases (ΔS ≥ 0)', note: 'Zeroth Law defines thermal equilibrium/temperature; First Law states conservation of energy; Second Law establishes direction of heat flow and Kelvin-Planck/Clausius limits on thermal efficiency; Third Law states entropy approaches zero at 0 K.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'Fluid Mechanics: Laminar vs. Turbulent Flow & Reynolds Number', calc: 'Re < 2100 Laminar; Re > 4000 Turbulent (Internal Pipe Flow)', note: 'Reynolds number Re = (ρ v D) / μ represents the ratio of inertial forces to viscous forces. Transition flow occurs between Re = 2100 and 4000.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'Fluid Mechanics: Cavitation & Water Hammer', calc: 'Cavitation occurs when local pressure drops below vapor pressure', note: 'Vapor bubbles form at the low-pressure pump suction eye and collapse violently in high-pressure zones, pitting impellers. Water hammer is a pressure surge caused by sudden valve closure.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'Materials Science: Ductile vs. Brittle Materials & Stress-Strain', calc: 'Yield point = elastic limit; UTS = peak stress', note: 'Ductile materials (mild steel, copper, aluminum) undergo large plastic deformation before fracture and are governed by shear stress; brittle materials (cast iron, concrete, glass) fracture suddenly with minimal elongation.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'Engineering Economy: Sunk Cost, Opportunity Cost & Break-Even', calc: 'Ignore sunk costs in future replacement decisions', note: 'Sunk cost is a past unrecoverable expenditure and must be excluded from economic comparisons. Opportunity cost is the foregone benefit of the next best alternative. MARR is the Minimum Attractive Rate of Return.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'Semiconductor Physics: Intrinsic, N-Type & P-Type Doping', calc: 'N-type = Pentavalent (P, As, Sb); P-type = Trivalent (B, Al, Ga)', note: 'Adding pentavalent donor atoms creates excess electrons (majority carriers); adding trivalent acceptor atoms creates holes. Barrier potential at 25°C is ~0.7 V for Silicon and ~0.3 V for Germanium.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'Op-Amp Characteristics: CMRR, Slew Rate & Virtual Ground', calc: 'CMRR = 20 log₁₀(A_d / A_cm)', note: 'Common-Mode Rejection Ratio measures how well a differential amplifier rejects noise common to both inputs. Slew rate (V/μs) limits the maximum undistorted output frequency at high amplitude.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'Digital Logic: Combinational vs. Sequential Circuits', calc: 'Combinational = no memory; Sequential = flip-flops + clock', note: 'Combinational circuits (adders, multiplexers, decoders) depend solely on present inputs. Sequential circuits (counters, shift registers) depend on both present inputs and previous stored state.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'Chemistry: Periodic Trends, Chemical Bonds & Redox', calc: 'OIL RIG: Oxidation Is Loss, Reduction Is Gain (of electrons)', note: 'Electronegativity and ionization energy increase across a period (left to right) and decrease down a group. Ionic bonds transfer electrons; covalent bonds share electron pairs.' },
-      { type: 'THEORY', cat: 'ESAS', title: 'Newton’s Laws of Motion, Friction & Equilibrium', calc: 'Static friction f_s ≤ μ_s N; Kinetic friction f_k = μ_k N', note: 'For static equilibrium of a rigid body in 2D: ΣF_x = 0, ΣF_y = 0, and ΣM_O = 0. Coefficient of static friction μ_s is generally greater than kinetic friction μ_k.' },
+      // --- THEORETICAL CONCEPTS: ESAS & PEC (23) ---
+      { type: 'THEORY', cat: 'ESAS', title: 'Republic Act No. 7920 (New Electrical Engineering Law)', calc: 'Enacted February 24, 1995; repealed RA 184', note: 'Regulates the practice of Electrical Engineering in the Philippines across three grades: Professional Electrical Engineer (PEE), Registered Electrical Engineer (REE), and Registered Master Electrician (RME).' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Scope of Practice: PEE vs. REE vs. RME (RA 7920)', calc: 'RME limit: up to 600 V or 500 kVA; REE: any rating under PEE plans', note: 'Only a PEE can sign and seal electrical plans and specifications; an REE may supervise operation/maintenance of any voltage/kVA system and take charge of electrical construction.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Philippine Grid Code (PGC) & Distribution Code (PDC)', calc: 'Nominal system frequency = 60 Hz; steady-state band 59.7–60.3 Hz', note: 'Promulgated by the Energy Regulatory Commission (ERC) under EPIRA (RA 9136) to establish technical performance, connection, and reliability standards.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'EPIRA (RA 9136) Electric Power Industry Structure', calc: 'Four sectors: Generation, Transmission, Distribution & Supply', note: 'Created ERC, PSALM, and TransCo (operated by NGCP); separated competitive generation/supply from regulated transmission and distribution wires.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'PEC General Provisions & Working Space Clearances', calc: 'PEC Part 1 (up to 600 V) & Part 2 (over 600 V)', note: 'Minimum working space depth in front of live electrical equipment (0–600 V) is 900 mm (3 ft) to 1,200 mm (4 ft) depending on grounded/exposed live parts on opposite sides; minimum width is 750 mm (30 in).' },
+      { type: 'THEORY', cat: 'ESAS', title: 'PEC Branch Circuit Ratings & GFCI / AFCI Protection', calc: 'Standard branch circuits: 15 A, 20 A, 30 A, 40 A, 50 A', note: 'Ground-Fault Circuit-Interrupter (GFCI) protection is required for receptacles in bathrooms, kitchens, garages, outdoors, and wet locations; Arc-Fault (AFCI) protects dwelling bedrooms.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'PEC Conductor Insulation Codes (THHN, THWN, XHHW)', calc: 'T = Thermoplastic, H = Heat-resistant (75°C), HH = 90°C, W = Wet, N = Nylon', note: 'THWN-2 and XHHW-2 are rated 90 °C in both dry and wet locations; conductor ampacity termination must match the lowest temperature rating (60 °C or 75 °C) of connected lugs.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'PEC Overcurrent Protection & Grounding vs. Bonding', calc: 'Neutral (grounded conductor) vs. EGC (equipment grounding)', note: 'The neutral conductor is bonded to the equipment grounding bus and grounding electrode system ONLY at the main service disconnecting means—never at downstream subpanels.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'PEC Hazardous (Classified) Locations: Class I, II, III', calc: 'Class I = Flammable gases/vapors; Class II = Combustible dust; Class III = Fibers/flyings', note: 'Division 1 means hazardous concentrations exist under normal operating conditions; Division 2 means hazards exist only under abnormal/accidental rupture conditions.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Thermodynamic Cycles: Rankine, Brayton, Otto & Diesel', calc: 'Rankine = Steam power plant; Brayton = Gas turbine', note: 'Reheating and regeneration increase Rankine cycle thermal efficiency; intercooling, reheating, and regeneration improve Brayton gas-turbine performance.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Laws of Thermodynamics & Entropy Principle', calc: 'Zeroth = Thermal equilibrium; 1st = Energy conservation; 2nd = Entropy increase', note: 'Heat cannot spontaneously flow from a colder body to a hotter body without external work (Clausius statement); no cyclic heat engine can be 100% efficient (Kelvin-Planck statement).' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Fluid Mechanics: Pumps, Cavitation & NPSH', calc: 'NPSH_available must exceed NPSH_required to prevent cavitation', note: 'Cavitation occurs when local liquid pressure drops below its vapor pressure, forming vapor bubbles that collapse violently and erode pump impellers.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Strength of Materials: Hooke\'s Law, Poisson\'s Ratio & Mohr\'s Circle', calc: 'Elastic limit, Yield point, Ultimate tensile strength & Fracture', note: 'Poisson\'s ratio ν = -ε_lateral / ε_axial (typically 0.25–0.35 for metals); Mohr\'s circle graphically determines principal stresses and maximum in-plane shear stress.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Engineering Materials: Crystal Structures & Heat Treatment', calc: 'BCC (α-iron), FCC (copper, aluminum, γ-iron) & HCP (zinc, magnesium)', note: 'Annealing softens steel and relieves internal stress; quenching hardens high-carbon steel by forming martensite; tempering restores toughness after quenching.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Semiconductor Physics & Diode Characteristics', calc: 'Intrinsic vs. Extrinsic (N-type pentavalent, P-type trivalent)', note: 'Zener diodes operate in controlled reverse breakdown for voltage regulation; Schottky diodes use a metal-semiconductor junction for fast switching and low forward drop (~0.3 V).' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Power Electronics: SCR, TRIAC, MOSFET & IGBT', calc: 'SCR = Unidirectional latched switch; TRIAC = Bidirectional AC switch', note: 'IGBT combines the high-impedance MOS gate drive of a MOSFET with the high-current, low-saturation-voltage capability of a BJT for medium/high-power inverters.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Control Systems: Open-Loop vs. Closed-Loop & Stability', calc: 'Routh-Hurwitz criterion, Root Locus & Bode Plot (Gain/Phase Margin)', note: 'Negative feedback reduces sensitivity to parameter variations, extends bandwidth, and stabilizes unstable plants provided all closed-loop poles stay in the open left-half s-plane.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Computer Fundamentals: OSI 7-Layer Model & TCP/IP', calc: 'Physical, Data Link, Network, Transport, Session, Presentation, Application', note: 'Switches operate at Layer 2 (MAC addresses); routers operate at Layer 3 (IP addresses); TCP provides reliable connection-oriented delivery while UDP is connectionless.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Engineering Management: Planning, PERT/CPM & Decision Making', calc: 'Critical path = longest-duration path with zero total float/slack', note: 'Delaying any activity on the critical path delays the entire project completion date; crashing reduces critical path duration at minimum incremental cost.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Engineering Economy: Market Structures & Depreciation Rules', calc: 'Monopoly, Oligopoly, Monopolistic Competition & Perfect Competition', note: 'Law of diminishing returns states that adding variable inputs to fixed inputs eventually yields smaller marginal output increases; sunk costs are irrelevant to future economic decisions.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Occupational Safety & Lockout/Tagout (LOTO) Procedures', calc: 'De-energize, Lockout/Tagout, Verify Zero Energy (Test-Before-Touch)', note: 'Arc-flash PPE categories (1 to 4) are selected based on incident energy (cal/cm²) at the working distance; grounded temporary protective jumpers protect de-energized lines from accidental re-energization.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Periodic Table Trends & Chemical Bonding', calc: 'Ionic, Covalent, Metallic & Hydrogen bonding', note: 'Electronegativity and ionization energy increase left-to-right across a period and decrease down a group; atomic radius increases down a group and right-to-left.' },
+      { type: 'THEORY', cat: 'ESAS', title: 'Optics & Electromagnetic Wave Spectrum', calc: 'Snell\'s Law: n₁ sinθ₁ = n₂ sinθ₂; c = λ f = 3 × 10⁸ m/s', note: 'Total internal reflection occurs when light travels from a denser medium (n₁ > n₂) at an angle exceeding the critical angle θ_c = arcsin(n₂/n₁)—the principle of fiber-optic communication.' },
 
-      // --- MATH THEORETICAL (20) ---
-      { type: 'THEORY', cat: 'MATH', title: 'Euler’s Identity & Roots of Unity on the Complex Plane', calc: 'e^(jπ) + 1 = 0; n-th roots divide 360° equally', note: 'Multiplying a complex number by j rotates it counterclockwise by 90°. The n distinct n-th roots of a complex number lie equally spaced by 360°/n on a circle of radius r^(1/n).' },
-      { type: 'THEORY', cat: 'MATH', title: 'Fundamental Theorem of Algebra & Descartes’ Rule of Signs', calc: 'Degree-n polynomial has exactly n complex roots', note: 'Complex roots of polynomials with real coefficients always occur in conjugate pairs (a + jb and a - jb). Descartes’ Rule counts sign changes in P(x) and P(-x) to bound positive and negative real roots.' },
-      { type: 'THEORY', cat: 'MATH', title: 'Conic Sections Classification via Discriminant (B² - 4AC)', calc: '< 0 Ellipse/Circle; = 0 Parabola; > 0 Hyperbola', note: 'For Ax² + Bxy + Cy² + Dx + Ey + F = 0: if B = 0 and A = C ≠ 0, it is a circle; if A and C have the same sign (A ≠ C), an ellipse; if A and C have opposite signs, a hyperbola.' },
-      { type: 'THEORY', cat: 'MATH', title: 'Continuity vs. Differentiability of a Function', calc: 'Differentiable ⇒ Continuous (Converse is FALSE)', note: 'Every differentiable function is continuous, but a continuous function can fail to be differentiable at sharp corners (e.g., |x| at x = 0), cusps, or vertical tangents.' },
-      { type: 'THEORY', cat: 'MATH', title: 'Rolle’s Theorem & Mean Value Theorem (MVT)', calc: 'f\'(c) = [f(b) - f(a)] / (b - a) for some c ∈ (a, b)', note: 'If f is continuous on [a,b] and differentiable on (a,b), there is at least one point c where the instantaneous tangent slope equals the average secant slope. Rolle’s Theorem is the special case where f(a) = f(b) ⇒ f\'(c) = 0.' },
-      { type: 'THEORY', cat: 'MATH', title: 'First & Second Fundamental Theorems of Calculus', calc: 'd/dx ∫_a^x f(t) dt = f(x)', note: 'Links differentiation and integration as inverse processes: the derivative of an accumulation function equals the integrand, and definite integrals equal F(b) - F(a).' },
-      { type: 'THEORY', cat: 'MATH', title: 'Even & Odd Functions Symmetry in Integration', calc: 'Even: f(-x) = f(x); Odd: f(-x) = -f(x)', note: 'Over symmetric limits [-a, a]: the integral of any continuous odd function is 0, while the integral of an even function equals 2 ∫₀^a f(x) dx.' },
-      { type: 'THEORY', cat: 'MATH', title: 'Order, Degree & Linearity of Differential Equations', calc: 'Order = highest derivative; Degree = power of highest derivative', note: 'An ODE is linear if the dependent variable y and all its derivatives appear only to the first power and are not multiplied together or inside transcendental functions (sin y, e^y).' },
-      { type: 'THEORY', cat: 'MATH', title: 'Damping Cases in Second-Order Systems (Over, Critical, Under)', calc: 'ζ > 1 Overdamped; ζ = 1 Critically damped; 0 < ζ < 1 Underdamped', note: 'Critically damped systems return to equilibrium fastest without oscillation. Underdamped systems oscillate with exponentially decaying amplitude.' },
-      { type: 'THEORY', cat: 'MATH', title: 'Laplace Transform Region of Convergence & BIBO Stability', calc: 'BIBO stable ⇔ All system poles lie in open left-half s-plane', note: 'A causal LTI system is Bounded-Input Bounded-Output (BIBO) stable if and only if every pole of its transfer function H(s) has a strictly negative real part (Re(s) < 0).' },
-      { type: 'THEORY', cat: 'MATH', title: 'Matrix Rank, Linear Independence & Homogeneous Systems', calc: 'det(A) = 0 ⇔ Non-trivial solutions exist for Ax = 0', note: 'The rank of a matrix is the maximum number of linearly independent rows or columns. A square n×n matrix has full rank n if and only if its determinant is non-zero.' },
-      { type: 'THEORY', cat: 'MATH', title: 'Eigenvalues & Eigenvectors Properties', calc: 'det(A - λI) = 0; Sum of λ = Trace(A); Product of λ = det(A)', note: 'For any square matrix A, the sum of all eigenvalues equals the trace (sum of main diagonal entries), and the product of all eigenvalues equals det(A).' },
-      { type: 'THEORY', cat: 'MATH', title: 'Gradient, Divergence & Curl in Vector Calculus', calc: '∇f = max directional derivative; ∇·F = flux density; ∇×F = rotation', note: 'A vector field F is conservative (irrotational) if ∇ × F = 0, meaning line integrals are path-independent. A field is solenoidal if ∇ · F = 0 (like magnetic flux density B).' },
-      { type: 'THEORY', cat: 'MATH', title: 'Fourier Series Symmetry & Harmonic Content', calc: 'Half-wave symmetry f(t + T/2) = -f(t) ⇒ Odd harmonics only', note: 'Even periodic waveforms contain only DC and cosine terms; odd waveforms contain only sine terms; half-wave symmetric waveforms contain zero DC and zero even harmonics.' },
-      { type: 'THEORY', cat: 'MATH', title: 'Mutually Exclusive vs. Independent Probability Events', calc: 'Mutually Exclusive: P(A∩B)=0; Independent: P(A∩B)=P(A)P(B)', note: 'Two events with non-zero probabilities CANNOT be both mutually exclusive and independent at the same time.' },
-      { type: 'THEORY', cat: 'MATH', title: 'Central Limit Theorem (CLT)', calc: 'Sample mean distribution approaches Normal as n ≥ 30', note: 'Regardless of the underlying population shape, the sampling distribution of the sample mean x̄ approaches a normal distribution with mean μ and standard error σ/√n as sample size n grows large.' },
-      { type: 'THEORY', cat: 'MATH', title: 'Measures of Central Tendency & Skewness', calc: 'Right-skewed: Mean > Median > Mode', note: 'In a symmetric normal distribution, Mean = Median = Mode. Outliers pull the mean most strongly toward the tail, making the median a better measure for skewed data.' },
-      { type: 'THEORY', cat: 'MATH', title: 'Numerical Root-Finding: Bisection vs. Newton-Raphson', calc: 'Bisection = guaranteed linear; Newton = fast quadratic', note: 'The Bisection method always converges if f(a) and f(b) have opposite signs, but converges slowly. Newton-Raphson converges quadratically near a simple root but fails if f\'(x_n) = 0.' },
-      { type: 'THEORY', cat: 'MATH', title: 'Taylor & Maclaurin Series Convergence', calc: 'Maclaurin = Taylor series expanded around a = 0', note: 'Represents smooth functions as infinite power series ∑ [f^(n)(a)/n!](x - a)^n. Used to linearize nonlinear engineering equations (e.g., sin θ ≈ θ for small angles).' },
-      { type: 'THEORY', cat: 'MATH', title: 'Spherical vs. Cylindrical Coordinate Systems', calc: 'Cylindrical: (r, θ, z); Spherical: (ρ, θ, φ)', note: 'Cylindrical coordinates extend 2D polar coordinates with height z (ideal for coaxial cables and solenoids). Spherical coordinates use radial distance ρ, azimuth θ, and polar angle φ (ideal for point charges and antennas).' }
+      // --- THEORETICAL CONCEPTS: MATHEMATICS (15) ---
+      { type: 'THEORY', cat: 'MATH', title: 'Number Systems: Rational, Irrational, Prime & Complex', calc: 'Natural ⊂ Whole ⊂ Integers ⊂ Rational ⊂ Real ⊂ Complex', note: 'Every polynomial equation of degree n ≥ 1 with complex coefficients has exactly n complex roots counted with multiplicity (Fundamental Theorem of Algebra).' },
+      { type: 'THEORY', cat: 'MATH', title: 'Logic & Set Theory: Truth Tables & De Morgan\'s Set Laws', calc: 'Contrapositive (¬q → ¬p) is logically equivalent to (p → q)', note: 'In set theory, (A ∪ B)\' = A\' ∩ B\' and (A ∩ B)\' = A\' ∪ B\'; cardinality n(A ∪ B) = n(A) + n(B) - n(A ∩ B).' },
+      { type: 'THEORY', cat: 'MATH', title: 'Functions: Domain, Range, Injective, Surjective & Inverse', calc: 'Horizontal Line Test verifies whether a function is one-to-one', note: 'A function has an inverse f⁻¹ iff it is bijective (both one-to-one/injective and onto/surjective); the graph of f⁻¹ is symmetric to f across y = x.' },
+      { type: 'THEORY', cat: 'MATH', title: 'Limits, Continuity & L\'Hôpital\'s Rule Conditions', calc: 'Applies strictly to indeterminate forms 0/0 or ∞/∞', note: 'A function f(x) is continuous at x = c iff f(c) is defined, lim(x→c) f(x) exists, and lim(x→c) f(x) = f(c).' },
+      { type: 'THEORY', cat: 'MATH', title: 'Mean Value Theorem & Rolle\'s Theorem', calc: 'Requires f continuous on [a, b] and differentiable on (a, b)', note: 'Guarantees at least one interior point c ∈ (a, b) where the instantaneous tangent slope f\'(c) equals the secant slope [f(b) - f(a)] / (b - a).' },
+      { type: 'THEORY', cat: 'MATH', title: 'Concavity, Inflection Points & Second Derivative Test', calc: 'f\'\'(x) > 0 concave up; f\'\'(x) < 0 concave down', note: 'An inflection point occurs where concavity changes sign (f\'\'(x) changes from + to - or - to +), not merely where f\'\'(x) = 0.' },
+      { type: 'THEORY', cat: 'MATH', title: 'Fundamental Theorem of Calculus (Parts 1 & 2)', calc: 'Links differentiation and definite integration as inverse operations', note: 'Part 1: d/dx ∫_a^x f(t)dt = f(x). Part 2: ∫_a^b f(x)dx = F(b) - F(a) where F\'(x) = f(x).' },
+      { type: 'THEORY', cat: 'MATH', title: 'Improper Integrals & Infinite Series Convergence Tests', calc: 'p-Series ∑(1/n^p) converges iff p > 1; Harmonic series (p = 1) diverges', note: 'Ratio Test: lim |a_(n+1)/a_n| < 1 implies absolute convergence; > 1 implies divergence; = 1 is inconclusive.' },
+      { type: 'THEORY', cat: 'MATH', title: 'Differential Equations: Order, Degree, Linearity & Exactness', calc: 'Exact ODE condition for M dx + N dy = 0: ∂M/∂y = ∂N/∂x', note: 'Order is the highest derivative present; degree is the power of the highest-order derivative after clearing radicals and fractions.' },
+      { type: 'THEORY', cat: 'MATH', title: 'Vector Calculus: Gradient, Divergence & Curl Interpretations', calc: '∇f points in direction of steepest ascent; ∇×(∇f) = 0', note: 'A vector field F is conservative (path-independent) iff its curl is zero (∇ × F = 0) on a simply connected domain; a solenoidal field has zero divergence (∇ · F = 0).' },
+      { type: 'THEORY', cat: 'MATH', title: 'Green\'s, Stokes\' & Gauss\' Divergence Theorems', calc: 'Relates boundary integrals to interior double/triple integrals', note: 'Gauss\' Divergence Theorem converts closed surface flux ∬ F·dS into volume integral ∭ (∇·F)dV—used directly to derive Maxwell\'s equations in differential form.' },
+      { type: 'THEORY', cat: 'MATH', title: 'Linear Algebra: Rank, Linear Independence & Cramer\'s Rule', calc: 'System A x = b has a unique solution iff det(A) ≠ 0', note: 'Homogeneous system A x = 0 has non-trivial solutions iff det(A) = 0 (columns of A are linearly dependent).' },
+      { type: 'THEORY', cat: 'MATH', title: 'Fourier Series & Symmetry Properties (Even / Odd)', calc: 'Even function: b_n = 0 (cosine terms only); Odd function: a_0 = a_n = 0 (sine terms only)', note: 'Half-wave symmetry f(t + T/2) = -f(t) eliminates all even harmonics, leaving only odd harmonics (1st, 3rd, 5th, ...).' },
+      { type: 'THEORY', cat: 'MATH', title: 'Probability Distributions: Normal, Poisson & Exponential', calc: 'Poisson models rare discrete events; Exponential models inter-arrival times', note: 'In a symmetric normal distribution, mean = median = mode, skewness = 0, and the total area under the PDF equals 1.' },
+      { type: 'THEORY', cat: 'MATH', title: 'Hypothesis Testing: Type I & Type II Errors and p-Value', calc: 'Reject null hypothesis H₀ when p-value < significance level α', note: 'Type I error (α) is rejecting a true null hypothesis (false positive); Type II error (β) is failing to reject a false null hypothesis (false negative).' }
     ];
+
+    // ==================== BUILD 50-ITEM MEDIUM BETA DECKS PER SUBJECT ====================
+    function buildBetaMediumDecks() {
+      const subjects = ['ESAS', 'MATH', 'EE'];
+      const topicHeaders = {
+        ESAS: ['[ESAS • PEC & RA 7920]', '[ESAS • Thermodynamics]', '[ESAS • Fluid Mechanics]', '[ESAS • Eng. Economy]', '[ESAS • Mechanics & Strength]'],
+        MATH: ['[Math • Complex & Laplace]', '[Math • Differential Eqns]', '[Math • Calculus & Series]', '[Math • Linear Algebra]', '[Math • Prob & Stats]'],
+        EE:   ['[EE Prof • 3-Phase Circuits]', '[EE Prof • Transformers]', '[EE Prof • Induction & Sync]', '[EE Prof • Faults & Per-Unit]', '[EE Prof • Lines & Protection]']
+      };
+
+      subjects.forEach(subj => {
+        const baseFormulas = vaultData.filter(v => v.cat === subj && v.type === 'FORMULA');
+        const baseTheory = vaultData.filter(v => v.cat === subj && v.type === 'THEORY');
+        const starters = starterWorkedItems().filter(s => s.subject === subj);
+
+        const solvingPool = [];
+        const theoryPool = [];
+
+        starters.forEach((st, i) => {
+          const isTh = !isApplicableField(st.formula) && !isApplicableField(st.calculator);
+          const entry = {
+            id: `beta_${subj.toLowerCase()}_st_${i + 1}`,
+            subject: subj,
+            itemType: isTh ? 'THEORY' : 'FORMULA',
+            topic: topicHeaders[subj][i % topicHeaders[subj].length],
+            question: st.question,
+            formula: st.formula || '',
+            shortcut: st.shortcut || '',
+            keypoints: st.keypoints || '',
+            calculator: st.calculator || '',
+            steps: st.steps || '',
+            answer: st.answer,
+            distractors: st.distractors || []
+          };
+          if (isTh) theoryPool.push(entry);
+          else solvingPool.push(entry);
+        });
+
+        baseFormulas.forEach((f, idx) => {
+          const enh = getFormulaEnhancement(f);
+          const qText = enh.practiceQ && !enh.practiceQ.startsWith('Apply "')
+            ? enh.practiceQ
+            : `In ${f.title}, which formula correctly expresses the governing relationship?`;
+          const ansText = enh.practiceQ && !enh.practiceQ.startsWith('Apply "')
+            ? (enh.howToUse.split('=').pop()?.trim().replace(/\.$/, '') || f.title)
+            : f.title;
+
+          solvingPool.push({
+            id: `beta_${subj.toLowerCase()}_f_${idx + 1}`,
+            subject: subj,
+            itemType: 'FORMULA',
+            topic: topicHeaders[subj][idx % topicHeaders[subj].length],
+            question: qText,
+            formula: f.formula,
+            shortcut: f.shortcut || enh.shortcut || '',
+            keypoints: f.note,
+            calculator: f.calc,
+            steps: enh.howToUse || f.note,
+            answer: ansText,
+            distractors: baseFormulas
+              .filter((_, j) => j !== idx)
+              .slice(0, 3)
+              .map(other => other.title)
+          });
+        });
+
+        baseTheory.forEach((t, idx) => {
+          theoryPool.push({
+            id: `beta_${subj.toLowerCase()}_t_${idx + 1}`,
+            subject: subj,
+            itemType: 'THEORY',
+            topic: topicHeaders[subj][idx % topicHeaders[subj].length],
+            question: `Which engineering principle best describes "${t.title}"?`,
+            formula: '',
+            shortcut: '',
+            keypoints: t.calc,
+            calculator: '',
+            steps: t.note,
+            answer: t.note,
+            distractors: baseTheory
+              .filter((_, j) => j !== idx)
+              .slice(0, 3)
+              .map(other => other.note)
+          });
+        });
+
+        const selectedSolving = [];
+        let sIdx = 0;
+        while (selectedSolving.length < 35 && solvingPool.length > 0) {
+          const src = solvingPool[sIdx % solvingPool.length];
+          selectedSolving.push({
+            ...src,
+            id: `${src.id}_m${selectedSolving.length + 1}`
+          });
+          sIdx++;
+        }
+
+        const selectedTheory = [];
+        let tIdx = 0;
+        while (selectedTheory.length < 15 && theoryPool.length > 0) {
+          const src = theoryPool[tIdx % theoryPool.length];
+          selectedTheory.push({
+            ...src,
+            id: `${src.id}_m${selectedTheory.length + 1}`
+          });
+          tIdx++;
+        }
+
+        BETA_MEDIUM_QUESTION_BANK[subj] = [...selectedSolving, ...selectedTheory].slice(0, 50);
+      });
+    }
+    buildBetaMediumDecks();
 
     let activeVaultCat = 'ALL';
     let activeVaultType = 'ALL';
 
     function setVaultCategory(cat) {
       activeVaultCat = cat;
-      document.querySelectorAll('.vault-cat-btn').forEach((btn, idx) => {
-        const order = ['ALL', 'EE', 'ESAS', 'MATH', 'MY'];
-        btn.className = order[idx] === cat
+      document.querySelectorAll('.vault-cat-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('onclick')?.includes(`'${cat}'`);
+        btn.className = isTarget
           ? 'vault-cat-btn active px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950 shrink-0'
           : 'vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0';
       });
@@ -4171,13 +4297,23 @@
 
     function setVaultType(type) {
       activeVaultType = type;
-      document.querySelectorAll('.vault-type-btn').forEach((btn, idx) => {
-        const order = ['ALL', 'FORMULA', 'THEORY'];
-        btn.className = order[idx] === type
+      document.querySelectorAll('.vault-type-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('onclick')?.includes(`'${type}'`);
+        btn.className = isTarget
           ? 'vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-sky-400 text-slate-950 shrink-0'
           : 'vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0';
       });
       filterVault();
+    }
+
+    async function deleteCustomVaultFormula(formulaId) {
+      const user = getActiveUser();
+      if (!user || !Array.isArray(user.customVaultItems)) return;
+
+      user.customVaultItems = user.customVaultItems.filter(item => item.id !== formulaId);
+      filterVault();
+      await persistUserProfile(user);
+      showToast('Removed formula from My formulas');
     }
 
     function filterVault() {
@@ -4186,89 +4322,83 @@
       list.innerHTML = '';
 
       const user = getActiveUser();
-      const customItems = Array.isArray(user?.customVaultItems) ? user.customVaultItems : [];
-      const combinedItems = [
-        ...customItems.map(item => ({ ...item, cat: 'MY', type: 'FORMULA' })),
-        ...vaultData
-      ];
+      const customItems = Array.isArray(user?.customVaultItems)
+        ? user.customVaultItems.map(item => ({ ...item, cat: 'MY', type: item.type || 'FORMULA' }))
+        : [];
 
-      const filtered = combinedItems.filter(item => {
-        const itemType = item.type || 'FORMULA';
-        const matchCat =
+      const combinedVault = activeVaultCat === 'MY'
+        ? customItems
+        : [...customItems, ...vaultData];
+
+      const filtered = combinedVault.filter(item => {
+        const matchesCat =
           activeVaultCat === 'ALL' ||
           item.cat === activeVaultCat ||
           (item.cat === 'MY' && item.subjectTag === activeVaultCat);
-        const matchType =
-          activeVaultType === 'ALL' ||
-          itemType === activeVaultType;
-        const matchQ =
-          !q ||
+        const itemType = item.type || 'FORMULA';
+        const matchesType = activeVaultType === 'ALL' || itemType === activeVaultType;
+        const matchesQuery =
           item.title.toLowerCase().includes(q) ||
-          (item.formula || '').toLowerCase().includes(q) ||
-          (item.shortcut || '').toLowerCase().includes(q) ||
-          (item.practiceQ || '').toLowerCase().includes(q) ||
-          (item.calc || '').toLowerCase().includes(q) ||
-          (item.note || '').toLowerCase().includes(q);
-        return matchCat && matchType && matchQ;
+          item.note.toLowerCase().includes(q) ||
+          item.calc.toLowerCase().includes(q) ||
+          (item.formula && item.formula.toLowerCase().includes(q));
+        return matchesCat && matchesType && matchesQuery;
       });
 
-      const badge = document.getElementById('vault-count-badge');
-      if (badge) {
-        badge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Item' : 'Items'}`;
-      }
+      const countBadge = document.getElementById('vault-count-badge');
+      if (countBadge) countBadge.textContent = `${filtered.length} Items`;
 
       if (filtered.length === 0) {
         list.innerHTML = activeVaultCat === 'MY'
-          ? `<div class="text-center py-8 text-xs text-slate-400">No saved formulas yet. Upload or solve a formula problem to automatically add its formula here.</div>`
-          : `<div class="text-center py-8 text-xs text-slate-400">No matching formulas or theoretical concepts found.</div>`;
+          ? `<div class="text-center py-8 text-xs text-slate-400">No formulas in <strong class="text-purple-300">My formulas</strong> yet. Upload a problem image or solve text in <strong class="text-amber-400">Upload &amp; Exercise</strong> to extract formulas automatically!</div>`
+          : `<div class="text-center py-8 text-xs text-slate-400">No matching formula or theoretical concept found.</div>`;
         return;
       }
 
       filtered.forEach((item, idx) => {
-        const isTheory = item.type === 'THEORY';
-        const badgeColor = item.cat === 'MY'
-          ? 'text-purple-300 bg-purple-500/15'
-          : item.cat === 'EE'
-          ? 'text-emerald-400 bg-emerald-500/15'
-          : item.cat === 'ESAS'
-          ? 'text-sky-400 bg-sky-500/15'
-          : 'text-amber-400 bg-amber-400/15';
-        const catLabel = item.cat === 'MY'
+        const isCustom = item.cat === 'MY';
+        const isTheory = (item.type || 'FORMULA') === 'THEORY';
+        const badgeLabel = isCustom
           ? `My formulas${item.subjectTag ? ` • ${item.subjectTag}` : ''}`
-          : item.cat;
+          : `${item.cat} • ${isTheory ? 'Theoretical' : 'Formula'}`;
 
-        const typeBadge = isTheory
-          ? `<span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">Theoretical</span>`
-          : `<span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30">Formula</span>`;
-
-        const uid = `v-${idx}-${(item.id || item.title).replace(/[^a-z0-9]/gi, '').slice(0, 12)}`;
+        const badgeColor = isCustom
+          ? 'text-purple-300 bg-purple-500/15 border border-purple-400/30'
+          : isTheory
+            ? 'text-indigo-300 bg-indigo-500/15 border border-indigo-400/30'
+            : item.cat === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
+              item.cat === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
+              'text-amber-400 bg-amber-400/15';
 
         const card = document.createElement('div');
-        card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-xl p-3.5 space-y-2.5';
+        card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-2.5';
         card.innerHTML = `
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <h4 class="text-xs font-bold text-white">${escapeHtml(item.title)}</h4>
-            <div class="flex items-center gap-1 shrink-0">
-              ${typeBadge}
-              <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${escapeHtml(catLabel)}</span>
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-heading font-bold text-xs text-white">${escapeHtml(item.title)}</h4>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${escapeHtml(badgeLabel)}</span>
+              ${isCustom ? `
+                <button type="button" onclick="deleteCustomVaultFormula('${escapeHtml(item.id)}')" title="Remove from My formulas"
+                  class="px-1.5 py-0.5 rounded bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-[9px] font-bold transition">
+                  ✕
+                </button>` : ''}
             </div>
           </div>
 
-          ${!isTheory && item.formula ? `
-            <div class="math-sheet-box text-xs">${formatSolutionText(item.formula)}</div>
-            ${buildFormulaExtrasHtml(item, uid, true)}
-          ` : ''}
+          ${!isTheory && item.formula ? `<div class="math-sheet-box text-xs">${formatSolutionText(item.formula)}</div>` : ''}
+
+          ${!isTheory ? buildFormulaExtrasHtml(item, `vault-${idx}`, true) : ''}
 
           ${isTheory ? `
             <div class="bg-[#0A192F] border border-indigo-400/25 rounded-xl p-2.5 text-[11px] font-semibold text-indigo-200">
-              Key Takeaway: ${escapeHtml(item.calc)}
+              Key Takeaway: ${formatSolutionText(item.calc)}
             </div>
-            <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(item.note)}</p>
+            <p class="text-xs text-slate-300 leading-relaxed">${formatSolutionText(item.note)}</p>
           ` : `
             <div class="bg-[#0A192F] border border-purple-400/25 rounded-lg px-2.5 py-1.5 text-[11px] font-mono-code text-purple-200">
               Calc: ${escapeHtml(item.calc)}
             </div>
-            <p class="text-[11px] text-slate-400 leading-relaxed">${escapeHtml(item.note)}</p>
+            <p class="text-[11px] text-slate-400 leading-relaxed">${formatSolutionText(item.note)}</p>
           `}
         `;
         list.appendChild(card);
@@ -4277,26 +4407,23 @@
       typesetMath(list);
     }
 
-    (async function init() {
+    async function bootstrapApp() {
       restoreLastLoginEmail();
-      refreshPrcCountdown();
+      if (!supabaseClient) return;
 
-      if (supabaseClient && supabaseClient.auth) {
-        const { data: { session } } = await supabaseClient.auth.getSession();
-        if (session && session.user) {
-          currentAuthUser = session.user;
-          try {
-            const profile = await fetchOrCreateProfile(session.user);
-            await loadUserIntoPortal(profile);
-            return;
-          } catch (e) {
-            console.error('Session restore failed:', e);
-          }
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session && session.user) {
+        currentAuthUser = session.user;
+        try {
+          const profile = await fetchOrCreateProfile(session.user);
+          await loadUserIntoPortal(profile);
+        } catch (err) {
+          console.error('Session restore error:', err);
         }
       }
+    }
 
-      filterVault();
-    })();
+    bootstrapApp();
   </script>
 </body>
 </html>
