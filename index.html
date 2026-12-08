@@ -60,8 +60,8 @@
       max-width: 100% !important;
       overflow-x: auto !important;
       overflow-y: hidden !important;
-      padding: 4px 0;
-      margin: 0.4em 0 !important;
+      padding: 1px 0;
+      margin: 0.15em 0 !important;
     }
 
     input, textarea, select {
@@ -97,7 +97,7 @@
       background: #F8FAFC;
       color: #0F172A;
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 6px 8px;
       overflow-x: auto;
       border-left: 3px solid #FFB703;
     }
@@ -556,7 +556,7 @@
                 </div>
 
                 <div id="ocr-status-box" class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 space-y-2">
-                  <img id="ocr-preview-img" src="" alt="Uploaded problem preview" class="hidden w-full max-h-44 object-contain rounded-lg border border-[#1E3A5F]" />
+                  <img id="ocr-preview-img" src="" alt="Uploaded problem preview" class="hidden w-full h-auto object-contain rounded-lg border border-[#1E3A5F] cursor-zoom-in" />
                   <div id="ocr-multi-thumbs" class="hidden flex flex-wrap gap-1.5 pt-1"></div>
                   <div id="ocr-placeholder-note" class="text-center py-2 text-[11px] text-slate-400">
                     Tap <span class="text-amber-400 font-semibold">Upload Photos</span> (<kbd class="kbd-badge">Alt+I</kbd>, up to 3) — or paste questions below
@@ -1599,7 +1599,7 @@
       out = out.replace(/\\\(([^)\n]+?)\\\)/g, (_, expr) => `$${expr.trim()}$`);
 
       // 3. Trim spaces inside $ ... $
-      out = out.replace(/\$\s+([^$\n]+?)\s+\$/g, '$$1$');
+      out = out.replace(/\$[ \t]+([^$\n]+?)[ \t]+\$/g, (_, expr) => `$${expr.trim()}$`);
 
       // 4. Collapse ANY newlines/spaces inside parentheses for short items like "(\n a \n)" -> "(a)"
       out = out.replace(/\(\s*[\r\n]+\s*([^()\r\n]{1,30}?)\s*[\r\n]+\s*\)/g, (_, inner) => `(${inner.trim()})`);
@@ -1628,7 +1628,7 @@
         .replace(/\.\s+(\d+\.\s+)/g, '.\n$1')
         .replace(/(^|\n)\s*[.,':]+\s*(?=\n|$)/g, '$1')
         .replace(/,\s*\n/g, '\n')
-        .replace(/\n{2,}/g, '\n')
+        .replace(/\n[ \t]*\n+/g, '\n')
         .trim()
         .replace(/\n/g, '<br>');
     }
@@ -3312,10 +3312,12 @@
       const bar = document.getElementById('ocr-progress-bar');
 
       // Always preview Photo 1 first
+      if (previewImg.src.startsWith("blob:")) URL.revokeObjectURL(previewImg.src);
       previewImg.src = URL.createObjectURL(files[0]);
       previewImg.classList.remove('hidden');
       placeholderNote.classList.add('hidden');
 
+      previewImg.onclick = () => { const w = window.open('', '_blank'); if (w) { w.opener = null; const img = w.document.createElement('img'); img.src = previewImg.src; img.style.cssText = 'max-width:100%;height:auto;display:block;margin:auto'; w.document.body.appendChild(img); } };
       if (multiThumbs) {
         if (files.length > 1) {
           multiThumbs.classList.remove('hidden');
@@ -3329,6 +3331,8 @@
           // Only show "1st" badge on the very first thumbnail
           multiThumbs.querySelectorAll('[id^="scan-thumb-"]').forEach((el, idx) => {
             if (idx > 0) el.querySelector('span')?.remove();
+            el.style.cursor = 'pointer';
+            el.onclick = () => { if (previewImg.src.startsWith('blob:')) URL.revokeObjectURL(previewImg.src); previewImg.src = URL.createObjectURL(files[idx]); }; 
           });
         } else {
           multiThumbs.classList.add('hidden');
@@ -3369,7 +3373,7 @@
         allProblems.push(...results.filter(Boolean).flat());
         if (!allProblems.length) throw failures[0]?.error || new Error('No questions recognized.');
         // Restore Photo 1 as the main preview after completing in order
-        previewImg.src = URL.createObjectURL(files[0]);
+        // Preserve the selected preview.
 
         // Keep recognized printed numbers; assign a number only when the question has none.
         const orderedPromptProblems = sortScannedProblemsByQuestionNumber(allProblems);
