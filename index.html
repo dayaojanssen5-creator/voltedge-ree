@@ -189,7 +189,12 @@
     }
 
     .hidden { display: none !important; pointer-events: none; }
-  </style>
+  
+    .ve-given-heading { font-weight: 700; color: #fbbf24; margin-bottom: .25rem; }
+    .ve-given-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .25rem .8rem; margin: .25rem 0 .5rem; }
+    .ve-given-grid > div { min-width: 0; overflow-wrap: anywhere; }
+    @media(max-width: 420px) { .ve-given-grid { grid-template-columns: minmax(0,1fr); } }
+    </style>
 </head>
 <body class="pcb-pattern">
 
@@ -854,6 +859,11 @@
                 </div>
               </div>
 
+              <div class="space-y-1">
+                <label for="calculator-model" class="text-xs font-bold text-amber-300">Calculator preference</label>
+                <select id="calculator-model" onchange="saveCalculatorPreference()" class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-lg p-2 text-xs text-white"><option value="auto">Automatic / model-neutral</option><option value="Canon F-789SGA">Canon F-789SGA</option><option value="Casio fx-570ES PLUS">Casio fx-570ES PLUS</option><option value="Canon other">Canon other</option><option value="Casio other">Casio other</option></select>
+                <p id="calculator-pref-status" class="text-[10px] text-slate-400" role="status">Used for new AI solutions. Existing saved solutions are unchanged.</p>
+              </div>
               <button onclick="requestLogout()" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-bold text-xs transition flex items-center justify-center gap-2">
                 <span>Log Out / Switch Account</span>
               </button>
@@ -1622,15 +1632,39 @@
         .replace(/\r?\n/g, ' ');
     }
 
+function calculatorSymbols(value = '') {
+  return String(value ?? '')
+    .replace(/\\(?:times|cdot)\b/g, '×').replace(/\\div\b/g, '÷')
+    .replace(/\bdivided\s+by\b/gi, '÷').replace(/\btimes\b/gi, '×')
+    .replace(/\bplus\b/gi, '+').replace(/\bminus\b/gi, '−')
+    .replace(/\bsqrt\s*\(/gi, '√(').replace(/\\sqrt\{([^{}]*)\}/g, '√($1)')
+    .replace(/\\(?:pi|theta|Phi|phi|Omega|omega)\b/g, m => ({'\\pi':'π','\\theta':'θ','\\Phi':'Φ','\\phi':'φ','\\Omega':'Ω','\\omega':'ω'})[m])
+    .replace(/\bpi\b/gi, 'π').replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1) ÷ ($2)')
+    .replace(/(?<=\d|\))\s*\*\s*(?=[\d(])/g, ' × ')
+    .replace(/(?<=\d|\))\s*\/\s*(?=[\d(])/g, ' ÷ ')
+    .replace(/\^\{?(-?\d+)\}?(?![\d.])/g, (_, n) => [...n].map(c => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]).join(''));
+}
+
+    function formatCalculatorText(text = '') {
+      return formatSolutionText(calculatorSymbols(text));
+    }
+
     function formatSolutionText(text = '') {
-      const safe = escapeHtml(normalizeInlineMathText(text));
-      return safe
-        .replace(/\.\s+(\d+\.\s+)/g, '.\n$1')
-        .replace(/(^|\n)\s*[.,':]+\s*(?=\n|$)/g, '$1')
-        .replace(/,\s*\n/g, '\n')
-        .replace(/\n[ \t]*\n+/g, '\n')
-        .trim()
-        .replace(/\n/g, '<br>');
+      const lines = normalizeInlineMathText(text)
+        .split(/\r?\n/).map(x => x.trim()).filter(x => x && !/^[.,:;]+$/.test(x));
+      const html = [];
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (/^(?:\d+[.)]\s*)?(?:given(?: parameters)?|identify the given parameters)\s*:\s*$/i.test(line)) {
+          const givens = [];
+          while (i + 1 < lines.length && !/^(?:\d+[.)]\s*)?(?:required|concept|formula|derivation|substitution|calculation|verification|solution|unit conversion|final answer|calculator|shortcut)\b/i.test(lines[i+1]) && !/^\d+[.)]\s/.test(lines[i+1])) {
+            givens.push(lines[++i]);
+          }
+          html.push('<div class="ve-given-heading">Given parameters</div>');
+          if (givens.length) html.push('<div class="ve-given-grid">'+givens.map(x=>'<div>'+escapeHtml(x)+'</div>').join('')+'</div>');
+        } else html.push(escapeHtml(line));
+      }
+      return html.join('<br>').replace(/<\/div><br>/g,'</div>');
     }
 
     function getScannedImageHashes() {
@@ -2860,7 +2894,7 @@
             ${isApplicableField(item.calculator) ? `
             <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 space-y-1">
               <div class="text-[10px] font-bold uppercase text-purple-300">Calculator Input</div>
-              <div class="text-[11px] font-mono-code text-slate-300 leading-relaxed">${formatSolutionText(item.calculator)}</div>
+              <div class="text-[11px] font-mono-code text-slate-300 leading-relaxed">${formatCalculatorText(item.calculator)}</div>
             </div>` : ''}
           </div>
         `;
@@ -3239,19 +3273,47 @@
       });
     }
 
+    const CALCULATOR_MODELS = new Set(['auto', 'Canon F-789SGA', 'Casio fx-570ES PLUS', 'Canon other', 'Casio other']);
+    function normalizeCalculatorModel(value) {
+      return CALCULATOR_MODELS.has(value) ? value : 'auto';
+    }
+    async function saveCalculatorPreference() {
+      const select = document.getElementById('calculator-model');
+      const status = document.getElementById('calculator-pref-status');
+      if (!currentAuthUser || !supabaseClient?.auth) return;
+      const userId = currentAuthUser.id;
+      const previous = normalizeCalculatorModel(currentAuthUser.user_metadata?.calculator_model);
+      const model = normalizeCalculatorModel(select.value);
+      select.disabled = true;
+      status.textContent = 'Saving preference…';
+      try {
+        const { data, error } = await supabaseClient.auth.updateUser({ data: { calculator_model: model } });
+        if (error) throw error;
+        if (currentAuthUser?.id !== userId) return;
+        currentAuthUser = data.user;
+        status.textContent = 'Saved to your account. Used for new AI solutions.';
+      } catch (error) {
+        if (currentAuthUser?.id !== userId) return;
+        select.value = previous;
+        status.textContent = 'Could not save preference. Please retry.';
+      } finally { select.disabled = false; }
+    }
+
     // Backend owns model fallback; avoid duplicate paid requests.
     async function callSolveApi(payload) {
       const headers = { 'Content-Type': 'application/json' };
+      let calculatorModel = 'auto';
       if (supabaseClient?.auth) {
         const { data: { session } } = await supabaseClient.auth.getSession();
         if (session?.access_token) headers.Authorization = `Bearer ${session.access_token}`;
+        calculatorModel = normalizeCalculatorModel(session?.user?.user_metadata?.calculator_model);
       }
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 65000);
       const notice = setTimeout(() => showToast('Still processing. The server may switch to an alternate AI model.'), 18000);
       try {
         const response = await fetch('/api/solve', {
-          method: 'POST', headers, body: JSON.stringify(payload), signal: controller.signal
+          method: 'POST', headers, body: JSON.stringify({ ...payload, calculatorModel }), signal: controller.signal
         });
         const raw = await response.text();
         let data;
@@ -3621,7 +3683,7 @@
           sectionsHtml.push(`
             <div class="bg-[#0A192F] border border-purple-400/30 rounded-xl p-3 space-y-1">
               <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-purple-300">${sectionNum++}. How to Input in Scientific Calculator</div>
-              <div class="text-xs font-mono-code text-slate-200 leading-relaxed">${formatSolutionText(draft.calculator)}</div>
+              <div class="text-xs font-mono-code text-slate-200 leading-relaxed">${formatCalculatorText(draft.calculator)}</div>
             </div>
           `);
         }
@@ -4062,6 +4124,8 @@
       document.getElementById('profile-name').textContent = user.name;
       document.getElementById('profile-email').textContent = user.email;
       document.getElementById('profile-school').textContent = user.school;
+      document.getElementById('calculator-model').value = normalizeCalculatorModel(currentAuthUser?.user_metadata?.calculator_model);
+      document.getElementById('calculator-pref-status').textContent = 'Used for new AI solutions. Existing saved solutions are unchanged.';
 
       document.getElementById('exam-schedule-select').value =
         String(user.batch || '').startsWith('September') ? '2027-09-03T08:00:00+08:00' : '2027-04-26T08:00:00+08:00';
@@ -4240,7 +4304,7 @@
           ${isApplicableField(item.calculator) ? `
           <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 space-y-1">
             <div class="text-[10px] font-bold uppercase text-purple-300">Calculator Input</div>
-            <div class="text-[11px] font-mono-code text-slate-300 leading-relaxed">${formatSolutionText(item.calculator)}</div>
+            <div class="text-[11px] font-mono-code text-slate-300 leading-relaxed">${formatCalculatorText(item.calculator)}</div>
           </div>` : ''}
 
           <div class="space-y-1">
@@ -4489,7 +4553,7 @@
 
           ${isApplicableField(item.calc) ? `
             <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-lg px-2.5 py-1.5 text-[11px] font-mono-code text-amber-300">
-              <span class="text-slate-400">Calc:</span> ${escapeHtml(item.calc)}
+              <span class="text-slate-400">Calc:</span> ${formatCalculatorText(item.calc)}
             </div>
           ` : ''}
 
