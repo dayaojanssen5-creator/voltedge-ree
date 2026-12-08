@@ -14,7 +14,8 @@
         inlineMath: [['\\(', '\\)'], ['$', '$']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']]
       },
-      svg: { fontCache: 'global' }
+      svg: { fontCache: 'global' },
+      options: { ignoreHtmlClass: 'tex2jax_ignore' }
     };
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
@@ -93,6 +94,9 @@
     .web-scroll::-webkit-scrollbar-track { background: transparent; }
     .web-scroll::-webkit-scrollbar-thumb { background: rgba(255, 183, 3, 0.25); border-radius: 9999px; }
 
+    mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; margin: .35em 0 !important; }
+    mjx-container { max-width: 100%; }
+    .ve-calculator-input { white-space: pre-wrap; overflow-wrap: anywhere; }
     .math-sheet-box {
       background: #F8FAFC;
       color: #0F172A;
@@ -570,6 +574,8 @@
                     <span id="ocr-status-text" class="text-amber-400 font-semibold">Ready to upload &amp; solve</span>
                     <span id="ocr-pct-text" class="font-mono-code text-slate-300">0%</span>
                   </div>
+                  <button type="button" id="scan-retry-btn" onclick="retryPendingScan()" class="hidden w-full rounded-lg border border-amber-400/40 text-amber-300 py-2 text-xs font-bold">Retry remaining questions / photos</button>
+                  <div id="scan-error-detail" class="hidden text-xs text-amber-200 break-words whitespace-pre-line"></div>
                   <div class="w-full h-1.5 bg-[#112240] rounded-full overflow-hidden">
                     <div id="ocr-progress-bar" class="h-full bg-amber-400 transition-all duration-200" style="width: 0%"></div>
                   </div>
@@ -1625,7 +1631,7 @@
     }
 
     function formatQuestionInline(text = '') {
-      return escapeHtml(normalizeInlineMathText(text))
+      return escapeHtml(normalizeEngineeringMath(normalizeInlineMathText(text)))
         .replace(/\(\s*(?:<br\s*\/?>|\r?\n)+\s*/gi, '(')
         .replace(/\s*(?:<br\s*\/?>|\r?\n)+\s*\)/gi, ')')
         .replace(/\r?\n/g, ' ');
@@ -1644,24 +1650,50 @@ function calculatorSymbols(value = '') {
     .replace(/\^\{?(-?\d+)\}?(?![\d.])/g, (_, n) => [...n].map(c => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]).join(''));
 }
 
+    // Render legacy engineering notation conservatively, without changing stored values.
+    // Explicit TeX is preserved; calculator input bypasses this conversion.
+    function normalizeEngineeringMath(text = '') {
+      const protectedMath = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+\$)/g;
+      const symbol = String.raw`(?:[A-Za-zΑ-Ωα-ω](?:_[A-Za-z0-9]{1,5})?|\d+(?:\.\d+)?)`;
+      const atom = String.raw`(?:${symbol}(?:\^[-+]?\d+|[²³])?)`;
+      const product = String.raw`${atom}(?:\s*[×*+−-]\s*${atom})*`;
+      const frac = new RegExp(String.raw`(?<![\w])(${symbol})\s*=\s*(?:\(\s*(${product})\s*\)|(${atom}))\s*/\s*(?:\(\s*(${product})\s*\)|(${atom}))(?![\w²³^])`, 'g');
+      const tex = value => value.replace(/_([A-Za-z0-9]+)/g, '_{$1}').replace(/×|\*/g, '\\times ').replace(/−/g, '-').replace(/²/g, '^{2}').replace(/³/g, '^{3}');
+      return String(text ?? '').split(protectedMath).map((part, i) => {
+        if (i % 2) return part;
+        // A narrowly matched equation such as N_s = (120 × f) / P.
+        return part.replace(frac, (whole, lhs, num1, num2, den1, den2, offset, input) => {
+          // Do not partially rewrite expressions with continuing arithmetic or units.
+          if (/^\s*(?:[+−*/^×÷=]|-(?=\s*\w)|[A-Za-z0-9_]|\()/u.test(input.slice(offset + whole.length))) return whole;
+          return `\\(${tex(lhs)}=\\frac{${tex(num1 || num2)}}{${tex(den1 || den2)}}\\)`;
+        });
+      }).join('').split(protectedMath).map((part, i) => i % 2 ? part : part.replace(/\b([A-Za-z])_([A-Za-z0-9]{1,5})\b/g, (_, base, sub) => `\\(${base}_{${sub}}\\)`)).join('');
+    }
+
     function formatCalculatorText(text = '') {
-      return formatSolutionText(calculatorSymbols(text));
+      return '<span class="no-theory-clean tex2jax_ignore ve-calculator-input">' + escapeHtml(calculatorSymbols(text)).replace(/\r?\n/g, '<br>') + '</span>';
     }
 
     function formatSolutionText(text = '') {
-      const lines = normalizeInlineMathText(text)
-        .split(/\r?\n/).map(x => x.trim()).filter(x => x && !/^[.,:;]+$/.test(x));
+      // Preserve existing TeX, including display equations. Remove only empty prose lines.
+      const source = String(text ?? '').replace(/\r\n/g, '\n').replace(/^Unverified scan\s*\(([^)]+)\):\s*(?:-\s*)?/i, '').replace(/^(EE|ESAS|MATH)\s*:\s*(?:-\s*)?/i, '');
+      const equations = [];
+      const masked = source.replace(/\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+\$/g, expr => {
+        equations.push(expr.replace(/\n/g, ' '));
+        return `\uE000${equations.length - 1}\uE001`;
+      });
+      const restore = line => line.replace(/\uE000(\d+)\uE001/g, (_, n) => equations[Number(n)] ?? '');
+      const render = line => escapeHtml(normalizeEngineeringMath(restore(line)));
+      const lines = masked.split(/\r?\n/).map(x => x.trim()).filter(x => x && !/^[.,:;]+$/.test(x));
       const html = [];
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
         if (/^(?:\d+[.)]\s*)?(?:given(?: parameters)?|identify the given parameters)\s*:\s*$/i.test(line)) {
           const givens = [];
-          while (i + 1 < lines.length && !/^(?:\d+[.)]\s*)?(?:required|concept|formula|derivation|substitution|calculation|verification|solution|unit conversion|final answer|calculator|shortcut)\b/i.test(lines[i+1]) && !/^\d+[.)]\s/.test(lines[i+1])) {
-            givens.push(lines[++i]);
-          }
+          while (i + 1 < lines.length && !/^(?:\d+[.)]\s*)?(?:required|concept|formula|derivation|substitution|calculation|verification|solution|unit conversion|final answer|calculator|shortcut)\b/i.test(lines[i+1]) && !/^\d+[.)]\s/.test(lines[i+1])) givens.push(lines[++i]);
           html.push('<div class="ve-given-heading">Given parameters</div>');
-          if (givens.length) html.push('<div class="ve-given-grid">'+givens.map(x=>'<div>'+escapeHtml(x)+'</div>').join('')+'</div>');
-        } else html.push(escapeHtml(line));
+          if (givens.length) html.push('<div class="ve-given-grid">'+givens.map(x=>'<div>'+render(x)+'</div>').join('')+'</div>');
+        } else html.push(render(line));
       }
       return html.join('<br>').replace(/<\/div><br>/g,'</div>');
     }
@@ -3043,11 +3075,16 @@ function calculatorSymbols(value = '') {
         existingItems.map(item => normalizeQuestionText(item.question)).filter(Boolean)
       );
 
+      const exactQuestionKey = text => String(text || '').trim().replace(/^\s*(?:q\s*\d+|question\s*\d+|\d+)\s*[:.)-]\s*/i, '').replace(/\s+/g, ' ').trim();
+      const exactSet = new Set(existingItems.map(item => exactQuestionKey(item.question)));
       const newUniqueItems = [];
       drafts.forEach(draft => {
         if (currentBatchSavedIds.has(draft.id)) return;
         const q = String(draft.question || '').trim();
-        if (q && !isDuplicateQuestion(q, existingNormalizedSet, existingItems)) {
+        const fromBatch = /^w_\d+_[a-z0-9]+_p\d+q\d+$/.test(draft.id);
+        const duplicate = fromBatch ? exactSet.has(exactQuestionKey(q)) : isDuplicateQuestion(q, existingNormalizedSet, existingItems);
+        if (q && !duplicate) {
+          exactSet.add(exactQuestionKey(q));
           existingNormalizedSet.add(normalizeQuestionText(q));
           currentBatchSavedIds.add(draft.id);
           newUniqueItems.push({ ...draft, unverified: false });
@@ -3163,7 +3200,7 @@ function calculatorSymbols(value = '') {
         acceptNode(node) {
           const parent = node.parentElement;
           if (!parent) return NodeFilter.FILTER_REJECT;
-          if (parent.closest("script, style, textarea, mjx-container, .no-theory-clean")) {
+          if (parent.closest("script, style, textarea, input, select, code, pre, mjx-container, .no-theory-clean, .tex2jax_ignore")) {
             return NodeFilter.FILTER_REJECT;
           }
           return node.nodeValue && node.nodeValue.trim()
@@ -3178,14 +3215,24 @@ function calculatorSymbols(value = '') {
         nodes.push(current);
       }
       for (const textNode of nodes) {
-        textNode.nodeValue = cleanTheoryTextNode(textNode.nodeValue);
+        textNode.nodeValue = normalizeEngineeringMath(textNode.nodeValue);
       }
     }
 
+    let mathRenderQueue = Promise.resolve();
     function typesetMath(element) {
-      cleanTheoryFormatting(element);
-      if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
-        window.MathJax.typesetPromise(element ? [element] : undefined).catch(() => {});
+      const root = element || document.body;
+      cleanTheoryFormatting(root);
+      const render = () => {
+        if (!root.isConnected || typeof window.MathJax?.typesetPromise !== 'function') return;
+        mathRenderQueue = mathRenderQueue.catch(() => {}).then(() => window.MathJax.typesetPromise([root])).catch(err => console.warn('Math rendering:', err?.message || err));
+      };
+      if (typeof window.MathJax?.typesetPromise === 'function') render();
+      else {
+        const script = document.getElementById('MathJax-script');
+        const ready = () => Promise.resolve(window.MathJax?.startup?.promise).then(render).catch(() => {});
+        if (window.MathJax?.startup?.promise) ready();
+        else script?.addEventListener('load', ready, { once: true });
       }
     }
 
@@ -3307,18 +3354,23 @@ function calculatorSymbols(value = '') {
       }
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 65000);
-      const notice = setTimeout(() => showToast('Still processing. The server may switch to an alternate AI model.'), 18000);
+      const notice = payload.operation ? null : setTimeout(() => showToast('Still processing. The server may switch to an alternate AI model.'), 18000);
       try {
         const response = await fetch('/api/solve', {
           method: 'POST', headers, body: JSON.stringify({ ...payload, calculatorModel }), signal: controller.signal
         });
         const raw = await response.text();
         let data;
-        try { data = JSON.parse(raw); } catch { throw new Error(`Invalid server response (HTTP ${response.status}). Please retry.`); }
-        if (!response.ok) throw new Error(data.error || data.message || `HTTP ${response.status}`);
+        try { data = JSON.parse(raw); } catch {
+          const err = new Error(`Invalid server response (HTTP ${response.status}).`); err.status = response.ok ? 502 : response.status; throw err;
+        }
+        if (!response.ok) {
+          const err = new Error(data.error || data.message || `HTTP ${response.status}`);
+          err.status = response.status; err.attempts = data.attempts || []; throw err;
+        }
         return data;
       } catch (error) {
-        if (error.name === 'AbortError') throw new Error('Scan timed out. Try a cropped photo or paste the question.');
+        if (error.name === 'AbortError') { const e = new Error('Request timed out.'); e.status = 504; throw e; }
         throw error;
       } finally { clearTimeout(timer); clearTimeout(notice); }
     }
@@ -3343,6 +3395,17 @@ function calculatorSymbols(value = '') {
     }
 
     let scanBatchInProgress = false;
+    let retryScanWork = null;
+    const scanRetryable = error => error?.status === 502;
+    const scanShouldPause = error => !error?.status || [401,403,429,500,503,504].includes(error.status);
+    async function retryPendingScan() {
+      if (scanBatchInProgress || textSolveInProgress || !retryScanWork) return;
+      scanBatchInProgress = true;
+      document.getElementById('scan-retry-btn').classList.add('hidden');
+      try { await retryScanWork(); }
+      catch (error) { showToast(error.message || 'Retry failed.'); }
+      finally { scanBatchInProgress = false; }
+    }
 
     async function handleImageScanAndSolve(event) {
       if (scanBatchInProgress || textSolveInProgress) {
@@ -3399,100 +3462,142 @@ function calculatorSymbols(value = '') {
         }
       }
 
-      const seenHashes = getScannedImageHashes();
-      const allProblems = [];
-      let anyRepeatedPhoto = false;
-
-      try {
-        // Two concurrent requests maximum; keep results in upload order before numeric sorting.
-        const batchHashes = new Set();
-        const results = new Array(files.length);
-        const failures = [];
-        let cursor = 0, completed = 0;
-        async function worker() {
-          while (cursor < files.length) {
-            const i = cursor++, file = files[i];
-            try {
-              const hash = await computeFileSha256(file);
-              if (batchHashes.has(hash)) { anyRepeatedPhoto = true; continue; }
-              batchHashes.add(hash);
-              const {base64: imageBase64, mimeType} = await fileToBase64(file);
-              const data = await callSolveApi({imageBase64, mimeType, verifyAccuracy: true});
-              results[i] = (Array.isArray(data.problems) && data.problems.length ? data.problems : [data]).map(p => ({...p, photoIndex:i+1, photoTotal:files.length}));
-            } catch (error) { failures.push({photo:i+1, error}); }
-            finally {
-              completed++;
-              statusText.textContent = `Processed ${completed}/${files.length} photos • ${failures.length} failed`;
-              pctText.textContent = `${Math.round(completed/files.length*90)}%`;
-              bar.style.width = pctText.textContent;
-            }
+      // Keep one upload's results and missing work in memory. Retry never re-solves completed IDs.
+      const retryButton = document.getElementById('scan-retry-btn');
+      const errorDetail = document.getElementById('scan-error-detail');
+      retryButton.classList.add('hidden'); errorDetail.classList.add('hidden'); errorDetail.textContent = '';
+      retryScanWork = null;
+      lastSolvedDrafts = [];
+      document.getElementById('auto-result-wrapper').classList.add('hidden');
+      document.getElementById('auto-results-container').innerHTML = '';
+      document.getElementById('new-item-prompt').value = '';
+      const ownerId = currentAuthUser?.id || null;
+      const pages = files.map((file, i) => ({file, photo: i + 1, image: null, questions: [], extracted: false, partial: false, duplicate: false, error: ''}));
+      const solved = new Map();
+      const questionErrors = new Map();
+      const hashes = new Set();
+      let preferFallback = false, savedTotal = 0, pausedReason = '';
+      const uploadId = `w_${Date.now()}_${Math.random().toString(36).slice(2,8)}`;
+      const ensureOwner = () => { if ((currentAuthUser?.id || null) !== ownerId) throw new Error('Account changed. Start a new scan.'); };
+      const recordProvider = data => {
+        const successful = (data?.attempts || []).find(a => a.status === 200);
+        if (successful) preferFallback = successful.provider === 'openrouter';
+      };
+      const call = async payload => {
+        ensureOwner();
+        try { const data = await callSolveApi({...payload, preferFallback, verifyAccuracy: true}); recordProvider(data); return data; }
+        catch (e) { recordProvider(e); if (scanShouldPause(e)) pausedReason = e.message || 'AI unavailable'; throw e; }
+      };
+      const allQuestions = () => pages.flatMap(page => page.questions);
+      const display = async (final = false) => {
+        ensureOwner();
+        const ordered = sortScannedProblemsByQuestionNumber([...solved.values()]);
+        // Preserve original numbering and show the transcription even if solving fails.
+        const promptItems = sortScannedProblemsByQuestionNumber(allQuestions());
+        document.getElementById('new-item-prompt').value = promptItems.map(q => q.question).join('\n\n');
+        if (ordered.length) savedTotal += await renderAutoResultCards(ordered, {save: final, preserveReveal: true});
+        const total = allQuestions().length;
+        const percent = total ? Math.min(99, Math.round(solved.size / total * 100)) : 0;
+        statusText.textContent = `Solved ${solved.size}/${total} recognized questions`;
+        pctText.textContent = `${percent}%`; bar.style.width = pctText.textContent;
+      };
+      async function extract(page) {
+        if (page.extracted || page.duplicate) return;
+        page.error = '';
+        try {
+          if (!page.image) {
+            const hash = await computeFileSha256(page.file);
+            if (hashes.has(hash)) { page.duplicate = true; return; }
+            page.image = await fileToBase64(page.file); hashes.add(hash);
           }
-        }
-        await Promise.all(Array.from({length:Math.min(2,files.length)},()=>worker()));
-        allProblems.push(...results.filter(Boolean).flat());
-        if (!allProblems.length) throw failures[0]?.error || new Error('No questions recognized.');
-        // Restore Photo 1 as the main preview after completing in order
-        // Preserve the selected preview.
-
-        // Keep recognized printed numbers; assign a number only when the question has none.
-        const orderedPromptProblems = sortScannedProblemsByQuestionNumber(allProblems);
-        const usedPromptNumbers = new Set(
-          orderedPromptProblems.map(p => getScannedQuestionNumber(p)).filter(n => n !== null)
-        );
-        let nextPromptNumber = 1;
-        document.getElementById('new-item-prompt').value = orderedPromptProblems
-          .map(p => {
-            if (getScannedQuestionNumber(p) !== null) return getScannedQuestionNumber({question:p.question}) !== null ? (p.question || '') : `${getScannedQuestionNumber(p)}. ${p.question || ''}`;
-            while (usedPromptNumbers.has(nextPromptNumber)) nextPromptNumber++;
-            const numberedQuestion = `${nextPromptNumber}. ${p.question || ''}`;
-            usedPromptNumbers.add(nextPromptNumber);
-            nextPromptNumber++;
-            return numberedQuestion;
-          })
-          .join('\n\n');
-
-        const savedCount = await renderAutoResultCards(orderedPromptProblems);
-
-        statusText.textContent = failures.length
-          ? `Partial results • retry photo(s) ${failures.map(f=>f.photo).join(', ')}`
-          : `Solved ${allProblems.length} questions • ${savedCount} new saved`;
-        showToast(statusText.textContent);
-
-        pctText.textContent = '100%';
-        bar.style.width = '100%';
-      } catch (err) {
-        // Keep and display any photos that succeeded before a later photo failed.
-        if (allProblems.length) {
-          try {
-            const orderedPartialProblems = sortScannedProblemsByQuestionNumber(allProblems);
-            document.getElementById('new-item-prompt').value = orderedPartialProblems
-              .map((p, idx) => {
-                const n = getScannedQuestionNumber(p);
-                return n !== null ? (p.question || '') : `${idx + 1}. ${p.question || ''}`;
-              })
-              .join('\n\n');
-            const partialSaved = await renderAutoResultCards(orderedPartialProblems);
-            statusText.textContent = `Partial result: ${allProblems.length} problem(s) processed; one or more photos failed.`;
-            pctText.textContent = `${Math.round((allProblems.length / files.length) * 100)}%`;
-            bar.style.width = pctText.textContent;
-            showToast(`Partial results saved (${partialSaved} new). Retry the remaining photo(s) when ready.`);
-          } catch (partialError) {
-            statusText.textContent = err.message || 'Some photos could not be processed.';
-            showToast(err.message || 'Some photos could not be processed.');
-          }
-        } else {
-          statusText.textContent = err.message || 'Could not reach /api/solve';
-          pctText.textContent = '0%';
-          bar.style.width = '0%';
-          showToast(err.message || 'Connect /api/solve on Vercel to auto-solve');
-        }
-      } finally {
-        scanBatchInProgress = false;
-        event.target.value = '';
+          statusText.textContent = `Reading photo ${page.photo}/${pages.length}…`;
+          const {base64: imageBase64, mimeType} = page.image;
+          const data = await call({operation: 'extract', imageBase64, mimeType});
+          if (!Array.isArray(data.questions) || !data.questions.length) throw new Error('No questions recognized.');
+          const byText = new Set();
+          page.questions = data.questions.flatMap((q, index) => {
+            const key = q.question.trim().replace(/\s+/g,' ');
+            if (!key || byText.has(key)) return [];
+            byText.add(key);
+            return [{...q, id: `p${page.photo}q${index+1}`, photoIndex: page.photo, photoTotal: pages.length}];
+          });
+          page.extracted = true;
+          page.partial = data.scanStatus !== 'OK' || page.questions.some(q => q.scanStatus !== 'OK');
+        } catch (e) { page.error = e.message || 'Photo extraction failed.'; }
       }
+      let renderChain = Promise.resolve();
+      function progressive() { renderChain = renderChain.then(() => display(false)); return renderChain; }
+      async function solveBatch(page, batch, retry = true) {
+        const pending = batch.filter(q => !solved.has(q.id) && q.scanStatus === 'OK');
+        if (!pending.length || pausedReason) return;
+        const payload = {operation: 'batch', batchQuestions: pending.map(q => ({id:q.id, question:q.question}))};
+        if (pending.some(q => q.needsImage)) { payload.imageBase64 = page.image.base64; payload.mimeType = page.image.mimeType; }
+        try {
+          const data = await call(payload);
+          for (const item of data.problems || []) {
+            const q = pending.find(q => q.id === item.batchId);
+            if (q && !solved.has(q.id)) { solved.set(q.id, {...item, draftId:`${uploadId}_${q.id}`, question:q.question, photoIndex:page.photo, photoTotal:pages.length}); questionErrors.delete(q.id); }
+          }
+          for (const q of pending) if (!solved.has(q.id)) questionErrors.set(q.id, 'Incomplete AI response');
+          await progressive();
+          const missing = pending.filter(q => !solved.has(q.id));
+          if (retry) for (const q of missing) await solveBatch(page, [q], false);
+        } catch (e) {
+          for (const q of pending) if (!solved.has(q.id)) questionErrors.set(q.id, e.message || 'Solve failed.');
+          // Split invalid JSON batches once. If both providers fail or hit quota, pause remaining work.
+          if (retry && scanRetryable(e)) for (const q of pending.filter(q => !solved.has(q.id))) await solveBatch(page, [q], false);
+        }
+      }
+      async function runScan() {
+        ensureOwner();
+        pausedReason = '';
+        errorDetail.classList.add('hidden'); retryButton.classList.add('hidden');
+        // Read pages sequentially, then solve with at most two concurrent requests.
+        for (const page of pages) { if (pausedReason) break; await extract(page); }
+        await display(false);
+        const jobs = [];
+        for (const page of pages) {
+          const pending = page.questions.filter(q => q.scanStatus === 'OK' && !solved.has(q.id));
+          for (let i=0; i<pending.length; i+=3) jobs.push({page, batch:pending.slice(i,i+3)});
+        }
+        let cursor = 0;
+        async function worker() { while (cursor < jobs.length && !pausedReason) { const job = jobs[cursor++]; await solveBatch(job.page, job.batch); } }
+        await Promise.all(Array.from({length:Math.min(2,jobs.length)}, worker));
+        await renderChain;
+        await display(true);
+        const missing = allQuestions().filter(q => !solved.has(q.id));
+        const failedPages = pages.filter(p => !p.extracted && !p.duplicate);
+        const partialPages = pages.filter(p => p.partial);
+        const messages = [
+          ...(pausedReason ? [`Paused remaining requests: ${pausedReason}. Use Retry when the service is available.`] : []),
+          ...failedPages.map(p => `Photo ${p.photo}: ${p.error || 'Not yet read'}`),
+          ...partialPages.map(p => `Photo ${p.photo}: transcription may be incomplete; compare against original and retake unclear areas.`),
+          ...missing.map(q => `Photo ${q.photoIndex}, ${getScannedQuestionNumber(q) ?? q.id}: ${q.scanStatus !== 'OK' ? 'Unreadable text' : questionErrors.get(q.id) || 'Not solved'}`)
+        ];
+        errorDetail.textContent = messages.join('\n'); errorDetail.classList.toggle('hidden', !messages.length);
+        const retryable = failedPages.length || missing.some(q => q.scanStatus === 'OK');
+        retryScanWork = retryable ? runScan : null;
+        retryButton.classList.toggle('hidden', !retryable);
+        if (messages.length) statusText.textContent = `Partial results • ${solved.size}/${allQuestions().length} recognized solved`;
+        else {
+          statusText.textContent = `Solved ${solved.size} questions • ${savedTotal} new saved`;
+          pctText.textContent = '100%'; bar.style.width = '100%';
+        }
+        showToast(statusText.textContent);
+      }
+      try { await runScan(); }
+      catch (err) {
+        statusText.textContent = err.message || 'Scan interrupted';
+        errorDetail.textContent = statusText.textContent; errorDetail.classList.remove('hidden');
+        showToast(statusText.textContent);
+      } finally { scanBatchInProgress = false; event.target.value = ''; }
     }
 
     function resetScanWorkspace() {
+      if (scanBatchInProgress || textSolveInProgress) { showToast('A scan is still processing.'); return; }
+      retryScanWork = null;
+      document.getElementById('scan-retry-btn')?.classList.add('hidden');
+      document.getElementById('scan-error-detail')?.classList.add('hidden');
       lastSolvedDrafts = [];
       currentBatchSavedIds = new Set();
       document.getElementById('new-item-prompt').value = '';
@@ -3523,6 +3628,9 @@ function calculatorSymbols(value = '') {
         showToast('Enter or upload a question first');
         return;
       }
+      retryScanWork = null;
+      document.getElementById('scan-retry-btn')?.classList.add('hidden');
+      document.getElementById('scan-error-detail')?.classList.add('hidden');
       const btn = document.getElementById('solve-text-btn');
       textSolveInProgress = true;
       if (btn) btn.disabled = true;
@@ -3590,7 +3698,8 @@ function calculatorSymbols(value = '') {
         .map(entry => entry.problem);
     }
 
-    async function renderAutoResultCards(problems) {
+    async function renderAutoResultCards(problems, {save = true, preserveReveal = false} = {}) {
+      const expanded = new Set(preserveReveal ? lastSolvedDrafts.filter((draft, idx) => document.getElementById(`scan-reveal-btn-${idx}`)?.getAttribute('aria-expanded') === 'true').map(draft => draft.id) : []);
       currentBatchSavedIds = new Set();
       // Uploads may arrive shuffled; always process/display recognized question numbers low to high.
       const orderedProblems = sortScannedProblemsByQuestionNumber(problems);
@@ -3609,7 +3718,7 @@ function calculatorSymbols(value = '') {
           nextGeneratedQuestionNumber++;
         }
         return ({
-        id: `w_${Date.now()}_${idx}`,
+        id: item.draftId || `w_${Date.now()}_${idx}`,
         subject: ['EE', 'ESAS', 'MATH'].includes(item.subject) ? item.subject : 'EE',
         questionNumber: existingQuestionNumber,
         displayQuestionNumber,
@@ -3627,7 +3736,7 @@ function calculatorSymbols(value = '') {
       });
       });
 
-      const autoSavedCount = await autoSaveDraftsToWorkedGuides(lastSolvedDrafts);
+      const autoSavedCount = save ? await autoSaveDraftsToWorkedGuides(lastSolvedDrafts) : 0;
 
       const summary = document.getElementById('batch-solve-summary');
       const container = document.getElementById('auto-results-container');
@@ -3717,10 +3826,11 @@ function calculatorSymbols(value = '') {
 
           <button type="button" onclick="switchTab('guide'); setGuideSubView('solutions');"
             class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-heading font-extrabold text-xs uppercase transition">
-            ${autoSavedCount > 0 ? 'Saved to Worked Guides • View All →' : 'View in Worked Guides →'}
+            ${!save ? 'Results arriving • saving at end of scan' : autoSavedCount > 0 ? 'Saved to Worked Guides • View All →' : 'View in Worked Guides →'}
           </button>
         `;
         container.appendChild(card);
+        if (expanded.has(draft.id)) toggleScanReveal(idx);
       });
 
       const wrapper = document.getElementById('auto-result-wrapper');
