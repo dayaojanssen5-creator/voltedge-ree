@@ -212,7 +212,7 @@
             <svg id="auth-logo-svg" class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </div>
           <h1 class="text-2xl font-black tracking-tight text-white">VOLT<span class="text-amber-400">EDGE</span> REE</h1>
-          <p class="text-xs text-slate-400 mt-1">Upload up to 3 problem photos to see formulas, shortcuts, calculator keys &amp; steps</p>
+          <p class="text-xs text-slate-400 mt-1">Upload one problem photo to see formulas, shortcuts, calculator keys &amp; steps</p>
         </div>
 
         <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 shadow-2xl">
@@ -435,7 +435,7 @@
               <div>
                 <span class="text-[10px] font-extrabold uppercase tracking-wider bg-slate-950/15 px-2 py-0.5 rounded">AI Student Mentor</span>
                 <h2 class="font-heading font-extrabold text-base mt-1">Auto-Solve, Shortcuts, Calculator Keys &amp; Keypoints</h2>
-                <p id="home-guide-status" class="text-xs font-medium text-slate-900/80">Upload up to 3 photos or paste questions to get formulas, shortcuts &amp; PRC board review</p>
+                <p id="home-guide-status" class="text-xs font-medium text-slate-900/80">Upload one photo or paste questions to get formulas, shortcuts &amp; PRC board review</p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
                 <button onclick="openScannerDirectly()" class="bg-slate-950 text-amber-400 hover:bg-slate-900 font-bold text-xs py-2.5 px-3 rounded-xl shadow transition flex items-center justify-center gap-1.5">
@@ -516,7 +516,7 @@
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-3.5 flex items-center justify-between gap-3">
               <div>
                 <h2 class="font-heading font-extrabold text-base text-white">Auto-Solve &amp; Study Guide</h2>
-                <p class="text-xs text-slate-400">Upload up to 3 problems (answers sorted by question number, lowest first), take the 50-item Exercise Quiz &amp; review Worked Guides</p>
+                <p class="text-xs text-slate-400">Upload one photo of problems (answers sorted by question number, lowest first), take the 50-item Exercise Quiz &amp; review Worked Guides</p>
               </div>
               <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-1.5 text-center shrink-0">
                 <div id="guide-count-label" class="font-mono-code text-sm font-bold text-amber-400">10</div>
@@ -545,21 +545,21 @@
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     </span>
                     <div>
-                      <h3 class="font-heading font-bold text-sm text-white">Upload Question Photos (Up to 3 Photos)</h3>
-                      <p class="text-xs text-slate-400">Automatically detects math/EE calculations, shortcuts &amp; step-by-step solutions</p>
+                      <h3 class="font-heading font-bold text-sm text-white">Upload Question Photo (Up to 20 Questions)</h3>
+                      <p class="text-xs text-slate-400">One clear photo, up to 20 questions. Answers appear in batches of three.</p>
                     </div>
                   </div>
                   <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30">
-                    MAX 3 IMAGES
+                    1 PHOTO · MAX 20 QUESTIONS
                   </span>
                 </div>
 
-                <input id="ocr-gallery-input" type="file" accept="image/*" multiple onchange="handleImageScanAndSolve(event)" class="hidden" />
+                <input id="ocr-gallery-input" type="file" accept="image/*" onchange="handleImageScanAndSolve(event)" class="hidden" />
 
                 <div>
                   <button type="button" onclick="document.getElementById('ocr-gallery-input').click()"
                     class="w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow">
-                    <span>🖼️ Upload Photos (Up to 3)</span>
+                    <span>🖼️ Upload Photo (1 at a time)</span>
                     <kbd class="kbd-badge">Alt+I</kbd>
                   </button>
                 </div>
@@ -568,7 +568,7 @@
                   <img id="ocr-preview-img" src="" alt="Uploaded problem preview" class="hidden w-full h-auto object-contain rounded-lg border border-[#1E3A5F] cursor-zoom-in" />
                   <div id="ocr-multi-thumbs" class="hidden flex flex-wrap gap-1.5 pt-1"></div>
                   <div id="ocr-placeholder-note" class="text-center py-2 text-[11px] text-slate-400">
-                    Tap <span class="text-amber-400 font-semibold">Upload Photos</span> (<kbd class="kbd-badge">Alt+I</kbd>, up to 3) — or paste questions below
+                    Tap <span class="text-amber-400 font-semibold">Upload Photo</span> (<kbd class="kbd-badge">Alt+I</kbd>, one photo) — or paste questions below
                   </div>
                   <div class="flex items-center justify-between text-[11px]">
                     <span id="ocr-status-text" class="text-amber-400 font-semibold">Ready to upload &amp; solve</span>
@@ -600,7 +600,7 @@
 
                 <div>
                   <label class="block text-[11px] text-slate-300 mb-1">Question(s) (Extracted from uploaded photos or typed — press <kbd class="kbd-badge">Ctrl+Enter</kbd> to solve)</label>
-                  <textarea id="new-item-prompt" rows="6" placeholder="Upload up to 3 photos above or paste one or multiple REE / ESAS / Math questions here..."
+                  <textarea id="new-item-prompt" rows="6" placeholder="Upload one photo above or paste one or multiple REE / ESAS / Math questions here..."
                     class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3.5 py-2.5 sm:text-sm leading-relaxed text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
                 </div>
 
@@ -1177,7 +1177,8 @@
     const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v4';
     const SCANNED_IMAGE_HASHES_KEY = 'voltedge_ree_scanned_image_hashes_v1';
     const EXERCISE_QUIZ_STATE_KEY = 'voltedge_exercise_quiz_state_v3_random_mix';
-    const MAX_SCAN_IMAGES = 3;
+    const MAX_SCAN_IMAGES = 1; // Beta limit; restore multi-photo support after reliability testing.
+    const MAX_SCAN_QUESTIONS = 20;
 
     let lastSolvedDrafts = [];
     let currentBatchSavedIds = new Set();
@@ -3396,10 +3397,12 @@ function calculatorSymbols(value = '') {
 
     let scanBatchInProgress = false;
     let retryScanWork = null;
-    const scanRetryable = error => error?.status === 502;
-    const scanShouldPause = error => !error?.status || [401,403,429,500,503,504].includes(error.status);
+    // A final 502 can mean both providers failed; avoid immediate request storms.
+    let scanCooldownUntil = 0;
+    const scanShouldPause = error => !error?.status || [401,403,429,500,502,503,504].includes(error.status);
     async function retryPendingScan() {
       if (scanBatchInProgress || textSolveInProgress || !retryScanWork) return;
+      if (Date.now() < scanCooldownUntil) { showToast(`AI cooldown: retry in ${Math.ceil((scanCooldownUntil-Date.now())/1000)} seconds.`); return; }
       scanBatchInProgress = true;
       document.getElementById('scan-retry-btn').classList.add('hidden');
       try { await retryScanWork(); }
@@ -3412,13 +3415,14 @@ function calculatorSymbols(value = '') {
         showToast('A scan is already processing. Please wait for it to finish.');
         return;
       }
+      if (Date.now() < scanCooldownUntil) { showToast(`AI cooldown: retry in ${Math.ceil((scanCooldownUntil-Date.now())/1000)} seconds.`); event.target.value = ""; return; }
       const rawFiles = orderSelectedFiles(event.target.files);
       if (!rawFiles.length) return;
 
-      // Hard limit: reject the whole selection if more than 3 photos are chosen.
+      // Reject selections above the beta upload limit.
       // This prevents accidentally sending oversized batches to Gemini.
       if (rawFiles.length > MAX_SCAN_IMAGES) {
-        showToast(`Maximum ${MAX_SCAN_IMAGES} photos per batch. Please select only 1 to ${MAX_SCAN_IMAGES} photos.`);
+        showToast('Beta limit: please select one photo at a time.');
         event.target.value = '';
         return;
       }
@@ -3472,7 +3476,7 @@ function calculatorSymbols(value = '') {
       document.getElementById('auto-results-container').innerHTML = '';
       document.getElementById('new-item-prompt').value = '';
       const ownerId = currentAuthUser?.id || null;
-      const pages = files.map((file, i) => ({file, photo: i + 1, image: null, questions: [], extracted: false, partial: false, duplicate: false, error: ''}));
+      const pages = files.map((file, i) => ({file, photo: i + 1, image: null, questions: [], extracted: false, partial: false, overLimit: false, limitUncertain: false, duplicate: false, error: ''}));
       const solved = new Map();
       const questionErrors = new Map();
       const hashes = new Set();
@@ -3486,7 +3490,7 @@ function calculatorSymbols(value = '') {
       const call = async payload => {
         ensureOwner();
         try { const data = await callSolveApi({...payload, preferFallback, verifyAccuracy: true}); recordProvider(data); return data; }
-        catch (e) { recordProvider(e); if (scanShouldPause(e)) pausedReason = e.message || 'AI unavailable'; throw e; }
+        catch (e) { recordProvider(e); if (scanShouldPause(e)) { pausedReason = e.message || 'AI unavailable'; scanCooldownUntil = Date.now() + 30000; } throw e; }
       };
       const allQuestions = () => pages.flatMap(page => page.questions);
       const display = async (final = false) => {
@@ -3521,13 +3525,16 @@ function calculatorSymbols(value = '') {
             byText.add(key);
             return [{...q, id: `p${page.photo}q${index+1}`, photoIndex: page.photo, photoTotal: pages.length}];
           });
+          page.overLimit = data.moreQuestions === true || page.questions.length > MAX_SCAN_QUESTIONS;
+          page.limitUncertain = !page.overLimit && page.questions.length >= MAX_SCAN_QUESTIONS && data.moreQuestions !== false;
+          page.questions = page.questions.slice(0, MAX_SCAN_QUESTIONS);
           page.extracted = true;
           page.partial = data.scanStatus !== 'OK' || page.questions.some(q => q.scanStatus !== 'OK');
         } catch (e) { page.error = e.message || 'Photo extraction failed.'; }
       }
       let renderChain = Promise.resolve();
       function progressive() { renderChain = renderChain.then(() => display(false)); return renderChain; }
-      async function solveBatch(page, batch, retry = true) {
+      async function solveBatch(page, batch) {
         const pending = batch.filter(q => !solved.has(q.id) && q.scanStatus === 'OK');
         if (!pending.length || pausedReason) return;
         const payload = {operation: 'batch', batchQuestions: pending.map(q => ({id:q.id, question:q.question}))};
@@ -3540,19 +3547,18 @@ function calculatorSymbols(value = '') {
           }
           for (const q of pending) if (!solved.has(q.id)) questionErrors.set(q.id, 'Incomplete AI response');
           await progressive();
-          const missing = pending.filter(q => !solved.has(q.id));
-          if (retry) for (const q of missing) await solveBatch(page, [q], false);
+          // Leave incomplete answers for explicit retry instead of immediately multiplying requests.
         } catch (e) {
           for (const q of pending) if (!solved.has(q.id)) questionErrors.set(q.id, e.message || 'Solve failed.');
           // Split invalid JSON batches once. If both providers fail or hit quota, pause remaining work.
-          if (retry && scanRetryable(e)) for (const q of pending.filter(q => !solved.has(q.id))) await solveBatch(page, [q], false);
+          // Failed batches remain queued for explicit retry.
         }
       }
       async function runScan() {
         ensureOwner();
         pausedReason = '';
         errorDetail.classList.add('hidden'); retryButton.classList.add('hidden');
-        // Read pages sequentially, then solve with at most two concurrent requests.
+        // Read pages sequentially and solve one batch at a time.
         for (const page of pages) { if (pausedReason) break; await extract(page); }
         await display(false);
         const jobs = [];
@@ -3562,15 +3568,17 @@ function calculatorSymbols(value = '') {
         }
         let cursor = 0;
         async function worker() { while (cursor < jobs.length && !pausedReason) { const job = jobs[cursor++]; await solveBatch(job.page, job.batch); } }
-        await Promise.all(Array.from({length:Math.min(2,jobs.length)}, worker));
+        await worker();
         await renderChain;
         await display(true);
         const missing = allQuestions().filter(q => !solved.has(q.id));
         const failedPages = pages.filter(p => !p.extracted && !p.duplicate);
         const partialPages = pages.filter(p => p.partial);
         const messages = [
-          ...(pausedReason ? [`Paused remaining requests: ${pausedReason}. Use Retry when the service is available.`] : []),
+          ...(pausedReason ? [`Paused remaining requests: ${pausedReason}. Wait at least 30 seconds before retrying.`] : []),
           ...failedPages.map(p => `Photo ${p.photo}: ${p.error || 'Not yet read'}`),
+          ...pages.filter(p => p.overLimit).map(p => `Photo ${p.photo}: more than ${MAX_SCAN_QUESTIONS} questions detected. Only the first ${MAX_SCAN_QUESTIONS} in page order are included. Upload the remaining questions in a separate cropped photo after saving these results.`),
+          ...pages.filter(p => p.limitUncertain).map(p => `Photo ${p.photo}: reached the ${MAX_SCAN_QUESTIONS}-question limit; check the original for additional questions and upload those separately.`),
           ...partialPages.map(p => `Photo ${p.photo}: transcription may be incomplete; compare against original and retake unclear areas.`),
           ...missing.map(q => `Photo ${q.photoIndex}, ${getScannedQuestionNumber(q) ?? q.id}: ${q.scanStatus !== 'OK' ? 'Unreadable text' : questionErrors.get(q.id) || 'Not solved'}`)
         ];
@@ -3623,6 +3631,7 @@ function calculatorSymbols(value = '') {
         showToast('A solve request is already running. Please wait.');
         return;
       }
+      if (Date.now() < scanCooldownUntil) { showToast(`AI cooldown: retry in ${Math.ceil((scanCooldownUntil-Date.now())/1000)} seconds.`); return; }
       const textPrompt = document.getElementById('new-item-prompt').value.trim();
       if (!textPrompt) {
         showToast('Enter or upload a question first');
