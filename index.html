@@ -7,7 +7,7 @@
   <link rel="icon" type="image/webp" href="/logo.png.webp" />
   <link rel="apple-touch-icon" href="/logo.png.webp" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
- 
+
   <script>
     window.MathJax = {
       tex: {
@@ -19,7 +19,7 @@
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
- 
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
@@ -31,13 +31,13 @@
       --electric-amber: #FFB703;
       --slate-light: #CCD6F6;
     }
- 
+
     html, body {
       max-width: 100%;
       overflow-x: hidden;
       -webkit-text-size-adjust: 100%;
     }
- 
+
     body {
       font-family: 'Inter', sans-serif;
       background-color: #050C17;
@@ -48,13 +48,13 @@
       min-height: 100vh;
       margin: 0;
     }
- 
+
     mjx-container[jax="SVG"] {
       display: inline-block;
       line-height: 0;
       vertical-align: -0.15em;
     }
- 
+
     mjx-container[jax="SVG"][display="true"] {
       display: block;
       max-width: 100% !important;
@@ -63,17 +63,17 @@
       padding: 4px 0;
       margin: 0.4em 0 !important;
     }
- 
+
     input, textarea, select {
       font-size: 16px;
     }
- 
+
     @media (min-width: 640px) {
       input, textarea, select {
         font-size: 14px;
       }
     }
- 
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -81,18 +81,18 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
- 
+
     h1, h2, h3, .font-heading { font-family: 'Montserrat', sans-serif; }
     .font-mono-code { font-family: 'JetBrains Mono', monospace; }
- 
+
     .pcb-pattern {
       background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23FFB703' stroke-opacity='0.06' stroke-width='1.2'%3E%3Cpath d='M10 10h30l10 10h40M10 60h20l15-15h35l10 10h20M20 110V80l15-15V30M90 10v30l-15 15v45'/%3E%3Ccircle cx='10' cy='10' r='2.5' fill='%23FFB703' fill-opacity='0.08'/%3E%3Ccircle cx='90' cy='20' r='2.5' fill='%23FFB703' fill-opacity='0.08'/%3E%3Ccircle cx='35' cy='30' r='2.5' fill='%23FFB703' fill-opacity='0.08'/%3E%3Ccircle cx='75' cy='100' r='2.5' fill='%23FFB703' fill-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
     }
- 
+
     .web-scroll::-webkit-scrollbar { width: 6px; }
     .web-scroll::-webkit-scrollbar-track { background: transparent; }
     .web-scroll::-webkit-scrollbar-thumb { background: rgba(255, 183, 3, 0.25); border-radius: 9999px; }
- 
+
     .math-sheet-box {
       background: #F8FAFC;
       color: #0F172A;
@@ -101,7 +101,7 @@
       overflow-x: auto;
       border-left: 3px solid #FFB703;
     }
- 
+
     .kbd-badge {
       display: inline-block;
       padding: 1px 5px;
@@ -113,13 +113,13 @@
       border: 1px solid rgba(148, 163, 184, 0.35);
       color: #FCD34D;
     }
- 
+
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-view { animation: fadeSlideUp 0.22s ease-out forwards; }
- 
+
     .nav-btn {
       color: #94A3B8;
       border-color: transparent;
@@ -134,11 +134,11 @@
       background-color: rgba(255, 183, 3, 0.12);
       border-color: rgba(255, 183, 3, 0.35);
     }
- 
+
     svg { max-width: 100%; height: auto; }
     #auth-logo-svg { width: 32px; height: 32px; }
     header svg, nav svg { width: 16px; height: 16px; }
- 
+
     #auth-screen:not(.hidden) {
       min-height: 100vh;
       display: flex;
@@ -149,7 +149,7 @@
       position: relative;
       z-index: 10;
     }
- 
+
     #auth-screen > div {
       width: 100%;
       max-width: 440px;
@@ -159,7 +159,7 @@
       padding: 20px;
       box-sizing: border-box;
     }
- 
+
     #auth-screen input,
     #auth-screen select {
       width: 100%;
@@ -172,7 +172,7 @@
       margin-bottom: 10px;
       box-sizing: border-box;
     }
- 
+
     #auth-screen button[type="submit"],
     #auth-screen #reg-send-pin-btn,
     #auth-screen #reg-verify-pin-btn,
@@ -183,18 +183,18 @@
       padding: 8px 12px;
       font-weight: 700;
     }
- 
+
     #toast {
       pointer-events: none;
     }
- 
+
     .hidden { display: none !important; pointer-events: none; }
   </style>
 </head>
 <body class="pcb-pattern">
- 
+
   <div class="w-full min-h-screen bg-[#0A192F]/95 flex flex-col relative overflow-x-hidden">
- 
+
     <!-- AUTH SCREEN -->
     <div id="auth-screen" class="flex-1 px-4 sm:px-5 py-6 sm:py-8 flex flex-col items-center justify-center">
       <div class="w-full max-w-md space-y-5">
@@ -205,15 +205,15 @@
           <h1 class="text-2xl font-black tracking-tight text-white">VOLT<span class="text-amber-400">EDGE</span> REE</h1>
           <p class="text-xs text-slate-400 mt-1">Upload up to 3 problem photos to see formulas, shortcuts, calculator keys &amp; steps</p>
         </div>
- 
+
         <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 shadow-2xl">
           <div class="grid grid-cols-2 gap-1 bg-[#0A192F] p-1 rounded-xl border border-[#1E3A5F] mb-3.5">
             <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition cursor-pointer">Sign In</button>
             <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')" class="py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer">New Account</button>
           </div>
- 
+
           <div id="auth-error" class="hidden mb-3 px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[11px] font-medium"></div>
- 
+
           <!-- LOG IN -->
           <form id="login-form" onsubmit="handlePasswordLogin(event)" class="space-y-3">
             <div>
@@ -236,7 +236,7 @@
               Sign In →
             </button>
           </form>
- 
+
           <!-- REGISTER -->
           <form id="register-form" onsubmit="handleRegisterFormSubmit(event)" class="space-y-2.5 hidden">
             <div id="reg-details-step" class="space-y-2.5">
@@ -271,7 +271,7 @@
                 Send One-Time PIN →
               </button>
             </div>
- 
+
             <div id="reg-otp-step" class="space-y-2.5 hidden">
               <p class="text-[11px] text-slate-300">One-time PIN sent to <span id="reg-otp-target" class="font-mono-code text-amber-400"></span></p>
               <div>
@@ -298,7 +298,7 @@
               </div>
             </div>
           </form>
- 
+
           <!-- Sample Preview Trigger -->
           <div class="mt-4 pt-3.5 border-t border-[#1E3A5F]/80 text-center">
             <button type="button" onclick="toggleSamplePreview(true)"
@@ -309,7 +309,7 @@
               See calculator keystrokes &amp; step-by-step output before signing up
             </p>
           </div>
- 
+
           <!-- Tiny Trust Footer -->
           <div class="mt-4 pt-3 border-t border-[#1E3A5F]/60 flex items-center justify-center gap-2 text-[11px] text-slate-400">
             <button type="button" onclick="openLegalModal('terms')" class="hover:text-slate-200 transition cursor-pointer">Terms</button>
@@ -319,10 +319,10 @@
         </div>
       </div>
     </div>
- 
+
     <!-- MAIN APP SHELL -->
     <div id="main-app-shell" class="hidden flex-1 flex flex-col">
- 
+
       <!-- Clean Header -->
       <header class="px-3 sm:px-5 py-3 border-b border-[#1E3A5F]/60 bg-[#0A192F]">
         <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
@@ -351,7 +351,7 @@
           </div>
         </div>
       </header>
- 
+
       <!-- Sticky Top Navigation Bar -->
       <nav class="sticky top-0 z-40 bg-[#081224]/95 backdrop-blur-md border-b border-[#1E3A5F] px-2.5 sm:px-4 py-2 shadow-md">
         <div class="max-w-3xl mx-auto flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
@@ -361,21 +361,21 @@
             </svg>
             <span>Home</span>
           </button>
- 
+
           <button onclick="switchTab('guide')" data-tab="guide" class="nav-btn active flex-1 min-w-[92px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
             </svg>
             <span>Upload &amp; Exercise</span>
           </button>
- 
+
           <button onclick="switchTab('vault')" data-tab="vault" class="nav-btn flex-1 min-w-[82px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
             </svg>
             <span>Vault</span>
           </button>
- 
+
           <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-btn flex-1 min-w-[82px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
@@ -384,11 +384,11 @@
           </button>
         </div>
       </nav>
- 
+
       <!-- Main Content -->
       <main id="screen-container" class="flex-1 px-3 sm:px-5 py-4 pb-8">
         <div class="max-w-3xl mx-auto space-y-4">
- 
+
           <!-- TAB 1: HOME -->
           <section id="tab-home" class="hidden space-y-4 animate-view">
             <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#112240] via-[#162C52] to-[#0D1E3A] border border-amber-400/30 p-3.5 sm:p-4 shadow-lg">
@@ -421,7 +421,7 @@
                 </div>
               </div>
             </div>
- 
+
             <div class="rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 p-4 text-slate-950 shadow-lg space-y-2.5">
               <div>
                 <span class="text-[10px] font-extrabold uppercase tracking-wider bg-slate-950/15 px-2 py-0.5 rounded">AI Student Mentor</span>
@@ -437,7 +437,7 @@
                 </button>
               </div>
             </div>
- 
+
             <!-- EXERCISE QUIZ PRC BOARD REVIEW PREVIEW -->
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between gap-2">
@@ -455,7 +455,7 @@
                 Start 50-Item Random Quiz →
               </button>
             </div>
- 
+
             <div>
               <div class="flex items-center justify-between mb-2.5">
                 <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-slate-300">PRC Syllabus Weights (Quiz Estimate)</h3>
@@ -501,7 +501,7 @@
               </div>
             </div>
           </section>
- 
+
           <!-- TAB 2: UPLOAD, EXERCISE QUIZ & WORKED GUIDES -->
           <section id="tab-guide" class="space-y-3.5 animate-view">
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-3.5 flex items-center justify-between gap-3">
@@ -514,7 +514,7 @@
                 <div class="text-[10px] text-slate-400">Saved</div>
               </div>
             </div>
- 
+
             <div class="grid grid-cols-3 gap-1.5 bg-[#112240] p-1 rounded-xl border border-[#1E3A5F]">
               <button type="button" id="guide-btn-scan" onclick="setGuideSubView('scan')" class="py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition flex items-center justify-center gap-1">
                 <span>🖼️ Upload</span>
@@ -526,7 +526,7 @@
                 Guides (<span id="tab-count-badge">10</span>)
               </button>
             </div>
- 
+
             <!-- SUB-VIEW A: UPLOAD + AUTOMATIC BREAKDOWN -->
             <div id="guide-scan-panel" class="space-y-3.5">
               <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3">
@@ -544,9 +544,9 @@
                     MAX 3 IMAGES
                   </span>
                 </div>
- 
+
                 <input id="ocr-gallery-input" type="file" accept="image/*" multiple onchange="handleImageScanAndSolve(event)" class="hidden" />
- 
+
                 <div>
                   <button type="button" onclick="document.getElementById('ocr-gallery-input').click()"
                     class="w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow">
@@ -554,7 +554,7 @@
                     <kbd class="kbd-badge">Alt+I</kbd>
                   </button>
                 </div>
- 
+
                 <div id="ocr-status-box" class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 space-y-2">
                   <img id="ocr-preview-img" src="" alt="Uploaded problem preview" class="hidden w-full max-h-44 object-contain rounded-lg border border-[#1E3A5F]" />
                   <div id="ocr-multi-thumbs" class="hidden flex flex-wrap gap-1.5 pt-1"></div>
@@ -570,7 +570,7 @@
                   </div>
                 </div>
               </div>
- 
+
               <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                   <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-amber-400">PROBLEM &amp; AUTO-SOLUTION</h3>
@@ -586,13 +586,13 @@
                     </button>
                   </div>
                 </div>
- 
+
                 <div>
                   <label class="block text-[11px] text-slate-300 mb-1">Question(s) (Extracted from uploaded photos or typed — press <kbd class="kbd-badge">Ctrl+Enter</kbd> to solve)</label>
                   <textarea id="new-item-prompt" rows="6" placeholder="Upload up to 3 photos above or paste one or multiple REE / ESAS / Math questions here..."
                     class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3.5 py-2.5 sm:text-sm leading-relaxed text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
                 </div>
- 
+
                 <div id="auto-result-wrapper" class="hidden space-y-3 pt-2 border-t border-[#1E3A5F]">
                   <div class="flex items-center justify-between gap-2 flex-wrap">
                     <span id="batch-solve-summary" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">1 Problem Solved</span>
@@ -601,7 +601,7 @@
                 </div>
               </div>
             </div>
- 
+
             <!-- SUB-VIEW B: RANDOM 50-ITEM EXERCISE QUIZ -->
             <div id="guide-exercise-panel" class="hidden space-y-3">
               <!-- SUBJECT PICKER SCREEN -->
@@ -616,7 +616,7 @@
                     Each subject has 50 questions: <strong class="text-emerald-300">35 solving</strong> and <strong class="text-sky-300">15 theoretical</strong>. Questions of varying difficulty from the selected subject's question bank are shuffled together. Pick an answer first to unlock the solution.
                   </p>
                 </div>
- 
+
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <button type="button" id="gate-subj-ESAS" onclick="previewGateSubject('ESAS')"
                     class="gate-subj-card text-left p-3.5 rounded-xl border border-[#1E3A5F] bg-[#0A192F] hover:border-sky-400/60 transition space-y-1">
@@ -626,7 +626,7 @@
                     </div>
                     <p class="text-[11px] text-slate-400 leading-snug">Random difficulty • 35 Solving + 15 Theoretical (RA 7920, PEC, Thermo, Econ, Mechanics).</p>
                   </button>
- 
+
                   <button type="button" id="gate-subj-MATH" onclick="previewGateSubject('MATH')"
                     class="gate-subj-card text-left p-3.5 rounded-xl border border-[#1E3A5F] bg-[#0A192F] hover:border-amber-400/60 transition space-y-1">
                     <div class="flex items-center justify-between">
@@ -635,7 +635,7 @@
                     </div>
                     <p class="text-[11px] text-slate-400 leading-snug">Random difficulty • 35 Solving + 15 Theoretical (Algebra, Calculus, ODE, Laplace, Prob/Stats).</p>
                   </button>
- 
+
                   <button type="button" id="gate-subj-EE" onclick="previewGateSubject('EE')"
                     class="gate-subj-card text-left p-3.5 rounded-xl border border-[#1E3A5F] bg-[#0A192F] hover:border-emerald-400/60 transition space-y-1">
                     <div class="flex items-center justify-between">
@@ -645,13 +645,13 @@
                     <p class="text-[11px] text-slate-400 leading-snug">Random difficulty • 35 Solving + 15 Theoretical (Circuits, Machines, Transformers, Power Systems).</p>
                   </button>
                 </div>
- 
+
                 <button type="button" id="open-selected-exercise-btn" disabled onclick="openExerciseDeckWithSelectedSubject()"
                   class="w-full py-3 rounded-xl bg-[#0A192F] border border-[#1E3A5F] text-slate-500 font-heading font-extrabold text-xs uppercase tracking-wide transition cursor-not-allowed">
                   Choose ESAS, Mathematics, or EE Prof to Start 50-Item Random Quiz
                 </button>
               </div>
- 
+
               <!-- ACTIVE EXERCISE QUIZ HEADER & QUESTIONS -->
               <div id="exercise-deck-header-card" class="hidden bg-[#112240] border border-amber-400/30 rounded-2xl p-4 space-y-2.5">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -671,7 +671,7 @@
                     </button>
                   </div>
                 </div>
- 
+
                 <div class="flex items-center justify-between gap-2 pt-0.5 flex-wrap">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Switch Subject</span>
                   <div id="exercise-subject-group" class="grid grid-cols-3 gap-1 bg-[#0A192F] p-1 rounded-xl border border-[#1E3A5F]">
@@ -689,7 +689,7 @@
                     </button>
                   </div>
                 </div>
- 
+
                 <div class="flex items-center justify-between text-[11px]">
                   <span class="text-slate-300">Exercise Set Progress</span>
                   <span id="exercise-reviewed-count" class="font-mono-code font-bold text-emerald-400">0 / 50 Answered</span>
@@ -698,10 +698,10 @@
                   <div id="exercise-progress-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
                 </div>
               </div>
- 
+
               <div id="exercise-questions-list" class="hidden space-y-3"></div>
             </div>
- 
+
             <!-- SUB-VIEW C: WORKED GUIDES LIST -->
             <div id="guide-solutions-panel" class="hidden space-y-3">
               <div class="flex gap-1.5 overflow-x-auto pb-1">
@@ -713,7 +713,7 @@
               <div id="worked-solutions-list" class="space-y-3"></div>
             </div>
           </section>
- 
+
           <!-- TAB 3: FORMULA & THEORY VAULT -->
           <section id="tab-vault" class="hidden space-y-3.5 animate-view">
             <div class="flex items-center justify-between">
@@ -723,7 +723,7 @@
               </div>
               <span id="vault-count-badge" class="text-[10px] font-mono-code px-2 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30 font-bold">132 Items</span>
             </div>
- 
+
             <div class="relative">
               <input id="vault-search" type="text" oninput="filterVault()" placeholder="Search formulas, shortcuts, PEC rules, RA 7920 &amp; theoretical concepts…"
                 class="w-full bg-[#112240] border border-[#1E3A5F] rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
@@ -731,7 +731,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
               </svg>
             </div>
- 
+
             <!-- SUBJECT FILTER -->
             <div class="flex gap-1.5 overflow-x-auto pb-0.5">
               <button onclick="setVaultCategory('ALL')" class="vault-cat-btn active px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950 shrink-0">All Subjects</button>
@@ -740,24 +740,24 @@
               <button onclick="setVaultCategory('MATH')" class="vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Math (25%)</button>
               <button onclick="setVaultCategory('MY')" class="vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">My formulas</button>
             </div>
- 
+
             <!-- TYPE FILTER (ALL / FORMULAS / THEORETICAL) -->
             <div class="flex gap-1.5 overflow-x-auto pb-1">
               <button onclick="setVaultType('ALL')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-sky-400 text-slate-950 shrink-0">All Types</button>
               <button onclick="setVaultType('FORMULA')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Formulas</button>
               <button onclick="setVaultType('THEORY')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Theoretical</button>
             </div>
- 
+
             <div id="vault-list" class="space-y-3"></div>
           </section>
- 
+
           <!-- TAB 4: ANALYTICS -->
           <section id="tab-analytics" class="hidden space-y-4 animate-view">
             <div>
               <h2 class="font-heading font-extrabold text-base text-white">Account &amp; Readiness</h2>
               <p class="text-xs text-slate-400">PRC Passing Requirement: 70% Gen. Avg (No grade less than 50%) • Rating shown is an Exercise Quiz estimate</p>
             </div>
- 
+
             <!-- OVERALL PROJECTED RATING + THEORETICAL VS SOLVING SUMMARY -->
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3.5">
               <div class="flex items-center justify-between">
@@ -781,7 +781,7 @@
                   <span class="absolute font-mono-code text-xs font-bold text-white">REE</span>
                 </div>
               </div>
- 
+
               <!-- OVERALL SOLVING VS THEORETICAL SPLIT -->
               <div class="grid grid-cols-2 gap-2.5 pt-2.5 border-t border-[#1E3A5F]">
                 <div class="bg-[#0A192F] border border-amber-400/25 rounded-xl p-3 space-y-1">
@@ -792,7 +792,7 @@
                   <div id="overall-solving-pct" class="font-heading font-black text-lg text-amber-300">—</div>
                   <div id="overall-solving-status" class="text-[10px] font-mono-code font-bold text-slate-400">NO ATTEMPTS YET</div>
                 </div>
- 
+
                 <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-3 space-y-1">
                   <div class="flex items-center justify-between">
                     <span class="text-[10px] font-heading font-bold uppercase text-sky-400">Theoretical Strength</span>
@@ -803,7 +803,7 @@
                 </div>
               </div>
             </div>
- 
+
             <!-- SUBJECT-BY-SUBJECT CIRCULAR GAUGE CARDS (SOLVING & THEORETICAL) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <!-- SOLVING CARD -->
@@ -814,7 +814,7 @@
                 </div>
                 <div id="solving-subject-rings" class="space-y-3"></div>
               </div>
- 
+
               <!-- THEORETICAL CARD -->
               <div class="bg-[#112240] border border-sky-400/35 rounded-2xl p-4 space-y-3">
                 <div class="flex items-center justify-between border-b border-[#1E3A5F] pb-2">
@@ -824,7 +824,7 @@
                 <div id="theory-subject-rings" class="space-y-3"></div>
               </div>
             </div>
- 
+
             <!-- PER-TOPIC STRENGTH BREAKDOWN -->
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -832,6 +832,7 @@
                   <h3 class="font-heading font-extrabold text-xs uppercase tracking-wider text-white">Per-Topic Strength Breakdown (Solving vs. Theoretical)</h3>
                   <p class="text-[11px] text-slate-400">Shows exact solving and theoretical scores for every syllabus topic you answer</p>
                 </div>
+                <p id="adaptive-recommendation" class="text-xs text-amber-300 p-2">Answer quizzes to unlock personalized recommendations.</p>
                 <select id="analytics-topic-subject-filter" onchange="renderAnalyticsBreakdown(getActiveUser())"
                   class="bg-[#0A192F] border border-[#1E3A5F] rounded-lg px-2 py-1 text-[10px] font-bold text-amber-300 focus:outline-none">
                   <option value="ALL">All Subjects</option>
@@ -842,7 +843,7 @@
               </div>
               <div id="analytics-topic-breakdown-list" class="space-y-2"></div>
             </div>
- 
+
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3">
               <div class="flex items-center gap-3">
                 <div id="profile-initials" class="w-11 h-11 rounded-full bg-amber-400/20 border border-amber-400 text-amber-400 font-heading font-extrabold flex items-center justify-center text-sm shrink-0">EE</div>
@@ -852,17 +853,17 @@
                   <p id="profile-school" class="text-[10px] text-slate-400 truncate">University</p>
                 </div>
               </div>
- 
+
               <button onclick="requestLogout()" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-bold text-xs transition flex items-center justify-center gap-2">
                 <span>Log Out / Switch Account</span>
               </button>
             </div>
           </section>
- 
+
         </div>
       </main>
     </div>
- 
+
     <!-- RESET PASSWORD MODAL -->
     <div id="reset-password-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
       <div class="w-full max-w-md bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 animate-view">
@@ -894,7 +895,7 @@
         </div>
       </div>
     </div>
- 
+
     <!-- SET NEW PASSWORD MODAL AFTER RECOVERY LINK -->
     <div id="new-password-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
       <div class="w-full max-w-md bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 animate-view">
@@ -920,7 +921,7 @@
         </button>
       </div>
     </div>
- 
+
     <!-- EDIT SAVED WORKED GUIDE MODAL -->
     <div id="edit-guide-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
       <div class="w-full max-w-xl bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto web-scroll animate-view">
@@ -934,10 +935,10 @@
             ✕
           </button>
         </div>
- 
+
         <form id="edit-guide-form" onsubmit="handleSaveEditedGuide(event)" class="space-y-3">
           <input type="hidden" id="edit-guide-id" />
- 
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label for="edit-guide-subject" class="block text-[10px] font-bold uppercase tracking-wider text-slate-300 mb-1">Subject</label>
@@ -953,37 +954,37 @@
                 class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs font-mono-code text-white focus:outline-none focus:border-amber-400" />
             </div>
           </div>
- 
+
           <div>
             <label for="edit-guide-question" class="block text-[10px] font-bold uppercase tracking-wider text-slate-300 mb-1">Problem Statement</label>
             <textarea id="edit-guide-question" rows="3" required
               class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
           </div>
- 
+
           <div>
             <label for="edit-guide-keypoints" class="block text-[10px] font-bold uppercase tracking-wider text-sky-400 mb-1">Keypoints (Optional)</label>
             <textarea id="edit-guide-keypoints" rows="2"
               class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
           </div>
- 
+
           <div>
             <label for="edit-guide-formula" class="block text-[10px] font-bold uppercase tracking-wider text-amber-400 mb-1">Formula (LaTeX / Optional)</label>
             <textarea id="edit-guide-formula" rows="2"
               class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs font-mono-code text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
           </div>
- 
+
           <div>
             <label for="edit-guide-calculator" class="block text-[10px] font-bold uppercase tracking-wider text-purple-300 mb-1">Calculator Input (Optional)</label>
             <textarea id="edit-guide-calculator" rows="2"
               class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs font-mono-code text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
           </div>
- 
+
           <div>
             <label for="edit-guide-steps" class="block text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Step-by-Step Solution / Explanation</label>
             <textarea id="edit-guide-steps" rows="4" required
               class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
           </div>
- 
+
           <div class="grid grid-cols-2 gap-2.5 pt-1">
             <button type="button" onclick="closeEditGuideModal()"
               class="py-2.5 px-3 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-slate-300 font-bold text-xs transition">
@@ -997,7 +998,7 @@
         </form>
       </div>
     </div>
- 
+
     <!-- SAMPLE REE PROBLEM PREVIEW MODAL -->
     <div id="sample-preview-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
       <div class="w-full max-w-lg bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto animate-view">
@@ -1013,45 +1014,45 @@
             ✕
           </button>
         </div>
- 
+
         <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
           <strong class="text-white block mb-1">Problem:</strong>
           A balanced 3-phase, 400 V (line-to-line) system supplies a Y-connected load with impedance \( Z = 12 + j16\ \Omega \) per phase. Find the line current \( I_L \).
         </div>
- 
+
         <div class="bg-[#0A192F] border border-sky-400/30 rounded-xl p-3 space-y-1">
           <div class="text-[10px] font-heading font-bold uppercase text-sky-400">Keypoints</div>
           <div class="text-xs text-slate-300 leading-relaxed">
             In a balanced Wye load, \( V_\phi = \frac{V_L}{\sqrt{3}} \) and \( I_L = I_\phi = \frac{V_\phi}{|Z_\phi|} \).
           </div>
         </div>
- 
+
         <div class="space-y-1">
           <div class="text-[10px] font-heading font-bold uppercase text-amber-400">Formula</div>
           <div class="math-sheet-box text-xs">
             $$V_\phi = \frac{V_L}{\sqrt{3}}, \quad I_L = \frac{V_\phi}{Z_\phi}$$
           </div>
         </div>
- 
+
         <div class="bg-[#0A192F] border border-purple-400/30 rounded-xl p-3 space-y-1">
           <div class="text-[10px] font-heading font-bold uppercase text-purple-300">Calculator Input (Casio fx-991EX)</div>
           <div class="text-xs font-mono-code text-slate-200 leading-relaxed">
             MENU → 2 (Complex): ( 400 ÷ √(3) ) ÷ ( 12 + 16i ) = → OPTN ▼ 1 (r∠θ) =
           </div>
         </div>
- 
+
         <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
           <span class="font-bold text-emerald-300">Final Answer:</span>
           <span class="font-mono-code font-bold text-white">11.55 A &ang; &minus;53.13&deg;</span>
         </div>
- 
+
         <button type="button" onclick="toggleSamplePreview(false)"
           class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition">
           Got it — Back to Sign In
         </button>
       </div>
     </div>
- 
+
     <!-- TERMS & PRIVACY MODAL -->
     <div id="legal-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
       <div class="w-full max-w-md bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 animate-view">
@@ -1069,7 +1070,7 @@
         </button>
       </div>
     </div>
- 
+
     <!-- LOG OUT CONFIRMATION MODAL -->
     <div id="logout-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-5 z-50">
       <div class="w-full max-w-sm bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-4 animate-view">
@@ -1089,10 +1090,10 @@
         </div>
       </div>
     </div>
- 
+
     <div id="toast" class="hidden fixed top-5 left-1/2 transform -translate-x-1/2 bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-full shadow-xl z-50 whitespace-nowrap"></div>
   </div>
- 
+
   <script>
     const SUPABASE_URL = 'https://lfiujwlvkwmydpvusvxa.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_jzE5PeuwXQhXcAJrBsEgoQ_rc3nLqNY';
@@ -1104,7 +1105,7 @@
     } catch (e) {
       console.error('Supabase init error:', e);
     }
- 
+
     function openNewPasswordModal() {
       const fb = document.getElementById('new-password-feedback');
       if (fb) { fb.classList.add('hidden'); fb.textContent = ''; }
@@ -1112,17 +1113,17 @@
       if (inp) inp.value = '';
       document.getElementById('new-password-modal').classList.remove('hidden');
     }
- 
+
     function closeNewPasswordModal() {
       document.getElementById('new-password-modal').classList.add('hidden');
     }
- 
+
     async function handleSaveNewRecoveryPassword() {
       const inp = document.getElementById('recovery-new-password');
       const fb = document.getElementById('new-password-feedback');
       const btn = document.getElementById('new-password-submit-btn');
       const newPassword = inp ? inp.value : '';
- 
+
       fb.classList.remove('hidden');
       if (!newPassword || newPassword.length < 6) {
         fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-300';
@@ -1134,22 +1135,22 @@
         fb.textContent = 'Authentication service is unavailable.';
         return;
       }
- 
+
       btn.disabled = true;
       const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
       btn.disabled = false;
- 
+
       if (error) {
         fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-300';
         fb.textContent = 'Failed to update password: ' + error.message;
         return;
       }
- 
+
       fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 border border-emerald-500/40 text-emerald-300';
       fb.textContent = 'Password updated! You can now sign in with your new password.';
       setTimeout(() => closeNewPasswordModal(), 1400);
     }
- 
+
     if (supabaseClient && supabaseClient.auth) {
       supabaseClient.auth.onAuthStateChange(async (event) => {
         if (event === 'PASSWORD_RECOVERY') {
@@ -1157,12 +1158,12 @@
         }
       });
     }
- 
+
     const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v4';
     const SCANNED_IMAGE_HASHES_KEY = 'voltedge_ree_scanned_image_hashes_v1';
     const EXERCISE_QUIZ_STATE_KEY = 'voltedge_exercise_quiz_state_v3_random_mix';
     const MAX_SCAN_IMAGES = 3;
- 
+
     let lastSolvedDrafts = [];
     let currentBatchSavedIds = new Set();
     const exerciseSessionChoicesCache = {};
@@ -1171,17 +1172,17 @@
     let pendingRegSignup = null;
     let otpCooldownSeconds = 0;
     let otpCooldownTimer = null;
- 
+
     let activeExerciseSubject = null;
     let selectedGateSubject = null;
     let exerciseDeckOpened = false;
- 
+
     const EXERCISE_QUESTION_BANK = {
       ESAS: [],
       MATH: [],
       EE: []
     };
- 
+
     const FORMULA_ENHANCEMENTS = [
       {
         match: 'Balanced Three-Phase Power',
@@ -1275,12 +1276,12 @@
         howToUse: '1) Start with L{cos(3t)} = s / (s² + 9).\n2) Apply frequency shift s → s + 2 and multiply by 4: 4(s + 2) / [(s + 2)² + 9].'
       }
     ];
- 
+
     function getFormulaEnhancement(item) {
       const title = String(item.title || '');
       const found = FORMULA_ENHANCEMENTS.find(e => title.toLowerCase().includes(e.match.toLowerCase()));
       if (found) return found;
- 
+
       return {
         shortcut: item.shortcut || '',
         shortcutNote: item.shortcutNote || '',
@@ -1288,7 +1289,7 @@
         howToUse: item.howToUse || `1) List all given values and convert them to standard SI units.\n2) Rearrange ${item.formula || 'the formula'} for the target unknown.\n3) Substitute values into your calculator (${item.calc || 'verify DEG/RAD mode'}) and check units.`
       };
     }
- 
+
     function toggleArrowPanel(btnId, panelId) {
       const btn = document.getElementById(btnId);
       const panel = document.getElementById(panelId);
@@ -1300,7 +1301,7 @@
       if (arrowSpan) arrowSpan.textContent = isHidden ? '↓' : '→';
       if (isHidden) typesetMath(panel);
     }
- 
+
     function toggleScanReveal(idx) {
       const btn = document.getElementById(`scan-reveal-btn-${idx}`);
       const panel = document.getElementById(`scan-reveal-panel-${idx}`);
@@ -1314,14 +1315,14 @@
       if (labelSpan) labelSpan.textContent = isHidden ? 'Hide Formula & Answer' : 'Show Formula & Answer';
       if (isHidden) typesetMath(panel);
     }
- 
+
     function buildFormulaExtrasHtml(item, uid, includePractice = true) {
       const enh = getFormulaEnhancement(item);
       const shortcutText = item.shortcut || enh.shortcut || '';
       const shortcutNote = item.shortcutNote || enh.shortcutNote || '';
       const practiceQ = item.practiceQ || enh.practiceQ || '';
       const howToUse = item.howToUse || enh.howToUse || '';
- 
+
       return `
         ${shortcutText ? `
         <div class="bg-[#0A192F] border border-emerald-400/35 rounded-xl p-2.5 space-y-1">
@@ -1332,31 +1333,31 @@
           <div class="math-sheet-box text-xs">${formatSolutionText(shortcutText)}</div>
           ${shortcutNote ? `<p class="text-[11px] text-emerald-200/90 leading-relaxed">${formatSolutionText(shortcutNote)}</p>` : ''}
         </div>` : ''}
- 
+
         ${includePractice ? `
         <div class="bg-[#0A192F] border border-sky-400/30 rounded-xl p-2.5 space-y-1.5">
           <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-sky-400">Practice Question for this Formula</div>
           <p class="text-xs text-slate-200 leading-relaxed">${formatSolutionText(practiceQ)}</p>
- 
+
           <button type="button" id="howto-btn-${uid}" aria-expanded="false"
             onclick="toggleArrowPanel('howto-btn-${uid}', 'howto-panel-${uid}')"
             class="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-300 hover:text-amber-200 transition cursor-pointer">
             <span class="arrow-glyph font-mono-code">→</span>
             <span>How to use this formula</span>
           </button>
- 
+
           <div id="howto-panel-${uid}" class="hidden rounded-lg bg-[#112240] border border-amber-400/25 p-2.5 text-[11px] text-slate-200 leading-relaxed">
             ${formatSolutionText(howToUse)}
           </div>
         </div>` : ''}
       `;
     }
- 
+
     // ==================== GLOBAL KEYBOARD SHORTCUTS ====================
     document.addEventListener('keydown', (e) => {
       const tag = document.activeElement?.tagName?.toLowerCase() || '';
       const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || document.activeElement?.isContentEditable;
- 
+
       if (((e.ctrlKey || e.metaKey) && e.key === 'Enter') || (e.altKey && e.key.toLowerCase() === 's')) {
         const scanPanel = document.getElementById('guide-scan-panel');
         const promptEl = document.getElementById('new-item-prompt');
@@ -1366,21 +1367,21 @@
           return;
         }
       }
- 
+
       if (e.altKey && e.key.toLowerCase() === 'i') {
         e.preventDefault();
         openScannerDirectly();
         document.getElementById('ocr-gallery-input')?.click();
         return;
       }
- 
+
       if (e.altKey && (e.key.toLowerCase() === 'e' || e.key.toLowerCase() === 'q')) {
         e.preventDefault();
         switchTab('guide');
         setGuideSubView('exercise');
         return;
       }
- 
+
       const exercisePanel = document.getElementById('guide-exercise-panel');
       const exerciseVisible = exercisePanel && !exercisePanel.classList.contains('hidden');
       if (!isTyping && exerciseVisible) {
@@ -1399,7 +1400,7 @@
           }
           return;
         }
- 
+
         if (e.key.toLowerCase() === 'r') {
           const toggleBtns = Array.from(document.querySelectorAll('[id^="exercise-toggle-btn-"]:not([disabled])'));
           if (toggleBtns.length) {
@@ -1409,13 +1410,13 @@
         }
       }
     });
- 
+
     function normalizeSubject(subj) {
       if (!subj) return null;
       const clean = String(subj).toUpperCase();
       return ['ESAS', 'MATH', 'EE'].includes(clean) ? clean : null;
     }
- 
+
     function syncSubjectButtonsUI(subj) {
       const current = normalizeSubject(subj);
       document.querySelectorAll('.exercise-subj-btn').forEach(btn => {
@@ -1426,7 +1427,7 @@
           : 'exercise-subj-btn px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition';
       });
     }
- 
+
     function syncGatePickerUI(subj) {
       selectedGateSubject = normalizeSubject(subj);
       const colors = {
@@ -1443,14 +1444,14 @@
           idle: 'gate-subj-card text-left p-3.5 rounded-xl border border-[#1E3A5F] bg-[#0A192F] hover:border-emerald-400/60 transition space-y-1'
         }
       };
- 
+
       ['ESAS', 'MATH', 'EE'].forEach(s => {
         const card = document.getElementById(`gate-subj-${s}`);
         if (card) {
           card.className = s === selectedGateSubject ? colors[s].active : colors[s].idle;
         }
       });
- 
+
       const openBtn = document.getElementById('open-selected-exercise-btn');
       if (openBtn) {
         if (!selectedGateSubject) {
@@ -1465,25 +1466,25 @@
         }
       }
     }
- 
+
     function previewGateSubject(subj) {
       syncGatePickerUI(subj);
     }
- 
+
     function syncExerciseGateVisibility(user) {
       const gateEl = document.getElementById('exercise-level-gate');
       const headerEl = document.getElementById('exercise-deck-header-card');
       const listEl = document.getElementById('exercise-questions-list');
       if (!gateEl || !headerEl || !listEl) return;
- 
+
       const chosenSubj = normalizeSubject(user?.dailySubject || activeExerciseSubject);
       const hasDeck =
         Boolean(chosenSubj) &&
         Array.isArray(user?.dailyItems) &&
         user.dailyItems.length > 0;
- 
+
       const showGate = !exerciseDeckOpened || !chosenSubj || !hasDeck;
- 
+
       if (showGate) {
         syncGatePickerUI(selectedGateSubject || chosenSubj);
         gateEl.classList.remove('hidden');
@@ -1495,14 +1496,14 @@
         listEl.classList.remove('hidden');
       }
     }
- 
+
     function returnToLevelPicker() {
       const user = getActiveUser();
       exerciseDeckOpened = false;
       selectedGateSubject = normalizeSubject(user?.dailySubject || activeExerciseSubject);
       syncExerciseGateVisibility(user);
     }
- 
+
     async function openExerciseDeckWithSelectedSubject() {
       const user = getActiveUser();
       if (!user) return;
@@ -1511,38 +1512,38 @@
         showToast('Please choose ESAS, Mathematics, or EE Prof first.');
         return;
       }
- 
+
       const subjChanged = chosen !== normalizeSubject(user.dailySubject);
       activeExerciseSubject = chosen;
       user.dailySubject = chosen;
       exerciseDeckOpened = true;
- 
+
       const updated = await ensureExerciseQuizSet(user, true);
       renderExerciseQuestions(updated);
     }
- 
+
     async function setExerciseSubject(subj) {
       const user = getActiveUser();
       const nextSubj = normalizeSubject(subj);
       if (!nextSubj) return;
       const prevSubj = normalizeSubject(user?.dailySubject || activeExerciseSubject);
- 
+
       activeExerciseSubject = nextSubj;
       syncSubjectButtonsUI(activeExerciseSubject);
       if (!user) return;
- 
+
       const subjChanged = nextSubj !== prevSubj;
       user.dailySubject = nextSubj;
       exerciseDeckOpened = true;
       const updated = await ensureExerciseQuizSet(user, subjChanged);
       renderExerciseQuestions(updated);
     }
- 
+
     function getExerciseStorageKey(user) {
       const uid = user?.id || user?.email || 'guest';
       return `${EXERCISE_QUIZ_STATE_KEY}_${uid}`;
     }
- 
+
     function readLocalExerciseQuizState(user) {
       const key = getExerciseStorageKey(user);
       try {
@@ -1553,7 +1554,7 @@
         return null;
       }
     }
- 
+
     function saveLocalExerciseQuizState(user) {
       if (!user) return;
       const subj = normalizeSubject(user.dailySubject || activeExerciseSubject);
@@ -1576,51 +1577,51 @@
         localStorage.setItem(key, JSON.stringify(payload));
       } catch (e) {}
     }
- 
+
     function escapeHtml(s) {
       return String(s ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
     }
- 
+
     function normalizeInlineMathText(text = '') {
       let out = String(text || '')
         .replace(/\r\n/g, '\n')
         .replace(/^Unverified scan\s*\(([^)]+)\):\s*(?:-\s*)?/i, '')
         .replace(/^(EE|ESAS|MATH)\s*:\s*(?:-\s*)?/i, '');
- 
+
       // 1. Convert short/inline $$...$$ or \[...\] (no newlines, <= 60 chars) into $...$
       out = out.replace(/\$\$([^$\n]{1,60}?)\$\$/g, (_, expr) => `$${expr.trim()}$`);
       out = out.replace(/\\\[([^\]\n]{1,60}?)\\\]/g, (_, expr) => `$${expr.trim()}$`);
- 
+
       // 2. Normalize \(...\) to $...$
       out = out.replace(/\\\(([^)\n]+?)\\\)/g, (_, expr) => `$${expr.trim()}$`);
- 
+
       // 3. Trim spaces inside $ ... $
       out = out.replace(/\$\s+([^$\n]+?)\s+\$/g, '$$1$');
- 
+
       // 4. Collapse ANY newlines/spaces inside parentheses for short items like "(\n a \n)" -> "(a)"
       out = out.replace(/\(\s*[\r\n]+\s*([^()\r\n]{1,30}?)\s*[\r\n]+\s*\)/g, (_, inner) => `(${inner.trim()})`);
- 
+
       // 5. Collapse newlines right after "(" or right before ")"
       out = out
         .replace(/\(\s*[\r\n]+\s*/g, '(')
         .replace(/\s*[\r\n]+\s*\)/g, ')');
- 
+
       // 6. Pull orphaned closing punctuation like ")." or ")," back onto the previous line
       out = out.replace(/[\r\n]+\s*([).,;:]+)/g, '$1');
- 
+
       return out;
     }
- 
+
     function formatQuestionInline(text = '') {
       return escapeHtml(normalizeInlineMathText(text))
         .replace(/\(\s*(?:<br\s*\/?>|\r?\n)+\s*/gi, '(')
         .replace(/\s*(?:<br\s*\/?>|\r?\n)+\s*\)/gi, ')')
         .replace(/\r?\n/g, ' ');
     }
- 
+
     function formatSolutionText(text = '') {
       const safe = escapeHtml(normalizeInlineMathText(text));
       return safe
@@ -1631,7 +1632,7 @@
         .trim()
         .replace(/\n/g, '<br>');
     }
- 
+
     function getScannedImageHashes() {
       try {
         const raw = localStorage.getItem(SCANNED_IMAGE_HASHES_KEY);
@@ -1641,7 +1642,7 @@
         return new Set();
       }
     }
- 
+
     function recordScannedImageHash(hash) {
       if (!hash) return;
       const hashes = getScannedImageHashes();
@@ -1650,14 +1651,14 @@
         localStorage.setItem(SCANNED_IMAGE_HASHES_KEY, JSON.stringify(Array.from(hashes).slice(-100)));
       } catch (e) {}
     }
- 
+
     async function computeFileSha256(file) {
       const buffer = await file.arrayBuffer();
       const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
       const hashArray = Array.from(new Uint8Array(hashBuffer));
       return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
     }
- 
+
     function normalizeQuestionText(text = '') {
       return String(text || '')
         .toLowerCase()
@@ -1666,28 +1667,28 @@
         .replace(/\s+/g, ' ')
         .trim();
     }
- 
+
     function questionTokens(text = '') {
       const stopWords = new Set(['the', 'a', 'an', 'of', 'in', 'on', 'at', 'to', 'for', 'is', 'are', 'was', 'were', 'find', 'what', 'which', 'how', 'with', 'from', 'by']);
       return normalizeQuestionText(text)
         .split(' ')
         .filter(tok => tok.length > 1 && !stopWords.has(tok));
     }
- 
+
     function isDuplicateQuestion(candidateText, existingNormalizedSet, existingItems = []) {
       const norm = normalizeQuestionText(candidateText);
       if (!norm) return false;
       if (existingNormalizedSet.has(norm)) return true;
- 
+
       const candTokens = questionTokens(candidateText);
       if (candTokens.length < 4) return false;
       const candSet = new Set(candTokens);
- 
+
       return existingItems.some(item => {
         const itemNorm = normalizeQuestionText(item.question);
         if (!itemNorm) return false;
         if (itemNorm.includes(norm) || norm.includes(itemNorm)) return true;
- 
+
         const itemTokens = questionTokens(item.question);
         if (!itemTokens.length) return false;
         let overlap = 0;
@@ -1696,7 +1697,7 @@
         return similarity >= 0.85;
       });
     }
- 
+
     function openResetPasswordModal() {
       showAuthError('');
       const loginEmail = document.getElementById('login-email')?.value.trim().toLowerCase() || '';
@@ -1706,17 +1707,17 @@
       if (fb) { fb.classList.add('hidden'); fb.textContent = ''; }
       document.getElementById('reset-password-modal').classList.remove('hidden');
     }
- 
+
     function closeResetPasswordModal() {
       document.getElementById('reset-password-modal').classList.add('hidden');
     }
- 
+
     async function handleSendResetLink() {
       const emailInput = document.getElementById('reset-password-email');
       const fb = document.getElementById('reset-password-feedback');
       const btn = document.getElementById('reset-password-submit-btn');
       const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
- 
+
       fb.classList.remove('hidden');
       if (!email) {
         fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-300';
@@ -1724,42 +1725,42 @@
         if (emailInput) emailInput.focus();
         return;
       }
- 
+
       if (!supabaseClient || !supabaseClient.auth) {
         fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-300';
         fb.textContent = 'Authentication service is unavailable. Refresh and try again.';
         return;
       }
- 
+
       btn.disabled = true;
       const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
         redirectTo: window.location.origin
       });
       btn.disabled = false;
- 
+
       if (error) {
         fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-300';
         fb.textContent = error.message || 'Could not send reset email.';
         return;
       }
- 
+
       fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 border border-emerald-500/40 text-emerald-300';
       fb.textContent = 'Password reset link sent! Check your email inbox or spam folder.';
     }
- 
+
     function toggleSamplePreview(show) {
       const modal = document.getElementById('sample-preview-modal');
       if (!modal) return;
       modal.classList.toggle('hidden', !show);
       if (show) typesetMath(modal);
     }
- 
+
     function openLegalModal(type) {
       const modal = document.getElementById('legal-modal');
       const title = document.getElementById('legal-modal-title');
       const body = document.getElementById('legal-modal-body');
       if (!modal || !title || !body) return;
- 
+
       if (type === 'privacy') {
         title.textContent = 'Privacy Notice';
         body.textContent =
@@ -1771,19 +1772,19 @@
       }
       modal.classList.remove('hidden');
     }
- 
+
     function closeLegalModal() {
       const modal = document.getElementById('legal-modal');
       if (modal) modal.classList.add('hidden');
     }
- 
+
     function getLocalDateKey(date = new Date()) {
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, '0');
       const d = String(date.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
     }
- 
+
     function getDayDifference(prevKey, currKey) {
       if (!prevKey || !currKey) return 0;
       const [py, pm, pd] = prevKey.split('-').map(Number);
@@ -1792,18 +1793,18 @@
       const currUtc = Date.UTC(cy, cm - 1, cd);
       return Math.floor((currUtc - prevUtc) / 86400000);
     }
- 
+
     function getActiveUser() {
       return currentUserProfile;
     }
- 
+
     function computeSubjectRating(stats) {
       const attempts = Number(stats?.attempts || 0);
       const correct = Number(stats?.correct || 0);
       if (attempts <= 0) return 0;
       return Math.round((correct / attempts) * 100);
     }
- 
+
     function getTierStatusInfo(attempts, pct, prevPct = null) {
       if (attempts <= 0 || pct == null) {
         return { label: 'NO ATTEMPTS YET', badgeClass: 'text-slate-400' };
@@ -1819,7 +1820,7 @@
       }
       return { label: 'BOARD PACE (70%+)', badgeClass: 'text-emerald-400' };
     }
- 
+
     function computeAnalyticsBreakdown(user) {
       const answers = user?.dailyAnswers || {};
       const allKnownItems = [
@@ -1830,14 +1831,14 @@
         ...(EXERCISE_QUESTION_BANK.EE || [])
       ];
       const itemMap = new Map(allKnownItems.map(it => [it.id, it]));
- 
+
       const bySubjMode = {
         ESAS: { FORMULA: { attempts: 0, correct: 0 }, THEORY: { attempts: 0, correct: 0 } },
         MATH: { FORMULA: { attempts: 0, correct: 0 }, THEORY: { attempts: 0, correct: 0 } },
         EE:   { FORMULA: { attempts: 0, correct: 0 }, THEORY: { attempts: 0, correct: 0 } }
       };
       const byTopic = {};
- 
+
       Object.entries(answers).forEach(([id, ans]) => {
         if (!ans || typeof ans.pickedCorrect !== 'boolean') return;
         const meta = itemMap.get(id) || {};
@@ -1848,10 +1849,10 @@
           (!ans.itemType && !meta.itemType && !isApplicableField(meta.formula) && !isApplicableField(meta.calculator));
         const mode = isTheory ? 'THEORY' : 'FORMULA';
         const topic = ans.topic || meta.topic || `[${subj === 'EE' ? 'EE Prof' : subj} • General Review]`;
- 
+
         bySubjMode[subj][mode].attempts += 1;
         if (ans.pickedCorrect) bySubjMode[subj][mode].correct += 1;
- 
+
         if (!byTopic[topic]) {
           byTopic[topic] = {
             topic,
@@ -1863,7 +1864,7 @@
         byTopic[topic][mode].attempts += 1;
         if (ans.pickedCorrect) byTopic[topic][mode].correct += 1;
       });
- 
+
       const totalSolving = { attempts: 0, correct: 0 };
       const totalTheory = { attempts: 0, correct: 0 };
       ['ESAS', 'MATH', 'EE'].forEach(s => {
@@ -1872,17 +1873,20 @@
         totalTheory.attempts += bySubjMode[s].THEORY.attempts;
         totalTheory.correct += bySubjMode[s].THEORY.correct;
       });
- 
+
       return { bySubjMode, byTopic, totalSolving, totalTheory };
     }
- 
+
     function renderAnalyticsBreakdown(user) {
       if (!user) return;
       const { bySubjMode, byTopic, totalSolving, totalTheory } = computeAnalyticsBreakdown(user);
- 
+
+      const topics = Object.values(byTopic).map(t => ({topic:t.topic, subject:t.subject, attempts:t.FORMULA.attempts+t.THEORY.attempts, correct:t.FORMULA.correct+t.THEORY.correct})).filter(t=>t.attempts>=3).sort((a,b)=>a.correct/a.attempts-b.correct/b.attempts);
+      const rec = document.getElementById('adaptive-recommendation');
+      if (rec) rec.textContent = topics.length ? `Recommended review: ${topics[0].topic} (${Math.round(100*topics[0].correct/topics[0].attempts)}% across ${topics[0].attempts} attempts). New quizzes prioritize missed topics while keeping the random mix.` : 'Answer at least three questions in a topic to unlock personalized recommendations.';
       const solvPct = totalSolving.attempts > 0 ? Math.round((totalSolving.correct / totalSolving.attempts) * 100) : null;
       const theoPct = totalTheory.attempts > 0 ? Math.round((totalTheory.correct / totalTheory.attempts) * 100) : null;
- 
+
       const solvScoreEl = document.getElementById('overall-solving-score');
       const solvPctEl = document.getElementById('overall-solving-pct');
       const solvStatusEl = document.getElementById('overall-solving-status');
@@ -1890,24 +1894,24 @@
       const theoPctEl = document.getElementById('overall-theory-pct');
       const theoStatusEl = document.getElementById('overall-theory-status');
       const domBadge = document.getElementById('strength-dominance-badge');
- 
+
       const solvStatus = getTierStatusInfo(totalSolving.attempts, solvPct);
       const theoStatus = getTierStatusInfo(totalTheory.attempts, theoPct);
- 
+
       if (solvScoreEl) solvScoreEl.textContent = `${totalSolving.correct} / ${totalSolving.attempts}`;
       if (solvPctEl) solvPctEl.textContent = solvPct == null ? '—' : `${solvPct}%`;
       if (solvStatusEl) {
         solvStatusEl.textContent = solvStatus.label;
         solvStatusEl.className = `text-[10px] font-mono-code font-bold ${solvStatus.badgeClass}`;
       }
- 
+
       if (theoScoreEl) theoScoreEl.textContent = `${totalTheory.correct} / ${totalTheory.attempts}`;
       if (theoPctEl) theoPctEl.textContent = theoPct == null ? '—' : `${theoPct}%`;
       if (theoStatusEl) {
         theoStatusEl.textContent = theoStatus.label;
         theoStatusEl.className = `text-[10px] font-mono-code font-bold ${theoStatus.badgeClass}`;
       }
- 
+
       if (domBadge) {
         if (solvPct == null && theoPct == null) {
           domBadge.textContent = 'Take a quiz to detect strength';
@@ -1921,13 +1925,13 @@
           domBadge.textContent = `Theoretical Accuracy: ${theoPct}%`;
         }
       }
- 
+
       const subjectMeta = [
         { key: 'ESAS', label: 'ESAS' },
         { key: 'MATH', label: 'MATH' },
         { key: 'EE', label: 'EE PROF' }
       ];
- 
+
       const renderRingList = (containerId, modeKey, ringStrokeClass) => {
         const container = document.getElementById(containerId);
         if (!container) return;
@@ -1936,7 +1940,7 @@
           const pct = stat.attempts > 0 ? Math.round((stat.correct / stat.attempts) * 100) : null;
           const status = getTierStatusInfo(stat.attempts, pct);
           const dash = pct == null ? 0 : Math.max(0, Math.min(100, pct));
- 
+
           return `
             <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 flex items-center justify-between gap-3">
               <div class="min-w-0 space-y-0.5">
@@ -1957,10 +1961,10 @@
           `;
         }).join('');
       };
- 
+
       renderRingList('solving-subject-rings', 'FORMULA', 'text-amber-400');
       renderRingList('theory-subject-rings', 'THEORY', 'text-sky-400');
- 
+
       const topicFilter = document.getElementById('analytics-topic-subject-filter')?.value || 'ALL';
       const topicListEl = document.getElementById('analytics-topic-breakdown-list');
       if (topicListEl) {
@@ -1984,37 +1988,37 @@
         }
       }
     }
- 
+
     function syncRatingDisplay(user) {
       const W = { MATH: 0.25, ESAS: 0.30, EE: 0.45 };
       const ids = { MATH: 'math', ESAS: 'esas', EE: 'ee' };
       let num = 0;
       let den = 0;
       let total = 0;
- 
+
       Object.keys(W).forEach(k => {
         const st = user.subjectStats?.[k] || { attempts: 0, correct: 0 };
         const attempts = Number(st.attempts || 0);
         const pct = attempts > 0 ? computeSubjectRating(st) : null;
         total += attempts;
         user[ids[k] + 'Pct'] = pct ?? 0;
- 
+
         const labelEl = document.getElementById(ids[k] + '-pct-label');
         const barEl = document.getElementById(ids[k] + '-pct-bar');
         if (labelEl) labelEl.textContent = pct == null ? '—' : `${pct}%`;
         if (barEl) barEl.style.width = `${pct ?? 0}%`;
- 
+
         if (pct != null) {
           num += W[k] * pct;
           den += W[k];
         }
       });
- 
+
       const avg = total >= 10 && den ? num / den : null;
       const homeBadge = document.getElementById('home-avg-badge');
       const projEl = document.getElementById('projected-rating');
       const ringEl = document.getElementById('ring-progress');
- 
+
       if (homeBadge) {
         homeBadge.textContent = avg == null ? 'Answer 10+ questions' : `${avg.toFixed(1)}% Estimate`;
       }
@@ -2025,10 +2029,10 @@
         const clamped = avg == null ? 0 : Math.max(0, Math.min(100, avg));
         ringEl.setAttribute('stroke-dasharray', `${clamped}, 100`);
       }
- 
+
       renderAnalyticsBreakdown(user);
     }
- 
+
     function mapRowToProfile(row, authUser) {
       const hasRowWorkedItems = Array.isArray(row?.worked_items);
       const subjectStats = row?.subject_stats && typeof row.subject_stats === 'object'
@@ -2042,7 +2046,7 @@
             ESAS: { attempts: 0, correct: 0 },
             EE: { attempts: 0, correct: 0 }
           };
- 
+
       return {
         id: authUser.id,
         email: row?.email || authUser.email,
@@ -2073,7 +2077,7 @@
           : {}
       };
     }
- 
+
     async function pullLatestCloudProfile(authUserId) {
       if (!supabaseClient || !authUserId) return null;
       const { data, error } = await supabaseClient
@@ -2087,26 +2091,26 @@
       }
       return data || null;
     }
- 
+
     function mergeProfilesWithCloud(cloudRow, localProfile) {
       if (!cloudRow) return localProfile;
       const cloudProfile = mapRowToProfile(cloudRow, currentAuthUser || { id: localProfile.id, email: localProfile.email });
- 
+
       const activeDailyItems = (localProfile.dailyItems || []).length
         ? localProfile.dailyItems
         : (cloudProfile.dailyItems || []);
       const validIds = new Set(activeDailyItems.map(i => i.id));
- 
+
       const mergedReviewedIds = Array.from(
         new Set([...(cloudProfile.dailyReviewedIds || []), ...(localProfile.dailyReviewedIds || [])])
       ).filter(id => validIds.size === 0 || validIds.has(id));
- 
+
       const mergedAnswers = { ...(cloudProfile.dailyAnswers || {}), ...(localProfile.dailyAnswers || {}) };
- 
+
       const activeQuestionIds = activeDailyItems.length
         ? activeDailyItems.map(i => i.id)
         : (localProfile.dailyQuestionIds || cloudProfile.dailyQuestionIds || []);
- 
+
       const mergedStats = {
         MATH: {
           attempts: Math.max(Number(cloudProfile.subjectStats?.MATH?.attempts || 0), Number(localProfile.subjectStats?.MATH?.attempts || 0)),
@@ -2121,19 +2125,19 @@
           correct: Math.max(Number(cloudProfile.subjectStats?.EE?.correct || 0), Number(localProfile.subjectStats?.EE?.correct || 0))
         }
       };
- 
+
       const workedMap = new Map();
       [...(cloudProfile.workedItems || []), ...(localProfile.workedItems || [])].forEach((w, idx) => {
         const key = w?.id || normalizeQuestionText(w?.question) || `wg_${idx}`;
         workedMap.set(key, { ...workedMap.get(key), ...w, unverified: false });
       });
- 
+
       const vaultMap = new Map();
       [...(cloudProfile.customVaultItems || []), ...(localProfile.customVaultItems || [])].forEach((v, idx) => {
         const key = v?.id || normalizeFormulaKey(v?.formula) || `vf_${idx}`;
         vaultMap.set(key, { ...vaultMap.get(key), ...v });
       });
- 
+
       return {
         ...cloudProfile,
         name: localProfile.name || cloudProfile.name,
@@ -2154,17 +2158,17 @@
         dailyAnswers: mergedAnswers
       };
     }
- 
+
     async function persistUserProfile(profile) {
       currentUserProfile = profile;
       saveLocalExerciseQuizState(profile);
       if (!currentAuthUser || !supabaseClient) return;
- 
+
       const latestRow = await pullLatestCloudProfile(currentAuthUser.id);
       const merged = mergeProfilesWithCloud(latestRow, profile);
       currentUserProfile = merged;
       saveLocalExerciseQuizState(merged);
- 
+
       const payload = {
         id: currentAuthUser.id,
         email: merged.email,
@@ -2191,15 +2195,15 @@
         daily_answers: merged.dailyAnswers || {},
         updated_at: new Date().toISOString()
       };
- 
+
       if (Array.isArray(merged.customVaultItems)) {
         payload.custom_vault_items = merged.customVaultItems;
       }
- 
+
       let { error } = await supabaseClient
         .from('user_profiles')
         .upsert(payload, { onConflict: 'id' });
- 
+
       if (error && /(custom_vault_items|subject_stats|daily_answers|daily_items|daily_difficulty)/i.test(error.message)) {
         delete payload.custom_vault_items;
         delete payload.subject_stats;
@@ -2211,28 +2215,28 @@
           .upsert(payload, { onConflict: 'id' });
         error = retry.error;
       }
- 
+
       if (error) {
         console.error('Cloud save error:', error.message);
         showToast('Could not sync changes to cloud');
       }
     }
- 
+
     async function fetchOrCreateProfile(authUser, fallbackMeta = {}) {
       if (!supabaseClient) return mapRowToProfile(null, authUser);
- 
+
       const { data, error } = await supabaseClient
         .from('user_profiles')
         .select('*')
         .eq('id', authUser.id)
         .maybeSingle();
- 
+
       if (error) throw error;
- 
+
       if (data) {
         return mapRowToProfile(data, authUser);
       }
- 
+
       const initialProfile = {
         id: authUser.id,
         email: authUser.email,
@@ -2260,22 +2264,22 @@
         dailyReviewedIds: [],
         dailyAnswers: {}
       };
- 
+
       await persistUserProfile(initialProfile);
       return initialProfile;
     }
- 
+
     async function syncUserStreakOnLogin(user) {
       if (!user) return user;
       const todayKey = getLocalDateKey();
       const anchorDate = user.lastStreakAwardDate || user.lastActiveDate;
- 
+
       if (!anchorDate) {
         user.lastActiveDate = todayKey;
         await persistUserProfile(user);
         return user;
       }
- 
+
       const gap = getDayDifference(anchorDate, todayKey);
       if (gap > 1) {
         user.streak = 0;
@@ -2284,10 +2288,10 @@
         user.lastActiveDate = todayKey;
         await persistUserProfile(user);
       }
- 
+
       return user;
     }
- 
+
     async function touchActiveDay(user) {
       if (!user) return user;
       const todayKey = getLocalDateKey();
@@ -2297,7 +2301,7 @@
       }
       return user;
     }
- 
+
     function classifyExerciseItem(item) {
       const explicit = String(item?.quizType || item?.questionType || item?.itemType || item?.mode || '').toUpperCase();
       if (['THEORY', 'THEORETICAL'].includes(explicit)) return 'THEORY';
@@ -2309,9 +2313,20 @@
       if (theoryPattern.test(question)) return 'THEORY';
       return 'SOLVING';
     }
- 
-    function buildBalancedRandomQuiz(pool, total = 50) {
+
+    function buildBalancedRandomQuiz(pool, total = 50, user = null) {
       const unique = Array.from(new Map((pool || []).filter(Boolean).map(item => [item.id, item])).values());
+      const history = Object.entries(user?.dailyAnswers || {}).filter(([id,a]) => a && typeof a.pickedCorrect === 'boolean');
+      function adaptivePick(items, count) {
+        const ranked = items.map(item => {
+          const topic = item.topic || `[${item.subject === 'EE' ? 'EE Prof' : item.subject} • General Review]`;
+          const related = history.filter(([id,a]) => a.subject === item.subject && a.topic === topic);
+          const missed = related.filter(([id,a]) => !a.pickedCorrect).length;
+          const weight = 1 + 3 * missed / (related.length + 2) + (history.some(([id,a]) => (id === item.id || id.startsWith(item.id + "__")) && !a.pickedCorrect) ? 2 : 0);
+          return {item, rank: -Math.log(Math.max(Math.random(), 1e-12))/weight};
+        });
+        return ranked.sort((a,b)=>a.rank-b.rank).slice(0,count).map(x=>x.item);
+      }
       const solving = unique.filter(item => classifyExerciseItem(item) === 'SOLVING');
       const theory = unique.filter(item => classifyExerciseItem(item) === 'THEORY');
       if (unique.length < total) {
@@ -2319,14 +2334,14 @@
         return { items, solvingCount: items.filter(i => classifyExerciseItem(i) === 'SOLVING').length,
           theoryCount: items.filter(i => classifyExerciseItem(i) === 'THEORY').length, short: total - items.length };
       }
-      const selected = [...pickRandomItems(solving, 35), ...pickRandomItems(theory, 15)];
+      const selected = [...adaptivePick(solving, 35), ...adaptivePick(theory, 15)];
       const ids = new Set(selected.map(item => item.id));
       const fill = pickRandomItems(unique.filter(item => !ids.has(item.id)), total - selected.length);
       const items = pickRandomItems([...selected, ...fill], total);
       return { items, solvingCount: items.filter(i => classifyExerciseItem(i) === 'SOLVING').length,
         theoryCount: items.filter(i => classifyExerciseItem(i) === 'THEORY').length, short: 0 };
     }
- 
+
     function pickRandomItems(arr, count = 50) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -2335,16 +2350,16 @@
       }
       return copy.slice(0, Math.min(count, copy.length));
     }
- 
+
     function buildChoicesForItem(item, allPoolItems = []) {
       if (exerciseSessionChoicesCache[item.id]) {
         return exerciseSessionChoicesCache[item.id];
       }
- 
+
       const correct = String(item.answer || '').trim();
       const seen = new Set([correct.toLowerCase()]);
       const distractors = [];
- 
+
       if (Array.isArray(item.distractors)) {
         item.distractors.forEach(d => {
           const clean = String(d || '').trim();
@@ -2354,7 +2369,7 @@
           }
         });
       }
- 
+
       if (distractors.length < 3) {
         const numMatch = correct.match(/(-?\d+(?:\.\d+)?)/);
         if (numMatch) {
@@ -2373,7 +2388,7 @@
           }
         }
       }
- 
+
       if (distractors.length < 3 && Array.isArray(allPoolItems)) {
         const shuffledPool = pickRandomItems(allPoolItems, allPoolItems.length);
         for (const other of shuffledPool) {
@@ -2385,7 +2400,7 @@
           }
         }
       }
- 
+
       const fallbackDefaults = ['None of the above', 'Cannot be determined', 'Zero (0)'];
       for (const fb of fallbackDefaults) {
         if (distractors.length >= 3) break;
@@ -2394,25 +2409,25 @@
           distractors.push(fb);
         }
       }
- 
+
       const combined = pickRandomItems([correct, ...distractors.slice(0, 3)], 4);
       const options = combined.map((text, index) => ({
         letter: ['A', 'B', 'C', 'D'][index],
         text,
         isCorrect: text === correct
       }));
- 
+
       exerciseSessionChoicesCache[item.id] = options;
       return options;
     }
- 
+
     async function ensureExerciseQuizSet(user, forceNewSet = false) {
       if (!user) return user;
       const localState = readLocalExerciseQuizState(user);
- 
+
       const subj = normalizeSubject(activeExerciseSubject) || normalizeSubject(user.dailySubject);
       if (!subj) return user;
- 
+
       if (!forceNewSet && localState && Array.isArray(localState.dailyItems) && localState.dailyItems.length > 0) {
         const localSubj = normalizeSubject(localState.subject);
         if (localSubj === subj) {
@@ -2434,39 +2449,39 @@
           return user;
         }
       }
- 
+
       activeExerciseSubject = subj;
       user.dailySubject = subj;
- 
+
       const hasValidExistingItems =
         !forceNewSet &&
         normalizeSubject(user.dailySubject) === subj &&
         Array.isArray(user.dailyItems) &&
         user.dailyItems.length > 0;
- 
+
       if (!hasValidExistingItems) {
         const bankPool = Array.isArray(EXERCISE_QUESTION_BANK[subj]) && EXERCISE_QUESTION_BANK[subj].length > 0
           ? EXERCISE_QUESTION_BANK[subj]
           : (Array.isArray(user.workedItems) ? user.workedItems : starterWorkedItems()).filter(i => normalizeSubject(i.subject) === subj);
- 
+
         Object.keys(exerciseSessionChoicesCache).forEach(k => delete exerciseSessionChoicesCache[k]);
-        const balanced = buildBalancedRandomQuiz(bankPool, 50);
+        const balanced = buildBalancedRandomQuiz(bankPool, 50, user);
         const picked = balanced.items;
         user.dailyQuizMix = { solving: balanced.solvingCount, theory: balanced.theoryCount, short: balanced.short };
         user.dailyDate = getLocalDateKey();
         user.dailySubject = subj;
-        user.dailyItems = picked;
-        user.dailyQuestionIds = picked.map(i => i.id);
+        user.dailyItems = picked.map(i => ({...i, originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
+        user.dailyQuestionIds = user.dailyItems.map(i => i.id);
         user.dailyReviewedIds = [];
         await persistUserProfile(user);
       } else {
         saveLocalExerciseQuizState(user);
       }
- 
+
       syncSubjectButtonsUI(subj);
       return user;
     }
- 
+
     async function reshuffleExerciseQuestions() {
       const activeUser = getActiveUser();
       if (!activeUser) return;
@@ -2477,11 +2492,11 @@
       renderExerciseQuestions(updated);
       showToast(`Shuffled new 50-item random ${subj} set!`);
     }
- 
+
     async function selectExerciseChoice(itemId, idx, chosenLetter) {
       const activeUser = getActiveUser();
       if (!activeUser) return;
- 
+
       const committedSubj = normalizeSubject(activeUser.dailySubject || activeExerciseSubject);
       if (!exerciseDeckOpened || !committedSubj) {
         showToast('Please choose ESAS, Mathematics, or EE Prof first!');
@@ -2490,31 +2505,31 @@
       }
       activeExerciseSubject = committedSubj;
       activeUser.dailySubject = committedSubj;
- 
+
       if (
         (activeUser.dailyReviewedIds || []).includes(itemId) ||
         Boolean(activeUser.dailyAnswers?.[itemId])
       ) {
         return;
       }
- 
+
       const choicesContainer = document.getElementById(`exercise-choices-${idx}`);
       const feedbackEl = document.getElementById(`exercise-feedback-${idx}`);
       if (!choicesContainer) return;
- 
+
       const buttons = choicesContainer.querySelectorAll('button');
       let pickedCorrect = false;
       let chosenText = '';
- 
+
       buttons.forEach(btn => {
         const letter = btn.dataset.letter;
         const isCorrect = btn.dataset.correct === 'true';
         btn.disabled = true;
- 
+
         if (letter === chosenLetter) {
           chosenText = btn.dataset.text || '';
         }
- 
+
         if (isCorrect) {
           btn.className = 'w-full text-left px-3 py-2.5 rounded-xl border border-emerald-400 bg-emerald-500/20 text-emerald-200 text-xs font-semibold flex items-center justify-between gap-2';
           btn.querySelector('.choice-badge').className = 'choice-badge w-6 h-6 rounded-lg bg-emerald-400 text-slate-950 font-mono-code font-bold text-xs flex items-center justify-center shrink-0';
@@ -2528,13 +2543,13 @@
           btn.className = 'w-full text-left px-3 py-2.5 rounded-xl border border-[#1E3A5F]/60 bg-[#0A192F]/50 text-slate-400 text-xs flex items-center justify-between gap-2 opacity-70';
         }
       });
- 
+
       const candidateItems = [
         ...(Array.isArray(activeUser?.dailyItems) ? activeUser.dailyItems : []),
         ...(Array.isArray(activeUser?.workedItems) ? activeUser.workedItems : [])
       ];
       const item = candidateItems.find(i => i.id === itemId);
- 
+
       if (feedbackEl) {
         feedbackEl.classList.remove('hidden');
         if (pickedCorrect) {
@@ -2545,7 +2560,7 @@
           feedbackEl.textContent = 'Not quite — review the unlocked formula and step-by-step solution below.';
         }
       }
- 
+
       const box = document.getElementById(`exercise-detail-${idx}`);
       const toggleBtn = document.getElementById(`exercise-toggle-btn-${idx}`);
       if (toggleBtn) {
@@ -2558,10 +2573,10 @@
         box.classList.remove('hidden');
         typesetMath(box);
       }
- 
+
       const subj = ['EE', 'ESAS', 'MATH'].includes(item?.subject) ? item.subject : committedSubj;
       const isTheory = item?.itemType === 'THEORY' || (!isApplicableField(item?.formula) && !isApplicableField(item?.calculator));
- 
+
       activeUser.dailyAnswers = activeUser.dailyAnswers || {};
       activeUser.dailyAnswers[itemId] = {
         chosenText,
@@ -2571,7 +2586,7 @@
         topic: item?.topic || `[${subj === 'EE' ? 'EE Prof' : subj} • General Review]`
       };
       saveLocalExerciseQuizState(activeUser);
- 
+
       const alreadyReviewed = (activeUser?.dailyReviewedIds || []).includes(itemId);
       if (activeUser && !alreadyReviewed) {
         activeUser.subjectStats = activeUser.subjectStats || {
@@ -2585,10 +2600,10 @@
         }
         syncRatingDisplay(activeUser);
       }
- 
+
       await markExerciseQuestionReviewed(itemId);
     }
- 
+
     async function toggleExerciseAnswer(itemId, idx) {
       const activeUser = getActiveUser();
       const committedSubj = normalizeSubject(activeUser?.dailySubject || activeExerciseSubject);
@@ -2597,7 +2612,7 @@
         if (activeUser) syncExerciseGateVisibility(activeUser);
         return;
       }
- 
+
       const hasAnswered =
         (activeUser?.dailyReviewedIds || []).includes(itemId) ||
         Boolean(activeUser?.dailyAnswers?.[itemId]);
@@ -2605,20 +2620,20 @@
         showToast('Pick an answer first (A, B, C, or D) to unlock the solution!');
         return;
       }
- 
+
       const box = document.getElementById(`exercise-detail-${idx}`);
       const btn = document.getElementById(`exercise-toggle-btn-${idx}`);
       if (!box || !btn) return;
- 
+
       const isHidden = box.classList.contains('hidden');
       box.classList.toggle('hidden', !isHidden);
       btn.textContent = isHidden ? 'Hide Answer & Breakdown ▲' : 'Reveal Right Answer & Breakdown ▼';
- 
+
       if (isHidden) {
         typesetMath(box);
       }
     }
- 
+
     async function markExerciseQuestionReviewed(itemId) {
       const activeUser = getActiveUser();
       if (!activeUser) return;
@@ -2626,11 +2641,11 @@
       stored.subjectStats = activeUser.subjectStats || stored.subjectStats;
       stored.dailyAnswers = { ...(stored.dailyAnswers || {}), ...(activeUser.dailyAnswers || {}) };
       syncRatingDisplay(stored);
- 
+
       const validIds = Array.isArray(stored.dailyItems) && stored.dailyItems.length
         ? stored.dailyItems.map(i => i.id)
         : (stored.dailyQuestionIds || []);
- 
+
       const reviewed = new Set(stored.dailyReviewedIds || []);
       let newlyReviewed = false;
       if (!reviewed.has(itemId)) {
@@ -2638,7 +2653,7 @@
         stored.dailyReviewedIds = Array.from(reviewed);
         stored.lastActiveDate = getLocalDateKey();
         newlyReviewed = true;
- 
+
         const targetCount = validIds.length;
         if (targetCount > 0 && reviewed.size >= targetCount) {
           if (stored.lastStreakAwardDate !== getLocalDateKey()) {
@@ -2651,47 +2666,47 @@
           }
         }
       }
- 
+
       if (newlyReviewed || stored.subjectStats) {
         await persistUserProfile(stored);
         renderExerciseQuestions(currentUserProfile || stored);
       }
     }
- 
+
     function updateExerciseProgressUI(user) {
       const dailyItems = Array.isArray(user.dailyItems) ? user.dailyItems : [];
       const validIds = dailyItems.length ? dailyItems.map(i => i.id) : (user.dailyQuestionIds || []);
       const total = validIds.length || 50;
       const done = (user.dailyReviewedIds || []).filter(id => validIds.includes(id)).length;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
- 
+
       const countEl = document.getElementById('exercise-reviewed-count');
       const barEl = document.getElementById('exercise-progress-bar');
       const homeEl = document.getElementById('home-exercise-progress');
- 
+
       if (countEl) countEl.textContent = `${done} / ${total} Answered`;
       if (barEl) barEl.style.width = `${pct}%`;
       if (homeEl) homeEl.textContent = `${done} / ${total}`;
     }
- 
+
     function renderExerciseQuestions(user) {
       const subj = normalizeSubject(user.dailySubject || activeExerciseSubject);
       syncSubjectButtonsUI(subj);
       syncExerciseGateVisibility(user);
- 
+
       let dailyItems = Array.isArray(user.dailyItems) ? user.dailyItems : [];
       if (!dailyItems.length && Array.isArray(user.workedItems)) {
         const poolMap = new Map(user.workedItems.map(item => [item.id, item]));
         dailyItems = (user.dailyQuestionIds || []).map(id => poolMap.get(id)).filter(Boolean);
       }
- 
+
       const labelEl = document.getElementById('exercise-level-label');
       if (labelEl) labelEl.textContent = `RANDOM EXERCISE QUIZ • ${subj || 'EE'} • ${dailyItems.length || 50} ITEMS`;
       updateExerciseProgressUI(user);
- 
+
       const list = document.getElementById('exercise-questions-list');
       list.innerHTML = '';
- 
+
       if (!dailyItems.length) {
         list.innerHTML = `
           <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-6 text-center space-y-2.5">
@@ -2705,21 +2720,21 @@
         `;
         return;
       }
- 
+
       if (dailyItems.length < 50) {
         const shortage = 50 - dailyItems.length;
         list.insertAdjacentHTML('beforeend', `<div class="rounded-xl border border-amber-400/35 bg-amber-400/10 px-3 py-2 text-[11px] text-amber-200">This subject currently has ${dailyItems.length} unique questions available. Add ${shortage} more questions to its question bank to complete a full 50-item set. Questions are not duplicated.</div>`);
       }
- 
+
       const mix = user.dailyQuizMix;
       if (dailyItems.length === 50 && mix && (mix.solving !== 35 || mix.theory !== 15)) {
         list.insertAdjacentHTML('afterbegin', `<div class="rounded-xl border border-amber-400/35 bg-amber-400/10 px-3 py-2 text-[11px] text-amber-200">Current bank mix: ${mix.solving} solving + ${mix.theory} theoretical. The quiz uses the available unique questions; add more tagged questions of the missing type to reach the requested 35 + 15 split.</div>`);
       }
- 
+
       const reviewedSet = new Set(user.dailyReviewedIds || []);
       const savedAnswers = user.dailyAnswers || {};
       const distractorPool = [...dailyItems, ...(user.workedItems || [])];
- 
+
       dailyItems.forEach((item, idx) => {
         const badgeColor = item.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
                            item.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
@@ -2728,14 +2743,14 @@
         const isConceptual = item.itemType === 'THEORY' || (!isApplicableField(item.formula) && !isApplicableField(item.calculator));
         const options = buildChoicesForItem(item, distractorPool);
         const savedPick = savedAnswers[item.id];
- 
+
         const choicesHtml = options.map((opt, optIdx) => {
           if (isDone) {
             const isPickedThis = savedPick && savedPick.chosenText === opt.text;
             let btnClass = 'w-full text-left px-3 py-2.5 rounded-xl border border-[#1E3A5F]/60 bg-[#0A192F]/50 text-slate-400 text-xs flex items-center justify-between gap-2 opacity-75 cursor-not-allowed';
             let badgeClass = 'choice-badge w-6 h-6 rounded-lg bg-[#112240] border border-[#1E3A5F] text-slate-400 font-mono-code font-bold text-xs flex items-center justify-center shrink-0';
             let statusLabel = '';
- 
+
             if (opt.isCorrect) {
               btnClass = 'w-full text-left px-3 py-2.5 rounded-xl border border-emerald-400/70 bg-emerald-500/15 text-emerald-200 text-xs font-semibold flex items-center justify-between gap-2 cursor-not-allowed';
               badgeClass = 'choice-badge w-6 h-6 rounded-lg bg-emerald-400 text-slate-950 font-mono-code font-bold text-xs flex items-center justify-center shrink-0';
@@ -2745,7 +2760,7 @@
               badgeClass = 'choice-badge w-6 h-6 rounded-lg bg-rose-500 text-white font-mono-code font-bold text-xs flex items-center justify-center shrink-0';
               statusLabel = '✕ Your pick';
             }
- 
+
             return `
               <button type="button" disabled data-letter="${escapeHtml(opt.letter)}" data-correct="${opt.isCorrect}" data-text="${escapeHtml(opt.text)}"
                 class="${btnClass}">
@@ -2757,7 +2772,7 @@
               </button>
             `;
           }
- 
+
           return `
             <button type="button" data-letter="${escapeHtml(opt.letter)}" data-correct="${opt.isCorrect}" data-text="${escapeHtml(opt.text)}"
               onclick="selectExerciseChoice('${escapeHtml(item.id)}', ${idx}, '${escapeHtml(opt.letter)}')"
@@ -2770,15 +2785,15 @@
             </button>
           `;
         }).join('');
- 
+
         const toggleBtnClass = isDone
           ? 'w-full py-2 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-amber-300 font-bold text-xs transition cursor-pointer'
           : 'w-full py-2 rounded-xl bg-[#0A192F]/60 border border-[#1E3A5F]/60 text-slate-500 font-bold text-xs transition cursor-not-allowed';
- 
+
         const toggleBtnLabel = isDone
           ? 'Hide Answer & Breakdown ▲'
           : '🔒 Pick an answer first to view solution';
- 
+
         const card = document.createElement('div');
         card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3';
         card.innerHTML = `
@@ -2793,44 +2808,44 @@
               ${isDone ? '✓ Answered' : 'Pick A–D'}
             </span>
           </div>
- 
+
           <p class="text-xs text-white font-semibold leading-relaxed">${formatQuestionInline(item.question)}</p>
- 
+
           <div id="exercise-choices-${idx}" class="space-y-2">
             ${choicesHtml}
           </div>
- 
+
           <div id="exercise-feedback-${idx}" class="hidden"></div>
- 
+
           <button type="button" id="exercise-toggle-btn-${idx}" ${isDone ? '' : 'disabled'}
             onclick="toggleExerciseAnswer('${escapeHtml(item.id)}', ${idx})"
             class="${toggleBtnClass}">
             ${toggleBtnLabel}
           </button>
- 
+
           <div id="exercise-detail-${idx}" class="${isDone ? '' : 'hidden'} space-y-2.5 pt-2 border-t border-[#1E3A5F]">
             <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 text-xs font-mono-code font-bold text-emerald-300">
               Right Answer: ${escapeHtml(item.answer)}
             </div>
- 
+
             ${isApplicableField(item.formula) ? `
             <div class="space-y-1">
               <div class="text-[10px] font-bold uppercase text-amber-400">Formula</div>
               <div class="math-sheet-box text-xs">${formatSolutionText(item.formula)}</div>
             </div>` : ''}
- 
+
             ${isApplicableField(item.shortcut) ? `
             <div class="space-y-1">
               <div class="text-[10px] font-bold uppercase text-emerald-400">⚡ Shortcut Formula</div>
               <div class="math-sheet-box text-xs">${formatSolutionText(item.shortcut)}</div>
             </div>` : ''}
- 
+
             ${isApplicableField(item.keypoints) ? `
             <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
               <div class="text-[10px] font-bold uppercase text-sky-400">Keypoint</div>
               <div class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.keypoints)}</div>
             </div>` : ''}
- 
+
             <div class="space-y-1">
               <div class="text-[10px] font-bold uppercase text-emerald-400">Solution</div>
               <div class="math-sheet-box text-xs">
@@ -2841,7 +2856,7 @@
                 )}
               </div>
             </div>
- 
+
             ${isApplicableField(item.calculator) ? `
             <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 space-y-1">
               <div class="text-[10px] font-bold uppercase text-purple-300">Calculator Input</div>
@@ -2851,10 +2866,10 @@
         `;
         list.appendChild(card);
       });
- 
+
       typesetMath(list);
     }
- 
+
     function formatFormulaForVault(rawFormula = '') {
       const trimmed = String(rawFormula || '').trim();
       if (!trimmed) return '';
@@ -2866,7 +2881,7 @@
       }
       return `$$${trimmed}$$`;
     }
- 
+
     function extractFormulaFromDraft(draft) {
       if (isApplicableField(draft.formula)) {
         return formatFormulaForVault(draft.formula);
@@ -2885,7 +2900,7 @@
       }
       return '';
     }
- 
+
     function buildFormulaTitleFromDraft(draft) {
       const cleanQ = String(draft.question || '')
         .replace(/^\s*(?:q\s*\d+|question\s*\d+|\d+)\s*[:.)-]\s*/i, '')
@@ -2895,7 +2910,7 @@
       const shortTitle = cleanQ.length > 68 ? `${cleanQ.slice(0, 65).trim()}...` : cleanQ;
       return `Uploaded: ${shortTitle}`;
     }
- 
+
     function normalizeFormulaKey(formula = '') {
       return formatFormulaForVault(formula)
         .replace(/\$\$|\\\[|\\\]|\\\(|\\\)/g, '')
@@ -2903,55 +2918,55 @@
         .replace(/[{}\s]/g, '')
         .toLowerCase();
     }
- 
+
     function extractFormulaSubKeys(formula = '') {
       const base = formatFormulaForVault(formula)
         .replace(/\$\$|\\\[|\\\]|\\\(|\\\)/g, '')
         .replace(/\\(?:text|mathrm|mathbf|mathit|left|right|quad|qquad|,|;|:|!)\b/g, '');
- 
+
       const parts = base
         .split(/,|;|\n/)
         .map(part => part.replace(/[{}\s]/g, '').toLowerCase())
         .filter(part => part.includes('=') && part.length >= 4);
- 
+
       const fullKey = normalizeFormulaKey(formula);
       if (fullKey) parts.push(fullKey);
       return Array.from(new Set(parts));
     }
- 
+
     function isDuplicateFormula(candidateFormula, existingFormulaKeys) {
       const candidateKeys = extractFormulaSubKeys(candidateFormula);
       if (!candidateKeys.length) return true;
       return candidateKeys.some(k => existingFormulaKeys.has(k));
     }
- 
+
     function addScannedFormulasToUserList(user, newDrafts) {
       if (!user || !Array.isArray(newDrafts) || !newDrafts.length) return { added: 0, skippedDuplicate: 0 };
- 
+
       const existingCustom = Array.isArray(user.customVaultItems) ? user.customVaultItems : [];
       const existingWorked = Array.isArray(user.workedItems) ? user.workedItems : [];
- 
+
       const existingFormulaKeys = new Set();
       [...vaultData, ...existingCustom, ...existingWorked].forEach(item => {
         if (isApplicableField(item.formula)) {
           extractFormulaSubKeys(item.formula).forEach(k => existingFormulaKeys.add(k));
         }
       });
- 
+
       const addedItems = [];
       let skippedDuplicate = 0;
- 
+
       newDrafts.forEach((draft, idx) => {
         const extractedFormula = extractFormulaFromDraft(draft);
         if (!extractedFormula) return;
- 
+
         if (isDuplicateFormula(extractedFormula, existingFormulaKeys)) {
           skippedDuplicate++;
           return;
         }
- 
+
         extractFormulaSubKeys(extractedFormula).forEach(k => existingFormulaKeys.add(k));
- 
+
         const subjectCat = ['EE', 'ESAS', 'MATH'].includes(draft.subject) ? draft.subject : 'EE';
         const keypointLine = normalizeInlineMathText(
           String(draft.keypoints || '').split(/\r?\n/)[0].trim()
@@ -2959,7 +2974,7 @@
         const calcText = isApplicableField(draft.calculator)
           ? String(draft.calculator).replace(/\r?\n/g, ' • ')
           : `Answer: ${draft.answer || 'See solution'}`;
- 
+
         addedItems.push({
           id: `vf_${Date.now()}_${idx}`,
           cat: 'MY',
@@ -2975,26 +2990,26 @@
             : `Saved from ${subjectCat} problem upload.`
         });
       });
- 
+
       if (addedItems.length > 0) {
         user.customVaultItems = [...addedItems, ...existingCustom];
       }
- 
+
       return { added: addedItems.length, skippedDuplicate };
     }
- 
+
     async function autoSaveDraftsToWorkedGuides(drafts) {
       if (!Array.isArray(drafts) || !drafts.length) return 0;
       const activeUser = getActiveUser();
       if (!activeUser) return 0;
- 
+
       const storedUser = await touchActiveDay(activeUser);
       const existingItems = storedUser.workedItems || [];
- 
+
       const existingNormalizedSet = new Set(
         existingItems.map(item => normalizeQuestionText(item.question)).filter(Boolean)
       );
- 
+
       const newUniqueItems = [];
       drafts.forEach(draft => {
         if (currentBatchSavedIds.has(draft.id)) return;
@@ -3005,7 +3020,7 @@
           newUniqueItems.push({ ...draft, unverified: false });
         }
       });
- 
+
       if (newUniqueItems.length > 0) {
         const formulaResult = addScannedFormulasToUserList(storedUser, newUniqueItems);
         storedUser.workedItems = [...newUniqueItems, ...existingItems];
@@ -3014,22 +3029,22 @@
         renderWorkedSolutions(latest);
         renderExerciseQuestions(latest);
         filterVault();
- 
+
         if (formulaResult.added > 0) {
           showToast(`Saved ${newUniqueItems.length} guide(s) + ${formulaResult.added} in My formulas`);
         }
       }
- 
+
       return newUniqueItems.length;
     }
- 
+
     function openEditWorkedGuide(guideId) {
       const user = getActiveUser();
       if (!user || !Array.isArray(user.workedItems)) return;
- 
+
       const item = user.workedItems.find(i => i.id === guideId);
       if (!item) return;
- 
+
       document.getElementById('edit-guide-id').value = item.id;
       document.getElementById('edit-guide-subject').value = ['EE', 'ESAS', 'MATH'].includes(item.subject) ? item.subject : 'EE';
       document.getElementById('edit-guide-answer').value = item.answer || '';
@@ -3038,22 +3053,22 @@
       document.getElementById('edit-guide-formula').value = item.formula || '';
       document.getElementById('edit-guide-calculator').value = item.calculator || '';
       document.getElementById('edit-guide-steps').value = item.steps || '';
- 
+
       document.getElementById('edit-guide-modal').classList.remove('hidden');
     }
- 
+
     function closeEditGuideModal() {
       const modal = document.getElementById('edit-guide-modal');
       if (modal) modal.classList.add('hidden');
       const form = document.getElementById('edit-guide-form');
       if (form) form.reset();
     }
- 
+
     async function handleSaveEditedGuide(event) {
       if (event) event.preventDefault();
       const user = getActiveUser();
       if (!user || !Array.isArray(user.workedItems)) return;
- 
+
       const id = document.getElementById('edit-guide-id').value;
       const subject = document.getElementById('edit-guide-subject').value;
       const answer = document.getElementById('edit-guide-answer').value.trim();
@@ -3062,12 +3077,12 @@
       const formula = document.getElementById('edit-guide-formula').value.trim();
       const calculator = document.getElementById('edit-guide-calculator').value.trim();
       const steps = document.getElementById('edit-guide-steps').value.trim();
- 
+
       if (!question || !answer || !steps) {
         showToast('Question, Answer, and Steps are required');
         return;
       }
- 
+
       let found = false;
       user.workedItems = user.workedItems.map(item => {
         if (item.id !== id) return item;
@@ -3084,33 +3099,33 @@
           unverified: false
         };
       });
- 
+
       if (!found) {
         closeEditGuideModal();
         return;
       }
- 
+
       delete exerciseSessionChoicesCache[id];
- 
+
       closeEditGuideModal();
       renderWorkedSolutions(user);
       renderExerciseQuestions(user);
       await persistUserProfile(user);
       showToast('Worked Guide updated!');
     }
- 
+
     function isApplicableField(val) {
       const cleaned = String(val || '').trim();
       return cleaned.length > 0 && !/^(n\/a|none|not applicable|no formula|no calculation)\.?$/i.test(cleaned);
     }
- 
+
     function cleanTheoryTextNode(text = "") {
       return String(text)
         .replace(/\r?\n+\s*([).])/g, "$1")
         .replace(/\(\s*([A-Za-z0-9_]+)\s*\)/g, "($1)")
         .replace(/(\d)\s*[×x]\s*(\d)/g, "$1 × $2");
     }
- 
+
     function cleanTheoryFormatting(rootElement) {
       if (!rootElement) return;
       const walker = document.createTreeWalker(rootElement, NodeFilter.SHOW_TEXT, {
@@ -3125,7 +3140,7 @@
             : NodeFilter.FILTER_SKIP;
         }
       });
- 
+
       const nodes = [];
       let current;
       while ((current = walker.nextNode())) {
@@ -3135,19 +3150,19 @@
         textNode.nodeValue = cleanTheoryTextNode(textNode.nodeValue);
       }
     }
- 
+
     function typesetMath(element) {
       cleanTheoryFormatting(element);
       if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
         window.MathJax.typesetPromise(element ? [element] : undefined).catch(() => {});
       }
     }
- 
+
     function openScannerDirectly() {
       switchTab('guide');
       setGuideSubView('scan');
     }
- 
+
     const prcExamMeta = {
       '2027-04-26T08:00:00+08:00': {
         label: 'PRC APRIL 26–27, 2027 REE EXAM',
@@ -3158,7 +3173,7 @@
         filing: 'LERIS Filing: Jun 4 – Aug 4, 2027 • Day 1 Starts 8:00 AM PHT'
       }
     };
- 
+
     function updateTargetExam() {
       const sel = document.getElementById('exam-schedule-select');
       const meta = prcExamMeta[sel.value];
@@ -3168,31 +3183,31 @@
       }
       refreshPrcCountdown();
     }
- 
+
     function refreshPrcCountdown() {
       const sel = document.getElementById('exam-schedule-select');
       if (!sel) return;
       const targetMs = new Date(sel.value).getTime();
       const diffMs = Math.max(0, targetMs - Date.now());
       const totalSecs = Math.floor(diffMs / 1000);
- 
+
       const d = Math.floor(totalSecs / 86400);
       const h = Math.floor((totalSecs % 86400) / 3600);
       const m = Math.floor((totalSecs % 3600) / 60);
       const s = totalSecs % 60;
- 
+
       document.getElementById('cd-days').textContent = String(d);
       document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
       document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
       document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
     }
     setInterval(refreshPrcCountdown, 1000);
- 
+
     function fileToBase64(file, maxWidth = 1500, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const img = new Image();
         const objectUrl = URL.createObjectURL(file);
- 
+
         img.onload = () => {
           URL.revokeObjectURL(objectUrl);
           let { width, height } = img;
@@ -3200,37 +3215,37 @@
             height = Math.round((height * maxWidth) / width);
             width = maxWidth;
           }
- 
+
           const canvas = document.createElement('canvas');
           canvas.width = width;
           canvas.height = height;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
- 
+
           const dataUrl = canvas.toDataURL('image/jpeg', quality);
           resolve({
             base64: dataUrl.split(',')[1],
             mimeType: 'image/jpeg'
           });
         };
- 
+
         img.onerror = () => {
           URL.revokeObjectURL(objectUrl);
           reject(new Error('Could not load selected image.'));
         };
- 
+
         img.src = objectUrl;
       });
     }
- 
+
     // Retry only temporary failures. Do not retry invalid requests or auth/quota errors endlessly.
     const SOLVE_MAX_RETRIES = 3;
     const SOLVE_RETRYABLE_STATUS = new Set([408, 425, 500, 502, 503, 504]);
- 
+
     function waitFor(ms) {
       return new Promise(resolve => setTimeout(resolve, ms));
     }
- 
+
     function getRetryDelay(response, attempt) {
       const retryAfter = response?.headers?.get('Retry-After');
       if (retryAfter) {
@@ -3243,7 +3258,7 @@
       const base = Math.min(8000, 1000 * (2 ** attempt));
       return base + Math.floor(Math.random() * 500);
     }
- 
+
     async function callSolveApi(payload) {
       const headers = { 'Content-Type': 'application/json' };
       if (supabaseClient?.auth) {
@@ -3252,7 +3267,7 @@
           headers.Authorization = `Bearer ${session.access_token}`;
         }
       }
- 
+
       let lastError;
       for (let attempt = 0; attempt <= SOLVE_MAX_RETRIES; attempt++) {
         let response = null;
@@ -3262,7 +3277,7 @@
             headers,
             body: JSON.stringify(payload)
           });
- 
+
           const responseText = await response.text();
           let data = {};
           try {
@@ -3270,13 +3285,13 @@
           } catch {
             data = { error: responseText || `Server returned HTTP ${response.status}` };
           }
- 
+
           if (response.ok) return data;
- 
+
           const message = data.error || data.message || `HTTP ${response.status}`;
           const retryable = SOLVE_RETRYABLE_STATUS.has(response.status) ||
             (response.status === 429 && /temporar|rate|too many|overload|capacity/i.test(message));
- 
+
           if (!retryable || attempt === SOLVE_MAX_RETRIES) {
             throw new Error(message);
           }
@@ -3290,24 +3305,24 @@
           lastError = error;
           if (attempt === SOLVE_MAX_RETRIES) break;
         }
- 
+
         const delay = getRetryDelay(response, attempt);
         if (typeof showToast === 'function') {
           showToast(`Temporary server issue. Retrying in ${Math.ceil(delay / 1000)}s (${attempt + 1}/${SOLVE_MAX_RETRIES})...`);
         }
         await waitFor(delay);
       }
- 
+
       throw new Error(
         `${lastError?.message || 'Gemini is temporarily unavailable'}. ` +
         'Please try again in a little while. Your uploaded photos have not been cleared.'
       );
     }
- 
+
     function orderSelectedFiles(fileList) {
       const arr = Array.from(fileList || []);
       if (arr.length <= 1) return arr;
- 
+
       // Sort naturally by filename if they share a numbered sequence (e.g., IMG_001, IMG_002 or 1.jpg, 2.jpg);
       // otherwise preserve the exact order picked by the user (index 0 = first photo).
       const hasNumericNames = arr.every(f => /\d+/.test(f.name));
@@ -3322,17 +3337,17 @@
       }
       return arr;
     }
- 
+
     let scanBatchInProgress = false;
- 
+
     async function handleImageScanAndSolve(event) {
-      if (scanBatchInProgress) {
+      if (scanBatchInProgress || textSolveInProgress) {
         showToast('A scan is already processing. Please wait for it to finish.');
         return;
       }
       const rawFiles = orderSelectedFiles(event.target.files);
       if (!rawFiles.length) return;
- 
+
       // Hard limit: reject the whole selection if more than 3 photos are chosen.
       // This prevents accidentally sending oversized batches to Gemini.
       if (rawFiles.length > MAX_SCAN_IMAGES) {
@@ -3340,22 +3355,22 @@
         event.target.value = '';
         return;
       }
- 
+
       scanBatchInProgress = true;
       const files = rawFiles;
- 
+
       const previewImg = document.getElementById('ocr-preview-img');
       const multiThumbs = document.getElementById('ocr-multi-thumbs');
       const placeholderNote = document.getElementById('ocr-placeholder-note');
       const statusText = document.getElementById('ocr-status-text');
       const pctText = document.getElementById('ocr-pct-text');
       const bar = document.getElementById('ocr-progress-bar');
- 
+
       // Always preview Photo 1 first
       previewImg.src = URL.createObjectURL(files[0]);
       previewImg.classList.remove('hidden');
       placeholderNote.classList.add('hidden');
- 
+
       if (multiThumbs) {
         if (files.length > 1) {
           multiThumbs.classList.remove('hidden');
@@ -3375,61 +3390,42 @@
           multiThumbs.innerHTML = '';
         }
       }
- 
+
       const seenHashes = getScannedImageHashes();
       const allProblems = [];
       let anyRepeatedPhoto = false;
- 
+
       try {
-        // Strictly iterate from index 0 (first photo) to files.length - 1 (last photo)
-        for (let i = 0; i < files.length; i++) {
-          const file = files[i];
-          const photoNum = i + 1;
-          const basePct = Math.round((i / files.length) * 90);
- 
-          // Highlight currently solving thumbnail
-          if (files.length > 1) {
-            previewImg.src = URL.createObjectURL(file);
-            files.forEach((_, tIdx) => {
-              const thumb = document.getElementById(`scan-thumb-${tIdx}`);
-              if (thumb) {
-                thumb.className = tIdx === i
-                  ? 'relative rounded-lg overflow-hidden border border-amber-400 ring-2 ring-amber-400/60 bg-[#112240] transition'
-                  : 'relative rounded-lg overflow-hidden border border-[#1E3A5F] bg-[#112240] transition opacity-80';
-              }
-            });
+        // Two concurrent requests maximum; keep results in upload order before numeric sorting.
+        const batchHashes = new Set();
+        const results = new Array(files.length);
+        const failures = [];
+        let cursor = 0, completed = 0;
+        async function worker() {
+          while (cursor < files.length) {
+            const i = cursor++, file = files[i];
+            try {
+              const hash = await computeFileSha256(file);
+              if (batchHashes.has(hash)) { anyRepeatedPhoto = true; continue; }
+              batchHashes.add(hash);
+              const {base64: imageBase64, mimeType} = await fileToBase64(file);
+              const data = await callSolveApi({imageBase64, mimeType, verifyAccuracy: true});
+              results[i] = (Array.isArray(data.problems) && data.problems.length ? data.problems : [data]).map(p => ({...p, photoIndex:i+1, photoTotal:files.length}));
+            } catch (error) { failures.push({photo:i+1, error}); }
+            finally {
+              completed++;
+              statusText.textContent = `Processed ${completed}/${files.length} photos • ${failures.length} failed`;
+              pctText.textContent = `${Math.round(completed/files.length*90)}%`;
+              bar.style.width = pctText.textContent;
+            }
           }
- 
-          statusText.textContent = `Solving Photo ${photoNum} of ${files.length} first: Checking & compressing...`;
-          pctText.textContent = `${Math.max(10, basePct + 10)}%`;
-          bar.style.width = `${Math.max(10, basePct + 10)}%`;
- 
-          const imageHash = await computeFileSha256(file);
-          if (seenHashes.has(imageHash)) {
-            anyRepeatedPhoto = true;
-            statusText.textContent = `Photo ${photoNum} is a duplicate — skipping another API request...`;
-            continue;
-          }
- 
-          const { base64: imageBase64, mimeType } = await fileToBase64(file);
-          statusText.textContent = `Solving Photo ${photoNum} of ${files.length} (in order 1 → ${files.length})...`;
-          pctText.textContent = `${Math.max(25, basePct + 35)}%`;
-          bar.style.width = `${Math.max(25, basePct + 35)}%`;
- 
-          const data = await callSolveApi({ imageBase64, mimeType, verifyAccuracy: true });
-          const problems = (Array.isArray(data.problems) && data.problems.length ? data.problems : [data]).map(p => ({
-            ...p,
-            photoIndex: photoNum,
-            photoTotal: files.length
-          }));
-          allProblems.push(...problems);
-          recordScannedImageHash(imageHash);
-          seenHashes.add(imageHash);
         }
- 
+        await Promise.all(Array.from({length:Math.min(2,files.length)},()=>worker()));
+        allProblems.push(...results.filter(Boolean).flat());
+        if (!allProblems.length) throw failures[0]?.error || new Error('No questions recognized.');
         // Restore Photo 1 as the main preview after completing in order
         previewImg.src = URL.createObjectURL(files[0]);
- 
+
         // Keep recognized printed numbers; assign a number only when the question has none.
         const orderedPromptProblems = sortScannedProblemsByQuestionNumber(allProblems);
         const usedPromptNumbers = new Set(
@@ -3438,27 +3434,22 @@
         let nextPromptNumber = 1;
         document.getElementById('new-item-prompt').value = orderedPromptProblems
           .map(p => {
-            if (getScannedQuestionNumber(p) !== null) return p.question || '';
+            if (getScannedQuestionNumber(p) !== null) return getScannedQuestionNumber({question:p.question}) !== null ? (p.question || '') : `${getScannedQuestionNumber(p)}. ${p.question || ''}`;
             while (usedPromptNumbers.has(nextPromptNumber)) nextPromptNumber++;
             const numberedQuestion = `${nextPromptNumber}. ${p.question || ''}`;
             usedPromptNumbers.add(nextPromptNumber);
             nextPromptNumber++;
             return numberedQuestion;
           })
-          .join('\\n\\n');
- 
+          .join('\n\n');
+
         const savedCount = await renderAutoResultCards(orderedPromptProblems);
- 
-        if (savedCount > 0) {
-          statusText.textContent = `Solved in order (Photo 1 → ${files.length}) • Saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}!`;
-          showToast(`Solved Photo 1 first (${files.length} total) & saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}`);
-        } else {
-          statusText.textContent = anyRepeatedPhoto
-            ? 'Repeated photo(s) — solved in order (Photo 1 first). Click → arrow below to view.'
-            : 'Already in Worked Guides — solved in order (Photo 1 first). Click → arrow below to view.';
-          showToast('Solved Photo 1 first — click → arrow to reveal formula & answer.');
-        }
- 
+
+        statusText.textContent = failures.length
+          ? `Partial results • retry photo(s) ${failures.map(f=>f.photo).join(', ')}`
+          : `Solved ${allProblems.length} questions • ${savedCount} new saved`;
+        showToast(statusText.textContent);
+
         pctText.textContent = '100%';
         bar.style.width = '100%';
       } catch (err) {
@@ -3471,7 +3462,7 @@
                 const n = getScannedQuestionNumber(p);
                 return n !== null ? (p.question || '') : `${idx + 1}. ${p.question || ''}`;
               })
-              .join('\\n\\n');
+              .join('\n\n');
             const partialSaved = await renderAutoResultCards(orderedPartialProblems);
             statusText.textContent = `Partial result: ${allProblems.length} problem(s) processed; one or more photos failed.`;
             pctText.textContent = `${Math.round((allProblems.length / files.length) * 100)}%`;
@@ -3492,7 +3483,7 @@
         event.target.value = '';
       }
     }
- 
+
     function resetScanWorkspace() {
       lastSolvedDrafts = [];
       currentBatchSavedIds = new Set();
@@ -3511,11 +3502,11 @@
       document.getElementById('ocr-pct-text').textContent = '0%';
       document.getElementById('ocr-progress-bar').style.width = '0%';
     }
- 
+
     let textSolveInProgress = false;
- 
+
     async function solveCurrentText() {
-      if (textSolveInProgress) {
+      if (textSolveInProgress || scanBatchInProgress) {
         showToast('A solve request is already running. Please wait.');
         return;
       }
@@ -3530,7 +3521,7 @@
       showToast('Solving problem(s)...');
       try {
         const data = await callSolveApi({ textPrompt, verifyAccuracy: true });
- 
+
         const problems = Array.isArray(data.problems) && data.problems.length ? data.problems : [data];
         const savedCount = await renderAutoResultCards(problems);
         if (savedCount > 0) {
@@ -3545,33 +3536,33 @@
         if (btn) btn.disabled = false;
       }
     }
- 
+
     // Extract the printed question number so shuffled uploads are displayed in ascending order.
     function getScannedQuestionNumber(item) {
       const explicit = [
         item?.questionNumber, item?.question_number, item?.number,
         item?.problemNumber, item?.problem_number
       ].find(value => value !== undefined && value !== null && String(value).trim() !== '');
- 
+
       if (explicit !== undefined) {
         const n = Number(String(explicit).match(/\d+/)?.[0]);
         if (Number.isFinite(n)) return n;
       }
- 
+
       const question = String(item?.question || item?.prompt || '').trim();
       const patterns = [
         /^\s*(?:question|problem|item|no\.?|#)\s*[-.:#]?\s*(\d+)\b/i,
         /^\s*\(?(\d{1,3})\s*[).:\-]\s+/,
         /^\s*(\d{1,3})\s+(?=[A-Z(])/,
       ];
- 
+
       for (const pattern of patterns) {
         const match = question.match(pattern);
         if (match) return Number(match[1]);
       }
       return null;
     }
- 
+
     function sortScannedProblemsByQuestionNumber(problems) {
       return (Array.isArray(problems) ? problems : [])
         .map((problem, originalIndex) => ({
@@ -3590,7 +3581,7 @@
         })
         .map(entry => entry.problem);
     }
- 
+
     async function renderAutoResultCards(problems) {
       currentBatchSavedIds = new Set();
       // Uploads may arrive shuffled; always process/display recognized question numbers low to high.
@@ -3614,7 +3605,7 @@
         subject: ['EE', 'ESAS', 'MATH'].includes(item.subject) ? item.subject : 'EE',
         questionNumber: existingQuestionNumber,
         displayQuestionNumber,
-        question: item.question || document.getElementById('new-item-prompt').value.trim(),
+        question: existingQuestionNumber !== null && getScannedQuestionNumber({question:item.question}) === null ? `${existingQuestionNumber}. ${item.question || ''}` : (item.question || document.getElementById('new-item-prompt').value.trim()),
         keypoints: item.keypoints || '',
         formula: isApplicableField(item.formula) ? item.formula : '',
         shortcut: isApplicableField(item.shortcut) ? item.shortcut : '',
@@ -3627,32 +3618,32 @@
         unverified: false
       });
       });
- 
+
       const autoSavedCount = await autoSaveDraftsToWorkedGuides(lastSolvedDrafts);
- 
+
       const summary = document.getElementById('batch-solve-summary');
       const container = document.getElementById('auto-results-container');
- 
+
       summary.textContent = autoSavedCount > 0
         ? `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved • ${autoSavedCount} New Saved`
         : `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved`;
       container.innerHTML = '';
- 
+
       lastSolvedDrafts.forEach((draft, idx) => {
         const badgeColor = draft.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' :
                            draft.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15 border-sky-500/30' :
                            'text-amber-400 bg-amber-400/15 border-amber-400/30';
- 
+
         let sectionNum = 1;
         const sectionsHtml = [];
- 
+
         sectionsHtml.push(`
           <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 flex items-center justify-between gap-2 flex-wrap">
             <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Final Answer:</span>
             <span class="text-xs font-mono-code font-bold text-white">${escapeHtml(draft.answer)}</span>
           </div>
         `);
- 
+
         if (draft.formula) {
           sectionsHtml.push(`
             <div class="bg-[#0A192F] border border-amber-400/30 rounded-xl p-3 space-y-2">
@@ -3667,7 +3658,7 @@
             </div>
           `);
         }
- 
+
         if (isApplicableField(draft.keypoints)) {
           sectionsHtml.push(`
             <div class="bg-[#0A192F] border border-sky-400/30 rounded-xl p-3 space-y-2">
@@ -3676,7 +3667,7 @@
             </div>
           `);
         }
- 
+
         if (draft.calculator) {
           sectionsHtml.push(`
             <div class="bg-[#0A192F] border border-purple-400/30 rounded-xl p-3 space-y-1">
@@ -3685,7 +3676,7 @@
             </div>
           `);
         }
- 
+
         const stepLabel = (draft.formula || draft.calculator) ? 'Step-by-Step Solution' : 'Explanation & Reasoning';
         sectionsHtml.push(`
           <div class="bg-[#0A192F] border border-emerald-400/30 rounded-xl p-3 space-y-1.5">
@@ -3693,7 +3684,7 @@
             <div class="math-sheet-box text-xs">${formatSolutionText(draft.steps)}</div>
           </div>
         `);
- 
+
         const card = document.createElement('div');
         card.className = 'bg-[#081224] border border-[#1E3A5F] rounded-2xl p-3.5 space-y-3';
         card.innerHTML = `
@@ -3709,13 +3700,13 @@
               <span class="arrow-label">Show Formula &amp; Answer</span>
             </button>
           </div>
- 
+
           <p class="text-xs text-white font-semibold leading-relaxed">${formatQuestionInline(draft.question)}</p>
- 
+
           <div id="scan-reveal-panel-${idx}" class="hidden space-y-3 pt-2 border-t border-[#1E3A5F]">
             ${sectionsHtml.join('')}
           </div>
- 
+
           <button type="button" onclick="switchTab('guide'); setGuideSubView('solutions');"
             class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-heading font-extrabold text-xs uppercase transition">
             ${autoSavedCount > 0 ? 'Saved to Worked Guides • View All →' : 'View in Worked Guides →'}
@@ -3723,13 +3714,13 @@
         `;
         container.appendChild(card);
       });
- 
+
       const wrapper = document.getElementById('auto-result-wrapper');
       wrapper.classList.remove('hidden');
       typesetMath(wrapper);
       return autoSavedCount;
     }
- 
+
     const starterWorkedItems = () => [
       {
         id: 'w_ee_1',
@@ -3845,7 +3836,7 @@
         distractors: ['0', '-1', 'π / 2']
       }
     ];
- 
+
     function restoreLastLoginEmail() {
       const lastEmail = localStorage.getItem(STORAGE_LAST_EMAIL_KEY) || '';
       const emailInput = document.getElementById('login-email');
@@ -3853,18 +3844,18 @@
       if (emailInput) emailInput.value = lastEmail;
       if (passwordInput) passwordInput.value = '';
     }
- 
+
     function showAuthError(msg) {
       const box = document.getElementById('auth-error');
       if (!msg) { box.classList.add('hidden'); box.textContent = ''; }
       else { box.textContent = msg; box.classList.remove('hidden'); }
     }
- 
+
     function setRegStep(isPinSent) {
       document.getElementById('reg-details-step').classList.toggle('hidden', isPinSent);
       document.getElementById('reg-otp-step').classList.toggle('hidden', !isPinSent);
     }
- 
+
     function switchAuthMode(mode) {
       showAuthError('');
       setRegStep(false);
@@ -3873,13 +3864,13 @@
       document.getElementById('auth-tab-login').className = mode === 'login' ? 'py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition cursor-pointer' : 'py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer';
       document.getElementById('auth-tab-register').className = mode === 'register' ? 'py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition cursor-pointer' : 'py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer';
     }
- 
+
     function startOtpCooldown(seconds = 60) {
       otpCooldownSeconds = seconds;
       if (otpCooldownTimer) clearInterval(otpCooldownTimer);
       const resendBtn = document.getElementById('reg-resend-pin-btn');
       const statusEl = document.getElementById('reg-resend-status');
- 
+
       const updateUi = () => {
         if (otpCooldownSeconds > 0) {
           if (resendBtn) resendBtn.disabled = true;
@@ -3892,11 +3883,11 @@
           otpCooldownTimer = null;
         }
       };
- 
+
       updateUi();
       otpCooldownTimer = setInterval(updateUi, 1000);
     }
- 
+
     function handleRegisterFormSubmit(event) {
       if (event) event.preventDefault();
       const otpStepVisible = !document.getElementById('reg-otp-step').classList.contains('hidden');
@@ -3906,16 +3897,16 @@
         triggerRegisterPinSend(event);
       }
     }
- 
+
     function triggerRegisterPinSend(event) {
       if (event) event.preventDefault();
       showAuthError('');
- 
+
       const nameInput = document.getElementById('reg-name');
       const emailInput = document.getElementById('reg-email');
       const passwordInput = document.getElementById('reg-password');
       const schoolInput = document.getElementById('reg-school');
- 
+
       if (!nameInput.value.trim()) {
         showAuthError('Please enter your Full Name.');
         nameInput.focus();
@@ -3936,10 +3927,10 @@
         schoolInput.focus();
         return;
       }
- 
+
       handleSendRegisterPin(event);
     }
- 
+
     async function handlePasswordLogin(event) {
       event.preventDefault();
       showAuthError('');
@@ -3947,26 +3938,26 @@
         showAuthError('Authentication service is unavailable. Refresh and try again.');
         return;
       }
- 
+
       const btn = document.getElementById('login-submit-btn');
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const password = document.getElementById('login-password').value;
- 
+
       if (btn) btn.disabled = true;
       const { data, error } = await supabaseClient.auth.signInWithPassword({
         email,
         password
       });
- 
+
       if (error || !data.user) {
         if (btn) btn.disabled = false;
         showAuthError(error?.message || 'Invalid email or password.');
         return;
       }
- 
+
       currentAuthUser = data.user;
       localStorage.setItem(STORAGE_LAST_EMAIL_KEY, email);
- 
+
       try {
         const profile = await fetchOrCreateProfile(data.user);
         await loadUserIntoPortal(profile);
@@ -3976,7 +3967,7 @@
         if (btn) btn.disabled = false;
       }
     }
- 
+
     async function handleSendRegisterPin(event) {
       if (event) event.preventDefault();
       showAuthError('');
@@ -3988,18 +3979,18 @@
         showAuthError('Authentication service is unavailable. Refresh and try again.');
         return;
       }
- 
+
       const sendBtn = document.getElementById('reg-send-pin-btn');
       const resendBtn = document.getElementById('reg-resend-pin-btn');
       if (sendBtn) sendBtn.disabled = true;
       if (resendBtn) resendBtn.disabled = true;
- 
+
       const name = document.getElementById('reg-name').value.trim();
       const email = document.getElementById('reg-email').value.trim().toLowerCase();
       const password = document.getElementById('reg-password').value;
       const batch = document.getElementById('reg-batch').value;
       const school = document.getElementById('reg-school').value.trim();
- 
+
       const { error } = await supabaseClient.auth.signInWithOtp({
         email,
         options: {
@@ -4007,15 +3998,15 @@
           data: { name, school, batch }
         }
       });
- 
+
       if (sendBtn) sendBtn.disabled = false;
- 
+
       if (error) {
         if (resendBtn) resendBtn.disabled = false;
         showAuthError(error.message || 'Could not send one-time PIN.');
         return;
       }
- 
+
       pendingRegSignup = { name, email, password, batch, school };
       localStorage.setItem(STORAGE_LAST_EMAIL_KEY, email);
       document.getElementById('reg-otp-target').textContent = email;
@@ -4024,7 +4015,7 @@
       startOtpCooldown(60);
       showToast('One-time PIN sent to your email!');
     }
- 
+
     async function handleVerifyRegisterPin(event) {
       if (event) event.preventDefault();
       showAuthError('');
@@ -4032,35 +4023,35 @@
         showAuthError('Authentication service is unavailable. Refresh and try again.');
         return;
       }
- 
+
       if (!pendingRegSignup) {
         showAuthError('Enter your registration details first.');
         setRegStep(false);
         return;
       }
- 
+
       const token = document.getElementById('reg-otp-code').value.trim();
       if (!/^[0-9]{6,8}$/.test(token)) {
         showAuthError('Enter the 6-to-8 digit one-time PIN from your email.');
         document.getElementById('reg-otp-code').focus();
         return;
       }
- 
+
       const btn = document.getElementById('reg-verify-pin-btn');
       if (btn) btn.disabled = true;
- 
+
       const { data, error } = await supabaseClient.auth.verifyOtp({
         email: pendingRegSignup.email,
         token,
         type: 'email'
       });
- 
+
       if (error || !data.user) {
         if (btn) btn.disabled = false;
         showAuthError(error?.message || 'Invalid or expired PIN.');
         return;
       }
- 
+
       const { error: pwError } = await supabaseClient.auth.updateUser({
         password: pendingRegSignup.password,
         data: {
@@ -4069,19 +4060,19 @@
           batch: pendingRegSignup.batch
         }
       });
- 
+
       if (pwError) {
         if (btn) btn.disabled = false;
         showAuthError(pwError.message || 'PIN verified, but could not save password.');
         return;
       }
- 
+
       currentAuthUser = data.user;
       localStorage.setItem(STORAGE_LAST_EMAIL_KEY, pendingRegSignup.email);
       const regMeta = { ...pendingRegSignup };
       pendingRegSignup = null;
       setRegStep(false);
- 
+
       try {
         const profile = await fetchOrCreateProfile(data.user, regMeta);
         await loadUserIntoPortal(profile);
@@ -4091,14 +4082,14 @@
         if (btn) btn.disabled = false;
       }
     }
- 
+
     async function loadUserIntoPortal(user) {
       user = await syncUserStreakOnLogin(user);
       const localState = readLocalExerciseQuizState(user);
       const existingDeck =
         (Array.isArray(localState?.dailyItems) && localState.dailyItems.length > 0) ||
         (Array.isArray(user.dailyItems) && user.dailyItems.length > 0);
- 
+
       if (existingDeck) {
         activeExerciseSubject = normalizeSubject(localState?.subject) || normalizeSubject(user.dailySubject) || 'EE';
         selectedGateSubject = activeExerciseSubject;
@@ -4109,46 +4100,46 @@
         selectedGateSubject = null;
         exerciseDeckOpened = false;
       }
- 
+
       currentUserProfile = user;
- 
+
       const firstName = escapeHtml(user.name.split(' ')[0]);
       const initials = escapeHtml(user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'EE');
- 
+
       document.getElementById('header-welcome').innerHTML = `Welcome back, <span class="text-slate-200 font-medium">Future Engr. ${firstName}</span>`;
       document.getElementById('header-streak').textContent = `${user.streak}d`;
- 
+
       document.getElementById('profile-initials').textContent = initials;
       document.getElementById('profile-name').textContent = user.name;
       document.getElementById('profile-email').textContent = user.email;
       document.getElementById('profile-school').textContent = user.school;
- 
+
       document.getElementById('exam-schedule-select').value =
         String(user.batch || '').startsWith('September') ? '2027-09-03T08:00:00+08:00' : '2027-04-26T08:00:00+08:00';
       updateTargetExam();
- 
+
       syncRatingDisplay(user);
- 
+
       renderWorkedSolutions(user);
       renderExerciseQuestions(user);
       filterVault();
       refreshPrcCountdown();
- 
+
       document.getElementById('auth-screen').classList.add('hidden');
       const appShell = document.getElementById('main-app-shell');
       appShell.classList.remove('hidden');
       appShell.classList.add('animate-view');
       switchTab('home');
     }
- 
+
     function requestLogout() {
       document.getElementById('logout-modal').classList.remove('hidden');
     }
- 
+
     function closeLogoutModal() {
       document.getElementById('logout-modal').classList.add('hidden');
     }
- 
+
     async function confirmLogout() {
       closeLogoutModal();
       if (supabaseClient) {
@@ -4165,7 +4156,7 @@
       document.getElementById('main-app-shell').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
     }
- 
+
     function switchTab(tabName) {
       ['home', 'guide', 'vault', 'analytics'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add('hidden');
@@ -4181,41 +4172,41 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       typesetMath(activeSection);
     }
- 
+
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.remove('hidden');
       setTimeout(() => toast.classList.add('hidden'), 3200);
     }
- 
+
     let activeGuideFilter = 'ALL';
- 
+
     function setGuideSubView(view) {
       const solPanel = document.getElementById('guide-solutions-panel');
       const scanPanel = document.getElementById('guide-scan-panel');
       const exercisePanel = document.getElementById('guide-exercise-panel');
- 
+
       const btnSol = document.getElementById('guide-btn-solutions');
       const btnScan = document.getElementById('guide-btn-scan');
       const btnExercise = document.getElementById('guide-btn-exercise');
- 
+
       solPanel.classList.toggle('hidden', view !== 'solutions');
       scanPanel.classList.toggle('hidden', view !== 'scan');
       exercisePanel.classList.toggle('hidden', view !== 'exercise');
- 
+
       btnScan.className = view === 'scan'
         ? 'py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition flex items-center justify-center gap-1'
         : 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-1';
- 
+
       btnExercise.className = view === 'exercise'
         ? 'py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition flex items-center justify-center gap-1'
         : 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-1';
- 
+
       btnSol.className = view === 'solutions'
         ? 'py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition'
         : 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
- 
+
       if (view === 'solutions') typesetMath(solPanel);
       if (view === 'exercise') {
         const user = getActiveUser();
@@ -4229,7 +4220,7 @@
         typesetMath(exercisePanel);
       }
     }
- 
+
     function setGuideFilter(cat) {
       activeGuideFilter = cat;
       document.querySelectorAll('.guide-filter-btn').forEach((btn, idx) => {
@@ -4241,28 +4232,28 @@
       const user = getActiveUser();
       if (user) renderWorkedSolutions(user);
     }
- 
+
     function renderWorkedSolutions(user) {
       const items = user.workedItems || [];
       document.getElementById('guide-count-label').textContent = items.length;
       document.getElementById('tab-count-badge').textContent = items.length;
       document.getElementById('saved-guide-badge').textContent = `Saved Problems: ${items.length}`;
       document.getElementById('home-guide-status').textContent = `${items.length} worked solutions ready with shortcuts, calculator keys & keypoints`;
- 
+
       const list = document.getElementById('worked-solutions-list');
       list.innerHTML = '';
- 
+
       const filtered = items.filter(i => activeGuideFilter === 'ALL' || i.subject === activeGuideFilter);
       if (filtered.length === 0) {
         list.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No worked guides in this category yet.</div>`;
         return;
       }
- 
+
       filtered.forEach(item => {
         const badgeColor = item.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
                            item.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
                            'text-amber-400 bg-amber-400/15';
- 
+
         const card = document.createElement('div');
         card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-2.5';
         card.innerHTML = `
@@ -4276,15 +4267,15 @@
             </div>
             <span class="text-[11px] font-mono-code font-bold text-amber-400">Ans: ${escapeHtml(item.answer)}</span>
           </div>
- 
+
           <p class="text-xs text-white font-semibold leading-relaxed">${formatQuestionInline(item.question)}</p>
- 
+
           ${isApplicableField(item.keypoints) ? `
           <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
             <div class="text-[10px] font-bold uppercase text-sky-400">Keypoints &amp; Core Concept</div>
             <div class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.keypoints)}</div>
           </div>` : ''}
- 
+
           ${isApplicableField(item.formula) ? `
           <div class="space-y-1.5">
             <div class="text-[10px] font-bold uppercase text-amber-400">Formula</div>
@@ -4296,13 +4287,13 @@
               calc: item.calculator
             }, `wg-f-${item.id}`, false)}
           </div>` : ''}
- 
+
           ${isApplicableField(item.calculator) ? `
           <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 space-y-1">
             <div class="text-[10px] font-bold uppercase text-purple-300">Calculator Input</div>
             <div class="text-[11px] font-mono-code text-slate-300 leading-relaxed">${formatSolutionText(item.calculator)}</div>
           </div>` : ''}
- 
+
           <div class="space-y-1">
             <div class="text-[10px] font-bold uppercase text-emerald-400">Solution Steps</div>
             <div class="math-sheet-box text-xs">${formatSolutionText(item.steps)}</div>
@@ -4310,10 +4301,10 @@
         `;
         list.appendChild(card);
       });
- 
+
       typesetMath(list);
     }
- 
+
     // ==================== COMPLETE REE VAULT: 68 FORMULAS + 60 THEORETICAL CONCEPTS ====================
     const vaultData = [
       // --- SUBJECT STUDY GUIDES ---
@@ -4352,7 +4343,7 @@
       { type: 'FORMULA', cat: 'EE', title: 'Skin Effect & DC-to-AC Resistance Ratio', formula: '$$\\delta = \\sqrt{\\frac{2}{\\omega \\mu \\sigma}}, \\quad R_{\\text{AC}} \\approx 1.02\\text{ to }1.05\\, R_{\\text{DC}}\\text{ (at 60 Hz)}$$', calc: 'Skin depth δ decreases as frequency f or conductivity σ increases.', note: 'AC resistance is slightly higher than DC resistance due to non-uniform current distribution.' },
       { type: 'FORMULA', cat: 'EE', title: 'Autotransformer Rating Advantage', formula: '$$\\frac{S_{\\text{auto}}}{S_{2\\text{-wdg}}} = \\frac{V_H}{V_H - V_L} = \\frac{1}{1 - (V_L / V_H)}$$', calc: 'Conductively transferred power = S_auto × (V_L / V_H).', note: 'Closer voltage ratio V_H / V_L gives higher kVA rating advantage and higher efficiency.' },
       { type: 'FORMULA', cat: 'EE', title: 'Line-to-Line Fault Current (Symmetrical)', formula: '$$I_{bf} = -I_{cf} = \\frac{-j\\sqrt{3}\\, V_f}{Z_1 + Z_2 + Z_f}$$', calc: 'Zero-sequence current I_a0 = 0 for an ungrounded line-to-line fault.', note: 'For a bolted L-L fault with Z₁ = Z₂, |I_f,LL| = (√3 / 2) × |I_f,3φ| = 0.866 I_3φ.' },
- 
+
       // --- EE THEORETICAL (20) ---
       { type: 'THEORY', cat: 'EE', title: 'Positive (abc) vs. Negative (acb) Phase Sequence', formula: '', calc: '', note: 'In positive (abc) sequence, V_an leads V_bn by 120° and V_bn leads V_cn by 120°, and line-to-neutral V_ab leads V_an by 30°. Reversing any two supply leads reverses the phase sequence and reverses 3-phase motor rotation.' },
       { type: 'THEORY', cat: 'EE', title: 'Condition for Three-Phase Transformer Parallel Operation', formula: '', calc: '', note: 'Transformers in parallel MUST have the same phase sequence, same polarity/angular displacement (vector group, e.g., Dyn11 with Dyn11), and ideally the same voltage ratio and equal per-unit impedance (so load shares in proportion to kVA ratings).' },
@@ -4374,7 +4365,7 @@
       { type: 'THEORY', cat: 'EE', title: 'ANSI Device Numbers Essentials (50, 51, 27, 59, 86)', formula: '', calc: '', note: '50 = Instantaneous Overcurrent; 51 = AC Time Overcurrent; 27 = Undervoltage; 59 = Overvoltage; 86 = Lockout Relay (requires manual reset after tripping on severe fault).' },
       { type: 'THEORY', cat: 'EE', title: 'DC Motor Speed Control Methods', formula: '', calc: '', note: 'Armature voltage control (Ward-Leonard / chopper) provides constant-torque speed control below base speed. Field flux weakening reduces Φ to achieve constant-power speed control above base speed—never open a DC shunt motor field circuit while running or speed will dangerously run away.' },
       { type: 'THEORY', cat: 'EE', title: 'Transposition of Overhead Transmission Lines', formula: '', calc: '', note: 'Periodically swapping the physical positions of the three phase conductors along the line length equalizes per-phase inductance and capacitance over a complete cycle, balancing phase voltage drops and minimizing interference with nearby communication lines.' },
- 
+
       // --- ESAS & PEC FORMULAS (20) ---
       { type: 'FORMULA', cat: 'ESAS', title: 'PEC Voltage Drop (Single-Phase & Three-Phase)', formula: '$$\\text{VD}_{1\\phi} = \\frac{2 K I L}{\\text{CM}}, \\quad \\text{VD}_{3\\phi} = \\frac{\\sqrt{3} K I L}{\\text{CM}}$$', calc: 'Copper K ≈ 12.9 Ω·CM/ft; Aluminum K ≈ 21.2 Ω·CM/ft (L = one-way length in ft)', note: 'PEC recommends max 3% VD on branch circuits and 5% max combined feeder + branch circuit.' },
       { type: 'FORMULA', cat: 'ESAS', title: 'PEC Motor Branch Circuit Conductor & OCPD', formula: '$$I_{\\text{cond}} \\ge 1.25\\, I_{\\text{FLC}}, \\quad I_{\\text{breaker (inv-time)}} \\le 2.50\\, I_{\\text{FLC}}$$', calc: 'Always use PEC Table FLC values, NOT motor nameplate current, to size conductors & breakers.', note: 'Dual-element time-delay fuse max = 175% FLC; Instantaneous-trip breaker max = 800% FLC.' },
@@ -4396,7 +4387,7 @@
       { type: 'FORMULA', cat: 'ESAS', title: 'BJT Transistor Bias & Current Gain', formula: '$$I_E = I_B + I_C, \\quad I_C = \\beta I_B = \\alpha I_E, \\quad \\beta = \\frac{\\alpha}{1 - \\alpha}$$', calc: 'Active silicon BJT base-emitter drop V_BE ≈ 0.7 V.', note: 'In saturation, V_CE(sat) ≈ 0.2 V and I_C < β I_B.' },
       { type: 'FORMULA', cat: 'ESAS', title: 'Operational Amplifier Gain (Inverting & Non-Inverting)', formula: '$$A_{v,\\text{inv}} = -\\frac{R_f}{R_{\\text{in}}}, \\quad A_{v,\\text{non-inv}} = 1 + \\frac{R_f}{R_1}$$', calc: 'Ideal op-amp virtual short: V₊ = V₋ and zero input current into terminals.', note: 'Voltage follower (unity-gain buffer) has R_f = 0, R₁ = ∞ → A_v = 1.' },
       { type: 'FORMULA', cat: 'ESAS', title: 'Shannon-Hartley Channel Capacity & Decibels', formula: '$$C = B \\log_2\\left(1 + \\frac{S}{N}\\right), \\quad \\text{dB}_P = 10\\log_{10}\\left(\\frac{P_2}{P_1}\\right), \\quad \\text{dB}_V = 20\\log_{10}\\left(\\frac{V_2}{V_1}\\right)$$', calc: 'log₂(x) = ln(x) ÷ ln(2) on scientific calculators.', note: '+3 dB doubles power; +10 dB multiplies power by 10.' },
- 
+
       // --- ESAS & PEC THEORETICAL (25) ---
       { type: 'THEORY', cat: 'ESAS', title: 'RA 7920: Scope of Practice — PEE vs. REE vs. RME', formula: '', calc: '', note: 'Only a Professional Electrical Engineer (PEE) can sign and seal electrical plans and specifications. A Registered Electrical Engineer (REE) can supervise operation/maintenance of electrical equipment of any voltage/kVA rating. A Registered Master Electrician (RME) is limited to installations up to 600 V or 500 kVA.' },
       { type: 'THEORY', cat: 'ESAS', title: 'RA 7920: Board of Electrical Engineering Composition & Term', formula: '', calc: '', note: 'Under RA 7920 (New Electrical Engineering Law of 1995), the Board of Electrical Engineering consists of a Chairman and two (2) Members appointed by the President of the Philippines for a term of three (3) years, eligible for one reappointment.' },
@@ -4423,7 +4414,7 @@
       { type: 'THEORY', cat: 'ESAS', title: 'PEC 1: Overcurrent Protection vs. Overload Protection', formula: '', calc: '', note: 'Overcurrent protection (fuses/breakers) guards conductors and equipment against short circuits, ground faults, and excessive currents. Overload protection (thermal overload relays / heaters) specifically protects motors and motor-control apparatus against sustained moderate overloads (115%–125% FLC).' },
       { type: 'THEORY', cat: 'ESAS', title: 'PEC 1: Disconnecting Means Sight Requirement', formula: '', calc: '', note: '"In sight from" (within sight from) in the PEC means that the specified equipment is visible and NOT more than 15 meters (50 feet) distant from the other equipment.' },
       { type: 'THEORY', cat: 'ESAS', title: 'Thermodynamics: Triple Point vs. Critical Point of Water', formula: '', calc: '', note: 'At the triple point (0.01°C, 0.6117 kPa), solid ice, liquid water, and water vapor coexist in equilibrium. At the critical point (373.95°C, 22.064 MPa), saturated liquid and saturated vapor states become identical with zero latent heat of vaporization.' },
- 
+
       // --- MATHEMATICS FORMULAS (18) ---
       { type: 'FORMULA', cat: 'MATH', title: 'Complex Number Polar & Rectangular Conversion', formula: '$$z = x + j y = r\\angle\\theta, \\quad r = \\sqrt{x^2 + y^2}, \\quad \\theta = \\arctan\\left(\\frac{y}{x}\\right)$$', calc: 'Casio: SHIFT + Pol(x, y) → r, θ; SHIFT - Rec(r, θ) → x, y', note: 'Always check quadrant when computing θ manually (add 180° if x < 0).' },
       { type: 'FORMULA', cat: 'MATH', title: 'De Moivre\'s Theorem & Euler\'s Formula', formula: '$$(r\\angle\\theta)^n = r^n\\angle(n\\theta), \\quad e^{j\\theta} = \\cos\\theta + j\\sin\\theta$$', calc: 'For n-th roots, add 360°k (k = 0, 1, ..., n-1) to θ before dividing by n.', note: 'ln(r∠θ) = ln(r) + jθ (with θ in radians).' },
@@ -4443,7 +4434,7 @@
       { type: 'FORMULA', cat: 'MATH', title: 'Matrices: 2×2 Determinant, Inverse & Cramer\'s Rule', formula: '$$\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc, \\quad A^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$$', calc: 'Casio: MODE → 6 (MATRIX) → MatA → SHIFT 4 (MATRIX) 7 (det).', note: 'A square matrix is singular (non-invertible) if and only if det(A) = 0.' },
       { type: 'FORMULA', cat: 'MATH', title: 'Permutations, Combinations & Binomial Probability', formula: '$$n P r = \\frac{n!}{(n-r)!}, \\quad n C r = \\frac{n!}{r!(n-r)!}, \\quad P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}$$', calc: 'Casio: n × (SHIFT × for nPr) r; n ÷ (SHIFT ÷ for nCr) r.', note: 'Use Permutation when order matters; Combination when order does NOT matter.' },
       { type: 'FORMULA', cat: 'MATH', title: 'Normal Distribution Z-Score & Sample Variance', formula: '$$Z = \\frac{X - \\mu}{\\sigma}, \\quad s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n - 1}$$', calc: 'Casio: MODE → 3 (STAT) → 1 (1-VAR) → SHIFT 1 (STAT) 4 (Var) → σx or sx.', note: 'Empirical Rule: ~68% within ±1σ, ~95% within ±2σ, ~99.7% within ±3σ.' },
- 
+
       // --- MATHEMATICS THEORETICAL (15) ---
       { type: 'THEORY', cat: 'MATH', title: 'Fundamental Theorem of Calculus (Parts 1 & 2)', formula: '', calc: '', note: 'Part 1 states that differentiation and integration are inverse operations: d/dx ∫_a^x f(t) dt = f(x). Part 2 evaluates definite integrals using any antiderivative F: ∫_a^b f(x) dx = F(b) - F(a).' },
       { type: 'THEORY', cat: 'MATH', title: 'Mean Value Theorem vs. Rolle\'s Theorem', formula: '', calc: '', note: 'If f is continuous on [a, b] and differentiable on (a, b), the Mean Value Theorem guarantees at least one c in (a, b) where instantaneous slope f\'(c) equals average secant slope [f(b) - f(a)]/(b - a). Rolle\'s Theorem is the special case where f(a) = f(b), giving f\'(c) = 0.' },
@@ -4461,10 +4452,10 @@
       { type: 'THEORY', cat: 'MATH', title: 'Convergence Tests for Infinite Series (Geometric & p-Series)', formula: '', calc: '', note: 'A geometric series ∑ a r^n converges iff |r| < 1. A p-series ∑ 1/n^p converges iff p > 1 and diverges for p ≤ 1 (p = 1 is the divergent harmonic series).' },
       { type: 'THEORY', cat: 'MATH', title: 'Newton-Raphson Root-Finding Method Convergence', formula: '', calc: '', note: 'Newton-Raphson x_{n+1} = x_n - f(x_n)/f\'(x_n) exhibits rapid quadratic convergence near a simple root, but fails or diverges if the derivative f\'(x_n) is zero or near zero at an iteration point.' }
     ];
- 
+
     let activeVaultCat = 'ALL';
     let activeVaultType = 'ALL';
- 
+
     function setVaultCategory(cat) {
       activeVaultCat = cat;
       document.querySelectorAll('.vault-cat-btn').forEach((btn, idx) => {
@@ -4475,7 +4466,7 @@
       });
       filterVault();
     }
- 
+
     function setVaultType(type) {
       activeVaultType = type;
       document.querySelectorAll('.vault-type-btn').forEach((btn, idx) => {
@@ -4486,18 +4477,18 @@
       });
       filterVault();
     }
- 
+
     function filterVault() {
       const q = document.getElementById('vault-search').value.toLowerCase();
       const list = document.getElementById('vault-list');
       list.innerHTML = '';
- 
+
       const user = getActiveUser();
       const userFormulas = (user && Array.isArray(user.customVaultItems))
         ? user.customVaultItems.map(item => ({ ...item, type: 'FORMULA' }))
         : [];
       const combinedVault = [...userFormulas, ...vaultData];
- 
+
       const filtered = combinedVault.filter(item => {
         const itemType = item.type || (isApplicableField(item.formula) ? 'FORMULA' : 'THEORY');
         const matchesCat = activeVaultCat === 'ALL' || item.cat === activeVaultCat;
@@ -4506,17 +4497,17 @@
         const matchesQ = !q || hay.includes(q);
         return matchesCat && matchesType && matchesQ;
       });
- 
+
       const countBadge = document.getElementById('vault-count-badge');
       if (countBadge) countBadge.textContent = `${filtered.length} Items`;
- 
+
       if (filtered.length === 0) {
         list.innerHTML = activeVaultCat === 'MY'
           ? `<div class="text-center py-8 text-xs text-slate-400">No saved formulas yet. Upload or solve a math/EE problem to add its formula to <span class="text-amber-400 font-semibold">My formulas</span>!</div>`
           : `<div class="text-center py-8 text-xs text-slate-400">No matching formulas or theoretical concepts found.</div>`;
         return;
       }
- 
+
       filtered.forEach((item, idx) => {
         const itemType = item.type || (isApplicableField(item.formula) ? 'FORMULA' : 'THEORY');
         const isMy = item.cat === 'MY';
@@ -4525,11 +4516,11 @@
                            item.cat === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
                            item.cat === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
                            'text-amber-400 bg-amber-400/15';
- 
+
         const typeBadgeClass = itemType === 'THEORY'
           ? 'text-sky-300 bg-sky-500/15 border border-sky-400/30'
           : 'text-amber-300 bg-amber-400/15 border border-amber-400/30';
- 
+
         const card = document.createElement('div');
         card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-2.5';
         card.innerHTML = `
@@ -4541,26 +4532,26 @@
             <span class="text-[10px] text-slate-400 font-mono-code">${itemType === 'THEORY' ? 'Board Rule / Concept' : 'PRC Syllabus'}</span>
           </div>
           <h4 class="text-xs font-bold text-white">${escapeHtml(item.title)}</h4>
- 
+
           ${itemType === 'FORMULA' && isApplicableField(item.formula) ? `
             <div class="math-sheet-box text-xs">${formatSolutionText(item.formula)}</div>
             ${buildFormulaExtrasHtml(item, `v-${idx}`, true)}
           ` : ''}
- 
+
           ${isApplicableField(item.calc) ? `
             <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-lg px-2.5 py-1.5 text-[11px] font-mono-code text-amber-300">
               <span class="text-slate-400">Calc:</span> ${escapeHtml(item.calc)}
             </div>
           ` : ''}
- 
+
           <p class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.note)}</p>
         `;
         list.appendChild(card);
       });
- 
+
       typesetMath(list);
     }
- 
+
     (async () => {
       restoreLastLoginEmail();
       if (!supabaseClient) return;
