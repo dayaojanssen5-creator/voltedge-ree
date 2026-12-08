@@ -559,7 +559,7 @@
                   <img id="ocr-preview-img" src="" alt="Uploaded problem preview" class="hidden w-full max-h-44 object-contain rounded-lg border border-[#1E3A5F]" />
                   <div id="ocr-multi-thumbs" class="hidden flex flex-wrap gap-1.5 pt-1"></div>
                   <div id="ocr-placeholder-note" class="text-center py-2 text-[11px] text-slate-400">
-                    Tap <span class="text-amber-400 font-semibold">Upload Photos</span> (<kbd class="kbd-badge">Alt+I</kbd>, up to 5) — or paste questions below
+                    Tap <span class="text-amber-400 font-semibold">Upload Photos</span> (<kbd class="kbd-badge">Alt+I</kbd>, up to 3) — or paste questions below
                   </div>
                   <div class="flex items-center justify-between text-[11px]">
                     <span id="ocr-status-text" class="text-amber-400 font-semibold">Ready to upload &amp; solve</span>
@@ -3211,15 +3211,16 @@
         img.onload = () => {
           URL.revokeObjectURL(objectUrl);
           let { width, height } = img;
-          if (width > maxWidth) {
-            height = Math.round((height * maxWidth) / width);
-            width = maxWidth;
-          }
+          const scale = Math.min(1, 2200 / Math.max(width, height), maxWidth / width);
+          width = Math.max(1, Math.round(width * scale));
+          height = Math.max(1, Math.round(height * scale));
 
           const canvas = document.createElement('canvas');
           canvas.width = width;
           canvas.height = height;
           const ctx = canvas.getContext('2d');
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, width, height);
           ctx.drawImage(img, 0, 0, width, height);
 
           const dataUrl = canvas.toDataURL('image/jpeg', quality);
@@ -3238,85 +3239,29 @@
       });
     }
 
-    // Retry only temporary failures. Do not retry invalid requests or auth/quota errors endlessly.
-    const SOLVE_MAX_RETRIES = 3;
-    const SOLVE_RETRYABLE_STATUS = new Set([408, 425, 500, 502, 503, 504]);
-
-    function waitFor(ms) {
-      return new Promise(resolve => setTimeout(resolve, ms));
-    }
-
-    function getRetryDelay(response, attempt) {
-      const retryAfter = response?.headers?.get('Retry-After');
-      if (retryAfter) {
-        const seconds = Number(retryAfter);
-        if (Number.isFinite(seconds)) return Math.min(15000, Math.max(500, seconds * 1000));
-        const dateDelay = Date.parse(retryAfter) - Date.now();
-        if (Number.isFinite(dateDelay) && dateDelay > 0) return Math.min(15000, dateDelay);
-      }
-      // Exponential backoff with jitter: about 1.0s, 2.0s, then 4.0s.
-      const base = Math.min(8000, 1000 * (2 ** attempt));
-      return base + Math.floor(Math.random() * 500);
-    }
-
+    // Backend owns model fallback; avoid duplicate paid requests.
     async function callSolveApi(payload) {
       const headers = { 'Content-Type': 'application/json' };
       if (supabaseClient?.auth) {
         const { data: { session } } = await supabaseClient.auth.getSession();
-        if (session?.access_token) {
-          headers.Authorization = `Bearer ${session.access_token}`;
-        }
+        if (session?.access_token) headers.Authorization = `Bearer ${session.access_token}`;
       }
-
-      let lastError;
-      for (let attempt = 0; attempt <= SOLVE_MAX_RETRIES; attempt++) {
-        let response = null;
-        try {
-          response = await fetch('/api/solve', {
-            method: 'POST',
-            headers,
-            body: JSON.stringify(payload)
-          });
-
-          const responseText = await response.text();
-          let data = {};
-          try {
-            data = responseText ? JSON.parse(responseText) : {};
-          } catch {
-            data = { error: responseText || `Server returned HTTP ${response.status}` };
-          }
-
-          if (response.ok) return data;
-
-          const message = data.error || data.message || `HTTP ${response.status}`;
-          const retryable = SOLVE_RETRYABLE_STATUS.has(response.status) ||
-            (response.status === 429 && /temporar|rate|too many|overload|capacity/i.test(message));
-
-          if (!retryable || attempt === SOLVE_MAX_RETRIES) {
-            throw new Error(message);
-          }
-          lastError = new Error(message);
-        } catch (error) {
-          // HTTP errors that are not retryable are passed through immediately.
-          if (response && !SOLVE_RETRYABLE_STATUS.has(response.status) &&
-              !(response.status === 429 && /temporar|rate|too many|overload|capacity/i.test(error.message))) {
-            throw error;
-          }
-          lastError = error;
-          if (attempt === SOLVE_MAX_RETRIES) break;
-        }
-
-        const delay = getRetryDelay(response, attempt);
-        if (typeof showToast === 'function') {
-          showToast(`Temporary server issue. Retrying in ${Math.ceil(delay / 1000)}s (${attempt + 1}/${SOLVE_MAX_RETRIES})...`);
-        }
-        await waitFor(delay);
-      }
-
-      throw new Error(
-        `${lastError?.message || 'Gemini is temporarily unavailable'}. ` +
-        'Please try again in a little while. Your uploaded photos have not been cleared.'
-      );
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 65000);
+      const notice = setTimeout(() => showToast('Still processing. The server may switch to an alternate AI model.'), 18000);
+      try {
+        const response = await fetch('/api/solve', {
+          method: 'POST', headers, body: JSON.stringify(payload), signal: controller.signal
+        });
+        const raw = await response.text();
+        let data;
+        try { data = JSON.parse(raw); } catch { throw new Error(`Invalid server response (HTTP ${response.status}). Please retry.`); }
+        if (!response.ok) throw new Error(data.error || data.message || `HTTP ${response.status}`);
+        return data;
+      } catch (error) {
+        if (error.name === 'AbortError') throw new Error('Scan timed out. Try a cropped photo or paste the question.');
+        throw error;
+      } finally { clearTimeout(timer); clearTimeout(notice); }
     }
 
     function orderSelectedFiles(fileList) {
