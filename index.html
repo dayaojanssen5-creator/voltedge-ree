@@ -3212,15 +3212,149 @@
       return data;
     }
 
+    function orderSelectedFiles(fileList) {
+      const arr = Array.from(fileList || []);
+      if (arr.length <= 1) return arr;
+
+      // Sort naturally by filename if they share a numbered sequence (e.g., IMG_001, IMG_002 or 1.jpg, 2.jpg);
+      // otherwise preserve the exact order picked by the user (index 0 = first photo).
+      const hasNumericNames = arr.every(f => /\d+/.test(f.name));
+      if (hasNumericNames) {
+        return arr
+          .map((file, idx) => ({ file, idx }))
+          .sort((a, b) => {
+            const cmp = a.file.name.localeCompare(b.file.name, undefined, { numeric: true, sensitivity: 'base' });
+            return cmp !== 0 ? cmp : a.idx - b.idx;
+          })
+          .map(entry => entry.file);
+      }
+      return arr;
+    }
+
     async function handleImageScanAndSolve(event) {
-      const rawFiles = Array.from(event.target.files || []);
+      const rawFiles = orderSelectedFiles(event.target.files);
       if (!rawFiles.length) return;
 
       let files = rawFiles;
       if (rawFiles.length > MAX_SCAN_IMAGES) {
         files = rawFiles.slice(0, MAX_SCAN_IMAGES);
-        showToast(`Maximum ${MAX_SCAN_IMAGES} photos allowed per upload — using the first ${MAX_SCAN_IMAGES}.`);
+        showToast(`Maximum ${MAX_SCAN_IMAGES} photos allowed per upload — solving Photos 1 to ${MAX_SCAN_IMAGES} in order.`);
       }
+
+      const previewImg = document.getElementById('ocr-preview-img');
+      const multiThumbs = document.getElementById('ocr-multi-thumbs');
+      const placeholderNote = document.getElementById('ocr-placeholder-note');
+      const statusText = document.getElementById('ocr-status-text');
+      const pctText = document.getElementById('ocr-pct-text');
+      const bar = document.getElementById('ocr-progress-bar');
+
+      // Always preview Photo 1 first
+      previewImg.src = URL.createObjectURL(files[0]);
+      previewImg.classList.remove('hidden');
+      placeholderNote.classList.add('hidden');
+
+      if (multiThumbs) {
+        if (files.length > 1) {
+          multiThumbs.classList.remove('hidden');
+          multiThumbs.innerHTML = files.map((f, idx) => `
+            <div id="scan-thumb-${idx}" class="relative rounded-lg overflow-hidden border ${idx === 0 ? 'border-amber-400 ring-2 ring-amber-400/50' : 'border-[#1E3A5F]'} bg-[#112240] transition">
+              <img src="${URL.createObjectURL(f)}" alt="Photo ${idx + 1}" class="w-14 h-14 object-cover" />
+              <span class="absolute top-0 left-0 bg-slate-950/85 text-amber-300 font-mono-code font-bold text-[8px] px-1">1st</span>
+              <span class="absolute bottom-0 right-0 bg-amber-400 text-slate-950 font-mono-code font-bold text-[9px] px-1">Photo ${idx + 1}/${files.length}</span>
+            </div>
+          `).join('');
+          // Only show "1st" badge on the very first thumbnail
+          multiThumbs.querySelectorAll('[id^="scan-thumb-"]').forEach((el, idx) => {
+            if (idx > 0) el.querySelector('span')?.remove();
+          });
+        } else {
+          multiThumbs.classList.add('hidden');
+          multiThumbs.innerHTML = '';
+        }
+      }
+
+      const seenHashes = getScannedImageHashes();
+      const allProblems = [];
+      let anyRepeatedPhoto = false;
+
+      try {
+        // Strictly iterate from index 0 (first photo) to files.length - 1 (last photo)
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          const photoNum = i + 1;
+          const basePct = Math.round((i / files.length) * 90);
+
+          // Highlight currently solving thumbnail
+          if (files.length > 1) {
+            previewImg.src = URL.createObjectURL(file);
+            files.forEach((_, tIdx) => {
+              const thumb = document.getElementById(`scan-thumb-${tIdx}`);
+              if (thumb) {
+                thumb.className = tIdx === i
+                  ? 'relative rounded-lg overflow-hidden border border-amber-400 ring-2 ring-amber-400/60 bg-[#112240] transition'
+                  : 'relative rounded-lg overflow-hidden border border-[#1E3A5F] bg-[#112240] transition opacity-80';
+              }
+            });
+          }
+
+          statusText.textContent = `Solving Photo ${photoNum} of ${files.length} first: Checking & compressing...`;
+          pctText.textContent = `${Math.max(10, basePct + 10)}%`;
+          bar.style.width = `${Math.max(10, basePct + 10)}%`;
+
+          const imageHash = await computeFileSha256(file);
+          if (seenHashes.has(imageHash)) {
+            anyRepeatedPhoto = true;
+          }
+
+          const { base64: imageBase64, mimeType } = await fileToBase64(file);
+          statusText.textContent = `Solving Photo ${photoNum} of ${files.length} (in order 1 → ${files.length})...`;
+          pctText.textContent = `${Math.max(25, basePct + 35)}%`;
+          bar.style.width = `${Math.max(25, basePct + 35)}%`;
+
+          const data = await callSolveApi({ imageBase64, mimeType, verifyAccuracy: true });
+          const problems = (Array.isArray(data.problems) && data.problems.length ? data.problems : [data]).map(p => ({
+            ...p,
+            photoIndex: photoNum,
+            photoTotal: files.length
+          }));
+          allProblems.push(...problems);
+          recordScannedImageHash(imageHash);
+        }
+
+        // Restore Photo 1 as the main preview after completing in order
+        previewImg.src = URL.createObjectURL(files[0]);
+
+        document.getElementById('new-item-prompt').value = allProblems
+          .map((p, idx) => {
+            const prefix = files.length > 1
+              ? `[Photo ${p.photoIndex}/${p.photoTotal}] `
+              : (allProblems.length > 1 ? `${idx + 1}. ` : '');
+            return `${prefix}${p.question}`;
+          })
+          .join('\n\n');
+
+        const savedCount = await renderAutoResultCards(allProblems);
+
+        if (savedCount > 0) {
+          statusText.textContent = `Solved in order (Photo 1 → ${files.length}) • Saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}!`;
+          showToast(`Solved Photo 1 first (${files.length} total) & saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}`);
+        } else {
+          statusText.textContent = anyRepeatedPhoto
+            ? 'Repeated photo(s) — solved in order (Photo 1 first). Click → arrow below to view.'
+            : 'Already in Worked Guides — solved in order (Photo 1 first). Click → arrow below to view.';
+          showToast('Solved Photo 1 first — click → arrow to reveal formula & answer.');
+        }
+
+        pctText.textContent = '100%';
+        bar.style.width = '100%';
+      } catch (err) {
+        statusText.textContent = err.message || 'Could not reach /api/solve';
+        pctText.textContent = '0%';
+        bar.style.width = '0%';
+        showToast(err.message || 'Connect /api/solve on Vercel to auto-solve');
+      }
+      event.target.value = '';
+    }
 
       const previewImg = document.getElementById('ocr-preview-img');
       const multiThumbs = document.getElementById('ocr-multi-thumbs');
