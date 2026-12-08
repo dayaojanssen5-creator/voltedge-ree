@@ -507,7 +507,7 @@
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-3.5 flex items-center justify-between gap-3">
               <div>
                 <h2 class="font-heading font-extrabold text-base text-white">Auto-Solve &amp; Study Guide</h2>
-                <p class="text-xs text-slate-400">Upload up to 5 problems, take the 50-item Exercise Quiz &amp; review Worked Guides</p>
+                <p class="text-xs text-slate-400">Upload up to 5 problems (answers sorted by question number, lowest first), take the 50-item Exercise Quiz &amp; review Worked Guides</p>
               </div>
               <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-1.5 text-center shrink-0">
                 <div id="guide-count-label" class="font-mono-code text-sm font-bold text-amber-400">10</div>
@@ -3359,16 +3359,24 @@
         // Restore Photo 1 as the main preview after completing in order
         previewImg.src = URL.createObjectURL(files[0]);
  
-        document.getElementById('new-item-prompt').value = allProblems
-          .map((p, idx) => {
-            const prefix = files.length > 1
-              ? `[Photo ${p.photoIndex}/${p.photoTotal}] `
-              : (allProblems.length > 1 ? `${idx + 1}. ` : '');
-            return `${prefix}${p.question}`;
+        // Keep recognized printed numbers; assign a number only when the question has none.
+        const orderedPromptProblems = sortScannedProblemsByQuestionNumber(allProblems);
+        const usedPromptNumbers = new Set(
+          orderedPromptProblems.map(p => getScannedQuestionNumber(p)).filter(n => n !== null)
+        );
+        let nextPromptNumber = 1;
+        document.getElementById('new-item-prompt').value = orderedPromptProblems
+          .map(p => {
+            if (getScannedQuestionNumber(p) !== null) return p.question || '';
+            while (usedPromptNumbers.has(nextPromptNumber)) nextPromptNumber++;
+            const numberedQuestion = `${nextPromptNumber}. ${p.question || ''}`;
+            usedPromptNumbers.add(nextPromptNumber);
+            nextPromptNumber++;
+            return numberedQuestion;
           })
-          .join('\n\n');
+          .join('\\n\\n');
  
-        const savedCount = await renderAutoResultCards(allProblems);
+        const savedCount = await renderAutoResultCards(orderedPromptProblems);
  
         if (savedCount > 0) {
           statusText.textContent = `Solved in order (Photo 1 → ${files.length}) • Saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}!`;
@@ -3436,11 +3444,74 @@
       }
     }
  
+    // Extract the printed question number so shuffled uploads are displayed in ascending order.
+    function getScannedQuestionNumber(item) {
+      const explicit = [
+        item?.questionNumber, item?.question_number, item?.number,
+        item?.problemNumber, item?.problem_number
+      ].find(value => value !== undefined && value !== null && String(value).trim() !== '');
+ 
+      if (explicit !== undefined) {
+        const n = Number(String(explicit).match(/\d+/)?.[0]);
+        if (Number.isFinite(n)) return n;
+      }
+ 
+      const question = String(item?.question || item?.prompt || '').trim();
+      const patterns = [
+        /^\s*(?:question|problem|item|no\.?|#)\s*[-.:#]?\s*(\d+)\b/i,
+        /^\s*\(?(\d{1,3})\s*[).:\-]\s+/,
+        /^\s*(\d{1,3})\s+(?=[A-Z(])/,
+      ];
+ 
+      for (const pattern of patterns) {
+        const match = question.match(pattern);
+        if (match) return Number(match[1]);
+      }
+      return null;
+    }
+ 
+    function sortScannedProblemsByQuestionNumber(problems) {
+      return (Array.isArray(problems) ? problems : [])
+        .map((problem, originalIndex) => ({
+          problem,
+          originalIndex,
+          questionNumber: getScannedQuestionNumber(problem)
+        }))
+        .sort((a, b) => {
+          // Numbered questions always come first, from the lowest number upward.
+          if (a.questionNumber === null && b.questionNumber === null) {
+            return a.originalIndex - b.originalIndex;
+          }
+          if (a.questionNumber === null) return 1;
+          if (b.questionNumber === null) return -1;
+          return a.questionNumber - b.questionNumber || a.originalIndex - b.originalIndex;
+        })
+        .map(entry => entry.problem);
+    }
+ 
     async function renderAutoResultCards(problems) {
       currentBatchSavedIds = new Set();
-      lastSolvedDrafts = problems.map((item, idx) => ({
+      // Uploads may arrive shuffled; always process/display recognized question numbers low to high.
+      const orderedProblems = sortScannedProblemsByQuestionNumber(problems);
+      // Keep an existing printed question number; only assign a new number when none is present.
+      const usedQuestionNumbers = new Set(
+        orderedProblems.map(item => getScannedQuestionNumber(item)).filter(n => n !== null)
+      );
+      let nextGeneratedQuestionNumber = 1;
+      lastSolvedDrafts = orderedProblems.map((item, idx) => {
+        const existingQuestionNumber = getScannedQuestionNumber(item);
+        let displayQuestionNumber = existingQuestionNumber;
+        if (displayQuestionNumber === null) {
+          while (usedQuestionNumbers.has(nextGeneratedQuestionNumber)) nextGeneratedQuestionNumber++;
+          displayQuestionNumber = nextGeneratedQuestionNumber;
+          usedQuestionNumbers.add(displayQuestionNumber);
+          nextGeneratedQuestionNumber++;
+        }
+        return ({
         id: `w_${Date.now()}_${idx}`,
         subject: ['EE', 'ESAS', 'MATH'].includes(item.subject) ? item.subject : 'EE',
+        questionNumber: existingQuestionNumber,
+        displayQuestionNumber,
         question: item.question || document.getElementById('new-item-prompt').value.trim(),
         keypoints: item.keypoints || '',
         formula: isApplicableField(item.formula) ? item.formula : '',
@@ -3452,7 +3523,8 @@
         answer: item.answer || '',
         distractors: Array.isArray(item.distractors) ? item.distractors : [],
         unverified: false
-      }));
+      });
+      });
  
       const autoSavedCount = await autoSaveDraftsToWorkedGuides(lastSolvedDrafts);
  
@@ -3525,7 +3597,7 @@
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-1.5">
-              ${lastSolvedDrafts.length > 1 ? `<span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-amber-400 text-slate-950">#${idx + 1}</span>` : ''}
+              ${draft.questionNumber === null ? `<span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-amber-400 text-slate-950">#${draft.displayQuestionNumber}</span>` : ''}
               <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded border ${badgeColor}">${escapeHtml(draft.subject)}</span>
             </div>
             <button type="button" id="scan-reveal-btn-${idx}" aria-expanded="false"
