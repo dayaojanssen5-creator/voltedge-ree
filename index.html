@@ -3223,6 +3223,27 @@
       });
     }
  
+    // Retry only temporary failures. Do not retry invalid requests or auth/quota errors endlessly.
+    const SOLVE_MAX_RETRIES = 3;
+    const SOLVE_RETRYABLE_STATUS = new Set([408, 425, 500, 502, 503, 504]);
+ 
+    function waitFor(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+ 
+    function getRetryDelay(response, attempt) {
+      const retryAfter = response?.headers?.get('Retry-After');
+      if (retryAfter) {
+        const seconds = Number(retryAfter);
+        if (Number.isFinite(seconds)) return Math.min(15000, Math.max(500, seconds * 1000));
+        const dateDelay = Date.parse(retryAfter) - Date.now();
+        if (Number.isFinite(dateDelay) && dateDelay > 0) return Math.min(15000, dateDelay);
+      }
+      // Exponential backoff with jitter: about 1.0s, 2.0s, then 4.0s.
+      const base = Math.min(8000, 1000 * (2 ** attempt));
+      return base + Math.floor(Math.random() * 500);
+    }
+ 
     async function callSolveApi(payload) {
       const headers = { 'Content-Type': 'application/json' };
       if (supabaseClient?.auth) {
@@ -3231,20 +3252,56 @@
           headers.Authorization = `Bearer ${session.access_token}`;
         }
       }
-      const res = await fetch('/api/solve', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify(payload)
-      });
-      const text = await res.text();
-      let data;
-      try {
-        data = JSON.parse(text);
-      } catch {
-        throw new Error('Server error, please try again');
+ 
+      let lastError;
+      for (let attempt = 0; attempt <= SOLVE_MAX_RETRIES; attempt++) {
+        let response = null;
+        try {
+          response = await fetch('/api/solve', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(payload)
+          });
+ 
+          const responseText = await response.text();
+          let data = {};
+          try {
+            data = responseText ? JSON.parse(responseText) : {};
+          } catch {
+            data = { error: responseText || `Server returned HTTP ${response.status}` };
+          }
+ 
+          if (response.ok) return data;
+ 
+          const message = data.error || data.message || `HTTP ${response.status}`;
+          const retryable = SOLVE_RETRYABLE_STATUS.has(response.status) ||
+            (response.status === 429 && /temporar|rate|too many|overload|capacity/i.test(message));
+ 
+          if (!retryable || attempt === SOLVE_MAX_RETRIES) {
+            throw new Error(message);
+          }
+          lastError = new Error(message);
+        } catch (error) {
+          // HTTP errors that are not retryable are passed through immediately.
+          if (response && !SOLVE_RETRYABLE_STATUS.has(response.status) &&
+              !(response.status === 429 && /temporar|rate|too many|overload|capacity/i.test(error.message))) {
+            throw error;
+          }
+          lastError = error;
+          if (attempt === SOLVE_MAX_RETRIES) break;
+        }
+ 
+        const delay = getRetryDelay(response, attempt);
+        if (typeof showToast === 'function') {
+          showToast(`Temporary server issue. Retrying in ${Math.ceil(delay / 1000)}s (${attempt + 1}/${SOLVE_MAX_RETRIES})...`);
+        }
+        await waitFor(delay);
       }
-      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-      return data;
+ 
+      throw new Error(
+        `${lastError?.message || 'Gemini is temporarily unavailable'}. ` +
+        'Please try again in a little while. Your uploaded photos have not been cleared.'
+      );
     }
  
     function orderSelectedFiles(fileList) {
@@ -3266,9 +3323,16 @@
       return arr;
     }
  
+    let scanBatchInProgress = false;
+ 
     async function handleImageScanAndSolve(event) {
+      if (scanBatchInProgress) {
+        showToast('A scan is already processing. Please wait for it to finish.');
+        return;
+      }
       const rawFiles = orderSelectedFiles(event.target.files);
       if (!rawFiles.length) return;
+      scanBatchInProgress = true;
  
       let files = rawFiles;
       if (rawFiles.length > MAX_SCAN_IMAGES) {
@@ -3339,6 +3403,8 @@
           const imageHash = await computeFileSha256(file);
           if (seenHashes.has(imageHash)) {
             anyRepeatedPhoto = true;
+            statusText.textContent = `Photo ${photoNum} is a duplicate — skipping another API request...`;
+            continue;
           }
  
           const { base64: imageBase64, mimeType } = await fileToBase64(file);
@@ -3354,6 +3420,7 @@
           }));
           allProblems.push(...problems);
           recordScannedImageHash(imageHash);
+          seenHashes.add(imageHash);
         }
  
         // Restore Photo 1 as the main preview after completing in order
@@ -3391,12 +3458,35 @@
         pctText.textContent = '100%';
         bar.style.width = '100%';
       } catch (err) {
-        statusText.textContent = err.message || 'Could not reach /api/solve';
-        pctText.textContent = '0%';
-        bar.style.width = '0%';
-        showToast(err.message || 'Connect /api/solve on Vercel to auto-solve');
+        // Keep and display any photos that succeeded before a later photo failed.
+        if (allProblems.length) {
+          try {
+            const orderedPartialProblems = sortScannedProblemsByQuestionNumber(allProblems);
+            document.getElementById('new-item-prompt').value = orderedPartialProblems
+              .map((p, idx) => {
+                const n = getScannedQuestionNumber(p);
+                return n !== null ? (p.question || '') : `${idx + 1}. ${p.question || ''}`;
+              })
+              .join('\\n\\n');
+            const partialSaved = await renderAutoResultCards(orderedPartialProblems);
+            statusText.textContent = `Partial result: ${allProblems.length} problem(s) processed; one or more photos failed.`;
+            pctText.textContent = `${Math.round((allProblems.length / files.length) * 100)}%`;
+            bar.style.width = pctText.textContent;
+            showToast(`Partial results saved (${partialSaved} new). Retry the remaining photo(s) when ready.`);
+          } catch (partialError) {
+            statusText.textContent = err.message || 'Some photos could not be processed.';
+            showToast(err.message || 'Some photos could not be processed.');
+          }
+        } else {
+          statusText.textContent = err.message || 'Could not reach /api/solve';
+          pctText.textContent = '0%';
+          bar.style.width = '0%';
+          showToast(err.message || 'Connect /api/solve on Vercel to auto-solve');
+        }
+      } finally {
+        scanBatchInProgress = false;
+        event.target.value = '';
       }
-      event.target.value = '';
     }
  
     function resetScanWorkspace() {
@@ -3418,13 +3508,20 @@
       document.getElementById('ocr-progress-bar').style.width = '0%';
     }
  
+    let textSolveInProgress = false;
+ 
     async function solveCurrentText() {
+      if (textSolveInProgress) {
+        showToast('A solve request is already running. Please wait.');
+        return;
+      }
       const textPrompt = document.getElementById('new-item-prompt').value.trim();
       if (!textPrompt) {
         showToast('Enter or upload a question first');
         return;
       }
       const btn = document.getElementById('solve-text-btn');
+      textSolveInProgress = true;
       if (btn) btn.disabled = true;
       showToast('Solving problem(s)...');
       try {
@@ -3440,6 +3537,7 @@
       } catch (err) {
         showToast(err.message || 'Connect /api/solve on Vercel to auto-solve');
       } finally {
+        textSolveInProgress = false;
         if (btn) btn.disabled = false;
       }
     }
