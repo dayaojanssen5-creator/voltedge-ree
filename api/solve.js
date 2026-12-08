@@ -430,18 +430,18 @@ export default async function handler(req, res) {
       return res.status(400).json({error: 'Provide 1–3 valid questions with unique IDs.'});
     }
     if (extracting && !imageBase64) return res.status(400).json({error: 'Photo required for extraction.'});
-    // GPT-OSS is text-only. Keep every diagram-dependent request on vision providers.
+    // GPT-OSS is text-only. Route image requests through vision-capable models.
     const needsVision = extracting || !!imageBase64 || (batching && batch.some(q => q.needsImage === true));
     if (batching && batch.some(q => q.needsImage === true) && !imageBase64) {
       return res.status(400).json({error: 'Reference photo required for diagram-dependent questions.'});
     }
-    // The existing UI's preferFallback flag refers to the vision providers only.
+    // Keep Groq first; preferFallback only changes the order of the backup vision providers.
     if (needsVision && preferFallback === true) visionModels.reverse();
     const models = [
-      ...(!needsVision && groqKey ? [{provider: 'groq', model: 'openai/gpt-oss-120b'}] : []),
+      ...(groqKey ? [{provider: 'groq', model: needsVision ? 'qwen/qwen3.8-27b' : 'openai/gpt-oss-120b'}] : []),
       ...visionModels
     ];
-    if (!models.length) return res.status(503).json({error: 'No vision AI configured. Keep Gemini or OpenRouter enabled for photos.'});
+    if (!models.length) return res.status(503).json({error: 'No compatible AI provider configured.'});
     if (!imageBase64 && !batching && (!textPrompt || !String(textPrompt).trim())) {
       return res.status(400).json({ error: 'Provide an image or text prompt to solve.' });
     }
@@ -547,6 +547,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       try {
         const isGemini = provider === 'gemini';
         const isGroq = provider === 'groq';
+        const isGroqVision = isGroq && needsVision;
         const endpoint = isGemini
           ? `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`
           : isGroq ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://openrouter.ai/api/v1/chat/completions';
@@ -561,9 +562,15 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
           body: JSON.stringify(isGemini ? {
             contents: [{ role: 'user', parts }],
             generationConfig: { temperature: 0, responseMimeType: 'application/json', ...(extracting || batching ? {maxOutputTokens: extracting ? 8192 : 6144} : {}) }
+          } : isGroqVision ? {
+            model, temperature: extracting ? 0.1 : 0.3,
+            reasoning_effort: extracting ? 'none' : 'low',
+            max_completion_tokens: extracting ? 5000 : 3500,
+            messages: [{role: 'user', content: [{type: 'text', text: effectiveInstruction}, ...content]}],
+            response_format: {type: 'json_object'}
           } : isGroq ? {
             model, temperature: 0, reasoning_effort: 'medium', include_reasoning: false,
-            max_completion_tokens: 6144,
+            max_completion_tokens: 3500,
             messages: [
               {role: 'system', content: effectiveInstruction},
               {role: 'user', content: parts.slice(1).map(p => p.text || '').join('\n')}
@@ -699,4 +706,3 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     return res.status(500).json({ error: err?.message || 'Internal server error in /api/solve' });
   }
 }
-
