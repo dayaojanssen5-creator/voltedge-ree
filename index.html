@@ -3534,6 +3534,21 @@ function calculatorSymbols(value = '') {
     }
     function veCooldown(error) { return Math.max(30, Number(error.retryAfterSeconds) || 60)*1000; }
     // Expand only choices that can be unambiguously recovered from the original transcription.
+
+    function veChoiceConflict(question,answer) {
+      const q=String(question||''), raw=String(answer||'').trim();
+      const marks=[...q.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];
+      if(!marks.length)return false;
+      if(marks.length!==4||marks.map(m=>m[1]).join('')!=='ABCD')return true;
+      const letter=raw.match(/^([A-D])[.)]\s*(.+)$/i);
+      if(!letter)return true;
+      const idx='ABCD'.indexOf(letter[1].toUpperCase());
+      const choice=q.slice(marks[idx].index+marks[idx][0].length,marks[idx+1]?.index??q.length).trim();
+      const normalize=t=>t.normalize('NFKC').toLowerCase().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(/\.$/,'');
+      const value=letter[2].replace(/\s+\(calculated .+\)$/i,'').trim();
+      return !choice||normalize(choice)!==normalize(value);
+    }
+
     function veAnswerIdentity(question, answer) {
       const raw=String(answer||'').trim();
       const q=String(question||'');
@@ -3757,6 +3772,8 @@ function calculatorSymbols(value = '') {
             byText.add(key);
             return [{...q, id: `p${page.photo}q${index+1}`, photoIndex: page.photo, photoTotal: pages.length}];
           });
+          const numbers=page.questions.map(q=>getScannedQuestionNumber({question:q.question}));
+          page.questions.forEach((q,i)=>{if(numbers[i]!==null&&numbers.filter(n=>n===numbers[i]).length>1)q.scanStatus='UNREADABLE';});
           const distinctCount = page.questions.length;
           const contradictoryOverflow = data.moreQuestions === true && distinctCount < MAX_SCAN_QUESTIONS;
           page.overLimit = distinctCount > MAX_SCAN_QUESTIONS || (distinctCount === MAX_SCAN_QUESTIONS && data.moreQuestions === true);
@@ -3789,7 +3806,7 @@ function calculatorSymbols(value = '') {
             if (q && !solved.has(q.id)) {
               const draftId=`${uploadId}_${q.id}`;
               veQuickContext.set(draftId,{owner:ownerId, question:q.question, originalImage:page.image, image:q.needsImage !== false ? page.image : null});
-              solved.set(q.id, {...item, draftId, question:q.question, photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
+              solved.set(q.id, {...item, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
             }
           }
           for (const q of pending) if (!solved.has(q.id)) questionErrors.set(q.id, 'Incomplete AI response');
@@ -3812,7 +3829,7 @@ function calculatorSymbols(value = '') {
         // Read pages sequentially and solve one batch at a time.
         for (const page of pages) { if (pausedReason) break; await extract(page); }
         // Only complete, readable, explicitly text-only transcriptions qualify for local calculation.
-        for(const page of pages){if(page.partial||page.overLimit||page.limitUncertain)continue;for(const q of page.questions){if(q.scanStatus!=='OK'||q.needsImage!==false||solved.has(q.id))continue;const local=veHybridTry(q.question,'photo');if(!local)continue;const draftId=`${uploadId}_${q.id}`;veQuickContext.set(draftId,{owner:ownerId,question:q.question,originalImage:page.image,image:null});solved.set(q.id,{...local,draftId,question:q.question,photoIndex:page.photo,photoTotal:pages.length,quickOnly:quickScan});questionErrors.delete(q.id);}}
+        for(const page of pages){if(page.partial||page.overLimit||page.limitUncertain)continue;for(const q of page.questions){if(q.scanStatus!=='OK'||q.needsImage!==false||solved.has(q.id))continue;const local=veHybridTry(q.question,'photo');if(!local)continue;const draftId=`${uploadId}_${q.id}`;veQuickContext.set(draftId,{owner:ownerId,question:q.question,originalImage:page.image,image:null});solved.set(q.id,{...local,draftId,question:q.question,questionNumber:getScannedQuestionNumber({question:q.question}),photoIndex:page.photo,photoTotal:pages.length,quickOnly:quickScan});questionErrors.delete(q.id);}}
         await display(false);
         // Initial allocation by original page position: 10 / 5 / 5.
         // Each provider is serial internally, but the three queues run concurrently.
@@ -3931,12 +3948,19 @@ function calculatorSymbols(value = '') {
  const f=x=>Number(x.toPrecision(9)).toString();
  const make=(title,formula,values,expression,result,unit,reference,condition)=>{
   const record=library.find(x=>x.type==='FORMULA'&&x.title===title);
-  if(!record||!Number.isFinite(result)||result<0)return null;
+  if(!record||!Number.isFinite(result) )return null;
   const answer=f(result)+' '+unit;
   return {subject:record.cat,itemType:'FORMULA',question:original,formula,keypoints:'Smart Vault: '+title+'. '+condition+'\nSuggested textbook: '+reference+' (not a page-verified citation).',calculator:expression,steps:'Given: '+values+'\nSubstitute: '+expression+'\nFinal answer: '+answer,answer,calculationChecked:true,reviewRequired:false,localSolver:true};
  };
  const pos=(...v)=>v.every(x=>Number.isFinite(x)&&x>0);
  const circuits='Alexander & Sadiku, Fundamentals of Electric Circuits', machines='Chapman, Electric Machinery Fundamentals', physics='OpenStax, University Physics', economy='Blank & Tarquin, Engineering Economy';
+
+ let tr=match('A '+n+'\\s*/\\s*'+n+'[- ]?volt,? '+n+' kVA transformer has the following constants: '+n+' (?:percent|%) resistance,? '+n+' (?:percent|%) reactance\\. (?:Determine|Find|Calculate) the voltage regulation of the transformer at full[ -]load '+n+' power factor (leading|lagging)');
+ if(tr){const [vp,vs,kva,r,x,pf]=tr.slice(1,7).map(Number);if(!pos(vp,vs,kva,r,x,pf)||pf>1||r>100||x>100)return null;
+ const sign=tr[7].toLowerCase()==='leading'?-1:1, sn=Math.sqrt(1-pf*pf), a=(r*pf+sign*x*sn)/100,b=(x*pf-sign*r*sn)/100;
+ return make('Transformer Voltage Regulation & Efficiency','$$VR=100\\left(\\sqrt{(1+r\\cos\\theta\\pm x\\sin\\theta)^2+(x\\cos\\theta\\mp r\\sin\\theta)^2}-1\\right)$$','R='+r+'%; X='+x+'%; PF='+pf+' '+tr[7]+'; full load','100 × (√((1 + '+a+')² + ('+b+')²) − 1)',100*(Math.hypot(1+a,b)-1),'%',machines,'Series equivalent circuit, negligible excitation current; r and x in per unit. Upper sign lagging, lower leading. Approximate regulation = '+f(100*a)+' %. Exact phasor magnitude used for choices.');}
+ tr=match('A '+n+'[- ]?Hz,? '+n+'[- ]?V\\s*/\\s*'+n+'[- ]?V,? '+n+' VA transformer is to be used on a '+n+'[- ]?Hz source\\. If the core flux density is to remain unchanged,? (?:determine|find|calculate) the maximum permissible primary voltage');
+ if(tr){const [f1,v1,v2,va,f2]=tr.slice(1).map(Number);if(!pos(f1,v1,v2,va,f2))return null;return make('Transformer EMF Equation & Turns Ratio','$$V_{new}=V_{old}\\frac{f_{new}}{f_{old}}$$','Primary voltage='+v1+' V; original frequency='+f1+' Hz; new frequency='+f2+' Hz',v1+' × '+f2+' ÷ '+f1,v1*f2/f1,'V',machines,'Constant core flux, unchanged turns and sinusoidal excitation; ignores insulation and thermal limitations for this exam calculation.');}
  let m=match('A balanced three-phase load draws '+n+' A (?:from|at) a '+n+' V (?:line-to-line )?supply at (?:a )?'+n+' (?:lagging|leading) power factor\\. (?:Find|Determine|Calculate) the (?:total )?real power');
  if(m){const [i,v,pf]=m.slice(1).map(Number);if(!pos(i,v,pf)||pf>1)return null;return make('Balanced Three-Phase Power (Line Values)','$$P=\\sqrt{3}V_L I_L PF$$',`${i} A; ${v} V; PF=${pf}`,`√3 × ${v} × ${i} × ${pf}`,Math.sqrt(3)*v*i*pf,'W',circuits,'Balanced sinusoidal load; line RMS values.');}
  m=match('(?:Find|Determine|Calculate) the synchronous speed of a '+n+'-pole,? '+n+' Hz (?:synchronous (?:motor|alternator|generator)|induction motor)');
@@ -3969,8 +3993,8 @@ function calculatorSymbols(value = '') {
  if(marks.length!==4||marks.map(x=>x[1]).join('')!=='ABCD')return null;
  const stem=original.slice(0,marks[0].index).replace(/\s+/g,' ').trim();
  const result=veHybridSolveCore(stem,library);if(!result)return null;
- const units={'W': ['power',1],'kW':['power',1e3],'MW':['power',1e6],'rpm':['speed',1],'Ω':['resistance',1],'kΩ':['resistance',1e3],'J':['energy',1],'kJ':['energy',1e3],'Hz':['frequency',1],'kHz':['frequency',1e3],'lm/W':['efficacy',1],'V':['voltage',1],'kV':['voltage',1e3],'PHP':['currency',1]};
- const parse=t=>{const m=t.match(/^(\d+(?:\.\d+)?)\s*(W|kW|MW|rpm|Ω|kΩ|J|kJ|Hz|kHz|lm\/W|V|kV|PHP)\.?$/);if(!m)return null;const u=units[m[2]];return {number:Number(m[1])*u[1],dimension:u[0],tolerance:.5*Math.pow(10,-(m[1].split('.')[1]||'').length)*u[1]};};
+ const units={'%':['percent',1],'W': ['power',1],'kW':['power',1e3],'MW':['power',1e6],'rpm':['speed',1],'Ω':['resistance',1],'kΩ':['resistance',1e3],'J':['energy',1],'kJ':['energy',1e3],'Hz':['frequency',1],'kHz':['frequency',1e3],'lm/W':['efficacy',1],'V':['voltage',1],'kV':['voltage',1e3],'PHP':['currency',1]};
+ const parse=t=>{const m=t.replace(/−/g,'-').match(/^([+-]?\d+(?:\.\d+)?)\s*(%|W|kW|MW|rpm|Ω|kΩ|J|kJ|Hz|kHz|lm\/W|V|kV|PHP)\.?$/);if(!m)return null;const u=units[m[2]];return {number:Number(m[1])*u[1],dimension:u[0],tolerance:.5*Math.pow(10,-(m[1].split('.')[1]||'').length)*u[1]};};
  const target=parse(result.answer);if(!target)return null;
  const options=marks.map((m,i)=>({letter:m[1],text:original.slice(m.index+m[0].length,marks[i+1]?.index??original.length).trim()}));
  const parsed=options.map(x=>({...x,parsed:parse(x.text)}));
@@ -4137,7 +4161,7 @@ function calculatorSymbols(value = '') {
         quickOnly: item.quickOnly === true,
         localSolver:item.localSolver===true,
         cacheHit:item.cacheHit===true,
-        reviewRequired: item.reviewRequired === true,
+        reviewRequired: item.reviewRequired === true || veChoiceConflict(item.question || '',item.answer),
         calculationChecked: item.calculationChecked === true,
         previousQuickAnswer: item.previousQuickAnswer || "",
         veOpen: item.veOpen === true,
@@ -4159,7 +4183,7 @@ function calculatorSymbols(value = '') {
         if (draft.quickOnly) {
           const card=document.createElement('div');
           card.className='bg-[#112240] border border-[#1E3A5F] rounded-xl px-3 py-2 space-y-1';
-          card.innerHTML=`<div class="flex items-center gap-2 flex-wrap"><span class="text-xs text-slate-400">Q${draft.displayQuestionNumber}</span><span class="flex-1 min-w-0 break-words text-sm font-bold ${draft.reviewRequired ? "text-amber-300" : "text-emerald-400"}">${escapeHtml(draft.answer)}</span><button type="button" id="ve-detail-${escapeHtml(draft.id)}" class="border border-slate-600 rounded-full px-3 py-1 text-xs text-slate-200 font-semibold disabled:opacity-50">Solution</button></div><details class="text-[11px] text-slate-400"><summary class="cursor-pointer">Question · ${draft.localSolver ? (draft.cacheHit?'Repeated local calculation · rechecked':'Local calculation · check givens') : 'AI answer, not independently verified'}</summary><p class="mt-1 text-slate-200">${formatQuestionInline(draft.question)}</p></details>`;
+          card.innerHTML=`<div class="flex items-center gap-2 flex-wrap"><span class="text-xs text-slate-400">${draft.questionNumber===null ? "Unnumbered item "+draft.displayQuestionNumber : "Q"+draft.questionNumber}</span><span class="flex-1 min-w-0 break-words text-sm font-bold ${draft.reviewRequired ? "text-amber-300" : draft.calculationChecked ? "text-emerald-400" : "text-slate-200"}">${escapeHtml(draft.answer)}</span><button type="button" id="ve-detail-${escapeHtml(draft.id)}" class="border border-slate-600 rounded-full px-3 py-1 text-xs text-slate-200 font-semibold disabled:opacity-50">Solution</button></div><details class="text-[11px] text-slate-400"><summary class="cursor-pointer">Question · ${draft.localSolver ? (draft.cacheHit?'Repeated local calculation · rechecked':'Local calculation · check givens') : 'AI answer, not independently verified'}</summary><p class="mt-1 text-slate-200">${formatQuestionInline(draft.question)}</p></details>`;
           card.querySelector('button').onclick=()=>veOpenSolution(draft.id);
           if(veQuickContext.get(draft.id)?.originalImage){
             const re=document.createElement('button');re.type='button';re.className='text-xs text-amber-300 underline';re.textContent=draft.reviewRequired?'Review original choices':'Re-read choices';re.onclick=()=>veRecheckChoice(draft.id);card.appendChild(re);
