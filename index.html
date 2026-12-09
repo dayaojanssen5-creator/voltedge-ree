@@ -245,6 +245,13 @@
       #guide-scan-panel .ve-scan-mode-grid {grid-template-columns:minmax(0,1fr);}
       #guide-scan-panel .ve-scan-mode-grid > button {min-height:60px;}
     }
+
+    #tab-guide .ve-scan-heading {padding:8px 10px;min-height:0;}
+    #tab-guide .ve-scan-heading h2 {line-height:1.3;}
+    #tab-guide .ve-scan-heading p {font-size:11px;line-height:1.35;}
+    #tab-guide .ve-scan-heading > div:last-child {padding:4px 8px;border-radius:9px;}
+    #tab-guide .ve-scan-heading #guide-count-label {font-size:13px;line-height:1.2;}
+    @media(max-width:480px){#tab-guide .ve-scan-heading {padding:7px 9px;gap:6px;}}
 </style>
 </head>
 <body class="pcb-pattern">
@@ -555,9 +562,9 @@
 
           <!-- TAB 2: UPLOAD, EXERCISE QUIZ & WORKED GUIDES -->
           <section id="tab-guide" class="space-y-3.5 animate-view">
-            <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-3.5 flex items-center justify-between gap-3">
-              <div>
-                <h2 class="font-heading font-extrabold text-base text-white">Scan &amp; Solve</h2>
+            <div class="ve-scan-heading bg-[#112240] border border-[#1E3A5F] rounded-xl flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h2 class="font-heading font-extrabold text-sm text-white">Scan &amp; Solve</h2>
                 <p class="text-xs text-slate-400">Upload one photo of problems. Answers are sorted by question number, lowest first.</p>
               </div>
               <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-1.5 text-center shrink-0">
