@@ -383,7 +383,36 @@ function checkReviewLoad(problem, detailed=false) {
   if(detailed)Object.assign(out,{itemType:'FORMULA',formula,shortcut:'N/A',keypoints,steps:steps+'\nVerification:\n'+answer,calculator,distractors:[]});
   return out;
 }
+// Horizontal illuminance at a corner of a square horizontal working plane.
+function checkSquareTableIlluminance(problem,detailed=false){
+  const q=String(problem.question||'');
+  const choices=printedChoices(q);
+  if(choices.length!==4)return null;
+  const stem=q.slice(0,q.search(/(?:^|\s)A[.)]\s+/));
+  if(!/\b(?:lamp|point source)\b/i.test(stem)||!/\b(?:illumination|illuminance)\b/i.test(stem)||!/\bcorner\b/i.test(stem)||!/\bcent(?:er|re)\b/i.test(stem)||!/\b(?:table|working plane)\b/i.test(stem)||/\b(?:tilted|inclined|vertical|multiple|two lamps|reflection)\b/i.test(stem))return null;
+  const intensity=stem.match(/\b(\d+(?:\.\d+)?)\s*[- ]?\s*(?:candela(?:s)?|cd)\b/i);
+  const height=stem.match(/\b(\d+(?:\.\d+)?)\s*(m|meters?|metres?|ft|feet)\s+above\b/i);
+  const side=stem.match(/\b(\d+(?:\.\d+)?)\s*(m|meters?|metres?|ft|feet)\s+square\b/i);
+  const fc=/\bfoot[ -]?candles?\b|\bfc\b/i.test(stem);
+  if(!intensity||!height||!side||(!fc&&!/\blux\b/i.test(stem)))return null;
+  const meters=m=>Number(m[1])*(/^(ft|feet)$/i.test(m[2])?0.3048:1);
+  const I=Number(intensity[1]),h=meters(height),a=meters(side);
+  if(!(I>0&&h>0&&a>0))return null;
+  const d=Math.hypot(h,a/2,a/2),lux=I*h/d**3, value=fc?lux*0.09290304:lux,unit=fc?'fc':'lux';
+  const matches=choices.filter(c=>{
+    const m=c.text.match(/^(\d+(?:\.\d+)?)\s*(?:fc|foot[ -]?candles?|lux|lx)?\.?$/i);
+    if(!m)return false;
+    if(fc&&/\b(?:lux|lx)\b/i.test(c.text)||!fc&&/\b(?:fc|foot[ -]?candles?)\b/i.test(c.text))return false;
+    return Math.abs(Number(m[1])-value)<=0.5*10**(-(m[1].split('.')[1]||'').length)+1e-10;
+  });
+  const answer=matches.length===1?matches[0].letter+'. '+matches[0].text+(/\d$/.test(matches[0].text)?' '+unit:''):'No matching option — '+value.toPrecision(5)+' '+unit;
+  const out={...problem,subject:'EE',answer,calculationChecked:true,reviewRequired:matches.length!==1};
+  if(detailed)Object.assign(out,{itemType:'FORMULA',formula:'$$E_h=\\frac{I\\cos\\theta}{d^2}=\\frac{Ih}{d^3}$$',shortcut:'$$d=\\sqrt{h^2+2(a/2)^2}$$',keypoints:'Horizontal illuminance requires the cosine of the incidence angle measured from the surface normal. An isotropic source does not eliminate this correction.',steps:'Given:\n$I='+I+'\\,\\text{cd}$\n$h='+h+'\\,\\text{m}$\n$a='+a+'\\,\\text{m}$\nRequired:\nHorizontal illuminance at the corner in '+unit+'.\nCalculation:\n$$d=\\sqrt{'+h+'^2+2('+a+'/2)^2}='+d.toFixed(5)+'\\,\\text{m}$$\n$$E_h=\\frac{'+I+'('+h+')}{d^3}='+lux.toFixed(5)+'\\,\\text{lx}$$'+(fc?'\n$$E_h='+lux.toFixed(5)+'(0.09290304)='+value.toFixed(5)+'\\,\\text{fc}$$':'')+'\nVerification:\n'+answer,calculator:I+' × '+h+' ÷ (√('+h+'² + 2 × ('+a+' ÷ 2)²))³'+(fc?' × 0.09290304':'')+' = '+value.toPrecision(5)+' '+unit,distractors:[]});
+  return out;
+}
 function checkSupportedProblem(problem, detailed=false) {
+  const illuminationResult=checkSquareTableIlluminance(problem,detailed);
+  if(illuminationResult)return illuminationResult;
   const loadResult=checkReviewLoad(problem,detailed);
   if(loadResult)return loadResult;
   const q=String(problem.question||'');
