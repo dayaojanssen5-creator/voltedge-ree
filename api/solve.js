@@ -410,7 +410,32 @@ function checkSquareTableIlluminance(problem,detailed=false){
   if(detailed)Object.assign(out,{itemType:'FORMULA',formula:'$$E_h=\\frac{I\\cos\\theta}{d^2}=\\frac{Ih}{d^3}$$',shortcut:'$$d=\\sqrt{h^2+2(a/2)^2}$$',keypoints:'Horizontal illuminance requires the cosine of the incidence angle measured from the surface normal. An isotropic source does not eliminate this correction.',steps:'Given:\n$I='+I+'\\,\\text{cd}$\n$h='+h+'\\,\\text{m}$\n$a='+a+'\\,\\text{m}$\nRequired:\nHorizontal illuminance at the corner in '+unit+'.\nCalculation:\n$$d=\\sqrt{'+h+'^2+2('+a+'/2)^2}='+d.toFixed(5)+'\\,\\text{m}$$\n$$E_h=\\frac{'+I+'('+h+')}{d^3}='+lux.toFixed(5)+'\\,\\text{lx}$$'+(fc?'\n$$E_h='+lux.toFixed(5)+'(0.09290304)='+value.toFixed(5)+'\\,\\text{fc}$$':'')+'\nVerification:\n'+answer,calculator:I+' × '+h+' ÷ (√('+h+'² + 2 × ('+a+' ÷ 2)²))³'+(fc?' × 0.09290304':'')+' = '+value.toPrecision(5)+' '+unit,distractors:[]});
   return out;
 }
+// Floodlighting lumen method: only explicit inputs, no inferred lamp rating.
+function checkFloodlighting(problem,detailed=false){
+  const q=String(problem.question||'');
+  const choices=printedChoices(q);
+  if(choices.length!==4)return null;
+  const stem=q.slice(0,q.search(/(?:^|\s)A[.)]\s+/));
+  if(!/flood[ -]?light/i.test(stem)||!/(?:number|how many)\s+(?:of\s+)?(?:lamps|projectors)/i.test(stem))return null;
+  const dim=stem.match(/([\d.]+)\s*m(?:eters?|etres?)?\s+wide\s+and\s+([\d.]+)\s*m(?:eters?|etres?)?\s+high/i);
+  const power=stem.match(/([\d,]+(?:\.\d+)?)\s*[- ]?\s*(?:watts?|W)\s+lamps?\b/i);
+  const efficacy=stem.match(/([\d.]+)\s*(?:lm|lumens?)\s*\/\s*(?:watts?|W)\b/i);
+  const illum=stem.match(/([\d.]+)\s*(?:lux|lx)\b/i);
+  const factor=(name)=>stem.match(new RegExp(name+'\\s*(?:[,;:]?\\s*[\\u0370-\\u03ffA-Za-z]{1,3}\\s*)?\\s*(?:=|of|is|:)\\s*([\\d.]+)','i'));
+  const cu=factor('coefficient of utilization'),mf=factor('maintenance factor'),wf=factor('waste light factor');
+  if(!dim||!power||!efficacy||!illum||!cu||!mf||!wf)return null;
+  const [w,h,p,k,e,u,m,f]=[dim[1],dim[2],power[1],efficacy[1],illum[1],cu[1],mf[1],wf[1]].map(v=>Number(v.replace(/,/g,'')));
+  if(![w,h,p,k,e,u,m,f].every(v=>Number.isFinite(v)&&v>0)||u>1||m>1||f<1)return null;
+  const area=w*h,flux=p*k,required=e*area*f/(u*m),n=required/flux,count=Math.ceil(n-1e-10);
+  const matches=choices.filter(c=>{const a=c.text.match(/^(\d+)\s*(?:lamps?|projectors?)?\.?$/i);return a&&Number(a[1])===count;});
+  const answer=matches.length===1?matches[0].letter+'. '+count+' lamps':'No matching option — '+count+' lamps';
+  const out={...problem,subject:'EE',answer,calculationChecked:true,reviewRequired:matches.length!==1};
+  if(detailed)Object.assign(out,{itemType:'FORMULA',formula:'$$N=\\frac{E A W_f}{P K C_u M_f}$$',shortcut:'N/A',keypoints:'Use the lumen method with the stated utilization, maintenance and waste-light factors. Round the required lamp count upward. This is a lumen-method estimate, not a full beam coverage design.',steps:'Given:\nWidth = '+w+' m\nHeight = '+h+' m\nLamp power = '+p+' W\nLuminous efficacy = '+k+' lm/W\nIlluminance = '+e+' lux\nUtilization factor = '+u+'\nMaintenance factor = '+m+'\nWaste light factor = '+f+'\nRequired:\nNumber of lamps.\nCalculation:\n$$A='+w+'\\times '+h+'='+area+'\\,\\text{m}^2$$\n$$\\Phi='+p+'\\times '+k+'='+flux+'\\,\\text{lm}$$\n$$N=\\frac{'+e+'('+area+')('+f+')}{'+flux+'('+u+')('+m+')}='+n.toFixed(4)+'$$\nRound upward to '+count+' lamps.\nVerification:\n'+answer,calculator:e+' × '+area+' × '+f+' ÷ ('+flux+' × '+u+' × '+m+') = '+n.toFixed(4)+'; round upward.',distractors:[]});
+  return out;
+}
 function checkSupportedProblem(problem, detailed=false) {
+  const floodResult=checkFloodlighting(problem,detailed);
+  if(floodResult)return floodResult;
   const illuminationResult=checkSquareTableIlluminance(problem,detailed);
   if(illuminationResult)return illuminationResult;
   const loadResult=checkReviewLoad(problem,detailed);
