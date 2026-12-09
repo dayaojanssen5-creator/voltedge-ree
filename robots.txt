@@ -1,3 +1,0 @@
-User-agent: *
-Disallow: /api/
-Sitemap: https://voltedge-ree.vercel.app/sitemap.xml

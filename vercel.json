@@ -1,8 +1,0 @@
-{
-  "functions": {
-    "api/solve.js": {
-      "maxDuration": 60,
-      "includeFiles": "index.html"
-    }
-  }
-}
