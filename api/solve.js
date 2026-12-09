@@ -545,7 +545,47 @@ function relevantStudyGuide(text){
   const input=String(text||'');
   return STUDY_REFERENCE_TOPICS.filter(t=>t.match.test(input)).flatMap(t=>t.notes).join('\n');
 }
+// Explicit-input calculation checks; no guessed code table values.
+function checkExplicitStudyProblem(problem,detailed=false){
+  const q=String(problem.question||''), choices=printedChoices(q);
+  if(choices.length!==4)return null;
+  const stem=q.slice(0,q.search(/(?:^|\s)A[.)]\s+/));
+  let value,unit,formula,steps,calculator,keypoints;
+  const d=stem.match(/(?:object|surface|point)\s+(?:which\s+is\s+|is\s+)?(\d+(?:\.\d+)?)\s*(cm|mm|m|ft|inches|in)\s+(?:under|below)\s+(?:it|the lamp)/i)||stem.match(/\b(\d+(?:\.\d+)?)\s*(cm|mm|m|ft|inches|in)\s+above\s+(?:the\s+|an?\s+)?(?:object|surface|point)/i);
+  if(d&&/\bhow (?:much|far)\b/i.test(stem)&&/\blower(?:ed)?\b/i.test(stem)&&/\bdouble\s+(?:the\s+)?(?:illumination|illuminance)\b/i.test(stem)&&/\blamp\b/i.test(stem)&&!/\b(?:angle|inclined|tilted|multiple|different|horizontal distance|corner|two lamps)\b/i.test(stem)){
+    const h=Number(d[1]);if(!(h>0))return null;
+    unit=d[2].toLowerCase();if(unit==='inches')unit='in';
+    value=h*(1-1/Math.sqrt(2));
+    formula='$$\\Delta d=d_1(1-1/\\sqrt{2})$$';
+    keypoints='Assume unchanged source intensity and normal incidence. The requested displacement is not the remaining height.';
+    steps='Given:\nInitial distance = '+h+' '+unit+'\nFinal illumination = twice initial illumination\nRequired:\nDistance lowered.\nCalculation:\nRemaining height = '+(h/Math.sqrt(2)).toFixed(5)+' '+unit+'\nDistance lowered = '+h+' minus remaining height = '+value.toFixed(5)+' '+unit;
+    calculator=h+' × (1 − 1 ÷ √2)';
+  } else {
+    const base=stem.match(/\b(?:base|uncorrected|initial|rated)\s+ampacity\s*(?:of|is|=|:)?\s*(\d+(?:\.\d+)?)\s*A\b/i);
+    const df=stem.match(/\b(?:derating|adjustment|grouping)\s+factor\s*(?:of|is|=|:)?\s*(\d+(?:\.\d+)?)\s*(%?)/i);
+    const cf=stem.match(/\b(?:temperature\s+)?correction\s+factor\s*(?:of|is|=|:)?\s*(\d+(?:\.\d+)?)\s*(%?)/i);
+    if(!base||!df||!cf||!/\bcorrected ampacity\b/i.test(stem)||/\b(?:breaker|fuse|minimum base|required base|overcurrent)\b/i.test(stem))return null;
+    const a=Number(base[1]),f=Number(df[1])/(df[2]?100:1),c=Number(cf[1])/(cf[2]?100:1);
+    if(!(a>0&&f>0&&f<=1&&c>0&&c<=1.5))return null;
+    value=a*f*c;unit='A';formula='$$I_z=I_{base}DF\\,CF$$';
+    keypoints='Use only the supplied adjustment and correction factors. This calculation is not a determination of permissible breaker rating.';
+    steps='Given:\nBase ampacity = '+a+' A\nAdjustment factor = '+f+'\nTemperature correction factor = '+c+'\nRequired:\nCorrected ampacity.\nCalculation:\n'+a+' × '+f+' × '+c+' = '+value.toFixed(5)+' A';
+    calculator=a+' × '+f+' × '+c;
+  }
+  if(!Number.isFinite(value))return null;
+  const matches=choices.filter(c=>{
+    const m=c.text.match(/^([\d,]+(?:\.\d+)?)\s*([A-Za-z]+)?\.?$/);
+    if(!m||m[2]&&m[2].toLowerCase()!==unit.toLowerCase())return false;
+    const n=Number(m[1].replace(/,/g,'')), precision=(m[1].split('.')[1]||'').length;
+    return Math.abs(n-value)<=0.5*10**(-precision)+1e-10;
+  });
+  const answer=matches.length===1?matches[0].letter+'. '+matches[0].text+(/\d$/.test(matches[0].text)?' '+unit:''):'No matching option — '+Number(value.toPrecision(7))+' '+unit;
+  const out={...problem,answer,subject:'EE',calculationChecked:true,reviewRequired:matches.length!==1};
+  if(detailed)Object.assign(out,{itemType:'FORMULA',formula,shortcut:'N/A',keypoints,steps:steps+'\nVerification:\n'+answer,calculator,distractors:[]});
+  return out;
+}
 function checkSupportedProblem(problem, detailed=false) {
+  const explicit=checkExplicitStudyProblem(problem,detailed);if(explicit)return explicit;
   const floodResult=checkFloodlighting(problem,detailed);
   if(floodResult)return floodResult;
   const illuminationResult=checkSquareTableIlluminance(problem,detailed);
@@ -570,14 +610,14 @@ function checkSupportedProblem(problem, detailed=false) {
     }
   }
   // A letter must never be paired with a value absent from its printed choice.
-  const letter=String(problem.answer||'').match(/^([A-D])[.)]\s*(.*)/i);
+  const letter=String(problem.answer||'').trim().match(/^([A-D])(?:[.)]\s*|\s+)(.*)/i);
   if(letter&&choices.length===4){
     const selected=choices.find(c=>c.letter===letter[1].toUpperCase());
     const a=letter[2].match(/^([+-]?[\d,]+(?:\.\d+)?)\s*([a-zA-Z%Ω]+)?/);
     const b=selected?.text.match(/^([+-]?[\d,]+(?:\.\d+)?)\s*([a-zA-Z%Ω]+)?/);
-    if(a&&b&&a[2]===b[2]&&Number(a[1].replace(/,/g,''))!==Number(b[1].replace(/,/g,''))) return {...problem,reviewRequired:true,answer:'Review required — answer value differs from printed option: '+problem.answer};
+    if(a&&b&&((a[2]&&b[2]&&a[2]!==b[2])||Number(a[1].replace(/,/g,''))!==Number(b[1].replace(/,/g,'')))) return {...problem,reviewRequired:true,answer:'Review required — answer value differs from printed option: '+problem.answer};
   }
-  return {...problem,reviewRequired:/^(?:no correct option|no matching|no exact|cannot determine|insufficient|review required)/i.test(String(problem.answer||''))};
+  return {...problem,reviewRequired:problem.reviewRequired===true||/^(?:no correct option|no matching|no exact|cannot determine|insufficient|review required|unreadable)/i.test(String(problem.answer||'').trim())};
 }
 
 function attachChoiceLetterIfMissing(problem = {}) {
