@@ -1,0 +1,31 @@
+# VoltEdge REE
+
+Powering Future REEs. Independent AI-assisted Philippine electrical engineering board exam review platform, free during beta.
+
+## Independent operation
+
+The deployed website does not use a personal ChatGPT account, ChatGPT Plus, browser session, or conversation history. The production application uses Vercel for hosting and server functions, Supabase for account/data services, and independently configured Groq, Gemini and OpenRouter API credentials. A ChatGPT subscription ending does not change these runtime dependencies. Each external service remains subject to its own availability, quota, credentials and terms.
+
+Keep all provider secrets in server-side Vercel environment variables. Never commit secret values or expose service-role keys in HTML. Existing solver configuration references GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY, optional GEMINI_MODEL, SUPABASE_URL (or NEXT_PUBLIC_SUPABASE_URL), and Supabase keys. Review current source and deployment settings before changing them; do not rotate working keys merely because a ChatGPT subscription expires.
+
+OpenAI API integration is not currently required or implemented. If added later, it must be optional, disabled by default, separately billed, server-side only, and fail open to existing providers when unavailable. Never automate a personal ChatGPT browser session for website users.
+
+## Maintenance
+
+Production: https://voltedge-ree.vercel.app/ . Main branch is the deployment source. Check Vercel deployment status after each commit; test before claiming a release works. Keep backups of code and authorized database data; never commit private student data or API secrets. Preserve current account and scanning safeguards, the free beta policy, and the existing UI branding.
+
+## Accuracy and development roadmap
+
+1. Expand independently tested engineering calculation modules; verify formulas, units, conditions and rounding. Existing modules cover limited problem families, not the entire REE syllabus.
+2. Build a curated knowledge bank from authorized materials, with private provenance and code-edition metadata. Do not promote AI guesses to shared verified knowledge. No review-center names in public UI or solver content.
+3. Preserve exact scanned questions and choices; flag unreadable images and missing data. Never force a choice or invent a table value. Quick and detailed answers should agree. Unverified results must not be represented as independently verified.
+4. Improve routing and provider-specific quota/cooldown handling without discarding completed results. Keep optional paid providers off until explicitly configured and budgeted.
+5. Enforce account-level scan quotas and access controls server-side; target 10 scans/day during beta. Audit actual enforcement before claiming it works.
+6. Build durable per-user mistake history, adaptive review and readiness estimates. Keep Daily 10 and Recap Quiz separate. Preserve student data and active quiz progress across updates. Do not claim readiness estimates are official exam predictions.
+7. Maintain SEO metadata and sitemap; Google Search Console ownership verification requires the site owner. Indexing is not guaranteed.
+
+## Release checks
+
+Test account login, scans (including unclear photos and diagram-dependent questions), quick/detailed consistency, original answer choices, supported calculations, rate-limit fallback, save/reload, mobile layout, and quiz progress. Regression examples: 100 cd lamp 2 m above center of a 3 m square horizontal table gives corner illuminance 0.749776 fc; 100 kVA transformer at 75% load, 98% maximum efficiency and unity PF gives iron loss 765.306 W. Verify inputs and assumptions before applying these examples. Test all changes on representative variants and cases with no matching option. Do not claim guaranteed AI correctness.
+
+This document records maintenance policy and planned work; it does not certify that pending features or live deployment tests are complete.
