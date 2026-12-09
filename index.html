@@ -746,6 +746,7 @@
               <span id="vault-count-badge" class="text-[10px] font-mono-code px-2 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30 font-bold">— Library Items</span>
             </div>
 
+            <p id="ve-vault-review-notice" class="text-[11px] text-slate-400 leading-relaxed">Study reference library · Technical review in progress. Verify code-specific rules against the applicable PEC edition.</p>
             <div id="ve-vault-menu" class="grid grid-cols-1 sm:grid-cols-2 gap-2" aria-label="Smart Vault sections">
               <button type="button" onclick="veVaultView('FORMULA')" class="text-left p-3 rounded-xl bg-[#112240] border border-amber-400/40"><strong class="text-amber-400 text-xs">Foundation Formulas</strong><p class="text-xs text-slate-300">Browse by subject and topic</p></button>
               <button type="button" onclick="veVaultView('THEORY')" class="text-left p-3 rounded-xl bg-[#112240] border border-sky-400/40"><strong class="text-sky-400 text-xs">Engineering Knowledge Bank</strong><p class="text-xs text-slate-300">Curated concepts and reference methods</p></button>
@@ -1258,7 +1259,7 @@
       {
         match: 'Power Factor Correction Capacitor',
         shortcut: '$$Q_c = P\\left(\\frac{\\sqrt{1 - \\text{pf}_1^2}}{\\text{pf}_1} - \\frac{\\sqrt{1 - \\text{pf}_2^2}}{\\text{pf}_2}\\right)$$',
-        shortcutNote: 'Use this when given PF values directly instead of angles θ₁ and θ₂.',
+        shortcutNote: 'Use for initial and target lagging PF values; use signed reactive power for leading PF.',
         practiceQ: 'A 100 kW inductive load at 0.707 lagging PF is corrected to 0.95 lagging PF. Find required capacitor kVAR.',
         howToUse: '1) Convert PF to angles: θ₁ = arccos(0.707) = 45°, θ₂ = arccos(0.95) = 18.19°.\n2) Multiply P × (tan 45° - tan 18.19°) = 100 × (1 - 0.3287) = 67.13 kVAR.'
       },
@@ -1273,7 +1274,7 @@
         match: 'Maximum Power Transfer',
         shortcut: '$$P_{\\max} = \\frac{V_{\\text{Th}}^2}{4 R_{\\text{Th}}} \\quad (\\text{at } \\eta = 50\\%)$$',
         shortcutNote: 'Works for both DC and AC (when X_L = -X_Th cancels reactance).',
-        practiceQ: 'A Thevenin source has V_Th = 24 V and Z_Th = 6 + j8 Ω. Find maximum average power delivered to a conjugate-matched load.',
+        practiceQ: 'A Thevenin source has V_Th = 24 V and Z_Th = 6 + j8 Ω. Find maximum average power delivered to a conjugate-matched load (24 V RMS).',
         howToUse: '1) Set load Z_L = Z_Th* = 6 - j8 Ω so reactances cancel.\n2) Use only R_Th = 6 Ω in denominator: P_max = 24² / (4 × 6) = 24 W.'
       },
       {
@@ -1323,7 +1324,7 @@
         shortcut: '$$\\text{Casio: SHIFT } + \\text{ Pol}(x, y) \\implies r, \\theta$$',
         shortcutNote: 'Instant rectangular-to-polar conversion without manual arctan quadrant checks.',
         practiceQ: 'Convert Z = 3 - j4 Ω into polar form r∠θ.',
-        howToUse: '1) Press SHIFT + (+) on Casio fx-991EX to enter Pol(3, -4).\n2) Read r = 5 Ω and θ = -53.13° → 5∠-53.13° Ω.'
+        howToUse: '1) Use the Pol(3, -4) function in the calculator mode that supports it; set degrees first.\n2) Read r = 5 Ω and θ = -53.13° → 5∠-53.13° Ω.'
       },
       {
         match: 'Laplace Transform Table',
@@ -5488,7 +5489,7 @@ function calculatorSymbols(value = '') {
     "title": "RA 7920",
     "answer": "New Electrical Engineering Law of the Philippines.",
     "note": "New Electrical Engineering Law of the Philippines.",
-    "trap": "Consult statutory text for scope, qualifications and exceptions.",
+    "trap": "RA 7920, Section 1. Source: https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
     "formula": "",
     "calc": ""
   },
@@ -5497,9 +5498,9 @@ function calculatorSymbols(value = '') {
     "cat": "ESAS",
     "topic": "Engineering law",
     "title": "Signing and sealing",
-    "answer": "Electrical plans requiring professional signature and seal are within PEE authority.",
-    "note": "Electrical plans requiring professional signature and seal are within PEE authority.",
-    "trap": "Check RA 7920 and applicable regulations for exact scope.",
+    "answer": "RA 7920 Section 31(a) gives PEEs sole authority to seal electrical plans; Section 34 addresses preparation, supervision, signature and seal requirements.",
+    "note": "RA 7920 Section 31(a) gives PEEs sole authority to seal electrical plans; Section 34 addresses preparation, supervision, signature and seal requirements.",
+    "trap": "See Sections 31(a), 33–34 for scope and conditions. Source: https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
     "formula": "",
     "calc": ""
   },
@@ -5778,7 +5779,7 @@ function calculatorSymbols(value = '') {
     "title": "Power Factor Correction Capacitor kVAR",
     "formula": "$$Q_c = P(\\tan\\theta_1 - \\tan\\theta_2), \\quad C = \\frac{Q_c}{2\\pi f V^2}$$",
     "calc": "θ1 = cos⁻¹(pf1), θ2 = cos⁻¹(pf2) → P × (tan(θ1) - tan(θ2))",
-    "note": "For 3-phase delta bank, C_per_phase = Q_c,3φ / (3 × 2πf V_L²); for wye bank, divide by V_L² instead of 3V_L²."
+    "note": "Use positive capacitor VAR for lagging-load correction; use signed reactive power if initial or target PF is leading. C is in F when Q is in var, V in RMS volts and f in Hz. For balanced three-phase banks, C per phase = Qtotal/(3ωVL²) in delta or Qtotal/(ωVL²) in wye."
   },
   {
     "type": "FORMULA",
@@ -5794,7 +5795,7 @@ function calculatorSymbols(value = '') {
     "title": "Maximum Power Transfer Theorem (AC & DC)",
     "formula": "$$Z_L=Z_{\\rm Th}^*,\\quad P_{\\max}=\\frac{|V_{\\rm Th,rms}|^2}{4R_{\\rm Th}}$$",
     "calc": "If Z_Th = R + jX, set Z_L = R - jX; P_max = V_rms² ÷ (4 × R_Th)",
-    "note": "Peak sinusoidal voltage uses denominator 8R. DC uses denominator 4R. For resistive-only load RL=|ZTh|."
+    "note": "Requires positive Thevenin resistance and an adjustable passive load. For peak sinusoidal voltage use denominator 8R; for DC use 4R. For a purely resistive adjustable load RL = |ZTh|."
   },
   {
     "type": "FORMULA",
@@ -5802,7 +5803,7 @@ function calculatorSymbols(value = '') {
     "title": "Transformer EMF Equation & Turns Ratio",
     "formula": "$$E = 4.44\\, f\\, N\\, \\Phi_{\\max}, \\quad a = \\frac{N_1}{N_2} = \\frac{E_1}{E_2} = \\frac{I_2}{I_1}$$",
     "calc": "4.44 × f × N × Φ_max (Φ_max in Webers)",
-    "note": "Φ_max = B_max × A_core. Referred impedance Z₁' = a² Z₂."
+    "note": "EMF equation assumes sinusoidal flux; E is RMS. Current ratio is ideal, neglecting excitation current. Impedance referred from secondary to primary is a²Z₂."
   },
   {
     "type": "FORMULA",
@@ -5840,9 +5841,9 @@ function calculatorSymbols(value = '') {
     "type": "FORMULA",
     "cat": "EE",
     "title": "Synchronous Speed & Induction Motor Slip",
-    "formula": "$$N_s = \\frac{120 f}{P}, \\quad s = \\frac{N_s - N_r}{N_s}, \\quad f_r = s f$$",
+    "formula": "$$N_s=\\frac{120f}{P},\\quad s=\\frac{N_s-N_r}{N_s},\\quad f_r=|s|f$$",
     "calc": "(120 × f) ÷ P; slip s = (Ns - Nr) ÷ Ns",
-    "note": "Rotor frequency f_r equals slip times stator frequency f."
+    "note": "Rotor frequency magnitude is |s|f; for normal motoring s≥0. Negative slip denotes generating operation."
   },
   {
     "type": "FORMULA",
@@ -5857,7 +5858,7 @@ function calculatorSymbols(value = '') {
     "cat": "EE",
     "title": "DC Generator EMF & Motor Back-EMF",
     "formula": "$$E_g = \\frac{P \\Phi Z N}{60 A}, \\quad V_t = E_g - I_a R_a\\text{ (Gen)}, \\quad V_t = E_b + I_a R_a\\text{ (Motor)}$$",
-    "calc": "Lap winding: A = P parallel paths; Wave winding: A = 2 parallel paths.",
+    "calc": "Simplex lap: A = P; simplex wave: A = 2. For multiplex winding multiply by winding multiplicity. Terminal equations neglect brush drop.",
     "note": "Developed electromagnetic torque T_d = (P Φ Z I_a) / (2π A) = (E_b I_a) / ω_m."
   },
   {
@@ -5865,7 +5866,7 @@ function calculatorSymbols(value = '') {
     "cat": "EE",
     "title": "Synchronous Generator Real & Reactive Power",
     "formula": "$$P = \\frac{|E_f||V_t|}{X_s}\\sin\\delta, \\quad Q = \\frac{|E_f||V_t|\\cos\\delta - |V_t|^2}{X_s}$$",
-    "calc": "DEG mode: (E_f × V_t ÷ X_s) × sin(δ) (per-phase or 3φ with line values)",
+    "calc": "DEG mode: (Ef × Vt ÷ Xs) × sin(δ) gives per-phase W for phase RMS values. Multiply by 3 for balanced total; equivalent line-to-line expression uses both voltages on the same basis.",
     "note": "Per-phase RMS values, negligible resistance, cylindrical rotor. Multiply by three for balanced three-phase total. Maximum real power at delta=90 degrees."
   },
   {
@@ -5874,7 +5875,7 @@ function calculatorSymbols(value = '') {
     "title": "Transmission Line ABCD Parameters",
     "formula": "$$V_S = A V_R + B I_R, \\quad I_S = C V_R + D I_R, \\quad A D - B C = 1$$",
     "calc": "Short line: A = D = 1, B = Z, C = 0; Nominal-π: A = D = 1 + YZ/2, B = Z",
-    "note": "Percent voltage regulation = [(|V_S|/|A| - |V_R,FL|) / |V_R,FL|] × 100%."
+    "note": "AD−BC=1 for reciprocal networks. Regulation formula holds sending voltage fixed; use the same phase or line voltage basis."
   },
   {
     "type": "FORMULA",
@@ -5930,7 +5931,7 @@ function calculatorSymbols(value = '') {
     "title": "Lumen Method (Indoor Lighting Design)",
     "formula": "$$N = \\frac{E \\times A}{\\Phi_{\\text{lamp}} \\times n \\times \\text{CU} \\times \\text{LLF}}$$",
     "calc": "(Lux × Area) ÷ (Lumens_per_lamp × Lamps_per_luminaire × CU × LLF)",
-    "note": "LLF (Light Loss Factor) = Maintenance Factor (MF)."
+    "note": "LLF is the product of applicable light-loss factors. Maintenance factor can serve the same role when defined on the same basis. N is luminaires; round upward."
   },
   {
     "type": "FORMULA",
@@ -5938,7 +5939,7 @@ function calculatorSymbols(value = '') {
     "title": "RC & RL First-Order Transient Response",
     "formula": "$$x(t) = x(\\infty) + [x(0^+) - x(\\infty)] e^{-t/\\tau}, \\quad \\tau_{RC} = RC, \\quad \\tau_{RL} = \\frac{L}{R}$$",
     "calc": "Capacitor voltage v_C(0⁺) = v_C(0⁻); Inductor current i_L(0⁺) = i_L(0⁻).",
-    "note": "Steady state is reached in approximately 5 time constants (5τ)."
+    "note": "R is the equivalent resistance seen by the storage element with independent sources deactivated and dependent sources retained. Approximately 99.3% of the change is complete at 5τ."
   },
   {
     "type": "FORMULA",
@@ -5962,7 +5963,7 @@ function calculatorSymbols(value = '') {
     "title": "Economic Dispatch (Equal Incremental Cost)",
     "formula": "$$\\frac{dC_1}{dP_1} = \\frac{dC_2}{dP_2} = \\lambda, \\quad P_1 + P_2 = P_D$$",
     "calc": "Set incremental fuel cost derivatives equal and solve with P1 + P2 = P_demand.",
-    "note": "Ignores transmission losses unless penalty factors L_i are specified."
+    "note": "Lossless dispatch for generators not at output limits; enforce minimum/maximum outputs and use penalty factors when transmission losses are included."
   },
   {
     "type": "FORMULA",
@@ -5986,7 +5987,7 @@ function calculatorSymbols(value = '') {
     "title": "Autotransformer Rating Advantage",
     "formula": "$$\\frac{S_{\\text{auto}}}{S_{2\\text{-wdg}}} = \\frac{V_H}{V_H - V_L} = \\frac{1}{1 - (V_L / V_H)}$$",
     "calc": "Conductively transferred power = S_auto × (V_L / V_H).",
-    "note": "Closer voltage ratio V_H / V_L gives higher kVA rating advantage and higher efficiency."
+    "note": "Rating ratio applies when the same two-winding transformer is reconnected in a suitable additive autotransformer arrangement within winding voltage/current limits. Closer terminal voltages increase rating advantage; efficiency also depends on losses."
   },
   {
     "type": "FORMULA",
@@ -6002,15 +6003,15 @@ function calculatorSymbols(value = '') {
     "title": "PEC Voltage Drop (Single-Phase & Three-Phase)",
     "formula": "$$\\text{VD}_{1\\phi} = \\frac{2 K I L}{\\text{CM}}, \\quad \\text{VD}_{3\\phi} = \\frac{\\sqrt{3} K I L}{\\text{CM}}$$",
     "calc": "Copper K ≈ 12.9 Ω·CM/ft; Aluminum K ≈ 21.2 Ω·CM/ft (L = one-way length in ft)",
-    "note": "PEC recommends max 3% VD on branch circuits and 5% max combined feeder + branch circuit."
+    "note": "Approximate resistive voltage-drop calculation; neglects reactance and assumes appropriate power factor. The commonly taught 3% branch / 5% combined guidance must be checked against the applicable PEC edition, installation and exceptions; not independently authenticated here."
   },
   {
     "type": "FORMULA",
     "cat": "ESAS",
     "title": "PEC Motor Branch Circuit Conductor & OCPD",
     "formula": "$$I_{\\text{cond}} \\ge 1.25\\, I_{\\text{FLC}}, \\quad I_{\\text{breaker (inv-time)}} \\le 2.50\\, I_{\\text{FLC}}$$",
-    "calc": "Always use PEC Table FLC values, NOT motor nameplate current, to size conductors & breakers.",
-    "note": "Dual-element time-delay fuse max = 175% FLC; Instantaneous-trip breaker max = 800% FLC."
+    "calc": "Use applicable code table full-load current where required; exceptions exist. Motor overload protection is a separate calculation, commonly based on nameplate current.",
+    "note": "Study example only: 125% conductor and 250% inverse-time breaker factors commonly apply to specified single-motor installations; device type, motor type, starting exceptions and applicable PEC tables control. Exact PEC edition/table not independently authenticated."
   },
   {
     "type": "FORMULA",
@@ -6018,7 +6019,7 @@ function calculatorSymbols(value = '') {
     "title": "PEC Continuous vs. Non-Continuous Load Sizing",
     "formula": "$$I_{\\text{OCPD/cond}} \\ge 1.25\\, I_{\\text{continuous}} + 1.00\\, I_{\\text{non-continuous}}$$",
     "calc": "1.25 × Continuous Load + Non-continuous Load",
-    "note": "Continuous load is a load where maximum current is expected to continue for 3 hours or more."
+    "note": "General study rule for applicable circuits; continuous load normally means maximum current expected for ≥3 hours. Check the applicable PEC edition and exceptions, including listed 100%-rated assemblies. Exact code text not independently authenticated."
   },
   {
     "type": "FORMULA",
@@ -6034,7 +6035,7 @@ function calculatorSymbols(value = '') {
     "title": "Uniform Series (Annuity) Present & Future Worth",
     "formula": "$$P = A\\left[\\frac{(1 + i)^n - 1}{i(1 + i)^n}\\right], \\quad F = A\\left[\\frac{(1 + i)^n - 1}{i}\\right]$$",
     "calc": "Capital Recovery Factor (A/P) = [i(1+i)^n] / [(1+i)^n - 1]",
-    "note": "Perpetuity (infinite n): P = A / i."
+    "note": "Ordinary annuity with end-of-period payments; i is effective rate per payment period. Perpetuity P=A/i for i>0. At i=0, P=F=nA."
   },
   {
     "type": "FORMULA",
@@ -6042,7 +6043,7 @@ function calculatorSymbols(value = '') {
     "title": "Straight-Line & Declining Balance Depreciation",
     "formula": "$$d_{\\text{SL}} = \\frac{FC - SV}{n}, \\quad BV_k = FC(1 - r)^k, \\quad r_{\\text{DDB}} = \\frac{2}{n}$$",
     "calc": "Straight-Line annual depreciation = (First Cost - Salvage Value) ÷ Life n",
-    "note": "Under Declining Balance, book value never reaches zero unless switched to straight-line."
+    "note": "For 0<r<1 the pure exponential book value approaches zero without reaching it. Apply salvage-value floor and any required final-year adjustment or method switch; DDB rates may reach 100% for short lives."
   },
   {
     "type": "FORMULA",
@@ -6050,7 +6051,7 @@ function calculatorSymbols(value = '') {
     "title": "Break-Even Point (Engineering Economy)",
     "formula": "$$Q_{\\text{BE}} = \\frac{\\text{Fixed Cost}}{\\text{Selling Price/unit} - \\text{Variable Cost/unit}}$$",
     "calc": "FC ÷ (p - v)",
-    "note": "At Q_BE, Total Revenue equals Total Cost (zero net profit)."
+    "note": "Assumes constant unit price and variable cost, positive contribution margin p−v, and fixed costs over the relevant range."
   },
   {
     "type": "FORMULA",
@@ -6058,15 +6059,15 @@ function calculatorSymbols(value = '') {
     "title": "Ideal Gas Law & First Law of Thermodynamics",
     "formula": "$$P V = m R T = n \\bar{R} T, \\quad Q - W = \\Delta U$$",
     "calc": "Always convert T to Kelvin (K = °C + 273.15) and P to absolute kPa!",
-    "note": "For air: R = 0.287 kJ/(kg·K), c_p = 1.005 kJ/(kg·K), c_v = 0.718 kJ/(kg·K), k = 1.4."
+    "note": "Closed system, negligible kinetic and potential energy changes, Q positive into system and W positive out. For air near ordinary temperatures R≈0.287 kJ/(kg·K)."
   },
   {
     "type": "FORMULA",
     "cat": "ESAS",
     "title": "Polytropic, Isothermal & Adiabatic Processes",
     "formula": "$$P_1 V_1^n = P_2 V_2^n, \\quad W_{\\text{isothermal}} = P_1 V_1 \\ln\\left(\\frac{V_2}{V_1}\\right), \\quad W_{\\text{poly}} = \\frac{P_2 V_2 - P_1 V_1}{1 - n}$$",
-    "calc": "Isothermal: n = 1; Isobaric: n = 0; Isochoric: n = ∞; Isentropic: n = k = c_p/c_v",
-    "note": "Isentropic temperature-pressure relation: T₂/T₁ = (P₂/P₁)^((k-1)/k)."
+    "calc": "For ideal gas: isothermal n=1; isobaric n=0; reversible adiabatic n=k; isochoric work is zero (limiting n→∞ convention).",
+    "note": "Boundary work for a quasi-equilibrium polytropic process; n≠1 for general formula. Isothermal work assumes ideal gas. Isentropic relation assumes ideal gas with constant specific heats."
   },
   {
     "type": "FORMULA",
@@ -6122,7 +6123,7 @@ function calculatorSymbols(value = '') {
     "title": "Work, Kinetic Energy & Impulse-Momentum",
     "formula": "$$KE = \\frac{1}{2} m v^2, \\quad PE = m g h, \\quad F\\,\\Delta t = m(v_2 - v_1)$$",
     "calc": "Coefficient of restitution e = (v_B2 - v_A2) / (v_A1 - v_B1) (0 ≤ e ≤ 1).",
-    "note": "Elastic collision: e = 1; Perfectly inelastic collision: e = 0."
+    "note": "Impulse formula uses constant or average net force and constant mass. Elastic collision e=1; perfectly inelastic e=0. Restitution range 0–1 assumes ordinary passive collisions."
   },
   {
     "type": "FORMULA",
@@ -6145,7 +6146,7 @@ function calculatorSymbols(value = '') {
     "cat": "ESAS",
     "title": "Operational Amplifier Gain (Inverting & Non-Inverting)",
     "formula": "$$A_{v,\\text{inv}} = -\\frac{R_f}{R_{\\text{in}}}, \\quad A_{v,\\text{non-inv}} = 1 + \\frac{R_f}{R_1}$$",
-    "calc": "Ideal op-amp virtual short: V₊ = V₋ and zero input current into terminals.",
+    "calc": "Ideal virtual short applies under stable negative feedback in linear operation (not saturation); input currents are zero in the ideal model.",
     "note": "Voltage follower (unity-gain buffer) has R_f = 0, R₁ = ∞ → A_v = 1."
   },
   {
@@ -6161,7 +6162,7 @@ function calculatorSymbols(value = '') {
     "cat": "MATH",
     "title": "Complex Number Polar & Rectangular Conversion",
     "formula": "$$z=x+jy=r\\angle\\theta,\\quad r=\\sqrt{x^2+y^2},\\quad\\theta=\\operatorname{atan2}(y,x)$$",
-    "calc": "Casio: SHIFT + Pol(x, y) → r, θ; SHIFT - Rec(r, θ) → x, y",
+    "calc": "Use Pol(x,y) or Rec(r,θ) if available on your calculator; key sequences vary by model. Set DEG or RAD as required.",
     "note": "Use correct quadrant; angle undefined at origin."
   },
   {
@@ -6170,15 +6171,15 @@ function calculatorSymbols(value = '') {
     "title": "De Moivre's Theorem & Euler's Formula",
     "formula": "$$(r\\angle\\theta)^n = r^n\\angle(n\\theta), \\quad e^{j\\theta} = \\cos\\theta + j\\sin\\theta$$",
     "calc": "For n-th roots, add 360°k (k = 0, 1, ..., n-1) to θ before dividing by n.",
-    "note": "ln(r∠θ) = ln(r) + jθ (with θ in radians)."
+    "note": "For nonzero z, complex log is ln r+j(θ+2πk), k integer; principal log uses principal argument. Euler formula uses radians."
   },
   {
     "type": "FORMULA",
     "cat": "MATH",
     "title": "Quadratic Formula & Discriminant",
     "formula": "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\quad x_1 + x_2 = -\\frac{b}{a}, \\quad x_1 x_2 = \\frac{c}{a}$$",
-    "calc": "Casio: MODE → 5 (EQN) → 3 (ax² + bx + c = 0)",
-    "note": "Δ = b² - 4ac: > 0 real unequal, = 0 real equal, < 0 complex conjugates."
+    "calc": "Select polynomial equation mode, degree 2, and enter a,b,c; menu sequence varies by calculator model.",
+    "note": "For real coefficients and a≠0: Δ>0 distinct real roots; Δ=0 repeated real root; Δ<0 complex conjugate roots."
   },
   {
     "type": "FORMULA",
@@ -6218,7 +6219,7 @@ function calculatorSymbols(value = '') {
     "title": "Distance Between Two Points & Point-to-Line",
     "formula": "$$d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}, \\quad d_{\\text{line}} = \\frac{|A x_0 + B y_0 + C|}{\\sqrt{A^2 + B^2}}$$",
     "calc": "Midpoint M = ((x₁ + x₂)/2, (y₁ + y₂)/2).",
-    "note": "Perpendicular lines have slopes m₁ m₂ = -1."
+    "note": "For nonvertical perpendicular lines m₁m₂=−1; vertical and horizontal lines are also perpendicular. Point-to-line formula requires A and B not both zero."
   },
   {
     "type": "FORMULA",
@@ -6226,7 +6227,7 @@ function calculatorSymbols(value = '') {
     "title": "Derivatives of Common Functions & Chain Rule",
     "formula": "$$\\frac{d}{dx}(u^n) = n u^{n-1} u', \\quad \\frac{d}{dx}(\\ln u) = \\frac{u'}{u}, \\quad \\frac{d}{dx}(e^u) = e^u u'$$",
     "calc": "Use calculator d/dx(f(x), x₀) in RAD mode to verify derivative values numerically!",
-    "note": "d/dx(arctan u) = u' / (1 + u²)."
+    "note": "For real ln u require u>0; derivative of ln|u| is u′/u for u≠0. d(arctan u)/dx=u′/(1+u²)."
   },
   {
     "type": "FORMULA",
@@ -6234,7 +6235,7 @@ function calculatorSymbols(value = '') {
     "title": "L'Hôpital's Rule for Indeterminate Limits",
     "formula": "$$\\lim_{x\\to a} \\frac{f(x)}{g(x)} = \\lim_{x\\to a} \\frac{f'(x)}{g'(x)} \\quad \\left(\\text{for } \\frac{0}{0}\\text{ or }\\frac{\\infty}{\\infty}\\right)$$",
     "calc": "Plug x = a + 0.0001 into calculator to double-check any limit on board exams.",
-    "note": "Important limit: lim(x→0) (sin x)/x = 1; lim(x→∞) (1 + 1/x)^x = e."
+    "note": "Require applicable differentiability, nonzero denominator derivative near the limit point, and existence of derivative-ratio limit (finite or appropriate infinite). sin x/x→1 uses radians."
   },
   {
     "type": "FORMULA",
@@ -6248,9 +6249,9 @@ function calculatorSymbols(value = '') {
     "type": "FORMULA",
     "cat": "MATH",
     "title": "First-Order Linear Differential Equation",
-    "formula": "$$\\frac{dy}{dx} + P(x)y = Q(x), \\quad \\mu(x) = e^{\\int P(x)\\,dx}, \\quad y\\,\\mu(x) = \\int Q(x)\\,\\mu(x)\\,dx$$",
+    "formula": "$$\\frac{dy}{dx}+P(x)y=Q(x),\\quad \\mu(x)=e^{\\int P(x)\\,dx},\\quad y\\mu(x)=\\int Q(x)\\mu(x)\\,dx+C$$",
     "calc": "Find integrating factor μ(x) = e^(∫P(x)dx) first.",
-    "note": "Separable ODEs can be integrated directly after grouping y terms with dy and x terms with dx."
+    "note": "Include arbitrary integration constant C; apply initial condition if provided. Work on intervals where coefficients are continuous."
   },
   {
     "type": "FORMULA",
@@ -6266,7 +6267,7 @@ function calculatorSymbols(value = '') {
     "title": "Laplace Transform Table (Board Exam Essentials)",
     "formula": "$$\\mathcal{L}\\{1\\} = \\frac{1}{s}, \\quad \\mathcal{L}\\{t^n\\} = \\frac{n!}{s^{n+1}}, \\quad \\mathcal{L}\\{e^{-at}\\} = \\frac{1}{s+a}, \\quad \\mathcal{L}\\{\\sin\\omega t\\} = \\frac{\\omega}{s^2+\\omega^2}$$",
     "calc": "Cosine: ℒ{cos ωt} = s / (s² + ω²); Frequency shift: ℒ{e^(-at)f(t)} = F(s + a).",
-    "note": "Final value theorem only when all poles of sF(s) lie in the open left half-plane (after cancellation); initial value requires finite initial value and no impulse."
+    "note": "For t^n table n is a nonnegative integer; transforms require appropriate convergence region. Final value theorem requires all poles of sF(s) in open left half-plane after cancellation. Initial value assumes suitable finite right-hand limit and no impulse."
   },
   {
     "type": "FORMULA",
@@ -6274,7 +6275,7 @@ function calculatorSymbols(value = '') {
     "title": "Vector Dot Product & Cross Product",
     "formula": "$$\\mathbf{A}\\cdot\\mathbf{B} = |A||B|\\cos\\theta = A_x B_x + A_y B_y + A_z B_z, \\quad |\\mathbf{A}\\times\\mathbf{B}| = |A||B|\\sin\\theta$$",
     "calc": "Casio: MODE → 8 (VECTOR) → enter VctA and VctB.",
-    "note": "Orthogonal vectors have A · B = 0; Parallel vectors have A × B = 0."
+    "note": "For nonzero vectors, zero dot product implies perpendicularity and zero cross product implies parallel or antiparallel directions."
   },
   {
     "type": "FORMULA",
@@ -6307,7 +6308,7 @@ function calculatorSymbols(value = '') {
     "title": "Luminous flux and solid angle",
     "formula": "$$\\Phi=I\\Omega,\\quad MSCP=\\frac{\\Phi_{4\\pi}}{4\\pi},\\quad MHSCP=\\frac{\\Phi_{2\\pi}}{2\\pi}$$",
     "note": "Constant intensity over the stated solid angle; flux in lm, intensity in cd, angle in sr. Hemisphere formula uses hemisphere flux.",
-    "calc": "628 ÷ (4 × π) = 49.97 cd"
+    "calc": "628 ÷ (4 × π) ≈ 49.97 cd"
   },
   {
     "type": "FORMULA",
@@ -6361,7 +6362,7 @@ function calculatorSymbols(value = '') {
     "title": "Floodlighting lumen estimate",
     "formula": "$$N=\\frac{EA W_f}{KPn_l\\,CU\\,MF}$$",
     "note": "E target illuminance, A area, K lm/W, P W/lamp, n_l lamps/luminaire, W_f stated waste factor. Round upward for minimum count.",
-    "calc": "75 × 42 × 16 × 1.2 ÷ (20 × 1000 × 0.4 × 0.77) = 9.818 → 10"
+    "calc": "75 × 42 × 16 × 1.2 ÷ (20 × 1000 × 0.4 × 0.77) = 9.818 → 10 luminaires"
   },
   {
     "type": "FORMULA",
@@ -6432,7 +6433,7 @@ function calculatorSymbols(value = '') {
     "topic": "Power systems",
     "title": "Underground cable insulation and capacitance",
     "formula": "$$R=\\frac{\\rho}{2\\pi\\ell}\\ln\\frac{b}{a},\\quad C'=\\frac{2\\pi\\epsilon}{\\ln(b/a)},\\quad C_n=C_s+3C_c$$",
-    "note": "Coaxial homogeneous insulation, radii a,b in m, R in ohms, C' F/m. Last formula for symmetric three-core belted cable.",
+    "note": "Coaxial homogeneous insulation; R is radial insulation resistance for length ℓ, not conductor resistance. C′ is capacitance per metre. Cn=Cs+3Cc applies to the symmetric three-core belted cable equivalent model.",
     "calc": "2 × π × 8.854E−12 × 3 ÷ ln(2) = 2.408E−10 F/m"
   },
   {
@@ -6521,8 +6522,8 @@ function calculatorSymbols(value = '') {
     "cat": "EE",
     "topic": "Circuits",
     "title": "Joule heating and electrolysis",
-    "formula": "$$W=I^2Rt=VIt,\\quad m=\\frac{MIt}{nF}$$",
-    "note": "W energy J; electrolysis F≈96485 C/mol, M molar mass, n charge number. Include current efficiency if given.",
+    "formula": "$$W_R=I^2Rt=V_RIt,\\quad m=\\frac{MIt}{nF}$$",
+    "note": "Resistive heating for constant current and resistance; VR is resistor voltage. Electrolysis assumes constant current; include current efficiency when applicable.",
     "calc": "2² × 5 × 60 = 1200 J"
   },
   {
@@ -6790,7 +6791,7 @@ function calculatorSymbols(value = '') {
     "title": "Grounding and bonding distinctions",
     "answer": "Grounding electrode conductor connects the system to the electrode system; equipment grounding conductor provides a fault-current path; bonding jumper establishes continuity.",
     "note": "Grounding electrode conductor connects the system to the electrode system; equipment grounding conductor provides a fault-current path; bonding jumper establishes continuity.",
-    "trap": "Sizing bases differ; verify applicable PEC edition and tables.",
+    "trap": "Sizing bases differ; verify applicable PEC edition and tables. Not a substitute for code-compliant design.",
     "formula": "",
     "calc": ""
   },
@@ -6799,9 +6800,9 @@ function calculatorSymbols(value = '') {
     "cat": "EE",
     "topic": "Electrical wiring design",
     "title": "Classroom load conventions",
-    "answer": "Study examples use 24 VA/m² residential, 28 office lighting, 8 office receptacles and 16 industrial. Outlet and motor factors depend on exercise conditions.",
-    "note": "Study examples use 24 VA/m² residential, 28 office lighting, 8 office receptacles and 16 industrial. Outlet and motor factors depend on exercise conditions.",
-    "trap": "Not authenticated current PEC requirements; use given or verified values.",
+    "answer": "Use load densities and demand factors supplied in the problem or confirmed in the applicable electrical code.",
+    "note": "Use load densities and demand factors supplied in the problem or confirmed in the applicable electrical code.",
+    "trap": "Do not memorize unauthenticated classroom load densities as PEC requirements.",
     "formula": "",
     "calc": ""
   },
