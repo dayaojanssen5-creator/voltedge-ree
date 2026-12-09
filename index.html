@@ -107,6 +107,10 @@
     .ve-calculator-input { white-space: pre-wrap; overflow-wrap: anywhere; }
     .ve-given-grid > div, .math-sheet-box, #auto-results-container > div { min-width:0; max-width:100%; overflow-wrap:anywhere; }
     .math-sheet-box mjx-container[display="true"], #auto-results-container mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; }
+    #tab-guide, #guide-solutions-panel, #auto-results-container, #auto-results-container > div, #auto-results-container .math-sheet-box, #auto-results-container .ve-given-grid, #auto-results-container .ve-given-grid > div {min-width:0;max-width:100%;box-sizing:border-box;}
+    #auto-results-container .math-sheet-box {width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;overflow-x:hidden;}
+    #auto-results-container .math-sheet-box mjx-container[jax="SVG"] {max-width:100% !important;overflow-x:auto;overflow-y:hidden;vertical-align:middle;}
+    #auto-results-container .math-sheet-box mjx-container svg {max-width:none;}
     .ve-solution-heading { font-weight:700; margin-top:.65rem; color:inherit; }
     @media(max-width:480px) { .ve-given-grid { grid-template-columns:minmax(0,1fr) !important; } }
     #main-app-shell, #screen-container, #tab-vault, #ve-vault-library, #vault-list, #vault-list > div, #vault-list > div > div, #guide-solutions-panel, #worked-solutions-list, #worked-solutions-list > div {
@@ -1689,7 +1693,18 @@ function calculatorSymbols(value = '') {
         return `\uE000${equations.length - 1}\uE001`;
       });
       const restore = line => line.replace(/\uE000(\d+)\uE001/g, (_, n) => equations[Number(n)] ?? '');
-      const render = line => escapeHtml(normalizeEngineeringMath(restore(line)));
+      const render = line => {
+        const value = restore(line);
+        // Do not send undelimited TeX or stray dollar signs to MathJax.
+        // Preserve balanced explicit equations; display unmatched delimiters literally.
+        const validMath = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+\$)/g;
+        return value.split(validMath).map((part, i) => {
+          if (i % 2 && !/\b(?:assuming|let['’]?s|we should|probably|missing from|read typical)\b/i.test(part)) return escapeHtml(part);
+          const plain = i % 2 ? part.replace(/^\$\$?|\$\$?$/g,'') : part;
+          const cleaned = plain.replace(/\\text\{([^{}]*)\}/g,'$1').replace(/\\times\b/g,'×').replace(/\\approx\b/g,'≈').replace(/\\cdot\b/g,'·').replace(/\\sqrt\{([^{}]+)\}/g,'√($1)').replace(/\^\{(-?\d+)\}/g,'^$1');
+          return escapeHtml(normalizeEngineeringMath(cleaned.replace(/\$/g,'＄')));
+        }).join('');
+      };
       const lines = masked.split(/\r?\n/).map(x => x.trim()).filter(x => x && !/^[.,:;]+$/.test(x));
       const html = [];
       for (let i = 0; i < lines.length; i++) {
