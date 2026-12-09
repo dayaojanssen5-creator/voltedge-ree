@@ -101,6 +101,17 @@
     .math-sheet-box mjx-container[display="true"], #auto-results-container mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; }
     .ve-solution-heading { font-weight:700; margin-top:.65rem; color:inherit; }
     @media(max-width:480px) { .ve-given-grid { grid-template-columns:minmax(0,1fr) !important; } }
+    #main-app-shell, #screen-container, #tab-vault, #ve-vault-library, #vault-list, #vault-list > div, #vault-list > div > div, #guide-solutions-panel, #worked-solutions-list, #worked-solutions-list > div {
+      min-width:0; max-width:100%; box-sizing:border-box;
+    }
+    #screen-container {width:100%;}
+    #vault-list, #worked-solutions-list {overflow-wrap:anywhere; word-break:normal;}
+    #vault-list mjx-container[jax="SVG"], #worked-solutions-list mjx-container[jax="SVG"] {
+      max-width:100% !important; overflow-x:auto; overflow-y:hidden;
+    }
+    #vault-list .math-sheet-box, #worked-solutions-list .math-sheet-box {width:100%;min-width:0;max-width:100%;overflow-x:auto;}
+    #vault-list .math-sheet-box mjx-container svg, #worked-solutions-list .math-sheet-box mjx-container svg {max-width:none;}
+    #vault-list button, #worked-solutions-list button {white-space:normal; max-width:100%;}
     .math-sheet-box {
       background: #F8FAFC;
       color: #0F172A;
@@ -1258,13 +1269,21 @@
 
     function getFormulaEnhancement(item) {
       const title = String(item.title || '');
+      if (/geometric mean radius.*gmd/i.test(title)) return {
+        practiceQ: 'A transposed three-phase line has solid round conductors of radius 10 mm and phase spacings of 3 m, 4 m and 5 m. Determine the conductor GMR and phase GMD.',
+        howToUse: 'Given:\nRadius = 10 mm = 0.01 m\nPhase spacings = 3 m, 4 m and 5 m\nCalculation:\n$$D_s=0.7788(0.01)=0.007788\\,\\text{m}$$\n$$D_m=\\sqrt[3]{3(4)(5)}=3.915\\,\\text{m}$$\nUse GMR for inductance; use physical radius for capacitance of a solid conductor.'
+      };
+      if (/transmission line capacitance to neutral/i.test(title)) return {
+        practiceQ: 'A transposed three-phase overhead line in air has GMD = 4 m and solid conductor radius = 10 mm. Neglect earth effects. Calculate capacitance to neutral per phase per kilometer.',
+        howToUse: 'Given:\n$D_m=4\\,\\text{m}$\n$r=0.01\\,\\text{m}$\nFormula:\n$$C_n=\\frac{0.0556}{\\ln(D_m/r)}\\,\\mu\\text{F/km}$$\nSubstitution:\n$$C_n=\\frac{0.0556}{\\ln(400)}$$\nFinal answer:\n$$C_n\\approx0.00928\\,\\mu\\text{F/km}$$\nUse natural logarithm and physical conductor radius, not GMR.'
+      };
       const found = FORMULA_ENHANCEMENTS.find(e => title.toLowerCase().includes(e.match.toLowerCase()));
       if (found) return found;
 
       return {
         shortcut: item.shortcut || '',
         shortcutNote: item.shortcutNote || '',
-        practiceQ: item.practiceQ || `Apply "${title}" to solve for the unknown variable when all other quantities are given in SI units.`,
+        practiceQ: item.practiceQ || '',
         howToUse: item.howToUse || `1) List all given values and convert them to standard SI units.\n2) Rearrange ${item.formula || 'the formula'} for the target unknown.\n3) Substitute values into your calculator (${item.calc || 'verify DEG/RAD mode'}) and check units.`
       };
     }
@@ -1313,10 +1332,9 @@
           ${shortcutNote ? `<p class="text-[11px] text-emerald-200/90 leading-relaxed">${formatSolutionText(shortcutNote)}</p>` : ''}
         </div>` : ''}
 
-        ${includePractice ? `
+        ${includePractice && (practiceQ || howToUse) ? `
         <div class="bg-[#0A192F] border border-sky-400/30 rounded-xl p-2.5 space-y-1.5">
-          <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-sky-400">Practice Question for this Formula</div>
-          <p class="text-xs text-slate-200 leading-relaxed">${formatSolutionText(practiceQ)}</p>
+          ${practiceQ ? `<div class="text-[10px] font-heading font-bold uppercase tracking-wider text-sky-400">Practice Question for this Formula</div><p class="text-xs text-slate-200 leading-relaxed">${formatSolutionText(practiceQ)}</p>` : `<div class="text-[10px] font-heading font-bold uppercase tracking-wider text-sky-400">Formula application guide</div>`}
 
           <button type="button" id="howto-btn-${uid}" aria-expanded="false"
             onclick="toggleArrowPanel('howto-btn-${uid}', 'howto-panel-${uid}')"
