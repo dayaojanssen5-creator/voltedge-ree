@@ -746,12 +746,16 @@
               <span id="vault-count-badge" class="text-[10px] font-mono-code px-2 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30 font-bold">132 Items</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" aria-label="Smart Vault sections">
+            <div id="ve-vault-menu" class="grid grid-cols-1 sm:grid-cols-2 gap-2" aria-label="Smart Vault sections">
               <button type="button" onclick="veVaultView('FORMULA')" class="text-left p-3 rounded-xl bg-[#112240] border border-amber-400/40"><strong class="text-amber-400 text-xs">Foundation Formulas</strong><p class="text-xs text-slate-300">Browse by subject and topic</p></button>
               <button type="button" onclick="veVaultView('THEORY')" class="text-left p-3 rounded-xl bg-[#112240] border border-sky-400/40"><strong class="text-sky-400 text-xs">Engineering Knowledge Bank</strong><p class="text-xs text-slate-300">Curated concepts and reference methods</p></button>
               <button type="button" onclick="veVaultView('GUIDES')" class="text-left p-3 rounded-xl bg-[#112240] border border-emerald-400/40"><strong class="text-emerald-400 text-xs">Smart Guides</strong><p class="text-xs text-slate-300">Worked solutions and calculator techniques</p></button>
               <button type="button" onclick="veVaultView('SAVED')" class="text-left p-3 rounded-xl bg-[#112240] border border-purple-400/40"><strong class="text-purple-300 text-xs">Saved Problems</strong><p class="text-xs text-slate-300">Your personal worked problem collection</p></button>
               <button type="button" onclick="veVaultView('MISTAKES')" class="text-left p-3 rounded-xl bg-[#112240] border border-rose-400/40"><strong class="text-rose-300 text-xs">Mistake Notebook</strong><p class="text-xs text-slate-300">Incorrect answers and review topics</p></button>
+            </div>
+            <div id="ve-vault-back" class="hidden">
+              <button type="button" onclick="veVaultView('MENU', true)" class="min-h-[44px] px-3 py-2 rounded-xl bg-[#112240] border border-[#1E3A5F] text-amber-400 text-xs font-bold">← Back to Vault</button>
+              <h3 id="ve-vault-section-title" class="mt-2 font-heading font-bold text-sm text-white" tabindex="-1"></h3>
             </div>
             <div id="ve-vault-mistakes" class="hidden space-y-2"></div>
             <!-- SUB-VIEW C: WORKED GUIDES LIST -->
@@ -765,7 +769,7 @@
               <div id="worked-solutions-list" class="space-y-3"></div>
             </div>
 
-            <div id="ve-vault-library" class="space-y-3">
+            <div id="ve-vault-library" class="hidden space-y-3">
             <div class="relative">
               <input id="vault-search" type="text" oninput="filterVault()" placeholder="Search formulas, shortcuts, PEC rules, RA 7920 &amp; theoretical concepts…"
                 class="w-full bg-[#112240] border border-[#1E3A5F] rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
@@ -4587,8 +4591,7 @@ function calculatorSymbols(value = '') {
         }
       }
       if (tabName === 'vault') {
-        if (!document.getElementById('ve-vault-mistakes').classList.contains('hidden')) veRenderMistakes();
-        else filterVault();
+        veVaultView('MENU');
       }
       if (tabName === 'analytics') {
         renderAnalyticsBreakdown(getActiveUser());
@@ -7093,19 +7096,49 @@ function calculatorSymbols(value = '') {
     let activeVaultCat = 'ALL';
     let activeVaultType = 'ALL';
 
-    function veVaultView(view) {
-      if(view==='GUIDES'||view==='SAVED'){
-        const u=getActiveUser(); if(!u)return;
-        document.getElementById('ve-vault-library').classList.add('hidden');
-        document.getElementById('ve-vault-mistakes').classList.add('hidden');
-        document.getElementById('guide-solutions-panel').classList.remove('hidden');
-        renderWorkedSolutions(u); return;
+    function veVaultView(view, returnFocus = false) {
+      const labels = {FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook'};
+      if (!Object.prototype.hasOwnProperty.call(labels, view)) view = 'MENU';
+      const menu = document.getElementById('ve-vault-menu');
+      const back = document.getElementById('ve-vault-back');
+      const heading = document.getElementById('ve-vault-section-title');
+      const library = document.getElementById('ve-vault-library');
+      const guides = document.getElementById('guide-solutions-panel');
+      const mistakes = document.getElementById('ve-vault-mistakes');
+      const isMenu = view === 'MENU';
+      const isGuide = view === 'GUIDES' || view === 'SAVED';
+      const isLibrary = view === 'FORMULA' || view === 'THEORY';
+      menu.classList.toggle('hidden', !isMenu);
+      back.classList.toggle('hidden', isMenu);
+      library.classList.toggle('hidden', !isLibrary);
+      guides.classList.toggle('hidden', !isGuide);
+      mistakes.classList.toggle('hidden', view !== 'MISTAKES');
+      heading.textContent = labels[view] || '';
+      if (isMenu) {
+        filterVault();
+        if (returnFocus) {
+          menu.querySelector('button')?.focus({preventScroll:true});
+          window.scrollTo({top:0,behavior:'smooth'});
+        }
+        return;
       }
-      document.getElementById('guide-solutions-panel').classList.add('hidden');
-      document.getElementById('ve-vault-library').classList.toggle('hidden',view==='MISTAKES');
-      document.getElementById('ve-vault-mistakes').classList.toggle('hidden',view!=='MISTAKES');
-      if(view==='MISTAKES'){veRenderMistakes();veSyncVaultHistory('mistake').then(()=>{if(!document.getElementById('ve-vault-mistakes').classList.contains('hidden'))veRenderMistakes();}).catch(()=>{});return;}
-      setVaultType(view);
+      if (isGuide) {
+        const u=getActiveUser();
+        if(u) renderWorkedSolutions(u);
+      } else if (view === 'MISTAKES') {
+        veRenderMistakes();
+        veSyncVaultHistory('mistake').then(()=>{
+          if(!mistakes.classList.contains('hidden')) veRenderMistakes();
+        }).catch(()=>{});
+      } else {
+        document.getElementById('vault-search').value = '';
+        document.getElementById('vault-topic').value = '';
+        setVaultCategory('ALL');
+        setVaultType(view);
+      }
+      heading.focus({preventScroll:true});
+      window.scrollTo({top:0,behavior:'smooth'});
+      typesetMath(document.getElementById('tab-vault'));
     }
     function veReadHistory(user, kind) {
       if(!user?.id)return [];
