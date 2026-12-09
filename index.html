@@ -225,7 +225,27 @@
     .ve-given-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .25rem .8rem; margin: .25rem 0 .5rem; }
     .ve-given-grid > div { min-width: 0; overflow-wrap: anywhere; }
     @media(max-width: 420px) { .ve-given-grid { grid-template-columns: minmax(0,1fr); } }
-    </style>
+    
+    /* Compact scan mode cards; retain touch targets and readable text. */
+    #guide-scan-panel .ve-scan-mode-grid {gap:8px;align-items:stretch;}
+    #guide-scan-panel .ve-scan-mode-grid > button {
+      display:grid;grid-template-columns:22px minmax(0,1fr);
+      align-content:center;align-items:center;column-gap:7px;row-gap:3px;
+      padding:9px 10px;min-width:0;min-height:74px;text-align:left;
+    }
+    #guide-scan-panel .ve-scan-mode-grid > button > span {margin:0!important;line-height:1.35;overflow-wrap:anywhere;}
+    #guide-scan-panel .ve-scan-mode-grid > button > span:first-child {grid-column:1;grid-row:1 / 4;font-size:17px;align-self:center;text-align:center;}
+    #guide-scan-panel .ve-scan-mode-grid > button > span:not(:first-child) {grid-column:2;}
+    #guide-scan-panel .ve-scan-mode-grid > button:focus-visible {outline:2px solid #FFB703;outline-offset:2px;}
+    @media(max-width:480px){
+      #guide-scan-panel .ve-scan-mode-grid > button {grid-template-columns:18px minmax(0,1fr);padding:8px;column-gap:5px;}
+      #guide-scan-panel .ve-scan-mode-grid > button > span:first-child {font-size:15px;}
+    }
+    @media(max-width:320px){
+      #guide-scan-panel .ve-scan-mode-grid {grid-template-columns:minmax(0,1fr);}
+      #guide-scan-panel .ve-scan-mode-grid > button {min-height:60px;}
+    }
+</style>
 </head>
 <body class="pcb-pattern">
 
@@ -563,7 +583,7 @@
                   </span>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2" role="group" aria-label="Scan and solve mode">
+                <div class="ve-scan-mode-grid grid grid-cols-2 gap-2" role="group" aria-label="Scan and solve mode">
                   <button type="button" id="ve-mode-quick" aria-pressed="true" onclick="veSetMode('quick')" class="text-left rounded-xl p-3 bg-[#112240] border border-amber-400 space-y-2">
                     <span class="block text-amber-400 text-xl">⚡</span><span class="block text-white font-bold text-xs">Quick Answer</span><span class="block text-slate-300 text-[11px]">Final answers first</span><span class="block text-amber-400 font-bold text-[11px]">Prioritize speed</span>
                   </button>
