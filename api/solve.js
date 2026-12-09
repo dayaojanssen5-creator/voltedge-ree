@@ -105,6 +105,9 @@ PRC / Philippine REE Review-Center Conventions (Follow strictly unless the probl
 `.trim();
 
 function getSupabaseServerConfig() {
+  // Labs development: never read or write production database credentials.
+  return { url: '', key: '' };
+  /*
   const url = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
   const key = (
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
@@ -112,7 +115,7 @@ function getSupabaseServerConfig() {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
     ''
   ).trim();
-  return { url, key };
+  return { url, key }; */
 }
 
 async function fetchLearnedConventions(queryText = '') {
