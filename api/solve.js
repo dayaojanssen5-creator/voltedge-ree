@@ -327,6 +327,15 @@ function printedNumber(text) {
   const m = String(text||'').match(/^\s*(?:Q(?:uestion)?\s*)?(\d+)\s*[.):\-]/i);
   return m ? Number(m[1]) : null;
 }
+function classifyExtraction(parsed, extracted, incomplete, limit) {
+  const distinct = new Set(extracted.map(q=>q.question.trim().replace(/\s+/g,' '))).size;
+  const full = distinct >= limit;
+  const contradictory = parsed.moreQuestions === true && !full;
+  const moreQuestions = full && (parsed.moreQuestions === true || parsed.questions.length > limit) ? true :
+    (!contradictory && parsed.moreQuestions === false && !incomplete && parsed.scanStatus === 'OK' ? false : null);
+  const partial = incomplete || parsed.scanStatus !== 'OK' || extracted.some(q=>q.scanStatus !== 'OK') || distinct !== extracted.length || contradictory;
+  return {moreQuestions,partial};
+}
 function printedChoices(text) {
   const a = [...String(text||'').matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];
   if (a.length !== 4 || a.map(x=>x[1]).join('') !== 'ABCD') return [];
@@ -1007,9 +1016,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             attempt.status = lastStatus = 422; continue;
           }
           if (extracted.some(q => q.scanStatus === 'OK')) {
-            const moreQuestions = parsed.moreQuestions === true || parsed.questions.length > MAX_SCAN_QUESTIONS
-              ? true : (parsed.moreQuestions === false && !incomplete && parsed.scanStatus === 'OK' ? false : null);
-            const partial = incomplete || parsed.scanStatus !== 'OK' || extracted.some(q => q.scanStatus !== 'OK');
+            const {moreQuestions,partial} = classifyExtraction(parsed, extracted, incomplete, MAX_SCAN_QUESTIONS);
             attempt.status = 200; attempt.durationMs = Date.now() - started;
             return res.status(200).json({questions: extracted, moreQuestions, scanStatus: partial ? 'PARTIAL' : 'OK', model: servedModel, attempts});
           }
