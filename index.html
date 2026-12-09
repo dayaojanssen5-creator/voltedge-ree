@@ -3496,6 +3496,8 @@ function calculatorSymbols(value = '') {
       const questionErrors = new Map();
       const hashes = new Set();
       let preferFallback = false, savedTotal = 0, pausedReason = '', rateLimited = false;
+      const providerBlockedUntil = new Map();
+      const providerNames = ['groq','gemini','openrouter'];
       const uploadId = `w_${Date.now()}_${Math.random().toString(36).slice(2,8)}`;
       const ensureOwner = () => { if ((currentAuthUser?.id || null) !== ownerId) throw new Error('Account changed. Start a new scan.'); };
       const recordProvider = data => {
@@ -3549,13 +3551,20 @@ function calculatorSymbols(value = '') {
       }
       let renderChain = Promise.resolve();
       function progressive() { renderChain = renderChain.then(() => display(false)); return renderChain; }
-      async function solveBatch(page, batch) {
+      async function solveBatch(page, batch, provider) {
         const pending = batch.filter(q => !solved.has(q.id) && q.scanStatus === 'OK');
-        if (!pending.length || pausedReason) return;
-        const payload = {operation: 'batch', quickAnswer: quickScan, batchQuestions: pending.map(q => ({id:q.id, question:q.question, needsImage:q.needsImage !== false}))};
+        if (!pending.length) return;
+        const payload = {operation: 'batch', assignedProvider: provider, quickAnswer: quickScan, batchQuestions: pending.map(q => ({id:q.id, question:q.question, needsImage:q.needsImage !== false}))};
         if (pending.some(q => q.needsImage !== false)) { payload.imageBase64 = page.image.base64; payload.mimeType = page.image.mimeType; }
         try {
-          const data = await call(payload);
+          ensureOwner();
+          const data = await callSolveApi({...payload, verifyAccuracy:true});
+          ensureOwner();
+          const attempt = (data.attempts || []).find(a => a.provider === provider);
+          if (provider === 'groq' && typeof attempt?.remainingTokens === 'number' && attempt.remainingTokens < 3500) {
+            // Conservatively reserve room for the next request; server quota remains authoritative.
+            providerBlockedUntil.set(provider, Date.now()+60000);
+          }
           for (const item of data.problems || []) {
             const q = pending.find(q => q.id === item.batchId);
             if (q && !solved.has(q.id)) {
@@ -3569,8 +3578,12 @@ function calculatorSymbols(value = '') {
           // Leave incomplete answers for explicit retry instead of immediately multiplying requests.
         } catch (e) {
           for (const q of pending) if (!solved.has(q.id)) questionErrors.set(q.id, e.message || 'Solve failed.');
-          // Split invalid JSON batches once. If both providers fail or hit quota, pause remaining work.
-          // Failed batches remain queued for explicit retry.
+          if (e.status === 429) {
+            rateLimited = true;
+            providerBlockedUntil.set(provider, Date.now()+veCooldown(e));
+          } else if ([401,403,503,504,502].includes(e.status)) {
+            providerBlockedUntil.set(provider, Date.now()+30000);
+          }
         }
       }
       async function runScan() {
@@ -3580,20 +3593,44 @@ function calculatorSymbols(value = '') {
         // Read pages sequentially and solve one batch at a time.
         for (const page of pages) { if (pausedReason) break; await extract(page); }
         await display(false);
-        const jobs = [];
-        for (const page of pages) {
-          const pending = page.questions.filter(q => q.scanStatus === 'OK' && !solved.has(q.id));
-          for (let i=0; i<pending.length;) {
-            const vision = pending[i].needsImage !== false;
-            let end = i + 1;
-            while (end < pending.length && end - i < (quickScan && !vision ? 5 : 3) && (pending[end].needsImage !== false) === vision) end++;
-            jobs.push({page, batch:pending.slice(i,end)});
-            i = end;
+        // Initial allocation by original page position: 10 / 5 / 5.
+        // Each provider is serial internally, but the three queues run concurrently.
+        const tried = new Map();
+        for (let round=0; round<3; round++) {
+          const queues = Object.fromEntries(providerNames.map(p=>[p,[]]));
+          for (const page of pages) {
+            for (let i=0; i<page.questions.length; i++) {
+              const q=page.questions[i];
+              if (q.scanStatus !== 'OK' || solved.has(q.id)) continue;
+              const preferred = i<10 ? 'groq' : i<15 ? 'gemini' : 'openrouter';
+              const available=[preferred,...providerNames.filter(p=>p!==preferred)].filter(p=>
+                (providerBlockedUntil.get(p)||0)<=Date.now() && !(tried.get(q.id)||new Set()).has(p));
+              if (!available.length) continue;
+              const p=available[0];
+              queues[p].push({page,q});
+            }
           }
+          if (!providerNames.some(p=>queues[p].length)) break;
+          await Promise.all(providerNames.map(async p=>{
+            const queue=queues[p];
+            for(let i=0;i<queue.length;) {
+              if ((providerBlockedUntil.get(p)||0)>Date.now()) break;
+              const first=queue[i]; const vision=first.q.needsImage!==false;
+              // Text quick batches up to five; diagram or detailed batches up to three.
+              const cap=quickScan&&!vision?5:3;
+              let end=i+1;
+              while(end<queue.length && end-i<cap && queue[end].page===first.page && (queue[end].q.needsImage!==false)===vision) end++;
+              const batch=queue.slice(i,end).map(x=>x.q); i=end;
+              for(const q of batch) { if(!tried.has(q.id)) tried.set(q.id,new Set()); tried.get(q.id).add(p); }
+              await solveBatch(first.page,batch,p);
+            }
+          }));
         }
-        let cursor = 0;
-        async function worker() { while (cursor < jobs.length && !pausedReason) { const job = jobs[cursor++]; await solveBatch(job.page, job.batch); } }
-        await worker();
+        const remainingCooldowns=providerNames.map(p=>providerBlockedUntil.get(p)||0).filter(t=>t>Date.now());
+        if (remainingCooldowns.length && allQuestions().some(q=>q.scanStatus==='OK'&&!solved.has(q.id))) {
+          rateLimited=true;
+          scanCooldownUntil=Math.min(...remainingCooldowns);
+        }
         await renderChain;
         await display(true);
         const missing = allQuestions().filter(q => !solved.has(q.id));
@@ -3621,6 +3658,7 @@ function calculatorSymbols(value = '') {
         retryButton.classList.toggle('hidden', !retryable);
         retryButton.textContent = 'Retry remaining questions / photos';
         if (retryable && rateLimited) veScheduleRetry();
+        else if (!retryable) scanCooldownUntil=0;
         if (messages.length) statusText.textContent = `Partial results • ${solved.size}/${allQuestions().length} recognized solved`;
         else {
           statusText.textContent = quickScan ? `Answers ready • ${solved.size} questions • tap Solution for details` : `Solved ${solved.size} questions • ${savedTotal} new saved`;
