@@ -332,7 +332,60 @@ function printedChoices(text) {
   if (a.length !== 4 || a.map(x=>x[1]).join('') !== 'ABCD') return [];
   return a.map((m,i)=>({letter:m[1],text:String(text).slice(m.index+m[0].length,a[i+1]?.index ?? text.length).trim()}));
 }
+// Narrow, deterministic review calculations. Code-edition-dependent values are
+// supplied study conventions, not a certification of current installation rules.
+function checkReviewLoad(problem, detailed=false) {
+  const q=String(problem.question||'');
+  const choices=printedChoices(q);
+  if(choices.length!==4) return null;
+  const stem=q.slice(0,q.search(/(?:^|\s)A[.)]\s+/));
+  if(/\b(?:NEC|IEC|BS\s*7671|international|actual installation|permit|receptacle|combined|emergency)\b/i.test(stem)) return null;
+  let value,unit,formula,steps,keypoints,calculator,conditional=false;
+  const area=stem.match(/\b([\d,]+(?:\.\d+)?)\s*(?:sq\.?\s*(?:m(?:ts?|eters?|etres?)?|meters?|metres?)|m\s*[²2]|square\s+met(?:ers?|res?))(?=\s|[?.;,)]|$)/i);
+  const givenRate=stem.match(/\b([\d,]+(?:\.\d+)?)\s*VA\s*(?:\/|per)\s*(?:m[²2]|sq\.?\s*m(?:eters?|etres?)?)/i);
+  if(/\boffice\b/i.test(stem)&&/\blighting\b/i.test(stem)&&area&&/\b(?:load|volt[ -]?amp|VA|apparent power)\b/i.test(stem)&&!/\b(?:demand factor|percent|percentage|lux|foot|watt|fixture|luminaire)\b/i.test(stem)&&!/%/.test(stem)){
+    const a=Number(area[1].replace(/,/g,''));
+    const rate=givenRate?Number(givenRate[1].replace(/,/g,'')):28;
+    if(!(a>0&&rate>0&&Number.isFinite(a*rate)))return null;
+    if(!givenRate&&/\b(?:edition|20(?:08|11|14|17|20|23|26))\b/i.test(stem))return null;
+    conditional=!givenRate;
+    value=a*rate;unit='VA';
+    formula='$$GLL=A\\times U_L$$';
+    keypoints=givenRate?'Multiply floor area by the specified lighting unit load.':'Using the supplied Philippine exam-review convention of 28 VA/m² for office general lighting (Table 2.20.2.3 as identified in the study notes; code edition not independently confirmed). Verify the applicable edition for real installations.';
+    steps='Given:\n$A='+a+'\\,\\text{m}^2$\n$U_L='+rate+'\\,\\text{VA/m}^2$'+(conditional?' (study reference assumption)':' (given)')+'\nRequired:\nGeneral lighting load in VA.\nCalculation:\n$GLL='+a+'\\times '+rate+'='+value+'\\,\\text{VA}$';
+    calculator='Direct multiplication: '+a+' × '+rate+' = '+value+' VA';
+  } else {
+    const ranges=stem.match(/\b(two|2)\s*[-–]?\s*(\d+(?:\.\d+)?)\s*kW\s*(?:household\s+)?ranges?\b/i);
+    if(!ranges||!/\b(?:residen(?:ce|tial)|household|dwelling)\b/i.test(stem)||!/\bdemand\b/i.test(stem)||/\b(?:edition|20(?:08|11|14|17|20|23|26)|unequal|different|other|additional|oven|cooktop)\b/i.test(stem)||/%/.test(stem))return null;
+    const rating=Number(ranges[2]);
+    // Only the equal-rated two-range review case with whole-kW ratings >12 through 27.
+    if(!Number.isInteger(rating)||rating<=12||rating>27)return null;
+    conditional=true;value=11*(1+0.05*(rating-12));unit='kW';
+    formula='$$MD=11[1+0.05(P_r-12)]$$';
+    keypoints='For this equal-rated two-household-range review case, the supplied reference uses a base demand of 11 kW and a 5% increase per whole kW above 12 kW (Table 2.20.3.16, Column C, Note 1 as identified in the study notes). Code edition and installation applicability must be confirmed separately. Connected load is not the demand load.';
+    steps='Given:\nNumber of ranges = 2\n$P_r='+rating+'\\,\\text{kW}$ per range\nBase demand = 11 kW (study reference assumption)\nRequired:\nDemand in kW.\nCalculation:\n$MD=11[1+0.05('+rating+'-12)]='+Number(value.toFixed(8))+'\\,\\text{kW}$';
+    calculator='11 × (1 + 0.05 × ('+rating+' − 12)) = '+Number(value.toFixed(8))+' kW';
+  }
+  const result=Number(value.toFixed(8));
+  const matches=choices.filter(c=>{
+    const m=c.text.match(/^([\d,]+(?:\.\d+)?)\s*(VA|kVA|W|kW)?\.?$/i);
+    if(!m)return false;
+    const u=(m[2]||unit).toLowerCase();
+    let scale=1;
+    if(unit==='VA'&&u==='kva')scale=1000;
+    else if(unit==='kW'&&u==='w')scale=0.001;
+    else if(u!==unit.toLowerCase())return false;
+    const n=Number(m[1].replace(/,/g,''))*scale;
+    return Math.abs(n-result)<1e-7*Math.max(1,Math.abs(result));
+  });
+  const answer=matches.length===1?matches[0].letter+'. '+matches[0].text+( /[a-z]/i.test(matches[0].text)?'':' '+unit):'No matching option — '+result+' '+unit;
+  const out={...problem,subject:'ESAS',answer,calculationChecked:true,referenceConditional:conditional,reviewRequired:conditional||matches.length!==1};
+  if(detailed)Object.assign(out,{itemType:'FORMULA',formula,shortcut:'N/A',keypoints,steps:steps+'\nVerification:\n'+answer,calculator,distractors:[]});
+  return out;
+}
 function checkSupportedProblem(problem, detailed=false) {
+  const loadResult=checkReviewLoad(problem,detailed);
+  if(loadResult)return loadResult;
   const q=String(problem.question||'');
   const choices=printedChoices(q);
   // Match only explicitly specified maximum-efficiency, unity-PF iron-loss problems.
