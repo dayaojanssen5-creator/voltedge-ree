@@ -442,16 +442,20 @@
               #tab-home .ve-home-clock>div {background:#0A192F;border-radius:10px;text-align:center;padding:14px 2px;}
               #tab-home .ve-home-number {color:#FFFFFF;font-size:clamp(19px,4vw,28px);font-weight:800;font-variant-numeric:tabular-nums;}
               #tab-home #cd-secs {color:#FBBF24;}
-              #tab-home .ve-home-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
-              #tab-home .ve-home-tile {text-align:left;display:flex;flex-direction:column;gap:7px;align-items:flex-start;cursor:pointer;transition:border-color .15s,transform .15s;}
-              #tab-home .ve-home-tile {min-width:0;height:100%;}
-              #tab-home .ve-home-tile .ve-home-action {margin-top:auto;}
-              #tab-home .ve-home-grid > .ve-home-tile:last-child:nth-child(odd) {grid-column:1 / -1;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:12px;row-gap:5px;align-items:center;}
-              #tab-home .ve-home-grid > .ve-home-tile:last-child:nth-child(odd) > svg {grid-row:1 / 3;align-self:start;}
-              #tab-home .ve-home-grid > .ve-home-tile:last-child:nth-child(odd) > h3, #tab-home .ve-home-grid > .ve-home-tile:last-child:nth-child(odd) > span {grid-column:2;}
-              #tab-home .ve-home-grid > .ve-home-tile {text-align:center;align-items:center;}
-              #tab-home .ve-home-grid > .ve-home-tile h3 {width:100%;text-align:center;}
-              #tab-home .ve-home-grid > .ve-home-tile:last-child:nth-child(odd) {display:flex;align-items:center;text-align:center;gap:7px;}
+              #tab-home .ve-home-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+              #tab-home .ve-home-grid > .ve-home-tile {min-width:0;padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;cursor:pointer;transition:border-color .15s,transform .15s;}
+              #tab-home .ve-home-grid > .ve-home-tile > svg {width:20px;height:20px;align-self:center;flex-shrink:0;}
+              #tab-home .ve-home-grid > .ve-home-tile h3 {width:100%;text-align:center;font-size:14px;}
+              #tab-home .ve-home-grid > .ve-home-tile .ve-home-muted {font-size:12px;line-height:1.35;}
+              #tab-home .ve-home-grid > .ve-home-tile .ve-home-action {margin-top:auto;padding-top:3px;font-size:12px;}
+              #tab-home .ve-home-grid > .ve-home-tile:last-child {grid-column:1 / -1;display:grid;grid-template-columns:20px minmax(0,1fr) auto;column-gap:8px;row-gap:2px;text-align:left;align-items:center;padding:10px 12px;}
+              #tab-home .ve-home-grid > .ve-home-tile:last-child > svg {grid-column:1;grid-row:1 / 3;}
+              #tab-home .ve-home-grid > .ve-home-tile:last-child > h3 {grid-column:2;grid-row:1;text-align:left;}
+              #tab-home .ve-home-grid > .ve-home-tile:last-child > .ve-home-muted {grid-column:2;grid-row:2;}
+              #tab-home .ve-home-grid > .ve-home-tile:last-child > .ve-home-action {grid-column:3;grid-row:1 / 3;margin:0;padding:0;white-space:nowrap;}
+              #tab-home .ve-home-about {padding:0;}
+              #tab-home .ve-home-about > summary {padding:9px 12px;font-size:12px;line-height:1.4;min-height:36px;}
+              #tab-home .ve-home-about > div {padding:8px 12px 12px;}
               #tab-home .ve-home-tile:hover {border-color:#FFB703;transform:translateY(-1px);}
               #tab-home .ve-home-tile:focus-visible,#tab-home select:focus-visible {outline:2px solid #FFB703;outline-offset:3px;}
               #tab-home .ve-home-tile svg {color:#FFB703;}
@@ -463,7 +467,7 @@
               #tab-home .ve-home-track>div {height:100%;border-radius:20px;transition:width .25s;}
               #tab-home .ve-home-score {display:grid;gap:5px;margin-top:12px;font-size:13px;}
               #tab-home .ve-home-footer {text-align:center;font-size:12px;color:#94A3B8;padding:5px;}
-              @media(max-width:380px){#tab-home{padding:8px;gap:9px}#tab-home .ve-home-card{padding:12px}#tab-home .ve-home-tile h3{font-size:15px}#tab-home .ve-home-clock{gap:4px}}
+              @media(max-width:380px){#tab-home{padding:8px;gap:8px}#tab-home .ve-home-card{padding:12px}#tab-home .ve-home-about{padding:0}#tab-home .ve-home-clock{gap:4px}#tab-home .ve-home-grid > .ve-home-tile h3{font-size:13px}#tab-home .ve-home-grid > .ve-home-tile:last-child{grid-template-columns:18px minmax(0,1fr);gap:3px 8px}#tab-home .ve-home-grid > .ve-home-tile:last-child > .ve-home-action{grid-column:2;grid-row:3;white-space:normal}}
             </style>
             <div class="ve-home-card">
               <div class="ve-home-top"><span class="ve-home-kicker">ROAD TO REE 2027</span><select id="exam-schedule-select" onchange="updateTargetExam()" class="ve-home-select">
@@ -483,8 +487,8 @@
               <p class="ve-home-muted" style="margin-top:4px">Quiz-based estimate</p>
               <div class="ve-home-score"><div class="ve-home-top"><span>Mathematics <span class="ve-home-muted">(25%)</span></span><strong id="math-pct-label">—</strong></div><div class="ve-home-track"><div id="math-pct-bar" style="width:0%;background:#FBBF24"></div></div></div><div class="ve-home-score"><div class="ve-home-top"><span>ESAS <span class="ve-home-muted">(30%)</span></span><strong id="esas-pct-label">—</strong></div><div class="ve-home-track"><div id="esas-pct-bar" style="width:0%;background:#38BDF8"></div></div></div><div class="ve-home-score"><div class="ve-home-top"><span>EE Professional <span class="ve-home-muted">(45%)</span></span><strong id="ee-pct-label">—</strong></div><div class="ve-home-track"><div id="ee-pct-bar" style="width:0%;background:#34D399"></div></div></div>
             </div>
-            <details class="ve-home-card text-center">
-              <summary class="cursor-pointer font-bold text-amber-400 text-sm py-2">About VoltEdge REE</summary>
+            <details class="ve-home-card ve-home-about text-center">
+              <summary class="cursor-pointer font-bold text-amber-400">About VoltEdge REE</summary>
               <div class="pt-2 pb-2 space-y-2">
                 <h3 class="text-white font-heading font-bold">VOLTEDGE REE</h3>
           <p class="text-sm font-bold text-amber-400 mt-2">Powering Future REEs.</p>
