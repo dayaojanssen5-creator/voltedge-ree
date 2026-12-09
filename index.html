@@ -421,6 +421,11 @@
               #tab-home #cd-secs {color:#FBBF24;}
               #tab-home .ve-home-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
               #tab-home .ve-home-tile {text-align:left;display:flex;flex-direction:column;gap:7px;align-items:flex-start;cursor:pointer;transition:border-color .15s,transform .15s;}
+              #tab-home .ve-home-tile {min-width:0;height:100%;}
+              #tab-home .ve-home-tile .ve-home-action {margin-top:auto;}
+              #tab-home .ve-home-grid > .ve-home-tile:last-child:nth-child(odd) {grid-column:1 / -1;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:12px;row-gap:5px;align-items:center;}
+              #tab-home .ve-home-grid > .ve-home-tile:last-child:nth-child(odd) > svg {grid-row:1 / 3;align-self:start;}
+              #tab-home .ve-home-grid > .ve-home-tile:last-child:nth-child(odd) > h3, #tab-home .ve-home-grid > .ve-home-tile:last-child:nth-child(odd) > span {grid-column:2;}
               #tab-home .ve-home-tile:hover {border-color:#FFB703;transform:translateY(-1px);}
               #tab-home .ve-home-tile:focus-visible,#tab-home select:focus-visible {outline:2px solid #FFB703;outline-offset:3px;}
               #tab-home .ve-home-tile svg {color:#FFB703;}
