@@ -8,7 +8,7 @@ The deployed website does not use a personal ChatGPT account, ChatGPT Plus, brow
 
 Keep all provider secrets in server-side Vercel environment variables. Never commit secret values or expose service-role keys in HTML. Existing solver configuration references GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY, optional GEMINI_MODEL, SUPABASE_URL (or NEXT_PUBLIC_SUPABASE_URL), and Supabase keys. Review current source and deployment settings before changing them; do not rotate working keys merely because a ChatGPT subscription expires.
 
-OpenAI API integration is not currently required or implemented. If added later, it must be optional, disabled by default, separately billed, server-side only, and fail open to existing providers when unavailable. Never automate a personal ChatGPT browser session for website users.
+OpenAI API is implemented as an optional second fallback for detailed text solving, disabled by default. It does not participate in image extraction or quick-answer batches and is not an independent second opinion on successful AI answers. To opt in, configure server-side ENABLE_OPENAI=true and OPENAI_API_KEY in Vercel, with optional OPENAI_MODEL (default gpt-4.1-mini). Billing is separate from ChatGPT Plus. Keep disabled until account-level API abuse protection and spending controls have been reviewed; no hard spending cap is implemented by this integration. Missing credentials disable the provider; HTTP errors and timeouts use existing fallback handling. Redeploy after changing environment variables. Verify with a test deployment and mocked/live provider-failure tests before enabling for public beta. Never automate a personal ChatGPT browser session for website users.
 
 ## Maintenance
 
