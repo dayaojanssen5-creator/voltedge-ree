@@ -97,6 +97,10 @@
     mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; margin: .35em 0 !important; }
     mjx-container { max-width: 100%; }
     .ve-calculator-input { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ve-given-grid > div, .math-sheet-box, #auto-results-container > div { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+    .math-sheet-box mjx-container[display="true"], #auto-results-container mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; }
+    .ve-solution-heading { font-weight:700; margin-top:.65rem; color:inherit; }
+    @media(max-width:480px) { .ve-given-grid { grid-template-columns:minmax(0,1fr) !important; } }
     .math-sheet-box {
       background: #F8FAFC;
       color: #0F172A;
@@ -1607,6 +1611,13 @@ function calculatorSymbols(value = '') {
       const tex = value => value.replace(/_([A-Za-z0-9]+)/g, '_{$1}').replace(/×|\*/g, '\\times ').replace(/−/g, '-').replace(/²/g, '^{2}').replace(/³/g, '^{3}');
       return String(text ?? '').split(protectedMath).map((part, i) => {
         if (i % 2) return part;
+        // Convert standalone plain numeric power equations, preserving their values.
+        const powerEquation = /^([A-Za-z][0-9]?)\s*=\s*([A-Za-z][0-9]?|\d+(?:\.\d+)?)\s*[×*]\s*\((\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\)\s*\^\s*(\d+)\s*\.?$/;
+        const power = part.trim().match(powerEquation);
+        if (power) {
+          const variable=v=>v.replace(/^([A-Za-z])(\d)$/,'$1_{$2}');
+          return '\\('+variable(power[1])+'='+variable(power[2])+'\\times\\left(\\frac{'+power[3]+'}{'+power[4]+'}\\right)^{'+power[5]+'}\\)';
+        }
         // A narrowly matched equation such as N_s = (120 × f) / P.
         return part.replace(frac, (whole, lhs, num1, num2, den1, den2, offset, input) => {
           // Do not partially rewrite expressions with continuing arithmetic or units.
@@ -1622,7 +1633,7 @@ function calculatorSymbols(value = '') {
 
     function formatSolutionText(text = '') {
       // Preserve existing TeX, including display equations. Remove only empty prose lines.
-      const source = String(text ?? '').replace(/\r\n/g, '\n').replace(/^Unverified scan\s*\(([^)]+)\):\s*(?:-\s*)?/i, '').replace(/^(EE|ESAS|MATH)\s*:\s*(?:-\s*)?/i, '');
+      const source = String(text ?? '').replace(/\r\n/g, '\n').replace(/^(Given(?: parameters)?|Required|Concept|Formula|Derivation|Substitution|Calculation|Verification|Unit conversion|Final answer):[ \t]*(?=\S)/gim,'$1:\n').replace(/^Unverified scan\s*\(([^)]+)\):\s*(?:-\s*)?/i, '').replace(/^(EE|ESAS|MATH)\s*:\s*(?:-\s*)?/i, '');
       const equations = [];
       const masked = source.replace(/\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+\$/g, expr => {
         equations.push(expr.replace(/\n/g, ' '));
@@ -1639,6 +1650,8 @@ function calculatorSymbols(value = '') {
           while (i + 1 < lines.length && !/^(?:\d+[.)]\s*)?(?:required|concept|formula|derivation|substitution|calculation|verification|solution|unit conversion|final answer|calculator|shortcut)\b/i.test(lines[i+1]) && !/^\d+[.)]\s/.test(lines[i+1])) givens.push(lines[++i]);
           html.push('<div class="ve-given-heading">Given parameters</div>');
           if (givens.length) html.push('<div class="ve-given-grid">'+givens.map(x=>'<div>'+render(x)+'</div>').join('')+'</div>');
+        } else if (/^(?:Required|Concept|Formula|Derivation|Substitution|Calculation|Verification|Unit conversion|Final answer):$/i.test(line)) {
+          html.push('<div class="ve-solution-heading">'+escapeHtml(line.slice(0,-1))+'</div>');
         } else html.push(render(line));
       }
       return html.join('<br>').replace(/<\/div><br>/g,'</div>');
