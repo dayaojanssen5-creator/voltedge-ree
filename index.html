@@ -678,12 +678,21 @@
           <section id="tab-vault" class="hidden space-y-3.5 animate-view">
             <div class="flex items-center justify-between">
               <div>
-                <h2 class="font-heading font-extrabold text-base text-white">Complete REE Formula &amp; Theory Vault</h2>
+                <h2 class="font-heading font-extrabold text-base text-white">VoltEdge Smart Vault</h2>
                 <p class="text-xs text-slate-400">Foundation formulas and exam-focused theoretical concepts</p>
               </div>
               <span id="vault-count-badge" class="text-[10px] font-mono-code px-2 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30 font-bold">132 Items</span>
             </div>
 
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" aria-label="Smart Vault sections">
+              <button type="button" onclick="veVaultView('FORMULA')" class="text-left p-3 rounded-xl bg-[#112240] border border-amber-400/40"><strong class="text-amber-400 text-xs">Foundation Formulas</strong><p class="text-xs text-slate-300">Browse by subject and topic</p></button>
+              <button type="button" onclick="veVaultView('THEORY')" class="text-left p-3 rounded-xl bg-[#112240] border border-sky-400/40"><strong class="text-sky-400 text-xs">Engineering Knowledge Bank</strong><p class="text-xs text-slate-300">Curated concepts and reference methods</p></button>
+              <button type="button" onclick="veVaultView('GUIDES')" class="text-left p-3 rounded-xl bg-[#112240] border border-emerald-400/40"><strong class="text-emerald-400 text-xs">Smart Guides</strong><p class="text-xs text-slate-300">Worked solutions and calculator techniques</p></button>
+              <button type="button" onclick="veVaultView('SAVED')" class="text-left p-3 rounded-xl bg-[#112240] border border-purple-400/40"><strong class="text-purple-300 text-xs">Saved Problems</strong><p class="text-xs text-slate-300">Your personal worked problem collection</p></button>
+              <button type="button" onclick="veVaultView('MISTAKES')" class="text-left p-3 rounded-xl bg-[#112240] border border-rose-400/40"><strong class="text-rose-300 text-xs">Mistake Notebook</strong><p class="text-xs text-slate-300">Incorrect answers and review topics</p></button>
+            </div>
+            <div id="ve-vault-mistakes" class="hidden space-y-2"></div>
+            <div id="ve-vault-library" class="space-y-3">
             <div class="relative">
               <input id="vault-search" type="text" oninput="filterVault()" placeholder="Search formulas, shortcuts, PEC rules, RA 7920 &amp; theoretical concepts…"
                 class="w-full bg-[#112240] border border-[#1E3A5F] rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
@@ -708,6 +717,7 @@
             </div>
 
             <div id="vault-list" class="space-y-3"></div>
+            </div>
           </section>
 
           <!-- TAB 4: ANALYTICS -->
@@ -2605,6 +2615,9 @@ function calculatorSymbols(value = '') {
       activeUser.dailyAnswers[itemId] = {
         chosenText,
         pickedCorrect,
+        originalItemId: item?.originalItemId || item?.id || itemId,
+        question: String(item?.question || '').slice(0,12000),
+        correctAnswer: String(item?.answer || '').slice(0,2000),
         subject: subj,
         itemType: isTheory ? 'THEORY' : 'FORMULA',
         topic: item?.topic || `[${subj === 'EE' ? 'EE Prof' : subj} • General Review]`
@@ -4463,6 +4476,10 @@ function calculatorSymbols(value = '') {
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabName);
       });
+      if (tabName === 'vault') {
+        if (!document.getElementById('ve-vault-mistakes').classList.contains('hidden')) veRenderMistakes();
+        else filterVault();
+      }
       if (tabName === 'analytics') {
         renderAnalyticsBreakdown(getActiveUser());
       }
@@ -4846,6 +4863,40 @@ function calculatorSymbols(value = '') {
 
     let activeVaultCat = 'ALL';
     let activeVaultType = 'ALL';
+
+    function veVaultView(view) {
+      if(view==='GUIDES'||view==='SAVED'){
+        const u=getActiveUser(); if(!u)return;
+        switchTab('guide'); setGuideSubView('solutions'); renderWorkedSolutions(u); return;
+      }
+      document.getElementById('ve-vault-library').classList.toggle('hidden',view==='MISTAKES');
+      document.getElementById('ve-vault-mistakes').classList.toggle('hidden',view!=='MISTAKES');
+      if(view==='MISTAKES'){veRenderMistakes();return;}
+      setVaultType(view);
+    }
+    function veRenderMistakes(){
+      const panel=document.getElementById('ve-vault-mistakes');
+      const u=getActiveUser(); panel.replaceChildren();
+      if(!u)return;
+      const bank=[...(u.dailyItems||[]),...(u.workedItems||[]),...Object.values(EXERCISE_QUESTION_BANK).flat()];
+      const byId=new Map(bank.map(x=>[x.id,x]));
+      const misses=Object.entries(u.dailyAnswers||{}).filter(([,a])=>a?.pickedCorrect===false).reverse();
+      const title=document.createElement('h3');title.className='text-sm font-bold text-rose-300';title.textContent='Mistake Notebook · '+misses.length+' incorrect attempts';panel.append(title);
+      const topics=new Map();
+      for(const [id,a] of misses){const topic=a.topic||'General review';topics.set(topic,(topics.get(topic)||0)+1);}
+      const recommendation=document.createElement('p');recommendation.className='text-xs text-slate-300';
+      recommendation.textContent=misses.length?'Review first: '+[...topics].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([t,n])=>t+' ('+n+' mistakes)').join(' · '):'No incorrect quiz answers recorded yet.';panel.append(recommendation);
+      for(const [id,a] of misses.slice(0,100)){
+        const item=byId.get(id)||byId.get(a.originalItemId)||byId.get(id.split('__')[0]);
+        const card=document.createElement('details');card.className='bg-[#112240] border border-[#1E3A5F] rounded-xl p-3 space-y-2';
+        const summary=document.createElement('summary');summary.className='text-xs text-white font-bold cursor-pointer';summary.textContent=(a.subject||'Review')+' · '+(a.topic||item?.topic||'General review');card.append(summary);
+        const question=document.createElement('p');question.className='text-xs text-slate-200';question.textContent=a.question||item?.question||'Original question unavailable in older history.';card.append(question);
+        const chosen=document.createElement('p');chosen.className='text-xs text-rose-300';chosen.textContent='Your answer: '+(a.chosenText||'Unavailable');card.append(chosen);
+        const correct=document.createElement('p');correct.className='text-xs text-emerald-300';correct.textContent='Recorded correct answer: '+(a.correctAnswer||item?.answer||'Unavailable');card.append(correct);
+        const review=document.createElement('button');review.type='button';review.className='text-xs text-amber-300 underline';review.textContent='Browse subject formulas';review.onclick=()=>{veVaultView('FORMULA');setVaultCategory(['EE','ESAS','MATH'].includes(a.subject)?a.subject:'ALL');};card.append(review);panel.append(card);
+      }
+      if(misses.length>100){const p=document.createElement('p');p.className='text-xs text-slate-400';p.textContent='Showing latest 100 incorrect attempts; earlier history retained.';panel.append(p);}
+    }
 
     function setVaultCategory(cat) {
       activeVaultCat = cat;
