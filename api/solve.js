@@ -572,6 +572,27 @@ async function loadCurrentVaultReferences(){
   }catch{return VAULT_REFERENCE_SNAPSHOT;}
 }
 
+function veSuggestedBook(e){
+ const t=(e.title+' '+e.topic).toLowerCase();
+ if(/pec|ra\s*7920|code|electrical safety|wiring design/.test(t))return '';
+ if(/illumina|lighting|luminous|illuminance|cavity|lamp|floodlight/.test(t))return 'IES Lighting Handbook';
+ if(/transformer|alternator|synchronous|induction motor|dc machine|dc motor|dc generator|commutator|armature|rotor|winding|autotransformer/.test(t))return 'Chapman, Electric Machinery Fundamentals';
+ if(/transmission|per.unit|fault current|fault analysis|symmetrical component|surge impedance|gmr|gmd|dispatch|distribution|power system|protection relay/.test(t))return 'Glover et al., Power System Analysis and Design';
+ if(/magnetic|electromagnet|gauss|coulomb|maxwell|electric field|dielectric|potential gradient|poisson|skin depth|wave propagation/.test(t))return 'Hayt & Buck, Engineering Electromagnetics';
+ if(/interest|annuity|depreciation|economy|present worth|future worth|break.even|sunk cost/.test(t))return 'Blank & Tarquin, Engineering Economy';
+ if(/thermodynamic|carnot|entropy|rankine|adiabatic|heat rate|ideal gas|isothermal|polytropic/.test(t))return 'Çengel & Boles, Thermodynamics: An Engineering Approach';
+ if(/hydro|fluid|bernoulli|darcy|reynolds|continuity equation/.test(t))return 'Çengel & Cimbala, Fluid Mechanics: Fundamentals and Applications';
+ if(/diode|transistor|bjt|amplifier|op.amp/.test(t))return 'Boylestad & Nashelsky, Electronic Devices and Circuit Theory';
+ if(/probability|variance|normal distribution|standard deviation|central limit|permutation|combination/.test(t))return 'Walpole et al., Probability and Statistics for Engineers and Scientists';
+ if(/laplace|differential equation|matrix|matrices|eigenvalue|fourier|complex number|de moivre|vector/.test(t))return 'Kreyszig, Advanced Engineering Mathematics';
+ if(/derivative|integration|integral|limit|calculus|rolle|stationary point|differentiability/.test(t))return 'Stewart, Calculus';
+ if(/force|motion|kinetic energy|momentum|projectile|equilibrium|work and energy/.test(t))return 'OpenStax, University Physics';
+ if(/stress|strain|torsion|bending|fatigue|ductility/.test(t))return 'Hibbeler, Mechanics of Materials';
+ if(/chemistry|molarity|oxidation|reduction|ph\b/.test(t))return 'OpenStax, Chemistry';
+ if(/circuit|resistan|resonance|power factor|three.phase|wattmeter|rlc|capacitor|inductor|impedance|kirchhoff|thevenin|superposition|waveform|complex ac|transient|joule/.test(t))return 'Alexander & Sadiku, Fundamentals of Electric Circuits';
+ return '';
+}
+
 function retrieveVaultReferences(questions, quick=false, references=VAULT_REFERENCE_SNAPSHOT) {
   const normalize=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const expand=s=>normalize(s).replace(/\bpf\b/g,'power factor').replace(/\bgmr\b/g,'geometric mean radius gmr').replace(/\bgmd\b/g,'geometric mean distance gmd').replace(/\bmscp\b/g,'mean spherical candle power mscp').replace(/\bslg\b/g,'single line ground fault').replace(/\bstar\b/g,'wye').replace(/\bback emf\b/g,'back emf counter emf');
@@ -594,7 +615,8 @@ function retrieveVaultReferences(questions, quick=false, references=VAULT_REFERE
   const limit=quick?1000:1800;
   let result='';
   for(const {e} of [...chosen.values()].sort((a,b)=>b.score-a.score)){
-    const line='- '+e.title+' ['+e.topic+']: '+[e.formula,e.note,e.condition].filter(Boolean).join(' ').replace(/\s+/g,' ').trim()+'\n';
+    const book=veSuggestedBook(e);
+    const line='- '+e.title+' ['+e.topic+']: '+[e.formula,e.note,e.condition].filter(Boolean).join(' ').replace(/\s+/g,' ').trim()+(book?' Suggested textbook (not page-verified): '+book+'.':'')+'\n';
     if(line.length>limit-result.length)continue;
     result+=line;
   }
@@ -880,7 +902,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     let effectiveInstruction = baseInstruction + (extracting ? '' : '\nAccuracy rules: distinguish illuminance on a surface from normal-incidence intensity; include cosine of incidence angle where required. Preserve units throughout. For code-dependent questions identify the applicable standard and edition if known; do not invent table values or references. An answer choice is not evidence. Never claim a numerical result rounds to a different value outside the displayed precision. If only a nearby option exists, explicitly state the computed result and discrepancy. If the method or reference is uncertain, mark the answer as Review required and explain why. Use valid paired math delimiters for equations in detailed steps.' + '\nRelevant study methods (apply only when conditions match):\n' + ENGINEERING_STUDY_GUIDE + '\n' + relevantStudyGuide(batching ? batch.map(q=>q.question).join('\n') : textPrompt));
     if (!extracting) {
       const vaultContext=retrieveVaultReferences(batching ? batch.map(q=>q.question) : [textPrompt||''],quick,await loadCurrentVaultReferences());
-      if(vaultContext)effectiveInstruction+='\nCurated Vault study references (candidate methods, not verified answer keys; independently check applicability, dimensions and arithmetic; do not use as legal/code authority):\n'+vaultContext;
+      if(vaultContext)effectiveInstruction+='\nCurated Vault study references (candidate methods and suggested textbooks only, not verified quotations or answer keys; independently check applicability, dimensions and arithmetic; never invent chapter/page citations; do not use as legal/code authority):\n'+vaultContext;
     }
     const quickSchema = {type:'json_schema',json_schema:{name:'quick_answers',strict:true,schema:{type:'object',additionalProperties:false,required:['problems'],properties:{problems:{type:'array',items:{type:'object',additionalProperties:false,required:['batchId','subject','answer','scanStatus'],properties:{batchId:{type:'string'},subject:{type:'string',enum:['EE','ESAS','MATH']},answer:{type:'string'},scanStatus:{type:'string',enum:['OK','UNREADABLE']}}}}}}}};
 
