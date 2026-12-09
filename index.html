@@ -3679,11 +3679,15 @@ function calculatorSymbols(value = '') {
             byText.add(key);
             return [{...q, id: `p${page.photo}q${index+1}`, photoIndex: page.photo, photoTotal: pages.length}];
           });
-          page.overLimit = data.moreQuestions === true || page.questions.length > MAX_SCAN_QUESTIONS;
-          page.limitUncertain = !page.overLimit && page.questions.length >= MAX_SCAN_QUESTIONS && data.moreQuestions !== false;
+          const distinctCount = page.questions.length;
+          const contradictoryOverflow = data.moreQuestions === true && distinctCount < MAX_SCAN_QUESTIONS;
+          page.overLimit = distinctCount > MAX_SCAN_QUESTIONS || (distinctCount === MAX_SCAN_QUESTIONS && data.moreQuestions === true);
+          page.limitUncertain = !page.overLimit && distinctCount >= MAX_SCAN_QUESTIONS && data.moreQuestions !== false;
           page.questions = page.questions.slice(0, MAX_SCAN_QUESTIONS);
           page.extracted = true;
-          page.partial = data.scanStatus !== 'OK' || page.questions.some(q => q.scanStatus !== 'OK');
+          page.unreadableCount = page.questions.filter(q => q.scanStatus !== 'OK').length;
+          page.partial = contradictoryOverflow || data.scanStatus !== 'OK' || page.unreadableCount > 0;
+          page.coverageUnconfirmed = page.partial && page.unreadableCount === 0;
         } catch (e) { page.error = e.message || 'Photo extraction failed.'; }
       }
       let renderChain = Promise.resolve();
@@ -3778,7 +3782,7 @@ function calculatorSymbols(value = '') {
           ...failedPages.map(p => `Photo ${p.photo}: ${p.error || 'Not yet read'}`),
           ...pages.filter(p => p.overLimit).map(p => `Photo ${p.photo}: more than ${MAX_SCAN_QUESTIONS} questions detected. Only the first ${MAX_SCAN_QUESTIONS} in page order are included. Upload the remaining questions in a separate cropped photo after saving these results.`),
           ...pages.filter(p => p.limitUncertain).map(p => `Photo ${p.photo}: reached the ${MAX_SCAN_QUESTIONS}-question limit; check the original for additional questions and upload those separately.`),
-          ...partialPages.map(p => `Photo ${p.photo}: transcription may be incomplete; compare against original and retake unclear areas.`),
+          ...partialPages.map(p => p.unreadableCount > 0 ? `Photo ${p.photo}: ${p.unreadableCount} unreadable question(s). Retake those areas.` : `Photo ${p.photo}: ${p.questions.length} questions recognized. Compare the question count with the original photo; no unreadable question was flagged.`),
           ...pages.flatMap(page => {
             const grouped = new Map();
             for (const q of missing.filter(q => q.photoIndex === page.photo)) {
