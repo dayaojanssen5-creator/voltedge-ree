@@ -1002,7 +1002,7 @@
         </div>
 
         <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-          <span class="font-bold text-emerald-300">Final Answer:</span>
+          <span class="font-bold text-emerald-300">${draft.reviewRequired ? "Provisional answer — review required" : "Final Answer:"}</span>
           <span class="font-mono-code font-bold text-white">11.55 A &ang; &minus;53.13&deg;</span>
         </div>
 
@@ -3029,7 +3029,7 @@ function calculatorSymbols(value = '') {
         const q = String(draft.question || '').trim();
         const fromBatch = /^w_\d+_[a-z0-9]+_p\d+q\d+$/.test(draft.id);
         const duplicate = fromBatch ? exactSet.has(exactQuestionKey(q)) : isDuplicateQuestion(q, existingNormalizedSet, existingItems);
-        if (q && !duplicate && !draft.quickOnly && !/^(cannot determine|insufficient data|unreadable)/i.test(draft.answer || "")) {
+        if (q && !duplicate && !draft.quickOnly && !draft.reviewRequired && !/^(cannot determine|insufficient data|unreadable|no correct option|no matching|review required)/i.test(draft.answer || "")) {
           exactSet.add(exactQuestionKey(q));
           existingNormalizedSet.add(normalizeQuestionText(q));
           currentBatchSavedIds.add(draft.id);
@@ -3374,6 +3374,34 @@ function calculatorSymbols(value = '') {
       },1000);
     }
     function veCooldown(error) { return Math.max(30, Number(error.retryAfterSeconds) || 60)*1000; }
+    async function veReadOriginalChoice(context) {
+      if (!context?.originalImage) throw new Error('Original photo unavailable. Upload a cropped photo.');
+      const number=getScannedQuestionNumber({question:context.question});
+      if(number===null) throw new Error('Printed question number unavailable. Upload a cropped photo.');
+      const image=context.originalImage;
+      const data=await callSolveApi({operation:'extract',targetQuestionNumber:number,imageBase64:image.base64,mimeType:image.mimeType,preferFallback:true});
+      const q=data.questions?.find(x=>getScannedQuestionNumber(x)===number&&x.scanStatus==='OK');
+      if(!q) throw new Error('Unable to verify the original choices. Upload a clearer crop.');
+      return q;
+    }
+    async function veRecheckChoice(id) {
+      if(scanBatchInProgress||textSolveInProgress||veDetailBusy) return showToast('Finish the active request first.');
+      const context=veQuickContext.get(id), entry=veResults.find(x=>x.draftId===id);
+      if(!context||!entry||context.owner!==currentAuthUser?.id)return;
+      veDetailBusy=true;
+      try {
+        const q=await veReadOriginalChoice(context);
+        if(context.owner!==currentAuthUser?.id)return;
+        // Ask the user to compare the new literal transcription before accepting it.
+        if(!window.confirm('Compare with original photo before accepting:\n\n'+q.question+'\n\nUse this transcription?'))return;
+        const data=await callSolveApi({operation:'batch',quickAnswer:true,batchQuestions:[{id:'recheck1',question:q.question,needsImage:q.needsImage!==false}],...(q.needsImage!==false?{imageBase64:context.originalImage.base64,mimeType:context.originalImage.mimeType}:{})});
+        if(context.owner!==currentAuthUser?.id)return;
+        const item=data.problems?.find(x=>x.batchId==='recheck1'); if(!item)throw new Error('No answer returned. Retry.');
+        context.question=q.question;context.image=q.needsImage!==false?context.originalImage:null;
+        const updated={...entry,...item,question:q.question,quickOnly:true,previousQuickAnswer:'',veOpen:false};
+        await renderAutoResultCards(veResults.map(x=>x.draftId===id?updated:x),{save:false,preserveReveal:true});
+      }catch(e){showToast(e.message||'Re-read failed.');}finally{veDetailBusy=false;}
+    }
     async function veOpenSolution(id) {
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) { showToast('Answers are still arriving. Open this solution after the active request finishes.'); return; }
       if (Date.now() < scanCooldownUntil) { showToast(`AI cooldown: ${Math.ceil((scanCooldownUntil-Date.now())/1000)}s remaining.`); return; }
@@ -3390,7 +3418,7 @@ function calculatorSymbols(value = '') {
         if (context.owner !== currentAuthUser?.id) return;
         const item = data.problems?.find(x => x.batchId === 'detail1');
         if (!item || !item.steps || !item.answer) throw new Error('No complete solution returned. Try again.');
-        const updated = {...entry,...item, draftId:id, question:context.question, quickOnly:false, veOpen:true, previousQuickAnswer:entry.answer};
+        const updated = {...entry,...item, draftId:id, question:context.question, quickOnly:false, veOpen:true, previousQuickAnswer:entry.answer, reviewRequired:!!item.reviewRequired || (entry.answer.trim()!==item.answer.trim() && !item.calculationChecked)};
         const all = veResults.map(x=>x.draftId===id?updated:x);
         await renderAutoResultCards(all,{save:false,preserveReveal:true});
       } catch(error) {
@@ -3403,7 +3431,7 @@ function calculatorSymbols(value = '') {
       const context=veQuickContext.get(id);
       if (!context || context.owner !== currentAuthUser?.id) return;
       const draft=lastSolvedDrafts.find(x=>x.id===id && !x.quickOnly);
-      if (!draft || !draft.steps || /^(cannot determine|insufficient data|unreadable)/i.test(draft.answer)) {showToast('Incomplete or ambiguous answer cannot be saved.');return;}
+      if (!draft || draft.reviewRequired || !draft.steps || /^(cannot determine|insufficient data|unreadable)/i.test(draft.answer)) {showToast('Incomplete or ambiguous answer cannot be saved.');return;}
       veDetailBusy=true;
       try {const n=await autoSaveDraftsToWorkedGuides([draft]);showToast(n?'Saved to Worked Guides':'Already saved or unavailable');} catch(e){showToast(e.message||'Save failed');} finally {veDetailBusy=false;}
     }
@@ -3512,7 +3540,7 @@ function calculatorSymbols(value = '') {
       const allQuestions = () => pages.flatMap(page => page.questions);
       const display = async (final = false) => {
         ensureOwner();
-        const ordered = sortScannedProblemsByQuestionNumber([...solved.values()].map(x=>veResults.find(y=>y.draftId===x.draftId && !y.quickOnly) || x));
+        const ordered = sortScannedProblemsByQuestionNumber([...solved.values()].map(x=>veResults.find(y=>y.draftId===x.draftId && (!y.quickOnly || y.question!==x.question)) || x));
         // Preserve original numbering and show the transcription even if solving fails.
         const promptItems = sortScannedProblemsByQuestionNumber(allQuestions());
         document.getElementById('new-item-prompt').value = promptItems.map(q => q.question).join('\n\n');
@@ -3569,7 +3597,7 @@ function calculatorSymbols(value = '') {
             const q = pending.find(q => q.id === item.batchId);
             if (q && !solved.has(q.id)) {
               const draftId=`${uploadId}_${q.id}`;
-              veQuickContext.set(draftId,{owner:ownerId, question:q.question, image:q.needsImage !== false ? page.image : null});
+              veQuickContext.set(draftId,{owner:ownerId, question:q.question, originalImage:page.image, image:q.needsImage !== false ? page.image : null});
               solved.set(q.id, {...item, draftId, question:q.question, photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
             }
           }
@@ -3659,7 +3687,8 @@ function calculatorSymbols(value = '') {
         retryButton.textContent = 'Retry remaining questions / photos';
         if (retryable && rateLimited) veScheduleRetry();
         else if (!retryable) scanCooldownUntil=0;
-        if (messages.length) statusText.textContent = `Partial results • ${solved.size}/${allQuestions().length} recognized solved`;
+        if (!failedPages.length && !missing.length && allQuestions().length) {statusText.textContent=`Answers ready • ${solved.size}/${allQuestions().length} recognized answered${messages.length?" • review scan warnings":""}`;pctText.textContent="100%";bar.style.width="100%";}
+        else if (messages.length) statusText.textContent = `Partial results • ${solved.size}/${allQuestions().length} recognized solved`;
         else {
           statusText.textContent = quickScan ? `Answers ready • ${solved.size} questions • tap Solution for details` : `Solved ${solved.size} questions • ${savedTotal} new saved`;
           pctText.textContent = '100%'; bar.style.width = '100%';
@@ -3823,6 +3852,8 @@ function calculatorSymbols(value = '') {
         answer: item.answer || '',
         distractors: Array.isArray(item.distractors) ? item.distractors : [],
         quickOnly: item.quickOnly === true,
+        reviewRequired: item.reviewRequired === true,
+        calculationChecked: item.calculationChecked === true,
         previousQuickAnswer: item.previousQuickAnswer || "",
         veOpen: item.veOpen === true,
         unverified: false
@@ -3845,6 +3876,10 @@ function calculatorSymbols(value = '') {
           card.className='bg-[#112240] border border-[#1E3A5F] rounded-xl px-3 py-2 space-y-1';
           card.innerHTML=`<div class="flex items-center gap-2 flex-wrap"><span class="text-xs text-slate-400">Q${draft.displayQuestionNumber}</span><span class="flex-1 min-w-0 break-words text-sm font-bold text-emerald-400">${escapeHtml(draft.answer)}</span><button type="button" id="ve-detail-${escapeHtml(draft.id)}" class="border border-slate-600 rounded-full px-3 py-1 text-xs text-slate-200 font-semibold disabled:opacity-50">Solution</button></div><details class="text-[11px] text-slate-400"><summary class="cursor-pointer">Question · AI answer, not independently verified</summary><p class="mt-1 text-slate-200">${formatQuestionInline(draft.question)}</p></details>`;
           card.querySelector('button').onclick=()=>veOpenSolution(draft.id);
+          if(veQuickContext.get(draft.id)?.originalImage){
+            const re=document.createElement('button');re.type='button';re.className='text-xs text-amber-300 underline';re.textContent=draft.reviewRequired?'Review original choices':'Re-read choices';re.onclick=()=>veRecheckChoice(draft.id);card.appendChild(re);
+          }
+          if(draft.reviewRequired){const note=document.createElement('p');note.className='text-xs text-amber-300';note.textContent='Needs review — compare the choices against the original photo.';card.appendChild(note);}
           container.appendChild(card);return;
         }
         const badgeColor = draft.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' :
@@ -3933,8 +3968,9 @@ function calculatorSymbols(value = '') {
         container.appendChild(card);
         if (draft.veOpen) {
           const saveButton=card.querySelector('button[onclick^="switchTab"]');
-          if(saveButton){saveButton.removeAttribute('onclick');saveButton.textContent='Save detailed solution';saveButton.onclick=()=>veSaveDetail(draft.id);}
+          if(saveButton){saveButton.removeAttribute('onclick');saveButton.textContent=draft.reviewRequired?'Review required — cannot save':'Save detailed solution';saveButton.disabled=draft.reviewRequired;saveButton.onclick=()=>veSaveDetail(draft.id);}
         }
+        if(veQuickContext.get(draft.id)?.originalImage){const re=document.createElement('button');re.type='button';re.className='text-xs text-amber-300 underline';re.textContent='Re-read original choices';re.onclick=()=>veRecheckChoice(draft.id);card.appendChild(re);}
         if (expanded.has(draft.id) || draft.veOpen || veMode==='detail') toggleScanReveal(idx);
       });
 
