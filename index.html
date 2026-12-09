@@ -746,6 +746,11 @@
               <button onclick="setVaultCategory('MATH')" class="vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Math (25%)</button>
             </div>
 
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="vault-topic" class="text-xs text-slate-300">Topic</label>
+              <select id="vault-topic" onchange="filterVault()" class="min-w-0 flex-1 bg-[#112240] border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs text-white"><option value="">All Topics</option></select>
+              <button type="button" onclick="document.getElementById('vault-search').value='';document.getElementById('vault-topic').value='';filterVault()" class="px-3 py-2 rounded-lg border border-[#1E3A5F] text-xs text-amber-300">Clear search</button>
+            </div>
             <!-- TYPE FILTER (ALL / FORMULAS / THEORETICAL) -->
             <div class="flex gap-1.5 overflow-x-auto pb-1">
               <button onclick="setVaultType('ALL')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-sky-400 text-slate-950 shrink-0">All Types</button>
@@ -5019,22 +5024,68 @@ function calculatorSymbols(value = '') {
       filterVault();
     }
 
+    function veVaultTopic(item) {
+      if(item.topic)return item.topic;
+      const t=String(item.title||'').toLowerCase();
+      if(/pec|voltage drop/.test(t))return 'Electrical wiring design';
+      if(/transformer/.test(t))return 'Transformers';
+      if(/induction motor|synchronous speed/.test(t))return 'Induction motors';
+      if(/dc generator|back.emf/.test(t))return 'DC machines';
+      if(/synchronous generator/.test(t))return 'Synchronous machines';
+      if(/illumination|lumen method/.test(t))return 'Illumination';
+      if(/magnetic circuit/.test(t))return 'Electromagnetics';
+      if(/load factor|economic dispatch/.test(t))return 'Power plant engineering';
+      if(/transmission|fault current|per.unit|gmr|surge impedance|skin effect|symmetrical components/.test(t))return 'Power systems';
+      if(item.cat==='EE')return 'Circuits';
+      if(/interest|annuity|depreciation|break.even/.test(t))return 'Economics';
+      if(/gas law|thermodynamic|polytropic|carnot/.test(t))return 'Thermodynamics';
+      if(/fluid|pipe head/.test(t))return 'Fluids';
+      if(/stress|torsion|bending/.test(t))return 'Materials';
+      if(/projectile|kinetic energy/.test(t))return 'Mechanics';
+      if(/chemistry/.test(t))return 'Chemistry';
+      if(/bjt|amplifier|shannon/.test(t))return 'Electronics';
+      if(/probability|permutations/.test(t))return 'Probability';
+      if(/variance|distribution/.test(t))return 'Statistics';
+      if(/matrix|matrices|vector/.test(t))return 'Linear algebra';
+      if(/laplace/.test(t))return 'Transforms';
+      if(/differential|ode/.test(t))return 'Differential equations';
+      if(/derivative|limit|integration/.test(t))return 'Calculus';
+      if(/trigonometric|law of sines/.test(t))return 'Trigonometry';
+      if(/progression/.test(t))return 'Series';
+      return item.cat==='MATH'?'Algebra':'General';
+    }
+    function veVaultSearchScore(item, query) {
+      const normalize=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+      const aliases=[[/\bpf\b/g,'power factor'],[/\bgmd\b/g,'geometric mean distance gmd'],[/\bgmr\b/g,'geometric mean radius gmr'],[/\bcu\b/g,'coefficient utilization cu'],[/\bvr\b/g,'voltage regulation vr'],[/\bstar\b/g,'wye'],[/\bfoot candles?\b/g,'foot candle fc'],[/\bback emf\b/g,'back emf counter emf']];
+      const expand=x=>aliases.reduce((v,[re,to])=>v.replace(re,to),normalize(x));
+      const q=expand(query);if(!q)return 1;
+      const title=expand(item.title),topic=expand(veVaultTopic(item));
+      const hay=[title,topic,expand([item.answer,item.note,item.trap,item.formula,item.shortcut,item.practiceQ,item.calc,item.howToUse].join(' '))].join(' ');
+      const terms=q.split(' ').filter(x=>!['the','of','a','an','and','for','in','to'].includes(x));
+      if(!terms.length)return 1;
+      if(!terms.every(x=>hay.includes(x)))return 0;
+      return 1+(title.includes(q)?20:0)+(topic.includes(q)?8:0)+terms.reduce((n,x)=>n+(title.includes(x)?4:0)+(topic.includes(x)?2:0),0);
+    }
     function filterVault() {
       const q = document.getElementById('vault-search').value.toLowerCase();
       const list = document.getElementById('vault-list');
       list.innerHTML = '';
 
-      const user = getActiveUser();
-      const combinedVault = vaultData;
-
-      const filtered = combinedVault.filter(item => {
+      const base = vaultData.filter(item => {
         const itemType = item.type || (isApplicableField(item.formula) ? 'FORMULA' : 'THEORY');
-        const matchesCat = activeVaultCat === 'ALL' || item.cat === activeVaultCat;
-        const matchesType = activeVaultType === 'ALL' || itemType === activeVaultType;
-        const hay = `${item.title} ${item.topic || ""} ${item.trap || ""} ${item.note} ${item.formula || ''} ${item.shortcut || ''} ${item.practiceQ || ''}`.toLowerCase();
-        const matchesQ = !q || hay.includes(q);
-        return matchesCat && matchesType && matchesQ;
+        return (activeVaultCat === 'ALL' || item.cat === activeVaultCat) && (activeVaultType === 'ALL' || itemType === activeVaultType);
       });
+      const topicSelect=document.getElementById('vault-topic');
+      let selected=topicSelect?.value||'';
+      const topics=[...new Set(base.map(veVaultTopic))].sort((a,b)=>a.localeCompare(b));
+      if(!topics.includes(selected))selected='';
+      if(topicSelect){
+        topicSelect.replaceChildren(new Option('All Topics',''),...topics.map(t=>new Option(t,t)));
+        topicSelect.value=selected;
+      }
+      const filtered=base.filter(item=>!selected||veVaultTopic(item)===selected)
+        .map(item=>({item,score:veVaultSearchScore(item,q)})).filter(x=>x.score>0)
+        .sort((a,b)=>b.score-a.score).map(x=>x.item);
 
       const countBadge = document.getElementById('vault-count-badge');
       if (countBadge) countBadge.textContent = `${filtered.length} Items`;
@@ -5065,7 +5116,7 @@ function calculatorSymbols(value = '') {
               <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${isMy ? `My • ${escapeHtml(displaySubj)}` : escapeHtml(displaySubj)}</span>
               <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${typeBadgeClass}">${itemType === 'THEORY' ? 'Theoretical' : 'Formula'}</span>
             </div>
-            <span class="text-[10px] text-slate-400 font-mono-code">${itemType === 'THEORY' ? escapeHtml(item.topic || 'Concept') : 'PRC Syllabus'}</span>
+            <span class="text-[10px] text-slate-400 font-mono-code">${escapeHtml(veVaultTopic(item))}</span>
           </div>
           <h4 class="text-xs font-bold text-white">${escapeHtml(item.title)}</h4>
 
