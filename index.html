@@ -468,6 +468,38 @@
               #tab-home .ve-home-score {display:grid;gap:5px;margin-top:12px;font-size:13px;}
               #tab-home .ve-home-footer {text-align:center;font-size:12px;color:#94A3B8;padding:5px;}
               @media(max-width:380px){#tab-home{padding:8px;gap:8px}#tab-home .ve-home-card{padding:12px}#tab-home .ve-home-about{padding:0}#tab-home .ve-home-clock{gap:4px}#tab-home .ve-home-grid > .ve-home-tile h3{font-size:13px}#tab-home .ve-home-grid > .ve-home-tile:last-child{grid-template-columns:18px minmax(0,1fr);gap:3px 8px}#tab-home .ve-home-grid > .ve-home-tile:last-child > .ve-home-action{grid-column:2;grid-row:3;white-space:normal}}
+            
+              /* Compact responsive homepage — layout only */
+              #tab-home {gap:10px;}
+              #tab-home .ve-home-card {padding:12px;}
+              #tab-home .ve-home-grid {gap:8px;}
+              #tab-home .ve-home-grid > .ve-home-tile {padding:9px 8px;min-height:0;gap:3px;overflow-wrap:anywhere;}
+              #tab-home .ve-home-grid > .ve-home-tile h3 {font-size:14px;line-height:1.25;}
+              #tab-home .ve-home-grid > .ve-home-tile .ve-home-muted {font-size:12px;line-height:1.35;}
+              #tab-home .ve-home-grid > .ve-home-tile > svg {width:18px;height:18px;}
+              #tab-home .ve-home-grid > .ve-home-tile .ve-home-action {font-size:11px;padding-top:2px;}
+              #tab-home .ve-home-grid > .ve-home-tile:last-child {padding:9px 10px;}
+              #tab-home .ve-home-clock {margin-top:8px;gap:5px;}
+              #tab-home .ve-home-clock > div {padding:8px 2px;}
+              #tab-home .ve-home-score {margin-top:8px;gap:4px;}
+              #tab-home .ve-home-track {height:6px;}
+              #tab-home .ve-home-about {padding:0;width:100%;max-width:420px;align-self:center;margin-inline:auto;}
+              #tab-home .ve-home-about > summary {min-height:44px;padding:12px 10px;line-height:20px;font-size:12px;box-sizing:border-box;}
+              #tab-home .ve-home-about > div {padding:6px 12px 12px;overflow-wrap:anywhere;}
+              @media(max-width:380px) {
+                #tab-home {padding:8px;gap:8px;}
+                #tab-home .ve-home-grid > .ve-home-tile h3 {font-size:13px;}
+                #tab-home .ve-home-grid > .ve-home-tile:last-child {grid-template-columns:18px minmax(0,1fr);}
+                #tab-home .ve-home-grid > .ve-home-tile:last-child > .ve-home-action {grid-column:2;grid-row:3;white-space:normal;}
+              }
+              @media(max-width:320px) {
+                #tab-home .ve-home-grid {grid-template-columns:minmax(0,1fr);}
+              }
+              @media(min-width:768px) {
+                #tab-home .ve-home-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+                #tab-home .ve-home-grid > .ve-home-tile:last-child {grid-column:auto;display:flex;flex-direction:column;text-align:center;justify-content:center;}
+                #tab-home .ve-home-grid > .ve-home-tile:last-child > h3 {text-align:center;}
+              }
             </style>
             <div class="ve-home-card">
               <div class="ve-home-top"><span class="ve-home-kicker">ROAD TO REE 2027</span><select id="exam-schedule-select" onchange="updateTargetExam()" class="ve-home-select">
