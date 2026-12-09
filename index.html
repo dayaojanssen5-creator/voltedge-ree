@@ -743,7 +743,7 @@
                 <h2 class="font-heading font-extrabold text-base text-white">VoltEdge Smart Vault</h2>
                 <p class="text-xs text-slate-400">Foundation formulas and exam-focused theoretical concepts</p>
               </div>
-              <span id="vault-count-badge" class="text-[10px] font-mono-code px-2 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30 font-bold">132 Items</span>
+              <span id="vault-count-badge" class="text-[10px] font-mono-code px-2 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30 font-bold">— Library Items</span>
             </div>
 
             <div id="ve-vault-menu" class="grid grid-cols-1 sm:grid-cols-2 gap-2" aria-label="Smart Vault sections">
@@ -7292,7 +7292,7 @@ function calculatorSymbols(value = '') {
         .sort((a,b)=>b.score-a.score).map(x=>x.item);
 
       const countBadge = document.getElementById('vault-count-badge');
-      if (countBadge) countBadge.textContent = `${filtered.length} Items`;
+      if (countBadge) countBadge.textContent = `${vaultData.length} Library Items`;
 
       if (filtered.length === 0) {
         list.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No matching formulas or theoretical concepts found.</div>`;
