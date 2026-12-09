@@ -490,6 +490,15 @@
                   </span>
                 </div>
 
+                <div class="grid grid-cols-2 gap-2" role="group" aria-label="Scan and solve mode">
+                  <button type="button" id="ve-mode-quick" aria-pressed="true" onclick="veSetMode('quick')" class="text-left rounded-xl p-3 bg-[#112240] border border-amber-400 space-y-2">
+                    <span class="block text-amber-400 text-xl">⚡</span><span class="block text-white font-bold text-xs">Quick Answer</span><span class="block text-slate-300 text-[11px]">Final answers first</span><span class="block text-amber-400 font-bold text-[11px]">Prioritize speed</span>
+                  </button>
+                  <button type="button" id="ve-mode-detail" aria-pressed="false" onclick="veSetMode('detail')" class="text-left rounded-xl p-3 bg-[#112240] border border-[#1E3A5F] space-y-2">
+                    <span class="block text-sky-400 text-xl">▤</span><span class="block text-white font-bold text-xs">Detailed Solution</span><span class="block text-slate-300 text-[11px]">Formulas, steps and calculator techniques</span><span class="block text-sky-400 font-bold text-[11px]">Prioritize learning</span>
+                  </button>
+                </div>
+                <p class="text-[10px] text-slate-400">AI answers may be wrong. Quick answers are saved only after opening and reviewing a full solution.</p>
                 <input id="ocr-gallery-input" type="file" accept="image/*" onchange="handleImageScanAndSolve(event)" class="hidden" />
 
                 <div>
@@ -3020,11 +3029,12 @@ function calculatorSymbols(value = '') {
         const q = String(draft.question || '').trim();
         const fromBatch = /^w_\d+_[a-z0-9]+_p\d+q\d+$/.test(draft.id);
         const duplicate = fromBatch ? exactSet.has(exactQuestionKey(q)) : isDuplicateQuestion(q, existingNormalizedSet, existingItems);
-        if (q && !duplicate) {
+        if (q && !duplicate && !draft.quickOnly && !/^(cannot determine|insufficient data|unreadable)/i.test(draft.answer || "")) {
           exactSet.add(exactQuestionKey(q));
           existingNormalizedSet.add(normalizeQuestionText(q));
           currentBatchSavedIds.add(draft.id);
-          newUniqueItems.push({ ...draft, unverified: false });
+          const {quickOnly,previousQuickAnswer,veOpen,...storedDraft}=draft;
+          newUniqueItems.push({ ...storedDraft, unverified: false });
         }
       });
 
@@ -3303,7 +3313,7 @@ function calculatorSymbols(value = '') {
         }
         if (!response.ok) {
           const err = new Error(data.error || data.message || `HTTP ${response.status}`);
-          err.status = response.status; err.attempts = data.attempts || []; throw err;
+          err.status = response.status; err.attempts = data.attempts || []; err.retryAfterSeconds = data.retryAfterSeconds || 0; throw err;
         }
         return data;
       } catch (error) {
@@ -3331,14 +3341,81 @@ function calculatorSymbols(value = '') {
       return arr;
     }
 
+    let veMode = 'quick';
+    let veDetailBusy = false;
+    let veQuickContext = new Map();
+    let veResults = [];
+    let veAutoRetryTimer = null;
+    let veRetryCount = 0;
+    function veSetMode(mode) {
+      if (scanBatchInProgress || textSolveInProgress || veDetailBusy || retryScanWork) { showToast('Finish or clear the current scan before switching modes.'); return; }
+      veMode = mode === 'detail' ? 'detail' : 'quick';
+      for (const m of ['quick','detail']) {
+        const button = document.getElementById('ve-mode-'+m);
+        button.setAttribute('aria-pressed', String(m === veMode));
+        button.classList.toggle('border-amber-400', m === veMode && m === 'quick');
+        button.classList.toggle('border-sky-400', m === veMode && m === 'detail');
+        button.classList.toggle('border-[#1E3A5F]', m !== veMode);
+      }
+    }
+    function veClearRetry() { clearInterval(veAutoRetryTimer); veAutoRetryTimer = null; }
+    function veScheduleRetry() {
+      veClearRetry();
+      if (!retryScanWork || veRetryCount >= 2) return;
+      const owner = currentAuthUser?.id;
+      veAutoRetryTimer = setInterval(() => {
+        if (!retryScanWork || currentAuthUser?.id !== owner) { veClearRetry(); return; }
+        const left = Math.max(0, Math.ceil((scanCooldownUntil-Date.now())/1000));
+        const btn = document.getElementById('scan-retry-btn');
+        btn.textContent = left ? `Retry remaining automatically in ${left}s` : 'Retry remaining questions / photos';
+        if (!left && !scanBatchInProgress && !textSolveInProgress && !veDetailBusy) {
+          veClearRetry(); veRetryCount++; retryPendingScan();
+        }
+      },1000);
+    }
+    function veCooldown(error) { return Math.max(30, Number(error.retryAfterSeconds) || 60)*1000; }
+    async function veOpenSolution(id) {
+      if (scanBatchInProgress || textSolveInProgress || veDetailBusy) { showToast('Answers are still arriving. Open this solution after the active request finishes.'); return; }
+      if (Date.now() < scanCooldownUntil) { showToast(`AI cooldown: ${Math.ceil((scanCooldownUntil-Date.now())/1000)}s remaining.`); return; }
+      const entry = veResults.find(x => x.draftId === id);
+      const context = veQuickContext.get(id);
+      if (!entry || !entry.quickOnly || !context || context.owner !== currentAuthUser?.id) return;
+      veDetailBusy = true;
+      const button = document.getElementById('ve-detail-'+id);
+      if (button) {button.disabled=true;button.textContent='Solving…';}
+      try {
+        const payload = {operation:'batch', batchQuestions:[{id:'detail1', question:context.question, needsImage:!!context.image}], verifyAccuracy:true};
+        if (context.image) {payload.imageBase64=context.image.base64;payload.mimeType=context.image.mimeType;}
+        const data = await callSolveApi(payload);
+        if (context.owner !== currentAuthUser?.id) return;
+        const item = data.problems?.find(x => x.batchId === 'detail1');
+        if (!item || !item.steps || !item.answer) throw new Error('No complete solution returned. Try again.');
+        const updated = {...entry,...item, draftId:id, question:context.question, quickOnly:false, veOpen:true, previousQuickAnswer:entry.answer};
+        const all = veResults.map(x=>x.draftId===id?updated:x);
+        await renderAutoResultCards(all,{save:false,preserveReveal:true});
+      } catch(error) {
+        if (scanShouldPause(error)) scanCooldownUntil=Date.now()+veCooldown(error);
+        showToast(error.message || 'Solution unavailable. Retry later.');
+      } finally {veDetailBusy=false; if(button && button.isConnected){button.disabled=false;button.textContent='Solution';}}
+    }
+    async function veSaveDetail(id) {
+      if (veDetailBusy || scanBatchInProgress || textSolveInProgress) {showToast('Finish the current request first.'); return;}
+      const context=veQuickContext.get(id);
+      if (!context || context.owner !== currentAuthUser?.id) return;
+      const draft=lastSolvedDrafts.find(x=>x.id===id && !x.quickOnly);
+      if (!draft || !draft.steps || /^(cannot determine|insufficient data|unreadable)/i.test(draft.answer)) {showToast('Incomplete or ambiguous answer cannot be saved.');return;}
+      veDetailBusy=true;
+      try {const n=await autoSaveDraftsToWorkedGuides([draft]);showToast(n?'Saved to Worked Guides':'Already saved or unavailable');} catch(e){showToast(e.message||'Save failed');} finally {veDetailBusy=false;}
+    }
     let scanBatchInProgress = false;
     let retryScanWork = null;
     // A final 502 can mean both providers failed; avoid immediate request storms.
     let scanCooldownUntil = 0;
     const scanShouldPause = error => !error?.status || [401,403,429,500,502,503,504].includes(error.status);
     async function retryPendingScan() {
-      if (scanBatchInProgress || textSolveInProgress || !retryScanWork) return;
+      if (scanBatchInProgress || textSolveInProgress || veDetailBusy || !retryScanWork) return;
       if (Date.now() < scanCooldownUntil) { showToast(`AI cooldown: retry in ${Math.ceil((scanCooldownUntil-Date.now())/1000)} seconds.`); return; }
+      veClearRetry();
       scanBatchInProgress = true;
       document.getElementById('scan-retry-btn').classList.add('hidden');
       try { await retryScanWork(); }
@@ -3347,7 +3424,7 @@ function calculatorSymbols(value = '') {
     }
 
     async function handleImageScanAndSolve(event) {
-      if (scanBatchInProgress || textSolveInProgress) {
+      if (scanBatchInProgress || textSolveInProgress || veDetailBusy) {
         showToast('A scan is already processing. Please wait for it to finish.');
         return;
       }
@@ -3365,6 +3442,8 @@ function calculatorSymbols(value = '') {
 
       scanBatchInProgress = true;
       const files = rawFiles;
+      const quickScan = veMode === "quick";
+      veClearRetry(); veRetryCount = 0; veQuickContext.clear(); veResults = [];
 
       const previewImg = document.getElementById('ocr-preview-img');
       const multiThumbs = document.getElementById('ocr-multi-thumbs');
@@ -3416,7 +3495,7 @@ function calculatorSymbols(value = '') {
       const solved = new Map();
       const questionErrors = new Map();
       const hashes = new Set();
-      let preferFallback = false, savedTotal = 0, pausedReason = '';
+      let preferFallback = false, savedTotal = 0, pausedReason = '', rateLimited = false;
       const uploadId = `w_${Date.now()}_${Math.random().toString(36).slice(2,8)}`;
       const ensureOwner = () => { if ((currentAuthUser?.id || null) !== ownerId) throw new Error('Account changed. Start a new scan.'); };
       const recordProvider = data => {
@@ -3426,16 +3505,16 @@ function calculatorSymbols(value = '') {
       const call = async payload => {
         ensureOwner();
         try { const data = await callSolveApi({...payload, preferFallback, verifyAccuracy: true}); recordProvider(data); return data; }
-        catch (e) { recordProvider(e); if (scanShouldPause(e)) { pausedReason = e.message || 'AI unavailable'; scanCooldownUntil = Date.now() + 30000; } throw e; }
+        catch (e) { recordProvider(e); if (scanShouldPause(e)) { pausedReason = e.message || 'AI unavailable'; rateLimited = e.status === 429; scanCooldownUntil = Date.now() + veCooldown(e); } throw e; }
       };
       const allQuestions = () => pages.flatMap(page => page.questions);
       const display = async (final = false) => {
         ensureOwner();
-        const ordered = sortScannedProblemsByQuestionNumber([...solved.values()]);
+        const ordered = sortScannedProblemsByQuestionNumber([...solved.values()].map(x=>veResults.find(y=>y.draftId===x.draftId && !y.quickOnly) || x));
         // Preserve original numbering and show the transcription even if solving fails.
         const promptItems = sortScannedProblemsByQuestionNumber(allQuestions());
         document.getElementById('new-item-prompt').value = promptItems.map(q => q.question).join('\n\n');
-        if (ordered.length) savedTotal += await renderAutoResultCards(ordered, {save: final, preserveReveal: true});
+        if (ordered.length) savedTotal += await renderAutoResultCards(ordered, {save: final && !quickScan, preserveReveal: true});
         const total = allQuestions().length;
         const percent = total ? Math.min(99, Math.round(solved.size / total * 100)) : 0;
         statusText.textContent = `Solved ${solved.size}/${total} recognized questions`;
@@ -3473,13 +3552,17 @@ function calculatorSymbols(value = '') {
       async function solveBatch(page, batch) {
         const pending = batch.filter(q => !solved.has(q.id) && q.scanStatus === 'OK');
         if (!pending.length || pausedReason) return;
-        const payload = {operation: 'batch', batchQuestions: pending.map(q => ({id:q.id, question:q.question, needsImage:q.needsImage !== false}))};
-        if (pending.some(q => q.needsImage)) { payload.imageBase64 = page.image.base64; payload.mimeType = page.image.mimeType; }
+        const payload = {operation: 'batch', quickAnswer: quickScan, batchQuestions: pending.map(q => ({id:q.id, question:q.question, needsImage:q.needsImage !== false}))};
+        if (pending.some(q => q.needsImage !== false)) { payload.imageBase64 = page.image.base64; payload.mimeType = page.image.mimeType; }
         try {
           const data = await call(payload);
           for (const item of data.problems || []) {
             const q = pending.find(q => q.id === item.batchId);
-            if (q && !solved.has(q.id)) { solved.set(q.id, {...item, draftId:`${uploadId}_${q.id}`, question:q.question, photoIndex:page.photo, photoTotal:pages.length}); questionErrors.delete(q.id); }
+            if (q && !solved.has(q.id)) {
+              const draftId=`${uploadId}_${q.id}`;
+              veQuickContext.set(draftId,{owner:ownerId, question:q.question, image:q.needsImage !== false ? page.image : null});
+              solved.set(q.id, {...item, draftId, question:q.question, photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
+            }
           }
           for (const q of pending) if (!solved.has(q.id)) questionErrors.set(q.id, 'Incomplete AI response');
           await progressive();
@@ -3492,7 +3575,7 @@ function calculatorSymbols(value = '') {
       }
       async function runScan() {
         ensureOwner();
-        pausedReason = '';
+        pausedReason = ''; rateLimited = false;
         errorDetail.classList.add('hidden'); retryButton.classList.add('hidden');
         // Read pages sequentially and solve one batch at a time.
         for (const page of pages) { if (pausedReason) break; await extract(page); }
@@ -3503,7 +3586,7 @@ function calculatorSymbols(value = '') {
           for (let i=0; i<pending.length;) {
             const vision = pending[i].needsImage !== false;
             let end = i + 1;
-            while (end < pending.length && end - i < 3 && (pending[end].needsImage !== false) === vision) end++;
+            while (end < pending.length && end - i < (quickScan && !vision ? 5 : 3) && (pending[end].needsImage !== false) === vision) end++;
             jobs.push({page, batch:pending.slice(i,end)});
             i = end;
           }
@@ -3517,7 +3600,7 @@ function calculatorSymbols(value = '') {
         const failedPages = pages.filter(p => !p.extracted && !p.duplicate);
         const partialPages = pages.filter(p => p.partial);
         const messages = [
-          ...(pausedReason ? [`Paused remaining requests: ${pausedReason}. Wait at least 30 seconds before retrying.`] : []),
+          ...(pausedReason ? [`Paused remaining requests: ${pausedReason}. Retry after ${Math.max(0,Math.ceil((scanCooldownUntil-Date.now())/1000))} seconds.`] : []),
           ...failedPages.map(p => `Photo ${p.photo}: ${p.error || 'Not yet read'}`),
           ...pages.filter(p => p.overLimit).map(p => `Photo ${p.photo}: more than ${MAX_SCAN_QUESTIONS} questions detected. Only the first ${MAX_SCAN_QUESTIONS} in page order are included. Upload the remaining questions in a separate cropped photo after saving these results.`),
           ...pages.filter(p => p.limitUncertain).map(p => `Photo ${p.photo}: reached the ${MAX_SCAN_QUESTIONS}-question limit; check the original for additional questions and upload those separately.`),
@@ -3536,9 +3619,11 @@ function calculatorSymbols(value = '') {
         const retryable = failedPages.length || missing.some(q => q.scanStatus === 'OK');
         retryScanWork = retryable ? runScan : null;
         retryButton.classList.toggle('hidden', !retryable);
+        retryButton.textContent = 'Retry remaining questions / photos';
+        if (retryable && rateLimited) veScheduleRetry();
         if (messages.length) statusText.textContent = `Partial results • ${solved.size}/${allQuestions().length} recognized solved`;
         else {
-          statusText.textContent = `Solved ${solved.size} questions • ${savedTotal} new saved`;
+          statusText.textContent = quickScan ? `Answers ready • ${solved.size} questions • tap Solution for details` : `Solved ${solved.size} questions • ${savedTotal} new saved`;
           pctText.textContent = '100%'; bar.style.width = '100%';
         }
         showToast(statusText.textContent);
@@ -3552,7 +3637,8 @@ function calculatorSymbols(value = '') {
     }
 
     function resetScanWorkspace() {
-      if (scanBatchInProgress || textSolveInProgress) { showToast('A scan is still processing.'); return; }
+      if (scanBatchInProgress || textSolveInProgress || veDetailBusy) { showToast('A scan is still processing.'); return; }
+      veClearRetry(); veQuickContext.clear(); veResults = [];
       retryScanWork = null;
       document.getElementById('scan-retry-btn')?.classList.add('hidden');
       document.getElementById('scan-error-detail')?.classList.add('hidden');
@@ -3577,7 +3663,7 @@ function calculatorSymbols(value = '') {
     let textSolveInProgress = false;
 
     async function solveCurrentText() {
-      if (textSolveInProgress || scanBatchInProgress) {
+      if (textSolveInProgress || scanBatchInProgress || veDetailBusy) {
         showToast('A solve request is already running. Please wait.');
         return;
       }
@@ -3595,14 +3681,20 @@ function calculatorSymbols(value = '') {
       if (btn) btn.disabled = true;
       showToast('Solving problem(s)...');
       try {
-        const data = await callSolveApi({ textPrompt, verifyAccuracy: true });
+        veClearRetry(); veQuickContext.clear(); veResults = [];
+        const quickText=veMode==='quick';
+        const owner=currentAuthUser?.id;
+        const data = await callSolveApi({ textPrompt, verifyAccuracy: true, quickAnswer:quickText });
+        if (owner !== currentAuthUser?.id) return;
 
         const problems = Array.isArray(data.problems) && data.problems.length ? data.problems : [data];
-        const savedCount = await renderAutoResultCards(problems);
+        const withIds=problems.map((item,i)=>({...item,draftId:`w_${Date.now()}_text${i}`,quickOnly:quickText}));
+        for(const item of withIds) veQuickContext.set(item.draftId,{owner,question:item.question,image:null});
+        const savedCount = await renderAutoResultCards(withIds,{save:!quickText});
         if (savedCount > 0) {
           showToast(`Solved & saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}`);
         } else {
-          showToast('Solution ready — click → arrow to reveal formula & answer.');
+          showToast(quickText?'Answers ready — tap Solution for details.':'Solution ready.');
         }
       } catch (err) {
         showToast(err.message || 'Connect /api/solve on Vercel to auto-solve');
@@ -3659,6 +3751,7 @@ function calculatorSymbols(value = '') {
 
     async function renderAutoResultCards(problems, {save = true, preserveReveal = false} = {}) {
       const expanded = new Set(preserveReveal ? lastSolvedDrafts.filter((draft, idx) => document.getElementById(`scan-reveal-btn-${idx}`)?.getAttribute('aria-expanded') === 'true').map(draft => draft.id) : []);
+      veResults = problems.slice();
       currentBatchSavedIds = new Set();
       // Uploads may arrive shuffled; always process/display recognized question numbers low to high.
       const orderedProblems = sortScannedProblemsByQuestionNumber(problems);
@@ -3691,21 +3784,31 @@ function calculatorSymbols(value = '') {
         steps: item.steps || '',
         answer: item.answer || '',
         distractors: Array.isArray(item.distractors) ? item.distractors : [],
+        quickOnly: item.quickOnly === true,
+        previousQuickAnswer: item.previousQuickAnswer || "",
+        veOpen: item.veOpen === true,
         unverified: false
       });
       });
 
-      const autoSavedCount = save ? await autoSaveDraftsToWorkedGuides(lastSolvedDrafts) : 0;
+      const autoSavedCount = save ? await autoSaveDraftsToWorkedGuides(lastSolvedDrafts.filter(d=>!d.quickOnly)) : 0;
 
       const summary = document.getElementById('batch-solve-summary');
       const container = document.getElementById('auto-results-container');
 
       summary.textContent = autoSavedCount > 0
         ? `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved • ${autoSavedCount} New Saved`
-        : `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved`;
+        : `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Answer' : 'Answers'} Available`;
       container.innerHTML = '';
 
       lastSolvedDrafts.forEach((draft, idx) => {
+        if (draft.quickOnly) {
+          const card=document.createElement('div');
+          card.className='bg-[#112240] border border-[#1E3A5F] rounded-xl px-3 py-2 space-y-1';
+          card.innerHTML=`<div class="flex items-center gap-2 flex-wrap"><span class="text-xs text-slate-400">Q${draft.displayQuestionNumber}</span><span class="flex-1 min-w-0 break-words text-sm font-bold text-emerald-400">${escapeHtml(draft.answer)}</span><button type="button" id="ve-detail-${escapeHtml(draft.id)}" class="border border-slate-600 rounded-full px-3 py-1 text-xs text-slate-200 font-semibold disabled:opacity-50">Solution</button></div><details class="text-[11px] text-slate-400"><summary class="cursor-pointer">Question · AI answer, not independently verified</summary><p class="mt-1 text-slate-200">${formatQuestionInline(draft.question)}</p></details>`;
+          card.querySelector('button').onclick=()=>veOpenSolution(draft.id);
+          container.appendChild(card);return;
+        }
         const badgeColor = draft.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' :
                            draft.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15 border-sky-500/30' :
                            'text-amber-400 bg-amber-400/15 border-amber-400/30';
@@ -3778,6 +3881,7 @@ function calculatorSymbols(value = '') {
           </div>
 
           <p class="text-xs text-white font-semibold leading-relaxed">${formatQuestionInline(draft.question)}</p>
+          ${draft.previousQuickAnswer && draft.previousQuickAnswer.trim() !== draft.answer.trim() ? `<p class="text-xs text-amber-300">Quick answer differed: ${escapeHtml(draft.previousQuickAnswer)}. Review the detailed answer before saving.</p>` : ''}
 
           <div id="scan-reveal-panel-${idx}" class="hidden space-y-3 pt-2 border-t border-[#1E3A5F]">
             ${sectionsHtml.join('')}
@@ -3785,11 +3889,15 @@ function calculatorSymbols(value = '') {
 
           <button type="button" onclick="switchTab('guide'); setGuideSubView('solutions');"
             class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-heading font-extrabold text-xs uppercase transition">
-            ${!save ? 'Results arriving • saving at end of scan' : autoSavedCount > 0 ? 'Saved to Worked Guides • View All →' : 'View in Worked Guides →'}
+            ${!save ? 'Save / View Worked Guides' : autoSavedCount > 0 ? 'Saved to Worked Guides • View All →' : 'View in Worked Guides →'}
           </button>
         `;
         container.appendChild(card);
-        if (expanded.has(draft.id)) toggleScanReveal(idx);
+        if (draft.veOpen) {
+          const saveButton=card.querySelector('button[onclick^="switchTab"]');
+          if(saveButton){saveButton.removeAttribute('onclick');saveButton.textContent='Save detailed solution';saveButton.onclick=()=>veSaveDetail(draft.id);}
+        }
+        if (expanded.has(draft.id) || draft.veOpen || veMode==='detail') toggleScanReveal(idx);
       });
 
       const wrapper = document.getElementById('auto-result-wrapper');
@@ -4220,6 +4328,7 @@ function calculatorSymbols(value = '') {
     }
 
     async function confirmLogout() {
+      veClearRetry(); retryScanWork=null; veQuickContext.clear(); veResults=[];
       closeLogoutModal();
       if (supabaseClient) {
         await supabaseClient.auth.signOut();
