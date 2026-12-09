@@ -716,7 +716,7 @@ export default async function handler(req, res) {
     const targetNumber = extracting && Number.isInteger(targetQuestionNumber) && targetQuestionNumber >= 0 && targetQuestionNumber <= 9999 ? targetQuestionNumber : null;
     const batching = operation === 'batch';
     const quick = quickAnswer === true && !extracting;
-    const batch = batching && Array.isArray(batchQuestions) ? batchQuestions : [];
+    let batch = batching && Array.isArray(batchQuestions) ? batchQuestions : [];
     if (batching && (!batch.length || batch.length > (quick ? 10 : 3) || batch.some(q =>
       !q || typeof q.id !== 'string' || !/^[a-zA-Z0-9_-]{1,64}$/.test(q.id) ||
       typeof q.question !== 'string' || !q.question.trim() || q.question.length > 12000) ||
@@ -731,11 +731,15 @@ export default async function handler(req, res) {
     }
     // Solve fully supported text batches without consuming an AI request.
     // Do not bypass image-dependent or ambiguous reference-based questions.
+    const localChecked=[];
     if(batching && !needsVision){
-      const checked=batch.map(q=>checkSupportedProblem({question:q.question,batchId:q.id,answer:'',subject:'EE',...(quick?{quickOnly:true}:{})},!quick));
-      if(checked.every(p=>p.calculationChecked===true && p.reviewRequired===false)){
-        return res.status(200).json({problems:checked,model:'local-calculation',scanStatus:'OK',missingIds:[],attempts:[]});
+      for(const q of batch){
+        const p=checkSupportedProblem({question:q.question,batchId:q.id,answer:'',subject:'EE',...(quick?{quickOnly:true}:{})},!quick);
+        if(p.calculationChecked===true && p.reviewRequired===false)localChecked.push(p);
       }
+      const localIds=new Set(localChecked.map(p=>p.batchId));
+      batch=batch.filter(q=>!localIds.has(q.id));
+      if(!batch.length)return res.status(200).json({problems:localChecked,model:'local-calculation',scanStatus:'OK',missingIds:[],attempts:[]});
     }
     // Keep Groq first; preferFallback only changes the order of the backup vision providers.
     if (needsVision && preferFallback === true) visionModels.reverse();
@@ -752,7 +756,7 @@ export default async function handler(req, res) {
       // OpenAI fallback only if the assigned Groq attempt fails.
       models = models.filter(m => m.provider === assignedProvider || (assignedProvider === 'groq' && m.provider === 'openai'));
     }
-    if (!models.length) return res.status(503).json({error: 'No compatible AI provider configured.'});
+    if (!models.length) return localChecked.length ? res.status(200).json({problems:localChecked,model:'local-calculation',scanStatus:'PARTIAL',missingIds:batch.map(q=>q.id),attempts:[]}) : res.status(503).json({error: 'No compatible AI provider configured.'});
     if (!imageBase64 && !batching && (!textPrompt || !String(textPrompt).trim())) {
       return res.status(400).json({ error: 'Provide an image or text prompt to solve.' });
     }
@@ -999,6 +1003,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         keypoints: `${item.keypoints || ''}\nScan may be incomplete. Check the original photo and rescan unclear questions.` }));
       activeModel = partialModel; responsePartial = true;
     }
+    if (!rawProblems && localChecked.length) return res.status(200).json({problems:localChecked,model:'local-calculation',scanStatus:'PARTIAL',missingIds:batch.map(q=>q.id),attempts,retryAfterSeconds});
     if (!rawProblems) {
       const error = lastStatus === 422 ? 'Unable to read the photo reliably. Crop or retake it, or paste the question text.' :
         lastStatus === 429 ? 'AI quota or rate limit reached. Try again later.' :
@@ -1014,7 +1019,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         answer: String(item.answer || '').trim(), quickOnly: true,
         ...(batching ? {batchId: item.batchId} : {})
       })).filter(item => item.question && item.answer).map(item=>checkSupportedProblem(item));
-      return res.status(200).json({problems, model: activeModel, scanStatus: responsePartial ? 'PARTIAL' : 'OK', attempts, retryAfterSeconds});
+      return res.status(200).json({problems:[...localChecked,...problems], model: activeModel, scanStatus: responsePartial ? 'PARTIAL' : 'OK', ...(batching?{missingIds:batch.filter(q=>!recoveredById.has(q.id)).map(q=>q.id)}:{}), attempts, retryAfterSeconds});
     }
     const problems = rawProblems.map(item => {
       const formula = sanitizeFormulaField(item?.formula || 'N/A');
@@ -1049,7 +1054,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     // Disable automatic promotion of untrusted client or AI answers to verified shared rules.
     // Shared convention writes intentionally disabled; review rules manually.
 
-    return res.status(200).json({ problems, model: activeModel, scanStatus: responsePartial ? 'PARTIAL' : 'OK', ...(batching ? {missingIds: batch.filter(q => !recoveredById.has(q.id)).map(q => q.id)} : {}), attempts });
+    return res.status(200).json({ problems:[...localChecked,...problems], model: activeModel, scanStatus: responsePartial ? 'PARTIAL' : 'OK', ...(batching ? {missingIds: batch.filter(q => !recoveredById.has(q.id)).map(q => q.id)} : {}), attempts });
   } catch (err) {
     return res.status(500).json({ error: err?.message || 'Internal server error in /api/solve' });
   }
