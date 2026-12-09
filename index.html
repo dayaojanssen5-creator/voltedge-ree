@@ -3374,6 +3374,28 @@ function calculatorSymbols(value = '') {
       },1000);
     }
     function veCooldown(error) { return Math.max(30, Number(error.retryAfterSeconds) || 60)*1000; }
+    // Expand only choices that can be unambiguously recovered from the original transcription.
+    function veAnswerIdentity(question, answer) {
+      const raw=String(answer||'').trim();
+      const q=String(question||'');
+      const markers=[...q.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];
+      const choices=markers.length===4 && markers.map(m=>m[1]).join('')==='ABCD'
+        ? markers.map((m,i)=>({letter:m[1],text:q.slice(m.index+m[0].length,markers[i+1]?.index??q.length).trim()})) : [];
+      const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1').replace(/r\.p\.m\.?/g,'rpm').replace(/\s+/g,' ').replace(/\.$/,'').trim();
+      const letter=raw.match(/^([A-D])(?:[.)]\s*(.*)|$)/i);
+      if(letter){
+        const c=choices.find(x=>x.letter===letter[1].toUpperCase());
+        if(c && c.text && (!letter[2] || norm(letter[2])===norm(c.text))) return {display:c.letter+'. '+c.text,key:'choice:'+c.letter};
+        if(c && letter[2] && norm(letter[2]).startsWith(norm(c.text)+' (calculated ')) return {display:raw,key:'choice:'+c.letter};
+        return {display:raw,key:norm(raw)};
+      }
+      const matches=choices.filter(c=>norm(c.text)===norm(raw));
+      if(matches.length===1) return {display:matches[0].letter+'. '+matches[0].text,key:'choice:'+matches[0].letter};
+      return {display:raw,key:norm(raw)};
+    }
+    function veAnswersAgree(question,a,b) {
+      return veAnswerIdentity(question,a).key===veAnswerIdentity(question,b).key;
+    }
     async function veReadOriginalChoice(context) {
       if (!context?.originalImage) throw new Error('Original photo unavailable. Upload a cropped photo.');
       const number=getScannedQuestionNumber({question:context.question});
@@ -3418,7 +3440,7 @@ function calculatorSymbols(value = '') {
         if (context.owner !== currentAuthUser?.id) return;
         const item = data.problems?.find(x => x.batchId === 'detail1');
         if (!item || !item.steps || !item.answer) throw new Error('No complete solution returned. Try again.');
-        const updated = {...entry,...item, draftId:id, question:context.question, quickOnly:false, veOpen:true, previousQuickAnswer:entry.answer, reviewRequired:!!item.reviewRequired || (entry.answer.trim()!==item.answer.trim() && !item.calculationChecked)};
+        const updated = {...entry,...item, draftId:id, question:context.question, quickOnly:false, veOpen:true, previousQuickAnswer:entry.answer, reviewRequired:!!item.reviewRequired || (!veAnswersAgree(context.question,entry.answer,item.answer) && !item.calculationChecked)};
         const all = veResults.map(x=>x.draftId===id?updated:x);
         await renderAutoResultCards(all,{save:false,preserveReveal:true});
       } catch(error) {
@@ -3843,13 +3865,13 @@ function calculatorSymbols(value = '') {
         displayQuestionNumber,
         question: existingQuestionNumber !== null && getScannedQuestionNumber({question:item.question}) === null ? `${existingQuestionNumber}. ${item.question || ''}` : (item.question || document.getElementById('new-item-prompt').value.trim()),
         keypoints: item.keypoints || '',
-        formula: isApplicableField(item.formula) ? item.formula : '',
-        shortcut: isApplicableField(item.shortcut) ? item.shortcut : '',
+        formula: item.itemType !== 'THEORY' && isApplicableField(item.formula) ? item.formula : '',
+        shortcut: item.itemType !== 'THEORY' && isApplicableField(item.shortcut) ? item.shortcut : '',
         formulaQuestion: '',
         formulaHowToUse: '',
-        calculator: isApplicableField(item.calculator) ? item.calculator : '',
+        calculator: item.itemType !== 'THEORY' && isApplicableField(item.calculator) ? item.calculator : '',
         steps: item.steps || '',
-        answer: item.answer || '',
+        answer: veAnswerIdentity(item.question || document.getElementById('new-item-prompt').value.trim(),item.answer).display,
         distractors: Array.isArray(item.distractors) ? item.distractors : [],
         quickOnly: item.quickOnly === true,
         reviewRequired: item.reviewRequired === true,
@@ -3874,7 +3896,7 @@ function calculatorSymbols(value = '') {
         if (draft.quickOnly) {
           const card=document.createElement('div');
           card.className='bg-[#112240] border border-[#1E3A5F] rounded-xl px-3 py-2 space-y-1';
-          card.innerHTML=`<div class="flex items-center gap-2 flex-wrap"><span class="text-xs text-slate-400">Q${draft.displayQuestionNumber}</span><span class="flex-1 min-w-0 break-words text-sm font-bold text-emerald-400">${escapeHtml(draft.answer)}</span><button type="button" id="ve-detail-${escapeHtml(draft.id)}" class="border border-slate-600 rounded-full px-3 py-1 text-xs text-slate-200 font-semibold disabled:opacity-50">Solution</button></div><details class="text-[11px] text-slate-400"><summary class="cursor-pointer">Question · AI answer, not independently verified</summary><p class="mt-1 text-slate-200">${formatQuestionInline(draft.question)}</p></details>`;
+          card.innerHTML=`<div class="flex items-center gap-2 flex-wrap"><span class="text-xs text-slate-400">Q${draft.displayQuestionNumber}</span><span class="flex-1 min-w-0 break-words text-sm font-bold ${draft.reviewRequired ? "text-amber-300" : "text-emerald-400"}">${escapeHtml(draft.answer)}</span><button type="button" id="ve-detail-${escapeHtml(draft.id)}" class="border border-slate-600 rounded-full px-3 py-1 text-xs text-slate-200 font-semibold disabled:opacity-50">Solution</button></div><details class="text-[11px] text-slate-400"><summary class="cursor-pointer">Question · AI answer, not independently verified</summary><p class="mt-1 text-slate-200">${formatQuestionInline(draft.question)}</p></details>`;
           card.querySelector('button').onclick=()=>veOpenSolution(draft.id);
           if(veQuickContext.get(draft.id)?.originalImage){
             const re=document.createElement('button');re.type='button';re.className='text-xs text-amber-300 underline';re.textContent=draft.reviewRequired?'Review original choices':'Re-read choices';re.onclick=()=>veRecheckChoice(draft.id);card.appendChild(re);
@@ -3954,7 +3976,7 @@ function calculatorSymbols(value = '') {
           </div>
 
           <p class="text-xs text-white font-semibold leading-relaxed">${formatQuestionInline(draft.question)}</p>
-          ${draft.previousQuickAnswer && draft.previousQuickAnswer.trim() !== draft.answer.trim() ? `<p class="text-xs text-amber-300">Quick answer differed: ${escapeHtml(draft.previousQuickAnswer)}. Review the detailed answer before saving.</p>` : ''}
+          ${draft.previousQuickAnswer && !veAnswersAgree(draft.question,draft.previousQuickAnswer,draft.answer) ? `<p class="text-xs text-amber-300">Quick answer differed: ${escapeHtml(draft.previousQuickAnswer)}. Review the detailed answer before saving.</p>` : ''}
 
           <div id="scan-reveal-panel-${idx}" class="hidden space-y-3 pt-2 border-t border-[#1E3A5F]">
             ${sectionsHtml.join('')}
