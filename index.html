@@ -2697,6 +2697,7 @@ function calculatorSymbols(value = '') {
         syncRatingDisplay(activeUser);
       }
 
+      if(!pickedCorrect) await veSaveVaultRecord('mistake',{...activeUser.dailyAnswers[itemId],id:crypto.randomUUID(),itemId,at:new Date().toISOString()}).catch(()=>{});
       await markExerciseQuestionReviewed(itemId);
     }
 
@@ -4059,6 +4060,7 @@ function calculatorSymbols(value = '') {
               <span class="arrow-glyph font-mono-code text-sm">→</span>
               <span class="arrow-label">Show Formula &amp; Answer</span>
             </button>
+            <button type="button" onclick="veReportIncorrect(${idx})" class="text-xs text-rose-300 underline px-2 py-1">Report incorrect answer</button>
           </div>
 
           <p class="text-xs text-white font-semibold leading-relaxed">${formatQuestionInline(draft.question)}</p>
@@ -4655,311 +4657,2398 @@ function calculatorSymbols(value = '') {
 
     // ==================== REE VAULT: FOUNDATION FORMULAS AND THEORY ====================
     const vaultData = [
-      {"type": "THEORY", "cat": "EE", "topic": "Transformers", "title": "Operating principle", "answer": "Faraday’s law: changing magnetic flux induces EMF.", "note": "Faraday’s law: changing magnetic flux induces EMF.", "trap": "Steady DC does not sustain transformer action.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Transformers", "title": "Core lamination", "answer": "Insulated steel laminations reduce eddy current losses.", "note": "Insulated steel laminations reduce eddy current losses.", "trap": "They do not eliminate hysteresis.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Transformers", "title": "Maximum efficiency", "answer": "Variable copper loss equals constant core loss.", "note": "Variable copper loss equals constant core loss.", "trap": "Assumes fixed voltage, frequency and power factor with the usual loss model.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Transformers", "title": "Open-circuit test", "answer": "Measures approximate core loss and excitation parameters.", "note": "Measures approximate core loss and excitation parameters.", "trap": "Usually energize LV at rated voltage; HV open.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Transformers", "title": "Short-circuit test", "answer": "Measures series impedance and approximate copper loss at test current.", "note": "Measures series impedance and approximate copper loss at test current.", "trap": "Usually short LV and apply reduced voltage to HV.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Transformers", "title": "Autotransformer", "answer": "Shares a winding between input and output.", "note": "Shares a winding between input and output.", "trap": "No galvanic isolation.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Transformers", "title": "Ideal transformer", "answer": "Zero winding resistance, leakage flux and core loss; infinite permeability.", "note": "Zero winding resistance, leakage flux and core loss; infinite permeability.", "trap": "Real transformers have losses and excitation current.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Transformers", "title": "Parallel operation", "answer": "Match voltage ratio, polarity and phase displacement; equal complex per-unit impedance gives proportional load sharing.", "note": "Match voltage ratio, polarity and phase displacement; equal complex per-unit impedance gives proportional load sharing.", "trap": "Incorrect polarity can cause severe circulating current.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Transformers", "title": "Wye-wye harmonics", "answer": "Triplen harmonics may distort voltage without a suitable neutral or delta path.", "note": "Triplen harmonics may distort voltage without a suitable neutral or delta path.", "trap": "Grounding and core construction matter.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Transformers", "title": "Conductor cross-section", "answer": "LV winding generally uses larger conductor area at equal current density.", "note": "LV winding generally uses larger conductor area at equal current density.", "trap": "Compare equal kVA windings, not insulation thickness.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Transformers", "title": "No-load current", "answer": "Usually small and lagging with low power factor.", "note": "Usually small and lagging with low power factor.", "trap": "Contains magnetizing and core-loss components.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Transformers", "title": "Breather", "answer": "Silica gel absorbs moisture from incoming air.", "note": "Silica gel absorbs moisture from incoming air.", "trap": "Applies to breathing conservator systems.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Transformers", "title": "Buchholz relay", "answer": "Detects gas accumulation and oil surge from internal faults.", "note": "Detects gas accumulation and oil surge from internal faults.", "trap": "Used on suitable conservator-type oil transformers.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "DC machines", "title": "Commutator", "answer": "Mechanically rectifies generated armature EMF at brushes.", "note": "Mechanically rectifies generated armature EMF at brushes.", "trap": "Slip rings do not perform rectification.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "DC machines", "title": "Simplex lap winding", "answer": "Parallel paths equal pole count.", "note": "Parallel paths equal pole count.", "trap": "Simplex wave winding has two paths.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "DC machines", "title": "Shunt motor field weakening", "answer": "Reducing flux generally increases speed at fixed armature voltage.", "note": "Reducing flux generally increases speed at fixed armature voltage.", "trap": "Do not open the field circuit while running.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "DC machines", "title": "Interpoles", "answer": "Improve commutation by counteracting local armature reaction and reactance voltage.", "note": "Improve commutation by counteracting local armature reaction and reactance voltage.", "trap": "Not intended to strengthen main flux.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "DC machines", "title": "Series motor reversal", "answer": "Reverse either armature or field connections, not both.", "note": "Reverse either armature or field connections, not both.", "trap": "Reversing supply alone reverses both currents.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "DC machines", "title": "Generator polarity", "answer": "Reverse field flux or rotation, but not both.", "note": "Reverse field flux or rotation, but not both.", "trap": "Assumes excitation can be reversed independently.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "DC machines", "title": "Armature torque", "answer": "Torque is proportional to flux times armature current.", "note": "Torque is proportional to flux times armature current.", "trap": "Current alone is proportional to torque only at constant flux.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "DC machines", "title": "Series motor load", "answer": "High starting torque makes it useful for traction.", "note": "High starting torque makes it useful for traction.", "trap": "Never run a conventional series motor unloaded.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Induction motors", "title": "Starting slip", "answer": "Slip equals one at standstill.", "note": "Slip equals one at standstill.", "trap": "Zero slip occurs at synchronous speed.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Induction motors", "title": "Low-slip torque", "answer": "Torque is approximately proportional to slip near synchronous speed.", "note": "Torque is approximately proportional to slip near synchronous speed.", "trap": "Not valid across the entire torque-speed curve.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Induction motors", "title": "Maximum torque", "answer": "Approximately proportional to applied voltage squared at fixed frequency and parameters.", "note": "Approximately proportional to applied voltage squared at fixed frequency and parameters.", "trap": "A 20% voltage drop gives a 36% torque reduction.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Induction motors", "title": "Squirrel-cage rotor", "answer": "Rotor bars are shorted by end rings.", "note": "Rotor bars are shorted by end rings.", "trap": "External rotor resistance cannot normally be inserted.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Induction motors", "title": "Wound rotor starting", "answer": "Suitable external rotor resistance improves starting torque and limits current.", "note": "Suitable external rotor resistance improves starting torque and limits current.", "trap": "Excess resistance can reduce torque.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Induction motors", "title": "Synchronous speed limit", "answer": "At zero slip, induced rotor EMF and induction torque vanish.", "note": "At zero slip, induced rotor EMF and induction torque vanish.", "trap": "Normal loaded motoring requires positive slip.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Induction motors", "title": "Rotor frequency", "answer": "Rotor electrical frequency equals slip times supply frequency.", "note": "Rotor electrical frequency equals slip times supply frequency.", "trap": "At standstill it equals supply frequency.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Induction motors", "title": "Single-phase starting", "answer": "Capacitor-start motors generally offer high starting torque.", "note": "Capacitor-start motors generally offer high starting torque.", "trap": "Compare actual designs and ratings.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Induction motors", "title": "Crawling and cogging", "answer": "Crawling is low-speed harmonic operation; cogging is magnetic locking.", "note": "Crawling is low-speed harmonic operation; cogging is magnetic locking.", "trap": "Skewed slots can help mitigate cogging.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Synchronous machines", "title": "Synchronous speed", "answer": "Speed is fixed by frequency and pole count in synchronism.", "note": "Speed is fixed by frequency and pole count in synchronism.", "trap": "Load changes torque angle, not steady speed.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Synchronous machines", "title": "Over-excitation", "answer": "Over-excited motor generally draws leading current and supplies reactive power.", "note": "Over-excited motor generally draws leading current and supplies reactive power.", "trap": "A synchronous condenser runs with no useful mechanical load.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Synchronous machines", "title": "Damper winding", "answer": "Provides induction starting torque and damps hunting.", "note": "Provides induction starting torque and damps hunting.", "trap": "Not the main DC excitation winding.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Synchronous machines", "title": "Hunting", "answer": "Rotor oscillations about equilibrium torque angle.", "note": "Rotor oscillations about equilibrium torque angle.", "trap": "Periodic load changes can excite oscillations.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Synchronous machines", "title": "Pull-in torque", "answer": "Maximum specified load torque under which motor can pull into synchronism.", "note": "Maximum specified load torque under which motor can pull into synchronism.", "trap": "Different from pull-out torque.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Synchronous machines", "title": "Pull-out torque", "answer": "Maximum steady torque before loss of synchronism.", "note": "Maximum steady torque before loss of synchronism.", "trap": "For ideal cylindrical rotor, maximum power occurs at 90 electrical degrees; saliency changes this.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Synchronous machines", "title": "Electrical angle", "answer": "Electrical angle equals mechanical angle times pole pairs.", "note": "Electrical angle equals mechanical angle times pole pairs.", "trap": "Equal only for two poles.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Synchronous machines", "title": "Synchronization", "answer": "Match voltage magnitude, frequency, phase sequence and phase angle before paralleling.", "note": "Match voltage magnitude, frequency, phase sequence and phase angle before paralleling.", "trap": "Lamp methods indicate synchronizing conditions.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Synchronous machines", "title": "Hydrogen cooling", "answer": "Hydrogen is used for cooling large alternators.", "note": "Hydrogen is used for cooling large alternators.", "trap": "Requires appropriate sealed cooling system.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Circuits", "title": "Kirchhoff current law", "answer": "Algebraic sum of currents at a node is zero.", "note": "Algebraic sum of currents at a node is zero.", "trap": "Charge conservation.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Circuits", "title": "Kirchhoff voltage law", "answer": "Algebraic sum of voltage changes around a lumped circuit loop is zero.", "note": "Algebraic sum of voltage changes around a lumped circuit loop is zero.", "trap": "Account for induced EMF where applicable.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Circuits", "title": "Thevenin equivalent", "answer": "Linear two-terminal network can be represented by voltage source and series impedance.", "note": "Linear two-terminal network can be represented by voltage source and series impedance.", "trap": "Keep dependent sources active when finding impedance.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Circuits", "title": "AC resonance", "answer": "Inductive and capacitive reactances cancel in a series RLC circuit.", "note": "Inductive and capacitive reactances cancel in a series RLC circuit.", "trap": "Series impedance is minimum at resonance for fixed resistance.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Circuits", "title": "Power factor", "answer": "Ratio of real power to apparent power.", "note": "Ratio of real power to apparent power.", "trap": "Displacement cosine equals true PF only for sinusoidal waveforms.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Power systems", "title": "Ferranti effect", "answer": "Receiving voltage may exceed sending voltage on lightly loaded long AC lines.", "note": "Receiving voltage may exceed sending voltage on lightly loaded long AC lines.", "trap": "Caused by distributed capacitance and inductance.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Power systems", "title": "Corona", "answer": "Ionization of air near high-field conductors.", "note": "Ionization of air near high-field conductors.", "trap": "Larger or bundled conductors can reduce surface field.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Power systems", "title": "Differential protection", "answer": "Compares currents entering and leaving a protected zone.", "note": "Compares currents entering and leaving a protected zone.", "trap": "CT ratios and phase compensation matter.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Power systems", "title": "Distance relay", "answer": "Uses apparent impedance to estimate fault location.", "note": "Uses apparent impedance to estimate fault location.", "trap": "Settings depend on line and system conditions.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Power systems", "title": "Transposition", "answer": "Exchanges phase conductor positions to balance average line parameters.", "note": "Exchanges phase conductor positions to balance average line parameters.", "trap": "Does not eliminate all imbalance.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Power systems", "title": "Skin effect", "answer": "AC current tends toward conductor surface as frequency rises.", "note": "AC current tends toward conductor surface as frequency rises.", "trap": "Increases effective resistance.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "EE", "topic": "Power systems", "title": "Open delta", "answer": "Two equal transformers supply balanced three-phase load at √3 times one unit kVA.", "note": "Two equal transformers supply balanced three-phase load at √3 times one unit kVA.", "trap": "57.7% of equivalent three-unit closed-delta capacity.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Algebra", "title": "Extraneous roots", "answer": "Squaring or clearing denominators can introduce invalid roots.", "note": "Squaring or clearing denominators can introduce invalid roots.", "trap": "Check original equation and domain.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Algebra", "title": "Logarithm domain", "answer": "Real logarithm argument must be positive.", "note": "Real logarithm argument must be positive.", "trap": "Base positive and not one.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Trigonometry", "title": "Inverse trigonometric functions", "answer": "Inverse functions return principal values.", "note": "Inverse functions return principal values.", "trap": "Other solutions require quadrant and periodicity checks.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Calculus", "title": "Continuity and differentiability", "answer": "Differentiability implies continuity.", "note": "Differentiability implies continuity.", "trap": "Converse is false.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Calculus", "title": "Rolle’s theorem", "answer": "Continuous on closed interval, differentiable inside, equal endpoint values imply a stationary point.", "note": "Continuous on closed interval, differentiable inside, equal endpoint values imply a stationary point.", "trap": "All conditions required.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Calculus", "title": "Stationary points", "answer": "Zero derivative identifies candidates for extrema.", "note": "Zero derivative identifies candidates for extrema.", "trap": "Not every stationary point is an extremum.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Calculus", "title": "Definite integral", "answer": "Represents signed accumulation.", "note": "Represents signed accumulation.", "trap": "Geometric area may require splitting at zeros.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Calculus", "title": "L’Hôpital’s rule", "answer": "Applicable to qualifying 0/0 or infinity/infinity limits.", "note": "Applicable to qualifying 0/0 or infinity/infinity limits.", "trap": "Check differentiability and derivative-ratio limit conditions.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Differential equations", "title": "Order and degree", "answer": "Order is highest derivative; degree is its polynomial power when defined.", "note": "Order is highest derivative; degree is its polynomial power when defined.", "trap": "Degree may be undefined.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Differential equations", "title": "Homogeneous linear equation", "answer": "Superposition applies to solutions of homogeneous linear equations.", "note": "Superposition applies to solutions of homogeneous linear equations.", "trap": "Not generally to nonlinear equations.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Transforms", "title": "Laplace final value theorem", "answer": "Final value may be found from limit of sF(s) as s approaches zero.", "note": "Final value may be found from limit of sF(s) as s approaches zero.", "trap": "All poles of sF(s) must lie in open left half-plane for standard rational case.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Transforms", "title": "Fourier symmetry", "answer": "Even functions have cosine terms; odd functions have sine terms.", "note": "Even functions have cosine terms; odd functions have sine terms.", "trap": "Use symmetric interval and origin.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Linear algebra", "title": "Matrix rank", "answer": "Consistency requires equal coefficient and augmented ranks.", "note": "Consistency requires equal coefficient and augmented ranks.", "trap": "Unique solution also requires rank equal to unknown count.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Linear algebra", "title": "Eigenvalues", "answer": "Av = λv for nonzero v.", "note": "Av = λv for nonzero v.", "trap": "Zero can be an eigenvalue.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Probability", "title": "Independent events", "answer": "Joint probability equals product of probabilities.", "note": "Joint probability equals product of probabilities.", "trap": "Not the same as mutually exclusive.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Probability", "title": "Conditional probability", "answer": "Probability of A given B equals P(A∩B)/P(B).", "note": "Probability of A given B equals P(A∩B)/P(B).", "trap": "Requires P(B)>0.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Statistics", "title": "Standard deviation", "answer": "Measures dispersion about the mean.", "note": "Measures dispersion about the mean.", "trap": "Variance has squared units.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Statistics", "title": "Central limit theorem", "answer": "Standardized sample mean tends to normal under usual iid finite variance conditions.", "note": "Standardized sample mean tends to normal under usual iid finite variance conditions.", "trap": "No universal sample-size cutoff.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Series", "title": "Geometric series", "answer": "Nonzero geometric series converges when absolute ratio is below one.", "note": "Nonzero geometric series converges when absolute ratio is below one.", "trap": "Ratio equal to one diverges.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "MATH", "topic": "Numerical methods", "title": "Newton method", "answer": "Uses tangent iterations to approximate roots.", "note": "Uses tangent iterations to approximate roots.", "trap": "Initial guess and nonzero derivative matter.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Engineering law", "title": "RA 7920", "answer": "New Electrical Engineering Law of the Philippines.", "note": "New Electrical Engineering Law of the Philippines.", "trap": "Consult statutory text for scope, qualifications and exceptions.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Engineering law", "title": "Signing and sealing", "answer": "Electrical plans requiring professional signature and seal are within PEE authority.", "note": "Electrical plans requiring professional signature and seal are within PEE authority.", "trap": "Check RA 7920 and applicable regulations for exact scope.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Electrical safety", "title": "Grounding versus bonding", "answer": "Grounding connects to earth; bonding establishes electrical continuity between conductive parts.", "note": "Grounding connects to earth; bonding establishes electrical continuity between conductive parts.", "trap": "Earth alone is not a reliable fault-clearing path.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Electrical safety", "title": "Overcurrent protection", "answer": "Protects conductors and equipment against excessive current.", "note": "Protects conductors and equipment against excessive current.", "trap": "Sizing depends on applicable PEC provisions and exceptions.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Electrical safety", "title": "Ampacity", "answer": "Maximum current a conductor can carry under specified conditions without exceeding temperature rating.", "note": "Maximum current a conductor can carry under specified conditions without exceeding temperature rating.", "trap": "Ambient temperature and grouping affect allowable current.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Electrical safety", "title": "Ground-fault protection", "answer": "Detects unintended current paths to ground.", "note": "Detects unintended current paths to ground.", "trap": "Personnel protection and equipment protection have different requirements.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Electrical safety", "title": "Isolation", "answer": "Disconnecting and verifying absence of voltage reduces electrical exposure.", "note": "Disconnecting and verifying absence of voltage reduces electrical exposure.", "trap": "A switch position alone does not prove de-energization.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Mechanics", "title": "Newton’s second law", "answer": "Net force equals mass times acceleration in an inertial frame for constant mass.", "note": "Net force equals mass times acceleration in an inertial frame for constant mass.", "trap": "Use net force, not a single applied force.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Mechanics", "title": "Static equilibrium", "answer": "Net force and net moment are zero.", "note": "Net force and net moment are zero.", "trap": "Both conditions required for rigid body equilibrium.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Mechanics", "title": "Work and energy", "answer": "Net work equals change in kinetic energy.", "note": "Net work equals change in kinetic energy.", "trap": "Work is scalar and can be negative.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Mechanics", "title": "Momentum", "answer": "Total momentum conserved in isolated system.", "note": "Total momentum conserved in isolated system.", "trap": "Kinetic energy need not be conserved in collisions.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Thermodynamics", "title": "First law", "answer": "Energy is conserved.", "note": "Energy is conserved.", "trap": "Heat and work are transfers, not stored properties.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Thermodynamics", "title": "Second law", "answer": "Entropy of an isolated system cannot decrease.", "note": "Entropy of an isolated system cannot decrease.", "trap": "Local entropy may decrease with transfer.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Thermodynamics", "title": "Carnot efficiency", "answer": "Upper efficiency limit for heat engines between two reservoirs.", "note": "Upper efficiency limit for heat engines between two reservoirs.", "trap": "Use absolute temperatures.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Thermodynamics", "title": "Isothermal versus adiabatic", "answer": "Isothermal means constant temperature; adiabatic means no heat transfer.", "note": "Isothermal means constant temperature; adiabatic means no heat transfer.", "trap": "Neither implies the other generally.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Fluids", "title": "Continuity", "answer": "Mass flow is conserved in steady flow without accumulation.", "note": "Mass flow is conserved in steady flow without accumulation.", "trap": "Volume flow conserved for incompressible flow.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Fluids", "title": "Bernoulli principle", "answer": "Relates pressure, velocity and elevation along a streamline.", "note": "Relates pressure, velocity and elevation along a streamline.", "trap": "Basic form assumes steady incompressible inviscid flow without added work.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Economics", "title": "Present worth", "answer": "Discounts future cash flows to a common present date.", "note": "Discounts future cash flows to a common present date.", "trap": "Use consistent interest period.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Economics", "title": "Sunk cost", "answer": "Past unrecoverable expenditure.", "note": "Past unrecoverable expenditure.", "trap": "Exclude from incremental future decisions.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Economics", "title": "Depreciation", "answer": "Allocates asset cost over useful life.", "note": "Allocates asset cost over useful life.", "trap": "Not necessarily market value decline.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Economics", "title": "Break-even", "answer": "Total revenue equals total cost.", "note": "Total revenue equals total cost.", "trap": "Assumes stated cost and revenue model.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Materials", "title": "Ductility", "answer": "Ability to undergo plastic deformation in tension before fracture.", "note": "Ability to undergo plastic deformation in tension before fracture.", "trap": "Not the same as hardness.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Materials", "title": "Fatigue", "answer": "Damage from repeated cyclic loading.", "note": "Damage from repeated cyclic loading.", "trap": "Can occur below static yield strength.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Chemistry", "title": "Oxidation and reduction", "answer": "Oxidation loses electrons; reduction gains electrons.", "note": "Oxidation loses electrons; reduction gains electrons.", "trap": "Both occur together in redox reactions.", "formula": "", "calc": ""},
-      {"type": "THEORY", "cat": "ESAS", "topic": "Electronics", "title": "Diode bias", "answer": "Forward bias generally permits conduction; reverse bias blocks until breakdown.", "note": "Forward bias generally permits conduction; reverse bias blocks until breakdown.", "trap": "Real diodes have leakage and nonzero forward drop.", "formula": "", "calc": ""},
-      // --- SUBJECT STUDY GUIDES ---
-
-
-
-
-      // --- EE FORMULAS (30) ---
-      { type: 'FORMULA', cat: 'EE', title: 'Balanced Three-Phase Power (Line Values)', formula: '$$P_{3\\phi} = \\sqrt{3}\\, V_L I_L \\cos\\theta, \\quad Q_{3\\phi} = \\sqrt{3}\\, V_L I_L \\sin\\theta, \\quad S_{3\\phi} = \\sqrt{3}\\, V_L I_L$$', calc: 'DEG mode: √(3) × V_L × I_L × cos(θ)', note: 'Applies to both Wye and Delta balanced loads when V_L and I_L are line-to-line voltage and line current.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Two-Wattmeter Method (Power & Angle)', formula: '$$P_T = W_1 + W_2, \\quad \\tan\\theta = \\sqrt{3}\\left(\\frac{W_1 - W_2}{W_1 + W_2}\\right)$$', calc: 'DEG mode: SHIFT tan( √(3) × (W1 - W2) ÷ (W1 + W2) )', note: 'If pf < 0.5, one wattmeter reads negative; if pf = 0.5, one reads zero; if pf = 1, W₁ = W₂.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Power Factor Correction Capacitor kVAR', formula: '$$Q_c = P(\\tan\\theta_1 - \\tan\\theta_2), \\quad C = \\frac{Q_c}{2\\pi f V^2}$$', calc: 'θ1 = cos⁻¹(pf1), θ2 = cos⁻¹(pf2) → P × (tan(θ1) - tan(θ2))', note: 'For 3-phase delta bank, C_per_phase = Q_c,3φ / (3 × 2πf V_L²); for wye bank, divide by V_L² instead of 3V_L².' },
-      { type: 'FORMULA', cat: 'EE', title: 'Series RLC Resonance & Quality Factor', formula: '$$f_r = \\frac{1}{2\\pi\\sqrt{LC}}, \\quad Q_0 = \\frac{\\omega_r L}{R} = \\frac{1}{\\omega_r C R}, \\quad \\text{BW} = \\frac{f_r}{Q_0}$$', calc: '1 ÷ ( 2 × π × √(L × C) )', note: 'At resonance, X_L = X_C, impedance Z = R (minimum), current is maximum, and power factor is unity.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Maximum Power Transfer Theorem (AC & DC)', formula: '$$Z_L = Z_{\\text{Th}}^*, \\quad P_{\\max} = \\frac{|V_{\\text{Th}}|^2}{8 R_{\\text{Th}}}\\text{ (RMS: }\\frac{V_{\\text{Th}}^2}{4 R_{\\text{Th}}}\\text{)}$$', calc: 'If Z_Th = R + jX, set Z_L = R - jX; P_max = V_rms² ÷ (4 × R_Th)', note: 'If load is purely resistive (R_L only), set R_L = |Z_Th| = √(R_Th² + X_Th²).' },
-      { type: 'FORMULA', cat: 'EE', title: 'Transformer EMF Equation & Turns Ratio', formula: '$$E = 4.44\\, f\\, N\\, \\Phi_{\\max}, \\quad a = \\frac{N_1}{N_2} = \\frac{E_1}{E_2} = \\frac{I_2}{I_1}$$', calc: '4.44 × f × N × Φ_max (Φ_max in Webers)', note: 'Φ_max = B_max × A_core. Referred impedance Z₁\' = a² Z₂.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Transformer Voltage Regulation & Efficiency', formula: '$$\\%\\text{VR} = \\frac{I_2(R_{e2}\\cos\\theta \\pm X_{e2}\\sin\\theta)}{V_{2,\\text{FL}}} \\times 100\\%, \\quad \\eta = \\frac{x S\\cos\\theta}{x S\\cos\\theta + P_c + x^2 P_{\\text{cu,FL}}}$$', calc: 'Use (+) for lagging pf, (-) for leading pf; max η at x = √(P_c / P_cu,FL)', note: 'Maximum efficiency occurs when variable copper loss equals constant core loss (x² P_cu,FL = P_c).' },
-      { type: 'FORMULA', cat: 'EE', title: 'Per-Unit Impedance Base Conversion', formula: '$$Z_{\\text{pu,new}} = Z_{\\text{pu,old}} \\left(\\frac{\\text{kV}_{B,\\text{old}}}{\\text{kV}_{B,\\text{new}}}\\right)^2 \\left(\\frac{\\text{MVA}_{B,\\text{new}}}{\\text{MVA}_{B,\\text{old}}}\\right)$$', calc: 'Z_old × (kV_old ÷ kV_new)² × (MVA_new ÷ MVA_old)', note: 'Base impedance Z_B = (kV_B)² / MVA_B.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Symmetrical Three-Phase Fault Current', formula: '$$I_{f,\\text{pu}} = \\frac{V_{f,\\text{pu}}}{Z_{\\text{Th,pu}}}, \\quad I_{f,\\text{actual}} = I_{f,\\text{pu}} \\times \\frac{\\text{MVA}_B}{\\sqrt{3}\\,\\text{kV}_B}$$', calc: 'I_base = (MVA_B × 1000) ÷ (√(3) × kV_B)', note: 'Short-circuit MVA_SC = MVA_B / Z_Th,pu.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Single Line-to-Ground (SLG) Fault Current', formula: '$$I_a = 3 I_{a1} = \\frac{3 V_f}{Z_1 + Z_2 + Z_0 + 3 Z_f}$$', calc: 'Sequence networks Z1, Z2, Z0 are connected in series for an SLG fault.', note: 'For a bolted SLG fault, fault impedance Z_f = 0.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Synchronous Speed & Induction Motor Slip', formula: '$$N_s = \\frac{120 f}{P}, \\quad s = \\frac{N_s - N_r}{N_s}, \\quad f_r = s f$$', calc: '(120 × f) ÷ P; slip s = (Ns - Nr) ÷ Ns', note: 'Rotor frequency f_r equals slip times stator frequency f.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Induction Motor Power Flow & Torque', formula: '$$P_{\\text{cu,rotor}} = s P_{\\text{ag}}, \\quad P_{\\text{dev}} = (1 - s) P_{\\text{ag}}, \\quad T_{\\text{dev}} = \\frac{P_{\\text{ag}}}{\\omega_s}$$', calc: 'ω_s = 2π N_s ÷ 60; T_shaft = P_out ÷ ω_r', note: 'Ratio P_ag : P_cu,rotor : P_dev = 1 : s : (1 - s).' },
-      { type: 'FORMULA', cat: 'EE', title: 'DC Generator EMF & Motor Back-EMF', formula: '$$E_g = \\frac{P \\Phi Z N}{60 A}, \\quad V_t = E_g - I_a R_a\\text{ (Gen)}, \\quad V_t = E_b + I_a R_a\\text{ (Motor)}$$', calc: 'Lap winding: A = P parallel paths; Wave winding: A = 2 parallel paths.', note: 'Developed electromagnetic torque T_d = (P Φ Z I_a) / (2π A) = (E_b I_a) / ω_m.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Synchronous Generator Real & Reactive Power', formula: '$$P = \\frac{|E_f||V_t|}{X_s}\\sin\\delta, \\quad Q = \\frac{|E_f||V_t|\\cos\\delta - |V_t|^2}{X_s}$$', calc: 'DEG mode: (E_f × V_t ÷ X_s) × sin(δ) (per-phase or 3φ with line values)', note: 'Maximum steady-state power limit occurs at power angle δ = 90°.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Transmission Line ABCD Parameters', formula: '$$V_S = A V_R + B I_R, \\quad I_S = C V_R + D I_R, \\quad A D - B C = 1$$', calc: 'Short line: A = D = 1, B = Z, C = 0; Nominal-π: A = D = 1 + YZ/2, B = Z', note: 'Percent voltage regulation = [(|V_S|/|A| - |V_R,FL|) / |V_R,FL|] × 100%.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Geometric Mean Radius (GMR) & GMD', formula: '$$D_s = 0.7788\\, r\\text{ (solid round)}, \\quad D_m = \\sqrt[3]{D_{ab} D_{bc} D_{ca}}$$', calc: '0.7788 × radius for solid cylindrical conductor', note: 'Inductance L = 2 × 10⁻⁷ ln(D_m / D_s) H/m per phase.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Transmission Line Capacitance to Neutral', formula: '$$C_n = \\frac{2\\pi\\varepsilon_0}{\\ln(D_m / r)} = \\frac{0.0556}{\\ln(D_m / r)}\\,\\mu\\text{F/km}$$', calc: 'Use actual outer radius r (not GMR D_s) in the denominator for capacitance!', note: 'Charging current I_chg = 2π f C_n V_ph.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Surge Impedance & SIL (Surge Impedance Loading)', formula: '$$Z_c = \\sqrt{\\frac{L}{C}}, \\quad \\text{SIL} = \\frac{V_{L,\\text{kV}}^2}{Z_c}\\text{ (MW)}$$', calc: '√(L ÷ C); SIL = kV_LL² ÷ Z_c', note: 'At SIL, reactive power generated by line capacitance equals reactive power absorbed by line inductance.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Delta-Wye & Wye-Delta Impedance Transform', formula: '$$Z_1 = \\frac{Z_b Z_c}{Z_a + Z_b + Z_c}, \\quad Z_a = \\frac{Z_1 Z_2 + Z_2 Z_3 + Z_3 Z_1}{Z_1}$$', calc: 'Balanced equal loads: Z_Y = Z_Δ ÷ 3; Z_Δ = 3 × Z_Y', note: 'Z₁ is opposite Z_a in the standard triangle/wye diagram.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Symmetrical Components Operator "a"', formula: '$$a = 1\\angle 120^\\circ = -0.5 + j0.866, \\quad a^2 = 1\\angle 240^\\circ, \\quad 1 + a + a^2 = 0$$', calc: 'MENU → 2 (Complex): Store 1∠120 into variable A for fast sequence matrix math.', note: 'Zero-sequence current I_a0 = (1/3)(I_a + I_b + I_c).' },
-      { type: 'FORMULA', cat: 'EE', title: 'Illumination: Inverse Square & Cosine Law', formula: '$$E = \\frac{I}{d^2}\\cos\\theta = \\frac{I h}{(h^2 + r^2)^{3/2}}$$', calc: 'Luminous intensity I (cd) × height h ÷ (h² + r²)^1.5', note: '1 lux = 1 lumen/m²; 1 foot-candle = 10.764 lux.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Lumen Method (Indoor Lighting Design)', formula: '$$N = \\frac{E \\times A}{\\Phi_{\\text{lamp}} \\times n \\times \\text{CU} \\times \\text{LLF}}$$', calc: '(Lux × Area) ÷ (Lumens_per_lamp × Lamps_per_luminaire × CU × LLF)', note: 'LLF (Light Loss Factor) = Maintenance Factor (MF).' },
-      { type: 'FORMULA', cat: 'EE', title: 'RC & RL First-Order Transient Response', formula: '$$x(t) = x(\\infty) + [x(0^+) - x(\\infty)] e^{-t/\\tau}, \\quad \\tau_{RC} = RC, \\quad \\tau_{RL} = \\frac{L}{R}$$', calc: 'Capacitor voltage v_C(0⁺) = v_C(0⁻); Inductor current i_L(0⁺) = i_L(0⁻).', note: 'Steady state is reached in approximately 5 time constants (5τ).' },
-      { type: 'FORMULA', cat: 'EE', title: 'Energy Stored in Inductor & Capacitor', formula: '$$W_L = \\frac{1}{2} L I^2, \\quad W_C = \\frac{1}{2} C V^2$$', calc: '0.5 × L × I² (Joules); 0.5 × C × V² (Joules)', note: 'In AC circuits, peak stored energy uses peak values I_m and V_m.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Magnetic Circuit Ohm\'s Law & Reluctance', formula: '$$\\mathcal{F} = N I = \\Phi \\mathcal{R}, \\quad \\mathcal{R} = \\frac{l}{\\mu_0 \\mu_r A}$$', calc: 'μ₀ = 4π × 10⁻⁷ H/m; Reluctance ℛ = length ÷ (μ₀ × μ_r × Area)', note: 'Flux density B = Φ / A (Tesla); Field intensity H = N I / l (A-turns/m).' },
-      { type: 'FORMULA', cat: 'EE', title: 'Economic Dispatch (Equal Incremental Cost)', formula: '$$\\frac{dC_1}{dP_1} = \\frac{dC_2}{dP_2} = \\lambda, \\quad P_1 + P_2 = P_D$$', calc: 'Set incremental fuel cost derivatives equal and solve with P1 + P2 = P_demand.', note: 'Ignores transmission losses unless penalty factors L_i are specified.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Load Factor, Demand Factor & Diversity Factor', formula: '$$\\text{LF} = \\frac{\\text{Average Load}}{\\text{Peak Demand}}, \\quad \\text{DF} = \\frac{\\text{Max Demand}}{\\text{Connected Load}}, \\quad \\text{DivF} = \\frac{\\sum \\text{Indiv. Max Demands}}{\\text{Coincident Max Demand}}$$', calc: 'Average Load = Total kWh ÷ Total Hours in period.', note: 'Diversity factor is always ≥ 1; Demand factor and Load factor are typically ≤ 1.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Skin Effect & DC-to-AC Resistance Ratio', formula: '$$\\delta = \\sqrt{\\frac{2}{\\omega \\mu \\sigma}}, \\quad R_{\\text{AC}} \\approx 1.02\\text{ to }1.05\\, R_{\\text{DC}}\\text{ (at 60 Hz)}$$', calc: 'Skin depth δ decreases as frequency f or conductivity σ increases.', note: 'AC resistance is slightly higher than DC resistance due to non-uniform current distribution.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Autotransformer Rating Advantage', formula: '$$\\frac{S_{\\text{auto}}}{S_{2\\text{-wdg}}} = \\frac{V_H}{V_H - V_L} = \\frac{1}{1 - (V_L / V_H)}$$', calc: 'Conductively transferred power = S_auto × (V_L / V_H).', note: 'Closer voltage ratio V_H / V_L gives higher kVA rating advantage and higher efficiency.' },
-      { type: 'FORMULA', cat: 'EE', title: 'Line-to-Line Fault Current (Symmetrical)', formula: '$$I_{bf} = -I_{cf} = \\frac{-j\\sqrt{3}\\, V_f}{Z_1 + Z_2 + Z_f}$$', calc: 'Zero-sequence current I_a0 = 0 for an ungrounded line-to-line fault.', note: 'For a bolted L-L fault with Z₁ = Z₂, |I_f,LL| = (√3 / 2) × |I_f,3φ| = 0.866 I_3φ.' },
-
-      // --- EE THEORETICAL (20) ---
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      // --- ESAS & PEC FORMULAS (20) ---
-      { type: 'FORMULA', cat: 'ESAS', title: 'PEC Voltage Drop (Single-Phase & Three-Phase)', formula: '$$\\text{VD}_{1\\phi} = \\frac{2 K I L}{\\text{CM}}, \\quad \\text{VD}_{3\\phi} = \\frac{\\sqrt{3} K I L}{\\text{CM}}$$', calc: 'Copper K ≈ 12.9 Ω·CM/ft; Aluminum K ≈ 21.2 Ω·CM/ft (L = one-way length in ft)', note: 'PEC recommends max 3% VD on branch circuits and 5% max combined feeder + branch circuit.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'PEC Motor Branch Circuit Conductor & OCPD', formula: '$$I_{\\text{cond}} \\ge 1.25\\, I_{\\text{FLC}}, \\quad I_{\\text{breaker (inv-time)}} \\le 2.50\\, I_{\\text{FLC}}$$', calc: 'Always use PEC Table FLC values, NOT motor nameplate current, to size conductors & breakers.', note: 'Dual-element time-delay fuse max = 175% FLC; Instantaneous-trip breaker max = 800% FLC.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'PEC Continuous vs. Non-Continuous Load Sizing', formula: '$$I_{\\text{OCPD/cond}} \\ge 1.25\\, I_{\\text{continuous}} + 1.00\\, I_{\\text{non-continuous}}$$', calc: '1.25 × Continuous Load + Non-continuous Load', note: 'Continuous load is a load where maximum current is expected to continue for 3 hours or more.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Compound Interest & Future/Present Worth', formula: '$$F = P(1 + i)^n, \\quad P = F(1 + i)^{-n}, \\quad i_{\\text{eff}} = \\left(1 + \\frac{r}{m}\\right)^m - 1$$', calc: 'P × (1 + i)^n; Effective annual rate = (1 + r ÷ m)^m - 1', note: 'For continuous compounding, F = P e^(rn) and i_eff = e^r - 1.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Uniform Series (Annuity) Present & Future Worth', formula: '$$P = A\\left[\\frac{(1 + i)^n - 1}{i(1 + i)^n}\\right], \\quad F = A\\left[\\frac{(1 + i)^n - 1}{i}\\right]$$', calc: 'Capital Recovery Factor (A/P) = [i(1+i)^n] / [(1+i)^n - 1]', note: 'Perpetuity (infinite n): P = A / i.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Straight-Line & Declining Balance Depreciation', formula: '$$d_{\\text{SL}} = \\frac{FC - SV}{n}, \\quad BV_k = FC(1 - r)^k, \\quad r_{\\text{DDB}} = \\frac{2}{n}$$', calc: 'Straight-Line annual depreciation = (First Cost - Salvage Value) ÷ Life n', note: 'Under Declining Balance, book value never reaches zero unless switched to straight-line.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Break-Even Point (Engineering Economy)', formula: '$$Q_{\\text{BE}} = \\frac{\\text{Fixed Cost}}{\\text{Selling Price/unit} - \\text{Variable Cost/unit}}$$', calc: 'FC ÷ (p - v)', note: 'At Q_BE, Total Revenue equals Total Cost (zero net profit).' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Ideal Gas Law & First Law of Thermodynamics', formula: '$$P V = m R T = n \\bar{R} T, \\quad Q - W = \\Delta U$$', calc: 'Always convert T to Kelvin (K = °C + 273.15) and P to absolute kPa!', note: 'For air: R = 0.287 kJ/(kg·K), c_p = 1.005 kJ/(kg·K), c_v = 0.718 kJ/(kg·K), k = 1.4.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Polytropic, Isothermal & Adiabatic Processes', formula: '$$P_1 V_1^n = P_2 V_2^n, \\quad W_{\\text{isothermal}} = P_1 V_1 \\ln\\left(\\frac{V_2}{V_1}\\right), \\quad W_{\\text{poly}} = \\frac{P_2 V_2 - P_1 V_1}{1 - n}$$', calc: 'Isothermal: n = 1; Isobaric: n = 0; Isochoric: n = ∞; Isentropic: n = k = c_p/c_v', note: 'Isentropic temperature-pressure relation: T₂/T₁ = (P₂/P₁)^((k-1)/k).' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Carnot Heat Engine & Refrigerator COP', formula: '$$\\eta_{\\text{Carnot}} = 1 - \\frac{T_L}{T_H}, \\quad \\text{COP}_R = \\frac{T_L}{T_H - T_L}, \\quad \\text{COP}_{HP} = \\frac{T_H}{T_H - T_L}$$', calc: 'Temperatures T_L and T_H MUST be in Kelvin or Rankine!', note: 'COP_HP = COP_R + 1.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Fluid Mechanics: Continuity & Bernoulli Equation', formula: '$$Q = A_1 v_1 = A_2 v_2, \\quad \\frac{P_1}{\\gamma} + \\frac{v_1^2}{2g} + z_1 = \\frac{P_2}{\\gamma} + \\frac{v_2^2}{2g} + z_2 + h_L$$', calc: 'g = 9.81 m/s²; Specific weight of water γ = 9.81 kN/m³ (62.4 lb/ft³)', note: 'Hydrostatic pressure P = ρ g h = γ h.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Darcy-Weisbach Pipe Head Loss & Reynolds Number', formula: '$$h_f = f \\frac{L}{D} \\frac{v^2}{2g}, \\quad Re = \\frac{\\rho v D}{\\mu} = \\frac{v D}{\\nu}$$', calc: 'Laminar flow (Re < 2100): friction factor f = 64 / Re.', note: 'Turbulent flow occurs when Re > 4000.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Strength of Materials: Axial Stress, Strain & Hooke\'s Law', formula: '$$\\sigma = \\frac{P}{A}, \\quad \\varepsilon = \\frac{\\delta}{L}, \\quad \\delta = \\frac{P L}{A E}$$', calc: 'Elongation δ = (Force × Length) ÷ (Area × Modulus E)', note: 'Factor of Safety FS = Ultimate (or Yield) Strength / Allowable Stress.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Torsion in Circular Shafts & Beam Bending Stress', formula: '$$\\tau_{\\max} = \\frac{T r}{J}, \\quad \\theta = \\frac{T L}{J G}, \\quad \\sigma_b = \\frac{M c}{I}$$', calc: 'Solid shaft polar moment J = π d⁴ / 32; Rectangular beam I = b h³ / 12.', note: 'Power transmitted by rotating shaft: P = T ω = 2π N T / 60.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Projectile Motion (Range & Max Height)', formula: '$$H_{\\max} = \\frac{v_0^2 \\sin^2\\theta}{2g}, \\quad R = \\frac{v_0^2 \\sin(2\\theta)}{g}, \\quad t_{\\text{flight}} = \\frac{2 v_0 \\sin\\theta}{g}$$', calc: 'DEG mode: Max horizontal range occurs at launch angle θ = 45°.', note: 'Horizontal velocity component v_x = v₀ cos θ remains constant (ignoring air drag).' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Work, Kinetic Energy & Impulse-Momentum', formula: '$$KE = \\frac{1}{2} m v^2, \\quad PE = m g h, \\quad F\\,\\Delta t = m(v_2 - v_1)$$', calc: 'Coefficient of restitution e = (v_B2 - v_A2) / (v_A1 - v_B1) (0 ≤ e ≤ 1).', note: 'Elastic collision: e = 1; Perfectly inelastic collision: e = 0.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Chemistry: Molarity, Molality & Dilution', formula: '$$M = \\frac{\\text{moles of solute}}{\\text{Liters of solution}}, \\quad M_1 V_1 = M_2 V_2, \\quad \\text{pH} = -\\log_{10}[H^+]$$', calc: 'pH + pOH = 14 at 25°C; Moles = mass (g) ÷ Molar Mass (g/mol).', note: 'STP for gases: 0°C (273.15 K) and 1 atm (101.325 kPa); 1 mol = 22.4 L.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'BJT Transistor Bias & Current Gain', formula: '$$I_E = I_B + I_C, \\quad I_C = \\beta I_B = \\alpha I_E, \\quad \\beta = \\frac{\\alpha}{1 - \\alpha}$$', calc: 'Active silicon BJT base-emitter drop V_BE ≈ 0.7 V.', note: 'In saturation, V_CE(sat) ≈ 0.2 V and I_C < β I_B.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Operational Amplifier Gain (Inverting & Non-Inverting)', formula: '$$A_{v,\\text{inv}} = -\\frac{R_f}{R_{\\text{in}}}, \\quad A_{v,\\text{non-inv}} = 1 + \\frac{R_f}{R_1}$$', calc: 'Ideal op-amp virtual short: V₊ = V₋ and zero input current into terminals.', note: 'Voltage follower (unity-gain buffer) has R_f = 0, R₁ = ∞ → A_v = 1.' },
-      { type: 'FORMULA', cat: 'ESAS', title: 'Shannon-Hartley Channel Capacity & Decibels', formula: '$$C = B \\log_2\\left(1 + \\frac{S}{N}\\right), \\quad \\text{dB}_P = 10\\log_{10}\\left(\\frac{P_2}{P_1}\\right), \\quad \\text{dB}_V = 20\\log_{10}\\left(\\frac{V_2}{V_1}\\right)$$', calc: 'log₂(x) = ln(x) ÷ ln(2) on scientific calculators.', note: '+3 dB doubles power; +10 dB multiplies power by 10.' },
-
-      // --- ESAS & PEC THEORETICAL (25) ---
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      // --- MATHEMATICS FORMULAS (18) ---
-      { type: 'FORMULA', cat: 'MATH', title: 'Complex Number Polar & Rectangular Conversion', formula: '$$z = x + j y = r\\angle\\theta, \\quad r = \\sqrt{x^2 + y^2}, \\quad \\theta = \\arctan\\left(\\frac{y}{x}\\right)$$', calc: 'Casio: SHIFT + Pol(x, y) → r, θ; SHIFT - Rec(r, θ) → x, y', note: 'Always check quadrant when computing θ manually (add 180° if x < 0).' },
-      { type: 'FORMULA', cat: 'MATH', title: 'De Moivre\'s Theorem & Euler\'s Formula', formula: '$$(r\\angle\\theta)^n = r^n\\angle(n\\theta), \\quad e^{j\\theta} = \\cos\\theta + j\\sin\\theta$$', calc: 'For n-th roots, add 360°k (k = 0, 1, ..., n-1) to θ before dividing by n.', note: 'ln(r∠θ) = ln(r) + jθ (with θ in radians).' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Quadratic Formula & Discriminant', formula: '$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\quad x_1 + x_2 = -\\frac{b}{a}, \\quad x_1 x_2 = \\frac{c}{a}$$', calc: 'Casio: MODE → 5 (EQN) → 3 (ax² + bx + c = 0)', note: 'Δ = b² - 4ac: > 0 real unequal, = 0 real equal, < 0 complex conjugates.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Arithmetic & Geometric Progressions (AP & GP)', formula: '$$a_n = a_1 + (n-1)d, \\quad S_n = \\frac{n}{2}(a_1 + a_n); \\quad g_n = g_1 r^{n-1}, \\quad S_\\infty = \\frac{g_1}{1 - r}$$', calc: 'Infinite GP sum converges only when |r| < 1.', note: 'Harmonic progression terms are reciprocals of an arithmetic progression.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Law of Sines, Law of Cosines & Triangle Area', formula: '$$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}, \\quad c^2 = a^2 + b^2 - 2ab\\cos C, \\quad K = \\frac{1}{2}ab\\sin C$$', calc: 'Heron\'s Formula: K = √[s(s-a)(s-b)(s-c)] where s = (a+b+c)/2.', note: 'Inradius r = K / s; Circumradius R = (abc) / (4K).' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Trigonometric Double-Angle & Half-Angle Identities', formula: '$$\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta, \\quad \\cos(2\\theta) = \\cos^2\\theta - \\sin^2\\theta = 1 - 2\\sin^2\\theta$$', calc: 'Power-reducing: sin²θ = (1 - cos 2θ)/2; cos²θ = (1 + cos 2θ)/2.', note: 'Essential for integrating even powers of sine and cosine.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Conic Sections: Circle, Parabola, Ellipse & Hyperbola', formula: '$$\\frac{(x-h)^2}{a^2} + \\frac{(y-k)^2}{b^2} = 1\\text{ (Ellipse)}, \\quad c^2 = a^2 - b^2\\text{ (Ellipse)}, \\quad c^2 = a^2 + b^2\\text{ (Hyperbola)}$$', calc: 'Eccentricity e = c / a: Circle e = 0, Ellipse 0 < e < 1, Parabola e = 1, Hyperbola e > 1.', note: 'Latus rectum of ellipse/hyperbola = 2b² / a; parabola = 4a.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Distance Between Two Points & Point-to-Line', formula: '$$d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}, \\quad d_{\\text{line}} = \\frac{|A x_0 + B y_0 + C|}{\\sqrt{A^2 + B^2}}$$', calc: 'Midpoint M = ((x₁ + x₂)/2, (y₁ + y₂)/2).', note: 'Perpendicular lines have slopes m₁ m₂ = -1.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Derivatives of Common Functions & Chain Rule', formula: '$$\\frac{d}{dx}(u^n) = n u^{n-1} u\', \\quad \\frac{d}{dx}(\\ln u) = \\frac{u\'}{u}, \\quad \\frac{d}{dx}(e^u) = e^u u\'$$', calc: 'Use calculator d/dx(f(x), x₀) in RAD mode to verify derivative values numerically!', note: 'd/dx(arctan u) = u\' / (1 + u²).' },
-      { type: 'FORMULA', cat: 'MATH', title: 'L\'Hôpital\'s Rule for Indeterminate Limits', formula: '$$\\lim_{x\\to a} \\frac{f(x)}{g(x)} = \\lim_{x\\to a} \\frac{f\'(x)}{g\'(x)} \\quad \\left(\\text{for } \\frac{0}{0}\\text{ or }\\frac{\\infty}{\\infty}\\right)$$', calc: 'Plug x = a + 0.0001 into calculator to double-check any limit on board exams.', note: 'Important limit: lim(x→0) (sin x)/x = 1; lim(x→∞) (1 + 1/x)^x = e.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Standard Integration Formulas & Integration by Parts', formula: '$$\\int u\\,dv = u v - \\int v\\,du, \\quad \\int \\frac{dx}{a^2 + x^2} = \\frac{1}{a}\\arctan\\left(\\frac{x}{a}\\right) + C$$', calc: 'LIATE priority for choosing u: Logarithmic, Inverse trig, Algebraic, Trig, Exponential.', note: 'Use calculator ∫dx key to verify definite integrals directly.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'First-Order Linear Differential Equation', formula: '$$\\frac{dy}{dx} + P(x)y = Q(x), \\quad \\mu(x) = e^{\\int P(x)\\,dx}, \\quad y\\,\\mu(x) = \\int Q(x)\\,\\mu(x)\\,dx$$', calc: 'Find integrating factor μ(x) = e^(∫P(x)dx) first.', note: 'Separable ODEs can be integrated directly after grouping y terms with dy and x terms with dx.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Second-Order Homogeneous Linear ODE (Constant Coeff.)', formula: '$$a y\'\' + b y\' + c y = 0 \\implies a r^2 + b r + c = 0$$', calc: 'Distinct real roots: y = C₁e^(r₁x) + C₂e^(r₂x); Complex r = α ± jβ: y = e^(αx)(C₁cos βx + C₂sin βx).', note: 'Repeated root r₁ = r₂ = r: y = (C₁ + C₂x)e^(rx).' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Laplace Transform Table (Board Exam Essentials)', formula: '$$\\mathcal{L}\\{1\\} = \\frac{1}{s}, \\quad \\mathcal{L}\\{t^n\\} = \\frac{n!}{s^{n+1}}, \\quad \\mathcal{L}\\{e^{-at}\\} = \\frac{1}{s+a}, \\quad \\mathcal{L}\\{\\sin\\omega t\\} = \\frac{\\omega}{s^2+\\omega^2}$$', calc: 'Cosine: ℒ{cos ωt} = s / (s² + ω²); Frequency shift: ℒ{e^(-at)f(t)} = F(s + a).', note: 'Initial Value Theorem: f(0⁺) = lim(s→∞) s F(s); Final Value Theorem: f(∞) = lim(s→0) s F(s).' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Vector Dot Product & Cross Product', formula: '$$\\mathbf{A}\\cdot\\mathbf{B} = |A||B|\\cos\\theta = A_x B_x + A_y B_y + A_z B_z, \\quad |\\mathbf{A}\\times\\mathbf{B}| = |A||B|\\sin\\theta$$', calc: 'Casio: MODE → 8 (VECTOR) → enter VctA and VctB.', note: 'Orthogonal vectors have A · B = 0; Parallel vectors have A × B = 0.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Matrices: 2×2 Determinant, Inverse & Cramer\'s Rule', formula: '$$\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc, \\quad A^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$$', calc: 'Casio: MODE → 6 (MATRIX) → MatA → SHIFT 4 (MATRIX) 7 (det).', note: 'A square matrix is singular (non-invertible) if and only if det(A) = 0.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Permutations, Combinations & Binomial Probability', formula: '$$n P r = \\frac{n!}{(n-r)!}, \\quad n C r = \\frac{n!}{r!(n-r)!}, \\quad P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}$$', calc: 'Casio: n × (SHIFT × for nPr) r; n ÷ (SHIFT ÷ for nCr) r.', note: 'Use Permutation when order matters; Combination when order does NOT matter.' },
-      { type: 'FORMULA', cat: 'MATH', title: 'Normal Distribution Z-Score & Sample Variance', formula: '$$Z = \\frac{X - \\mu}{\\sigma}, \\quad s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n - 1}$$', calc: 'Casio: MODE → 3 (STAT) → 1 (1-VAR) → SHIFT 1 (STAT) 4 (Var) → σx or sx.', note: 'Empirical Rule: ~68% within ±1σ, ~95% within ±2σ, ~99.7% within ±3σ.' },
-
-      // --- MATHEMATICS THEORETICAL (15) ---,
-      {"type":"FORMULA","cat":"EE","topic":"Illumination","title":"Luminous flux and solid angle","formula":"$$\\Phi=I\\Omega,\\quad MSCP=\\frac{\\Phi_{4\\pi}}{4\\pi},\\quad MHSCP=\\frac{\\Phi_{2\\pi}}{2\\pi}$$","note":"Constant intensity over the stated solid angle; flux in lm, intensity in cd, angle in sr. Hemisphere formula uses hemisphere flux.","calc":"628 ÷ (4 × π) = 49.97 cd"},
-      {"type":"FORMULA","cat":"EE","topic":"Illumination","title":"Luminous efficacy","formula":"$$K=\\frac{\\Phi}{P}$$","note":"Flux in lumens, electrical input in watts; result lm/W.","calc":"87.5 × 4 × π ÷ 150 = 7.33 lm/W"},
-      {"type":"FORMULA","cat":"EE","topic":"Illumination","title":"Illuminance and unit conversion","formula":"$$E=\\frac{\\Phi_{\\rm received}}{A},\\quad 1\\,\\mathrm{fc}=10.7639\\,\\mathrm{lx}$$","note":"Average illuminance; 1 phot = 10000 lx. Use square feet with foot-candles and square metres with lux.","calc":"1662 ÷ 10.7639 = 154.41 fc"},
-      {"type":"FORMULA","cat":"EE","topic":"Illumination","title":"Vertical surface illuminance","formula":"$$E_v=\\frac{Is}{d^3},\\quad d=\\sqrt{h^2+s^2}$$","note":"Point source; vertical surface faces horizontal displacement s. I in cd, distances in m, E in lx.","calc":"100 × 3 ÷ (√(2²+3²))³ = 6.40 lx"},
-      {"type":"FORMULA","cat":"EE","topic":"Illumination","title":"Lamp displacement for changed illumination","formula":"$$d_2=\\frac{d_1}{\\sqrt{k}},\\quad \\Delta d=d_1-d_2$$","note":"Same source and normal incidence; k=E2/E1. Distinguish distance moved from remaining distance.","calc":"70 − 70 ÷ √2 = 20.50 cm"},
-      {"type":"FORMULA","cat":"EE","topic":"Illumination","title":"Equal illuminance between two sources","formula":"$$x=\\frac{D\\sqrt{I_1}}{\\sqrt{I_1}+\\sqrt{I_2}}$$","note":"Normal incidence on opposite faces between point sources; x measured from source 1.","calc":"10 × √20 ÷ (√20 + √40) = 4.142 m"},
-      {"type":"FORMULA","cat":"EE","topic":"Illumination","title":"Floodlighting lumen estimate","formula":"$$N=\\frac{EA W_f}{KPn_l\\,CU\\,MF}$$","note":"E target illuminance, A area, K lm/W, P W/lamp, n_l lamps/luminaire, W_f stated waste factor. Round upward for minimum count.","calc":"75 × 42 × 16 × 1.2 ÷ (20 × 1000 × 0.4 × 0.77) = 9.818 → 10"},
-      {"type":"FORMULA","cat":"EE","topic":"Illumination","title":"Cavity ratio and mounting height","formula":"$$h_{rc}=H-h_{cc}-h_{fc},\\quad CR=\\frac{5h_c(L+W)}{LW}$$","note":"Use relevant cavity height for CCR, RCR or FCR; all lengths in same unit.","calc":"5 × 0.75 × (8+6) ÷ (8×6) = 1.09375"},
-      {"type":"FORMULA","cat":"EE","topic":"Illumination","title":"Spacing and maintenance factors","formula":"$$SHR=\\frac{S}{H_m},\\quad MF=LLD\\cdot LDD\\cdot RSDD\\cdot LBO$$","note":"Mounting height above work plane; product of applicable light-loss factors. CU is received work-plane flux divided by reference emitted flux.","calc":"0.9 × 0.95 × 0.95 × 1 = 0.81225"},
-      {"type":"FORMULA","cat":"EE","topic":"Electrical wiring design","title":"Grouped demand and current","formula":"$$MD=\\sum n_iP_iDF_i,\\quad I=\\frac{MD}{V\\,PF}$$","note":"Single phase, MD in W; for VA divide by V only. Use group factors supplied or verified for applicable code.","calc":"(2×3000×0.75+2×4000×0.65) ÷ 230 = 42.17 A at unity PF"},
-      {"type":"FORMULA","cat":"EE","topic":"Electrical wiring design","title":"Corrected conductor ampacity","formula":"$$I_z=I_{\\rm base}DF\\,CF,\\quad I_{\\rm base}=\\frac{I_{\\rm required}}{DF\\,CF}$$","note":"DF conductor grouping factor; CF ambient correction. Use applicable insulation/material and termination limits. Not breaker rating.","calc":"30 × 0.80 × 0.82 = 19.68 A"},
-      {"type":"FORMULA","cat":"EE","topic":"Power systems","title":"Bundled conductor equivalent GMR","formula":"$$D_{s2}=\\sqrt{D_s d},\\quad D_{s3}=\\sqrt[3]{D_s d^2},\\quad D_{s4}=\\sqrt[4]{\\sqrt2 D_s d^3}$$","note":"Symmetric two, equilateral three and square four bundles; use physical radius instead of GMR for capacitance.","calc":"√(0.01 × 0.4) = 0.06325 m"},
-      {"type":"FORMULA","cat":"EE","topic":"Power systems","title":"Line inductance and reactance","formula":"$$L=2\\times10^{-7}\\ln(D_m/D_s),\\quad X=2\\pi f L\\ell$$","note":"H/m per phase of transposed balanced line; length in m for X in ohms. Solid nonmagnetic GMR=0.7788r.","calc":"2E−7 × ln(4/0.01) = 1.1983 µH/m"},
-      {"type":"FORMULA","cat":"EE","topic":"Power systems","title":"Travelling wave reflection","formula":"$$\\Gamma=\\frac{Z_L-Z_c}{Z_L+Z_c},\\quad V_r=\\Gamma V_i,\\quad I_r=-\\Gamma I_i$$","note":"Current sign uses incident direction reference. Open voltage doubles; short current doubles; matched no reflection.","calc":"(100−400) ÷ (100+400) = −0.6"},
-      {"type":"FORMULA","cat":"EE","topic":"Power systems","title":"Underground cable insulation and capacitance","formula":"$$R=\\frac{\\rho}{2\\pi\\ell}\\ln\\frac{b}{a},\\quad C'=\\frac{2\\pi\\epsilon}{\\ln(b/a)},\\quad C_n=C_s+3C_c$$","note":"Coaxial homogeneous insulation, radii a,b in m, R in ohms, C' F/m. Last formula for symmetric three-core belted cable.","calc":"2 × π × 8.854E−12 × 3 ÷ ln(2) = 2.408E−10 F/m"},
-      {"type":"FORMULA","cat":"EE","topic":"Power systems","title":"Level-support sag and tension","formula":"$$y=\\frac{w\\ell^2}{8H},\\quad T=\\sqrt{H^2+(w\\ell/2)^2}$$","note":"Parabolic approximation, w N/m horizontal length, H horizontal tension N; sag in m.","calc":"10 × 100² ÷ (8 × 10000) = 1.25 m"},
-      {"type":"FORMULA","cat":"EE","topic":"Power systems","title":"Exact catenary sag and length","formula":"$$y=\\frac{H}{w}\\left[\\cosh\\frac{w\\ell}{2H}-1\\right],\\quad L_c=\\frac{2H}{w}\\sinh\\frac{w\\ell}{2H}$$","note":"Level supports; uniform weight w per actual cable length. Use hyperbolic functions.","calc":"10000 ÷ 10 × (cosh(10×100÷20000)−1) = 1.2503 m"},
-      {"type":"FORMULA","cat":"EE","topic":"Power systems","title":"Transmission voltage regulation and efficiency","formula":"$$\\%VR=\\frac{|V_{NL}|-|V_{FL}|}{|V_{FL}|}100,\\quad \\eta=\\frac{P_R}{P_S}$$","note":"Hold sending voltage fixed; for ABCD model VNL=VS/A. Use consistent voltage basis and real powers.","calc":"(110−100) ÷ 100 × 100 = 10%"},
-      {"type":"FORMULA","cat":"EE","topic":"Power plant engineering","title":"Capacity, utilization and plant use factors","formula":"$$CF=\\frac{E}{KT},\\quad UF=\\frac{MD}{K},\\quad PUF=\\frac{E}{Kt},\\quad OF=\\frac{t}{T}$$","note":"K rated capacity, T total hours, t operating hours, E energy. CF=PUF×OF.","calc":"1200 ÷ (100 × 24) = 0.5"},
-      {"type":"FORMULA","cat":"EE","topic":"Power plant engineering","title":"Hydroelectric power","formula":"$$P=\\rho gQH_{\\rm net}\\eta$$","note":"Water density kg/m³, flow m³/s, net head m, output W.","calc":"1000 × 9.81 × 2 × 10 × 0.8 = 156960 W"},
-      {"type":"FORMULA","cat":"EE","topic":"Power plant engineering","title":"Thermal efficiency and heat rate","formula":"$$\\eta=\\frac{W_{\\rm net}}{Q_{\\rm in}},\\quad HR=\\frac{3600}{\\eta}\\;\\mathrm{kJ/kWh}$$","note":"Use same energy boundary; fuel-to-electric heat rate requires overall efficiency.","calc":"3600 ÷ 0.4 = 9000 kJ/kWh"},
-      {"type":"FORMULA","cat":"EE","topic":"Power plant engineering","title":"Two-part and three-part tariffs","formula":"$$C=C_0+c_d MD+c_e E$$","note":"Use specified billing demand basis (kW or kVA), energy kWh and actual tariff rates.","calc":"100 + 50×20 + 8×300 = 3500"},
-      {"type":"FORMULA","cat":"EE","topic":"Circuits","title":"Conductor resistance and temperature","formula":"$$R=\\rho\\ell/A,\\quad R_2=R_1[1+\\alpha_1(t_2-t_1)]$$","note":"Uniform conductor, SI units; coefficient referenced to initial temperature.","calc":"10 × (1+0.004×30) = 11.2 Ω"},
-      {"type":"FORMULA","cat":"EE","topic":"Circuits","title":"Series and parallel resistance","formula":"$$R_s=\\sum R_i,\\quad R_p=\\left(\\sum 1/R_i\\right)^{-1}$$","note":"Series common current; parallel common voltage.","calc":"1 ÷ (1÷6+1÷3) = 2 Ω"},
-      {"type":"FORMULA","cat":"EE","topic":"Circuits","title":"Joule heating and electrolysis","formula":"$$W=I^2Rt=VIt,\\quad m=\\frac{MIt}{nF}$$","note":"W energy J; electrolysis F≈96485 C/mol, M molar mass, n charge number. Include current efficiency if given.","calc":"2² × 5 × 60 = 1200 J"},
-      {"type":"FORMULA","cat":"EE","topic":"Electrostatics","title":"Coulomb force and electric potential","formula":"$$F=\\frac{|q_1q_2|}{4\\pi\\epsilon r^2},\\quad V=\\frac{q}{4\\pi\\epsilon r}$$","note":"Point charges in homogeneous medium; force direction by charge signs, potential reference infinity.","calc":"9E9 × 1E−6 × 2E−6 ÷ 0.1² = 1.8 N"},
-      {"type":"FORMULA","cat":"EE","topic":"Electrostatics","title":"Capacitance geometry","formula":"$$C_{\\rm plate}=\\frac{\\epsilon A}{d},\\quad C_{\\rm sphere}=4\\pi\\epsilon r,\\quad C_{\\rm coax}=\\frac{2\\pi\\epsilon\\ell}{\\ln(b/a)}$$","note":"Ideal geometries; neglect fringing, use homogeneous permittivity and SI lengths.","calc":"8.854E−12 × 0.02 ÷ 0.001 = 177.08 pF"},
-      {"type":"FORMULA","cat":"EE","topic":"Electrostatics","title":"Layered dielectric capacitor","formula":"$$C=\\frac{\\epsilon_0 A}{\\sum_i d_i/\\epsilon_{ri}}$$","note":"Layers stacked normal to electric field; side-by-side regions instead add capacitances.","calc":"8.854E−12 × 0.01 ÷ (0.001/2+0.001/4) = 118.05 pF"},
-      {"type":"FORMULA","cat":"EE","topic":"Electrostatics","title":"Capacitor combinations and pressure","formula":"$$C_p=\\sum C_i,\\quad C_s=(\\sum 1/C_i)^{-1},\\quad p=\\frac{\\epsilon E^2}{2}$$","note":"Pressure N/m²; total force is pressure times area. Parallel capacitors share voltage.","calc":"1 ÷ (1÷6+1÷3) = 2 µF for series"},
-      {"type":"FORMULA","cat":"EE","topic":"Circuits","title":"Series RLC transient damping","formula":"$$\\alpha=\\frac{R}{2L},\\quad \\omega_0=\\frac1{\\sqrt{LC}},\\quad s_{1,2}=-\\alpha\\pm\\sqrt{\\alpha^2-\\omega_0^2}$$","note":"Overdamped if alpha>omega0, critical if equal, underdamped if smaller. Series topology only.","calc":"R=10 Ω, L=1 H, C=0.01 F: alpha=5, omega0=10 rad/s"},
-      {"type":"FORMULA","cat":"EE","topic":"Circuits","title":"Waveform RMS and average","formula":"$$X_{\\rm rms}=\\sqrt{\\frac1T\\int_0^T x^2dt},\\quad X_{\\rm avg}=\\frac1T\\int_0^T xdt$$","note":"Sine RMS=peak/√2; signed full-cycle mean zero; rectified mean=2peak/π for full-wave.","calc":"100 ÷ √2 = 70.71 V rms"},
-      {"type":"FORMULA","cat":"EE","topic":"Circuits","title":"Harmonic RMS and real power","formula":"$$V_{\\rm rms}=\\sqrt{V_0^2+\\sum V_n^2},\\quad P=V_0I_0+\\sum V_nI_n\\cos\\phi_n$$","note":"Harmonic amplitudes here are RMS; true PF=P/(Vrms Irms).","calc":"√(10²+30²+40²) = 50.99 V"},
-      {"type":"FORMULA","cat":"EE","topic":"Circuits","title":"Parallel resonance quality factor","formula":"$$\\omega_0=\\frac1{\\sqrt{LC}},\\quad Q=R\\sqrt{\\frac CL}$$","note":"Ideal parallel R,L,C branches. Coil series resistance requires a different model.","calc":"1000 × √(1E−6/0.01) = 10"},
-      {"type":"FORMULA","cat":"EE","topic":"Circuits","title":"Complex AC power","formula":"$$S=VI^*=P+jQ,\\quad PF=P/|S|$$","note":"RMS phasors, passive convention inductive Q positive and capacitive Q negative.","calc":"120 × 5 × cos(30°) = 519.62 W"},
-      {"type":"FORMULA","cat":"EE","topic":"Synchronous machines","title":"Alternator winding factors and generated EMF","formula":"$$E_\\phi=4.44f\\Phi T K_pK_d,\\quad K_p=\\cos(\\alpha/2),\\quad K_d=\\frac{\\sin(q\\beta/2)}{q\\sin(\\beta/2)}$$","note":"Series turns per phase T, flux Wb, short-pitch angle alpha, slot electrical angle beta, q slots/pole/phase.","calc":"4.44 × 60 × 0.02 × 100 × 0.95 × 0.96 = 485.91 V"},
-      {"type":"FORMULA","cat":"EE","topic":"Synchronous machines","title":"Synchronous impedance test","formula":"$$Z_s=\\frac{E_{OC,\\phi}}{I_{SC,\\phi}},\\quad X_s=\\sqrt{Z_s^2-R_a^2}$$","note":"Same excitation and speed; convert line readings to phase values by connection.","calc":"√((120÷10)²−2²) = 11.83 Ω"},
-      {"type":"FORMULA","cat":"EE","topic":"Induction motors","title":"Wye-delta starting ratios","formula":"$$\\frac{I_{L,Y}}{I_{L,\\Delta}}=\\frac13,\\quad \\frac{T_Y}{T_\\Delta}\\approx\\frac13$$","note":"Same supply voltage and standstill impedance; motor rated for delta running.","calc":"90 ÷ 3 = 30 A starting line current"},
-      {"type":"FORMULA","cat":"EE","topic":"Induction motors","title":"Blocked-rotor equivalent impedance","formula":"$$R_e=\\frac{P_{BR}}{3I_\\phi^2},\\quad Z_e=\\frac{V_\\phi}{I_\\phi},\\quad X_e=\\sqrt{Z_e^2-R_e^2}$$","note":"Balanced test; use phase voltage/current; reduced voltage analytical model.","calc":"900 ÷ (3×10²) = 3 Ω"},
-      {"type":"FORMULA","cat":"EE","topic":"DC machines","title":"DC motor speed and torque","formula":"$$T=\\frac{PZ\\Phi I_a}{2\\pi a},\\quad \\frac{N_2}{N_1}=\\frac{E_2\\Phi_1}{E_1\\Phi_2}$$","note":"P poles, Z conductors, a paths, flux Wb, torque N·m. Constant machine geometry.","calc":"4 × 400 × 0.02 × 10 ÷ (2×π×4) = 12.73 N·m"},
-      {"type":"FORMULA","cat":"EE","topic":"DC machines","title":"Armature winding paths and current","formula":"$$a_{\\rm lap}=mP,\\quad a_{\\rm wave}=2m,\\quad I_c=I_a/a$$","note":"m winding multiplicity; P poles; balanced parallel paths.","calc":"40 ÷ 4 = 10 A per path"},
-      {"type":"FORMULA","cat":"EE","topic":"DC machines","title":"Hysteresis and eddy current loss scaling","formula":"$$P_h\\propto fB_m^n,\\quad P_e\\propto f^2B_m^2t^2$$","note":"Fixed geometry/material; n empirical, often 1.6 in exercises; t lamination thickness.","calc":"At fixed flux, doubling frequency doubles hysteresis and quadruples eddy loss."},
-      {"type":"FORMULA","cat":"EE","topic":"Electromagnetics","title":"Magnetic force and coil torque","formula":"$$F=|q|vB\\sin\\theta,\\quad F_c=BIl\\sin\\theta,\\quad T=NBIA\\sin\\theta$$","note":"For torque theta is angle between coil normal and field; for force angle between velocity/current and field.","calc":"0.5 × 4 × 0.2 = 0.4 N at 90°"},
-      {"type":"FORMULA","cat":"EE","topic":"Electromagnetics","title":"Magnetic field of wire, coil and solenoid","formula":"$$B_{\\rm wire}=\\frac{\\mu I}{2\\pi r},\\quad B_{\\rm coil}=\\frac{\\mu NI}{2r},\\quad B_{\\rm sol}=\\frac{\\mu NI}{\\ell}$$","note":"Ideal long wire, thin coil center, long solenoid; homogeneous linear medium.","calc":"4πE−7 × 100 × 2 ÷ 0.5 = 0.503 mT"},
-      {"type":"FORMULA","cat":"EE","topic":"Electromagnetics","title":"Toroid and parallel conductor force","formula":"$$B=\\frac{\\mu NI}{2\\pi r},\\quad \\frac Fl=\\frac{\\mu I_1I_2}{2\\pi d}$$","note":"Ideal toroid and long parallel wires respectively; like-direction currents attract.","calc":"2E−7 × 10 × 20 ÷ 0.1 = 0.0004 N/m"},
-      {"type":"FORMULA","cat":"EE","topic":"Electromagnetics","title":"Faraday induction and motional EMF","formula":"$$e=-N\\frac{d\\Phi}{dt},\\quad |e|=Blv$$","note":"Motional magnitude for perpendicular geometry; flux Wb; Lenz sign depends on reference.","calc":"200 × 0.003 ÷ 0.1 = 6 V magnitude"},
-      {"type":"FORMULA","cat":"EE","topic":"Electromagnetics","title":"Mutual and coupled inductance","formula":"$$M=k\\sqrt{L_1L_2},\\quad L_s=L_1+L_2\\pm2M,\\quad L_p=\\frac{L_1L_2-M^2}{L_1+L_2\\mp2M}$$","note":"Consistent dot polarity; parallel nonsingular case, k between zero and one.","calc":"0.5 × √(4×9) = 3 mH if L values in mH"},
-      {"type":"FORMULA","cat":"EE","topic":"Electromagnetics","title":"Gauss law and electric field","formula":"$$\\oint \\mathbf D\\cdot d\\mathbf S=Q_{\\rm free},\\quad E_{\\rm line}=\\frac{\\lambda}{2\\pi\\epsilon r},\\quad E_{\\rm sheet}=\\frac{\\sigma_s}{2\\epsilon}$$","note":"Infinite line and isolated infinite sheet in homogeneous medium; D=epsilon E.","calc":"1E−9 ÷ (2×π×8.854E−12×0.1) = 179.75 V/m"},
-      {"type":"FORMULA","cat":"EE","topic":"Electromagnetics","title":"Potential gradient and Poisson equation","formula":"$$\\mathbf E=-\\nabla V,\\quad \\nabla^2 V=-\\rho_v/\\epsilon$$","note":"Electrostatics, constant permittivity; charge-free region gives Laplace equation.","calc":"For V=3x², Ex=−6x V/m."},
-      {"type":"FORMULA","cat":"EE","topic":"Electromagnetics","title":"Maxwell field equations","formula":"$$\\nabla\\cdot\\mathbf D=\\rho_f,\\quad \\nabla\\cdot\\mathbf B=0,\\quad \\nabla\\times\\mathbf E=-\\partial_t\\mathbf B,\\quad \\nabla\\times\\mathbf H=\\mathbf J_f+\\partial_t\\mathbf D$$","note":"Macroscopic field equations; displacement current matters for time-varying fields.","calc":"Conceptual/vector calculation; use stated field components."},
-      {"type":"FORMULA","cat":"EE","topic":"Electromagnetics","title":"Wave propagation and skin depth","formula":"$$\\gamma=\\sqrt{j\\omega\\mu(\\sigma+j\\omega\\epsilon)},\\quad \\lambda=2\\pi/\\beta,\\quad \\delta_s=1/\\alpha$$","note":"gamma=alpha+j beta, passive branch; skin depth for decaying field. Lossless alpha=0.","calc":"For beta=20 rad/m, λ=2π÷20=0.3142 m"},
-      {"type":"THEORY","cat":"EE","topic":"Illumination","title":"Lighting design methods","answer":"Point-by-point estimates local illuminance; lumen method estimates maintained average; zonal cavity uses reflectance and cavity ratios.","note":"Point-by-point estimates local illuminance; lumen method estimates maintained average; zonal cavity uses reflectance and cavity ratios.","trap":"Do not infer uniformity from average alone.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Illumination","title":"General and task lighting","answer":"General lighting serves a broad area; task lighting concentrates light; supplementary lighting adds to the general level.","note":"General lighting serves a broad area; task lighting concentrates light; supplementary lighting adds to the general level.","trap":"Floodlight spacing heuristics are not universal design rules.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Illumination","title":"Fluorescent and incandescent lamps","answer":"Traditional fluorescent lamps generally provide higher efficacy; ballast limits discharge current. Incandescent lamps produce light by heating a filament.","note":"Traditional fluorescent lamps generally provide higher efficacy; ballast limits discharge current. Incandescent lamps produce light by heating a filament.","trap":"Color quality and lifetime depend on actual lamp specifications.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Electrical wiring design","title":"Grounding and bonding distinctions","answer":"Grounding electrode conductor connects the system to the electrode system; equipment grounding conductor provides a fault-current path; bonding jumper establishes continuity.","note":"Grounding electrode conductor connects the system to the electrode system; equipment grounding conductor provides a fault-current path; bonding jumper establishes continuity.","trap":"Sizing bases differ; verify applicable PEC edition and tables.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Electrical wiring design","title":"Classroom load conventions","answer":"Study examples use 24 VA/m² residential, 28 office lighting, 8 office receptacles and 16 industrial. Outlet and motor factors depend on exercise conditions.","note":"Study examples use 24 VA/m² residential, 28 office lighting, 8 office receptacles and 16 industrial. Outlet and motor factors depend on exercise conditions.","trap":"Not authenticated current PEC requirements; use given or verified values.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Power systems","title":"Transmission line model selection","answer":"Short-line approximation neglects shunt admittance; medium uses lumped T or π; long uses distributed parameters.","note":"Short-line approximation neglects shunt admittance; medium uses lumped T or π; long uses distributed parameters.","trap":"80/240 km are study bands, not universal boundaries.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Power systems","title":"Bundled conductors","answer":"Bundles increase effective conductor radius, generally reducing inductive reactance and surface electric gradient.","note":"Bundles increase effective conductor radius, generally reducing inductive reactance and surface electric gradient.","trap":"Use physical radius for capacitance and GMR for inductance.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Power systems","title":"Surge termination","answer":"Open termination reflects voltage positively; short reflects negatively; matched termination has no reflection.","note":"Open termination reflects voltage positively; short reflects negatively; matched termination has no reflection.","trap":"Current reflection has opposite sign under incident-current reference.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Power systems","title":"Distribution arrangements","answer":"Radial, ring and interconnected networks differ in redundancy and switching flexibility.","note":"Radial, ring and interconnected networks differ in redundancy and switching flexibility.","trap":"Actual reliability depends on protection and topology.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Power plant engineering","title":"Plant dispatch and reserves","answer":"Base-load, peaking and regulating units serve different demand patterns; spinning reserve is synchronized available capacity.","note":"Base-load, peaking and regulating units serve different demand patterns; spinning reserve is synchronized available capacity.","trap":"Reserve response requirements depend on system rules.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Power plant engineering","title":"Generation and turbine types","answer":"Pelton is generally high-head impulse; Francis typically medium-head reaction; Kaplan low-head high-flow reaction.","note":"Pelton is generally high-head impulse; Francis typically medium-head reaction; Kaplan low-head high-flow reaction.","trap":"Site conditions determine selection; photovoltaic conversion is not chemical.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Power plant engineering","title":"Rankine and Carnot cycles","answer":"Rankine efficiency uses actual net work and heat input; Carnot gives ideal reversible temperature-bound efficiency.","note":"Rankine efficiency uses actual net work and heat input; Carnot gives ideal reversible temperature-bound efficiency.","trap":"Do not substitute Carnot efficiency for actual steam plant efficiency.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Power plant engineering","title":"Kelvin economic conductor principle","answer":"Under the simple cost model, optimum area balances annual area-proportional capital cost with annual resistive loss cost.","note":"Under the simple cost model, optimum area balances annual area-proportional capital cost with annual resistive loss cost.","trap":"Check thermal, voltage and mechanical constraints separately.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Substation design","title":"Bus configurations","answer":"Single, sectionalized, main-transfer, ring, breaker-and-a-half and double-breaker double-bus arrangements trade cost against outage flexibility.","note":"Single, sectionalized, main-transfer, ring, breaker-and-a-half and double-breaker double-bus arrangements trade cost against outage flexibility.","trap":"No arrangement is universally best.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Substation design","title":"Switchgear and instrument transformers","answer":"Circuit breakers interrupt rated fault/load current; ordinary disconnectors isolate; CTs and VTs serve protection and measurement.","note":"Circuit breakers interrupt rated fault/load current; ordinary disconnectors isolate; CTs and VTs serve protection and measurement.","trap":"Do not use ordinary disconnectors as fault interrupters.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Circuits","title":"Source models and superposition","answer":"Ideal voltage source has zero internal resistance; ideal current source infinite. Linear superposition applies to voltage/current.","note":"Ideal voltage source has zero internal resistance; ideal current source infinite. Linear superposition applies to voltage/current.","trap":"Keep dependent sources active; do not superpose power directly.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Circuits","title":"Transient continuity","answer":"Inductor current and capacitor voltage are continuous at ordinary switching; one time constant completes 63.2% of the total first-order change.","note":"Inductor current and capacitor voltage are continuous at ordinary switching; one time constant completes 63.2% of the total first-order change.","trap":"Ideal impulses are exceptions; initial energy need not be zero.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Circuits","title":"Harmonic sequences","answer":"For balanced phase-shifted waveforms, harmonic orders modulo three determine positive, negative or zero sequence. Odd triplen orders are 3,9,15.","note":"For balanced phase-shifted waveforms, harmonic orders modulo three determine positive, negative or zero sequence. Odd triplen orders are 3,9,15.","trap":"Triplen currents can add in neutral; fifth is not triplen.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Circuits","title":"Blondel theorem","answer":"An n-wire system requires n−1 wattmeter elements with suitable reference to measure total power.","note":"An n-wire system requires n−1 wattmeter elements with suitable reference to measure total power.","trap":"Two-wattmeter PF-angle formula requires balanced sinusoidal load.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Induction motors","title":"Double-cage rotor","answer":"Outer cage favors starting with higher resistance and lower leakage reactance; inner cage favors efficient running.","note":"Outer cage favors starting with higher resistance and lower leakage reactance; inner cage favors efficient running.","trap":"Actual characteristics depend on design.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Induction motors","title":"No-load and blocked-rotor tests","answer":"No-load input includes core, friction, windage and copper losses; blocked-rotor input is mainly copper loss in the approximate model.","note":"No-load input includes core, friction, windage and copper losses; blocked-rotor input is mainly copper loss in the approximate model.","trap":"Subtract stator copper loss when estimating rotational/core loss.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Induction motors","title":"Part-winding starting","answer":"A designated winding portion is energized first in a suitable motor, followed by full winding connection.","note":"A designated winding portion is energized first in a suitable motor, followed by full winding connection.","trap":"Not suitable for every dual-voltage motor.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Induction motors","title":"Single-phase motor categories","answer":"Split-phase, capacitor-start, permanent-split-capacitor and shaded-pole designs provide starting asymmetry.","note":"Split-phase, capacitor-start, permanent-split-capacitor and shaded-pole designs provide starting asymmetry.","trap":"Starting torque and switch arrangements vary by design.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Synchronous machines","title":"Synchronous condenser","answer":"An appropriately overexcited unloaded synchronous motor supplies reactive power for compensation.","note":"An appropriately overexcited unloaded synchronous motor supplies reactive power for compensation.","trap":"It consumes real power to cover losses.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Synchronous machines","title":"Alternator rotor construction","answer":"Salient-pole rotors are typical for lower speed; cylindrical rotors for high speed turbine-driven machines.","note":"Salient-pole rotors are typical for lower speed; cylindrical rotors for high speed turbine-driven machines.","trap":"Pole count and frequency determine synchronous speed.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"DC machines","title":"Long and short shunt compound connections","answer":"Long shunt field spans terminals; short shunt field spans armature terminals. Series winding current differs.","note":"Long shunt field spans terminals; short shunt field spans armature terminals. Series winding current differs.","trap":"Apply motor or generator KVL signs correctly.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"DC machines","title":"Motor and generator power balance","answer":"Motor converted power is back EMF times armature current; generator converted power is generated EMF times armature current.","note":"Motor converted power is back EMF times armature current; generator converted power is generated EMF times armature current.","trap":"Converted power differs from shaft and terminal power due to losses.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"DC machines","title":"Maximum efficiency assumptions","answer":"Equality of variable copper loss and constant losses is a common simplified optimum condition.","note":"Equality of variable copper loss and constant losses is a common simplified optimum condition.","trap":"Exact shunt current and brush losses can change the optimum.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Electromagnetics","title":"Lenz law and magnetic polarity","answer":"Induced EMF acts to oppose the change in linked flux; coupled coil polarity follows dot convention.","note":"Induced EMF acts to oppose the change in linked flux; coupled coil polarity follows dot convention.","trap":"Opposition is to flux change, not necessarily existing flux.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Electromagnetics","title":"Magnetic material and energy","answer":"Linear reluctance uses permeability and geometry; magnetic energy density is B²/(2μ) for linear medium.","note":"Linear reluctance uses permeability and geometry; magnetic energy density is B²/(2μ) for linear medium.","trap":"Saturation and hysteresis invalidate constant-permeability assumptions.","formula":"","calc":""},
-      {"type":"THEORY","cat":"EE","topic":"Electromagnetics","title":"Field and potential distinctions","answer":"Electric field is vector, potential scalar; magnetic flux is surface integral of B; circulation of H relates to enclosed free current in magnetostatics.","note":"Electric field is vector, potential scalar; magnetic flux is surface integral of B; circulation of H relates to enclosed free current in magnetostatics.","trap":"Do not equate magnetic flux with Ampère circulation.","formula":"","calc":""}
-    ];
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Transformers",
+    "title": "Operating principle",
+    "answer": "Faraday’s law: changing magnetic flux induces EMF.",
+    "note": "Faraday’s law: changing magnetic flux induces EMF.",
+    "trap": "Steady DC does not sustain transformer action.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Transformers",
+    "title": "Core lamination",
+    "answer": "Insulated steel laminations reduce eddy current losses.",
+    "note": "Insulated steel laminations reduce eddy current losses.",
+    "trap": "They do not eliminate hysteresis.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Transformers",
+    "title": "Maximum efficiency",
+    "answer": "Variable copper loss equals constant core loss.",
+    "note": "Variable copper loss equals constant core loss.",
+    "trap": "Assumes fixed voltage, frequency and power factor with the usual loss model.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Transformers",
+    "title": "Open-circuit test",
+    "answer": "Measures approximate core loss and excitation parameters.",
+    "note": "Measures approximate core loss and excitation parameters.",
+    "trap": "Usually energize LV at rated voltage; HV open.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Transformers",
+    "title": "Short-circuit test",
+    "answer": "Measures series impedance and approximate copper loss at test current.",
+    "note": "Measures series impedance and approximate copper loss at test current.",
+    "trap": "Usually short LV and apply reduced voltage to HV.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Transformers",
+    "title": "Autotransformer",
+    "answer": "Shares a winding between input and output.",
+    "note": "Shares a winding between input and output.",
+    "trap": "No galvanic isolation.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Transformers",
+    "title": "Ideal transformer",
+    "answer": "Zero winding resistance, leakage flux and core loss; infinite permeability.",
+    "note": "Zero winding resistance, leakage flux and core loss; infinite permeability.",
+    "trap": "Real transformers have losses and excitation current.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Transformers",
+    "title": "Parallel operation",
+    "answer": "Match voltage ratio, polarity and phase displacement; equal complex per-unit impedance gives proportional load sharing.",
+    "note": "Match voltage ratio, polarity and phase displacement; equal complex per-unit impedance gives proportional load sharing.",
+    "trap": "Incorrect polarity can cause severe circulating current.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Transformers",
+    "title": "Wye-wye harmonics",
+    "answer": "Triplen harmonics may distort voltage without a suitable neutral or delta path.",
+    "note": "Triplen harmonics may distort voltage without a suitable neutral or delta path.",
+    "trap": "Grounding and core construction matter.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Transformers",
+    "title": "Conductor cross-section",
+    "answer": "LV winding generally uses larger conductor area at equal current density.",
+    "note": "LV winding generally uses larger conductor area at equal current density.",
+    "trap": "Compare equal kVA windings, not insulation thickness.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Transformers",
+    "title": "No-load current",
+    "answer": "Usually small and lagging with low power factor.",
+    "note": "Usually small and lagging with low power factor.",
+    "trap": "Contains magnetizing and core-loss components.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Transformers",
+    "title": "Breather",
+    "answer": "Silica gel absorbs moisture from incoming air.",
+    "note": "Silica gel absorbs moisture from incoming air.",
+    "trap": "Applies to breathing conservator systems.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Transformers",
+    "title": "Buchholz relay",
+    "answer": "Detects gas accumulation and oil surge from internal faults.",
+    "note": "Detects gas accumulation and oil surge from internal faults.",
+    "trap": "Used on suitable conservator-type oil transformers.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "DC machines",
+    "title": "Commutator",
+    "answer": "Mechanically rectifies generated armature EMF at brushes.",
+    "note": "Mechanically rectifies generated armature EMF at brushes.",
+    "trap": "Slip rings do not perform rectification.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "DC machines",
+    "title": "Simplex lap winding",
+    "answer": "Parallel paths equal pole count.",
+    "note": "Parallel paths equal pole count.",
+    "trap": "Simplex wave winding has two paths.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "DC machines",
+    "title": "Shunt motor field weakening",
+    "answer": "Reducing flux generally increases speed at fixed armature voltage.",
+    "note": "Reducing flux generally increases speed at fixed armature voltage.",
+    "trap": "Do not open the field circuit while running.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "DC machines",
+    "title": "Interpoles",
+    "answer": "Improve commutation by counteracting local armature reaction and reactance voltage.",
+    "note": "Improve commutation by counteracting local armature reaction and reactance voltage.",
+    "trap": "Not intended to strengthen main flux.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "DC machines",
+    "title": "Series motor reversal",
+    "answer": "Reverse either armature or field connections, not both.",
+    "note": "Reverse either armature or field connections, not both.",
+    "trap": "Reversing supply alone reverses both currents.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "DC machines",
+    "title": "Generator polarity",
+    "answer": "Reverse field flux or rotation, but not both.",
+    "note": "Reverse field flux or rotation, but not both.",
+    "trap": "Assumes excitation can be reversed independently.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "DC machines",
+    "title": "Armature torque",
+    "answer": "Torque is proportional to flux times armature current.",
+    "note": "Torque is proportional to flux times armature current.",
+    "trap": "Current alone is proportional to torque only at constant flux.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "DC machines",
+    "title": "Series motor load",
+    "answer": "High starting torque makes it useful for traction.",
+    "note": "High starting torque makes it useful for traction.",
+    "trap": "Never run a conventional series motor unloaded.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Induction motors",
+    "title": "Starting slip",
+    "answer": "Slip equals one at standstill.",
+    "note": "Slip equals one at standstill.",
+    "trap": "Zero slip occurs at synchronous speed.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Induction motors",
+    "title": "Low-slip torque",
+    "answer": "Torque is approximately proportional to slip near synchronous speed.",
+    "note": "Torque is approximately proportional to slip near synchronous speed.",
+    "trap": "Not valid across the entire torque-speed curve.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Induction motors",
+    "title": "Maximum torque",
+    "answer": "Approximately proportional to applied voltage squared at fixed frequency and parameters.",
+    "note": "Approximately proportional to applied voltage squared at fixed frequency and parameters.",
+    "trap": "A 20% voltage drop gives a 36% torque reduction.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Induction motors",
+    "title": "Squirrel-cage rotor",
+    "answer": "Rotor bars are shorted by end rings.",
+    "note": "Rotor bars are shorted by end rings.",
+    "trap": "External rotor resistance cannot normally be inserted.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Induction motors",
+    "title": "Wound rotor starting",
+    "answer": "Suitable external rotor resistance improves starting torque and limits current.",
+    "note": "Suitable external rotor resistance improves starting torque and limits current.",
+    "trap": "Excess resistance can reduce torque.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Induction motors",
+    "title": "Synchronous speed limit",
+    "answer": "At zero slip, induced rotor EMF and induction torque vanish.",
+    "note": "At zero slip, induced rotor EMF and induction torque vanish.",
+    "trap": "Normal loaded motoring requires positive slip.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Induction motors",
+    "title": "Rotor frequency",
+    "answer": "Rotor electrical frequency equals slip times supply frequency.",
+    "note": "Rotor electrical frequency equals slip times supply frequency.",
+    "trap": "At standstill it equals supply frequency.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Induction motors",
+    "title": "Single-phase starting",
+    "answer": "Capacitor-start motors generally offer high starting torque.",
+    "note": "Capacitor-start motors generally offer high starting torque.",
+    "trap": "Compare actual designs and ratings.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Induction motors",
+    "title": "Crawling and cogging",
+    "answer": "Crawling is low-speed harmonic operation; cogging is magnetic locking.",
+    "note": "Crawling is low-speed harmonic operation; cogging is magnetic locking.",
+    "trap": "Skewed slots can help mitigate cogging.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Synchronous machines",
+    "title": "Synchronous speed",
+    "answer": "Speed is fixed by frequency and pole count in synchronism.",
+    "note": "Speed is fixed by frequency and pole count in synchronism.",
+    "trap": "Load changes torque angle, not steady speed.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Synchronous machines",
+    "title": "Over-excitation",
+    "answer": "Over-excited motor generally draws leading current and supplies reactive power.",
+    "note": "Over-excited motor generally draws leading current and supplies reactive power.",
+    "trap": "A synchronous condenser runs with no useful mechanical load.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Synchronous machines",
+    "title": "Damper winding",
+    "answer": "Provides induction starting torque and damps hunting.",
+    "note": "Provides induction starting torque and damps hunting.",
+    "trap": "Not the main DC excitation winding.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Synchronous machines",
+    "title": "Hunting",
+    "answer": "Rotor oscillations about equilibrium torque angle.",
+    "note": "Rotor oscillations about equilibrium torque angle.",
+    "trap": "Periodic load changes can excite oscillations.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Synchronous machines",
+    "title": "Pull-in torque",
+    "answer": "Maximum specified load torque under which motor can pull into synchronism.",
+    "note": "Maximum specified load torque under which motor can pull into synchronism.",
+    "trap": "Different from pull-out torque.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Synchronous machines",
+    "title": "Pull-out torque",
+    "answer": "Maximum steady torque before loss of synchronism.",
+    "note": "Maximum steady torque before loss of synchronism.",
+    "trap": "For ideal cylindrical rotor, maximum power occurs at 90 electrical degrees; saliency changes this.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Synchronous machines",
+    "title": "Electrical angle",
+    "answer": "Electrical angle equals mechanical angle times pole pairs.",
+    "note": "Electrical angle equals mechanical angle times pole pairs.",
+    "trap": "Equal only for two poles.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Synchronous machines",
+    "title": "Synchronization",
+    "answer": "Match voltage magnitude, frequency, phase sequence and phase angle before paralleling.",
+    "note": "Match voltage magnitude, frequency, phase sequence and phase angle before paralleling.",
+    "trap": "Lamp methods indicate synchronizing conditions.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Synchronous machines",
+    "title": "Hydrogen cooling",
+    "answer": "Hydrogen is used for cooling large alternators.",
+    "note": "Hydrogen is used for cooling large alternators.",
+    "trap": "Requires appropriate sealed cooling system.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Kirchhoff current law",
+    "answer": "Algebraic sum of currents at a node is zero.",
+    "note": "Algebraic sum of currents at a node is zero.",
+    "trap": "Charge conservation.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Kirchhoff voltage law",
+    "answer": "Algebraic sum of voltage changes around a lumped circuit loop is zero.",
+    "note": "Algebraic sum of voltage changes around a lumped circuit loop is zero.",
+    "trap": "Account for induced EMF where applicable.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Thevenin equivalent",
+    "answer": "Linear two-terminal network can be represented by voltage source and series impedance.",
+    "note": "Linear two-terminal network can be represented by voltage source and series impedance.",
+    "trap": "Keep dependent sources active when finding impedance.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "AC resonance",
+    "answer": "Inductive and capacitive reactances cancel in a series RLC circuit.",
+    "note": "Inductive and capacitive reactances cancel in a series RLC circuit.",
+    "trap": "Series impedance is minimum at resonance for fixed resistance.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Power factor",
+    "answer": "Ratio of real power to apparent power.",
+    "note": "Ratio of real power to apparent power.",
+    "trap": "Displacement cosine equals true PF only for sinusoidal waveforms.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Ferranti effect",
+    "answer": "Receiving voltage may exceed sending voltage on lightly loaded long AC lines.",
+    "note": "Receiving voltage may exceed sending voltage on lightly loaded long AC lines.",
+    "trap": "Caused by distributed capacitance and inductance.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Corona",
+    "answer": "Ionization of air near high-field conductors.",
+    "note": "Ionization of air near high-field conductors.",
+    "trap": "Larger or bundled conductors can reduce surface field.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Differential protection",
+    "answer": "Compares currents entering and leaving a protected zone.",
+    "note": "Compares currents entering and leaving a protected zone.",
+    "trap": "CT ratios and phase compensation matter.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Distance relay",
+    "answer": "Uses apparent impedance to estimate fault location.",
+    "note": "Uses apparent impedance to estimate fault location.",
+    "trap": "Settings depend on line and system conditions.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Transposition",
+    "answer": "Exchanges phase conductor positions to balance average line parameters.",
+    "note": "Exchanges phase conductor positions to balance average line parameters.",
+    "trap": "Does not eliminate all imbalance.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Skin effect",
+    "answer": "AC current tends toward conductor surface as frequency rises.",
+    "note": "AC current tends toward conductor surface as frequency rises.",
+    "trap": "Increases effective resistance.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Open delta",
+    "answer": "Two equal transformers supply balanced three-phase load at √3 times one unit kVA.",
+    "note": "Two equal transformers supply balanced three-phase load at √3 times one unit kVA.",
+    "trap": "57.7% of equivalent three-unit closed-delta capacity.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Algebra",
+    "title": "Extraneous roots",
+    "answer": "Squaring or clearing denominators can introduce invalid roots.",
+    "note": "Squaring or clearing denominators can introduce invalid roots.",
+    "trap": "Check original equation and domain.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Algebra",
+    "title": "Logarithm domain",
+    "answer": "Real logarithm argument must be positive.",
+    "note": "Real logarithm argument must be positive.",
+    "trap": "Base positive and not one.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Trigonometry",
+    "title": "Inverse trigonometric functions",
+    "answer": "Inverse functions return principal values.",
+    "note": "Inverse functions return principal values.",
+    "trap": "Other solutions require quadrant and periodicity checks.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Calculus",
+    "title": "Continuity and differentiability",
+    "answer": "Differentiability implies continuity.",
+    "note": "Differentiability implies continuity.",
+    "trap": "Converse is false.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Calculus",
+    "title": "Rolle’s theorem",
+    "answer": "Continuous on closed interval, differentiable inside, equal endpoint values imply a stationary point.",
+    "note": "Continuous on closed interval, differentiable inside, equal endpoint values imply a stationary point.",
+    "trap": "All conditions required.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Calculus",
+    "title": "Stationary points",
+    "answer": "Zero derivative identifies candidates for extrema.",
+    "note": "Zero derivative identifies candidates for extrema.",
+    "trap": "Not every stationary point is an extremum.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Calculus",
+    "title": "Definite integral",
+    "answer": "Represents signed accumulation.",
+    "note": "Represents signed accumulation.",
+    "trap": "Geometric area may require splitting at zeros.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Calculus",
+    "title": "L’Hôpital’s rule",
+    "answer": "Applicable to qualifying 0/0 or infinity/infinity limits.",
+    "note": "Applicable to qualifying 0/0 or infinity/infinity limits.",
+    "trap": "Check differentiability and derivative-ratio limit conditions.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Differential equations",
+    "title": "Order and degree",
+    "answer": "Order is highest derivative; degree is its polynomial power when defined.",
+    "note": "Order is highest derivative; degree is its polynomial power when defined.",
+    "trap": "Degree may be undefined.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Differential equations",
+    "title": "Homogeneous linear equation",
+    "answer": "Superposition applies to solutions of homogeneous linear equations.",
+    "note": "Superposition applies to solutions of homogeneous linear equations.",
+    "trap": "Not generally to nonlinear equations.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Transforms",
+    "title": "Laplace final value theorem",
+    "answer": "Final value may be found from limit of sF(s) as s approaches zero.",
+    "note": "Final value may be found from limit of sF(s) as s approaches zero.",
+    "trap": "All poles of sF(s) must lie in open left half-plane for standard rational case.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Transforms",
+    "title": "Fourier symmetry",
+    "answer": "Even functions have cosine terms; odd functions have sine terms.",
+    "note": "Even functions have cosine terms; odd functions have sine terms.",
+    "trap": "Use symmetric interval and origin.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Linear algebra",
+    "title": "Matrix rank",
+    "answer": "Consistency requires equal coefficient and augmented ranks.",
+    "note": "Consistency requires equal coefficient and augmented ranks.",
+    "trap": "Unique solution also requires rank equal to unknown count.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Linear algebra",
+    "title": "Eigenvalues",
+    "answer": "Av = λv for nonzero v.",
+    "note": "Av = λv for nonzero v.",
+    "trap": "Zero can be an eigenvalue.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Probability",
+    "title": "Independent events",
+    "answer": "Joint probability equals product of probabilities.",
+    "note": "Joint probability equals product of probabilities.",
+    "trap": "Not the same as mutually exclusive.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Probability",
+    "title": "Conditional probability",
+    "answer": "Probability of A given B equals P(A∩B)/P(B).",
+    "note": "Probability of A given B equals P(A∩B)/P(B).",
+    "trap": "Requires P(B)>0.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Statistics",
+    "title": "Standard deviation",
+    "answer": "Measures dispersion about the mean.",
+    "note": "Measures dispersion about the mean.",
+    "trap": "Variance has squared units.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Statistics",
+    "title": "Central limit theorem",
+    "answer": "Standardized sample mean tends to normal under usual iid finite variance conditions.",
+    "note": "Standardized sample mean tends to normal under usual iid finite variance conditions.",
+    "trap": "No universal sample-size cutoff.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Series",
+    "title": "Geometric series",
+    "answer": "Nonzero geometric series converges when absolute ratio is below one.",
+    "note": "Nonzero geometric series converges when absolute ratio is below one.",
+    "trap": "Ratio equal to one diverges.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "MATH",
+    "topic": "Numerical methods",
+    "title": "Newton method",
+    "answer": "Uses tangent iterations to approximate roots.",
+    "note": "Uses tangent iterations to approximate roots.",
+    "trap": "Initial guess and nonzero derivative matter.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Engineering law",
+    "title": "RA 7920",
+    "answer": "New Electrical Engineering Law of the Philippines.",
+    "note": "New Electrical Engineering Law of the Philippines.",
+    "trap": "Consult statutory text for scope, qualifications and exceptions.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Engineering law",
+    "title": "Signing and sealing",
+    "answer": "Electrical plans requiring professional signature and seal are within PEE authority.",
+    "note": "Electrical plans requiring professional signature and seal are within PEE authority.",
+    "trap": "Check RA 7920 and applicable regulations for exact scope.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Electrical safety",
+    "title": "Grounding versus bonding",
+    "answer": "Grounding connects to earth; bonding establishes electrical continuity between conductive parts.",
+    "note": "Grounding connects to earth; bonding establishes electrical continuity between conductive parts.",
+    "trap": "Earth alone is not a reliable fault-clearing path.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Electrical safety",
+    "title": "Overcurrent protection",
+    "answer": "Protects conductors and equipment against excessive current.",
+    "note": "Protects conductors and equipment against excessive current.",
+    "trap": "Sizing depends on applicable PEC provisions and exceptions.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Electrical safety",
+    "title": "Ampacity",
+    "answer": "Maximum current a conductor can carry under specified conditions without exceeding temperature rating.",
+    "note": "Maximum current a conductor can carry under specified conditions without exceeding temperature rating.",
+    "trap": "Ambient temperature and grouping affect allowable current.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Electrical safety",
+    "title": "Ground-fault protection",
+    "answer": "Detects unintended current paths to ground.",
+    "note": "Detects unintended current paths to ground.",
+    "trap": "Personnel protection and equipment protection have different requirements.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Electrical safety",
+    "title": "Isolation",
+    "answer": "Disconnecting and verifying absence of voltage reduces electrical exposure.",
+    "note": "Disconnecting and verifying absence of voltage reduces electrical exposure.",
+    "trap": "A switch position alone does not prove de-energization.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Mechanics",
+    "title": "Newton’s second law",
+    "answer": "Net force equals mass times acceleration in an inertial frame for constant mass.",
+    "note": "Net force equals mass times acceleration in an inertial frame for constant mass.",
+    "trap": "Use net force, not a single applied force.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Mechanics",
+    "title": "Static equilibrium",
+    "answer": "Net force and net moment are zero.",
+    "note": "Net force and net moment are zero.",
+    "trap": "Both conditions required for rigid body equilibrium.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Mechanics",
+    "title": "Work and energy",
+    "answer": "Net work equals change in kinetic energy.",
+    "note": "Net work equals change in kinetic energy.",
+    "trap": "Work is scalar and can be negative.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Mechanics",
+    "title": "Momentum",
+    "answer": "Total momentum conserved in isolated system.",
+    "note": "Total momentum conserved in isolated system.",
+    "trap": "Kinetic energy need not be conserved in collisions.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Thermodynamics",
+    "title": "First law",
+    "answer": "Energy is conserved.",
+    "note": "Energy is conserved.",
+    "trap": "Heat and work are transfers, not stored properties.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Thermodynamics",
+    "title": "Second law",
+    "answer": "Entropy of an isolated system cannot decrease.",
+    "note": "Entropy of an isolated system cannot decrease.",
+    "trap": "Local entropy may decrease with transfer.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Thermodynamics",
+    "title": "Carnot efficiency",
+    "answer": "Upper efficiency limit for heat engines between two reservoirs.",
+    "note": "Upper efficiency limit for heat engines between two reservoirs.",
+    "trap": "Use absolute temperatures.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Thermodynamics",
+    "title": "Isothermal versus adiabatic",
+    "answer": "Isothermal means constant temperature; adiabatic means no heat transfer.",
+    "note": "Isothermal means constant temperature; adiabatic means no heat transfer.",
+    "trap": "Neither implies the other generally.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Fluids",
+    "title": "Continuity",
+    "answer": "Mass flow is conserved in steady flow without accumulation.",
+    "note": "Mass flow is conserved in steady flow without accumulation.",
+    "trap": "Volume flow conserved for incompressible flow.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Fluids",
+    "title": "Bernoulli principle",
+    "answer": "Relates pressure, velocity and elevation along a streamline.",
+    "note": "Relates pressure, velocity and elevation along a streamline.",
+    "trap": "Basic form assumes steady incompressible inviscid flow without added work.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Economics",
+    "title": "Present worth",
+    "answer": "Discounts future cash flows to a common present date.",
+    "note": "Discounts future cash flows to a common present date.",
+    "trap": "Use consistent interest period.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Economics",
+    "title": "Sunk cost",
+    "answer": "Past unrecoverable expenditure.",
+    "note": "Past unrecoverable expenditure.",
+    "trap": "Exclude from incremental future decisions.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Economics",
+    "title": "Depreciation",
+    "answer": "Allocates asset cost over useful life.",
+    "note": "Allocates asset cost over useful life.",
+    "trap": "Not necessarily market value decline.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Economics",
+    "title": "Break-even",
+    "answer": "Total revenue equals total cost.",
+    "note": "Total revenue equals total cost.",
+    "trap": "Assumes stated cost and revenue model.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Materials",
+    "title": "Ductility",
+    "answer": "Ability to undergo plastic deformation in tension before fracture.",
+    "note": "Ability to undergo plastic deformation in tension before fracture.",
+    "trap": "Not the same as hardness.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Materials",
+    "title": "Fatigue",
+    "answer": "Damage from repeated cyclic loading.",
+    "note": "Damage from repeated cyclic loading.",
+    "trap": "Can occur below static yield strength.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Chemistry",
+    "title": "Oxidation and reduction",
+    "answer": "Oxidation loses electrons; reduction gains electrons.",
+    "note": "Oxidation loses electrons; reduction gains electrons.",
+    "trap": "Both occur together in redox reactions.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "ESAS",
+    "topic": "Electronics",
+    "title": "Diode bias",
+    "answer": "Forward bias generally permits conduction; reverse bias blocks until breakdown.",
+    "note": "Forward bias generally permits conduction; reverse bias blocks until breakdown.",
+    "trap": "Real diodes have leakage and nonzero forward drop.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Balanced Three-Phase Power (Line Values)",
+    "formula": "$$P_{3\\phi} = \\sqrt{3}\\, V_L I_L \\cos\\theta, \\quad Q_{3\\phi} = \\sqrt{3}\\, V_L I_L \\sin\\theta, \\quad S_{3\\phi} = \\sqrt{3}\\, V_L I_L$$",
+    "calc": "DEG mode: √(3) × V_L × I_L × cos(θ)",
+    "note": "Applies to both Wye and Delta balanced loads when V_L and I_L are line-to-line voltage and line current."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Two-Wattmeter Method (Power & Angle)",
+    "formula": "$$P_T = W_1 + W_2, \\quad \\tan\\theta = \\sqrt{3}\\left(\\frac{W_1 - W_2}{W_1 + W_2}\\right)$$",
+    "calc": "DEG mode: SHIFT tan( √(3) × (W1 - W2) ÷ (W1 + W2) )",
+    "note": "Signed sum is valid for three-wire loads; angle formula requires balanced sinusoidal load and specified wattmeter connections."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Power Factor Correction Capacitor kVAR",
+    "formula": "$$Q_c = P(\\tan\\theta_1 - \\tan\\theta_2), \\quad C = \\frac{Q_c}{2\\pi f V^2}$$",
+    "calc": "θ1 = cos⁻¹(pf1), θ2 = cos⁻¹(pf2) → P × (tan(θ1) - tan(θ2))",
+    "note": "For 3-phase delta bank, C_per_phase = Q_c,3φ / (3 × 2πf V_L²); for wye bank, divide by V_L² instead of 3V_L²."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Series RLC Resonance & Quality Factor",
+    "formula": "$$f_r = \\frac{1}{2\\pi\\sqrt{LC}}, \\quad Q_0 = \\frac{\\omega_r L}{R} = \\frac{1}{\\omega_r C R}, \\quad \\text{BW} = \\frac{f_r}{Q_0}$$",
+    "calc": "1 ÷ ( 2 × π × √(L × C) )",
+    "note": "Series RLC with constant series resistance. At resonance XL=XC, Z=R and PF=1."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Maximum Power Transfer Theorem (AC & DC)",
+    "formula": "$$Z_L=Z_{\\rm Th}^*,\\quad P_{\\max}=\\frac{|V_{\\rm Th,rms}|^2}{4R_{\\rm Th}}$$",
+    "calc": "If Z_Th = R + jX, set Z_L = R - jX; P_max = V_rms² ÷ (4 × R_Th)",
+    "note": "Peak sinusoidal voltage uses denominator 8R. DC uses denominator 4R. For resistive-only load RL=|ZTh|."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Transformer EMF Equation & Turns Ratio",
+    "formula": "$$E = 4.44\\, f\\, N\\, \\Phi_{\\max}, \\quad a = \\frac{N_1}{N_2} = \\frac{E_1}{E_2} = \\frac{I_2}{I_1}$$",
+    "calc": "4.44 × f × N × Φ_max (Φ_max in Webers)",
+    "note": "Φ_max = B_max × A_core. Referred impedance Z₁' = a² Z₂."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Transformer Voltage Regulation & Efficiency",
+    "formula": "$$\\%\\text{VR} = \\frac{I_2(R_{e2}\\cos\\theta \\pm X_{e2}\\sin\\theta)}{V_{2,\\text{FL}}} \\times 100\\%, \\quad \\eta = \\frac{x S\\cos\\theta}{x S\\cos\\theta + P_c + x^2 P_{\\text{cu,FL}}}$$",
+    "calc": "Use (+) for lagging pf, (-) for leading pf; max η at x = √(P_c / P_cu,FL)",
+    "note": "Maximum efficiency occurs when variable copper loss equals constant core loss (x² P_cu,FL = P_c)."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Per-Unit Impedance Base Conversion",
+    "formula": "$$Z_{\\text{pu,new}} = Z_{\\text{pu,old}} \\left(\\frac{\\text{kV}_{B,\\text{old}}}{\\text{kV}_{B,\\text{new}}}\\right)^2 \\left(\\frac{\\text{MVA}_{B,\\text{new}}}{\\text{MVA}_{B,\\text{old}}}\\right)$$",
+    "calc": "Z_old × (kV_old ÷ kV_new)² × (MVA_new ÷ MVA_old)",
+    "note": "Base impedance Z_B = (kV_B)² / MVA_B."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Symmetrical Three-Phase Fault Current",
+    "formula": "$$I_{f,\\text{pu}}=\\frac{V_{f,\\text{pu}}}{Z_{\\text{Th,pu}}},\\quad I_{f,\\text{A}}=I_{f,\\text{pu}}\\frac{1000\\,\\text{MVA}_B}{\\sqrt3\\,\\text{kV}_B}$$",
+    "calc": "I_base = (MVA_B × 1000) ÷ (√(3) × kV_B)",
+    "note": "For 1 pu prefault voltage, fault MVA magnitude = MVA base / |Z_Th,pu|."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Single Line-to-Ground (SLG) Fault Current",
+    "formula": "$$I_a = 3 I_{a1} = \\frac{3 V_f}{Z_1 + Z_2 + Z_0 + 3 Z_f}$$",
+    "calc": "Sequence networks Z1, Z2, Z0 are connected in series for an SLG fault.",
+    "note": "For a bolted SLG fault, fault impedance Z_f = 0."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Synchronous Speed & Induction Motor Slip",
+    "formula": "$$N_s = \\frac{120 f}{P}, \\quad s = \\frac{N_s - N_r}{N_s}, \\quad f_r = s f$$",
+    "calc": "(120 × f) ÷ P; slip s = (Ns - Nr) ÷ Ns",
+    "note": "Rotor frequency f_r equals slip times stator frequency f."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Induction Motor Power Flow & Torque",
+    "formula": "$$P_{\\text{cu,rotor}} = s P_{\\text{ag}}, \\quad P_{\\text{dev}} = (1 - s) P_{\\text{ag}}, \\quad T_{\\text{dev}} = \\frac{P_{\\text{ag}}}{\\omega_s}$$",
+    "calc": "ω_s = 2π N_s ÷ 60; T_shaft = P_out ÷ ω_r",
+    "note": "Ratio P_ag : P_cu,rotor : P_dev = 1 : s : (1 - s)."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "DC Generator EMF & Motor Back-EMF",
+    "formula": "$$E_g = \\frac{P \\Phi Z N}{60 A}, \\quad V_t = E_g - I_a R_a\\text{ (Gen)}, \\quad V_t = E_b + I_a R_a\\text{ (Motor)}$$",
+    "calc": "Lap winding: A = P parallel paths; Wave winding: A = 2 parallel paths.",
+    "note": "Developed electromagnetic torque T_d = (P Φ Z I_a) / (2π A) = (E_b I_a) / ω_m."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Synchronous Generator Real & Reactive Power",
+    "formula": "$$P = \\frac{|E_f||V_t|}{X_s}\\sin\\delta, \\quad Q = \\frac{|E_f||V_t|\\cos\\delta - |V_t|^2}{X_s}$$",
+    "calc": "DEG mode: (E_f × V_t ÷ X_s) × sin(δ) (per-phase or 3φ with line values)",
+    "note": "Per-phase RMS values, negligible resistance, cylindrical rotor. Multiply by three for balanced three-phase total. Maximum real power at delta=90 degrees."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Transmission Line ABCD Parameters",
+    "formula": "$$V_S = A V_R + B I_R, \\quad I_S = C V_R + D I_R, \\quad A D - B C = 1$$",
+    "calc": "Short line: A = D = 1, B = Z, C = 0; Nominal-π: A = D = 1 + YZ/2, B = Z",
+    "note": "Percent voltage regulation = [(|V_S|/|A| - |V_R,FL|) / |V_R,FL|] × 100%."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Geometric Mean Radius (GMR) & GMD",
+    "formula": "$$D_s = 0.7788\\, r\\text{ (solid round)}, \\quad D_m = \\sqrt[3]{D_{ab} D_{bc} D_{ca}}$$",
+    "calc": "0.7788 × radius for solid cylindrical conductor",
+    "note": "Inductance L = 2 × 10⁻⁷ ln(D_m / D_s) H/m per phase."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Transmission Line Capacitance to Neutral",
+    "formula": "$$C_n=\\frac{2\\pi\\varepsilon_0}{\\ln(D_m/r)}\\;\\mathrm{F/m}$$\n$$C_n=\\frac{0.0556}{\\ln(D_m/r)}\\;\\mu\\mathrm{F/km}$$",
+    "calc": "Use actual outer radius r (not GMR D_s) in the denominator for capacitance!",
+    "note": "Air, transposed balanced line, neglect earth effects. Use total capacitance in farads for charging current."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Surge Impedance & SIL (Surge Impedance Loading)",
+    "formula": "$$Z_c = \\sqrt{\\frac{L}{C}}, \\quad \\text{SIL} = \\frac{V_{L,\\text{kV}}^2}{Z_c}\\text{ (MW)}$$",
+    "calc": "√(L ÷ C); SIL = kV_LL² ÷ Z_c",
+    "note": "At SIL, reactive power generated by line capacitance equals reactive power absorbed by line inductance."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Delta-Wye & Wye-Delta Impedance Transform",
+    "formula": "$$Z_1 = \\frac{Z_b Z_c}{Z_a + Z_b + Z_c}, \\quad Z_a = \\frac{Z_1 Z_2 + Z_2 Z_3 + Z_3 Z_1}{Z_1}$$",
+    "calc": "Balanced equal loads: Z_Y = Z_Δ ÷ 3; Z_Δ = 3 × Z_Y",
+    "note": "Z₁ is opposite Z_a in the standard triangle/wye diagram."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Symmetrical Components Operator \"a\"",
+    "formula": "$$a = 1\\angle 120^\\circ = -0.5 + j0.866, \\quad a^2 = 1\\angle 240^\\circ, \\quad 1 + a + a^2 = 0$$",
+    "calc": "MENU → 2 (Complex): Store 1∠120 into variable A for fast sequence matrix math.",
+    "note": "Zero-sequence current I_a0 = (1/3)(I_a + I_b + I_c)."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Illumination: Inverse Square & Cosine Law",
+    "formula": "$$E = \\frac{I}{d^2}\\cos\\theta = \\frac{I h}{(h^2 + r^2)^{3/2}}$$",
+    "calc": "Luminous intensity I (cd) × height h ÷ (h² + r²)^1.5",
+    "note": "1 lux = 1 lumen/m²; 1 foot-candle = 10.764 lux."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Lumen Method (Indoor Lighting Design)",
+    "formula": "$$N = \\frac{E \\times A}{\\Phi_{\\text{lamp}} \\times n \\times \\text{CU} \\times \\text{LLF}}$$",
+    "calc": "(Lux × Area) ÷ (Lumens_per_lamp × Lamps_per_luminaire × CU × LLF)",
+    "note": "LLF (Light Loss Factor) = Maintenance Factor (MF)."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "RC & RL First-Order Transient Response",
+    "formula": "$$x(t) = x(\\infty) + [x(0^+) - x(\\infty)] e^{-t/\\tau}, \\quad \\tau_{RC} = RC, \\quad \\tau_{RL} = \\frac{L}{R}$$",
+    "calc": "Capacitor voltage v_C(0⁺) = v_C(0⁻); Inductor current i_L(0⁺) = i_L(0⁻).",
+    "note": "Steady state is reached in approximately 5 time constants (5τ)."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Energy Stored in Inductor & Capacitor",
+    "formula": "$$W_L = \\frac{1}{2} L I^2, \\quad W_C = \\frac{1}{2} C V^2$$",
+    "calc": "0.5 × L × I² (Joules); 0.5 × C × V² (Joules)",
+    "note": "In AC circuits, peak stored energy uses peak values I_m and V_m."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Magnetic Circuit Ohm's Law & Reluctance",
+    "formula": "$$\\mathcal{F} = N I = \\Phi \\mathcal{R}, \\quad \\mathcal{R} = \\frac{l}{\\mu_0 \\mu_r A}$$",
+    "calc": "μ₀ = 4π × 10⁻⁷ H/m; Reluctance ℛ = length ÷ (μ₀ × μ_r × Area)",
+    "note": "Flux density B = Φ / A (Tesla); Field intensity H = N I / l (A-turns/m)."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Economic Dispatch (Equal Incremental Cost)",
+    "formula": "$$\\frac{dC_1}{dP_1} = \\frac{dC_2}{dP_2} = \\lambda, \\quad P_1 + P_2 = P_D$$",
+    "calc": "Set incremental fuel cost derivatives equal and solve with P1 + P2 = P_demand.",
+    "note": "Ignores transmission losses unless penalty factors L_i are specified."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Load Factor, Demand Factor & Diversity Factor",
+    "formula": "$$\\text{LF} = \\frac{\\text{Average Load}}{\\text{Peak Demand}}, \\quad \\text{DF} = \\frac{\\text{Max Demand}}{\\text{Connected Load}}, \\quad \\text{DivF} = \\frac{\\sum \\text{Indiv. Max Demands}}{\\text{Coincident Max Demand}}$$",
+    "calc": "Average Load = Total kWh ÷ Total Hours in period.",
+    "note": "Diversity factor is always ≥ 1; Demand factor and Load factor are typically ≤ 1."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Skin Effect & DC-to-AC Resistance Ratio",
+    "formula": "$$\\delta=\\sqrt{\\frac{2}{\\omega\\mu\\sigma}}$$",
+    "calc": "Skin depth δ decreases as frequency f or conductivity σ increases.",
+    "note": "AC resistance depends on conductor geometry, material, frequency and proximity effect; no universal 60 Hz multiplier."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Autotransformer Rating Advantage",
+    "formula": "$$\\frac{S_{\\text{auto}}}{S_{2\\text{-wdg}}} = \\frac{V_H}{V_H - V_L} = \\frac{1}{1 - (V_L / V_H)}$$",
+    "calc": "Conductively transferred power = S_auto × (V_L / V_H).",
+    "note": "Closer voltage ratio V_H / V_L gives higher kVA rating advantage and higher efficiency."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "title": "Line-to-Line Fault Current (Symmetrical)",
+    "formula": "$$I_{bf} = -I_{cf} = \\frac{-j\\sqrt{3}\\, V_f}{Z_1 + Z_2 + Z_f}$$",
+    "calc": "Zero-sequence current I_a0 = 0 for an ungrounded line-to-line fault.",
+    "note": "For a bolted L-L fault with Z₁ = Z₂, |I_f,LL| = (√3 / 2) × |I_f,3φ| = 0.866 I_3φ."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "PEC Voltage Drop (Single-Phase & Three-Phase)",
+    "formula": "$$\\text{VD}_{1\\phi} = \\frac{2 K I L}{\\text{CM}}, \\quad \\text{VD}_{3\\phi} = \\frac{\\sqrt{3} K I L}{\\text{CM}}$$",
+    "calc": "Copper K ≈ 12.9 Ω·CM/ft; Aluminum K ≈ 21.2 Ω·CM/ft (L = one-way length in ft)",
+    "note": "PEC recommends max 3% VD on branch circuits and 5% max combined feeder + branch circuit."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "PEC Motor Branch Circuit Conductor & OCPD",
+    "formula": "$$I_{\\text{cond}} \\ge 1.25\\, I_{\\text{FLC}}, \\quad I_{\\text{breaker (inv-time)}} \\le 2.50\\, I_{\\text{FLC}}$$",
+    "calc": "Always use PEC Table FLC values, NOT motor nameplate current, to size conductors & breakers.",
+    "note": "Dual-element time-delay fuse max = 175% FLC; Instantaneous-trip breaker max = 800% FLC."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "PEC Continuous vs. Non-Continuous Load Sizing",
+    "formula": "$$I_{\\text{OCPD/cond}} \\ge 1.25\\, I_{\\text{continuous}} + 1.00\\, I_{\\text{non-continuous}}$$",
+    "calc": "1.25 × Continuous Load + Non-continuous Load",
+    "note": "Continuous load is a load where maximum current is expected to continue for 3 hours or more."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Compound Interest & Future/Present Worth",
+    "formula": "$$F = P(1 + i)^n, \\quad P = F(1 + i)^{-n}, \\quad i_{\\text{eff}} = \\left(1 + \\frac{r}{m}\\right)^m - 1$$",
+    "calc": "P × (1 + i)^n; Effective annual rate = (1 + r ÷ m)^m - 1",
+    "note": "For continuous compounding, F = P e^(rn) and i_eff = e^r - 1."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Uniform Series (Annuity) Present & Future Worth",
+    "formula": "$$P = A\\left[\\frac{(1 + i)^n - 1}{i(1 + i)^n}\\right], \\quad F = A\\left[\\frac{(1 + i)^n - 1}{i}\\right]$$",
+    "calc": "Capital Recovery Factor (A/P) = [i(1+i)^n] / [(1+i)^n - 1]",
+    "note": "Perpetuity (infinite n): P = A / i."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Straight-Line & Declining Balance Depreciation",
+    "formula": "$$d_{\\text{SL}} = \\frac{FC - SV}{n}, \\quad BV_k = FC(1 - r)^k, \\quad r_{\\text{DDB}} = \\frac{2}{n}$$",
+    "calc": "Straight-Line annual depreciation = (First Cost - Salvage Value) ÷ Life n",
+    "note": "Under Declining Balance, book value never reaches zero unless switched to straight-line."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Break-Even Point (Engineering Economy)",
+    "formula": "$$Q_{\\text{BE}} = \\frac{\\text{Fixed Cost}}{\\text{Selling Price/unit} - \\text{Variable Cost/unit}}$$",
+    "calc": "FC ÷ (p - v)",
+    "note": "At Q_BE, Total Revenue equals Total Cost (zero net profit)."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Ideal Gas Law & First Law of Thermodynamics",
+    "formula": "$$P V = m R T = n \\bar{R} T, \\quad Q - W = \\Delta U$$",
+    "calc": "Always convert T to Kelvin (K = °C + 273.15) and P to absolute kPa!",
+    "note": "For air: R = 0.287 kJ/(kg·K), c_p = 1.005 kJ/(kg·K), c_v = 0.718 kJ/(kg·K), k = 1.4."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Polytropic, Isothermal & Adiabatic Processes",
+    "formula": "$$P_1 V_1^n = P_2 V_2^n, \\quad W_{\\text{isothermal}} = P_1 V_1 \\ln\\left(\\frac{V_2}{V_1}\\right), \\quad W_{\\text{poly}} = \\frac{P_2 V_2 - P_1 V_1}{1 - n}$$",
+    "calc": "Isothermal: n = 1; Isobaric: n = 0; Isochoric: n = ∞; Isentropic: n = k = c_p/c_v",
+    "note": "Isentropic temperature-pressure relation: T₂/T₁ = (P₂/P₁)^((k-1)/k)."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Carnot Heat Engine & Refrigerator COP",
+    "formula": "$$\\eta_{\\text{Carnot}} = 1 - \\frac{T_L}{T_H}, \\quad \\text{COP}_R = \\frac{T_L}{T_H - T_L}, \\quad \\text{COP}_{HP} = \\frac{T_H}{T_H - T_L}$$",
+    "calc": "Temperatures T_L and T_H MUST be in Kelvin or Rankine!",
+    "note": "COP_HP = COP_R + 1."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Fluid Mechanics: Continuity & Bernoulli Equation",
+    "formula": "$$Q = A_1 v_1 = A_2 v_2, \\quad \\frac{P_1}{\\gamma} + \\frac{v_1^2}{2g} + z_1 = \\frac{P_2}{\\gamma} + \\frac{v_2^2}{2g} + z_2 + h_L$$",
+    "calc": "g = 9.81 m/s²; Specific weight of water γ = 9.81 kN/m³ (62.4 lb/ft³)",
+    "note": "Hydrostatic pressure P = ρ g h = γ h."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Darcy-Weisbach Pipe Head Loss & Reynolds Number",
+    "formula": "$$h_f = f \\frac{L}{D} \\frac{v^2}{2g}, \\quad Re = \\frac{\\rho v D}{\\mu} = \\frac{v D}{\\nu}$$",
+    "calc": "Laminar flow (Re < 2100): friction factor f = 64 / Re.",
+    "note": "Turbulent flow occurs when Re > 4000."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
+    "formula": "$$\\sigma = \\frac{P}{A}, \\quad \\varepsilon = \\frac{\\delta}{L}, \\quad \\delta = \\frac{P L}{A E}$$",
+    "calc": "Elongation δ = (Force × Length) ÷ (Area × Modulus E)",
+    "note": "Factor of Safety FS = Ultimate (or Yield) Strength / Allowable Stress."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Torsion in Circular Shafts & Beam Bending Stress",
+    "formula": "$$\\tau_{\\max} = \\frac{T r}{J}, \\quad \\theta = \\frac{T L}{J G}, \\quad \\sigma_b = \\frac{M c}{I}$$",
+    "calc": "Solid shaft polar moment J = π d⁴ / 32; Rectangular beam I = b h³ / 12.",
+    "note": "Power transmitted by rotating shaft: P = T ω = 2π N T / 60."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Projectile Motion (Range & Max Height)",
+    "formula": "$$H_{\\max} = \\frac{v_0^2 \\sin^2\\theta}{2g}, \\quad R = \\frac{v_0^2 \\sin(2\\theta)}{g}, \\quad t_{\\text{flight}} = \\frac{2 v_0 \\sin\\theta}{g}$$",
+    "calc": "DEG mode: Max horizontal range occurs at launch angle θ = 45°.",
+    "note": "Range and flight-time formulas assume equal launch and landing heights, constant gravity and negligible drag."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Work, Kinetic Energy & Impulse-Momentum",
+    "formula": "$$KE = \\frac{1}{2} m v^2, \\quad PE = m g h, \\quad F\\,\\Delta t = m(v_2 - v_1)$$",
+    "calc": "Coefficient of restitution e = (v_B2 - v_A2) / (v_A1 - v_B1) (0 ≤ e ≤ 1).",
+    "note": "Elastic collision: e = 1; Perfectly inelastic collision: e = 0."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Chemistry: Molarity, Molality & Dilution",
+    "formula": "$$M=\\frac{n_{\\rm solute}}{V_{\\rm solution,L}},\\quad m=\\frac{n_{\\rm solute}}{m_{\\rm solvent,kg}},\\quad M_1V_1=M_2V_2$$\n$$\\mathrm{pH}=-\\log_{10}a_{\\rm H^+}$$",
+    "calc": "pH + pOH = 14 at 25°C; Moles = mass (g) ÷ Molar Mass (g/mol).",
+    "note": "Dilution assumes solute conserved; dilute solutions approximate hydrogen ion activity by concentration. Gas molar volume at 0°C and 1 atm is approximately 22.4 L."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "BJT Transistor Bias & Current Gain",
+    "formula": "$$I_E = I_B + I_C, \\quad I_C = \\beta I_B = \\alpha I_E, \\quad \\beta = \\frac{\\alpha}{1 - \\alpha}$$",
+    "calc": "Active silicon BJT base-emitter drop V_BE ≈ 0.7 V.",
+    "note": "In saturation, V_CE(sat) ≈ 0.2 V and I_C < β I_B."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Operational Amplifier Gain (Inverting & Non-Inverting)",
+    "formula": "$$A_{v,\\text{inv}} = -\\frac{R_f}{R_{\\text{in}}}, \\quad A_{v,\\text{non-inv}} = 1 + \\frac{R_f}{R_1}$$",
+    "calc": "Ideal op-amp virtual short: V₊ = V₋ and zero input current into terminals.",
+    "note": "Voltage follower (unity-gain buffer) has R_f = 0, R₁ = ∞ → A_v = 1."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "ESAS",
+    "title": "Shannon-Hartley Channel Capacity & Decibels",
+    "formula": "$$C = B \\log_2\\left(1 + \\frac{S}{N}\\right), \\quad \\text{dB}_P = 10\\log_{10}\\left(\\frac{P_2}{P_1}\\right), \\quad \\text{dB}_V = 20\\log_{10}\\left(\\frac{V_2}{V_1}\\right)$$",
+    "calc": "log₂(x) = ln(x) ÷ ln(2) on scientific calculators.",
+    "note": "Voltage ratio dB expression represents power ratio only for equal resistive impedances. +3.0103 dB doubles power."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "Complex Number Polar & Rectangular Conversion",
+    "formula": "$$z=x+jy=r\\angle\\theta,\\quad r=\\sqrt{x^2+y^2},\\quad\\theta=\\operatorname{atan2}(y,x)$$",
+    "calc": "Casio: SHIFT + Pol(x, y) → r, θ; SHIFT - Rec(r, θ) → x, y",
+    "note": "Use correct quadrant; angle undefined at origin."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "De Moivre's Theorem & Euler's Formula",
+    "formula": "$$(r\\angle\\theta)^n = r^n\\angle(n\\theta), \\quad e^{j\\theta} = \\cos\\theta + j\\sin\\theta$$",
+    "calc": "For n-th roots, add 360°k (k = 0, 1, ..., n-1) to θ before dividing by n.",
+    "note": "ln(r∠θ) = ln(r) + jθ (with θ in radians)."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "Quadratic Formula & Discriminant",
+    "formula": "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\quad x_1 + x_2 = -\\frac{b}{a}, \\quad x_1 x_2 = \\frac{c}{a}$$",
+    "calc": "Casio: MODE → 5 (EQN) → 3 (ax² + bx + c = 0)",
+    "note": "Δ = b² - 4ac: > 0 real unequal, = 0 real equal, < 0 complex conjugates."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "Arithmetic & Geometric Progressions (AP & GP)",
+    "formula": "$$a_n = a_1 + (n-1)d, \\quad S_n = \\frac{n}{2}(a_1 + a_n); \\quad g_n = g_1 r^{n-1}, \\quad S_\\infty = \\frac{g_1}{1 - r}$$",
+    "calc": "Infinite GP sum converges only when |r| < 1.",
+    "note": "Infinite GP sum requires |r|<1. Harmonic progression terms are reciprocals of an arithmetic progression."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "Law of Sines, Law of Cosines & Triangle Area",
+    "formula": "$$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}, \\quad c^2 = a^2 + b^2 - 2ab\\cos C, \\quad K = \\frac{1}{2}ab\\sin C$$",
+    "calc": "Heron's Formula: K = √[s(s-a)(s-b)(s-c)] where s = (a+b+c)/2.",
+    "note": "Inradius r = K / s; Circumradius R = (abc) / (4K)."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "Trigonometric Double-Angle & Half-Angle Identities",
+    "formula": "$$\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta, \\quad \\cos(2\\theta) = \\cos^2\\theta - \\sin^2\\theta = 1 - 2\\sin^2\\theta$$",
+    "calc": "Power-reducing: sin²θ = (1 - cos 2θ)/2; cos²θ = (1 + cos 2θ)/2.",
+    "note": "Essential for integrating even powers of sine and cosine."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "Conic Sections: Circle, Parabola, Ellipse & Hyperbola",
+    "formula": "$$\\frac{(x-h)^2}{a^2} + \\frac{(y-k)^2}{b^2} = 1\\text{ (Ellipse)}, \\quad c^2 = a^2 - b^2\\text{ (Ellipse)}, \\quad c^2 = a^2 + b^2\\text{ (Hyperbola)}$$",
+    "calc": "Eccentricity e = c / a: Circle e = 0, Ellipse 0 < e < 1, Parabola e = 1, Hyperbola e > 1.",
+    "note": "Latus rectum of ellipse/hyperbola = 2b² / a; parabola = 4a."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "Distance Between Two Points & Point-to-Line",
+    "formula": "$$d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}, \\quad d_{\\text{line}} = \\frac{|A x_0 + B y_0 + C|}{\\sqrt{A^2 + B^2}}$$",
+    "calc": "Midpoint M = ((x₁ + x₂)/2, (y₁ + y₂)/2).",
+    "note": "Perpendicular lines have slopes m₁ m₂ = -1."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "Derivatives of Common Functions & Chain Rule",
+    "formula": "$$\\frac{d}{dx}(u^n) = n u^{n-1} u', \\quad \\frac{d}{dx}(\\ln u) = \\frac{u'}{u}, \\quad \\frac{d}{dx}(e^u) = e^u u'$$",
+    "calc": "Use calculator d/dx(f(x), x₀) in RAD mode to verify derivative values numerically!",
+    "note": "d/dx(arctan u) = u' / (1 + u²)."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "L'Hôpital's Rule for Indeterminate Limits",
+    "formula": "$$\\lim_{x\\to a} \\frac{f(x)}{g(x)} = \\lim_{x\\to a} \\frac{f'(x)}{g'(x)} \\quad \\left(\\text{for } \\frac{0}{0}\\text{ or }\\frac{\\infty}{\\infty}\\right)$$",
+    "calc": "Plug x = a + 0.0001 into calculator to double-check any limit on board exams.",
+    "note": "Important limit: lim(x→0) (sin x)/x = 1; lim(x→∞) (1 + 1/x)^x = e."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "Standard Integration Formulas & Integration by Parts",
+    "formula": "$$\\int u\\,dv = u v - \\int v\\,du, \\quad \\int \\frac{dx}{a^2 + x^2} = \\frac{1}{a}\\arctan\\left(\\frac{x}{a}\\right) + C$$",
+    "calc": "LIATE priority for choosing u: Logarithmic, Inverse trig, Algebraic, Trig, Exponential.",
+    "note": "Use calculator ∫dx key to verify definite integrals directly."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "First-Order Linear Differential Equation",
+    "formula": "$$\\frac{dy}{dx} + P(x)y = Q(x), \\quad \\mu(x) = e^{\\int P(x)\\,dx}, \\quad y\\,\\mu(x) = \\int Q(x)\\,\\mu(x)\\,dx$$",
+    "calc": "Find integrating factor μ(x) = e^(∫P(x)dx) first.",
+    "note": "Separable ODEs can be integrated directly after grouping y terms with dy and x terms with dx."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "Second-Order Homogeneous Linear ODE (Constant Coeff.)",
+    "formula": "$$a y'' + b y' + c y = 0 \\implies a r^2 + b r + c = 0$$",
+    "calc": "Distinct real roots: y = C₁e^(r₁x) + C₂e^(r₂x); Complex r = α ± jβ: y = e^(αx)(C₁cos βx + C₂sin βx).",
+    "note": "Repeated root r₁ = r₂ = r: y = (C₁ + C₂x)e^(rx)."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "Laplace Transform Table (Board Exam Essentials)",
+    "formula": "$$\\mathcal{L}\\{1\\} = \\frac{1}{s}, \\quad \\mathcal{L}\\{t^n\\} = \\frac{n!}{s^{n+1}}, \\quad \\mathcal{L}\\{e^{-at}\\} = \\frac{1}{s+a}, \\quad \\mathcal{L}\\{\\sin\\omega t\\} = \\frac{\\omega}{s^2+\\omega^2}$$",
+    "calc": "Cosine: ℒ{cos ωt} = s / (s² + ω²); Frequency shift: ℒ{e^(-at)f(t)} = F(s + a).",
+    "note": "Final value theorem only when all poles of sF(s) lie in the open left half-plane (after cancellation); initial value requires finite initial value and no impulse."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "Vector Dot Product & Cross Product",
+    "formula": "$$\\mathbf{A}\\cdot\\mathbf{B} = |A||B|\\cos\\theta = A_x B_x + A_y B_y + A_z B_z, \\quad |\\mathbf{A}\\times\\mathbf{B}| = |A||B|\\sin\\theta$$",
+    "calc": "Casio: MODE → 8 (VECTOR) → enter VctA and VctB.",
+    "note": "Orthogonal vectors have A · B = 0; Parallel vectors have A × B = 0."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "Matrices: 2×2 Determinant, Inverse & Cramer's Rule",
+    "formula": "$$\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc, \\quad A^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$$",
+    "calc": "Casio: MODE → 6 (MATRIX) → MatA → SHIFT 4 (MATRIX) 7 (det).",
+    "note": "A square matrix is singular (non-invertible) if and only if det(A) = 0."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "Permutations, Combinations & Binomial Probability",
+    "formula": "$$n P r = \\frac{n!}{(n-r)!}, \\quad n C r = \\frac{n!}{r!(n-r)!}, \\quad P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}$$",
+    "calc": "Casio: n × (SHIFT × for nPr) r; n ÷ (SHIFT ÷ for nCr) r.",
+    "note": "Use Permutation when order matters; Combination when order does NOT matter."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "MATH",
+    "title": "Normal Distribution Z-Score & Sample Variance",
+    "formula": "$$Z = \\frac{X - \\mu}{\\sigma}, \\quad s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n - 1}$$",
+    "calc": "Casio: MODE → 3 (STAT) → 1 (1-VAR) → SHIFT 1 (STAT) 4 (Var) → σx or sx.",
+    "note": "Empirical Rule: ~68% within ±1σ, ~95% within ±2σ, ~99.7% within ±3σ."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Illumination",
+    "title": "Luminous flux and solid angle",
+    "formula": "$$\\Phi=I\\Omega,\\quad MSCP=\\frac{\\Phi_{4\\pi}}{4\\pi},\\quad MHSCP=\\frac{\\Phi_{2\\pi}}{2\\pi}$$",
+    "note": "Constant intensity over the stated solid angle; flux in lm, intensity in cd, angle in sr. Hemisphere formula uses hemisphere flux.",
+    "calc": "628 ÷ (4 × π) = 49.97 cd"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Illumination",
+    "title": "Luminous efficacy",
+    "formula": "$$K=\\frac{\\Phi}{P}$$",
+    "note": "Flux in lumens, electrical input in watts; result lm/W.",
+    "calc": "87.5 × 4 × π ÷ 150 = 7.33 lm/W"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Illumination",
+    "title": "Illuminance and unit conversion",
+    "formula": "$$E=\\frac{\\Phi_{\\rm received}}{A},\\quad 1\\,\\mathrm{fc}=10.7639\\,\\mathrm{lx}$$",
+    "note": "Average illuminance; 1 phot = 10000 lx. Use square feet with foot-candles and square metres with lux.",
+    "calc": "1662 ÷ 10.7639 = 154.41 fc"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Illumination",
+    "title": "Vertical surface illuminance",
+    "formula": "$$E_v=\\frac{Is}{d^3},\\quad d=\\sqrt{h^2+s^2}$$",
+    "note": "Point source; vertical surface faces horizontal displacement s. I in cd, distances in m, E in lx.",
+    "calc": "100 × 3 ÷ (√(2²+3²))³ = 6.40 lx"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Illumination",
+    "title": "Lamp displacement for changed illumination",
+    "formula": "$$d_2=\\frac{d_1}{\\sqrt{k}},\\quad \\Delta d=d_1-d_2$$",
+    "note": "Same source and normal incidence; k=E2/E1. Distinguish distance moved from remaining distance.",
+    "calc": "70 − 70 ÷ √2 = 20.50 cm"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Illumination",
+    "title": "Equal illuminance between two sources",
+    "formula": "$$x=\\frac{D\\sqrt{I_1}}{\\sqrt{I_1}+\\sqrt{I_2}}$$",
+    "note": "Normal incidence on opposite faces between point sources; x measured from source 1.",
+    "calc": "10 × √20 ÷ (√20 + √40) = 4.142 m"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Illumination",
+    "title": "Floodlighting lumen estimate",
+    "formula": "$$N=\\frac{EA W_f}{KPn_l\\,CU\\,MF}$$",
+    "note": "E target illuminance, A area, K lm/W, P W/lamp, n_l lamps/luminaire, W_f stated waste factor. Round upward for minimum count.",
+    "calc": "75 × 42 × 16 × 1.2 ÷ (20 × 1000 × 0.4 × 0.77) = 9.818 → 10"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Illumination",
+    "title": "Cavity ratio and mounting height",
+    "formula": "$$h_{rc}=H-h_{cc}-h_{fc},\\quad CR=\\frac{5h_c(L+W)}{LW}$$",
+    "note": "Use relevant cavity height for CCR, RCR or FCR; all lengths in same unit.",
+    "calc": "5 × 0.75 × (8+6) ÷ (8×6) = 1.09375"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Illumination",
+    "title": "Spacing and maintenance factors",
+    "formula": "$$SHR=\\frac{S}{H_m},\\quad MF=LLD\\cdot LDD\\cdot RSDD\\cdot LBO$$",
+    "note": "Mounting height above work plane; product of applicable light-loss factors. CU is received work-plane flux divided by reference emitted flux.",
+    "calc": "0.9 × 0.95 × 0.95 × 1 = 0.81225"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Electrical wiring design",
+    "title": "Grouped demand and current",
+    "formula": "$$MD=\\sum n_iP_iDF_i,\\quad I=\\frac{MD}{V\\,PF}$$",
+    "note": "Single phase, MD in W; for VA divide by V only. Use group factors supplied or verified for applicable code.",
+    "calc": "(2×3000×0.75+2×4000×0.65) ÷ 230 = 42.17 A at unity PF"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Electrical wiring design",
+    "title": "Corrected conductor ampacity",
+    "formula": "$$I_z=I_{\\rm base}DF\\,CF,\\quad I_{\\rm base}=\\frac{I_{\\rm required}}{DF\\,CF}$$",
+    "note": "DF conductor grouping factor; CF ambient correction. Use applicable insulation/material and termination limits. Not breaker rating.",
+    "calc": "30 × 0.80 × 0.82 = 19.68 A"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Bundled conductor equivalent GMR",
+    "formula": "$$D_{s2}=\\sqrt{D_s d},\\quad D_{s3}=\\sqrt[3]{D_s d^2},\\quad D_{s4}=\\sqrt[4]{\\sqrt2 D_s d^3}$$",
+    "note": "Symmetric two, equilateral three and square four bundles; use physical radius instead of GMR for capacitance.",
+    "calc": "√(0.01 × 0.4) = 0.06325 m"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Line inductance and reactance",
+    "formula": "$$L=2\\times10^{-7}\\ln(D_m/D_s),\\quad X=2\\pi f L\\ell$$",
+    "note": "H/m per phase of transposed balanced line; length in m for X in ohms. Solid nonmagnetic GMR=0.7788r.",
+    "calc": "2E−7 × ln(4/0.01) = 1.1983 µH/m"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Travelling wave reflection",
+    "formula": "$$\\Gamma=\\frac{Z_L-Z_c}{Z_L+Z_c},\\quad V_r=\\Gamma V_i,\\quad I_r=-\\Gamma I_i$$",
+    "note": "Current sign uses incident direction reference. Open voltage doubles; short current doubles; matched no reflection.",
+    "calc": "(100−400) ÷ (100+400) = −0.6"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Underground cable insulation and capacitance",
+    "formula": "$$R=\\frac{\\rho}{2\\pi\\ell}\\ln\\frac{b}{a},\\quad C'=\\frac{2\\pi\\epsilon}{\\ln(b/a)},\\quad C_n=C_s+3C_c$$",
+    "note": "Coaxial homogeneous insulation, radii a,b in m, R in ohms, C' F/m. Last formula for symmetric three-core belted cable.",
+    "calc": "2 × π × 8.854E−12 × 3 ÷ ln(2) = 2.408E−10 F/m"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Level-support sag and tension",
+    "formula": "$$y=\\frac{w\\ell^2}{8H},\\quad T=\\sqrt{H^2+(w\\ell/2)^2}$$",
+    "note": "Parabolic approximation, w N/m horizontal length, H horizontal tension N; sag in m.",
+    "calc": "10 × 100² ÷ (8 × 10000) = 1.25 m"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Exact catenary sag and length",
+    "formula": "$$y=\\frac{H}{w}\\left[\\cosh\\frac{w\\ell}{2H}-1\\right],\\quad L_c=\\frac{2H}{w}\\sinh\\frac{w\\ell}{2H}$$",
+    "note": "Level supports; uniform weight w per actual cable length. Use hyperbolic functions.",
+    "calc": "10000 ÷ 10 × (cosh(10×100÷20000)−1) = 1.2503 m"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Transmission voltage regulation and efficiency",
+    "formula": "$$\\%VR=\\frac{|V_{NL}|-|V_{FL}|}{|V_{FL}|}100,\\quad \\eta=\\frac{P_R}{P_S}$$",
+    "note": "Hold sending voltage fixed; for ABCD model VNL=VS/A. Use consistent voltage basis and real powers.",
+    "calc": "(110−100) ÷ 100 × 100 = 10%"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Power plant engineering",
+    "title": "Capacity, utilization and plant use factors",
+    "formula": "$$CF=\\frac{E}{KT},\\quad UF=\\frac{MD}{K},\\quad PUF=\\frac{E}{Kt},\\quad OF=\\frac{t}{T}$$",
+    "note": "K rated capacity, T total hours, t operating hours, E energy. CF=PUF×OF.",
+    "calc": "1200 ÷ (100 × 24) = 0.5"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Power plant engineering",
+    "title": "Hydroelectric power",
+    "formula": "$$P=\\rho gQH_{\\rm net}\\eta$$",
+    "note": "Water density kg/m³, flow m³/s, net head m, output W.",
+    "calc": "1000 × 9.81 × 2 × 10 × 0.8 = 156960 W"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Power plant engineering",
+    "title": "Thermal efficiency and heat rate",
+    "formula": "$$\\eta=\\frac{W_{\\rm net}}{Q_{\\rm in}},\\quad HR=\\frac{3600}{\\eta}\\;\\mathrm{kJ/kWh}$$",
+    "note": "Use same energy boundary; fuel-to-electric heat rate requires overall efficiency.",
+    "calc": "3600 ÷ 0.4 = 9000 kJ/kWh"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Power plant engineering",
+    "title": "Two-part and three-part tariffs",
+    "formula": "$$C=C_0+c_d MD+c_e E$$",
+    "note": "Use specified billing demand basis (kW or kVA), energy kWh and actual tariff rates.",
+    "calc": "100 + 50×20 + 8×300 = 3500"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Conductor resistance and temperature",
+    "formula": "$$R=\\rho\\ell/A,\\quad R_2=R_1[1+\\alpha_1(t_2-t_1)]$$",
+    "note": "Uniform conductor, SI units; coefficient referenced to initial temperature.",
+    "calc": "10 × (1+0.004×30) = 11.2 Ω"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Series and parallel resistance",
+    "formula": "$$R_s=\\sum R_i,\\quad R_p=\\left(\\sum 1/R_i\\right)^{-1}$$",
+    "note": "Series common current; parallel common voltage.",
+    "calc": "1 ÷ (1÷6+1÷3) = 2 Ω"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Joule heating and electrolysis",
+    "formula": "$$W=I^2Rt=VIt,\\quad m=\\frac{MIt}{nF}$$",
+    "note": "W energy J; electrolysis F≈96485 C/mol, M molar mass, n charge number. Include current efficiency if given.",
+    "calc": "2² × 5 × 60 = 1200 J"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Electrostatics",
+    "title": "Coulomb force and electric potential",
+    "formula": "$$F=\\frac{|q_1q_2|}{4\\pi\\epsilon r^2},\\quad V=\\frac{q}{4\\pi\\epsilon r}$$",
+    "note": "Point charges in homogeneous medium; force direction by charge signs, potential reference infinity.",
+    "calc": "9E9 × 1E−6 × 2E−6 ÷ 0.1² = 1.8 N"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Electrostatics",
+    "title": "Capacitance geometry",
+    "formula": "$$C_{\\rm plate}=\\frac{\\epsilon A}{d},\\quad C_{\\rm sphere}=4\\pi\\epsilon r,\\quad C_{\\rm coax}=\\frac{2\\pi\\epsilon\\ell}{\\ln(b/a)}$$",
+    "note": "Ideal geometries; neglect fringing, use homogeneous permittivity and SI lengths.",
+    "calc": "8.854E−12 × 0.02 ÷ 0.001 = 177.08 pF"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Electrostatics",
+    "title": "Layered dielectric capacitor",
+    "formula": "$$C=\\frac{\\epsilon_0 A}{\\sum_i d_i/\\epsilon_{ri}}$$",
+    "note": "Layers stacked normal to electric field; side-by-side regions instead add capacitances.",
+    "calc": "8.854E−12 × 0.01 ÷ (0.001/2+0.001/4) = 118.05 pF"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Electrostatics",
+    "title": "Capacitor combinations and pressure",
+    "formula": "$$C_p=\\sum C_i,\\quad C_s=(\\sum 1/C_i)^{-1},\\quad p=\\frac{\\epsilon E^2}{2}$$",
+    "note": "Pressure N/m²; total force is pressure times area. Parallel capacitors share voltage.",
+    "calc": "1 ÷ (1÷6+1÷3) = 2 µF for series"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Series RLC transient damping",
+    "formula": "$$\\alpha=\\frac{R}{2L},\\quad \\omega_0=\\frac1{\\sqrt{LC}},\\quad s_{1,2}=-\\alpha\\pm\\sqrt{\\alpha^2-\\omega_0^2}$$",
+    "note": "Overdamped if alpha>omega0, critical if equal, underdamped if smaller. Series topology only.",
+    "calc": "R=10 Ω, L=1 H, C=0.01 F: alpha=5, omega0=10 rad/s"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Waveform RMS and average",
+    "formula": "$$X_{\\rm rms}=\\sqrt{\\frac1T\\int_0^T x^2dt},\\quad X_{\\rm avg}=\\frac1T\\int_0^T xdt$$",
+    "note": "Sine RMS=peak/√2; signed full-cycle mean zero; rectified mean=2peak/π for full-wave.",
+    "calc": "100 ÷ √2 = 70.71 V rms"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Harmonic RMS and real power",
+    "formula": "$$V_{\\rm rms}=\\sqrt{V_0^2+\\sum V_n^2},\\quad P=V_0I_0+\\sum V_nI_n\\cos\\phi_n$$",
+    "note": "Harmonic amplitudes here are RMS; true PF=P/(Vrms Irms).",
+    "calc": "√(10²+30²+40²) = 50.99 V"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Parallel resonance quality factor",
+    "formula": "$$\\omega_0=\\frac1{\\sqrt{LC}},\\quad Q=R\\sqrt{\\frac CL}$$",
+    "note": "Ideal parallel R,L,C branches. Coil series resistance requires a different model.",
+    "calc": "1000 × √(1E−6/0.01) = 10"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Complex AC power",
+    "formula": "$$S=VI^*=P+jQ,\\quad PF=P/|S|$$",
+    "note": "RMS phasors, passive convention inductive Q positive and capacitive Q negative.",
+    "calc": "120 × 5 × cos(30°) = 519.62 W"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Synchronous machines",
+    "title": "Alternator winding factors and generated EMF",
+    "formula": "$$E_\\phi=4.44f\\Phi T K_pK_d,\\quad K_p=\\cos(\\alpha/2),\\quad K_d=\\frac{\\sin(q\\beta/2)}{q\\sin(\\beta/2)}$$",
+    "note": "Series turns per phase T, flux Wb, short-pitch angle alpha, slot electrical angle beta, q slots/pole/phase.",
+    "calc": "4.44 × 60 × 0.02 × 100 × 0.95 × 0.96 = 485.91 V"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Synchronous machines",
+    "title": "Synchronous impedance test",
+    "formula": "$$Z_s=\\frac{E_{OC,\\phi}}{I_{SC,\\phi}},\\quad X_s=\\sqrt{Z_s^2-R_a^2}$$",
+    "note": "Same excitation and speed; convert line readings to phase values by connection.",
+    "calc": "√((120÷10)²−2²) = 11.83 Ω"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Induction motors",
+    "title": "Wye-delta starting ratios",
+    "formula": "$$\\frac{I_{L,Y}}{I_{L,\\Delta}}=\\frac13,\\quad \\frac{T_Y}{T_\\Delta}\\approx\\frac13$$",
+    "note": "Same supply voltage and standstill impedance; motor rated for delta running.",
+    "calc": "90 ÷ 3 = 30 A starting line current"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Induction motors",
+    "title": "Blocked-rotor equivalent impedance",
+    "formula": "$$R_e=\\frac{P_{BR}}{3I_\\phi^2},\\quad Z_e=\\frac{V_\\phi}{I_\\phi},\\quad X_e=\\sqrt{Z_e^2-R_e^2}$$",
+    "note": "Balanced test; use phase voltage/current; reduced voltage analytical model.",
+    "calc": "900 ÷ (3×10²) = 3 Ω"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "DC machines",
+    "title": "DC motor speed and torque",
+    "formula": "$$T=\\frac{PZ\\Phi I_a}{2\\pi a},\\quad \\frac{N_2}{N_1}=\\frac{E_2\\Phi_1}{E_1\\Phi_2}$$",
+    "note": "P poles, Z conductors, a paths, flux Wb, torque N·m. Constant machine geometry.",
+    "calc": "4 × 400 × 0.02 × 10 ÷ (2×π×4) = 12.73 N·m"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "DC machines",
+    "title": "Armature winding paths and current",
+    "formula": "$$a_{\\rm lap}=mP,\\quad a_{\\rm wave}=2m,\\quad I_c=I_a/a$$",
+    "note": "m winding multiplicity; P poles; balanced parallel paths.",
+    "calc": "40 ÷ 4 = 10 A per path"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "DC machines",
+    "title": "Hysteresis and eddy current loss scaling",
+    "formula": "$$P_h\\propto fB_m^n,\\quad P_e\\propto f^2B_m^2t^2$$",
+    "note": "Fixed geometry/material; n empirical, often 1.6 in exercises; t lamination thickness.",
+    "calc": "At fixed flux, doubling frequency doubles hysteresis and quadruples eddy loss."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Electromagnetics",
+    "title": "Magnetic force and coil torque",
+    "formula": "$$F=|q|vB\\sin\\theta,\\quad F_c=BIl\\sin\\theta,\\quad T=NBIA\\sin\\theta$$",
+    "note": "For torque theta is angle between coil normal and field; for force angle between velocity/current and field.",
+    "calc": "0.5 × 4 × 0.2 = 0.4 N at 90°"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Electromagnetics",
+    "title": "Magnetic field of wire, coil and solenoid",
+    "formula": "$$B_{\\rm wire}=\\frac{\\mu I}{2\\pi r},\\quad B_{\\rm coil}=\\frac{\\mu NI}{2r},\\quad B_{\\rm sol}=\\frac{\\mu NI}{\\ell}$$",
+    "note": "Ideal long wire, thin coil center, long solenoid; homogeneous linear medium.",
+    "calc": "4πE−7 × 100 × 2 ÷ 0.5 = 0.503 mT"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Electromagnetics",
+    "title": "Toroid and parallel conductor force",
+    "formula": "$$B=\\frac{\\mu NI}{2\\pi r},\\quad \\frac Fl=\\frac{\\mu I_1I_2}{2\\pi d}$$",
+    "note": "Ideal toroid and long parallel wires respectively; like-direction currents attract.",
+    "calc": "2E−7 × 10 × 20 ÷ 0.1 = 0.0004 N/m"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Electromagnetics",
+    "title": "Faraday induction and motional EMF",
+    "formula": "$$e=-N\\frac{d\\Phi}{dt},\\quad |e|=Blv$$",
+    "note": "Motional magnitude for perpendicular geometry; flux Wb; Lenz sign depends on reference.",
+    "calc": "200 × 0.003 ÷ 0.1 = 6 V magnitude"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Electromagnetics",
+    "title": "Mutual and coupled inductance",
+    "formula": "$$M=k\\sqrt{L_1L_2},\\quad L_s=L_1+L_2\\pm2M,\\quad L_p=\\frac{L_1L_2-M^2}{L_1+L_2\\mp2M}$$",
+    "note": "Consistent dot polarity; parallel nonsingular case, k between zero and one.",
+    "calc": "0.5 × √(4×9) = 3 mH if L values in mH"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Electromagnetics",
+    "title": "Gauss law and electric field",
+    "formula": "$$\\oint \\mathbf D\\cdot d\\mathbf S=Q_{\\rm free},\\quad E_{\\rm line}=\\frac{\\lambda}{2\\pi\\epsilon r},\\quad E_{\\rm sheet}=\\frac{\\sigma_s}{2\\epsilon}$$",
+    "note": "Infinite line and isolated infinite sheet in homogeneous medium; D=epsilon E.",
+    "calc": "1E−9 ÷ (2×π×8.854E−12×0.1) = 179.75 V/m"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Electromagnetics",
+    "title": "Potential gradient and Poisson equation",
+    "formula": "$$\\mathbf E=-\\nabla V,\\quad \\nabla^2 V=-\\rho_v/\\epsilon$$",
+    "note": "Electrostatics, constant permittivity; charge-free region gives Laplace equation.",
+    "calc": "For V=3x², Ex=−6x V/m."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Electromagnetics",
+    "title": "Maxwell field equations",
+    "formula": "$$\\nabla\\cdot\\mathbf D=\\rho_f,\\quad \\nabla\\cdot\\mathbf B=0,\\quad \\nabla\\times\\mathbf E=-\\partial_t\\mathbf B,\\quad \\nabla\\times\\mathbf H=\\mathbf J_f+\\partial_t\\mathbf D$$",
+    "note": "Macroscopic field equations; displacement current matters for time-varying fields.",
+    "calc": "Conceptual/vector calculation; use stated field components."
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Electromagnetics",
+    "title": "Wave propagation and skin depth",
+    "formula": "$$\\gamma=\\sqrt{j\\omega\\mu(\\sigma+j\\omega\\epsilon)},\\quad \\lambda=2\\pi/\\beta,\\quad \\delta_s=1/\\alpha$$",
+    "note": "gamma=alpha+j beta, passive branch; skin depth for decaying field. Lossless alpha=0.",
+    "calc": "For beta=20 rad/m, λ=2π÷20=0.3142 m"
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Illumination",
+    "title": "Lighting design methods",
+    "answer": "Point-by-point estimates local illuminance; lumen method estimates maintained average; zonal cavity uses reflectance and cavity ratios.",
+    "note": "Point-by-point estimates local illuminance; lumen method estimates maintained average; zonal cavity uses reflectance and cavity ratios.",
+    "trap": "Do not infer uniformity from average alone.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Illumination",
+    "title": "General and task lighting",
+    "answer": "General lighting serves a broad area; task lighting concentrates light; supplementary lighting adds to the general level.",
+    "note": "General lighting serves a broad area; task lighting concentrates light; supplementary lighting adds to the general level.",
+    "trap": "Floodlight spacing heuristics are not universal design rules.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Illumination",
+    "title": "Fluorescent and incandescent lamps",
+    "answer": "Traditional fluorescent lamps generally provide higher efficacy; ballast limits discharge current. Incandescent lamps produce light by heating a filament.",
+    "note": "Traditional fluorescent lamps generally provide higher efficacy; ballast limits discharge current. Incandescent lamps produce light by heating a filament.",
+    "trap": "Color quality and lifetime depend on actual lamp specifications.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Electrical wiring design",
+    "title": "Grounding and bonding distinctions",
+    "answer": "Grounding electrode conductor connects the system to the electrode system; equipment grounding conductor provides a fault-current path; bonding jumper establishes continuity.",
+    "note": "Grounding electrode conductor connects the system to the electrode system; equipment grounding conductor provides a fault-current path; bonding jumper establishes continuity.",
+    "trap": "Sizing bases differ; verify applicable PEC edition and tables.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Electrical wiring design",
+    "title": "Classroom load conventions",
+    "answer": "Study examples use 24 VA/m² residential, 28 office lighting, 8 office receptacles and 16 industrial. Outlet and motor factors depend on exercise conditions.",
+    "note": "Study examples use 24 VA/m² residential, 28 office lighting, 8 office receptacles and 16 industrial. Outlet and motor factors depend on exercise conditions.",
+    "trap": "Not authenticated current PEC requirements; use given or verified values.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Transmission line model selection",
+    "answer": "Short-line approximation neglects shunt admittance; medium uses lumped T or π; long uses distributed parameters.",
+    "note": "Short-line approximation neglects shunt admittance; medium uses lumped T or π; long uses distributed parameters.",
+    "trap": "80/240 km are study bands, not universal boundaries.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Bundled conductors",
+    "answer": "Bundles increase effective conductor radius, generally reducing inductive reactance and surface electric gradient.",
+    "note": "Bundles increase effective conductor radius, generally reducing inductive reactance and surface electric gradient.",
+    "trap": "Use physical radius for capacitance and GMR for inductance.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Surge termination",
+    "answer": "Open termination reflects voltage positively; short reflects negatively; matched termination has no reflection.",
+    "note": "Open termination reflects voltage positively; short reflects negatively; matched termination has no reflection.",
+    "trap": "Current reflection has opposite sign under incident-current reference.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Power systems",
+    "title": "Distribution arrangements",
+    "answer": "Radial, ring and interconnected networks differ in redundancy and switching flexibility.",
+    "note": "Radial, ring and interconnected networks differ in redundancy and switching flexibility.",
+    "trap": "Actual reliability depends on protection and topology.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Power plant engineering",
+    "title": "Plant dispatch and reserves",
+    "answer": "Base-load, peaking and regulating units serve different demand patterns; spinning reserve is synchronized available capacity.",
+    "note": "Base-load, peaking and regulating units serve different demand patterns; spinning reserve is synchronized available capacity.",
+    "trap": "Reserve response requirements depend on system rules.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Power plant engineering",
+    "title": "Generation and turbine types",
+    "answer": "Pelton is generally high-head impulse; Francis typically medium-head reaction; Kaplan low-head high-flow reaction.",
+    "note": "Pelton is generally high-head impulse; Francis typically medium-head reaction; Kaplan low-head high-flow reaction.",
+    "trap": "Site conditions determine selection; photovoltaic conversion is not chemical.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Power plant engineering",
+    "title": "Rankine and Carnot cycles",
+    "answer": "Rankine efficiency uses actual net work and heat input; Carnot gives ideal reversible temperature-bound efficiency.",
+    "note": "Rankine efficiency uses actual net work and heat input; Carnot gives ideal reversible temperature-bound efficiency.",
+    "trap": "Do not substitute Carnot efficiency for actual steam plant efficiency.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Power plant engineering",
+    "title": "Kelvin economic conductor principle",
+    "answer": "Under the simple cost model, optimum area balances annual area-proportional capital cost with annual resistive loss cost.",
+    "note": "Under the simple cost model, optimum area balances annual area-proportional capital cost with annual resistive loss cost.",
+    "trap": "Check thermal, voltage and mechanical constraints separately.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Substation design",
+    "title": "Bus configurations",
+    "answer": "Single, sectionalized, main-transfer, ring, breaker-and-a-half and double-breaker double-bus arrangements trade cost against outage flexibility.",
+    "note": "Single, sectionalized, main-transfer, ring, breaker-and-a-half and double-breaker double-bus arrangements trade cost against outage flexibility.",
+    "trap": "No arrangement is universally best.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Substation design",
+    "title": "Switchgear and instrument transformers",
+    "answer": "Circuit breakers interrupt rated fault/load current; ordinary disconnectors isolate; CTs and VTs serve protection and measurement.",
+    "note": "Circuit breakers interrupt rated fault/load current; ordinary disconnectors isolate; CTs and VTs serve protection and measurement.",
+    "trap": "Do not use ordinary disconnectors as fault interrupters.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Source models and superposition",
+    "answer": "Ideal voltage source has zero internal resistance; ideal current source infinite. Linear superposition applies to voltage/current.",
+    "note": "Ideal voltage source has zero internal resistance; ideal current source infinite. Linear superposition applies to voltage/current.",
+    "trap": "Keep dependent sources active; do not superpose power directly.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Transient continuity",
+    "answer": "Inductor current and capacitor voltage are continuous at ordinary switching; one time constant completes 63.2% of the total first-order change.",
+    "note": "Inductor current and capacitor voltage are continuous at ordinary switching; one time constant completes 63.2% of the total first-order change.",
+    "trap": "Ideal impulses are exceptions; initial energy need not be zero.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Harmonic sequences",
+    "answer": "For balanced phase-shifted waveforms, harmonic orders modulo three determine positive, negative or zero sequence. Odd triplen orders are 3,9,15.",
+    "note": "For balanced phase-shifted waveforms, harmonic orders modulo three determine positive, negative or zero sequence. Odd triplen orders are 3,9,15.",
+    "trap": "Triplen currents can add in neutral; fifth is not triplen.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Circuits",
+    "title": "Blondel theorem",
+    "answer": "An n-wire system requires n−1 wattmeter elements with suitable reference to measure total power.",
+    "note": "An n-wire system requires n−1 wattmeter elements with suitable reference to measure total power.",
+    "trap": "Two-wattmeter PF-angle formula requires balanced sinusoidal load.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Induction motors",
+    "title": "Double-cage rotor",
+    "answer": "Outer cage favors starting with higher resistance and lower leakage reactance; inner cage favors efficient running.",
+    "note": "Outer cage favors starting with higher resistance and lower leakage reactance; inner cage favors efficient running.",
+    "trap": "Actual characteristics depend on design.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Induction motors",
+    "title": "No-load and blocked-rotor tests",
+    "answer": "No-load input includes core, friction, windage and copper losses; blocked-rotor input is mainly copper loss in the approximate model.",
+    "note": "No-load input includes core, friction, windage and copper losses; blocked-rotor input is mainly copper loss in the approximate model.",
+    "trap": "Subtract stator copper loss when estimating rotational/core loss.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Induction motors",
+    "title": "Part-winding starting",
+    "answer": "A designated winding portion is energized first in a suitable motor, followed by full winding connection.",
+    "note": "A designated winding portion is energized first in a suitable motor, followed by full winding connection.",
+    "trap": "Not suitable for every dual-voltage motor.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Induction motors",
+    "title": "Single-phase motor categories",
+    "answer": "Split-phase, capacitor-start, permanent-split-capacitor and shaded-pole designs provide starting asymmetry.",
+    "note": "Split-phase, capacitor-start, permanent-split-capacitor and shaded-pole designs provide starting asymmetry.",
+    "trap": "Starting torque and switch arrangements vary by design.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Synchronous machines",
+    "title": "Synchronous condenser",
+    "answer": "An appropriately overexcited unloaded synchronous motor supplies reactive power for compensation.",
+    "note": "An appropriately overexcited unloaded synchronous motor supplies reactive power for compensation.",
+    "trap": "It consumes real power to cover losses.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Synchronous machines",
+    "title": "Alternator rotor construction",
+    "answer": "Salient-pole rotors are typical for lower speed; cylindrical rotors for high speed turbine-driven machines.",
+    "note": "Salient-pole rotors are typical for lower speed; cylindrical rotors for high speed turbine-driven machines.",
+    "trap": "Pole count and frequency determine synchronous speed.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "DC machines",
+    "title": "Long and short shunt compound connections",
+    "answer": "Long shunt field spans terminals; short shunt field spans armature terminals. Series winding current differs.",
+    "note": "Long shunt field spans terminals; short shunt field spans armature terminals. Series winding current differs.",
+    "trap": "Apply motor or generator KVL signs correctly.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "DC machines",
+    "title": "Motor and generator power balance",
+    "answer": "Motor converted power is back EMF times armature current; generator converted power is generated EMF times armature current.",
+    "note": "Motor converted power is back EMF times armature current; generator converted power is generated EMF times armature current.",
+    "trap": "Converted power differs from shaft and terminal power due to losses.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "DC machines",
+    "title": "Maximum efficiency assumptions",
+    "answer": "Equality of variable copper loss and constant losses is a common simplified optimum condition.",
+    "note": "Equality of variable copper loss and constant losses is a common simplified optimum condition.",
+    "trap": "Exact shunt current and brush losses can change the optimum.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Electromagnetics",
+    "title": "Lenz law and magnetic polarity",
+    "answer": "Induced EMF acts to oppose the change in linked flux; coupled coil polarity follows dot convention.",
+    "note": "Induced EMF acts to oppose the change in linked flux; coupled coil polarity follows dot convention.",
+    "trap": "Opposition is to flux change, not necessarily existing flux.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Electromagnetics",
+    "title": "Magnetic material and energy",
+    "answer": "Linear reluctance uses permeability and geometry; magnetic energy density is B²/(2μ) for linear medium.",
+    "note": "Linear reluctance uses permeability and geometry; magnetic energy density is B²/(2μ) for linear medium.",
+    "trap": "Saturation and hysteresis invalidate constant-permeability assumptions.",
+    "formula": "",
+    "calc": ""
+  },
+  {
+    "type": "THEORY",
+    "cat": "EE",
+    "topic": "Electromagnetics",
+    "title": "Field and potential distinctions",
+    "answer": "Electric field is vector, potential scalar; magnetic flux is surface integral of B; circulation of H relates to enclosed free current in magnetostatics.",
+    "note": "Electric field is vector, potential scalar; magnetic flux is surface integral of B; circulation of H relates to enclosed free current in magnetostatics.",
+    "trap": "Do not equate magnetic flux with Ampère circulation.",
+    "formula": "",
+    "calc": ""
+  }
+];
 
     let activeVaultCat = 'ALL';
     let activeVaultType = 'ALL';
@@ -4975,8 +7064,47 @@ function calculatorSymbols(value = '') {
       document.getElementById('guide-solutions-panel').classList.add('hidden');
       document.getElementById('ve-vault-library').classList.toggle('hidden',view==='MISTAKES');
       document.getElementById('ve-vault-mistakes').classList.toggle('hidden',view!=='MISTAKES');
-      if(view==='MISTAKES'){veRenderMistakes();return;}
+      if(view==='MISTAKES'){veRenderMistakes();veSyncVaultHistory('mistake').then(()=>{if(!document.getElementById('ve-vault-mistakes').classList.contains('hidden'))veRenderMistakes();}).catch(()=>{});return;}
       setVaultType(view);
+    }
+    function veReadHistory(user, kind) {
+      if(!user?.id)return [];
+      try { const data=JSON.parse(localStorage.getItem('ve-history-v1:'+user.id+':'+kind)||'[]');return Array.isArray(data)?data:[]; } catch {return [];}
+    }
+    function veStoreHistory(user,kind,records) {
+      try {localStorage.setItem('ve-history-v1:'+user.id+':'+kind,JSON.stringify(records));return true;}catch{return false;}
+    }
+    async function veSaveVaultRecord(kind,record) {
+      const user=getActiveUser();if(!user?.id)return false;
+      const records=veReadHistory(user,kind);
+      if(!records.some(r=>r.id===record.id))records.unshift(record);
+      const localOK=veStoreHistory(user,kind,records);
+      if(!supabaseClient||!currentAuthUser)return localOK?'local':false;
+      const {error}=await supabaseClient.from('ve_vault_history').upsert({user_id:user.id,record_id:record.id,kind,payload:record},{onConflict:'user_id,kind,record_id',ignoreDuplicates:true});
+      return error?(localOK?'local':false):'cloud';
+    }
+    async function veSyncVaultHistory(kind) {
+      const user=getActiveUser();if(!user?.id||!supabaseClient||!currentAuthUser)return;
+      const local=veReadHistory(user,kind);
+      for(let i=0;i<local.length;i+=100){
+        const {error}=await supabaseClient.from('ve_vault_history').upsert(local.slice(i,i+100).map(r=>({user_id:user.id,record_id:r.id,kind,payload:r})),{onConflict:'user_id,kind,record_id',ignoreDuplicates:true});
+        if(error)return;
+      }
+      const merged=new Map(local.map(r=>[r.id,r]));
+      for(let i=0;;i+=500){
+        const {data,error}=await supabaseClient.from('ve_vault_history').select('payload').eq('user_id',user.id).eq('kind',kind).order('record_id').range(i,i+499);
+        if(error)return;
+        for(const row of data||[])if(row.payload?.id)merged.set(row.payload.id,row.payload);
+        if(!data||data.length<500)break;
+      }
+      veStoreHistory(user,kind,[...merged.values()].sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))));
+    }
+    async function veReportIncorrect(idx) {
+      const d=lastSolvedDrafts[idx];if(!d)return;
+      const reason=prompt('What appears incorrect? Do not include personal or confidential information.');
+      if(!reason?.trim())return;
+      const result=await veSaveVaultRecord('report',{id:crypto.randomUUID(),at:new Date().toISOString(),question:String(d.question||'').slice(0,12000),answer:String(d.answer||'').slice(0,2000),reason:reason.trim().slice(0,2000)});
+      showToast(result==='cloud'?'Report submitted for review':result==='local'?'Report saved on this device only; cloud reporting unavailable':'Report could not be saved');
     }
     function veRenderMistakes(){
       const panel=document.getElementById('ve-vault-mistakes');
@@ -4984,7 +7112,10 @@ function calculatorSymbols(value = '') {
       if(!u)return;
       const bank=[...(u.dailyItems||[]),...(u.workedItems||[]),...Object.values(EXERCISE_QUESTION_BANK).flat()];
       const byId=new Map(bank.map(x=>[x.id,x]));
-      const misses=Object.entries(u.dailyAnswers||{}).filter(([,a])=>a?.pickedCorrect===false).reverse();
+      const current=Object.entries(u.dailyAnswers||{}).filter(([,a])=>a?.pickedCorrect===false);
+      const archived=veReadHistory(u,'mistake');
+      const known=new Set(archived.map(a=>a.itemId+'|'+a.chosenText+'|'+a.question));
+      const misses=[...archived.map(a=>[a.itemId,a]),...current.filter(([id,a])=>!known.has(id+'|'+a.chosenText+'|'+a.question))];
       const title=document.createElement('h3');title.className='text-sm font-bold text-rose-300';title.textContent='Mistake Notebook · '+misses.length+' incorrect attempts';panel.append(title);
       const topics=new Map();
       for(const [id,a] of misses){const topic=a.topic||'General review';topics.set(topic,(topics.get(topic)||0)+1);}
