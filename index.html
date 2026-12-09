@@ -3447,11 +3447,12 @@ function calculatorSymbols(value = '') {
       const choices=markers.length===4 && markers.map(m=>m[1]).join('')==='ABCD'
         ? markers.map((m,i)=>({letter:m[1],text:q.slice(m.index+m[0].length,markers[i+1]?.index??q.length).trim()})) : [];
       const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1').replace(/r\.p\.m\.?/g,'rpm').replace(/\s+/g,' ').replace(/\.$/,'').trim();
-      const letter=raw.match(/^([A-D])(?:[.)]\s*(.*)|$)/i);
+      const letter=raw.match(/^([A-D])(?:[.)]\s*(.*)|\s+(.+)|$)/i);
+      const letterValue=letter ? (letter[2] ?? letter[3] ?? '') : '';
       if(letter){
         const c=choices.find(x=>x.letter===letter[1].toUpperCase());
-        if(c && c.text && (!letter[2] || norm(letter[2])===norm(c.text))) return {display:c.letter+'. '+c.text,key:'choice:'+c.letter};
-        if(c && letter[2] && norm(letter[2]).startsWith(norm(c.text)+' (calculated ')) return {display:raw,key:'choice:'+c.letter};
+        if(c && c.text && (!letterValue || norm(letterValue)===norm(c.text))) return {display:c.letter+'. '+c.text,key:'choice:'+c.letter};
+        if(c && letterValue && norm(letterValue).startsWith(norm(c.text)+' (calculated ')) return {display:raw,key:'choice:'+c.letter};
         return {display:raw,key:norm(raw)};
       }
       const matches=choices.filter(c=>norm(c.text)===norm(raw));
