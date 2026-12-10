@@ -1171,6 +1171,18 @@
                   <p class="text-[10px] text-slate-400">Requests are handled by email, not automatically. Use your registered email; never send your password. Copyright reports should identify the affected material and your rights or authorization.</p>
                 </div>
               </details>
+              <p id="ve-account-role" class="text-[11px] text-slate-400">Account: Regular</p>
+              <details id="ve-owner-center" hidden class="rounded-xl border border-amber-400/40 p-3 space-y-3">
+                <summary class="cursor-pointer text-sm font-bold text-amber-300">Owner Control Center</summary>
+                <p class="text-xs text-slate-300">Private account management</p>
+                <label for="ve-beta-email" class="text-xs text-slate-300">Verified tester email</label>
+                <input id="ve-beta-email" type="email" class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-lg p-2 text-xs text-white" placeholder="Tester email address">
+                <div class="grid grid-cols-2 gap-2"><button type="button" onclick="veManageBeta(true)" class="rounded-lg p-2 bg-amber-400 text-slate-950 font-bold text-xs">Grant Beta</button><button type="button" onclick="veManageBeta(false)" class="rounded-lg p-2 border border-[#1E3A5F] text-white text-xs">Revoke Beta</button></div>
+                <p id="ve-owner-status" role="status" class="text-xs text-slate-300"></p>
+                <p class="text-[11px] text-slate-400">API counters below reflect this browser only; global quotas are not yet connected.</p>
+                <button type="button" onclick="veShowOwnerStats()" class="text-xs text-sky-300 underline">Refresh my API counters</button>
+                <p id="ve-owner-stats" class="text-xs text-slate-300 whitespace-pre-wrap"></p>
+              </details>
               <button onclick="requestLogout()" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-bold text-xs transition flex items-center justify-center gap-2">
                 <span>Log Out / Switch Account</span>
               </button>
@@ -5158,7 +5170,33 @@ function calculatorSymbols(value = '') {
       }
     }
 
+    let veAccountRole='regular';
+    function veResetRole(){
+      veAccountRole='regular';
+      const panel=document.getElementById('ve-owner-center');if(panel){panel.hidden=true;panel.open=false;}
+      const label=document.getElementById('ve-account-role');if(label)label.textContent='Account: Regular';
+      for(const id of ['ve-beta-email','ve-owner-status','ve-owner-stats']){const el=document.getElementById(id);if(el){if(id==='ve-beta-email')el.value='';else el.textContent='';}}
+    }
+    async function veLoadRole(){
+      veResetRole();const uid=currentAuthUser?.id;if(!uid||!supabaseClient)return;
+      try{const {data,error}=await supabaseClient.from('ve_account_roles').select('role').eq('user_id',uid).maybeSingle();
+      if(currentAuthUser?.id!==uid)return;if(error)throw error;
+      veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';
+      document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner',beta:'Beta Tester',regular:'Regular'}[veAccountRole]);
+      document.getElementById('ve-owner-center').hidden=veAccountRole!=='owner';
+      if(veAccountRole==='owner')veShowOwnerStats();
+      }catch{if(currentAuthUser?.id===uid)document.getElementById('ve-account-role').textContent='Account: role unavailable';}
+    }
+    async function veManageBeta(enable){
+      if(veAccountRole!=='owner'||!currentAuthUser?.id)return;
+      const uid=currentAuthUser.id;const email=document.getElementById('ve-beta-email');const status=document.getElementById('ve-owner-status');
+      if(!email.value.trim()||!email.checkValidity()){status.textContent='Enter a valid registered email.';return;}
+      status.textContent='Updating role…';
+      try{const {data,error}=await supabaseClient.rpc('ve_manage_beta',{target_email:email.value.trim(),enable_beta:enable});if(currentAuthUser?.id!==uid||veAccountRole!=='owner')return;if(error)throw error;status.textContent='Account role updated: '+data+'. The tester should sign in again.';}catch(e){if(currentAuthUser?.id===uid)status.textContent=e.message||'Role update failed.';}
+    }
+    function veShowOwnerStats(){if(veAccountRole!=='owner')return;const stats=veHybridStore('stats',currentAuthUser?.id)||{};document.getElementById('ve-owner-stats').textContent='API requests: '+(Number(stats.apiRequests)||0)+' | Local solutions: '+((Number(stats.localTyped)||0)+(Number(stats.localPhoto)||0))+' | Cache matches: '+(Number(stats.cacheHits)||0);}
     async function loadUserIntoPortal(user) {
+      await veLoadRole();
       user = await syncUserStreakOnLogin(user);
       const localState = readLocalExerciseQuizState(user);
       const existingDeck =
@@ -5220,6 +5258,7 @@ function calculatorSymbols(value = '') {
     }
 
     async function confirmLogout() {
+      veResetRole();
       veClearRetry(); retryScanWork=null; veQuickContext.clear(); veResults=[];
       closeLogoutModal();
       if (supabaseClient) {
