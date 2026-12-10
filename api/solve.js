@@ -811,9 +811,12 @@ export default async function handler(req, res) {
 
     const routerKey = (process.env.OPENROUTER_API_KEY || '').trim();
     const groqKey = (process.env.GROQ_API_KEY || '').trim();
+    const nvidiaKey = process.env.ENABLE_NVIDIA === 'true' ? (process.env.NVIDIA_API_KEY || '').trim() : '';
+    const nvidiaVisionModel = (process.env.NVIDIA_VISION_MODEL || '').trim();
+    const nvidiaTextModel = (process.env.NVIDIA_TEXT_MODEL || nvidiaVisionModel).trim();
     const openaiKey = process.env.ENABLE_OPENAI === 'true' ? (process.env.OPENAI_API_KEY || '').trim() : '';
     const openaiModel = (process.env.OPENAI_MODEL || 'gpt-4.1-mini').trim();
-    if (!apiKey && !routerKey && !groqKey && !openaiKey) {
+    if (!apiKey && !routerKey && !groqKey && !openaiKey && !(nvidiaKey && (nvidiaVisionModel || nvidiaTextModel))) {
       return res.status(500).json({ error: 'No AI API key configured on the server.' });
     }
     const visionModels = [
@@ -856,16 +859,17 @@ export default async function handler(req, res) {
     if (needsVision && preferFallback === true) visionModels.reverse();
     let models = [
       ...(groqKey ? [{provider: 'groq', model: needsVision ? 'qwen/qwen3.8-27b' : 'openai/gpt-oss-120b'}] : []),
+      ...(nvidiaKey && (needsVision?nvidiaVisionModel:nvidiaTextModel) ? [{provider:'nvidia',model:needsVision?nvidiaVisionModel:nvidiaTextModel}] : []),
       ...(openaiKey && !extracting && !needsVision && !quick ? [{provider:'openai',model:openaiModel}] : []),
       ...visionModels
     ];
-    if (targetNumber !== null) models.sort((a,b)=>Number(a.provider==='groq')-Number(b.provider==='groq'));
+    if (targetNumber !== null) models.sort((a,b)=>(a.provider==='nvidia'?0:a.provider==='groq'?2:1)-(b.provider==='nvidia'?0:b.provider==='groq'?2:1));
     // A scheduled batch uses exactly one provider; client redistributes only missing IDs.
     if (batching && assignedProvider !== undefined) {
       if (!['groq','gemini','openrouter'].includes(assignedProvider)) return res.status(400).json({error:'Invalid provider assignment.'});
       // Preserve scheduled routing. On a detailed Groq text batch, try the optional
       // OpenAI fallback only if the assigned Groq attempt fails.
-      models = models.filter(m => m.provider === assignedProvider || (assignedProvider === 'groq' && m.provider === 'openai'));
+      models = models.filter(m => m.provider === assignedProvider || (assignedProvider === 'groq' && ['nvidia','openai'].includes(m.provider)));
     }
     if (!models.length) return localChecked.length ? res.status(200).json({problems:localChecked,model:'local-calculation',scanStatus:'PARTIAL',missingIds:batch.map(q=>q.id),attempts:[]}) : res.status(503).json({error: 'No compatible AI provider configured.'});
     if (!imageBase64 && !batching && (!textPrompt || !String(textPrompt).trim())) {
@@ -991,10 +995,11 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         const isGemini = provider === 'gemini';
         const isGroq = provider === 'groq';
         const isOpenAI = provider === 'openai';
+        const isNvidia = provider === 'nvidia';
         const isGroqVision = isGroq && needsVision;
         const endpoint = isGemini
           ? `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`
-          : isGroq ? 'https://api.groq.com/openai/v1/chat/completions' : isOpenAI ? 'https://api.openai.com/v1/chat/completions' : 'https://openrouter.ai/api/v1/chat/completions';
+          : isGroq ? 'https://api.groq.com/openai/v1/chat/completions' : isOpenAI ? 'https://api.openai.com/v1/chat/completions' : isNvidia ? 'https://integrate.api.nvidia.com/v1/chat/completions' : 'https://openrouter.ai/api/v1/chat/completions';
         const content = parts.slice(1).map(p => p.inlineData
           ? { type: 'image_url', image_url: { url: `data:${p.inlineData.mimeType};base64,${p.inlineData.data}` } }
           : { type: 'text', text: p.text });
@@ -1002,7 +1007,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
           method: 'POST', signal: controller.signal,
           headers: isGemini
             ? { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }
-            : { 'Content-Type': 'application/json', Authorization: `Bearer ${isGroq ? groqKey : isOpenAI ? openaiKey : routerKey}` },
+            : { 'Content-Type': 'application/json', Authorization: `Bearer ${isGroq ? groqKey : isOpenAI ? openaiKey : isNvidia ? nvidiaKey : routerKey}` },
           body: JSON.stringify(isGemini ? {
             contents: [{ role: 'user', parts }],
             generationConfig: { temperature: 0, responseMimeType: 'application/json', ...(extracting || batching ? {maxOutputTokens: extracting ? 8192 : quick ? 2500 : 6144} : {}) }
@@ -1020,6 +1025,9 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
               {role: 'user', content: parts.slice(1).map(p => p.text || '').join('\n')}
             ],
             response_format: quick && batching ? quickSchema : {type: 'json_object'}
+          } : isNvidia ? {
+            model, temperature: 0.1, stream:false, max_tokens: extracting ? 8192 : quick ? 2500 : 6144,
+            messages:[{role:'user',content:[{type:'text',text:effectiveInstruction},...content]}]
           } : isOpenAI ? {
             model, max_completion_tokens: 6144,
             messages: [{role:'system',content:effectiveInstruction},{role:'user',content:parts.slice(1).map(p=>p.text||'').join('\n')}],
