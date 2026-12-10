@@ -356,6 +356,7 @@
 #main-app-shell #screen-container{display:flex;flex-direction:column}
 #screen-container>div:first-child{width:100%;flex:1 0 auto}
 .ve-global-footer{width:100%;margin-top:auto;padding:18px 0 4px;flex-shrink:0}
+#main-app-shell:not(:has(#tab-home:not(.hidden))) .ve-global-footer{display:none!important}
 .ve-global-footer .ve-home-footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;color:#94a3b8;font-size:12px;text-align:center}
 .ve-global-footer .ve-home-footer button,.ve-global-footer .ve-home-footer a{color:inherit;text-decoration:none;background:none;border:0;padding:5px 0;cursor:pointer;font:inherit}
 .ve-global-footer .ve-home-footer button:hover,.ve-global-footer .ve-home-footer a:hover{color:#ffbd19;text-decoration:underline}
