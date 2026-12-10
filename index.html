@@ -1179,8 +1179,8 @@
                 <input id="ve-beta-email" type="email" class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-lg p-2 text-xs text-white" placeholder="Tester email address">
                 <div class="grid grid-cols-2 gap-2"><button type="button" onclick="veManageBeta(true)" class="rounded-lg p-2 bg-amber-400 text-slate-950 font-bold text-xs">Grant Beta</button><button type="button" onclick="veManageBeta(false)" class="rounded-lg p-2 border border-[#1E3A5F] text-white text-xs">Revoke Beta</button></div>
                 <p id="ve-owner-status" role="status" class="text-xs text-slate-300"></p>
-                <p class="text-[11px] text-slate-400">API counters below reflect this browser only; global quotas are not yet connected.</p>
-                <button type="button" onclick="veShowOwnerStats()" class="text-xs text-sky-300 underline">Refresh my API counters</button>
+                <p class="text-[11px] text-slate-400">Daily provider attempts: shared cap 300. Scan starts: Owner 30, Beta 10, Regular 3. Resets midnight Philippine time.</p>
+                <button type="button" onclick="veShowOwnerStats()" class="text-xs text-sky-300 underline">Refresh API counters</button>
                 <p id="ve-owner-stats" class="text-xs text-slate-300 whitespace-pre-wrap"></p>
               </details>
               <button onclick="requestLogout()" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-bold text-xs transition flex items-center justify-center gap-2">
@@ -5194,7 +5194,11 @@ function calculatorSymbols(value = '') {
       status.textContent='Updating role…';
       try{const {data,error}=await supabaseClient.rpc('ve_manage_beta',{target_email:email.value.trim(),enable_beta:enable});if(currentAuthUser?.id!==uid||veAccountRole!=='owner')return;if(error)throw error;status.textContent='Account role updated: '+data+'. The tester should sign in again.';}catch(e){if(currentAuthUser?.id===uid)status.textContent=e.message||'Role update failed.';}
     }
-    function veShowOwnerStats(){if(veAccountRole!=='owner')return;const stats=veHybridStore('stats',currentAuthUser?.id)||{};document.getElementById('ve-owner-stats').textContent='API requests: '+(Number(stats.apiRequests)||0)+' | Local solutions: '+((Number(stats.localTyped)||0)+(Number(stats.localPhoto)||0))+' | Cache matches: '+(Number(stats.cacheHits)||0);}
+    async function veShowOwnerStats(){
+      if(veAccountRole!=='owner')return;const uid=currentAuthUser?.id;const el=document.getElementById('ve-owner-stats');
+      const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const v=k=>date.find(p=>p.type===k).value;const day=v('year')+'-'+v('month')+'-'+v('day');
+      try{const [g,u]=await Promise.all([supabaseClient.from('ve_ai_daily_global').select('attempts').eq('day',day).maybeSingle(),supabaseClient.from('ve_ai_daily_user').select('attempts,scans').eq('day',day).eq('user_id',uid).maybeSingle()]);if(currentAuthUser?.id!==uid||veAccountRole!=='owner')return;if(g.error||u.error)throw Error('Usage unavailable');const stats=veHybridStore('stats',uid)||{};el.textContent='Global provider attempts: '+(g.data?.attempts||0)+' / 300\nMy scan starts: '+(u.data?.scans||0)+' / 30\nMy provider attempts: '+(u.data?.attempts||0)+' / 360\nLocal solutions (browser): '+((Number(stats.localTyped)||0)+(Number(stats.localPhoto)||0));}catch{if(currentAuthUser?.id===uid)el.textContent='Could not load server usage. Refresh to retry.';}
+    }
     async function loadUserIntoPortal(user) {
       await veLoadRole();
       user = await syncUserStreakOnLogin(user);
