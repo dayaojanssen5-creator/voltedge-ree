@@ -142,6 +142,17 @@
       border-left: 3px solid #FFB703;
     }
 
+    .math-sheet-box.ve-fit-solution,
+    #worked-solutions-list .math-sheet-box.ve-fit-solution,
+    #auto-results-container .math-sheet-box.ve-fit-solution {
+      width:fit-content; max-width:100%; min-width:0; margin-inline:auto;
+      box-sizing:border-box; padding:12px 18px; overflow-x:auto; text-align:left;
+    }
+    @media(max-width:480px) {
+      .math-sheet-box.ve-fit-solution,
+      #worked-solutions-list .math-sheet-box.ve-fit-solution,
+      #auto-results-container .math-sheet-box.ve-fit-solution { padding:9px 10px; }
+    }
     .math-sheet-box.ve-centered-formula,
     #vault-list .math-sheet-box.ve-centered-formula,
     #worked-solutions-list .math-sheet-box.ve-centered-formula,
@@ -3266,7 +3277,7 @@ function calculatorSymbols(value = '') {
 
             <div class="space-y-1">
               <div class="text-[10px] font-bold uppercase text-emerald-400">Solution</div>
-              <div class="math-sheet-box text-xs">
+              <div class="math-sheet-box ve-fit-solution text-xs">
                 ${formatSolutionText(
                   isApplicableField(item.solution)
                     ? item.solution
@@ -4587,7 +4598,7 @@ function calculatorSymbols(value = '') {
         sectionsHtml.push(`
           <div class="bg-[#0A192F] border border-emerald-400/30 rounded-xl p-3 space-y-1.5">
             <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-emerald-400">${sectionNum++}. ${stepLabel}</div>
-            <div class="math-sheet-box text-xs">${formatSolutionText(draft.steps)}</div>
+            <div class="math-sheet-box ve-fit-solution text-xs">${formatSolutionText(draft.steps)}</div>
           </div>
         `);
 
@@ -5260,7 +5271,7 @@ function calculatorSymbols(value = '') {
 
           <div class="space-y-1">
             <div class="text-[10px] font-bold uppercase text-emerald-400">Solution Steps</div>
-            <div class="math-sheet-box text-xs">${formatSolutionText(item.steps)}</div>
+            <div class="math-sheet-box ve-fit-solution text-xs">${formatSolutionText(item.steps)}</div>
           </div>
 
           ${isApplicableField(item.calculator) ? `
