@@ -3883,6 +3883,29 @@ function calculatorSymbols(value = '') {
         statusText.textContent = `Solved ${solved.size}/${total} recognized questions`;
         pctText.textContent = `${percent}%`; bar.style.width = pctText.textContent;
       };
+      // Independent local OCR, advisory only; never infer or shift printed numbers.
+      async function veLocalNumberCheck(file){
+        let worker, timer, expired=false;
+        const job=(async()=>{
+          if(!window.Tesseract){
+            await new Promise((resolve,reject)=>{
+              const tag=document.createElement('script');
+              tag.src='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js';
+              tag.onload=resolve;tag.onerror=reject;document.head.appendChild(tag);
+            });
+          }
+          if(expired)return [];
+          worker=await window.Tesseract.createWorker('eng');
+          if(expired){await worker.terminate();worker=null;return [];}
+          const result=await worker.recognize(file);
+          const lines=String(result.data.text||'').split(/\r?\n/);
+          const numbers=lines.map(l=>l.match(/^\s*(?:Q(?:uestion)?\s*)?(\d{1,4})[.)]\s+\S/i)?.[1]).filter(Boolean).map(Number);
+          return [...new Set(numbers)].slice(0,20);
+        })();
+        try{return await Promise.race([job,new Promise(resolve=>{timer=setTimeout(()=>{expired=true;resolve([])},12000)})]);}
+        catch{return [];}
+        finally{clearTimeout(timer);expired=true;if(worker){try{await worker.terminate()}catch{}}}
+      }
       async function extract(page) {
         if (page.extracted || page.duplicate) return;
         page.error = '';
@@ -3894,7 +3917,13 @@ function calculatorSymbols(value = '') {
           }
           statusText.textContent = `Reading photo ${page.photo}/${pages.length}…`;
           const {base64: imageBase64, mimeType} = page.image;
+          const localNumberJob=veLocalNumberCheck(page.file);
           const data = await call({operation: 'extract', imageBase64, mimeType});
+          const localNumbers=await localNumberJob;
+          const aiNumbers=(data.questions||[]).map(q=>getScannedQuestionNumber(q)).filter(n=>n!==null);
+          // OCR must agree on a meaningful consecutive run before it is used as a warning.
+          const reliableLocal=localNumbers.length>=4&&localNumbers.every((n,i)=>i===0||n===localNumbers[i-1]+1);
+          if(reliableLocal&&aiNumbers.length>=4&&(localNumbers[0]!==aiNumbers[0]||aiNumbers.some((n,i)=>i<localNumbers.length&&n!==localNumbers[i])))data.numberingConflict=true;
           if (!Array.isArray(data.questions) || !data.questions.length) throw new Error('No questions recognized.');
           const detectedNumbers=data.questions.map(q=>getScannedQuestionNumber({question:q.question}));
           const numbered=detectedNumbers.filter(n=>n!==null);
