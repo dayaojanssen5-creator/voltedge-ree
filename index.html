@@ -507,6 +507,14 @@
                 <input id="reg-school" type="text" autocomplete="organization" required placeholder="e.g., University / College"
                   class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
               </div>
+              <div class="rounded-xl border border-[#1E3A5F] bg-[#0A192F] p-3 space-y-2">
+                <div class="flex gap-2 items-start">
+                  <input id="reg-terms-agree" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 accent-amber-400" aria-describedby="reg-terms-note">
+                  <label for="reg-terms-agree" class="text-xs text-slate-200">I have read and agree to the Terms of Use and acknowledge the Privacy Notice.</label>
+                </div>
+                <div class="flex gap-3 pl-6 text-xs"><button type="button" onclick="openLegalModal('terms')" class="text-amber-300 underline">Terms of Use</button><button type="button" onclick="openLegalModal('privacy')" class="text-sky-300 underline">Privacy Notice</button></div>
+                <p id="reg-terms-note" class="text-[10px] text-slate-400 pl-6">Required to create an account. Your statutory privacy rights remain unaffected.</p>
+              </div>
               <button id="reg-send-pin-btn" type="button" onclick="triggerRegisterPinSend(event)" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition disabled:opacity-60">
                 Send One-Time PIN →
               </button>
@@ -4949,9 +4957,20 @@ function calculatorSymbols(value = '') {
       }
     }
 
+    const VE_TERMS_VERSION = '2026-12-11';
+    function veRegistrationAgreed() {
+      const checkbox=document.getElementById('reg-terms-agree');
+      if(checkbox?.checked) return true;
+      showAuthError('Please read and agree to the Terms of Use and acknowledge the Privacy Notice before creating an account.');
+      setRegStep(false);
+      checkbox?.focus();
+      return false;
+    }
+
     function triggerRegisterPinSend(event) {
       if (event) event.preventDefault();
       showAuthError('');
+      if (!veRegistrationAgreed()) return;
 
       const nameInput = document.getElementById('reg-name');
       const emailInput = document.getElementById('reg-email');
@@ -5022,6 +5041,7 @@ function calculatorSymbols(value = '') {
     async function handleSendRegisterPin(event) {
       if (event) event.preventDefault();
       showAuthError('');
+      if (!veRegistrationAgreed()) return;
       if (otpCooldownSeconds > 0) {
         showAuthError(`Please wait ${otpCooldownSeconds}s before requesting another PIN.`);
         return;
@@ -5042,11 +5062,12 @@ function calculatorSymbols(value = '') {
       const batch = document.getElementById('reg-batch').value;
       const school = document.getElementById('reg-school').value.trim();
 
+      const acceptedAt = new Date().toISOString();
       const { error } = await supabaseClient.auth.signInWithOtp({
         email,
         options: {
           shouldCreateUser: true,
-          data: { name, school, batch }
+          data: { name, school, batch, terms_version: VE_TERMS_VERSION, terms_accepted_at: acceptedAt, privacy_notice_version: VE_TERMS_VERSION }
         }
       });
 
@@ -5058,7 +5079,7 @@ function calculatorSymbols(value = '') {
         return;
       }
 
-      pendingRegSignup = { name, email, password, batch, school };
+      pendingRegSignup = { name, email, password, batch, school, acceptedAt };
       localStorage.setItem(STORAGE_LAST_EMAIL_KEY, email);
       document.getElementById('reg-otp-target').textContent = email;
       document.getElementById('reg-otp-code').value = '';
@@ -5070,6 +5091,7 @@ function calculatorSymbols(value = '') {
     async function handleVerifyRegisterPin(event) {
       if (event) event.preventDefault();
       showAuthError('');
+      if (!veRegistrationAgreed()) return;
       if (!supabaseClient) {
         showAuthError('Authentication service is unavailable. Refresh and try again.');
         return;
@@ -5108,7 +5130,10 @@ function calculatorSymbols(value = '') {
         data: {
           name: pendingRegSignup.name,
           school: pendingRegSignup.school,
-          batch: pendingRegSignup.batch
+          batch: pendingRegSignup.batch,
+          terms_version: VE_TERMS_VERSION,
+          terms_accepted_at: pendingRegSignup.acceptedAt,
+          privacy_notice_version: VE_TERMS_VERSION
         }
       });
 
