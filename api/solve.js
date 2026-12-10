@@ -820,7 +820,7 @@ export default async function handler(req, res) {
     }
     let scanReserved=false;
     async function reserveAttempt(isScan){
-      const rr=await fetch(quotaUrl+'/rest/v1/rpc/ve_reserve_ai',{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_user:account.id,p_scan:isScan})});
+      const rr=await fetch(quotaUrl+'/rest/v1/rpc/'+(req.body?.ownerTest===true?'ve_reserve_ai_test':'ve_reserve_ai'),{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_user:account.id,p_scan:isScan})});
       if(!rr.ok)throw new Error('AI budget service unavailable');
       return await rr.json();
     }
