@@ -2979,6 +2979,7 @@ function calculatorSymbols(value = '') {
           </div>
 
           <p class="text-xs text-white font-semibold leading-relaxed">${formatQuestionInline(item.question)}</p>
+          ${Array.isArray(item.vaultFormulaTitles) && item.vaultFormulaTitles.length ? '<p class="text-[10px] text-sky-300">Related Vault formula: '+escapeHtml(item.vaultFormulaTitles.join(' • '))+' · '+escapeHtml(item.methodMatchKind==='formula-overlap'?'Formula overlap':'Possible topic match')+'</p>' : ''}
 
           <div id="exercise-choices-${idx}" class="space-y-2">
             ${choicesHtml}
@@ -3110,62 +3111,51 @@ function calculatorSymbols(value = '') {
       return candidateKeys.some(k => existingFormulaKeys.has(k));
     }
 
-    function addScannedFormulasToUserList(user, newDrafts) {
-      if (!user || !Array.isArray(newDrafts) || !newDrafts.length) return { added: 0, skippedDuplicate: 0 };
+    // Uploaded solutions are saved as worked guides, not inserted into the curated formula bank.
+    function addScannedFormulasToUserList(user,newDrafts) {
+      return {added:0,skippedDuplicate:Array.isArray(newDrafts)?newDrafts.filter(d=>veMethodMatch(d).titles.length>0).length:0};
+    }
 
-      const existingCustom = Array.isArray(user.customVaultItems) ? user.customVaultItems : [];
-      const existingWorked = Array.isArray(user.workedItems) ? user.workedItems : [];
-
-      const existingFormulaKeys = new Set();
-      [...vaultData, ...existingCustom, ...existingWorked].forEach(item => {
-        if (isApplicableField(item.formula)) {
-          extractFormulaSubKeys(item.formula).forEach(k => existingFormulaKeys.add(k));
-        }
-      });
-
-      const addedItems = [];
-      let skippedDuplicate = 0;
-
-      newDrafts.forEach((draft, idx) => {
-        const extractedFormula = extractFormulaFromDraft(draft);
-        if (!extractedFormula) return;
-
-        if (isDuplicateFormula(extractedFormula, existingFormulaKeys)) {
-          skippedDuplicate++;
-          return;
-        }
-
-        extractFormulaSubKeys(extractedFormula).forEach(k => existingFormulaKeys.add(k));
-
-        const subjectCat = ['EE', 'ESAS', 'MATH'].includes(draft.subject) ? draft.subject : 'EE';
-        const keypointLine = normalizeInlineMathText(
-          String(draft.keypoints || '').split(/\r?\n/)[0].trim()
-        );
-        const calcText = isApplicableField(draft.calculator)
-          ? String(draft.calculator).replace(/\r?\n/g, ' • ')
-          : `Answer: ${draft.answer || 'See solution'}`;
-
-        addedItems.push({
-          id: `vf_${Date.now()}_${idx}`,
-          cat: 'MY',
-          subjectTag: subjectCat,
-          title: buildFormulaTitleFromDraft(draft),
-          formula: extractedFormula,
-          shortcut: draft.shortcut || '',
-          practiceQ: draft.formulaQuestion || draft.question || '',
-          howToUse: draft.formulaHowToUse || draft.steps || '',
-          calc: calcText,
-          note: keypointLine
-            ? `${subjectCat}: ${keypointLine}`
-            : `Saved from ${subjectCat} problem upload.`
-        });
-      });
-
-      if (addedItems.length > 0) {
-        user.customVaultItems = [...addedItems, ...existingCustom];
+    // A match is a study reference, never proof of equivalence or correctness.
+    function veMethodKeys(value) {
+      return String(value||'').replace(/\$\$|\\\[|\\\]|\\\(|\\\)/g,'')
+        .split(/\\(?:qquad|quad)\b|[;\n,]/)
+        .map(x=>x.replace(/\\(?:left|right)\b/g,'').replace(/\s+/g,'').trim())
+        .filter(x=>x.length>=5&&/(?:=|\\geq|\\leq|≥|≤)/.test(x));
+    }
+    function veMethodWords(value) {
+      const stop=new Set('what which where when how much many find calculate determine compute given the a an of in to for is are was with at on by from and or has have if its it be value using use following equal total will can per answer question'.split(' '));
+      return new Set(String(value||'').split(/(?:^|\n)\s*A[.)]\s+/i)[0].toLowerCase().replace(/\b\d+(?:\.\d+)?\b/g,' ').replace(/[^a-z]+/g,' ').split(/\s+/).filter(w=>w.length>=3&&!stop.has(w)));
+    }
+    function veMethodMatch(draft, library=vaultData) {
+      const keys=new Set(veMethodKeys(draft.formula)), q=veMethodWords(draft.question);
+      const entries=library.filter(e=>e.type==='FORMULA');
+      const ranked=entries.map(e=>{
+        const eq=veMethodKeys(e.formula).filter(k=>keys.has(k)).length;
+        const title=veMethodWords(e.title), hits=[...title].filter(k=>q.has(k)).length;
+        return {title:e.title,score:eq*100+hits*3,eq,hits};
+      }).filter(x=>x.eq>0||x.hits>=3).sort((a,b)=>b.score-a.score);
+      if(!ranked.length)return {titles:[],kind:'unmatched'};
+      const exact=ranked.filter(x=>x.eq>0).slice(0,4);
+      if(exact.length)return {titles:exact.map(x=>x.title),kind:'formula-overlap'};
+      if(ranked.length>1&&ranked[0].score===ranked[1].score)return {titles:[],kind:'unmatched'};
+      return {titles:[ranked[0].title],kind:'possible-topic-match'};
+    }
+    function vePriorMethodHints(questions,user,library=vaultData) {
+      const allow=new Set(library.filter(e=>e.type==='FORMULA').map(e=>e.title));
+      const out=new Set();
+      const saved=(user?.workedItems||[]).filter(x=>!x.reviewRequired&&x.methodMatchKind==='formula-overlap'&&Array.isArray(x.vaultFormulaTitles)).slice(0,300);
+      for(const question of questions.slice(0,20)){
+        const a=veMethodWords(question);if(a.size<4)continue;
+        const ranked=saved.map(x=>{const b=veMethodWords(x.question),n=[...a].filter(k=>b.has(k)).length;return {x,n,score:n/(new Set([...a,...b]).size||1)};}).filter(x=>x.n>=4&&x.score>=0.65).sort((a,b)=>b.score-a.score);
+        for(const {x} of ranked.slice(0,2))for(const t of x.vaultFormulaTitles)if(allow.has(t))out.add(t);
       }
-
-      return { added: addedItems.length, skippedDuplicate };
+      return [...out].slice(0,6);
+    }
+    function veFormulaApplicationsHtml(item,user) {
+      const related=(user?.workedItems||[]).filter(x=>Array.isArray(x.vaultFormulaTitles)&&x.vaultFormulaTitles.includes(item.title));
+      if(!related.length)return '';
+      return '<details class="rounded-lg border border-sky-400/25 p-2 text-[11px] text-slate-300"><summary class="cursor-pointer text-sky-300">Your related worked problems ('+related.length+')</summary><p class="mt-1">Personal study examples, not verified answer keys. Recalculate for new givens.</p>'+related.slice(0,5).map(x=>'<details class="mt-2 border-t border-slate-700 pt-2"><summary class="cursor-pointer">'+escapeHtml(String(x.question||'').slice(0,200))+'</summary><p class="mt-1 whitespace-pre-wrap">'+escapeHtml(String(x.steps||x.keypoints||'').slice(0,2000))+'</p></details>').join('')+'</details>';
     }
 
     async function autoSaveDraftsToWorkedGuides(drafts) {
@@ -3193,7 +3183,8 @@ function calculatorSymbols(value = '') {
           existingNormalizedSet.add(normalizeQuestionText(q));
           currentBatchSavedIds.add(draft.id);
           const {quickOnly,previousQuickAnswer,veOpen,...storedDraft}=draft;
-          newUniqueItems.push({ ...storedDraft, unverified: false });
+          const match=veMethodMatch(storedDraft);
+          newUniqueItems.push({ ...storedDraft, unverified: !draft.calculationChecked, vaultFormulaTitles:match.titles, methodMatchKind:match.kind });
         }
       });
 
@@ -3270,7 +3261,9 @@ function calculatorSymbols(value = '') {
           formula: isApplicableField(formula) ? formula : '',
           calculator: isApplicableField(calculator) ? calculator : '',
           steps,
-          unverified: false
+          unverified: true,
+          vaultFormulaTitles: [],
+          methodMatchKind: 'edited-needs-review'
         };
       });
 
@@ -3464,7 +3457,7 @@ function calculatorSymbols(value = '') {
       try {
         veHybridStat('apiRequests');if(payload.operation==='extract')veHybridStat('apiExtract');
         const response = await fetch('/api/solve', {
-          method: 'POST', headers, body: JSON.stringify({ ...payload, calculatorModel }), signal: controller.signal
+          method: 'POST', headers, body: JSON.stringify({ ...payload, calculatorModel, ...(payload.operation==='extract'?{}:{methodHints:vePriorMethodHints(Array.isArray(payload.batchQuestions)?payload.batchQuestions.map(q=>q.question):[payload.textPrompt||''],getActiveUser())}) }), signal: controller.signal
         });
         const raw = await response.text();
         let data;
@@ -5925,10 +5918,10 @@ function calculatorSymbols(value = '') {
     "topic": "Circuits",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
     "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "partial-source-check",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
+    "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/03%3A_Polyphase_Networks/3.02%3A_Three_Phase_Systems",
+    "formulaEvidenceScope": "Three-phase context located; explicit P,Q,S equations not all accessible."
   },
   {
     "type": "FORMULA",
@@ -6120,10 +6113,10 @@ function calculatorSymbols(value = '') {
     "topic": "Synchronous machines",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
     "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "partial-source-check",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
+    "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/09%3A_Synchronous_machine_and_winding_models/9.06%3A_Balanced_Operation",
+    "formulaEvidenceScope": "Relevant per-phase synchronous machine power expressions located; full source inaccessible."
   },
   {
     "type": "FORMULA",
@@ -6180,10 +6173,10 @@ function calculatorSymbols(value = '') {
     "topic": "Power systems",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
     "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "partial-source-check",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
+    "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/02%3A_AC_power_flow_in_linear_networks/2.01%3A_Transmission_Lines",
+    "formulaEvidenceScope": "Characteristic impedance topic located; SIL equation not directly checked."
   },
   {
     "type": "FORMULA",
@@ -6558,10 +6551,10 @@ function calculatorSymbols(value = '') {
     "topic": "Materials",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
     "reviewReference": "Suggested textbook for further verification: Hibbeler, Mechanics of Materials",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "equation-crosschecked",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus",
+    "formulaEvidenceScope": "Equations 12.33–12.36: axial stress, strain, Young modulus; elongation follows by rearrangement."
   },
   {
     "type": "FORMULA",
@@ -6633,10 +6626,10 @@ function calculatorSymbols(value = '') {
     "topic": "Electronics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
     "reviewReference": "Suggested textbook for further verification: Boylestad & Nashelsky, Electronic Devices and Circuit Theory",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "partial-source-check",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
+    "formulaEvidence": "https://eng.libretexts.org/Workbench/Electronics_%28Final%29/03%3A_Physics_of_BJTs/3.02%3A_The_Bipolar_Junction_Transistor",
+    "formulaEvidenceScope": "Search extract confirms alpha-beta relation; full page unavailable."
   },
   {
     "type": "FORMULA",
@@ -6648,10 +6641,10 @@ function calculatorSymbols(value = '') {
     "topic": "Electronics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
     "reviewReference": "Suggested textbook for further verification: Boylestad & Nashelsky, Electronic Devices and Circuit Theory",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "partial-source-check",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
+    "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_%28Fiore%29/04%3A_Basic_Op_Amp_Circuits/4.02%3A_Inverting_and_Noninverting_Amplifiers",
+    "formulaEvidenceScope": "Relevant amplifier chapter located; full source inaccessible."
   },
   {
     "type": "FORMULA",
@@ -6708,10 +6701,10 @@ function calculatorSymbols(value = '') {
     "topic": "Algebra",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
     "reviewReference": "Suggested textbook for further verification: OpenStax Precalculus 2e",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "equation-crosschecked",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
+    "formulaEvidence": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/2-key-equations",
+    "formulaEvidenceScope": "Quadratic formula directly checked; root sum and product follow by expanding a(x−x1)(x−x2)."
   },
   {
     "type": "FORMULA",
@@ -6783,10 +6776,10 @@ function calculatorSymbols(value = '') {
     "topic": "Analytic geometry",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
     "reviewReference": "Suggested textbook for further verification: OpenStax Precalculus 2e",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "partial-source-check",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
+    "formulaEvidence": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/2-key-equations",
+    "formulaEvidenceScope": "Two-point distance directly checked; point-to-line formula requires separate source."
   },
   {
     "type": "FORMULA",
@@ -6873,10 +6866,10 @@ function calculatorSymbols(value = '') {
     "topic": "Transforms",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
     "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "partial-source-check",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
+    "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_%28Hallauer%29/18%3A_Appendix_A-_Table_and_Derivations_of_Laplace_Transform_Pairs/18.01%3A_A.1-_Table_of_Laplace_Transform_Pairs",
+    "formulaEvidenceScope": "Relevant transform table located; full page inaccessible."
   },
   {
     "type": "FORMULA",
@@ -7115,10 +7108,10 @@ function calculatorSymbols(value = '') {
     "formula": "$$\\Gamma=\\frac{Z_L-Z_c}{Z_L+Z_c},\\quad V_r=\\Gamma V_i,\\quad I_r=-\\Gamma I_i$$",
     "note": "Current sign uses incident direction reference. Open voltage doubles; short current doubles; matched no reflection.",
     "calc": "(100−400) ÷ (100+400) = −0.6",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "partial-source-check",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
+    "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_II_-_Transmission_Lines_%28Steer%29/02%3A_Transmission_Lines/2.10%3A_Summary",
+    "formulaEvidenceScope": "Search extract gives voltage reflection coefficient; current relation follows from opposite propagation direction."
   },
   {
     "type": "FORMULA",
@@ -7375,10 +7368,10 @@ function calculatorSymbols(value = '') {
     "formula": "$$S=VI^*=P+jQ,\\quad PF=P/|S|$$",
     "note": "RMS phasors, passive convention inductive Q positive and capacitive Q negative.",
     "calc": "120 × 5 × cos(30°) = 519.62 W",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "partial-source-check",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/15-key-equations",
+    "formulaEvidenceScope": "AC real power directly supported by search extract; full complex power convention needs direct reference."
   },
   {
     "type": "FORMULA",
@@ -9438,6 +9431,7 @@ function calculatorSymbols(value = '') {
           </div>
           <h4 class="text-xs font-bold text-white">${escapeHtml(item.title)}</h4>
           ${item.sourceStatus ? `<p class="text-[10px] ${item.sourceStatus === 'pending-official-verification' ? 'text-amber-300' : 'text-emerald-300'}">${item.sourceStatus === 'pending-official-verification' ? 'Study note — official verification pending' : 'Statute / PRC source checked'}</p>` : ''}
+          ${itemType === 'FORMULA' ? veFormulaApplicationsHtml(item,getActiveUser()) : ''}
           ${item.formulaVerification ? `<div class="text-[10px] text-slate-300 rounded-lg border border-[#1E3A5F] p-2"><strong>${escapeHtml(({ "equation-crosschecked":"Core equations cross-checked", "partial-source-check":"Partial source check", "pec-secondary-crosscheck":"PEC reproduction cross-check — official copy pending", "external-check-pending":"Independent source check pending" })[item.formulaVerification] || item.formulaVerification)}</strong><p>${escapeHtml(item.formulaEvidenceScope || '')}</p>${item.formulaEvidence ? `<p class="break-all">${escapeHtml(item.formulaEvidence)}</p>` : ''}<p>Audit: ${escapeHtml(item.formulaVerificationDate || '')}</p></div>` : ''}
           ${item.technicalReview ? `<p class="text-[10px] text-slate-400">${escapeHtml(item.technicalReview)}</p>` : ''}
           ${item.sourceStatus && itemType === 'FORMULA' && item.answer ? `<p class="text-[11px] text-slate-200">${escapeHtml(item.answer)}</p><p class="text-[11px] text-amber-300">${escapeHtml(item.trap || '')}</p>` : ''}
