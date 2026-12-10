@@ -2108,7 +2108,7 @@ function calculatorSymbols(value = '') {
     }
 
     function getActiveUser() {
-      return currentUserProfile;
+      return currentAuthUser?.id && currentUserProfile?.id === currentAuthUser.id ? currentUserProfile : null;
     }
 
     function computeSubjectRating(stats) {
@@ -2376,8 +2376,8 @@ function calculatorSymbols(value = '') {
         eePct: computeSubjectRating(subjectStats.EE),
         subjectStats,
         workedItems: hasRowWorkedItems
-          ? row.worked_items.map(w => ({ ...w, unverified: false }))
-          : starterWorkedItems(),
+          ? row.worked_items.map(w => ({ ...w, unverified: w.unverified !== false && w.calculationChecked !== true }))
+          : [],
         customVaultItems: Array.isArray(row?.custom_vault_items)
           ? row.custom_vault_items
           : [],
@@ -2475,11 +2475,14 @@ function calculatorSymbols(value = '') {
     }
 
     async function persistUserProfile(profile) {
+      const owner = currentAuthUser?.id;
+      if (!owner || profile?.id !== owner) return;
       currentUserProfile = profile;
       saveLocalExerciseQuizState(profile);
       if (!currentAuthUser || !supabaseClient) return;
 
-      const latestRow = await pullLatestCloudProfile(currentAuthUser.id);
+      const latestRow = await pullLatestCloudProfile(owner);
+      if (currentAuthUser?.id !== owner) return;
       const merged = mergeProfilesWithCloud(latestRow, profile);
       currentUserProfile = merged;
       saveLocalExerciseQuizState(merged);
@@ -2569,7 +2572,7 @@ function calculatorSymbols(value = '') {
           ESAS: { attempts: 0, correct: 0 },
           EE: { attempts: 0, correct: 0 }
         },
-        workedItems: starterWorkedItems(),
+        workedItems: [],
         customVaultItems: [],
         dailyDate: '',
         dailySubject: '',
@@ -3318,6 +3321,7 @@ function calculatorSymbols(value = '') {
       if (!activeUser) return 0;
 
       const storedUser = await touchActiveDay(activeUser);
+      if (currentAuthUser?.id !== activeUser.id || storedUser?.id !== activeUser.id) return 0;
       const existingItems = storedUser.workedItems || [];
 
       const existingNormalizedSet = new Set(
@@ -4955,6 +4959,9 @@ function calculatorSymbols(value = '') {
       }
       currentAuthUser = null;
       currentUserProfile = null;
+      lastSolvedDrafts=[]; currentBatchSavedIds.clear();
+      document.getElementById('worked-solutions-list')?.replaceChildren();
+      resetScanWorkspace();
       pendingRegSignup = null;
       exerciseDeckOpened = false;
       activeExerciseSubject = null;
@@ -5019,7 +5026,7 @@ function calculatorSymbols(value = '') {
     }
 
     function renderWorkedSolutions(user) {
-      const items = user.workedItems || [];
+      const items = (user?.id === currentAuthUser?.id && currentAuthUser?.id) ? (user.workedItems || []).filter(i=>!/^w_(?:ee|math|esas)_\d+$/i.test(i.id||'')) : [];
       document.getElementById('guide-count-label').textContent = items.length;
       const tabCount = document.getElementById('tab-count-badge'); if(tabCount) tabCount.textContent = items.length;
       document.getElementById('saved-guide-badge').textContent = `Saved Problems: ${items.length}`;
@@ -5069,20 +5076,20 @@ function calculatorSymbols(value = '') {
               title: item.question,
               formula: item.formula,
               shortcut: item.shortcut,
-              calc: item.calculator
+              calc: ''
             }, `wg-f-${item.id}`, false)}
-          </div>` : ''}
-
-          ${isApplicableField(item.calculator) ? `
-          <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 space-y-1">
-            <div class="text-[10px] font-bold uppercase text-purple-300">Calculator Input</div>
-            <div class="text-[11px] font-mono-code text-slate-300 leading-relaxed">${formatCalculatorText(item.calculator)}</div>
           </div>` : ''}
 
           <div class="space-y-1">
             <div class="text-[10px] font-bold uppercase text-emerald-400">Solution Steps</div>
             <div class="math-sheet-box text-xs">${formatSolutionText(item.steps)}</div>
           </div>
+
+          ${isApplicableField(item.calculator) ? `
+          <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 space-y-1">
+            <div class="text-[10px] font-bold uppercase text-purple-300">Calculator Input</div>
+            <div class="text-[11px] font-mono-code text-slate-300 leading-relaxed">${formatCalculatorText(item.calculator)}</div>
+          </div>` : ''}
         `;
         list.appendChild(card);
       });
