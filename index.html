@@ -9654,6 +9654,127 @@ function calculatorSymbols(value = '') {
     "formulaEvidenceScope": "Conventional engineering conversion; external source verification pending."
   }
 
+,
+{
+  "type": "FORMULA",
+  "cat": "MATH",
+  "topic": "Algebra",
+  "title": "Exponent, Radical and Logarithm Laws",
+  "formula": "$$a^ma^n=a^{m+n},\\quad \\frac{a^m}{a^n}=a^{m-n},\\quad (a^m)^n=a^{mn}$$\n$$a^{-n}=\\frac1{a^n},\\quad a^{m/n}=\\sqrt[n]{a^m}$$\n$$\\log_b(xy)=\\log_b x+\\log_b y$$\n$$\\log_b(x/y)=\\log_b x-\\log_b y,\\quad \\log_b(x^r)=r\\log_b x$$\n$$\\log_b x=\\frac{\\ln x}{\\ln b}$$",
+  "note": "Use positive bases for general real powers; logarithms require positive arguments and b>0, b≠1. Even roots require nonnegative radicands in real arithmetic.",
+  "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
+  "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked."
+},
+{
+  "type": "FORMULA",
+  "cat": "MATH",
+  "topic": "Algebra",
+  "title": "Factoring and Inequality Rules",
+  "formula": "$$x^2-a^2=(x+a)(x-a)$$\n$$x^3\\pm a^3=(x\\pm a)(x^2\\mp ax+a^2)$$\n$$x^2\\pm2ax+a^2=(x\\pm a)^2$$\n$$a<b,\\ c<0\\ \\Rightarrow\\ ac>bc$$",
+  "note": "Reverse an inequality when multiplying or dividing by a negative number. Check denominators and domains.",
+  "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
+  "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked."
+},
+{
+  "type": "FORMULA",
+  "cat": "MATH",
+  "topic": "Analytic Geometry",
+  "title": "Straight Lines and Slope",
+  "formula": "$$m=\\frac{y_2-y_1}{x_2-x_1},\\quad y=mx+b$$\n$$y-y_1=m(x-x_1)$$",
+  "note": "Slope is undefined for vertical lines; their equation is x = constant.",
+  "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
+  "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked."
+},
+{
+  "type": "FORMULA",
+  "cat": "MATH",
+  "topic": "Trigonometry",
+  "title": "Right Triangle and Fundamental Trigonometric Identities",
+  "formula": "$$\\sin\\theta=\\frac{O}{H},\\quad\\cos\\theta=\\frac{A}{H},\\quad\\tan\\theta=\\frac{O}{A}$$\n$$\\csc\\theta=\\frac1{\\sin\\theta},\\quad\\sec\\theta=\\frac1{\\cos\\theta},\\quad\\cot\\theta=\\frac1{\\tan\\theta}$$\n$$\\sin^2\\theta+\\cos^2\\theta=1$$\n$$1+\\tan^2\\theta=\\sec^2\\theta,\\quad1+\\cot^2\\theta=\\csc^2\\theta$$\n$$\\sin(-\\theta)=-\\sin\\theta,\\quad\\cos(-\\theta)=\\cos\\theta,\\quad\\tan(-\\theta)=-\\tan\\theta$$\n$$\\theta_{\\rm rad}=\\frac{\\pi\\theta_{\\rm deg}}{180}$$",
+  "note": "O, A and H denote opposite, adjacent and hypotenuse. Reciprocal identities apply where both expressions are defined. Set DEG or RAD correctly.",
+  "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
+  "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked."
+},
+{
+  "type": "FORMULA",
+  "cat": "MATH",
+  "topic": "Trigonometry",
+  "title": "Sum and Difference Identities",
+  "formula": "$$\\sin(A\\pm B)=\\sin A\\cos B\\pm\\cos A\\sin B$$\n$$\\cos(A\\pm B)=\\cos A\\cos B\\mp\\sin A\\sin B$$\n$$\\tan(A\\pm B)=\\frac{\\tan A\\pm\\tan B}{1\\mp\\tan A\\tan B}$$\n$$\\tan(2A)=\\frac{2\\tan A}{1-\\tan^2 A}$$",
+  "note": "Tangent formulas require defined terms and nonzero denominators. Half-angle square-root signs depend on the quadrant.",
+  "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
+  "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked."
+},
+{
+  "type": "FORMULA",
+  "cat": "MATH",
+  "topic": "Calculus",
+  "title": "Differentiation Product and Quotient Rules",
+  "formula": "$$(uv)'=u'v+uv',\\quad (u/v)'=\\frac{u'v-uv'}{v^2}$$\n$$(\\sin x)'=\\cos x,\\quad(\\cos x)'=-\\sin x$$\n$$(\\tan x)'=\\sec^2 x,\\quad(\\cot x)'=-\\csc^2 x$$\n$$(\\sec x)'=\\sec x\\tan x,\\quad(\\csc x)'=-\\csc x\\cot x$$\n$$(\\arcsin x)'=\\frac1{\\sqrt{1-x^2}},\\quad(\\arctan x)'=\\frac1{1+x^2}$$\n$$(a^x)'=a^x\\ln a$$",
+  "note": "Use radians for trig differentiation. Quotient rule requires v≠0; arcsine derivative requires |x|<1; exponential base a>0.",
+  "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
+  "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked."
+},
+{
+  "type": "FORMULA",
+  "cat": "MATH",
+  "topic": "Calculus",
+  "title": "Critical Points, Extrema and Inflection Points",
+  "formula": "$$f'(c)=0\\quad\\text{or } f'(c)\\text{ does not exist}$$\n$$f'(c)=0,\\ f''(c)>0\\Rightarrow\\text{local minimum}$$\n$$f'(c)=0,\\ f''(c)<0\\Rightarrow\\text{local maximum}$$",
+  "note": "Critical points must lie in the domain. First derivative changing + to − gives local maximum, − to + gives minimum. Inflection requires a change of concavity; f''=0 alone is insufficient.",
+  "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
+  "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked."
+},
+{
+  "type": "FORMULA",
+  "cat": "MATH",
+  "topic": "Calculus",
+  "title": "Basic Antiderivatives and U-Substitution",
+  "formula": "$$\\int x^n dx=\\frac{x^{n+1}}{n+1}+C,\\quad n\\ne-1$$\n$$\\int\\frac{dx}{x}=\\ln|x|+C,\\quad\\int e^x dx=e^x+C$$\n$$\\int\\sin x\\,dx=-\\cos x+C,\\quad\\int\\cos x\\,dx=\\sin x+C$$\n$$\\int\\sec^2 x\\,dx=\\tan x+C,\\quad\\int\\csc^2 x\\,dx=-\\cot x+C$$\n$$\\int\\frac{dx}{\\sqrt{a^2-x^2}}=\\arcsin(x/a)+C$$\n$$\\int f(g(x))g'(x)\\,dx=\\int f(u)\\,du,\\quad u=g(x)$$",
+  "note": "Use a>0 and |x|<a for the arcsine integral. Include integration constant for indefinite integrals and transform bounds for definite substitutions.",
+  "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
+  "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked."
+},
+{
+  "type": "FORMULA",
+  "cat": "MATH",
+  "topic": "Calculus",
+  "title": "Trigonometric Substitution and Partial Fractions",
+  "formula": "$$\\sqrt{a^2-x^2}:\\ x=a\\sin\\theta$$\n$$\\sqrt{x^2-a^2}:\\ x=a\\sec\\theta$$\n$$\\sqrt{a^2+x^2}:\\ x=a\\tan\\theta$$\n$$\\frac{P(x)}{(x-r)(x-s)}=\\frac{A}{x-r}+\\frac{B}{x-s}$$",
+  "note": "Take a>0 and select valid substitution intervals. Partial fraction example requires distinct r,s and numerator degree below denominator; repeated or irreducible factors require different terms.",
+  "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
+  "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked."
+},
+{
+  "type": "FORMULA",
+  "cat": "MATH",
+  "topic": "Calculus",
+  "title": "Area Between Curves and Average Function Value",
+  "formula": "$$A=\\int_a^b[f(x)-g(x)]\\,dx$$\n$$A=\\int_c^d[x_{\\rm right}(y)-x_{\\rm left}(y)]\\,dy$$\n$$f_{\\rm avg}=\\frac1{b-a}\\int_a^b f(x)\\,dx$$",
+  "note": "For area, use upper minus lower or right minus left and split at crossings. Average value requires b>a and integrability.",
+  "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
+  "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked."
+},
+{
+  "type": "FORMULA",
+  "cat": "MATH",
+  "topic": "Calculus",
+  "title": "Volumes of Revolution: Disk, Washer and Shell",
+  "formula": "$$V=\\pi\\int_a^b R(x)^2\\,dx$$\n$$V=\\pi\\int_a^b[R(x)^2-r(x)^2]\\,dx$$\n$$V=2\\pi\\int_a^b \\rho(x)h(x)\\,dx$$",
+  "note": "R and r are outer and inner radii; ρ is distance to axis and h is shell height. Choose integration direction for the axis and avoid overlapping shells.",
+  "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
+  "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked."
+},
+{
+  "type": "FORMULA",
+  "cat": "MATH",
+  "topic": "Calculus",
+  "title": "Improper Integrals",
+  "formula": "$$\\int_a^\\infty f(x)\\,dx=\\lim_{b\\to\\infty}\\int_a^b f(x)\\,dx$$\n$$\\int_{-\\infty}^{\\infty}f(x)\\,dx=\\int_{-\\infty}^{c}f(x)\\,dx+\\int_c^\\infty f(x)\\,dx$$",
+  "note": "Each separate limit must converge to a finite value. Split at internal singularities and evaluate one-sided limits independently.",
+  "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
+  "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked."
+}
 ];
 
     let activeVaultCat = 'ALL';
