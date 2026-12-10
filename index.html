@@ -776,6 +776,7 @@
                   </button>
                 </div>
 
+                <p class="text-[11px] text-slate-300 leading-relaxed">Privacy reminder: upload only authorized study questions. Crop out names, IDs, and other personal or confidential information. Images or extracted text may be sent to external AI providers. <button type="button" onclick="openLegalModal('privacy')" class="text-sky-300 underline">Privacy Notice</button></p>
                 <div id="ocr-status-box" class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 space-y-2">
                   <img id="ocr-preview-img" src="" alt="Uploaded problem preview" class="hidden w-full h-auto object-contain rounded-lg border border-[#1E3A5F] cursor-zoom-in" />
                   <div id="ocr-multi-thumbs" class="hidden flex flex-wrap gap-1.5 pt-1"></div>
@@ -1158,6 +1159,18 @@
                 <select id="calculator-model" onchange="saveCalculatorPreference()" class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-lg p-2 text-xs text-white"><option value="auto">Automatic / model-neutral</option><option value="Canon F-789SGA">Canon F-789SGA (transparent casing)</option><option value="Casio fx-570MS">Casio fx-570MS</option></select>
                 <p id="calculator-pref-status" class="text-[10px] text-slate-400" role="status">Used for new AI solutions. Existing saved solutions are unchanged.</p><p class="text-[10px] text-slate-400">Both supported models appear on the <a class="text-sky-300 underline" href="https://www.prc.gov.ph/node/6984" target="_blank" rel="noopener noreferrer">PRC general list</a>; check the applicable REE exam program. Canon F-789SGA requires transparent casing.</p>
               </div>
+              <details class="rounded-xl border border-[#1E3A5F] p-3 space-y-2">
+                <summary class="cursor-pointer text-sm font-bold text-amber-300">Privacy &amp; Security</summary>
+                <div class="grid gap-2 text-xs pt-2">
+                  <button type="button" onclick="openLegalModal('terms')" class="text-left text-sky-300 p-2">Terms of Use</button>
+                  <button type="button" onclick="openLegalModal('privacy')" class="text-left text-sky-300 p-2">Privacy Notice</button>
+                  <a class="text-sky-300 p-2" href="mailto:voltedgeree11@gmail.com?subject=Personal%20Data%20Access%20Request">Request My Data</a>
+                  <a class="text-sky-300 p-2" href="mailto:voltedgeree11@gmail.com?subject=Privacy%20Request">Contact Privacy Support</a>
+                  <a class="text-sky-300 p-2" href="mailto:voltedgeree11@gmail.com?subject=Copyright%20Concern">Report Copyright Concern</a>
+                  <a class="text-rose-300 p-2 border-t border-[#1E3A5F]" href="mailto:voltedgeree11@gmail.com?subject=Account%20Deletion%20Request">Request Account Deletion</a>
+                  <p class="text-[10px] text-slate-400">Requests are handled by email, not automatically. Use your registered email; never send your password. Copyright reports should identify the affected material and your rights or authorization.</p>
+                </div>
+              </details>
               <button onclick="requestLogout()" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-bold text-xs transition flex items-center justify-center gap-2">
                 <span>Log Out / Switch Account</span>
               </button>
