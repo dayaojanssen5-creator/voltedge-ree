@@ -5,7 +5,7 @@
 <nav id="nav" aria-label="Labs navigation"><button data-tab="home" class="active">Overview</button><button data-tab="scan">Scan &amp; Learn</button><button data-tab="vault">Smart Vault</button><button data-tab="discover">Discoveries</button><button data-tab="review">Smart Review</button></nav>
 <section id="home"><div class="panel"><div class="label">LEARNING EXPERIMENT</div><h2>Learn the method, not just the answer.</h2><p class="muted">Extract a question, check its wording, find the formula, and build your personal review notebook.</p><div class="row"><button class="primary" data-go="scan">Start Scan &amp; Learn</button><button data-go="review">Review weak topics</button></div></div><div class="grid" id="metrics"></div><div class="panel"><h3>How Labs learns</h3><p>1. Confirm the original question. 2. Request a detailed explanation. 3. Compare the result with the existing library. 4. Save useful unfamiliar concepts for manual review. 5. Practice curated concepts again when due.</p><small>Labs does not train an AI model or automatically publish new formulas. Local review approval is not independent expert verification.</small></div></section>
 <section id="scan" hidden><div class="panel"><h2>Scan &amp; Learn</h2><p class="muted">One photo per request; up to 20 printed questions. For this prototype, verify and learn one question at a time.</p><label for="photo">Upload a clear photo</label><input id="photo" type="file" accept="image/*"><div><img id="preview" class="preview" alt="Selected question photo" hidden></div><div class="row"><button id="extract">Extract printed questions</button><button id="clear">Clear scan</button><small id="quota"></small></div><p id="scanStatus" role="status"></p><div id="extracted"></div><label for="question">Question text — confirm or edit the exact wording and all choices</label><textarea id="question" placeholder="Paste a question or select a transcription above."></textarea><label><input id="confirmed" type="checkbox"> I checked the text against the original question, including numbers, units and choices.</label><div class="row"><button id="learn" class="primary">Find formula &amp; concept</button><button id="quick">Quick answer</button></div><small>For diagram-dependent questions, retain the original photo. Unreadable questions must be retaken or corrected manually.</small><div id="result"></div></div></section>
-<section id="vault" hidden><div class="panel"><h2>Smart Vault</h2><p class="muted">Existing VoltEdge library · 245 entries · verify applicable assumptions and current code editions.</p><input id="search" type="text" placeholder="Search formula, theory or topic"><div class="row"><select id="subject"><option value="">All subjects</option><option>EE</option><option>ESAS</option><option>MATH</option></select><select id="kind"><option value="">All types</option><option>FORMULA</option><option>THEORY</option></select></div><p id="vaultCount" class="muted"></p><div id="vaultList"></div></div></section>
+<section id="vault" hidden><div class="panel"><h2>Smart Vault</h2><p class="muted">Existing VoltEdge library · 296 entries · verify applicable assumptions and current code editions.</p><input id="search" type="text" placeholder="Search formula, theory or topic"><div class="row"><select id="subject"><option value="">All subjects</option><option>EE</option><option>ESAS</option><option>MATH</option></select><select id="kind"><option value="">All types</option><option>FORMULA</option><option>THEORY</option></select></div><p id="vaultCount" class="muted"></p><div id="vaultList"></div></div></section>
 <section id="discover" hidden><div class="panel"><h2>Knowledge Discovery</h2><p class="muted">Personal pending-review queue. No candidate is added to the shared library. Compare with a trusted textbook or relevant standard before marking it reviewed.</p><div class="row"><button id="export">Export notebook JSON</button><button id="addCandidate">Add manual discovery</button></div><div id="discoverList"></div></div></section>
 <section id="review" hidden><div class="panel"><h2>Smart Review</h2><p class="muted">Practice curated theory cards, prioritizing due mistakes. Self-rated recall, not a validated board-exam passing prediction.</p><div id="reviewStats"></div><div id="reviewCard"></div><button id="nextCard" class="primary">Next review card</button></div></section><footer>VoltEdge REE Labs · Free testing prototype · Production remains separate</footer></main><script>
 const vaultData = [
@@ -2399,6 +2399,618 @@ const vaultData = [
     "trap": "Do not equate magnetic flux with Ampère circulation.",
     "formula": "",
     "calc": ""
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "PEC 2017",
+    "title": "Purpose and minimum safety",
+    "answer": "Practical protection of people and property against electrical hazards; compliance sets a minimum safety baseline, not a guarantee of efficiency or future capacity.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "PEC 2017",
+    "title": "Mandatory versus permissive rules",
+    "answer": "Mandatory provisions require or prohibit actions; permissive provisions allow alternatives without requiring them.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "PEC 2017",
+    "title": "Explanatory notes and appendices",
+    "answer": "Informational material is distinguished from enforceable requirements.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "PEC 2017",
+    "title": "Approval and enforcement",
+    "answer": "Lecture identifies the Board of Electrical Engineering under PRC and the Office of the Building Official in implementation. Check official authority and jurisdiction.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "PEC 2017",
+    "title": "Scope and exclusions",
+    "answer": "Lecture covers building and premises wiring and associated equipment, with exclusions for certain vehicle, aircraft and railway rolling-stock installations.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "PEC 2017",
+    "title": "Electrical inspection",
+    "answer": "Consider installation suitability, mechanical integrity, connection space, insulation, heating, arcing and equipment ratings.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Service and wiring",
+    "title": "Service drop and lateral",
+    "answer": "A service drop is overhead supply conductors to the service point; a service lateral is the underground counterpart.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Service and wiring",
+    "title": "Service equipment",
+    "answer": "Main supply control and disconnecting equipment, commonly switches or circuit breakers and associated protective devices.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Service and wiring",
+    "title": "Service entrance conductors",
+    "answer": "Conductors connecting the service equipment to the applicable service supply connection.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Service and wiring",
+    "title": "Feeder versus branch circuit",
+    "answer": "A feeder supplies the final branch-circuit protective device; branch-circuit conductors extend from that device to outlets.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Service and wiring",
+    "title": "Panelboard versus switchboard",
+    "answer": "Panelboards are typically front-access cabinet assemblies; switchboards are larger assemblies with buses, switching and protective devices.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Service and wiring",
+    "title": "Nominal voltage",
+    "answer": "Assigned voltage designation; actual operating voltage can differ.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Service and wiring",
+    "title": "Wiring method categories",
+    "answer": "Lecture groups methods into wiring on insulators, cable wiring and raceway methods. Suitability depends on installation conditions.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Service and wiring",
+    "title": "Service clearance and burial depth",
+    "answer": "Lecture lists overhead clearances and burial depths by installation type. Do not use a single value universally; consult official PEC tables and exceptions.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Hazardous locations",
+    "title": "Class I",
+    "answer": "Flammable gases or vapors may form ignitable mixtures.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Hazardous locations",
+    "title": "Class II",
+    "answer": "Hazards arise from combustible dust.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Hazardous locations",
+    "title": "Class III",
+    "answer": "Hazards arise from readily ignitable fibers or flyings.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Grounding",
+    "title": "System grounding",
+    "answer": "Intentional grounding of a system or circuit conductor.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Grounding",
+    "title": "Equipment grounding",
+    "answer": "Connection of exposed normally non-current-carrying conductive parts into the equipment grounding and bonding system.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Obligations and contracts",
+    "title": "Obligation and its elements",
+    "answer": "A legal duty to give, do or refrain from doing; parties, prestation and juridical tie are basic elements.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Obligations and contracts",
+    "title": "Sources of obligations",
+    "answer": "Law, contracts, quasi-contracts, criminal acts and quasi-delicts.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Obligations and contracts",
+    "title": "Civil and natural obligations",
+    "answer": "Civil obligations may be judicially enforced; natural obligations have a different legal effect.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Obligations and contracts",
+    "title": "Fortuitous event",
+    "answer": "An event that could not be foreseen or, if foreseen, was inevitable; liability depends on applicable legal exceptions.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Obligations and contracts",
+    "title": "Kinds of obligations",
+    "answer": "Pure, conditional, with a period, alternative, facultative, divisible, joint, solidary and with penal clause.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Obligations and contracts",
+    "title": "Extinguishment",
+    "answer": "Payment or performance, loss of the thing due, remission, merger, compensation and novation are among the listed methods.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Obligations and contracts",
+    "title": "Payment and consignation",
+    "answer": "Payment is ordinarily to the creditor or authorized recipient; consignation involves depositing the due performance under legally prescribed conditions.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Obligations and contracts",
+    "title": "Contract essentials",
+    "answer": "Consent, object and cause are essential requisites. Natural and accidental elements are distinct categories.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Obligations and contracts",
+    "title": "Contract stages",
+    "answer": "Negotiation, perfection and consummation.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Obligations and contracts",
+    "title": "Contract characteristics",
+    "answer": "Binding force, autonomy, mutuality and relativity.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Obligations and contracts",
+    "title": "Consent defects",
+    "answer": "Mistake, violence, intimidation, undue influence and fraud may vitiate consent.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Obligations and contracts",
+    "title": "Defective contracts",
+    "answer": "Rescissible, voidable, unenforceable and void or inexistent contracts are distinct categories.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Obligations and contracts",
+    "title": "Onerous and gratuitous contracts",
+    "answer": "Onerous contracts involve reciprocal value or consideration; gratuitous contracts confer a benefit without equivalent return.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Obligations and contracts",
+    "title": "Unilateral and bilateral contracts",
+    "answer": "Distinguished by whether obligations arise for one or both parties.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Professional ethics",
+    "title": "Professional life",
+    "answer": "Prioritize public safety, integrity, competence, honest representations and the dignity of the profession.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Professional ethics",
+    "title": "Client and employer relations",
+    "answer": "Disclose conflicts, protect confidentiality, communicate limitations and hazards, and seek appropriate expert assistance.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Professional ethics",
+    "title": "Relations with fellow engineers",
+    "answer": "Give proper credit, avoid unfair attacks and unauthorized alterations of signed plans, and report ethical violations through appropriate channels.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Professional ethics",
+    "title": "Board Resolution No. 22 series of 1995",
+    "answer": "Lecture identifies this as the Code of Ethics for Electrical Engineers; official text and current applicability need verification.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Occupational safety",
+    "title": "OSH rule topics",
+    "answer": "Lecture covers PPE, hazardous materials, welding, machine guarding, electrical safety, fire protection and occupational health.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Occupational safety",
+    "title": "Electrical safety rules 1210–1214",
+    "answer": "Lecture associates these rules with electrical safety, PEC, inspection, fees and electrical plan preparation; check current DOLE requirements.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "EE laws",
+    "title": "RA 7920 — New Electrical Engineering Law",
+    "answer": "Regulation of electrical engineering practice, licensing and registration. Lecture identifies Board Resolution No. 18 series of 1995 as its IRR.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "EE laws",
+    "title": "RA 184 — Old Electrical Engineering Law",
+    "answer": "Historical statute on regulation and registration of electrical engineers and electricians.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "EE laws",
+    "title": "RA 7832 — Anti-electricity pilferage",
+    "answer": "Addresses electricity theft and pilferage of transmission lines or materials.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "EE laws",
+    "title": "RA 9136 — EPIRA",
+    "answer": "Reforms the electric power industry. Lecture reports nine chapters and 81 sections.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, additional laws page. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Power industry standards",
+    "title": "Philippine Grid Code (PGC)",
+    "answer": "Lecture identifies ERC Resolution No. 22 series of 2016 and ten chapters. Verify edition and subsequent amendments.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, additional laws page. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Power industry standards",
+    "title": "Philippine Distribution Code (PDC)",
+    "answer": "Lecture describes nine chapters. Resolution number is unclear in the photograph and omitted pending verification.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, additional laws page. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Power industry standards",
+    "title": "Wholesale Electricity Spot Market (WESM)",
+    "answer": "Lecture reports eleven chapters in its referenced material; the applicable rules edition must be checked.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, additional laws page. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "EE laws",
+    "title": "RA 9513 — Renewable Energy Act of 2008",
+    "answer": "Promotes development, use and commercialization of renewable energy resources. Lecture reports nine chapters and 40 sections.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, additional laws page. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "EE laws",
+    "title": "RA 10968 — Philippine Qualifications Framework Act",
+    "answer": "Institutionalizes the PQF and establishes its National Coordinating Council. Lecture reports 17 sections and approval on January 16, 2018.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, additional laws page. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "EE laws",
+    "title": "RA 11285 — Energy Efficiency and Conservation Act",
+    "answer": "Institutionalizes efficient energy use and conservation and provides incentives for related projects. Lecture gives approval date April 12, 2019.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, additional laws page. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "EE laws",
+    "title": "RA 11361 — Anti-Obstruction of Power Lines Act",
+    "answer": "Protects continuity and integrity of electricity transmission and distribution. Lecture reports 20 sections, approval August 8, 2019 and IRR Department Circular 2020-02-0002 dated February 6, 2020.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, additional laws page. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "EE laws",
+    "title": "RA 11371 — Murang Kuryente Act",
+    "answer": "Provides for allocation of part of the national government's net Malampaya share toward stranded contract costs and debts to reduce electricity rates. Lecture reports ten sections and approval August 8, 2019.",
+    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, additional laws page. Study summary; pending official verification.",
+    "trap": "Do not treat lecture notes as current legal or installation requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "pending-official-verification"
   }
 ];
 </script><script>
@@ -2419,7 +3031,7 @@ function applicable(s){return !!String(s||"").trim()&&!/^(n\/a|none|not applicab
 function fingerprint(c){return [c.kind,norm(c.topic),norm(c.content)].join("|")}
 function addCandidate(c){if(!c.content.trim())return false;if(db.candidates.some(x=>fingerprint(x)===fingerprint(c)))return false;db.candidates.unshift({...c,id:Date.now()+"-"+Math.random().toString(36).slice(2),status:"pending",at:new Date().toISOString()});db.candidates=db.candidates.slice(0,200);persist();renderDiscover();renderMetrics();return true}
 function dueCount(){return Object.values(db.reviews).filter(x=>x.due<=Date.now()).length}
-function renderMetrics(){const box=$("metrics");box.replaceChildren();for(const [a,b] of [["245","Existing library"],[db.candidates.filter(x=>x.status==="pending").length,"Pending discoveries"],[dueCount(),"Due reviews"],[db.attempts,"Recall attempts"]]){const c=el("div",null,"panel");c.append(el("div",a,"metric"),el("small",b));box.append(c)}}
+function renderMetrics(){const box=$("metrics");box.replaceChildren();for(const [a,b] of [["296","Existing library"],[db.candidates.filter(x=>x.status==="pending").length,"Pending discoveries"],[dueCount(),"Due reviews"],[db.attempts,"Recall attempts"]]){const c=el("div",null,"panel");c.append(el("div",a,"metric"),el("small",b));box.append(c)}}
 function openTab(id){for(const s of document.querySelectorAll("main>section"))s.hidden=s.id!==id;for(const b of document.querySelectorAll("#nav button"))b.classList.toggle("active",b.dataset.tab===id);if(id==="home")renderMetrics();if(id==="vault")renderVault();if(id==="discover")renderDiscover();if(id==="review")reviewSummary();window.scrollTo(0,0)}
 document.querySelectorAll("[data-tab],[data-go]").forEach(b=>b.onclick=()=>openTab(b.dataset.tab||b.dataset.go));
 function showEntry(parent,v){const c=el("article",null,"card");c.append(el("small",v.cat+" · "+v.type+" · "+(v.topic||"General review")),el("h3",v.title));if(applicable(v.formula))c.append(el("p",v.formula,"formula"));if(v.answer)c.append(el("p",v.answer));if(v.note&&v.note!==v.answer)c.append(el("p",v.note,"muted"));if(v.trap)c.append(el("p","Common trap: "+v.trap,"warn"));if(v.calc)c.append(el("p","Calculator: "+v.calc));parent.append(c)}
@@ -2440,7 +3052,7 @@ function renderDiscover(){const box=$("discoverList");box.replaceChildren();if(!
 $("addCandidate").onclick=()=>{const topic=prompt("Topic or title");if(!topic?.trim())return;const kind=prompt("Type: FORMULA, THEORY or TROUBLESHOOTING","FORMULA");if(!["FORMULA","THEORY","TROUBLESHOOTING"].includes(kind))return;const content=prompt("Formula or concept. Do not include personal information.");if(!content?.trim())return;addCandidate({topic:topic.trim().slice(0,200),kind,content:content.trim().slice(0,4000),note:"",source:"Manual entry; unverified"})};
 $("export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"})),a=el("a");a.href=url;a.download="voltedge-labs-notebook.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 function reviewSummary(){const box=$("reviewStats");box.replaceChildren();const scores=Object.entries(db.reviews).map(([id,r])=>({v:vaultData[Number(id)],r})).filter(x=>x.v);const topics={};for(const {v,r} of scores){const t=v.topic||v.title;const a=topics[t]||(topics[t]={bad:0,total:0});a.bad+=r.wrong||0;a.total+=r.attempts||0}const weak=Object.entries(topics).filter(([,a])=>a.bad>0).sort((a,b)=>b[1].bad/b[1].total-a[1].bad/a[1].total).slice(0,3);box.append(el("p",dueCount()+" due · "+db.attempts+" self-rated recall attempts"),el("p",weak.length?"Review first: "+weak.map(([t,a])=>t+" ("+a.bad+" missed)").join(" · "):"No weak-topic history yet.","muted"))}
-function nextCard(){const eligible=vaultData.map((v,i)=>({v,i,r:db.reviews[i]})).filter(x=>x.v.type==="THEORY"&&applicable(x.v.answer));const due=eligible.filter(x=>x.r&&x.r.due<=Date.now()).sort((a,b)=>a.r.due-b.r.due);const fresh=eligible.filter(x=>!x.r);activeCard=due[0]||fresh[Math.floor(Math.random()*fresh.length)]||null;const box=$("reviewCard");box.replaceChildren();if(!activeCard){box.append(el("p","All reviewed cards are scheduled for later."));return}const {v,i}=activeCard;box.append(el("small",v.cat+" · "+(v.topic||"Theory")),el("h3","Recall: "+v.title));const reveal=btn("Reveal concept",()=>{reveal.remove();box.append(el("p",v.answer,"formula"));if(v.trap)box.append(el("p","Common trap: "+v.trap,"warn"));const row=el("div",null,"row");row.append(btn("I missed it",()=>rate(i,false)),btn("I recalled it",()=>rate(i,true),"primary"));box.append(row);math(box)});box.append(reveal)}
+function nextCard(){const eligible=vaultData.map((v,i)=>({v,i,r:db.reviews[i]})).filter(x=>x.v.type==="THEORY"&&x.v.sourceStatus!=="pending-official-verification"&&applicable(x.v.answer));const due=eligible.filter(x=>x.r&&x.r.due<=Date.now()).sort((a,b)=>a.r.due-b.r.due);const fresh=eligible.filter(x=>!x.r);activeCard=due[0]||fresh[Math.floor(Math.random()*fresh.length)]||null;const box=$("reviewCard");box.replaceChildren();if(!activeCard){box.append(el("p","All reviewed cards are scheduled for later."));return}const {v,i}=activeCard;box.append(el("small",v.cat+" · "+(v.topic||"Theory")),el("h3","Recall: "+v.title));const reveal=btn("Reveal concept",()=>{reveal.remove();box.append(el("p",v.answer,"formula"));if(v.trap)box.append(el("p","Common trap: "+v.trap,"warn"));const row=el("div",null,"row");row.append(btn("I missed it",()=>rate(i,false)),btn("I recalled it",()=>rate(i,true),"primary"));box.append(row);math(box)});box.append(reveal)}
 function rate(i,correct){if(activeCard?.i!==i)return;const r=db.reviews[i]||{attempts:0,wrong:0,streak:0};r.attempts++;r.wrong+=correct?0:1;r.streak=correct?r.streak+1:0;const days=correct?([3,7,14,30][Math.min(r.streak-1,3)]):1;r.due=Date.now()+days*86400000;db.reviews[i]=r;db.attempts++;persist();activeCard=null;$("reviewCard").replaceChildren(el("p","Next review in "+days+" day(s).","good"));reviewSummary();renderMetrics()}
 $("nextCard").onclick=nextCard;renderMetrics();renderVault();renderDiscover();reviewSummary();updateQuota();
 </script></body></html>
