@@ -4200,6 +4200,24 @@ function calculatorSymbols(value = '') {
 
     let textSolveInProgress = false;
 
+    function vePrefixKeypoints(question,keypoints){
+      const existing=String(keypoints||'');
+      if(/scientific notation\s*(?:&|and)?\s*SI prefix conversion/i.test(existing))return existing;
+      // Only label explicit prefixed quantities in the question stem; do not infer missing data.
+      const stem=String(question||'').split(/(?:^|\s)A[.)]\s+/)[0];
+      const map={p:['pico',-12],n:['nano',-9],u:['micro',-6],'µ':['micro',-6],'μ':['micro',-6],m:['milli',-3],k:['kilo',3],M:['mega',6],G:['giga',9]};
+      const re=/(^|[^\w.])([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*([pnumkMGµμ])(F|H|Ω|V|A|Wb|Hz|J|W|s)(?![\w²³])/g;
+      const seen=new Set(),lines=[];
+      for(const match of stem.matchAll(re)){
+        const [, ,raw,prefix,unit]=match,[name,exp]=map[prefix];const value=Number(raw);
+        if(!Number.isFinite(value)||value===0)continue;
+        const result=value*10**exp;const [c,e]=result.toExponential(9).split('e');const [vc,ve]=value.toExponential(9).split('e');
+        const normalized=Number(c)+' × 10^'+Number(e);
+        const line=raw+' '+prefix+unit+': '+name+' ('+prefix+') = 10^'+exp+'; '+raw+' × 10^'+exp+' = '+Number(vc)+' × 10^('+Number(ve)+' + ('+exp+')) = '+normalized+' '+unit+'.';
+        if(!seen.has(line)){seen.add(line);lines.push(line);}if(lines.length>=4)break;
+      }
+      return lines.length?(existing?existing+'\n\n':'')+'Scientific Notation & SI Prefix Conversion (reference for the given quantities):\n'+lines.join('\n'):existing;
+    }
     function veHybridSolveCore(question,library){
  const original=String(question||'').trim();
  if(!original||original.length>450||/[\r\n]/.test(original))return null;
@@ -4211,7 +4229,7 @@ function calculatorSymbols(value = '') {
   const record=library.find(x=>x.type==='FORMULA'&&x.title===title);
   if(!record||!Number.isFinite(result) )return null;
   const answer=f(result)+' '+unit;
-  return {subject:record.cat,itemType:'FORMULA',question:original,formula,keypoints:'Smart Vault: '+title+'. '+condition+'\nSuggested textbook: '+reference+' (not a page-verified citation).',calculator:expression,steps:'Given: '+values+'\nSubstitute: '+expression+'\nFinal answer: '+answer,answer,calculationChecked:true,reviewRequired:false,localSolver:true};
+  return {subject:record.cat,itemType:'FORMULA',question:original,formula,keypoints:vePrefixKeypoints(original,'Smart Vault: '+title+'. '+condition+'\nSuggested textbook: '+reference+' (not a page-verified citation).'),calculator:expression,steps:'Given: '+values+'\nSubstitute: '+expression+'\nFinal answer: '+answer,answer,calculationChecked:true,reviewRequired:false,localSolver:true};
  };
  const pos=(...v)=>v.every(x=>Number.isFinite(x)&&x>0);
  const circuits='Alexander & Sadiku, Fundamentals of Electric Circuits', machines='Chapman, Electric Machinery Fundamentals', physics='OpenStax, University Physics', economy='Blank & Tarquin, Engineering Economy';
@@ -4416,7 +4434,7 @@ function calculatorSymbols(value = '') {
         questionNumber: existingQuestionNumber,
         displayQuestionNumber,
         question: existingQuestionNumber !== null && getScannedQuestionNumber({question:item.question}) === null ? `${existingQuestionNumber}. ${item.question || ''}` : (item.question || document.getElementById('new-item-prompt').value.trim()),
-        keypoints: item.keypoints || '',
+        keypoints: item.quickOnly || item.itemType==='THEORY' ? (item.keypoints || '') : vePrefixKeypoints(item.question,item.keypoints),
         formula: item.itemType !== 'THEORY' && isApplicableField(item.formula) ? item.formula : '',
         shortcut: item.itemType !== 'THEORY' && isApplicableField(item.shortcut) ? item.shortcut : '',
         formulaQuestion: '',
@@ -5162,10 +5180,10 @@ function calculatorSymbols(value = '') {
 
           <p class="text-xs text-white font-semibold leading-relaxed">${formatQuestionInline(item.question)}</p>
 
-          ${isApplicableField(item.keypoints) ? `
+          ${isApplicableField(item.itemType==='THEORY'?item.keypoints:vePrefixKeypoints(item.question,item.keypoints)) ? `
           <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
             <div class="text-[10px] font-bold uppercase text-sky-400">Keypoints &amp; Core Concept</div>
-            <div class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.keypoints)}</div>
+            <div class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.itemType==='THEORY'?item.keypoints:vePrefixKeypoints(item.question,item.keypoints))}</div>
           </div>` : ''}
 
           ${isApplicableField(item.formula) ? `
