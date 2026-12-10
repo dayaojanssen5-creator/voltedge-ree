@@ -350,7 +350,18 @@
 #tab-home .ve-home-about{padding:0}
 }
 </style>
-<style id="ve-footer-compact">#tab-home .ve-home-footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;color:#94a3b8;font-size:12px;padding:8px 0}#tab-home .ve-home-footer button,#tab-home .ve-home-footer a{color:inherit;text-decoration:none;background:none;border:0;padding:3px 0;cursor:pointer;font:inherit}#tab-home .ve-home-footer button:hover,#tab-home .ve-home-footer a:hover{color:#ffbd19;text-decoration:underline}#tab-home .ve-home-about[hidden]{display:none!important}#tab-home:not(.hidden):not(:has(#ve-about-panel:not([hidden]))){grid-template-areas:"count ready" "stats ready" "review goal" "footer footer"}@media(max-width:899px){#tab-home:not(.hidden):not(:has(#ve-about-panel:not([hidden]))){grid-template-areas:"count" "stats" "review" "ready" "goal" "footer"}}</style>
+<style id="ve-footer-compact">
+#tab-home:not(.hidden){grid-template-areas:"count ready" "stats ready" "review goal"}
+@media(max-width:899px){#tab-home:not(.hidden){grid-template-areas:"count" "stats" "review" "ready" "goal"}}
+#main-app-shell #screen-container{display:flex;flex-direction:column}
+#screen-container>div:first-child{width:100%;flex:1 0 auto}
+.ve-global-footer{width:100%;margin-top:auto;padding:18px 0 4px;flex-shrink:0}
+.ve-global-footer .ve-home-footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;color:#94a3b8;font-size:12px;text-align:center}
+.ve-global-footer .ve-home-footer button,.ve-global-footer .ve-home-footer a{color:inherit;text-decoration:none;background:none;border:0;padding:5px 0;cursor:pointer;font:inherit}
+.ve-global-footer .ve-home-footer button:hover,.ve-global-footer .ve-home-footer a:hover{color:#ffbd19;text-decoration:underline}
+.ve-global-footer .ve-home-about{max-width:360px;margin:0 auto 10px;background:#112240;border:1px solid #1E3A5F;border-radius:13px;padding:12px}
+.ve-global-footer .ve-home-about[hidden]{display:none!important}
+</style>
 <style id="ve-mobile-fixed-navigation">
 #main-app-shell{transform:none!important;animation:none!important;filter:none!important;perspective:none!important;will-change:auto!important}
 @media(max-width:899px){
@@ -709,21 +720,7 @@
               <p class="ve-home-muted" style="margin-top:4px">Quiz-based estimate</p><div class="ve-readiness-ring" id="ve-home-ring"><div><strong id="ve-home-ring-value">—</strong><span class="ve-home-muted" style="font-size:11px">Estimate</span></div></div>
               <div class="ve-home-score"><div class="ve-home-top"><span>Mathematics <span class="ve-home-muted">(25%)</span></span><strong id="math-pct-label">—</strong></div><div class="ve-home-track"><div id="math-pct-bar" style="width:0%;background:#FBBF24"></div></div></div><div class="ve-home-score"><div class="ve-home-top"><span>ESAS <span class="ve-home-muted">(30%)</span></span><strong id="esas-pct-label">—</strong></div><div class="ve-home-track"><div id="esas-pct-bar" style="width:0%;background:#38BDF8"></div></div></div><div class="ve-home-score"><div class="ve-home-top"><span>EE Professional <span class="ve-home-muted">(45%)</span></span><strong id="ee-pct-label">—</strong></div><div class="ve-home-track"><div id="ee-pct-bar" style="width:0%;background:#34D399"></div></div></div>
             </div>
-            <div class="ve-home-card ve-goal"><div class="ve-home-top"><h3>Daily study goal</h3><strong id="ve-home-goal-count" style="color:#ffbd19">0 / 10</strong></div><div class="ve-home-track" style="margin:12px 0 7px"><div id="ve-home-goal-bar" style="width:0%;background:#38bdf8"></div></div><p class="ve-home-muted">Aim for 10 exercise questions in your daily set.</p><button type="button" onclick="switchTab('analytics')" class="ve-home-action" style="margin-top:12px">View analytics →</button></div><div id="ve-about-panel" class="ve-home-card ve-home-about text-center" hidden><div class="py-2 px-3 space-y-2">
-  <h3 class="text-white font-heading font-bold">VOLTEDGE REE</h3>
-  <p class="text-sm font-bold text-amber-400">Empowering Future Electrical Engineers.</p>
-  <p class="text-xs text-slate-300 leading-relaxed">Your AI-assisted companion for the REE Board Examination.</p>
-  <div class="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-slate-200"><span>Learn</span><span>Practice</span><span>Improve</span></div>
-  <span class="inline-block rounded-full border border-emerald-400/40 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">Free Public Beta</span>
-  <div class="border-t border-[#29405E] pt-2 space-y-1">
-    <p class="text-xs font-semibold text-white">Help us improve VoltEdge.</p>
-    <p class="text-xs text-slate-300">Suggestions, bug reports, or incorrect answers?</p>
-    <a class="inline-flex items-center justify-center gap-1 text-sm font-semibold text-blue-400 hover:underline py-1" href="mailto:voltedgeree11@gmail.com?subject=VoltEdge%20REE%20-%20Feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email Us</a>
-    <p class="text-xs text-slate-400 break-all">voltedgeree11@gmail.com</p>
-  </div>
-  <p class="border-t border-[#29405E] pt-2 text-[11px] text-slate-400 leading-relaxed">Independent educational platform. Not affiliated with PRC or any review center. AI-generated answers may contain errors; verify with reliable references. Beta usage limits apply.</p>
-</div></div>
-<div class="ve-home-footer"><button type="button" aria-expanded="false" aria-controls="ve-about-panel" onclick="const panel=document.getElementById('ve-about-panel');panel.hidden=!panel.hidden;this.setAttribute('aria-expanded',String(!panel.hidden))">About VoltEdge</button><span aria-hidden="true">·</span><a href="mailto:voltedgeree11@gmail.com?subject=VoltEdge%20REE%20-%20Feedback" title="Email us with suggestions, bug reports, or incorrect answers">Email Us / Feedback</a><span aria-hidden="true">·</span><span>Learn. Practice. Pass.</span></div>
+            <div class="ve-home-card ve-goal"><div class="ve-home-top"><h3>Daily study goal</h3><strong id="ve-home-goal-count" style="color:#ffbd19">0 / 10</strong></div><div class="ve-home-track" style="margin:12px 0 7px"><div id="ve-home-goal-bar" style="width:0%;background:#38bdf8"></div></div><p class="ve-home-muted">Aim for 10 exercise questions in your daily set.</p><button type="button" onclick="switchTab('analytics')" class="ve-home-action" style="margin-top:12px">View analytics →</button></div>
           </section>
 
           <!-- TAB 2: UPLOAD, EXERCISE QUIZ & WORKED GUIDES -->
@@ -1165,6 +1162,23 @@
           </section>
 
         </div>
+        <footer class="ve-global-footer" aria-label="VoltEdge information">
+          <div id="ve-about-panel" class="ve-home-card ve-home-about text-center" hidden><div class="py-2 px-3 space-y-2">
+  <h3 class="text-white font-heading font-bold">VOLTEDGE REE</h3>
+  <p class="text-sm font-bold text-amber-400">Empowering Future Electrical Engineers.</p>
+  <p class="text-xs text-slate-300 leading-relaxed">Your AI-assisted companion for the REE Board Examination.</p>
+  <div class="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-slate-200"><span>Learn</span><span>Practice</span><span>Improve</span></div>
+  <span class="inline-block rounded-full border border-emerald-400/40 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">Free Public Beta</span>
+  <div class="border-t border-[#29405E] pt-2 space-y-1">
+    <p class="text-xs font-semibold text-white">Help us improve VoltEdge.</p>
+    <p class="text-xs text-slate-300">Suggestions, bug reports, or incorrect answers?</p>
+    <a class="inline-flex items-center justify-center gap-1 text-sm font-semibold text-blue-400 hover:underline py-1" href="mailto:voltedgeree11@gmail.com?subject=VoltEdge%20REE%20-%20Feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email Us</a>
+    <p class="text-xs text-slate-400 break-all">voltedgeree11@gmail.com</p>
+  </div>
+  <p class="border-t border-[#29405E] pt-2 text-[11px] text-slate-400 leading-relaxed">Independent educational platform. Not affiliated with PRC or any review center. AI-generated answers may contain errors; verify with reliable references. Beta usage limits apply.</p>
+</div></div>
+          <div class="ve-home-footer"><button type="button" aria-expanded="false" aria-controls="ve-about-panel" onclick="const panel=document.getElementById('ve-about-panel');panel.hidden=!panel.hidden;this.setAttribute('aria-expanded',String(!panel.hidden))">About VoltEdge</button><span aria-hidden="true">·</span><a href="mailto:voltedgeree11@gmail.com?subject=VoltEdge%20REE%20-%20Feedback" title="Email us with suggestions, bug reports, or incorrect answers">Email Us / Feedback</a><span aria-hidden="true">·</span><span>Learn. Practice. Pass.</span></div>
+        </footer>
       </main>
     </div>
 
