@@ -361,13 +361,26 @@
 }
 @media(max-width:899px){#main-app-shell>header>div{gap:8px}}
 </style>
+<style id="ve-session-startup-style">
+#auth-screen.hidden,#main-app-shell.hidden,#ve-session-loading[hidden],#ve-session-actions[hidden]{display:none!important}
+#ve-session-loading{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#0b1729;color:#e8edf7;padding:24px}
+.ve-session-inner{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.ve-session-inner strong{font-size:20px;letter-spacing:.05em}.ve-session-inner strong span{color:#ffbd19}
+#ve-session-message{font-size:13px;color:#94a3b8;max-width:290px}
+.ve-session-spinner{width:22px;height:22px;border-radius:50%;border:2px solid #233a56;border-top-color:#ffbd19;animation:ve-session-spin .9s linear infinite}
+@keyframes ve-session-spin{to{transform:rotate(360deg)}}
+#ve-session-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#ve-session-actions button{font-size:13px;color:#ffbd19;border:1px solid #665020;padding:8px 12px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){.ve-session-spinner{animation:none}}
+</style>
 </head>
 <body class="pcb-pattern">
 
   <div class="w-full min-h-screen bg-[#0A192F]/95 flex flex-col relative overflow-x-hidden">
 
+    <div id="ve-session-loading" role="status" aria-live="polite"><div class="ve-session-inner"><img src="/logo.png.webp" alt="" width="48" height="48"><strong>VOLT<span>EDGE</span> REE</strong><span class="ve-session-spinner" aria-hidden="true"></span><p id="ve-session-message">Restoring your session…</p><div id="ve-session-actions" hidden><button type="button" onclick="location.reload()">Retry</button><button type="button" onclick="veShowLoginAfterRestore()">Go to sign in</button></div></div></div>
     <!-- AUTH SCREEN -->
-    <div id="auth-screen" class="flex-1 px-4 sm:px-5 py-6 sm:py-8 flex flex-col items-center justify-center">
+    <div id="auth-screen" class="hidden flex-1 px-4 sm:px-5 py-6 sm:py-8 flex flex-col items-center justify-center">
       <div class="w-full max-w-md space-y-5">
         <div class="text-center">
           <div class="w-14 h-14 mx-auto rounded-2xl overflow-hidden flex items-center justify-center mb-2.5" style="background:#0B2035">
@@ -9572,19 +9585,42 @@ function calculatorSymbols(value = '') {
       typesetMath(list);
     }
 
+    let veRestoreAbandoned = false;
+    function veShowLoginAfterRestore() {
+      veRestoreAbandoned=true;
+      document.getElementById('ve-session-loading').hidden=true;
+      document.getElementById('main-app-shell').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+    }
+    function veSessionRestoreFailed() {
+      if(veRestoreAbandoned)return;
+      document.getElementById('ve-session-message').textContent='Could not restore your session. Check your connection and retry.';
+      document.querySelector('.ve-session-spinner').hidden=true;
+      document.getElementById('ve-session-actions').hidden=false;
+    }
     (async () => {
-      restoreLastLoginEmail();
-      if (!supabaseClient) return;
+      let startupTimer;
       try {
-        const { data: { session } } = await supabaseClient.auth.getSession();
-        if (session?.user) {
-          currentAuthUser = session.user;
-          const profile = await fetchOrCreateProfile(session.user);
-          await loadUserIntoPortal(profile);
+        restoreLastLoginEmail();
+        if (!supabaseClient || !supabaseClient.auth) {veSessionRestoreFailed();return;}
+        startupTimer=setTimeout(()=>{if(!veRestoreAbandoned&&!document.getElementById('ve-session-loading').hidden)veSessionRestoreFailed();},15000);
+        const { data, error } = await supabaseClient.auth.getSession();
+        if(veRestoreAbandoned)return;
+        if(error)throw error;
+        const session=data?.session;
+        if (!session?.user) {
+          veShowLoginAfterRestore();
+          return;
         }
+        currentAuthUser = session.user;
+        const profile = await fetchOrCreateProfile(session.user);
+        if(veRestoreAbandoned)return;
+        await loadUserIntoPortal(profile);
+        document.getElementById('ve-session-loading').hidden=true;
       } catch (err) {
         console.error('Session restore error:', err);
-      }
+        veSessionRestoreFailed();
+      } finally {clearTimeout(startupTimer);}
     })();
   </script>
 
