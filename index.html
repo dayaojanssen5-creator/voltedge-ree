@@ -111,6 +111,12 @@
     #auto-results-container .math-sheet-box {width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;overflow-x:hidden;}
     #auto-results-container .math-sheet-box mjx-container[jax="SVG"] {max-width:100% !important;overflow-x:auto;overflow-y:hidden;vertical-align:middle;}
     #auto-results-container .math-sheet-box mjx-container svg {max-width:none;}
+    #worked-solutions-list .math-sheet-box .ve-standalone-equation,
+    .math-sheet-box .ve-standalone-equation { display:block; width:100%; text-align:center !important; }
+    #worked-solutions-list .math-sheet-box mjx-container[display="true"],
+    .math-sheet-box .ve-standalone-equation mjx-container[jax="SVG"] { display:block !important; width:100% !important; text-align:center !important; }
+    #worked-solutions-list .math-sheet-box mjx-container[display="true"] > svg,
+    .math-sheet-box .ve-standalone-equation mjx-container > svg { display:block !important; margin-inline:auto !important; }
     .math-sheet-box .ve-standalone-equation { text-align:center; margin:.35rem 0; overflow-x:auto; max-width:100%; }
     .math-sheet-box .ve-standalone-equation mjx-container[display="true"] { text-align:center !important; margin:.25em 0 !important; }
     .math-sheet-box:not(.ve-centered-formula) .ve-solution-line { margin:.18rem 0; text-align:left; }
