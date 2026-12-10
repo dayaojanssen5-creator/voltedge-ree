@@ -1049,6 +1049,14 @@
             </div>
 
             <details id="ve-hybrid-stats" class="bg-[#112240] border border-[#1E3A5F] rounded-xl p-3 text-xs space-y-2"><summary class="cursor-pointer text-amber-400 font-bold">Hybrid engine usage · This browser</summary><div class="grid grid-cols-2 gap-2"><div class="bg-[#0A192F] p-2 rounded-lg">Typed locally solved<strong class="block text-white" data-hybrid="localTyped">0</strong></div><div class="bg-[#0A192F] p-2 rounded-lg">Photo items locally solved<strong class="block text-white" data-hybrid="localPhoto">0</strong></div><div class="bg-[#0A192F] p-2 rounded-lg">Repeat matches (rechecked)<strong class="block text-white" data-hybrid="cacheHits">0</strong></div><div class="bg-[#0A192F] p-2 rounded-lg">API requests attempted<strong class="block text-white" data-hybrid="apiRequests">0</strong></div><div class="bg-[#0A192F] p-2 rounded-lg">Photo extraction requests<strong class="block text-white" data-hybrid="apiExtract">0</strong></div><div class="bg-[#0A192F] p-2 rounded-lg">Server-only local responses<strong class="block text-white" data-hybrid="apiLocal">0</strong></div><div class="bg-[#0A192F] p-2 rounded-lg">Local detail requests avoided<strong class="block text-white" data-hybrid="detailAvoided">0</strong></div></div><p class="text-slate-400">Counts since beta activation, per signed-in account on this browser. Photo items are not equivalent to API requests saved; provider tokens and billing are not measured.</p></details>
+            <section id="ve-coach" class="bg-[#112240] border border-[#1E3A5F] rounded-xl p-3 space-y-3">
+              <h3 class="text-sm font-bold text-amber-300">Personal Review Coach</h3>
+              <p id="ve-coach-plan" class="text-xs text-slate-300"></p>
+              <div id="ve-coach-topics" class="space-y-2"></div>
+              <div class="flex flex-wrap gap-2"><button class="bg-amber-400 text-slate-950 rounded-lg px-3 py-2 text-xs font-bold" onclick="veCoachStart()">Start personalized practice</button><button class="border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs text-sky-300" onclick="veCoachFormula()">Review recommended formulas</button></div>
+              <div id="ve-coach-practice" class="hidden space-y-2"></div>
+              <p class="text-[10px] text-slate-400">Uses built-in questions and your recorded quiz performance; no AI calls. Coach results are stored separately on this browser and do not change board readiness estimates.</p>
+            </section>
             <!-- OVERALL PROJECTED RATING + THEORETICAL VS SOLVING SUMMARY -->
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3.5">
               <div class="flex items-center justify-between">
@@ -2292,9 +2300,45 @@ function calculatorSymbols(value = '') {
       return { bySubjMode, byTopic, totalSolving, totalTheory };
     }
 
+
+    let veCoachSession=null;
+    function veCoachTopics(user) {
+      return Object.values(computeAnalyticsBreakdown(user).byTopic).map(t=>({topic:t.topic,subject:t.subject,n:t.FORMULA.attempts+t.THEORY.attempts,k:t.FORMULA.correct+t.THEORY.correct})).filter(t=>t.n>=3).sort((a,b)=>a.k/a.n-b.k/b.n||b.n-a.n);
+    }
+    function veCoachRender(user) {
+      const root=document.getElementById('ve-coach-topics'),plan=document.getElementById('ve-coach-plan');if(!root||!plan)return;
+      const topics=veCoachTopics(user).slice(0,3);root.replaceChildren();
+      plan.textContent=topics.length?'Today: review your weakest measured topic, then practice up to 10 questions.':'Start a baseline practice session, or answer three existing quiz questions per topic to identify weak areas.';
+      for(const t of topics){const p=document.createElement('p');p.className='text-xs text-slate-200';p.textContent=t.topic+' · '+Math.round(t.k/t.n*100)+'% ('+t.n+' attempts)';root.append(p);}
+      if(veCoachSession?.owner!==user.id){veCoachSession=null;document.getElementById('ve-coach-practice').classList.add('hidden');}
+    }
+    function veCoachFormula(){
+      const u=getActiveUser();if(!u)return;const t=veCoachTopics(u)[0];switchTab('vault');veVaultView('FORMULA');setVaultCategory(t?.subject||'MATH');
+    }
+    function veCoachStart(){
+      const u=getActiveUser();if(!u)return;
+      const topics=veCoachTopics(u),misses=new Set([...Object.values(u.dailyAnswers||{}).filter(a=>a?.pickedCorrect===false),...veReadHistory(u,'mistake')].map(a=>a.originalItemId).filter(Boolean));
+      const rank=x=>(misses.has(x.id)?100:0)+Math.max(0,30-topics.findIndex(t=>t.topic===x.topic)*10)*(topics.some(t=>t.topic===x.topic)?1:0);
+      const pool=Object.values(EXERCISE_QUESTION_BANK).flat().filter(x=>x.id&&x.question&&x.answer&&Array.isArray(x.distractors)&&new Set([x.answer,...x.distractors].map(z=>String(z).trim().toLowerCase()).filter(Boolean)).size>=4);
+      const unique=[...new Map(pool.map(x=>[x.id,x])).values()];const items=pickRandomItems(unique,unique.length).sort((a,b)=>rank(b)-rank(a)).slice(0,10);
+      veCoachSession={owner:u.id,items,index:0,correct:0,answered:false,hints:0};veCoachQuestion();
+    }
+    function veCoachQuestion(){
+      const u=getActiveUser(),s=veCoachSession,root=document.getElementById('ve-coach-practice');if(!u||!s||s.owner!==u.id)return;
+      root.classList.remove('hidden');root.replaceChildren();
+      const add=(tag,txt,cls)=>{const el=document.createElement(tag);el.textContent=txt;el.className=cls;root.append(el);return el;};
+      if(s.index>=s.items.length){add('p',s.items.length?'Session complete: '+s.correct+' / '+s.items.length:'No eligible built-in questions found.','text-sm font-bold text-emerald-300');return;}
+      const q=s.items[s.index];add('p','Question '+(s.index+1)+' / '+s.items.length+' · '+(q.topic||q.subject),'text-xs text-amber-300');add('p',q.question,'text-sm text-white');
+      const feedback=add('p','','text-xs text-slate-300');const choices=document.createElement('div');choices.className='grid gap-2';root.append(choices);
+      const vals=[...new Map([q.answer,...q.distractors].map(x=>[String(x).trim().toLowerCase(),String(x).trim()])).values()].filter(Boolean).slice(0,4);
+      for(const val of pickRandomItems(vals,vals.length)){const btn=document.createElement('button');btn.className='text-left border border-[#1E3A5F] rounded-lg p-2 text-xs text-slate-200';btn.textContent=val;choices.append(btn);btn.onclick=()=>{if(s.answered||getActiveUser()?.id!==s.owner)return;s.answered=true;const ok=val===String(q.answer).trim();if(ok)s.correct++;feedback.textContent=(ok?'Correct.':'Not quite.')+' Recorded answer: '+q.answer;for(const b of choices.children)b.disabled=true;hint.disabled=true;const explanation=add('div','','math-sheet-box text-xs');explanation.innerHTML=formatSolutionText(q.solution||q.steps||q.formula||q.answer);typesetMath(root);const next=add('button','Next question','text-xs font-bold text-amber-300 p-2');next.onclick=()=>{s.index++;s.answered=false;s.hints=0;veCoachQuestion();};veSaveVaultRecord('coach',{id:crypto.randomUUID(),at:new Date().toISOString(),itemId:q.id,topic:q.topic,correct:ok,hints:s.hints}).catch(()=>{});};}
+      const hint=add('button','Show concept hint','text-xs text-sky-300 underline p-2');hint.onclick=()=>{if(s.answered)return;s.hints++;feedback.textContent=s.hints===1?'Identify the principle for '+(q.topic||q.subject)+'. Write down known values and required quantity.': 'Check applicable formulas, units and assumptions before selecting your answer.';if(s.hints>=2)hint.disabled=true;};typesetMath(root);
+    }
+
     function renderAnalyticsBreakdown(user) {
       if (!user) return;
       veHybridRenderStats();
+      veCoachRender(user);
       const { bySubjMode, byTopic, totalSolving, totalTheory } = computeAnalyticsBreakdown(user);
 
       const topics = Object.values(byTopic).map(t => ({topic:t.topic, subject:t.subject, attempts:t.FORMULA.attempts+t.THEORY.attempts, correct:t.FORMULA.correct+t.THEORY.correct})).filter(t=>t.attempts>=3).sort((a,b)=>a.correct/a.attempts-b.correct/b.attempts);
