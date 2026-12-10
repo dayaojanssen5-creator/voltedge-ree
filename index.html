@@ -702,6 +702,8 @@
                   </button>
                 </div>
                 <p class="text-[10px] text-slate-400">AI answers may be wrong. Quick answers are saved only after opening and reviewing a full solution.</p>
+                <div class="flex items-center gap-2"><label for="ve-expected-first" class="text-xs text-slate-300 flex-1">First printed question number <span class="text-slate-400">(optional)</span></label><input id="ve-expected-first" type="number" min="1" max="9999" step="1" inputmode="numeric" placeholder="e.g. 80" class="w-24 min-w-0 rounded-lg bg-[#0A192F] border border-[#1E3A5F] px-2 py-1.5 text-white text-sm"></div>
+                <p class="text-[10px] text-slate-400">Enter the first number to help check OCR. If blank, confirm the detected numbering before solving.</p>
                 <input id="ocr-gallery-input" type="file" accept="image/*" onchange="handleImageScanAndSolve(event)" class="hidden" />
 
                 <div>
@@ -3762,6 +3764,10 @@ function calculatorSymbols(value = '') {
         return;
       }
       if (Date.now() < scanCooldownUntil) { showToast(`AI cooldown: retry in ${Math.ceil((scanCooldownUntil-Date.now())/1000)} seconds.`); event.target.value = ""; return; }
+      const expectedInput=document.getElementById('ve-expected-first');
+      const expectedText=expectedInput?.value.trim()||'';
+      const expectedFirst=expectedText===''?null:Number(expectedText);
+      if(expectedFirst!==null&&(!Number.isInteger(expectedFirst)||expectedFirst<1||expectedFirst>9999)){showToast('Enter a valid first question number (1–9999).');event.target.value='';return;}
       const rawFiles = orderSelectedFiles(event.target.files);
       if (!rawFiles.length) return;
 
@@ -3866,8 +3872,19 @@ function calculatorSymbols(value = '') {
           }
           statusText.textContent = `Reading photo ${page.photo}/${pages.length}…`;
           const {base64: imageBase64, mimeType} = page.image;
-          const data = await call({operation: 'extract', imageBase64, mimeType});
+          const data = await call({operation: 'extract', imageBase64, mimeType, ...(expectedFirst===null?{}:{expectedFirstQuestionNumber:expectedFirst})});
           if (!Array.isArray(data.questions) || !data.questions.length) throw new Error('No questions recognized.');
+          const detectedNumbers=data.questions.map(q=>getScannedQuestionNumber({question:q.question}));
+          const numbered=detectedNumbers.filter(n=>n!==null);
+          if(data.numberingConflict|| (expectedFirst!==null&&detectedNumbers[0]!==expectedFirst)){
+            throw new Error('Question numbering could not be confirmed. Check the first printed number and retake or crop the photo; no answers were generated.');
+          }
+          const sequenceIssue=numbered.some((n,i)=>i>0&&n!==numbered[i-1]+1);
+          const range=numbered.length?'Q'+numbered[0]+'–Q'+numbered[numbered.length-1]:'No readable question numbers';
+          if(expectedFirst===null||sequenceIssue||numbered.length!==detectedNumbers.length){
+            const accepted=window.confirm('Detected numbering: '+range+' ('+data.questions.length+' items).\n'+(sequenceIssue?'Numbers contain gaps or are out of order.\n':'')+(numbered.length!==detectedNumbers.length?'Some numbers are unreadable.\n':'')+'Compare these numbers with your photo. Continue only if they match. If incorrect, cancel, enter the first printed number, and upload again.');
+            if(!accepted){page.numberingCancelled=true;throw new Error('Scan stopped before solving. Enter the correct first printed number and upload the photo again.');}
+          }
           const byText = new Set();
           page.questions = data.questions.flatMap((q, index) => {
             const key = q.question.trim().replace(/\s+/g,' ');
@@ -3994,7 +4011,7 @@ function calculatorSymbols(value = '') {
           })
         ];
         errorDetail.textContent = messages.join('\n'); errorDetail.classList.toggle('hidden', !messages.length);
-        const retryable = failedPages.length || missing.some(q => q.scanStatus === 'OK');
+        const retryable = failedPages.some(p=>!p.numberingCancelled) || missing.some(q => q.scanStatus === 'OK');
         retryScanWork = retryable ? runScan : null;
         retryButton.classList.toggle('hidden', !retryable);
         retryButton.textContent = 'Retry remaining questions / photos';
@@ -4027,6 +4044,7 @@ function calculatorSymbols(value = '') {
       document.getElementById('new-item-prompt').value = '';
       document.getElementById('auto-result-wrapper').classList.add('hidden');
       document.getElementById('auto-results-container').innerHTML = '';
+      const expectedInput=document.getElementById('ve-expected-first');if(expectedInput)expectedInput.value='';
       document.getElementById('ocr-preview-img').src = '';
       document.getElementById('ocr-preview-img').classList.add('hidden');
       const multiThumbs = document.getElementById('ocr-multi-thumbs');
