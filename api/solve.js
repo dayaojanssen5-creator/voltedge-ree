@@ -1048,11 +1048,11 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
           const firstPrintedNumber = Number.isInteger(parsed.firstPrintedNumber) ? parsed.firstPrintedNumber : null;
           const lastIncludedPrintedNumber = Number.isInteger(parsed.lastIncludedPrintedNumber) ? parsed.lastIncludedPrintedNumber : null;
           const numberingConflict = (firstPrintedNumber !== null && firstPrintedNumber !== numbers[0]) || (lastIncludedPrintedNumber !== null && lastIncludedPrintedNumber !== numbers[numbers.length - 1]);
-          if (expectedFirst !== null && (numbers[0] !== expectedFirst || numberingConflict)) { attempt.status = lastStatus = 422; continue; }
+          // Return readable transcription for explicit user review instead of discarding it on numbering disagreement.
           if (extracted.some(q => q.scanStatus === 'OK')) {
             const {moreQuestions,partial} = classifyExtraction(parsed, extracted, incomplete, MAX_SCAN_QUESTIONS);
             attempt.status = 200; attempt.durationMs = Date.now() - started;
-            return res.status(200).json({questions: extracted, moreQuestions, scanStatus: partial || numberingConflict ? 'PARTIAL' : 'OK', firstPrintedNumber, lastIncludedPrintedNumber, numberingConflict, model: servedModel, attempts});
+            return res.status(200).json({questions: extracted, moreQuestions, scanStatus: partial || numberingConflict || (expectedFirst !== null && numbers[0] !== expectedFirst) ? 'PARTIAL' : 'OK', firstPrintedNumber, lastIncludedPrintedNumber, numberingConflict: numberingConflict || (expectedFirst !== null && numbers[0] !== expectedFirst), model: servedModel, attempts});
           }
           attempt.status = lastStatus = 422; continue;
         }
