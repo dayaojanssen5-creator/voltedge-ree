@@ -806,6 +806,21 @@ export default async function handler(req, res) {
 
   try {
     const { imageBase64, mimeType, textPrompt, verifyAccuracy, verifiedSolution, autoLearn, calculatorModel: requestedCalculator, operation, batchQuestions, preferFallback, quickAnswer, assignedProvider, targetQuestionNumber, expectedFirstQuestionNumber } = req.body || {};
+    const quotaUrl=(process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://lfiujwlvkwmydpvusvxa.supabase.co').trim();
+    const quotaKey=(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+    const bearer=String(req.headers?.authorization||'');
+    if(!/^Bearer [^ ]+$/.test(bearer))return res.status(401).json({error:'Sign in to use the AI solver.'});
+    if(!quotaKey)return res.status(503).json({error:'AI budget service is not configured. Local review remains available.'});
+    const identity=await fetch(quotaUrl+'/auth/v1/user',{headers:{apikey:quotaKey,Authorization:bearer}});
+    if(!identity.ok)return res.status(401).json({error:'Sign in again to use the AI solver.'});
+    const account=await identity.json();
+    if(!account.id||!account.email_confirmed_at)return res.status(403).json({error:'Verified account required.'});
+    let scanReserved=false;
+    async function reserveAttempt(isScan){
+      const rr=await fetch(quotaUrl+'/rest/v1/rpc/ve_reserve_ai',{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_user:account.id,p_scan:isScan})});
+      if(!rr.ok)throw new Error('AI budget service unavailable');
+      return await rr.json();
+    }
     const calculatorModel = new Set(["auto","Canon F-789SGA","Casio fx-570MS"]).has(requestedCalculator) ? requestedCalculator : 'auto';
     const apiKey = (process.env.GEMINI_API_KEY || '').trim();
 
@@ -990,6 +1005,10 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       attempts.push(attempt);
       const started = Date.now();
       if (remaining <= 0) break;
+      let reservation;
+      try{reservation=await reserveAttempt(extracting && targetNumber===null && !scanReserved);}catch{return res.status(503).json({error:'AI budget service unavailable. Try local review.'});}
+      if(!reservation?.ok){lastStatus=429;attempt.status=429;break;}
+      if(extracting && targetNumber===null)scanReserved=true;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), Math.min(timeoutMs, remaining, models.length >= 3 ? Math.floor(48000 / models.length) : timeoutMs));
       try {
