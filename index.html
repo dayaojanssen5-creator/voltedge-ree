@@ -1181,7 +1181,7 @@
                 <p id="ve-owner-status" role="status" class="text-xs text-slate-300"></p>
                 <p class="text-[11px] text-slate-400">Daily provider attempts: shared cap 300. Scan starts: Owner 30, Beta 10, Regular 3. Resets midnight Philippine time.</p>
                 <button type="button" onclick="veShowOwnerStats()" class="text-xs text-sky-300 underline">Refresh API counters</button>
-                <p id="ve-owner-stats" class="text-xs text-slate-300 whitespace-pre-wrap"></p>
+                <p id="ve-owner-stats" class="text-xs text-slate-300 whitespace-pre-wrap"></p><div class="border-t border-[#1E3A5F] pt-3 space-y-2"><h4 class="text-sm font-bold text-amber-300">Notification Settings</h4><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="usage" disabled class="accent-amber-400">AI usage warnings (80% and 100%)</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="provider" disabled class="accent-amber-400">Repeated AI provider failures</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="security" disabled class="accent-amber-400">Critical security alerts</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="website" disabled class="accent-amber-400">Serious website errors</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="summary" disabled class="accent-amber-400">Daily performance summary</label><button type="button" onclick="veSaveNotifications()" class="w-full rounded-lg bg-amber-400 p-2 text-xs font-bold text-slate-950">Save notification settings</button><button type="button" onclick="veLoadNotifications()" class="text-xs text-sky-300 underline">Refresh alerts</button><p id="ve-notify-status" role="status" class="text-xs text-slate-400">Email delivery requires server configuration.</p><div id="ve-notify-events" class="text-xs text-slate-300 whitespace-pre-wrap"></div></div>
               </details>
               <button onclick="requestLogout()" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-bold text-xs transition flex items-center justify-center gap-2">
                 <span>Log Out / Switch Account</span>
@@ -5175,7 +5175,7 @@ function calculatorSymbols(value = '') {
       veAccountRole='regular';
       const panel=document.getElementById('ve-owner-center');if(panel){panel.hidden=true;panel.open=false;}
       const label=document.getElementById('ve-account-role');if(label)label.textContent='Account: Regular';
-      for(const id of ['ve-beta-email','ve-owner-status','ve-owner-stats']){const el=document.getElementById(id);if(el){if(id==='ve-beta-email')el.value='';else el.textContent='';}}
+      for(const id of ['ve-beta-email','ve-owner-status','ve-owner-stats','ve-notify-status','ve-notify-events']){const el=document.getElementById(id);if(el){if(id==='ve-beta-email')el.value='';else el.textContent='';}}
     }
     async function veLoadRole(){
       veResetRole();const uid=currentAuthUser?.id;if(!uid||!supabaseClient)return;
@@ -5184,7 +5184,7 @@ function calculatorSymbols(value = '') {
       veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner',beta:'Beta Tester',regular:'Regular'}[veAccountRole]);
       document.getElementById('ve-owner-center').hidden=veAccountRole!=='owner';
-      if(veAccountRole==='owner')veShowOwnerStats();
+      if(veAccountRole==='owner'){veShowOwnerStats();veLoadNotifications();}
       }catch{if(currentAuthUser?.id===uid)document.getElementById('ve-account-role').textContent='Account: role unavailable';}
     }
     async function veManageBeta(enable){
@@ -5193,6 +5193,14 @@ function calculatorSymbols(value = '') {
       if(!email.value.trim()||!email.checkValidity()){status.textContent='Enter a valid registered email.';return;}
       status.textContent='Updating role…';
       try{const {data,error}=await supabaseClient.rpc('ve_manage_beta',{target_email:email.value.trim(),enable_beta:enable});if(currentAuthUser?.id!==uid||veAccountRole!=='owner')return;if(error)throw error;status.textContent='Account role updated: '+data+'. The tester should sign in again.';}catch(e){if(currentAuthUser?.id===uid)status.textContent=e.message||'Role update failed.';}
+    }
+    async function veLoadNotifications(){
+      if(veAccountRole!=='owner')return;const uid=currentAuthUser?.id;const status=document.getElementById('ve-notify-status');const events=document.getElementById('ve-notify-events');
+      const checks=[...document.querySelectorAll('[data-ve-notify]')];checks.forEach(x=>x.disabled=true);
+      try{const [s,e]=await Promise.all([supabaseClient.from('ve_notification_settings').select('usage,provider,security,website,summary').eq('id',1).single(),supabaseClient.from('ve_notification_events').select('day,kind,source,occurrences,sent_at').order('updated_at',{ascending:false}).limit(20)]);if(currentAuthUser?.id!==uid||veAccountRole!=='owner')return;if(s.error||e.error)throw Error('Could not load notifications');checks.forEach(x=>{x.checked=!!s.data[x.dataset.veNotify];x.disabled=false;});const labels={usage80:'AI budget 80%',usage100:'AI budget 100%',provider:'Provider failures',security:'Security events',website:'Website errors',summary:'Daily summary'};events.textContent=(e.data||[]).filter(x=>x.kind!=='provider'||x.occurrences>=3).map(x=>x.day+' · '+labels[x.kind]+(x.source?' · '+x.source:'')+' · '+x.occurrences+(x.sent_at?' · emailed':'')).join('\n')||'No qualifying alerts recorded.';status.textContent='Preferences loaded. Email delivery requires server configuration.';}catch{if(currentAuthUser?.id===uid)status.textContent='Could not load notification settings.';}
+    }
+    async function veSaveNotifications(){
+      if(veAccountRole!=='owner')return;const uid=currentAuthUser?.id;const checks=[...document.querySelectorAll('[data-ve-notify]')];if(checks.some(x=>x.disabled))return;const values=Object.fromEntries(checks.map(x=>[x.dataset.veNotify,x.checked]));const status=document.getElementById('ve-notify-status');try{const {error}=await supabaseClient.from('ve_notification_settings').update(values).eq('id',1).select('id').single();if(currentAuthUser?.id!==uid)return;if(error)throw error;status.textContent='Notification preferences saved.';}catch{if(currentAuthUser?.id===uid)status.textContent='Could not save preferences.';}
     }
     async function veShowOwnerStats(){
       if(veAccountRole!=='owner')return;const uid=currentAuthUser?.id;const el=document.getElementById('ve-owner-stats');
