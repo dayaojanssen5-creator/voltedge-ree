@@ -5924,7 +5924,11 @@ function calculatorSymbols(value = '') {
     "note": "Applies to both Wye and Delta balanced loads when V_L and I_L are line-to-line voltage and line current. Use balanced sinusoidal steady-state RMS values. Define θ as voltage-current phase displacement; signed Q is positive for inductive loads. Distorted waveforms require true power-factor treatment. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits.",
     "topic": "Circuits",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits"
+    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -5935,7 +5939,11 @@ function calculatorSymbols(value = '') {
     "note": "Signed sum is valid for three-wire loads; angle formula requires balanced sinusoidal load and specified wattmeter connections. Use signed wattmeter readings; phase-angle sign depends on wattmeter connections. Use the correct quadrant and avoid dividing by zero at zero real power. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits.",
     "topic": "Circuits",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits"
+    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -5946,7 +5954,11 @@ function calculatorSymbols(value = '') {
     "note": "Use positive capacitor VAR for lagging-load correction; use signed reactive power if initial or target PF is leading. C is in F when Q is in var, V in RMS volts and f in Hz. For balanced three-phase banks, C per phase = Qtotal/(3ωVL²) in delta or Qtotal/(ωVL²) in wye. The single-phase capacitance equation uses voltage across the capacitor; bank formulas assume ideal balanced capacitors. Use positive magnitude for capacitive compensation of a lagging load. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits.",
     "topic": "Circuits",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits"
+    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -5957,7 +5969,11 @@ function calculatorSymbols(value = '') {
     "note": "Series RLC with constant series resistance. At resonance XL=XC, Z=R and PF=1. Reference: OpenStax University Physics 2, AC circuits summary: https://openstax.org/books/university-physics-volume-2/pages/15-summary.",
     "topic": "Circuits",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "OpenStax University Physics 2, AC circuits summary: https://openstax.org/books/university-physics-volume-2/pages/15-summary"
+    "reviewReference": "OpenStax University Physics 2, AC circuits summary: https://openstax.org/books/university-physics-volume-2/pages/15-summary",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/15-key-equations",
+    "formulaEvidenceScope": "Resonance frequency, quality factor and bandwidth identity."
   },
   {
     "type": "FORMULA",
@@ -5968,7 +5984,11 @@ function calculatorSymbols(value = '') {
     "note": "Requires positive Thevenin resistance and an adjustable passive load. For peak sinusoidal voltage use denominator 8R; for DC use 4R. For a purely resistive adjustable load RL = |ZTh|. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits.",
     "topic": "Circuits",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits"
+    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://eng.libretexts.org/Courses/Canada_College/Circuits_and_Devices/12%3A_AC_Circuit_Analysis_Theorems_and_Techniques/12.05%3A_Maximum_Power_Transfer_Theorem",
+    "formulaEvidenceScope": "Conjugate matching; power follows from matched-load current and real resistance."
   },
   {
     "type": "FORMULA",
@@ -5979,7 +5999,11 @@ function calculatorSymbols(value = '') {
     "note": "EMF equation assumes sinusoidal flux; E is RMS. Current ratio is ideal, neglecting excitation current. Impedance referred from secondary to primary is a²Z₂. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
     "topic": "Transformers",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals"
+    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/15-key-equations",
+    "formulaEvidenceScope": "Ideal turns ratios; separate sinusoidal EMF coefficient check pending."
   },
   {
     "type": "FORMULA",
@@ -5990,7 +6014,11 @@ function calculatorSymbols(value = '') {
     "note": "Maximum efficiency occurs when variable copper loss equals constant core loss (x² P_cu,FL = P_c). Voltage-regulation expression is approximate. Exact regulation is (|V_NL|−|V_FL|)/|V_FL| × 100% at fixed primary voltage and frequency. Efficiency assumes rated apparent power S, load fraction x and consistent power units. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
     "topic": "Transformers",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals"
+    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6001,7 +6029,11 @@ function calculatorSymbols(value = '') {
     "note": "Base impedance Z_B = (kV_B)² / MVA_B. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
     "topic": "Power systems",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/03%3A_Polyphase_Networks/3.07%3A_Introduction_To_Per-Unit_Systems",
+    "formulaEvidenceScope": "Per-unit normalization; exact base-conversion equation not fully independently checked."
   },
   {
     "type": "FORMULA",
@@ -6012,7 +6044,11 @@ function calculatorSymbols(value = '') {
     "note": "For 1 pu prefault voltage, fault MVA magnitude = MVA base / |Z_Th,pu|. Positive-sequence Thevenin impedance for a balanced fault; phasor current may be complex. Base uses three-phase MVA and line-line kV. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
     "topic": "Power systems",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6023,7 +6059,11 @@ function calculatorSymbols(value = '') {
     "note": "For a bolted SLG fault, fault impedance Z_f = 0. Reference: Kirtley, Unbalanced Faults: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/04%3A_Introduction_to_symmetrical_components/4.06%3A_Unbalanced_Faults.",
     "topic": "Power systems",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Kirtley, Unbalanced Faults: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/04%3A_Introduction_to_symmetrical_components/4.06%3A_Unbalanced_Faults"
+    "reviewReference": "Kirtley, Unbalanced Faults: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/04%3A_Introduction_to_symmetrical_components/4.06%3A_Unbalanced_Faults",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/04%3A_Introduction_to_symmetrical_components/4.06%3A_Unbalanced_Faults",
+    "formulaEvidenceScope": "Relevant fault chapter found; full page inaccessible during audit."
   },
   {
     "type": "FORMULA",
@@ -6034,7 +6074,11 @@ function calculatorSymbols(value = '') {
     "note": "Rotor frequency magnitude is |s|f; for normal motoring s≥0. Negative slip denotes generating operation. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
     "topic": "Induction motors",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals"
+    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6045,7 +6089,11 @@ function calculatorSymbols(value = '') {
     "note": "Ratio P_ag : P_cu,rotor : P_dev = 1 : s : (1 - s). Power-flow relations assume steady motoring operation; developed torque uses synchronous mechanical angular speed. Shaft power is developed power less rotational losses. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
     "topic": "Induction motors",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals"
+    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.02%3A_Operation-_Energy_Balance",
+    "formulaEvidenceScope": "Induction-machine air-gap power, slip and developed torque relations."
   },
   {
     "type": "FORMULA",
@@ -6056,7 +6104,11 @@ function calculatorSymbols(value = '') {
     "note": "Developed electromagnetic torque T_d = (P Φ Z I_a) / (2π A) = (E_b I_a) / ω_m. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
     "topic": "DC machines",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals"
+    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6067,7 +6119,11 @@ function calculatorSymbols(value = '') {
     "note": "Per-phase RMS values, negligible resistance, cylindrical rotor. Multiply by three for balanced three-phase total. Maximum real power at delta=90 degrees. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
     "topic": "Synchronous machines",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals"
+    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6078,7 +6134,11 @@ function calculatorSymbols(value = '') {
     "note": "AD−BC=1 for reciprocal networks. Regulation formula holds sending voltage fixed; use the same phase or line voltage basis. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
     "topic": "Power systems",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6089,7 +6149,11 @@ function calculatorSymbols(value = '') {
     "note": "Inductance L = 2 × 10⁻⁷ ln(D_m / D_s) H/m per phase. The GMD inductance expression assumes a transposed three-phase line and neglects earth effects; solid round nonmagnetic conductor for 0.7788r. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
     "topic": "Power systems",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6100,7 +6164,11 @@ function calculatorSymbols(value = '') {
     "note": "Air, transposed balanced line, neglect earth effects. Use total capacitance in farads for charging current. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
     "topic": "Power systems",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6111,7 +6179,11 @@ function calculatorSymbols(value = '') {
     "note": "At SIL, reactive power generated by line capacitance equals reactive power absorbed by line inductance. SIL expression uses lossless-line approximation with L and C per equal length units; line voltage in kV and surge impedance in ohms. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
     "topic": "Power systems",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6122,7 +6194,11 @@ function calculatorSymbols(value = '') {
     "note": "Z₁ is opposite Z_a in the standard triangle/wye diagram. Here Δ arms Za, Zb, Zc are opposite the corresponding Y legs Z1, Z2, Z3. Preserve that labeling; denominators must be nonzero. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits.",
     "topic": "Circuits",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits"
+    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_%28Fiore%29/06%3A_Analysis_Theorems_and_Techniques/6.7%3A_Delta-Y_Conversions",
+    "formulaEvidenceScope": "Delta-wye network equivalence; consistent opposite-arm labels."
   },
   {
     "type": "FORMULA",
@@ -6133,7 +6209,11 @@ function calculatorSymbols(value = '') {
     "note": "Zero-sequence current I_a0 = (1/3)(I_a + I_b + I_c). Operator a assumes positive phase sequence abc. Calculator mode depends on model. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
     "topic": "Power systems",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6144,7 +6224,11 @@ function calculatorSymbols(value = '') {
     "note": "1 lux = 1 lumen/m²; 1 foot-candle = 10.764 lux. Second expression assumes a horizontal receiving plane, vertical height h and horizontal offset r; angle measured from the surface normal. Reference: Suggested textbook for further verification: IES Lighting Handbook.",
     "topic": "Illumination",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: IES Lighting Handbook"
+    "reviewReference": "Suggested textbook for further verification: IES Lighting Handbook",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://www.nist.gov/publications/photometry-chapter-handbook-visual-optics",
+    "formulaEvidenceScope": "Photometry laws identified; horizontal-plane expression derived from geometry."
   },
   {
     "type": "FORMULA",
@@ -6155,7 +6239,11 @@ function calculatorSymbols(value = '') {
     "note": "LLF is the product of applicable light-loss factors. Maintenance factor can serve the same role when defined on the same basis. N is luminaires; round upward. Reference: Suggested textbook for further verification: IES Lighting Handbook.",
     "topic": "Illumination",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: IES Lighting Handbook"
+    "reviewReference": "Suggested textbook for further verification: IES Lighting Handbook",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6166,7 +6254,11 @@ function calculatorSymbols(value = '') {
     "note": "R is the equivalent resistance seen by the storage element with independent sources deactivated and dependent sources retained. Approximately 99.3% of the change is complete at 5τ. Applies to first-order linear time-invariant circuits after switching, with a finite constant final value. R is the resistance seen by the storage element. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits.",
     "topic": "Circuits",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits"
+    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/10-key-equations",
+    "formulaEvidenceScope": "RC transient; general first-order and RL forms still need matching source."
   },
   {
     "type": "FORMULA",
@@ -6177,7 +6269,11 @@ function calculatorSymbols(value = '') {
     "note": "In AC circuits, peak stored energy uses peak values I_m and V_m. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits.",
     "topic": "Circuits",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits"
+    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/8-summary; https://openstax.org/books/university-physics-volume-2/pages/14-summary",
+    "formulaEvidenceScope": "Electric and magnetic stored-energy relations."
   },
   {
     "type": "FORMULA",
@@ -6188,7 +6284,11 @@ function calculatorSymbols(value = '') {
     "note": "Flux density B = Φ / A (Tesla); Field intensity H = N I / l (A-turns/m). Uniform cross-section, linear permeability and negligible leakage/fringing for the simple reluctance formula. Reference: Suggested textbook for further verification: Hayt & Buck, Engineering Electromagnetics.",
     "topic": "Electromagnetics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Hayt & Buck, Engineering Electromagnetics"
+    "reviewReference": "Suggested textbook for further verification: Hayt & Buck, Engineering Electromagnetics",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6199,7 +6299,11 @@ function calculatorSymbols(value = '') {
     "note": "Lossless dispatch for generators not at output limits; enforce minimum/maximum outputs and use penalty factors when transmission losses are included. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
     "topic": "Power plant engineering",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6210,7 +6314,11 @@ function calculatorSymbols(value = '') {
     "note": "Diversity factor is always ≥ 1; Demand factor and Load factor are typically ≤ 1. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
     "topic": "Power plant engineering",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6221,7 +6329,11 @@ function calculatorSymbols(value = '') {
     "note": "AC resistance depends on conductor geometry, material, frequency and proximity effect; no universal 60 Hz multiplier. Skin depth is not itself the AC/DC resistance ratio; that ratio requires conductor geometry and a current-distribution model. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
     "topic": "Power systems",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6232,7 +6344,11 @@ function calculatorSymbols(value = '') {
     "note": "Rating ratio applies when the same two-winding transformer is reconnected in a suitable additive autotransformer arrangement within winding voltage/current limits. Closer terminal voltages increase rating advantage; efficiency also depends on losses. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
     "topic": "Transformers",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals"
+    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6243,7 +6359,11 @@ function calculatorSymbols(value = '') {
     "note": "For a bolted L-L fault with Z₁ = Z₂, |I_f,LL| = (√3 / 2) × |I_f,3φ| = 0.866 I_3φ. Phasor expression uses a b-c fault and abc phase sequence; V_f is the prefault phase-a Thevenin voltage. The 0.866 ratio additionally assumes equal positive and negative sequence impedances. Reference: Kirtley, Unbalanced Faults: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/04%3A_Introduction_to_symmetrical_components/4.06%3A_Unbalanced_Faults.",
     "topic": "Power systems",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Kirtley, Unbalanced Faults: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/04%3A_Introduction_to_symmetrical_components/4.06%3A_Unbalanced_Faults"
+    "reviewReference": "Kirtley, Unbalanced Faults: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/04%3A_Introduction_to_symmetrical_components/4.06%3A_Unbalanced_Faults",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/04%3A_Introduction_to_symmetrical_components/4.06%3A_Unbalanced_Faults",
+    "formulaEvidenceScope": "Relevant chapter located; full source check of phasor sign and fault ratio pending."
   },
   {
     "type": "FORMULA",
@@ -6255,7 +6375,11 @@ function calculatorSymbols(value = '') {
     "topic": "PEC formulas",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; official PEC edition/table verification pending.",
     "reviewReference": "PEC 2017 Part 1 §2.10.2.1(A), FPN No. 4; secondary reproduction: https://filipinoengineer.com/wiki/PEC%3APhilippine_Electrical_Code_2017_Part_1/Chapter_2._Wiring_and_Protection/Article_2.10_-_Branch_Circuits",
-    "sourceStatus": "pending-official-verification"
+    "sourceStatus": "pending-official-verification",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6263,11 +6387,15 @@ function calculatorSymbols(value = '') {
     "title": "PEC Motor Branch Circuit Conductor & OCPD",
     "formula": "$$I_{\\text{cond}} \\ge 1.25\\, I_{\\text{FLC}}, \\quad I_{\\text{breaker (inv-time)}} \\le 2.50\\, I_{\\text{FLC}}$$",
     "calc": "Use applicable code table full-load current where required; exceptions exist. Motor overload protection is a separate calculation, commonly based on nameplate current.",
-    "note": "For a qualifying continuous-duty single motor, use applicable code-table FLC rather than nameplate when required. The 250% value is a common table maximum for specified motors and inverse-time breakers, not a universal limit; standard-size and starting exceptions may apply. Overload protection is separate. Reference: PEC 2017 Part 1 §4.30.2.2(A), Table 4.30.4.2; secondary worked example: https://filipinoengineer.com/blog/2026/04/pec-2017-motors-motor-circuits-controllers-for-a-single-motor.html.",
+    "note": "For a qualifying continuous-duty single motor, use applicable code-table FLC rather than nameplate when required. The 250% value is a common table maximum for specified motors and inverse-time breakers, not a universal limit; standard-size and starting exceptions may apply. Overload protection is separate. Reference: PEC 2017 Part 1 §4.30.2.2(A), Table 4.30.4.2; secondary worked example: https://filipinoengineer.com/blog/2026/04/pec-2017-motors-motor-circuits-controllers-for-a-single-motor.html. The reproduced 2017 motor table supports 250% inverse-time breaker for the stated motor class, subject to exceptions and actual motor type.",
     "topic": "PEC formulas",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; official PEC edition/table verification pending.",
     "reviewReference": "PEC 2017 Part 1 §4.30.2.2(A), Table 4.30.4.2; secondary worked example: https://filipinoengineer.com/blog/2026/04/pec-2017-motors-motor-circuits-controllers-for-a-single-motor.html",
-    "sourceStatus": "pending-official-verification"
+    "sourceStatus": "pending-official-verification",
+    "formulaVerification": "pec-secondary-crosscheck",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://pdfcoffee.com/pec1-2017-philippine-electrical-code-part-1-2017-edition-pdf-free.html",
+    "formulaEvidenceScope": "PEC 2017 4.30.2.2 and Table 4.30.4.2; qualifying continuous-duty motor and applicable inverse-time breaker row."
   },
   {
     "type": "FORMULA",
@@ -6279,7 +6407,11 @@ function calculatorSymbols(value = '') {
     "topic": "PEC formulas",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; official PEC edition/table verification pending.",
     "reviewReference": "PEC 2017 Part 1 §2.10.2.1(A), §2.10.2.2(A); secondary reproduction: https://filipinoengineer.com/wiki/PEC%3APhilippine_Electrical_Code_2017_Part_1/Chapter_2._Wiring_and_Protection/Article_2.10_-_Branch_Circuits",
-    "sourceStatus": "pending-official-verification"
+    "sourceStatus": "pending-official-verification",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6290,7 +6422,11 @@ function calculatorSymbols(value = '') {
     "note": "For continuous compounding, F = P e^(rn) and i_eff = e^r - 1. For periodic compounding i is effective rate per period and n counts periods; r is nominal annual rate and m periods/year. Continuous formula uses annual rate r and elapsed time t in years. Reference: OpenStax Principles of Finance §7.2: https://openstax.org/books/principles-finance/pages/7-2-time-value-of-money-tvm-basics.",
     "topic": "Economics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "OpenStax Principles of Finance §7.2: https://openstax.org/books/principles-finance/pages/7-2-time-value-of-money-tvm-basics"
+    "reviewReference": "OpenStax Principles of Finance §7.2: https://openstax.org/books/principles-finance/pages/7-2-time-value-of-money-tvm-basics",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/principles-finance/pages/7-2-time-value-of-money-tvm-basics",
+    "formulaEvidenceScope": "Periodic future worth checked; full effective-rate and continuous formulas still need matching reference."
   },
   {
     "type": "FORMULA",
@@ -6301,7 +6437,11 @@ function calculatorSymbols(value = '') {
     "note": "Ordinary annuity with end-of-period payments; i is effective rate per payment period. Perpetuity P=A/i for i>0. At i=0, P=F=nA. Reference: OpenStax Principles of Finance §8.2: https://openstax.org/books/principles-finance/pages/8-2-annuities.",
     "topic": "Economics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "OpenStax Principles of Finance §8.2: https://openstax.org/books/principles-finance/pages/8-2-annuities"
+    "reviewReference": "OpenStax Principles of Finance §8.2: https://openstax.org/books/principles-finance/pages/8-2-annuities",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/principles-finance-2e/pages/8-2-annuities",
+    "formulaEvidenceScope": "Ordinary-annuity present and future value."
   },
   {
     "type": "FORMULA",
@@ -6312,7 +6452,11 @@ function calculatorSymbols(value = '') {
     "note": "For 0<r<1 the pure exponential book value approaches zero without reaching it. Apply salvage-value floor and any required final-year adjustment or method switch; DDB rates may reach 100% for short lives. Declining balance rate r is per period. Apply any required salvage floor and method rules; DDB means twice straight-line rate, not twice depreciation amount. Reference: Suggested textbook for further verification: Blank & Tarquin, Engineering Economy.",
     "topic": "Economics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Blank & Tarquin, Engineering Economy"
+    "reviewReference": "Suggested textbook for further verification: Blank & Tarquin, Engineering Economy",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6323,7 +6467,11 @@ function calculatorSymbols(value = '') {
     "note": "Assumes constant unit price and variable cost, positive contribution margin p−v, and fixed costs over the relevant range. Reference: Suggested textbook for further verification: Blank & Tarquin, Engineering Economy.",
     "topic": "Economics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Blank & Tarquin, Engineering Economy"
+    "reviewReference": "Suggested textbook for further verification: Blank & Tarquin, Engineering Economy",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6334,7 +6482,11 @@ function calculatorSymbols(value = '') {
     "note": "Closed system, negligible kinetic and potential energy changes, Q positive into system and W positive out. For air near ordinary temperatures R≈0.287 kJ/(kg·K). Reference: Suggested textbook for further verification: Çengel & Boles, Thermodynamics: An Engineering Approach.",
     "topic": "Thermodynamics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Çengel & Boles, Thermodynamics: An Engineering Approach"
+    "reviewReference": "Suggested textbook for further verification: Çengel & Boles, Thermodynamics: An Engineering Approach",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/2-key-equations; https://openstax.org/books/university-physics-volume-2/pages/3-key-equations",
+    "formulaEvidenceScope": "Ideal gas law and first law under specified assumptions."
   },
   {
     "type": "FORMULA",
@@ -6345,7 +6497,11 @@ function calculatorSymbols(value = '') {
     "note": "Boundary work for a quasi-equilibrium polytropic process; n≠1 for general formula. Isothermal work assumes ideal gas. Isentropic relation assumes ideal gas with constant specific heats. Reference: Suggested textbook for further verification: Çengel & Boles, Thermodynamics: An Engineering Approach.",
     "topic": "Thermodynamics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Çengel & Boles, Thermodynamics: An Engineering Approach"
+    "reviewReference": "Suggested textbook for further verification: Çengel & Boles, Thermodynamics: An Engineering Approach",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/3-key-equations",
+    "formulaEvidenceScope": "Boundary-work integral; specific polytropic work derived, further source check pending."
   },
   {
     "type": "FORMULA",
@@ -6356,7 +6512,11 @@ function calculatorSymbols(value = '') {
     "note": "COP_HP = COP_R + 1. Carnot relations are reversible-cycle limits between absolute temperatures TH>TL>0. Reference: Suggested textbook for further verification: Çengel & Boles, Thermodynamics: An Engineering Approach.",
     "topic": "Thermodynamics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Çengel & Boles, Thermodynamics: An Engineering Approach"
+    "reviewReference": "Suggested textbook for further verification: Çengel & Boles, Thermodynamics: An Engineering Approach",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/4-key-equations",
+    "formulaEvidenceScope": "Reversible cycle efficiency and performance coefficients."
   },
   {
     "type": "FORMULA",
@@ -6367,7 +6527,11 @@ function calculatorSymbols(value = '') {
     "note": "Hydrostatic pressure P = ρ g h = γ h. Steady incompressible flow without branch flow; Bernoulli expression shown includes losses but no pump or turbine head. Add these terms when present. Reference: Suggested textbook for further verification: Çengel & Cimbala, Fluid Mechanics.",
     "topic": "Fluids",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Çengel & Cimbala, Fluid Mechanics"
+    "reviewReference": "Suggested textbook for further verification: Çengel & Cimbala, Fluid Mechanics",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "formulaEvidenceScope": "Continuity and Bernoulli framework; loss-extended equation needs separate source."
   },
   {
     "type": "FORMULA",
@@ -6378,7 +6542,11 @@ function calculatorSymbols(value = '') {
     "note": "Use Darcy, not Fanning, friction factor. For circular pipes Re below about 2300 is typically laminar, above about 4000 turbulent, with transition in between. Reference: Suggested textbook for further verification: Çengel & Cimbala, Fluid Mechanics.",
     "topic": "Fluids",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Çengel & Cimbala, Fluid Mechanics"
+    "reviewReference": "Suggested textbook for further verification: Çengel & Cimbala, Fluid Mechanics",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6389,7 +6557,11 @@ function calculatorSymbols(value = '') {
     "note": "Factor of Safety FS = Ultimate (or Yield) Strength / Allowable Stress. Axial stress is average normal stress for centric loading. PL/AE assumes constant P,A,E and linear elastic response. Reference: Suggested textbook for further verification: Hibbeler, Mechanics of Materials.",
     "topic": "Materials",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Hibbeler, Mechanics of Materials"
+    "reviewReference": "Suggested textbook for further verification: Hibbeler, Mechanics of Materials",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6400,7 +6572,11 @@ function calculatorSymbols(value = '') {
     "note": "Power transmitted by rotating shaft: P = T ω = 2π N T / 60. Circular shaft linear elastic torsion with constant T,J,G. Bending stress assumes linear elastic beam theory. θ in radians. Reference: Suggested textbook for further verification: Hibbeler, Mechanics of Materials.",
     "topic": "Materials",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Hibbeler, Mechanics of Materials"
+    "reviewReference": "Suggested textbook for further verification: Hibbeler, Mechanics of Materials",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6411,7 +6587,11 @@ function calculatorSymbols(value = '') {
     "note": "Range and flight-time formulas assume equal launch and landing heights, constant gravity and negligible drag. Reference: Suggested textbook for further verification: Hibbeler, Engineering Mechanics: Dynamics.",
     "topic": "Mechanics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Hibbeler, Engineering Mechanics: Dynamics"
+    "reviewReference": "Suggested textbook for further verification: Hibbeler, Engineering Mechanics: Dynamics",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-1/pages/4-key-equations",
+    "formulaEvidenceScope": "Projectile motion kinematics; range/height expressions follow algebraically."
   },
   {
     "type": "FORMULA",
@@ -6422,7 +6602,11 @@ function calculatorSymbols(value = '') {
     "note": "Impulse formula uses constant or average net force and constant mass. Elastic collision e=1; perfectly inelastic e=0. Restitution range 0–1 assumes ordinary passive collisions. Reference: Suggested textbook for further verification: Hibbeler, Engineering Mechanics: Dynamics.",
     "topic": "Mechanics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Hibbeler, Engineering Mechanics: Dynamics"
+    "reviewReference": "Suggested textbook for further verification: Hibbeler, Engineering Mechanics: Dynamics",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-1/pages/7-key-equations; https://openstax.org/books/university-physics-volume-1/pages/8-key-equations; https://openstax.org/books/university-physics-volume-1/pages/9-key-equations",
+    "formulaEvidenceScope": "Kinetic/potential energy and impulse momentum."
   },
   {
     "type": "FORMULA",
@@ -6433,7 +6617,11 @@ function calculatorSymbols(value = '') {
     "note": "Dilution assumes solute conserved; dilute solutions approximate hydrogen ion activity by concentration. Gas molar volume at 0°C and 1 atm is approximately 22.4 L. Reference: Suggested textbook for further verification: OpenStax Chemistry 2e.",
     "topic": "Chemistry",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: OpenStax Chemistry 2e"
+    "reviewReference": "Suggested textbook for further verification: OpenStax Chemistry 2e",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity; https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh",
+    "formulaEvidenceScope": "Molarity, dilution, pH concentration approximation; molality and activity definition need additional source."
   },
   {
     "type": "FORMULA",
@@ -6444,7 +6632,11 @@ function calculatorSymbols(value = '') {
     "note": "In saturation, V_CE(sat) ≈ 0.2 V and I_C < β I_B. Current gain relations approximate forward-active BJT operation; saturation VCE and VBE depend on device and conditions. Reference: Suggested textbook for further verification: Boylestad & Nashelsky, Electronic Devices and Circuit Theory.",
     "topic": "Electronics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Boylestad & Nashelsky, Electronic Devices and Circuit Theory"
+    "reviewReference": "Suggested textbook for further verification: Boylestad & Nashelsky, Electronic Devices and Circuit Theory",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6455,7 +6647,11 @@ function calculatorSymbols(value = '') {
     "note": "Voltage follower (unity-gain buffer) has R_f = 0, R₁ = ∞ → A_v = 1. Ideal op amp with negative feedback and linear operation. Follower directly connects output to inverting input. Reference: Suggested textbook for further verification: Boylestad & Nashelsky, Electronic Devices and Circuit Theory.",
     "topic": "Electronics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Boylestad & Nashelsky, Electronic Devices and Circuit Theory"
+    "reviewReference": "Suggested textbook for further verification: Boylestad & Nashelsky, Electronic Devices and Circuit Theory",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6466,7 +6662,11 @@ function calculatorSymbols(value = '') {
     "note": "Voltage ratio dB expression represents power ratio only for equal resistive impedances. +3.0103 dB doubles power. Shannon capacity assumes an additive white Gaussian noise channel; B in Hz and S/N a linear power ratio, not dB. Reference: Suggested textbook for further verification: Haykin, Communication Systems.",
     "topic": "Electronics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Haykin, Communication Systems"
+    "reviewReference": "Suggested textbook for further verification: Haykin, Communication Systems",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6477,7 +6677,11 @@ function calculatorSymbols(value = '') {
     "note": "Use correct quadrant; angle undefined at origin. Reference: OpenStax Precalculus 2e ch. 8: https://openstax.org/books/precalculus-2e/pages/8-key-concepts.",
     "topic": "Complex numbers",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "OpenStax Precalculus 2e ch. 8: https://openstax.org/books/precalculus-2e/pages/8-key-concepts"
+    "reviewReference": "OpenStax Precalculus 2e ch. 8: https://openstax.org/books/precalculus-2e/pages/8-key-concepts",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/precalculus-2e/pages/8-key-concepts",
+    "formulaEvidenceScope": "Polar/rectangular conversion; atan2 selects the appropriate quadrant."
   },
   {
     "type": "FORMULA",
@@ -6488,7 +6692,11 @@ function calculatorSymbols(value = '') {
     "note": "For nonzero z, complex log is ln r+j(θ+2πk), k integer; principal log uses principal argument. Euler formula uses radians. Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics.",
     "topic": "Complex numbers",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics"
+    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/precalculus-2e/pages/8-key-equations",
+    "formulaEvidenceScope": "Complex polar powers; complex logarithm and Euler identity need separate matching reference."
   },
   {
     "type": "FORMULA",
@@ -6499,7 +6707,11 @@ function calculatorSymbols(value = '') {
     "note": "For real coefficients and a≠0: Δ>0 distinct real roots; Δ=0 repeated real root; Δ<0 complex conjugate roots. Reference: Suggested textbook for further verification: OpenStax Precalculus 2e.",
     "topic": "Algebra",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: OpenStax Precalculus 2e"
+    "reviewReference": "Suggested textbook for further verification: OpenStax Precalculus 2e",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6510,7 +6722,11 @@ function calculatorSymbols(value = '') {
     "note": "Infinite GP sum requires |r|<1. Harmonic progression terms are reciprocals of an arithmetic progression. Finite geometric sum uses r≠1; for r=1 it equals ng1. Infinite sum requires |r|<1. Reference: OpenStax Precalculus 2e ch. 11: https://openstax.org/books/precalculus-2e/pages/11-key-concepts.",
     "topic": "Series",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "OpenStax Precalculus 2e ch. 11: https://openstax.org/books/precalculus-2e/pages/11-key-concepts"
+    "reviewReference": "OpenStax Precalculus 2e ch. 11: https://openstax.org/books/precalculus-2e/pages/11-key-concepts",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/precalculus-2e/pages/11-key-equations",
+    "formulaEvidenceScope": "Arithmetic/geometric terms and sums."
   },
   {
     "type": "FORMULA",
@@ -6521,7 +6737,11 @@ function calculatorSymbols(value = '') {
     "note": "Inradius r = K / s; Circumradius R = (abc) / (4K). Nondegenerate plane triangle. Law of sines can have two valid solutions in SSA cases. Reference: Suggested textbook for further verification: OpenStax Precalculus 2e.",
     "topic": "Trigonometry",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: OpenStax Precalculus 2e"
+    "reviewReference": "Suggested textbook for further verification: OpenStax Precalculus 2e",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/precalculus-2e/pages/8-key-equations",
+    "formulaEvidenceScope": "Plane triangle laws and area."
   },
   {
     "type": "FORMULA",
@@ -6532,7 +6752,11 @@ function calculatorSymbols(value = '') {
     "note": "Essential for integrating even powers of sine and cosine. Half-angle square roots require the sign from the quadrant; identities use consistent angle units. Reference: Suggested textbook for further verification: OpenStax Precalculus 2e.",
     "topic": "Trigonometry",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: OpenStax Precalculus 2e"
+    "reviewReference": "Suggested textbook for further verification: OpenStax Precalculus 2e",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/precalculus-2e/pages/7-key-concepts",
+    "formulaEvidenceScope": "Double-angle and half-angle/power reduction identities."
   },
   {
     "type": "FORMULA",
@@ -6543,7 +6767,11 @@ function calculatorSymbols(value = '') {
     "note": "Use a as the semimajor axis for ellipse or transverse semiaxis for hyperbola. For parabola p is the signed vertex-to-focus displacement; latus rectum length =4|p|. Rotate/swap axes for other orientations. Reference: OpenStax Calculus 2 §7.5: https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections.",
     "topic": "Analytic geometry",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "OpenStax Calculus 2 §7.5: https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections"
+    "reviewReference": "OpenStax Calculus 2 §7.5: https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections",
+    "formulaEvidenceScope": "Standard conic equations and axis orientation."
   },
   {
     "type": "FORMULA",
@@ -6554,7 +6782,11 @@ function calculatorSymbols(value = '') {
     "note": "For nonvertical perpendicular lines m₁m₂=−1; vertical and horizontal lines are also perpendicular. Point-to-line formula requires A and B not both zero. Reference: Suggested textbook for further verification: OpenStax Precalculus 2e.",
     "topic": "Analytic geometry",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: OpenStax Precalculus 2e"
+    "reviewReference": "Suggested textbook for further verification: OpenStax Precalculus 2e",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6565,7 +6797,11 @@ function calculatorSymbols(value = '') {
     "note": "For real ln u require u>0; derivative of ln|u| is u′/u for u≠0. d(arctan u)/dx=u′/(1+u²). Use radians for trigonometric differentiation. Numerical derivatives are checks only, not symbolic proof. Reference: Suggested textbook for further verification: OpenStax Calculus.",
     "topic": "Calculus",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: OpenStax Calculus"
+    "reviewReference": "Suggested textbook for further verification: OpenStax Calculus",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/calculus-volume-1/pages/3-key-equations",
+    "formulaEvidenceScope": "Differentiation and chain rule."
   },
   {
     "type": "FORMULA",
@@ -6576,7 +6812,11 @@ function calculatorSymbols(value = '') {
     "note": "Require applicable differentiability, nonzero denominator derivative near the limit point, and existence of derivative-ratio limit (finite or appropriate infinite). sin x/x→1 uses radians. Check the indeterminate form and theorem hypotheses; one nearby value is not proof of a limit. Check left/right limits separately when required. Reference: OpenStax Calculus 1 §4.8: https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule.",
     "topic": "Calculus",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "OpenStax Calculus 1 §4.8: https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+    "reviewReference": "OpenStax Calculus 1 §4.8: https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
+    "formulaEvidenceScope": "Indeterminate forms and theorem conditions."
   },
   {
     "type": "FORMULA",
@@ -6587,7 +6827,11 @@ function calculatorSymbols(value = '') {
     "note": "Use calculator ∫dx key to verify definite integrals directly. The arctangent antiderivative requires a>0 in the standard parameter convention; include integration constant. Reference: Suggested textbook for further verification: OpenStax Calculus.",
     "topic": "Calculus",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: OpenStax Calculus"
+    "reviewReference": "Suggested textbook for further verification: OpenStax Calculus",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/calculus-volume-2/pages/3-key-equations",
+    "formulaEvidenceScope": "Integration by parts; arctangent antiderivative follows by differentiation."
   },
   {
     "type": "FORMULA",
@@ -6598,7 +6842,11 @@ function calculatorSymbols(value = '') {
     "note": "Include arbitrary integration constant C; apply initial condition if provided. Work on intervals where coefficients are continuous. Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics.",
     "topic": "Differential equations",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics"
+    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/calculus-volume-2/pages/4-5-first-order-linear-equations",
+    "formulaEvidenceScope": "Integrating-factor solution."
   },
   {
     "type": "FORMULA",
@@ -6609,7 +6857,11 @@ function calculatorSymbols(value = '') {
     "note": "Repeated root r₁ = r₂ = r: y = (C₁ + C₂x)e^(rx). Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics.",
     "topic": "Differential equations",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics"
+    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/calculus-volume-3/pages/7-key-concepts",
+    "formulaEvidenceScope": "Second-order linear solution framework; all root cases not independently confirmed."
   },
   {
     "type": "FORMULA",
@@ -6620,7 +6872,11 @@ function calculatorSymbols(value = '') {
     "note": "For t^n table n is a nonnegative integer; transforms require appropriate convergence region. Final value theorem requires all poles of sF(s) in open left half-plane after cancellation. Initial value assumes suitable finite right-hand limit and no impulse. Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics.",
     "topic": "Transforms",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics"
+    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6631,7 +6887,11 @@ function calculatorSymbols(value = '') {
     "note": "For nonzero vectors, zero dot product implies perpendicularity and zero cross product implies parallel or antiparallel directions. Vector dot/cross formulas use Euclidean vectors in R³; cross product direction by right-hand rule. Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics.",
     "topic": "Linear algebra",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics"
+    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-1/pages/2-key-equations",
+    "formulaEvidenceScope": "Scalar and vector product identities."
   },
   {
     "type": "FORMULA",
@@ -6642,7 +6902,11 @@ function calculatorSymbols(value = '') {
     "note": "A square matrix is singular (non-invertible) if and only if det(A) = 0. Matrix inverse and Cramer's rule require nonzero determinant. For Ax=b, replace column i of A by b to form Ai. Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics.",
     "topic": "Linear algebra",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics"
+    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/precalculus-2e/pages/9-8-solving-systems-with-cramers-rule",
+    "formulaEvidenceScope": "Cramer's rule checked; inverse formula also follows by direct multiplication."
   },
   {
     "type": "FORMULA",
@@ -6653,7 +6917,11 @@ function calculatorSymbols(value = '') {
     "note": "Use Permutation when order matters; Combination when order does NOT matter. Permutation/combination formulas require integer 0≤r≤n; binomial requires independent Bernoulli trials with fixed p. Reference: Suggested textbook for further verification: OpenStax Introductory Statistics.",
     "topic": "Probability",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: OpenStax Introductory Statistics"
+    "reviewReference": "Suggested textbook for further verification: OpenStax Introductory Statistics",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/precalculus-2e/pages/11-key-equations; https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution",
+    "formulaEvidenceScope": "Counting and binomial model."
   },
   {
     "type": "FORMULA",
@@ -6664,7 +6932,11 @@ function calculatorSymbols(value = '') {
     "note": "Empirical Rule: ~68% within ±1σ, ~95% within ±2σ, ~99.7% within ±3σ. Standardization requires σ>0; sample variance requires n≥2. Empirical rule applies to approximately normal distributions. Calculator menu varies by model. Reference: Suggested textbook for further verification: OpenStax Introductory Statistics.",
     "topic": "Statistics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
-    "reviewReference": "Suggested textbook for further verification: OpenStax Introductory Statistics"
+    "reviewReference": "Suggested textbook for further verification: OpenStax Introductory Statistics",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data; https://openstax.org/books/introductory-statistics-2e/pages/6-formula-review",
+    "formulaEvidenceScope": "Standardization and sample spread."
   },
   {
     "type": "FORMULA",
@@ -6673,7 +6945,11 @@ function calculatorSymbols(value = '') {
     "title": "Luminous flux and solid angle",
     "formula": "$$\\Phi=I\\Omega,\\quad MSCP=\\frac{\\Phi_{4\\pi}}{4\\pi},\\quad MHSCP=\\frac{\\Phi_{2\\pi}}{2\\pi}$$",
     "note": "Constant intensity over the stated solid angle; flux in lm, intensity in cd, angle in sr. Hemisphere formula uses hemisphere flux.",
-    "calc": "628 ÷ (4 × π) ≈ 49.97 cd"
+    "calc": "628 ÷ (4 × π) ≈ 49.97 cd",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://www.nist.gov/publications/photometry-chapter-handbook-visual-optics",
+    "formulaEvidenceScope": "Photometric quantities and solid-angle relation; MSCP/MHSCP definitions need additional source."
   },
   {
     "type": "FORMULA",
@@ -6682,7 +6958,11 @@ function calculatorSymbols(value = '') {
     "title": "Luminous efficacy",
     "formula": "$$K=\\frac{\\Phi}{P}$$",
     "note": "Flux in lumens, electrical input in watts; result lm/W.",
-    "calc": "87.5 × 4 × π ÷ 150 = 7.33 lm/W"
+    "calc": "87.5 × 4 × π ÷ 150 = 7.33 lm/W",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://technav.ieee.org/topic/photometry/",
+    "formulaEvidenceScope": "Lumens per watt definition; electrical input convention stated in entry."
   },
   {
     "type": "FORMULA",
@@ -6691,7 +6971,11 @@ function calculatorSymbols(value = '') {
     "title": "Illuminance and unit conversion",
     "formula": "$$E=\\frac{\\Phi_{\\rm received}}{A},\\quad 1\\,\\mathrm{fc}=10.7639\\,\\mathrm{lx}$$",
     "note": "Average illuminance; 1 phot = 10000 lx. Use square feet with foot-candles and square metres with lux.",
-    "calc": "1662 ÷ 10.7639 = 154.41 fc"
+    "calc": "1662 ÷ 10.7639 = 154.41 fc",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://www.nist.gov/publications/photometry-chapter-handbook-visual-optics",
+    "formulaEvidenceScope": "Illuminance definition; unit conversions require separate check."
   },
   {
     "type": "FORMULA",
@@ -6700,7 +6984,11 @@ function calculatorSymbols(value = '') {
     "title": "Vertical surface illuminance",
     "formula": "$$E_v=\\frac{Is}{d^3},\\quad d=\\sqrt{h^2+s^2}$$",
     "note": "Point source; vertical surface faces horizontal displacement s. I in cd, distances in m, E in lx.",
-    "calc": "100 × 3 ÷ (√(2²+3²))³ = 6.40 lx"
+    "calc": "100 × 3 ÷ (√(2²+3²))³ = 6.40 lx",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://www.nist.gov/publications/photometry-chapter-handbook-visual-optics",
+    "formulaEvidenceScope": "Cosine and inverse-square laws; vertical-plane expression is geometric derivation."
   },
   {
     "type": "FORMULA",
@@ -6709,7 +6997,11 @@ function calculatorSymbols(value = '') {
     "title": "Lamp displacement for changed illumination",
     "formula": "$$d_2=\\frac{d_1}{\\sqrt{k}},\\quad \\Delta d=d_1-d_2$$",
     "note": "Same source and normal incidence; k=E2/E1. Distinguish distance moved from remaining distance.",
-    "calc": "70 − 70 ÷ √2 = 20.50 cm"
+    "calc": "70 − 70 ÷ √2 = 20.50 cm",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://www.nist.gov/publications/photometry-chapter-handbook-visual-optics",
+    "formulaEvidenceScope": "Inverse-square law supports derivation; exact displacement expression derived."
   },
   {
     "type": "FORMULA",
@@ -6718,7 +7010,11 @@ function calculatorSymbols(value = '') {
     "title": "Equal illuminance between two sources",
     "formula": "$$x=\\frac{D\\sqrt{I_1}}{\\sqrt{I_1}+\\sqrt{I_2}}$$",
     "note": "Normal incidence on opposite faces between point sources; x measured from source 1.",
-    "calc": "10 × √20 ÷ (√20 + √40) = 4.142 m"
+    "calc": "10 × √20 ÷ (√20 + √40) = 4.142 m",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://www.nist.gov/publications/photometry-chapter-handbook-visual-optics",
+    "formulaEvidenceScope": "Inverse-square law supports equality derivation; source arrangement conditions retained."
   },
   {
     "type": "FORMULA",
@@ -6727,7 +7023,11 @@ function calculatorSymbols(value = '') {
     "title": "Floodlighting lumen estimate",
     "formula": "$$N=\\frac{EA W_f}{KPn_l\\,CU\\,MF}$$",
     "note": "E target illuminance, A area, K lm/W, P W/lamp, n_l lamps/luminaire, W_f stated waste factor. Round upward for minimum count.",
-    "calc": "75 × 42 × 16 × 1.2 ÷ (20 × 1000 × 0.4 × 0.77) = 9.818 → 10 luminaires"
+    "calc": "75 × 42 × 16 × 1.2 ÷ (20 × 1000 × 0.4 × 0.77) = 9.818 → 10 luminaires",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6736,7 +7036,11 @@ function calculatorSymbols(value = '') {
     "title": "Cavity ratio and mounting height",
     "formula": "$$h_{rc}=H-h_{cc}-h_{fc},\\quad CR=\\frac{5h_c(L+W)}{LW}$$",
     "note": "Use relevant cavity height for CCR, RCR or FCR; all lengths in same unit.",
-    "calc": "5 × 0.75 × (8+6) ÷ (8×6) = 1.09375"
+    "calc": "5 × 0.75 × (8+6) ÷ (8×6) = 1.09375",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6745,7 +7049,11 @@ function calculatorSymbols(value = '') {
     "title": "Spacing and maintenance factors",
     "formula": "$$SHR=\\frac{S}{H_m},\\quad MF=LLD\\cdot LDD\\cdot RSDD\\cdot LBO$$",
     "note": "Mounting height above work plane; product of applicable light-loss factors. CU is received work-plane flux divided by reference emitted flux.",
-    "calc": "0.9 × 0.95 × 0.95 × 1 = 0.81225"
+    "calc": "0.9 × 0.95 × 0.95 × 1 = 0.81225",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6754,7 +7062,11 @@ function calculatorSymbols(value = '') {
     "title": "Grouped demand and current",
     "formula": "$$MD=\\sum n_iP_iDF_i,\\quad I=\\frac{MD}{V\\,PF}$$",
     "note": "Single phase, MD in W; for VA divide by V only. Use group factors supplied or verified for applicable code.",
-    "calc": "(2×3000×0.75+2×4000×0.65) ÷ 230 = 42.17 A at unity PF"
+    "calc": "(2×3000×0.75+2×4000×0.65) ÷ 230 = 42.17 A at unity PF",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6763,7 +7075,11 @@ function calculatorSymbols(value = '') {
     "title": "Corrected conductor ampacity",
     "formula": "$$I_z=I_{\\rm base}DF\\,CF,\\quad I_{\\rm base}=\\frac{I_{\\rm required}}{DF\\,CF}$$",
     "note": "DF conductor grouping factor; CF ambient correction. Use applicable insulation/material and termination limits. Not breaker rating.",
-    "calc": "30 × 0.80 × 0.82 = 19.68 A"
+    "calc": "30 × 0.80 × 0.82 = 19.68 A",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6772,7 +7088,11 @@ function calculatorSymbols(value = '') {
     "title": "Bundled conductor equivalent GMR",
     "formula": "$$D_{s2}=\\sqrt{D_s d},\\quad D_{s3}=\\sqrt[3]{D_s d^2},\\quad D_{s4}=\\sqrt[4]{\\sqrt2 D_s d^3}$$",
     "note": "Symmetric two, equilateral three and square four bundles; use physical radius instead of GMR for capacitance.",
-    "calc": "√(0.01 × 0.4) = 0.06325 m"
+    "calc": "√(0.01 × 0.4) = 0.06325 m",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6781,7 +7101,11 @@ function calculatorSymbols(value = '') {
     "title": "Line inductance and reactance",
     "formula": "$$L=2\\times10^{-7}\\ln(D_m/D_s),\\quad X=2\\pi f L\\ell$$",
     "note": "H/m per phase of transposed balanced line; length in m for X in ohms. Solid nonmagnetic GMR=0.7788r.",
-    "calc": "2E−7 × ln(4/0.01) = 1.1983 µH/m"
+    "calc": "2E−7 × ln(4/0.01) = 1.1983 µH/m",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6790,7 +7114,11 @@ function calculatorSymbols(value = '') {
     "title": "Travelling wave reflection",
     "formula": "$$\\Gamma=\\frac{Z_L-Z_c}{Z_L+Z_c},\\quad V_r=\\Gamma V_i,\\quad I_r=-\\Gamma I_i$$",
     "note": "Current sign uses incident direction reference. Open voltage doubles; short current doubles; matched no reflection.",
-    "calc": "(100−400) ÷ (100+400) = −0.6"
+    "calc": "(100−400) ÷ (100+400) = −0.6",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6799,7 +7127,11 @@ function calculatorSymbols(value = '') {
     "title": "Underground cable insulation and capacitance",
     "formula": "$$R=\\frac{\\rho}{2\\pi\\ell}\\ln\\frac{b}{a},\\quad C'=\\frac{2\\pi\\epsilon}{\\ln(b/a)},\\quad C_n=C_s+3C_c$$",
     "note": "Coaxial homogeneous insulation; R is radial insulation resistance for length ℓ, not conductor resistance. C′ is capacitance per metre. Cn=Cs+3Cc applies to the symmetric three-core belted cable equivalent model.",
-    "calc": "2 × π × 8.854E−12 × 3 ÷ ln(2) = 2.408E−10 F/m"
+    "calc": "2 × π × 8.854E−12 × 3 ÷ ln(2) = 2.408E−10 F/m",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6808,7 +7140,11 @@ function calculatorSymbols(value = '') {
     "title": "Level-support sag and tension",
     "formula": "$$y=\\frac{w\\ell^2}{8H},\\quad T=\\sqrt{H^2+(w\\ell/2)^2}$$",
     "note": "Parabolic approximation, w N/m horizontal length, H horizontal tension N; sag in m.",
-    "calc": "10 × 100² ÷ (8 × 10000) = 1.25 m"
+    "calc": "10 × 100² ÷ (8 × 10000) = 1.25 m",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6817,7 +7153,11 @@ function calculatorSymbols(value = '') {
     "title": "Exact catenary sag and length",
     "formula": "$$y=\\frac{H}{w}\\left[\\cosh\\frac{w\\ell}{2H}-1\\right],\\quad L_c=\\frac{2H}{w}\\sinh\\frac{w\\ell}{2H}$$",
     "note": "Level supports; uniform weight w per actual cable length. Use hyperbolic functions.",
-    "calc": "10000 ÷ 10 × (cosh(10×100÷20000)−1) = 1.2503 m"
+    "calc": "10000 ÷ 10 × (cosh(10×100÷20000)−1) = 1.2503 m",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6826,7 +7166,11 @@ function calculatorSymbols(value = '') {
     "title": "Transmission voltage regulation and efficiency",
     "formula": "$$\\%VR=\\frac{|V_{NL}|-|V_{FL}|}{|V_{FL}|}100,\\quad \\eta=\\frac{P_R}{P_S}$$",
     "note": "Hold sending voltage fixed; for ABCD model VNL=VS/A. Use consistent voltage basis and real powers.",
-    "calc": "(110−100) ÷ 100 × 100 = 10%"
+    "calc": "(110−100) ÷ 100 × 100 = 10%",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6835,7 +7179,11 @@ function calculatorSymbols(value = '') {
     "title": "Capacity, utilization and plant use factors",
     "formula": "$$CF=\\frac{E}{KT},\\quad UF=\\frac{MD}{K},\\quad PUF=\\frac{E}{Kt},\\quad OF=\\frac{t}{T}$$",
     "note": "K rated capacity, T total hours, t operating hours, E energy. CF=PUF×OF.",
-    "calc": "1200 ÷ (100 × 24) = 0.5"
+    "calc": "1200 ÷ (100 × 24) = 0.5",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6844,7 +7192,11 @@ function calculatorSymbols(value = '') {
     "title": "Hydroelectric power",
     "formula": "$$P=\\rho gQH_{\\rm net}\\eta$$",
     "note": "Water density kg/m³, flow m³/s, net head m, output W.",
-    "calc": "1000 × 9.81 × 2 × 10 × 0.8 = 156960 W"
+    "calc": "1000 × 9.81 × 2 × 10 × 0.8 = 156960 W",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6853,7 +7205,11 @@ function calculatorSymbols(value = '') {
     "title": "Thermal efficiency and heat rate",
     "formula": "$$\\eta=\\frac{W_{\\rm net}}{Q_{\\rm in}},\\quad HR=\\frac{3600}{\\eta}\\;\\mathrm{kJ/kWh}$$",
     "note": "Use same energy boundary; fuel-to-electric heat rate requires overall efficiency.",
-    "calc": "3600 ÷ 0.4 = 9000 kJ/kWh"
+    "calc": "3600 ÷ 0.4 = 9000 kJ/kWh",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6862,7 +7218,11 @@ function calculatorSymbols(value = '') {
     "title": "Two-part and three-part tariffs",
     "formula": "$$C=C_0+c_d MD+c_e E$$",
     "note": "Use specified billing demand basis (kW or kVA), energy kWh and actual tariff rates.",
-    "calc": "100 + 50×20 + 8×300 = 3500"
+    "calc": "100 + 50×20 + 8×300 = 3500",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6871,7 +7231,11 @@ function calculatorSymbols(value = '') {
     "title": "Conductor resistance and temperature",
     "formula": "$$R=\\rho\\ell/A,\\quad R_2=R_1[1+\\alpha_1(t_2-t_1)]$$",
     "note": "Uniform conductor, SI units; coefficient referenced to initial temperature.",
-    "calc": "10 × (1+0.004×30) = 11.2 Ω"
+    "calc": "10 × (1+0.004×30) = 11.2 Ω",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/9-key-equations",
+    "formulaEvidenceScope": "Resistance, resistivity and linear temperature approximation."
   },
   {
     "type": "FORMULA",
@@ -6880,7 +7244,11 @@ function calculatorSymbols(value = '') {
     "title": "Series and parallel resistance",
     "formula": "$$R_s=\\sum R_i,\\quad R_p=\\left(\\sum 1/R_i\\right)^{-1}$$",
     "note": "Series common current; parallel common voltage.",
-    "calc": "1 ÷ (1÷6+1÷3) = 2 Ω"
+    "calc": "1 ÷ (1÷6+1÷3) = 2 Ω",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/10-key-equations",
+    "formulaEvidenceScope": "Equivalent resistance in series/parallel."
   },
   {
     "type": "FORMULA",
@@ -6889,7 +7257,11 @@ function calculatorSymbols(value = '') {
     "title": "Joule heating and electrolysis",
     "formula": "$$W_R=I^2Rt=V_RIt,\\quad m=\\frac{MIt}{nF}$$",
     "note": "Resistive heating for constant current and resistance; VR is resistor voltage. Electrolysis assumes constant current; include current efficiency when applicable.",
-    "calc": "2² × 5 × 60 = 1200 J"
+    "calc": "2² × 5 × 60 = 1200 J",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/9-key-equations",
+    "formulaEvidenceScope": "Resistive energy/power; electrolysis formula needs separate source."
   },
   {
     "type": "FORMULA",
@@ -6898,7 +7270,11 @@ function calculatorSymbols(value = '') {
     "title": "Coulomb force and electric potential",
     "formula": "$$F=\\frac{|q_1q_2|}{4\\pi\\epsilon r^2},\\quad V=\\frac{q}{4\\pi\\epsilon r}$$",
     "note": "Point charges in homogeneous medium; force direction by charge signs, potential reference infinity.",
-    "calc": "9E9 × 1E−6 × 2E−6 ÷ 0.1² = 1.8 N"
+    "calc": "9E9 × 1E−6 × 2E−6 ÷ 0.1² = 1.8 N",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/5-key-equations; https://openstax.org/books/university-physics-volume-2/pages/7-key-equations",
+    "formulaEvidenceScope": "Coulomb force and point-charge potential."
   },
   {
     "type": "FORMULA",
@@ -6907,7 +7283,11 @@ function calculatorSymbols(value = '') {
     "title": "Capacitance geometry",
     "formula": "$$C_{\\rm plate}=\\frac{\\epsilon A}{d},\\quad C_{\\rm sphere}=4\\pi\\epsilon r,\\quad C_{\\rm coax}=\\frac{2\\pi\\epsilon\\ell}{\\ln(b/a)}$$",
     "note": "Ideal geometries; neglect fringing, use homogeneous permittivity and SI lengths.",
-    "calc": "8.854E−12 × 0.02 ÷ 0.001 = 177.08 pF"
+    "calc": "8.854E−12 × 0.02 ÷ 0.001 = 177.08 pF",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/8-key-equations",
+    "formulaEvidenceScope": "Parallel plate, cylindrical and isolated sphere limit."
   },
   {
     "type": "FORMULA",
@@ -6916,7 +7296,11 @@ function calculatorSymbols(value = '') {
     "title": "Layered dielectric capacitor",
     "formula": "$$C=\\frac{\\epsilon_0 A}{\\sum_i d_i/\\epsilon_{ri}}$$",
     "note": "Layers stacked normal to electric field; side-by-side regions instead add capacitances.",
-    "calc": "8.854E−12 × 0.01 ÷ (0.001/2+0.001/4) = 118.05 pF"
+    "calc": "8.854E−12 × 0.01 ÷ (0.001/2+0.001/4) = 118.05 pF",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/8-key-equations",
+    "formulaEvidenceScope": "Series capacitor model; stacked dielectric formula is a derivation."
   },
   {
     "type": "FORMULA",
@@ -6925,7 +7309,11 @@ function calculatorSymbols(value = '') {
     "title": "Capacitor combinations and pressure",
     "formula": "$$C_p=\\sum C_i,\\quad C_s=(\\sum 1/C_i)^{-1},\\quad p=\\frac{\\epsilon E^2}{2}$$",
     "note": "Pressure N/m²; total force is pressure times area. Parallel capacitors share voltage.",
-    "calc": "1 ÷ (1÷6+1÷3) = 2 µF for series"
+    "calc": "1 ÷ (1÷6+1÷3) = 2 µF for series",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/8-key-equations",
+    "formulaEvidenceScope": "Capacitor combinations checked; pressure formula needs separate source."
   },
   {
     "type": "FORMULA",
@@ -6934,7 +7322,11 @@ function calculatorSymbols(value = '') {
     "title": "Series RLC transient damping",
     "formula": "$$\\alpha=\\frac{R}{2L},\\quad \\omega_0=\\frac1{\\sqrt{LC}},\\quad s_{1,2}=-\\alpha\\pm\\sqrt{\\alpha^2-\\omega_0^2}$$",
     "note": "Overdamped if alpha>omega0, critical if equal, underdamped if smaller. Series topology only.",
-    "calc": "R=10 Ω, L=1 H, C=0.01 F: alpha=5, omega0=10 rad/s"
+    "calc": "R=10 Ω, L=1 H, C=0.01 F: alpha=5, omega0=10 rad/s",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/14-key-equations",
+    "formulaEvidenceScope": "Damped series RLC model; characteristic roots derived from differential equation."
   },
   {
     "type": "FORMULA",
@@ -6943,7 +7335,11 @@ function calculatorSymbols(value = '') {
     "title": "Waveform RMS and average",
     "formula": "$$X_{\\rm rms}=\\sqrt{\\frac1T\\int_0^T x^2dt},\\quad X_{\\rm avg}=\\frac1T\\int_0^T xdt$$",
     "note": "Sine RMS=peak/√2; signed full-cycle mean zero; rectified mean=2peak/π for full-wave.",
-    "calc": "100 ÷ √2 = 70.71 V rms"
+    "calc": "100 ÷ √2 = 70.71 V rms",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6952,7 +7348,11 @@ function calculatorSymbols(value = '') {
     "title": "Harmonic RMS and real power",
     "formula": "$$V_{\\rm rms}=\\sqrt{V_0^2+\\sum V_n^2},\\quad P=V_0I_0+\\sum V_nI_n\\cos\\phi_n$$",
     "note": "Harmonic amplitudes here are RMS; true PF=P/(Vrms Irms).",
-    "calc": "√(10²+30²+40²) = 50.99 V"
+    "calc": "√(10²+30²+40²) = 50.99 V",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6961,7 +7361,11 @@ function calculatorSymbols(value = '') {
     "title": "Parallel resonance quality factor",
     "formula": "$$\\omega_0=\\frac1{\\sqrt{LC}},\\quad Q=R\\sqrt{\\frac CL}$$",
     "note": "Ideal parallel R,L,C branches. Coil series resistance requires a different model.",
-    "calc": "1000 × √(1E−6/0.01) = 10"
+    "calc": "1000 × √(1E−6/0.01) = 10",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6970,7 +7374,11 @@ function calculatorSymbols(value = '') {
     "title": "Complex AC power",
     "formula": "$$S=VI^*=P+jQ,\\quad PF=P/|S|$$",
     "note": "RMS phasors, passive convention inductive Q positive and capacitive Q negative.",
-    "calc": "120 × 5 × cos(30°) = 519.62 W"
+    "calc": "120 × 5 × cos(30°) = 519.62 W",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6979,7 +7387,11 @@ function calculatorSymbols(value = '') {
     "title": "Alternator winding factors and generated EMF",
     "formula": "$$E_\\phi=4.44f\\Phi T K_pK_d,\\quad K_p=\\cos(\\alpha/2),\\quad K_d=\\frac{\\sin(q\\beta/2)}{q\\sin(\\beta/2)}$$",
     "note": "Series turns per phase T, flux Wb, short-pitch angle alpha, slot electrical angle beta, q slots/pole/phase.",
-    "calc": "4.44 × 60 × 0.02 × 100 × 0.95 × 0.96 = 485.91 V"
+    "calc": "4.44 × 60 × 0.02 × 100 × 0.95 × 0.96 = 485.91 V",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6988,7 +7400,11 @@ function calculatorSymbols(value = '') {
     "title": "Synchronous impedance test",
     "formula": "$$Z_s=\\frac{E_{OC,\\phi}}{I_{SC,\\phi}},\\quad X_s=\\sqrt{Z_s^2-R_a^2}$$",
     "note": "Same excitation and speed; convert line readings to phase values by connection.",
-    "calc": "√((120÷10)²−2²) = 11.83 Ω"
+    "calc": "√((120÷10)²−2²) = 11.83 Ω",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -6997,7 +7413,11 @@ function calculatorSymbols(value = '') {
     "title": "Wye-delta starting ratios",
     "formula": "$$\\frac{I_{L,Y}}{I_{L,\\Delta}}=\\frac13,\\quad \\frac{T_Y}{T_\\Delta}\\approx\\frac13$$",
     "note": "Same supply voltage and standstill impedance; motor rated for delta running.",
-    "calc": "90 ÷ 3 = 30 A starting line current"
+    "calc": "90 ÷ 3 = 30 A starting line current",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -7006,7 +7426,11 @@ function calculatorSymbols(value = '') {
     "title": "Blocked-rotor equivalent impedance",
     "formula": "$$R_e=\\frac{P_{BR}}{3I_\\phi^2},\\quad Z_e=\\frac{V_\\phi}{I_\\phi},\\quad X_e=\\sqrt{Z_e^2-R_e^2}$$",
     "note": "Balanced test; use phase voltage/current; reduced voltage analytical model.",
-    "calc": "900 ÷ (3×10²) = 3 Ω"
+    "calc": "900 ÷ (3×10²) = 3 Ω",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -7015,7 +7439,11 @@ function calculatorSymbols(value = '') {
     "title": "DC motor speed and torque",
     "formula": "$$T=\\frac{PZ\\Phi I_a}{2\\pi a},\\quad \\frac{N_2}{N_1}=\\frac{E_2\\Phi_1}{E_1\\Phi_2}$$",
     "note": "P poles, Z conductors, a paths, flux Wb, torque N·m. Constant machine geometry.",
-    "calc": "4 × 400 × 0.02 × 10 ÷ (2×π×4) = 12.73 N·m"
+    "calc": "4 × 400 × 0.02 × 10 ÷ (2×π×4) = 12.73 N·m",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -7024,7 +7452,11 @@ function calculatorSymbols(value = '') {
     "title": "Armature winding paths and current",
     "formula": "$$a_{\\rm lap}=mP,\\quad a_{\\rm wave}=2m,\\quad I_c=I_a/a$$",
     "note": "m winding multiplicity; P poles; balanced parallel paths.",
-    "calc": "40 ÷ 4 = 10 A per path"
+    "calc": "40 ÷ 4 = 10 A per path",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -7033,7 +7465,11 @@ function calculatorSymbols(value = '') {
     "title": "Hysteresis and eddy current loss scaling",
     "formula": "$$P_h\\propto fB_m^n,\\quad P_e\\propto f^2B_m^2t^2$$",
     "note": "Fixed geometry/material; n empirical, often 1.6 in exercises; t lamination thickness.",
-    "calc": "At fixed flux, doubling frequency doubles hysteresis and quadruples eddy loss."
+    "calc": "At fixed flux, doubling frequency doubles hysteresis and quadruples eddy loss.",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -7042,7 +7478,11 @@ function calculatorSymbols(value = '') {
     "title": "Magnetic force and coil torque",
     "formula": "$$F=|q|vB\\sin\\theta,\\quad F_c=BIl\\sin\\theta,\\quad T=NBIA\\sin\\theta$$",
     "note": "For torque theta is angle between coil normal and field; for force angle between velocity/current and field.",
-    "calc": "0.5 × 4 × 0.2 = 0.4 N at 90°"
+    "calc": "0.5 × 4 × 0.2 = 0.4 N at 90°",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/11-key-equations",
+    "formulaEvidenceScope": "Lorentz force, wire force and torque on coil."
   },
   {
     "type": "FORMULA",
@@ -7051,7 +7491,11 @@ function calculatorSymbols(value = '') {
     "title": "Magnetic field of wire, coil and solenoid",
     "formula": "$$B_{\\rm wire}=\\frac{\\mu I}{2\\pi r},\\quad B_{\\rm coil}=\\frac{\\mu NI}{2r},\\quad B_{\\rm sol}=\\frac{\\mu NI}{\\ell}$$",
     "note": "Ideal long wire, thin coil center, long solenoid; homogeneous linear medium.",
-    "calc": "4πE−7 × 100 × 2 ÷ 0.5 = 0.503 mT"
+    "calc": "4πE−7 × 100 × 2 ÷ 0.5 = 0.503 mT",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/12-key-equations",
+    "formulaEvidenceScope": "Ideal wire, coil and solenoid."
   },
   {
     "type": "FORMULA",
@@ -7060,7 +7504,11 @@ function calculatorSymbols(value = '') {
     "title": "Toroid and parallel conductor force",
     "formula": "$$B=\\frac{\\mu NI}{2\\pi r},\\quad \\frac Fl=\\frac{\\mu I_1I_2}{2\\pi d}$$",
     "note": "Ideal toroid and long parallel wires respectively; like-direction currents attract.",
-    "calc": "2E−7 × 10 × 20 ÷ 0.1 = 0.0004 N/m"
+    "calc": "2E−7 × 10 × 20 ÷ 0.1 = 0.0004 N/m",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/12-key-equations",
+    "formulaEvidenceScope": "Toroid and force between parallel conductors."
   },
   {
     "type": "FORMULA",
@@ -7069,7 +7517,11 @@ function calculatorSymbols(value = '') {
     "title": "Faraday induction and motional EMF",
     "formula": "$$e=-N\\frac{d\\Phi}{dt},\\quad |e|=Blv$$",
     "note": "Motional magnitude for perpendicular geometry; flux Wb; Lenz sign depends on reference.",
-    "calc": "200 × 0.003 ÷ 0.1 = 6 V magnitude"
+    "calc": "200 × 0.003 ÷ 0.1 = 6 V magnitude",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/13-key-equations",
+    "formulaEvidenceScope": "Faraday law and perpendicular motional EMF."
   },
   {
     "type": "FORMULA",
@@ -7078,7 +7530,11 @@ function calculatorSymbols(value = '') {
     "title": "Mutual and coupled inductance",
     "formula": "$$M=k\\sqrt{L_1L_2},\\quad L_s=L_1+L_2\\pm2M,\\quad L_p=\\frac{L_1L_2-M^2}{L_1+L_2\\mp2M}$$",
     "note": "Consistent dot polarity; parallel nonsingular case, k between zero and one.",
-    "calc": "0.5 × √(4×9) = 3 mH if L values in mH"
+    "calc": "0.5 × √(4×9) = 3 mH if L values in mH",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/14-summary",
+    "formulaEvidenceScope": "Mutual inductance concept; coupled series/parallel formulas need separate source."
   },
   {
     "type": "FORMULA",
@@ -7087,7 +7543,11 @@ function calculatorSymbols(value = '') {
     "title": "Gauss law and electric field",
     "formula": "$$\\oint \\mathbf D\\cdot d\\mathbf S=Q_{\\rm free},\\quad E_{\\rm line}=\\frac{\\lambda}{2\\pi\\epsilon r},\\quad E_{\\rm sheet}=\\frac{\\sigma_s}{2\\epsilon}$$",
     "note": "Infinite line and isolated infinite sheet in homogeneous medium; D=epsilon E.",
-    "calc": "1E−9 ÷ (2×π×8.854E−12×0.1) = 179.75 V/m"
+    "calc": "1E−9 ÷ (2×π×8.854E−12×0.1) = 179.75 V/m",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -7096,7 +7556,11 @@ function calculatorSymbols(value = '') {
     "title": "Potential gradient and Poisson equation",
     "formula": "$$\\mathbf E=-\\nabla V,\\quad \\nabla^2 V=-\\rho_v/\\epsilon$$",
     "note": "Electrostatics, constant permittivity; charge-free region gives Laplace equation.",
-    "calc": "For V=3x², Ex=−6x V/m."
+    "calc": "For V=3x², Ex=−6x V/m.",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "FORMULA",
@@ -7105,7 +7569,11 @@ function calculatorSymbols(value = '') {
     "title": "Maxwell field equations",
     "formula": "$$\\nabla\\cdot\\mathbf D=\\rho_f,\\quad \\nabla\\cdot\\mathbf B=0,\\quad \\nabla\\times\\mathbf E=-\\partial_t\\mathbf B,\\quad \\nabla\\times\\mathbf H=\\mathbf J_f+\\partial_t\\mathbf D$$",
     "note": "Macroscopic field equations; displacement current matters for time-varying fields.",
-    "calc": "Conceptual/vector calculation; use stated field components."
+    "calc": "Conceptual/vector calculation; use stated field components.",
+    "formulaVerification": "partial-source-check",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/16-key-equations",
+    "formulaEvidenceScope": "Integral vacuum Maxwell equations support model; macroscopic differential form needs separate source."
   },
   {
     "type": "FORMULA",
@@ -7114,7 +7582,11 @@ function calculatorSymbols(value = '') {
     "title": "Wave propagation and skin depth",
     "formula": "$$\\gamma=\\sqrt{j\\omega\\mu(\\sigma+j\\omega\\epsilon)},\\quad \\lambda=2\\pi/\\beta,\\quad \\delta_s=1/\\alpha$$",
     "note": "gamma=alpha+j beta, passive branch; skin depth for decaying field. Lossless alpha=0.",
-    "calc": "For beta=20 rad/m, λ=2π÷20=0.3142 m"
+    "calc": "For beta=20 rad/m, λ=2π÷20=0.3142 m",
+    "formulaVerification": "external-check-pending",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
   },
   {
     "type": "THEORY",
@@ -8170,12 +8642,16 @@ function calculatorSymbols(value = '') {
     "type": "FORMULA",
     "topic": "PEC formulas",
     "title": "Hermetic motor-compressor disconnect",
-    "formula": "$$I_D\\geq1.15I_{FLC}$$",
+    "formula": "$$I_D\\geq1.15\\max(I_{\\mathrm{rated-load}},I_{\\mathrm{branch-selection}})$$",
     "answer": "PEC 4.40.2.2(A)(1) as written on instructor board; Q12: 25 A × 1.15 = 28.75 A (C).",
-    "note": "Source: user-provided instructor whiteboard, PEC review questions 12–22. Classroom-confirmed; official code verification pending.",
+    "note": "Source: user-provided instructor whiteboard, PEC review questions 12–22. Classroom-confirmed; official code verification pending. Use greater nameplate rated-load or branch-circuit selection current; verify locked-rotor/horsepower rating and listed unfused switch exception. Classroom 25 A gives 28.75 A when it is the controlling current.",
     "trap": "Check applicable current definition and exceptions.",
     "calc": "",
-    "sourceStatus": "pending-official-verification"
+    "sourceStatus": "pending-official-verification",
+    "formulaVerification": "pec-secondary-crosscheck",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://pdfcoffee.com/pec1-2017-philippine-electrical-code-part-1-2017-edition-pdf-free.html",
+    "formulaEvidenceScope": "PEC 2017 4.40.2.2(A)(1), including greater current basis and exception."
   },
   {
     "cat": "ESAS",
@@ -8184,22 +8660,30 @@ function calculatorSymbols(value = '') {
     "title": "Multiple motor feeder minimum ampacity",
     "formula": "$$I_f\\geq1.25I_{max}+\\sum I_{other}$$",
     "answer": "PEC Article 4.30; classroom Q13: 1.25(34)+27+14 = 83.5 A.",
-    "note": "Source: user-provided instructor whiteboard, PEC review questions 12–22. Classroom-confirmed; official code verification pending.",
+    "note": "Source: user-provided instructor whiteboard, PEC review questions 12–22. Classroom-confirmed; official code verification pending. For a group with other loads also include 100% of noncontinuous nonmotor load and 125% of continuous nonmotor load, subject to duty exceptions.",
     "trap": "Use applicable motor full-load currents and other loads.",
     "calc": "",
-    "sourceStatus": "pending-official-verification"
+    "sourceStatus": "pending-official-verification",
+    "formulaVerification": "pec-secondary-crosscheck",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://pdfcoffee.com/pec1-2017-philippine-electrical-code-part-1-2017-edition-pdf-free.html",
+    "formulaEvidenceScope": "PEC 2017 4.30.2.4; continuous motor group and other load provisions."
   },
   {
     "cat": "ESAS",
     "type": "FORMULA",
     "topic": "PEC formulas",
     "title": "Multiple motor feeder non-time-delay fuse study method",
-    "formula": "$$I_F=3I_{max}+\\sum I_{other}$$",
+    "formula": "$$I_{\\mathrm{feeder,OCPD}}\\leq I_{\\mathrm{largest,branch\\,SCPD}}+\\sum I_{\\mathrm{other,FLC}}$$\n$$I_{\\mathrm{classroom}}=3I_{\\max}+\\sum I_{\\mathrm{other}}$$",
     "answer": "PEC Article 4.30; classroom Q13: 3(34)+27+14 = 143 A; instructor chose A.",
-    "note": "Source: user-provided instructor whiteboard, PEC review questions 12–22. Classroom-confirmed; official code verification pending.",
+    "note": "Source: user-provided instructor whiteboard, PEC review questions 12–22. Classroom-confirmed; official code verification pending. The general rule uses the largest permitted branch short-circuit/ground-fault protective-device rating or setting, not necessarily three times the largest motor current. Classroom 143 A is an arithmetic intermediate, not a standard rating.",
     "trap": "Classroom calculation only; actual feeder protection uses applicable branch protective-device rating and other motor currents; verify standard sizes and exceptions.",
     "calc": "",
-    "sourceStatus": "pending-official-verification"
+    "sourceStatus": "pending-official-verification",
+    "formulaVerification": "pec-secondary-crosscheck",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://pdfcoffee.com/pec1-2017-philippine-electrical-code-part-1-2017-edition-pdf-free.html",
+    "formulaEvidenceScope": "PEC 2017 4.30.5.2 and Table 4.30.4.2; conditional classroom shortcut."
   },
   {
     "cat": "ESAS",
@@ -8208,10 +8692,14 @@ function calculatorSymbols(value = '') {
     "title": "Generator conductor minimum ampacity",
     "formula": "$$I_{cond}\\geq1.15I_{nameplate}$$",
     "answer": "PEC 4.45.1.13 as written on board; Q14: 1.15(30)=34.5 A (C).",
-    "note": "Source: user-provided instructor whiteboard, PEC review questions 12–22. Classroom-confirmed; official code verification pending.",
+    "note": "Source: user-provided instructor whiteboard, PEC review questions 12–22. Classroom-confirmed; official code verification pending. Applies from generator output terminals to first distribution device containing OCPD; where design and operation prevent overload, 100% nameplate ampacity may be allowed.",
     "trap": "Check applicable exceptions.",
     "calc": "",
-    "sourceStatus": "pending-official-verification"
+    "sourceStatus": "pending-official-verification",
+    "formulaVerification": "pec-secondary-crosscheck",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://pdfcoffee.com/pec1-2017-philippine-electrical-code-part-1-2017-edition-pdf-free.html",
+    "formulaEvidenceScope": "PEC 2017 4.45.1.13(A), including overload-prevented exception."
   },
   {
     "cat": "ESAS",
@@ -8220,10 +8708,14 @@ function calculatorSymbols(value = '') {
     "title": "Supervised transformer protection classroom case",
     "formula": "$$I_P=\\frac{S}{\\sqrt3 V_P},\\quad I_S=\\frac{S}{\\sqrt3 V_S}$$\n$$I_{fuse,max}=3I_P,\\quad I_{CB,max}=2.5I_S$$",
     "answer": "PEC Article 4.50; Q15: 225 kVA, 4160/480 V, 2.3% impedance, supervised location. 31.23 A and 270.63 A; classroom selects 90 A fuse and 600 A breaker (A).",
-    "note": "Source: user-provided instructor whiteboard, PEC review questions 12–22. Classroom-confirmed; official code verification pending.",
+    "note": "Source: user-provided instructor whiteboard, PEC review questions 12–22. Classroom-confirmed; official code verification pending. For the reproduced table row: primary >1000 V, supervised location, impedance ≤6%, secondary protection included, secondary ≤1000 V. The 90 A and 600 A selections are classroom choices; verify the exact table notes, available high-voltage fuses and standard ratings for real installations.",
     "trap": "Multipliers are specific to this classroom case; verify exact table, voltage class, device type and standard ratings.",
     "calc": "",
-    "sourceStatus": "pending-official-verification"
+    "sourceStatus": "pending-official-verification",
+    "formulaVerification": "pec-secondary-crosscheck",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://filipinoengineer.com/blog/2025/02/overcurrent-protection-for-transformers-according-to-the-philippine-electrical-code-pec.html",
+    "formulaEvidenceScope": "Reproduced Table 4.50.1.3(A), supervised location, impedance ≤6%, with secondary protection."
   },
   {
     "cat": "ESAS",
@@ -8232,10 +8724,14 @@ function calculatorSymbols(value = '') {
     "title": "Capacitor circuit conductor minimum ampacity",
     "formula": "$$I_{cond}\\geq1.35I_{rated}$$",
     "answer": "PEC 4.60.1.8(A) as written on board; Q16: 135% (A).",
-    "note": "Source: user-provided instructor whiteboard, PEC review questions 12–22. Classroom-confirmed; official code verification pending.",
+    "note": "Source: user-provided instructor whiteboard, PEC review questions 12–22. Classroom-confirmed; official code verification pending. For capacitor conductors connected to motor terminals or motor circuit conductors, also check the one-third motor conductor ampacity condition.",
     "trap": "Use rated capacitor current and applicable conditions.",
     "calc": "",
-    "sourceStatus": "pending-official-verification"
+    "sourceStatus": "pending-official-verification",
+    "formulaVerification": "pec-secondary-crosscheck",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://pdfcoffee.com/pec1-2017-philippine-electrical-code-part-1-2017-edition-pdf-free.html",
+    "formulaEvidenceScope": "PEC 2017 4.60.1.8(A); motor capacitor conductors have additional condition."
   },
   {
     "cat": "ESAS",
@@ -8244,10 +8740,14 @@ function calculatorSymbols(value = '') {
     "title": "Solar photovoltaic conductor sizing study rule",
     "formula": "$$I_{cond}\\geq1.25I_{computed}$$",
     "answer": "PEC 6.90.2.2(B)(1) as written on board; Q17: 125% (C).",
-    "note": "Source: user-provided instructor whiteboard, PEC review questions 12–22. Classroom-confirmed; official code verification pending.",
+    "note": "Source: user-provided instructor whiteboard, PEC review questions 12–22. Classroom-confirmed; official code verification pending. Use maximum current calculated under (A). Before adjustment/correction use 125%; after applying factors the conductor must also carry the computed maximum current. Apply the more restrictive sizing criterion and relevant listed assembly exceptions.",
     "trap": "Distinguish computed circuit current from module short-circuit current; verify other factors and exceptions.",
     "calc": "",
-    "sourceStatus": "pending-official-verification"
+    "sourceStatus": "pending-official-verification",
+    "formulaVerification": "pec-secondary-crosscheck",
+    "formulaVerificationDate": "2026-12-10",
+    "formulaEvidence": "https://pdfcoffee.com/pec1-2017-philippine-electrical-code-part-1-2017-edition-pdf-free.html",
+    "formulaEvidenceScope": "PEC 2017 6.90.2.2(B)(1)–(2), before and after adjustment requirements."
   },
   {
     "cat": "ESAS",
@@ -8938,6 +9438,7 @@ function calculatorSymbols(value = '') {
           </div>
           <h4 class="text-xs font-bold text-white">${escapeHtml(item.title)}</h4>
           ${item.sourceStatus ? `<p class="text-[10px] ${item.sourceStatus === 'pending-official-verification' ? 'text-amber-300' : 'text-emerald-300'}">${item.sourceStatus === 'pending-official-verification' ? 'Study note — official verification pending' : 'Statute / PRC source checked'}</p>` : ''}
+          ${item.formulaVerification ? `<div class="text-[10px] text-slate-300 rounded-lg border border-[#1E3A5F] p-2"><strong>${escapeHtml(({ "equation-crosschecked":"Core equations cross-checked", "partial-source-check":"Partial source check", "pec-secondary-crosscheck":"PEC reproduction cross-check — official copy pending", "external-check-pending":"Independent source check pending" })[item.formulaVerification] || item.formulaVerification)}</strong><p>${escapeHtml(item.formulaEvidenceScope || '')}</p>${item.formulaEvidence ? `<p class="break-all">${escapeHtml(item.formulaEvidence)}</p>` : ''}<p>Audit: ${escapeHtml(item.formulaVerificationDate || '')}</p></div>` : ''}
           ${item.technicalReview ? `<p class="text-[10px] text-slate-400">${escapeHtml(item.technicalReview)}</p>` : ''}
           ${item.sourceStatus && itemType === 'FORMULA' && item.answer ? `<p class="text-[11px] text-slate-200">${escapeHtml(item.answer)}</p><p class="text-[11px] text-amber-300">${escapeHtml(item.trap || '')}</p>` : ''}
 
