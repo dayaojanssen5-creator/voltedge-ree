@@ -5,7 +5,7 @@
 <nav id="nav" aria-label="Labs navigation"><button data-tab="home" class="active">Overview</button><button data-tab="scan">Scan &amp; Learn</button><button data-tab="vault">Smart Vault</button><button data-tab="discover">Discoveries</button><button data-tab="review">Smart Review</button></nav>
 <section id="home"><div class="panel"><div class="label">LEARNING EXPERIMENT</div><h2>Learn the method, not just the answer.</h2><p class="muted">Extract a question, check its wording, find the formula, and build your personal review notebook.</p><div class="row"><button class="primary" data-go="scan">Start Scan &amp; Learn</button><button data-go="review">Review weak topics</button></div></div><div class="grid" id="metrics"></div><div class="panel"><h3>How Labs learns</h3><p>1. Confirm the original question. 2. Request a detailed explanation. 3. Compare the result with the existing library. 4. Save useful unfamiliar concepts for manual review. 5. Practice curated concepts again when due.</p><small>Labs does not train an AI model or automatically publish new formulas. Local review approval is not independent expert verification.</small></div></section>
 <section id="scan" hidden><div class="panel"><h2>Scan &amp; Learn</h2><p class="muted">One photo per request; up to 20 printed questions. For this prototype, verify and learn one question at a time.</p><label for="photo">Upload a clear photo</label><input id="photo" type="file" accept="image/*"><div><img id="preview" class="preview" alt="Selected question photo" hidden></div><div class="row"><button id="extract">Extract printed questions</button><button id="clear">Clear scan</button><small id="quota"></small></div><p id="scanStatus" role="status"></p><div id="extracted"></div><label for="question">Question text — confirm or edit the exact wording and all choices</label><textarea id="question" placeholder="Paste a question or select a transcription above."></textarea><label><input id="confirmed" type="checkbox"> I checked the text against the original question, including numbers, units and choices.</label><div class="row"><button id="learn" class="primary">Find formula &amp; concept</button><button id="quick">Quick answer</button></div><small>For diagram-dependent questions, retain the original photo. Unreadable questions must be retaken or corrected manually.</small><div id="result"></div></div></section>
-<section id="vault" hidden><div class="panel"><h2>Smart Vault</h2><div class="notice"><strong>Philippines PEC-first policy</strong><br>Use PEC 2017 for this review collection unless another edition is specified. Check the applicable section, table, conditions and exceptions. Never substitute NEC silently. Classroom notes are not official code verification; pending entries are study references only.</div><p class="muted">Existing VoltEdge library · 316 entries · verify applicable assumptions and current code editions.</p><input id="search" type="text" placeholder="Search formula, theory or topic"><div class="row"><select id="subject"><option value="">All subjects</option><option>EE</option><option>ESAS</option><option>MATH</option></select><select id="kind"><option value="">All types</option><option>FORMULA</option><option>THEORY</option></select></div><p id="vaultCount" class="muted"></p><div id="vaultList"></div></div></section>
+<section id="vault" hidden><div class="panel"><h2>Smart Vault</h2><div class="notice"><strong>Philippines PEC-first policy</strong><br>Use PEC 2017 for this review collection unless another edition is specified. Check the applicable section, table, conditions and exceptions. Never substitute NEC silently. Classroom notes are not official code verification; pending entries are study references only.</div><p class="muted">Existing VoltEdge library · 325 entries · verify applicable assumptions and current code editions.</p><input id="search" type="text" placeholder="Search formula, theory or topic"><div class="row"><select id="subject"><option value="">All subjects</option><option>EE</option><option>ESAS</option><option>MATH</option></select><select id="kind"><option value="">All types</option><option>FORMULA</option><option>THEORY</option></select></div><p id="vaultCount" class="muted"></p><div id="vaultList"></div></div></section>
 <section id="discover" hidden><div class="panel"><h2>Knowledge Discovery</h2><p class="muted">Personal pending-review queue. No candidate is added to the shared library. Compare with a trusted textbook or relevant standard before marking it reviewed.</p><div class="row"><button id="export">Export notebook JSON</button><button id="addCandidate">Add manual discovery</button></div><div id="discoverList"></div></div></section>
 <section id="review" hidden><div class="panel"><h2>Smart Review</h2><p class="muted">Practice curated theory cards, prioritizing due mistakes. Self-rated recall, not a validated board-exam passing prediction.</p><div id="reviewStats"></div><div id="reviewCard"></div><button id="nextCard" class="primary">Next review card</button></div></section><footer>VoltEdge REE Labs · Free testing prototype · Production remains separate</footer></main><script>
 const vaultData = [
@@ -3251,6 +3251,114 @@ const vaultData = [
     "trap": "Verify RA 7920 official text.",
     "calc": "",
     "sourceStatus": "pending-official-verification"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Philippine EE laws",
+    "title": "Board powers — administrative",
+    "answer": "Implementation, regulation and supervision of electrical engineering practice.",
+    "note": "Source: instructor whiteboard and RA 7920, Article II, Section 4. https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
+    "trap": "Do not confuse implementation with making rules.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "statute-source-checked"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Philippine EE laws",
+    "title": "Board powers — quasi-judicial",
+    "answer": "Investigation and resolution of administrative cases within statutory authority.",
+    "note": "Source: instructor whiteboard and RA 7920, Article II, Section 4. https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
+    "trap": "Administrative decisions are subject to applicable appeal procedures.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "statute-source-checked"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Philippine EE laws",
+    "title": "Board powers — quasi-legislative",
+    "answer": "Rule-making; classroom Q23 answer D.",
+    "note": "Source: instructor whiteboard and RA 7920, Article II, Section 4. https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
+    "trap": "Distinguish rule-making from enforcement and investigation.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "statute-source-checked"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Philippine EE laws",
+    "title": "RA 8981 — PRC Modernization Act of 2000",
+    "answer": "RA 8981 modernizes the Professional Regulation Commission; classroom Q24 answer A.",
+    "note": "Source: instructor whiteboard and RA 8981, Section 1. https://lawphil.net/statutes/repacts/ra2000/ra_8981_2000.html (checked 2026-12-10).",
+    "trap": "Do not confuse this with RA 7920.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "statute-source-checked"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Philippine EE laws",
+    "title": "Electrical system design — statutory definition",
+    "answer": "Selection of electrical systems and planning their protection, control, monitoring, coordination and interlocking; Q25 answer D.",
+    "note": "Source: instructor whiteboard and RA 7920, Article I, Section 2(f). https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
+    "trap": "Power plant design is separately defined in Section 2(d).",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "statute-source-checked"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Philippine EE laws",
+    "title": "RA 7920 final provisions versus penalty clause",
+    "answer": "Final provisions are Sections 43–45: repealing, separability and effectivity. Penalties belong to Section 40, Article IV; Q26 answer B.",
+    "note": "Source: instructor whiteboard and RA 7920, Articles IV and VI. https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
+    "trap": "Penalty is not in Article VI.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "statute-source-checked"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Philippine EE laws",
+    "title": "Foreign reciprocity — RA 7920",
+    "answer": "Reciprocal professional practice rights for Filipino engineers are a condition under the statute for foreign engineers; Q27 answer C.",
+    "note": "Source: instructor whiteboard and RA 7920, Article IV, Section 38. https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
+    "trap": "Reciprocity does not by itself replace licensing or permit requirements.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "statute-source-checked"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Philippine EE laws",
+    "title": "Certificate of specialty — RA 7920",
+    "answer": "The Board issues specialty certificates to qualified PEEs recommended by the accredited association, with Commission approval; Q28 answer B.",
+    "note": "Source: instructor whiteboard and RA 7920, Article IV, Section 37. https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
+    "trap": "Section 37 is specialty; Section 38 is reciprocity.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "statute-source-checked"
+  },
+  {
+    "cat": "ESAS",
+    "type": "THEORY",
+    "topic": "Philippine EE laws",
+    "title": "PRBEE acronym",
+    "answer": "Professional Regulatory Board of Electrical Engineering; Q29 answer C.",
+    "note": "Source: instructor whiteboard and PRC official website. https://www.prc.gov.ph/article/online-oathtaking-new-professional-electrical-engineers/4589 (checked 2026-12-10).",
+    "trap": "Distinguish the regulatory board from PRC itself.",
+    "formula": "",
+    "calc": "",
+    "sourceStatus": "statute-source-checked"
   }
 ];
 </script><script>
@@ -3271,7 +3379,7 @@ function applicable(s){return !!String(s||"").trim()&&!/^(n\/a|none|not applicab
 function fingerprint(c){return [c.kind,norm(c.topic),norm(c.content)].join("|")}
 function addCandidate(c){if(!c.content.trim())return false;if(db.candidates.some(x=>fingerprint(x)===fingerprint(c)))return false;db.candidates.unshift({...c,id:Date.now()+"-"+Math.random().toString(36).slice(2),status:"pending",at:new Date().toISOString()});db.candidates=db.candidates.slice(0,200);persist();renderDiscover();renderMetrics();return true}
 function dueCount(){return Object.values(db.reviews).filter(x=>x.due<=Date.now()).length}
-function renderMetrics(){const box=$("metrics");box.replaceChildren();for(const [a,b] of [["316","Existing library"],[db.candidates.filter(x=>x.status==="pending").length,"Pending discoveries"],[dueCount(),"Due reviews"],[db.attempts,"Recall attempts"]]){const c=el("div",null,"panel");c.append(el("div",a,"metric"),el("small",b));box.append(c)}}
+function renderMetrics(){const box=$("metrics");box.replaceChildren();for(const [a,b] of [["325","Existing library"],[db.candidates.filter(x=>x.status==="pending").length,"Pending discoveries"],[dueCount(),"Due reviews"],[db.attempts,"Recall attempts"]]){const c=el("div",null,"panel");c.append(el("div",a,"metric"),el("small",b));box.append(c)}}
 function openTab(id){for(const s of document.querySelectorAll("main>section"))s.hidden=s.id!==id;for(const b of document.querySelectorAll("#nav button"))b.classList.toggle("active",b.dataset.tab===id);if(id==="home")renderMetrics();if(id==="vault")renderVault();if(id==="discover")renderDiscover();if(id==="review")reviewSummary();window.scrollTo(0,0)}
 document.querySelectorAll("[data-tab],[data-go]").forEach(b=>b.onclick=()=>openTab(b.dataset.tab||b.dataset.go));
 function showEntry(parent,v){const c=el("article",null,"card");c.append(el("small",v.cat+" · "+v.type+" · "+(v.topic||"General review")),el("h3",v.title));if(applicable(v.formula))c.append(el("p",v.formula,"formula"));if(v.answer)c.append(el("p",v.answer));if(v.note&&v.note!==v.answer)c.append(el("p",v.note,"muted"));if(v.trap)c.append(el("p","Common trap: "+v.trap,"warn"));if(v.calc)c.append(el("p","Calculator: "+v.calc));parent.append(c)}
