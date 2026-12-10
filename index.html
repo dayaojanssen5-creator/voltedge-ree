@@ -5921,7 +5921,10 @@ function calculatorSymbols(value = '') {
     "title": "Balanced Three-Phase Power (Line Values)",
     "formula": "$$P_{3\\phi} = \\sqrt{3}\\, V_L I_L \\cos\\theta, \\quad Q_{3\\phi} = \\sqrt{3}\\, V_L I_L \\sin\\theta, \\quad S_{3\\phi} = \\sqrt{3}\\, V_L I_L$$",
     "calc": "DEG mode: √(3) × V_L × I_L × cos(θ)",
-    "note": "Applies to both Wye and Delta balanced loads when V_L and I_L are line-to-line voltage and line current."
+    "note": "Applies to both Wye and Delta balanced loads when V_L and I_L are line-to-line voltage and line current. Use balanced sinusoidal steady-state RMS values. Define θ as voltage-current phase displacement; signed Q is positive for inductive loads. Distorted waveforms require true power-factor treatment. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits.",
+    "topic": "Circuits",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits"
   },
   {
     "type": "FORMULA",
@@ -5929,7 +5932,10 @@ function calculatorSymbols(value = '') {
     "title": "Two-Wattmeter Method (Power & Angle)",
     "formula": "$$P_T = W_1 + W_2, \\quad \\tan\\theta = \\sqrt{3}\\left(\\frac{W_1 - W_2}{W_1 + W_2}\\right)$$",
     "calc": "DEG mode: SHIFT tan( √(3) × (W1 - W2) ÷ (W1 + W2) )",
-    "note": "Signed sum is valid for three-wire loads; angle formula requires balanced sinusoidal load and specified wattmeter connections."
+    "note": "Signed sum is valid for three-wire loads; angle formula requires balanced sinusoidal load and specified wattmeter connections. Use signed wattmeter readings; phase-angle sign depends on wattmeter connections. Use the correct quadrant and avoid dividing by zero at zero real power. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits.",
+    "topic": "Circuits",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits"
   },
   {
     "type": "FORMULA",
@@ -5937,7 +5943,10 @@ function calculatorSymbols(value = '') {
     "title": "Power Factor Correction Capacitor kVAR",
     "formula": "$$Q_c = P(\\tan\\theta_1 - \\tan\\theta_2), \\quad C = \\frac{Q_c}{2\\pi f V^2}$$",
     "calc": "θ1 = cos⁻¹(pf1), θ2 = cos⁻¹(pf2) → P × (tan(θ1) - tan(θ2))",
-    "note": "Use positive capacitor VAR for lagging-load correction; use signed reactive power if initial or target PF is leading. C is in F when Q is in var, V in RMS volts and f in Hz. For balanced three-phase banks, C per phase = Qtotal/(3ωVL²) in delta or Qtotal/(ωVL²) in wye."
+    "note": "Use positive capacitor VAR for lagging-load correction; use signed reactive power if initial or target PF is leading. C is in F when Q is in var, V in RMS volts and f in Hz. For balanced three-phase banks, C per phase = Qtotal/(3ωVL²) in delta or Qtotal/(ωVL²) in wye. The single-phase capacitance equation uses voltage across the capacitor; bank formulas assume ideal balanced capacitors. Use positive magnitude for capacitive compensation of a lagging load. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits.",
+    "topic": "Circuits",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits"
   },
   {
     "type": "FORMULA",
@@ -5945,7 +5954,10 @@ function calculatorSymbols(value = '') {
     "title": "Series RLC Resonance & Quality Factor",
     "formula": "$$f_r = \\frac{1}{2\\pi\\sqrt{LC}}, \\quad Q_0 = \\frac{\\omega_r L}{R} = \\frac{1}{\\omega_r C R}, \\quad \\text{BW} = \\frac{f_r}{Q_0}$$",
     "calc": "1 ÷ ( 2 × π × √(L × C) )",
-    "note": "Series RLC with constant series resistance. At resonance XL=XC, Z=R and PF=1."
+    "note": "Series RLC with constant series resistance. At resonance XL=XC, Z=R and PF=1. Reference: OpenStax University Physics 2, AC circuits summary: https://openstax.org/books/university-physics-volume-2/pages/15-summary.",
+    "topic": "Circuits",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "OpenStax University Physics 2, AC circuits summary: https://openstax.org/books/university-physics-volume-2/pages/15-summary"
   },
   {
     "type": "FORMULA",
@@ -5953,7 +5965,10 @@ function calculatorSymbols(value = '') {
     "title": "Maximum Power Transfer Theorem (AC & DC)",
     "formula": "$$Z_L=Z_{\\rm Th}^*,\\quad P_{\\max}=\\frac{|V_{\\rm Th,rms}|^2}{4R_{\\rm Th}}$$",
     "calc": "If Z_Th = R + jX, set Z_L = R - jX; P_max = V_rms² ÷ (4 × R_Th)",
-    "note": "Requires positive Thevenin resistance and an adjustable passive load. For peak sinusoidal voltage use denominator 8R; for DC use 4R. For a purely resistive adjustable load RL = |ZTh|."
+    "note": "Requires positive Thevenin resistance and an adjustable passive load. For peak sinusoidal voltage use denominator 8R; for DC use 4R. For a purely resistive adjustable load RL = |ZTh|. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits.",
+    "topic": "Circuits",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits"
   },
   {
     "type": "FORMULA",
@@ -5961,7 +5976,10 @@ function calculatorSymbols(value = '') {
     "title": "Transformer EMF Equation & Turns Ratio",
     "formula": "$$E = 4.44\\, f\\, N\\, \\Phi_{\\max}, \\quad a = \\frac{N_1}{N_2} = \\frac{E_1}{E_2} = \\frac{I_2}{I_1}$$",
     "calc": "4.44 × f × N × Φ_max (Φ_max in Webers)",
-    "note": "EMF equation assumes sinusoidal flux; E is RMS. Current ratio is ideal, neglecting excitation current. Impedance referred from secondary to primary is a²Z₂."
+    "note": "EMF equation assumes sinusoidal flux; E is RMS. Current ratio is ideal, neglecting excitation current. Impedance referred from secondary to primary is a²Z₂. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
+    "topic": "Transformers",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals"
   },
   {
     "type": "FORMULA",
@@ -5969,7 +5987,10 @@ function calculatorSymbols(value = '') {
     "title": "Transformer Voltage Regulation & Efficiency",
     "formula": "$$\\%\\text{VR} = \\frac{I_2(R_{e2}\\cos\\theta \\pm X_{e2}\\sin\\theta)}{V_{2,\\text{FL}}} \\times 100\\%, \\quad \\eta = \\frac{x S\\cos\\theta}{x S\\cos\\theta + P_c + x^2 P_{\\text{cu,FL}}}$$",
     "calc": "Use (+) for lagging pf, (-) for leading pf; max η at x = √(P_c / P_cu,FL)",
-    "note": "Maximum efficiency occurs when variable copper loss equals constant core loss (x² P_cu,FL = P_c)."
+    "note": "Maximum efficiency occurs when variable copper loss equals constant core loss (x² P_cu,FL = P_c). Voltage-regulation expression is approximate. Exact regulation is (|V_NL|−|V_FL|)/|V_FL| × 100% at fixed primary voltage and frequency. Efficiency assumes rated apparent power S, load fraction x and consistent power units. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
+    "topic": "Transformers",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals"
   },
   {
     "type": "FORMULA",
@@ -5977,7 +5998,10 @@ function calculatorSymbols(value = '') {
     "title": "Per-Unit Impedance Base Conversion",
     "formula": "$$Z_{\\text{pu,new}} = Z_{\\text{pu,old}} \\left(\\frac{\\text{kV}_{B,\\text{old}}}{\\text{kV}_{B,\\text{new}}}\\right)^2 \\left(\\frac{\\text{MVA}_{B,\\text{new}}}{\\text{MVA}_{B,\\text{old}}}\\right)$$",
     "calc": "Z_old × (kV_old ÷ kV_new)² × (MVA_new ÷ MVA_old)",
-    "note": "Base impedance Z_B = (kV_B)² / MVA_B."
+    "note": "Base impedance Z_B = (kV_B)² / MVA_B. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
+    "topic": "Power systems",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
   },
   {
     "type": "FORMULA",
@@ -5985,7 +6009,10 @@ function calculatorSymbols(value = '') {
     "title": "Symmetrical Three-Phase Fault Current",
     "formula": "$$I_{f,\\text{pu}}=\\frac{V_{f,\\text{pu}}}{Z_{\\text{Th,pu}}},\\quad I_{f,\\text{A}}=I_{f,\\text{pu}}\\frac{1000\\,\\text{MVA}_B}{\\sqrt3\\,\\text{kV}_B}$$",
     "calc": "I_base = (MVA_B × 1000) ÷ (√(3) × kV_B)",
-    "note": "For 1 pu prefault voltage, fault MVA magnitude = MVA base / |Z_Th,pu|."
+    "note": "For 1 pu prefault voltage, fault MVA magnitude = MVA base / |Z_Th,pu|. Positive-sequence Thevenin impedance for a balanced fault; phasor current may be complex. Base uses three-phase MVA and line-line kV. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
+    "topic": "Power systems",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
   },
   {
     "type": "FORMULA",
@@ -5993,7 +6020,10 @@ function calculatorSymbols(value = '') {
     "title": "Single Line-to-Ground (SLG) Fault Current",
     "formula": "$$I_a = 3 I_{a1} = \\frac{3 V_f}{Z_1 + Z_2 + Z_0 + 3 Z_f}$$",
     "calc": "Sequence networks Z1, Z2, Z0 are connected in series for an SLG fault.",
-    "note": "For a bolted SLG fault, fault impedance Z_f = 0."
+    "note": "For a bolted SLG fault, fault impedance Z_f = 0. Reference: Kirtley, Unbalanced Faults: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/04%3A_Introduction_to_symmetrical_components/4.06%3A_Unbalanced_Faults.",
+    "topic": "Power systems",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Kirtley, Unbalanced Faults: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/04%3A_Introduction_to_symmetrical_components/4.06%3A_Unbalanced_Faults"
   },
   {
     "type": "FORMULA",
@@ -6001,7 +6031,10 @@ function calculatorSymbols(value = '') {
     "title": "Synchronous Speed & Induction Motor Slip",
     "formula": "$$N_s=\\frac{120f}{P},\\quad s=\\frac{N_s-N_r}{N_s},\\quad f_r=|s|f$$",
     "calc": "(120 × f) ÷ P; slip s = (Ns - Nr) ÷ Ns",
-    "note": "Rotor frequency magnitude is |s|f; for normal motoring s≥0. Negative slip denotes generating operation."
+    "note": "Rotor frequency magnitude is |s|f; for normal motoring s≥0. Negative slip denotes generating operation. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
+    "topic": "Induction motors",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals"
   },
   {
     "type": "FORMULA",
@@ -6009,7 +6042,10 @@ function calculatorSymbols(value = '') {
     "title": "Induction Motor Power Flow & Torque",
     "formula": "$$P_{\\text{cu,rotor}} = s P_{\\text{ag}}, \\quad P_{\\text{dev}} = (1 - s) P_{\\text{ag}}, \\quad T_{\\text{dev}} = \\frac{P_{\\text{ag}}}{\\omega_s}$$",
     "calc": "ω_s = 2π N_s ÷ 60; T_shaft = P_out ÷ ω_r",
-    "note": "Ratio P_ag : P_cu,rotor : P_dev = 1 : s : (1 - s)."
+    "note": "Ratio P_ag : P_cu,rotor : P_dev = 1 : s : (1 - s). Power-flow relations assume steady motoring operation; developed torque uses synchronous mechanical angular speed. Shaft power is developed power less rotational losses. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
+    "topic": "Induction motors",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals"
   },
   {
     "type": "FORMULA",
@@ -6017,7 +6053,10 @@ function calculatorSymbols(value = '') {
     "title": "DC Generator EMF & Motor Back-EMF",
     "formula": "$$E_g = \\frac{P \\Phi Z N}{60 A}, \\quad V_t = E_g - I_a R_a\\text{ (Gen)}, \\quad V_t = E_b + I_a R_a\\text{ (Motor)}$$",
     "calc": "Simplex lap: A = P; simplex wave: A = 2. For multiplex winding multiply by winding multiplicity. Terminal equations neglect brush drop.",
-    "note": "Developed electromagnetic torque T_d = (P Φ Z I_a) / (2π A) = (E_b I_a) / ω_m."
+    "note": "Developed electromagnetic torque T_d = (P Φ Z I_a) / (2π A) = (E_b I_a) / ω_m. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
+    "topic": "DC machines",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals"
   },
   {
     "type": "FORMULA",
@@ -6025,7 +6064,10 @@ function calculatorSymbols(value = '') {
     "title": "Synchronous Generator Real & Reactive Power",
     "formula": "$$P = \\frac{|E_f||V_t|}{X_s}\\sin\\delta, \\quad Q = \\frac{|E_f||V_t|\\cos\\delta - |V_t|^2}{X_s}$$",
     "calc": "DEG mode: (Ef × Vt ÷ Xs) × sin(δ) gives per-phase W for phase RMS values. Multiply by 3 for balanced total; equivalent line-to-line expression uses both voltages on the same basis.",
-    "note": "Per-phase RMS values, negligible resistance, cylindrical rotor. Multiply by three for balanced three-phase total. Maximum real power at delta=90 degrees."
+    "note": "Per-phase RMS values, negligible resistance, cylindrical rotor. Multiply by three for balanced three-phase total. Maximum real power at delta=90 degrees. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
+    "topic": "Synchronous machines",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals"
   },
   {
     "type": "FORMULA",
@@ -6033,7 +6075,10 @@ function calculatorSymbols(value = '') {
     "title": "Transmission Line ABCD Parameters",
     "formula": "$$V_S = A V_R + B I_R, \\quad I_S = C V_R + D I_R, \\quad A D - B C = 1$$",
     "calc": "Short line: A = D = 1, B = Z, C = 0; Nominal-π: A = D = 1 + YZ/2, B = Z",
-    "note": "AD−BC=1 for reciprocal networks. Regulation formula holds sending voltage fixed; use the same phase or line voltage basis."
+    "note": "AD−BC=1 for reciprocal networks. Regulation formula holds sending voltage fixed; use the same phase or line voltage basis. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
+    "topic": "Power systems",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
   },
   {
     "type": "FORMULA",
@@ -6041,7 +6086,10 @@ function calculatorSymbols(value = '') {
     "title": "Geometric Mean Radius (GMR) & GMD",
     "formula": "$$D_s = 0.7788\\, r\\text{ (solid round)}, \\quad D_m = \\sqrt[3]{D_{ab} D_{bc} D_{ca}}$$",
     "calc": "0.7788 × radius for solid cylindrical conductor",
-    "note": "Inductance L = 2 × 10⁻⁷ ln(D_m / D_s) H/m per phase."
+    "note": "Inductance L = 2 × 10⁻⁷ ln(D_m / D_s) H/m per phase. The GMD inductance expression assumes a transposed three-phase line and neglects earth effects; solid round nonmagnetic conductor for 0.7788r. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
+    "topic": "Power systems",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
   },
   {
     "type": "FORMULA",
@@ -6049,7 +6097,10 @@ function calculatorSymbols(value = '') {
     "title": "Transmission Line Capacitance to Neutral",
     "formula": "$$C_n=\\frac{2\\pi\\varepsilon_0}{\\ln(D_m/r)}\\;\\mathrm{F/m}$$\n$$C_n=\\frac{0.0556}{\\ln(D_m/r)}\\;\\mu\\mathrm{F/km}$$",
     "calc": "Use actual outer radius r (not GMR D_s) in the denominator for capacitance!",
-    "note": "Air, transposed balanced line, neglect earth effects. Use total capacitance in farads for charging current."
+    "note": "Air, transposed balanced line, neglect earth effects. Use total capacitance in farads for charging current. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
+    "topic": "Power systems",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
   },
   {
     "type": "FORMULA",
@@ -6057,7 +6108,10 @@ function calculatorSymbols(value = '') {
     "title": "Surge Impedance & SIL (Surge Impedance Loading)",
     "formula": "$$Z_c = \\sqrt{\\frac{L}{C}}, \\quad \\text{SIL} = \\frac{V_{L,\\text{kV}}^2}{Z_c}\\text{ (MW)}$$",
     "calc": "√(L ÷ C); SIL = kV_LL² ÷ Z_c",
-    "note": "At SIL, reactive power generated by line capacitance equals reactive power absorbed by line inductance."
+    "note": "At SIL, reactive power generated by line capacitance equals reactive power absorbed by line inductance. SIL expression uses lossless-line approximation with L and C per equal length units; line voltage in kV and surge impedance in ohms. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
+    "topic": "Power systems",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
   },
   {
     "type": "FORMULA",
@@ -6065,15 +6119,21 @@ function calculatorSymbols(value = '') {
     "title": "Delta-Wye & Wye-Delta Impedance Transform",
     "formula": "$$Z_1 = \\frac{Z_b Z_c}{Z_a + Z_b + Z_c}, \\quad Z_a = \\frac{Z_1 Z_2 + Z_2 Z_3 + Z_3 Z_1}{Z_1}$$",
     "calc": "Balanced equal loads: Z_Y = Z_Δ ÷ 3; Z_Δ = 3 × Z_Y",
-    "note": "Z₁ is opposite Z_a in the standard triangle/wye diagram."
+    "note": "Z₁ is opposite Z_a in the standard triangle/wye diagram. Here Δ arms Za, Zb, Zc are opposite the corresponding Y legs Z1, Z2, Z3. Preserve that labeling; denominators must be nonzero. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits.",
+    "topic": "Circuits",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits"
   },
   {
     "type": "FORMULA",
     "cat": "EE",
     "title": "Symmetrical Components Operator \"a\"",
     "formula": "$$a = 1\\angle 120^\\circ = -0.5 + j0.866, \\quad a^2 = 1\\angle 240^\\circ, \\quad 1 + a + a^2 = 0$$",
-    "calc": "MENU → 2 (Complex): Store 1∠120 into variable A for fast sequence matrix math.",
-    "note": "Zero-sequence current I_a0 = (1/3)(I_a + I_b + I_c)."
+    "calc": "Set complex mode and correct angle unit; a = cos 120° + j sin 120°. Menu sequences vary.",
+    "note": "Zero-sequence current I_a0 = (1/3)(I_a + I_b + I_c). Operator a assumes positive phase sequence abc. Calculator mode depends on model. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
+    "topic": "Power systems",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
   },
   {
     "type": "FORMULA",
@@ -6081,7 +6141,10 @@ function calculatorSymbols(value = '') {
     "title": "Illumination: Inverse Square & Cosine Law",
     "formula": "$$E = \\frac{I}{d^2}\\cos\\theta = \\frac{I h}{(h^2 + r^2)^{3/2}}$$",
     "calc": "Luminous intensity I (cd) × height h ÷ (h² + r²)^1.5",
-    "note": "1 lux = 1 lumen/m²; 1 foot-candle = 10.764 lux."
+    "note": "1 lux = 1 lumen/m²; 1 foot-candle = 10.764 lux. Second expression assumes a horizontal receiving plane, vertical height h and horizontal offset r; angle measured from the surface normal. Reference: Suggested textbook for further verification: IES Lighting Handbook.",
+    "topic": "Illumination",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: IES Lighting Handbook"
   },
   {
     "type": "FORMULA",
@@ -6089,7 +6152,10 @@ function calculatorSymbols(value = '') {
     "title": "Lumen Method (Indoor Lighting Design)",
     "formula": "$$N = \\frac{E \\times A}{\\Phi_{\\text{lamp}} \\times n \\times \\text{CU} \\times \\text{LLF}}$$",
     "calc": "(Lux × Area) ÷ (Lumens_per_lamp × Lamps_per_luminaire × CU × LLF)",
-    "note": "LLF is the product of applicable light-loss factors. Maintenance factor can serve the same role when defined on the same basis. N is luminaires; round upward."
+    "note": "LLF is the product of applicable light-loss factors. Maintenance factor can serve the same role when defined on the same basis. N is luminaires; round upward. Reference: Suggested textbook for further verification: IES Lighting Handbook.",
+    "topic": "Illumination",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: IES Lighting Handbook"
   },
   {
     "type": "FORMULA",
@@ -6097,7 +6163,10 @@ function calculatorSymbols(value = '') {
     "title": "RC & RL First-Order Transient Response",
     "formula": "$$x(t) = x(\\infty) + [x(0^+) - x(\\infty)] e^{-t/\\tau}, \\quad \\tau_{RC} = RC, \\quad \\tau_{RL} = \\frac{L}{R}$$",
     "calc": "Capacitor voltage v_C(0⁺) = v_C(0⁻); Inductor current i_L(0⁺) = i_L(0⁻).",
-    "note": "R is the equivalent resistance seen by the storage element with independent sources deactivated and dependent sources retained. Approximately 99.3% of the change is complete at 5τ."
+    "note": "R is the equivalent resistance seen by the storage element with independent sources deactivated and dependent sources retained. Approximately 99.3% of the change is complete at 5τ. Applies to first-order linear time-invariant circuits after switching, with a finite constant final value. R is the resistance seen by the storage element. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits.",
+    "topic": "Circuits",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits"
   },
   {
     "type": "FORMULA",
@@ -6105,7 +6174,10 @@ function calculatorSymbols(value = '') {
     "title": "Energy Stored in Inductor & Capacitor",
     "formula": "$$W_L = \\frac{1}{2} L I^2, \\quad W_C = \\frac{1}{2} C V^2$$",
     "calc": "0.5 × L × I² (Joules); 0.5 × C × V² (Joules)",
-    "note": "In AC circuits, peak stored energy uses peak values I_m and V_m."
+    "note": "In AC circuits, peak stored energy uses peak values I_m and V_m. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits.",
+    "topic": "Circuits",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits"
   },
   {
     "type": "FORMULA",
@@ -6113,7 +6185,10 @@ function calculatorSymbols(value = '') {
     "title": "Magnetic Circuit Ohm's Law & Reluctance",
     "formula": "$$\\mathcal{F} = N I = \\Phi \\mathcal{R}, \\quad \\mathcal{R} = \\frac{l}{\\mu_0 \\mu_r A}$$",
     "calc": "μ₀ = 4π × 10⁻⁷ H/m; Reluctance ℛ = length ÷ (μ₀ × μ_r × Area)",
-    "note": "Flux density B = Φ / A (Tesla); Field intensity H = N I / l (A-turns/m)."
+    "note": "Flux density B = Φ / A (Tesla); Field intensity H = N I / l (A-turns/m). Uniform cross-section, linear permeability and negligible leakage/fringing for the simple reluctance formula. Reference: Suggested textbook for further verification: Hayt & Buck, Engineering Electromagnetics.",
+    "topic": "Electromagnetics",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Hayt & Buck, Engineering Electromagnetics"
   },
   {
     "type": "FORMULA",
@@ -6121,7 +6196,10 @@ function calculatorSymbols(value = '') {
     "title": "Economic Dispatch (Equal Incremental Cost)",
     "formula": "$$\\frac{dC_1}{dP_1} = \\frac{dC_2}{dP_2} = \\lambda, \\quad P_1 + P_2 = P_D$$",
     "calc": "Set incremental fuel cost derivatives equal and solve with P1 + P2 = P_demand.",
-    "note": "Lossless dispatch for generators not at output limits; enforce minimum/maximum outputs and use penalty factors when transmission losses are included."
+    "note": "Lossless dispatch for generators not at output limits; enforce minimum/maximum outputs and use penalty factors when transmission losses are included. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
+    "topic": "Power plant engineering",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
   },
   {
     "type": "FORMULA",
@@ -6129,7 +6207,10 @@ function calculatorSymbols(value = '') {
     "title": "Load Factor, Demand Factor & Diversity Factor",
     "formula": "$$\\text{LF} = \\frac{\\text{Average Load}}{\\text{Peak Demand}}, \\quad \\text{DF} = \\frac{\\text{Max Demand}}{\\text{Connected Load}}, \\quad \\text{DivF} = \\frac{\\sum \\text{Indiv. Max Demands}}{\\text{Coincident Max Demand}}$$",
     "calc": "Average Load = Total kWh ÷ Total Hours in period.",
-    "note": "Diversity factor is always ≥ 1; Demand factor and Load factor are typically ≤ 1."
+    "note": "Diversity factor is always ≥ 1; Demand factor and Load factor are typically ≤ 1. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
+    "topic": "Power plant engineering",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
   },
   {
     "type": "FORMULA",
@@ -6137,7 +6218,10 @@ function calculatorSymbols(value = '') {
     "title": "Skin Effect & DC-to-AC Resistance Ratio",
     "formula": "$$\\delta=\\sqrt{\\frac{2}{\\omega\\mu\\sigma}}$$",
     "calc": "Skin depth δ decreases as frequency f or conductivity σ increases.",
-    "note": "AC resistance depends on conductor geometry, material, frequency and proximity effect; no universal 60 Hz multiplier."
+    "note": "AC resistance depends on conductor geometry, material, frequency and proximity effect; no universal 60 Hz multiplier. Skin depth is not itself the AC/DC resistance ratio; that ratio requires conductor geometry and a current-distribution model. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
+    "topic": "Power systems",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design"
   },
   {
     "type": "FORMULA",
@@ -6145,7 +6229,10 @@ function calculatorSymbols(value = '') {
     "title": "Autotransformer Rating Advantage",
     "formula": "$$\\frac{S_{\\text{auto}}}{S_{2\\text{-wdg}}} = \\frac{V_H}{V_H - V_L} = \\frac{1}{1 - (V_L / V_H)}$$",
     "calc": "Conductively transferred power = S_auto × (V_L / V_H).",
-    "note": "Rating ratio applies when the same two-winding transformer is reconnected in a suitable additive autotransformer arrangement within winding voltage/current limits. Closer terminal voltages increase rating advantage; efficiency also depends on losses."
+    "note": "Rating ratio applies when the same two-winding transformer is reconnected in a suitable additive autotransformer arrangement within winding voltage/current limits. Closer terminal voltages increase rating advantage; efficiency also depends on losses. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
+    "topic": "Transformers",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals"
   },
   {
     "type": "FORMULA",
@@ -6153,7 +6240,10 @@ function calculatorSymbols(value = '') {
     "title": "Line-to-Line Fault Current (Symmetrical)",
     "formula": "$$I_{bf} = -I_{cf} = \\frac{-j\\sqrt{3}\\, V_f}{Z_1 + Z_2 + Z_f}$$",
     "calc": "Zero-sequence current I_a0 = 0 for an ungrounded line-to-line fault.",
-    "note": "For a bolted L-L fault with Z₁ = Z₂, |I_f,LL| = (√3 / 2) × |I_f,3φ| = 0.866 I_3φ."
+    "note": "For a bolted L-L fault with Z₁ = Z₂, |I_f,LL| = (√3 / 2) × |I_f,3φ| = 0.866 I_3φ. Phasor expression uses a b-c fault and abc phase sequence; V_f is the prefault phase-a Thevenin voltage. The 0.866 ratio additionally assumes equal positive and negative sequence impedances. Reference: Kirtley, Unbalanced Faults: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/04%3A_Introduction_to_symmetrical_components/4.06%3A_Unbalanced_Faults.",
+    "topic": "Power systems",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Kirtley, Unbalanced Faults: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/04%3A_Introduction_to_symmetrical_components/4.06%3A_Unbalanced_Faults"
   },
   {
     "type": "FORMULA",
@@ -6161,7 +6251,11 @@ function calculatorSymbols(value = '') {
     "title": "PEC Voltage Drop (Single-Phase & Three-Phase)",
     "formula": "$$\\text{VD}_{1\\phi} = \\frac{2 K I L}{\\text{CM}}, \\quad \\text{VD}_{3\\phi} = \\frac{\\sqrt{3} K I L}{\\text{CM}}$$",
     "calc": "Copper K ≈ 12.9 Ω·CM/ft; Aluminum K ≈ 21.2 Ω·CM/ft (L = one-way length in ft)",
-    "note": "Approximate resistive voltage-drop calculation; neglects reactance and assumes appropriate power factor. The commonly taught 3% branch / 5% combined guidance must be checked against the applicable PEC edition, installation and exceptions; not independently authenticated here."
+    "note": "Resistive approximation for one-way conductor length in feet, circular mils and K in Ω·cmil/ft; unity power factor or DC assumption. For AC with significant reactance or nonunity PF, use impedance-based calculation. 3% branch and 5% combined are efficiency guidance in the cited fine-print note, not a universal mandatory limit. Reference: PEC 2017 Part 1 §2.10.2.1(A), FPN No. 4; secondary reproduction: https://filipinoengineer.com/wiki/PEC%3APhilippine_Electrical_Code_2017_Part_1/Chapter_2._Wiring_and_Protection/Article_2.10_-_Branch_Circuits.",
+    "topic": "PEC formulas",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; official PEC edition/table verification pending.",
+    "reviewReference": "PEC 2017 Part 1 §2.10.2.1(A), FPN No. 4; secondary reproduction: https://filipinoengineer.com/wiki/PEC%3APhilippine_Electrical_Code_2017_Part_1/Chapter_2._Wiring_and_Protection/Article_2.10_-_Branch_Circuits",
+    "sourceStatus": "pending-official-verification"
   },
   {
     "type": "FORMULA",
@@ -6169,7 +6263,11 @@ function calculatorSymbols(value = '') {
     "title": "PEC Motor Branch Circuit Conductor & OCPD",
     "formula": "$$I_{\\text{cond}} \\ge 1.25\\, I_{\\text{FLC}}, \\quad I_{\\text{breaker (inv-time)}} \\le 2.50\\, I_{\\text{FLC}}$$",
     "calc": "Use applicable code table full-load current where required; exceptions exist. Motor overload protection is a separate calculation, commonly based on nameplate current.",
-    "note": "Study example only: 125% conductor and 250% inverse-time breaker factors commonly apply to specified single-motor installations; device type, motor type, starting exceptions and applicable PEC tables control. Exact PEC edition/table not independently authenticated."
+    "note": "For a qualifying continuous-duty single motor, use applicable code-table FLC rather than nameplate when required. The 250% value is a common table maximum for specified motors and inverse-time breakers, not a universal limit; standard-size and starting exceptions may apply. Overload protection is separate. Reference: PEC 2017 Part 1 §4.30.2.2(A), Table 4.30.4.2; secondary worked example: https://filipinoengineer.com/blog/2026/04/pec-2017-motors-motor-circuits-controllers-for-a-single-motor.html.",
+    "topic": "PEC formulas",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; official PEC edition/table verification pending.",
+    "reviewReference": "PEC 2017 Part 1 §4.30.2.2(A), Table 4.30.4.2; secondary worked example: https://filipinoengineer.com/blog/2026/04/pec-2017-motors-motor-circuits-controllers-for-a-single-motor.html",
+    "sourceStatus": "pending-official-verification"
   },
   {
     "type": "FORMULA",
@@ -6177,15 +6275,22 @@ function calculatorSymbols(value = '') {
     "title": "PEC Continuous vs. Non-Continuous Load Sizing",
     "formula": "$$I_{\\text{OCPD/cond}} \\ge 1.25\\, I_{\\text{continuous}} + 1.00\\, I_{\\text{non-continuous}}$$",
     "calc": "1.25 × Continuous Load + Non-continuous Load",
-    "note": "General study rule for applicable circuits; continuous load normally means maximum current expected for ≥3 hours. Check the applicable PEC edition and exceptions, including listed 100%-rated assemblies. Exact code text not independently authenticated."
+    "note": "Minimum conductor ampacity and OCPD sizing are separate requirements; the displayed general rule is for applicable branch circuits, subject to listed 100%-rated assemblies and other exceptions. Reference: PEC 2017 Part 1 §2.10.2.1(A), §2.10.2.2(A); secondary reproduction: https://filipinoengineer.com/wiki/PEC%3APhilippine_Electrical_Code_2017_Part_1/Chapter_2._Wiring_and_Protection/Article_2.10_-_Branch_Circuits.",
+    "topic": "PEC formulas",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; official PEC edition/table verification pending.",
+    "reviewReference": "PEC 2017 Part 1 §2.10.2.1(A), §2.10.2.2(A); secondary reproduction: https://filipinoengineer.com/wiki/PEC%3APhilippine_Electrical_Code_2017_Part_1/Chapter_2._Wiring_and_Protection/Article_2.10_-_Branch_Circuits",
+    "sourceStatus": "pending-official-verification"
   },
   {
     "type": "FORMULA",
     "cat": "ESAS",
     "title": "Compound Interest & Future/Present Worth",
-    "formula": "$$F = P(1 + i)^n, \\quad P = F(1 + i)^{-n}, \\quad i_{\\text{eff}} = \\left(1 + \\frac{r}{m}\\right)^m - 1$$",
-    "calc": "P × (1 + i)^n; Effective annual rate = (1 + r ÷ m)^m - 1",
-    "note": "For continuous compounding, F = P e^(rn) and i_eff = e^r - 1."
+    "formula": "$$F=P(1+i)^n,\\quad P=F(1+i)^{-n},\\quad i_{\\mathrm{eff}}=(1+r/m)^m-1$$\n$$F=Pe^{rt},\\quad i_{\\mathrm{eff,continuous}}=e^r-1$$",
+    "calc": "P × (1+i)^n; continuous: P × exp(r × t), with t in years for annual r.",
+    "note": "For continuous compounding, F = P e^(rn) and i_eff = e^r - 1. For periodic compounding i is effective rate per period and n counts periods; r is nominal annual rate and m periods/year. Continuous formula uses annual rate r and elapsed time t in years. Reference: OpenStax Principles of Finance §7.2: https://openstax.org/books/principles-finance/pages/7-2-time-value-of-money-tvm-basics.",
+    "topic": "Economics",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "OpenStax Principles of Finance §7.2: https://openstax.org/books/principles-finance/pages/7-2-time-value-of-money-tvm-basics"
   },
   {
     "type": "FORMULA",
@@ -6193,7 +6298,10 @@ function calculatorSymbols(value = '') {
     "title": "Uniform Series (Annuity) Present & Future Worth",
     "formula": "$$P = A\\left[\\frac{(1 + i)^n - 1}{i(1 + i)^n}\\right], \\quad F = A\\left[\\frac{(1 + i)^n - 1}{i}\\right]$$",
     "calc": "Capital Recovery Factor (A/P) = [i(1+i)^n] / [(1+i)^n - 1]",
-    "note": "Ordinary annuity with end-of-period payments; i is effective rate per payment period. Perpetuity P=A/i for i>0. At i=0, P=F=nA."
+    "note": "Ordinary annuity with end-of-period payments; i is effective rate per payment period. Perpetuity P=A/i for i>0. At i=0, P=F=nA. Reference: OpenStax Principles of Finance §8.2: https://openstax.org/books/principles-finance/pages/8-2-annuities.",
+    "topic": "Economics",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "OpenStax Principles of Finance §8.2: https://openstax.org/books/principles-finance/pages/8-2-annuities"
   },
   {
     "type": "FORMULA",
@@ -6201,7 +6309,10 @@ function calculatorSymbols(value = '') {
     "title": "Straight-Line & Declining Balance Depreciation",
     "formula": "$$d_{\\text{SL}} = \\frac{FC - SV}{n}, \\quad BV_k = FC(1 - r)^k, \\quad r_{\\text{DDB}} = \\frac{2}{n}$$",
     "calc": "Straight-Line annual depreciation = (First Cost - Salvage Value) ÷ Life n",
-    "note": "For 0<r<1 the pure exponential book value approaches zero without reaching it. Apply salvage-value floor and any required final-year adjustment or method switch; DDB rates may reach 100% for short lives."
+    "note": "For 0<r<1 the pure exponential book value approaches zero without reaching it. Apply salvage-value floor and any required final-year adjustment or method switch; DDB rates may reach 100% for short lives. Declining balance rate r is per period. Apply any required salvage floor and method rules; DDB means twice straight-line rate, not twice depreciation amount. Reference: Suggested textbook for further verification: Blank & Tarquin, Engineering Economy.",
+    "topic": "Economics",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Blank & Tarquin, Engineering Economy"
   },
   {
     "type": "FORMULA",
@@ -6209,7 +6320,10 @@ function calculatorSymbols(value = '') {
     "title": "Break-Even Point (Engineering Economy)",
     "formula": "$$Q_{\\text{BE}} = \\frac{\\text{Fixed Cost}}{\\text{Selling Price/unit} - \\text{Variable Cost/unit}}$$",
     "calc": "FC ÷ (p - v)",
-    "note": "Assumes constant unit price and variable cost, positive contribution margin p−v, and fixed costs over the relevant range."
+    "note": "Assumes constant unit price and variable cost, positive contribution margin p−v, and fixed costs over the relevant range. Reference: Suggested textbook for further verification: Blank & Tarquin, Engineering Economy.",
+    "topic": "Economics",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Blank & Tarquin, Engineering Economy"
   },
   {
     "type": "FORMULA",
@@ -6217,7 +6331,10 @@ function calculatorSymbols(value = '') {
     "title": "Ideal Gas Law & First Law of Thermodynamics",
     "formula": "$$P V = m R T = n \\bar{R} T, \\quad Q - W = \\Delta U$$",
     "calc": "Always convert T to Kelvin (K = °C + 273.15) and P to absolute kPa!",
-    "note": "Closed system, negligible kinetic and potential energy changes, Q positive into system and W positive out. For air near ordinary temperatures R≈0.287 kJ/(kg·K)."
+    "note": "Closed system, negligible kinetic and potential energy changes, Q positive into system and W positive out. For air near ordinary temperatures R≈0.287 kJ/(kg·K). Reference: Suggested textbook for further verification: Çengel & Boles, Thermodynamics: An Engineering Approach.",
+    "topic": "Thermodynamics",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Çengel & Boles, Thermodynamics: An Engineering Approach"
   },
   {
     "type": "FORMULA",
@@ -6225,7 +6342,10 @@ function calculatorSymbols(value = '') {
     "title": "Polytropic, Isothermal & Adiabatic Processes",
     "formula": "$$P_1 V_1^n = P_2 V_2^n, \\quad W_{\\text{isothermal}} = P_1 V_1 \\ln\\left(\\frac{V_2}{V_1}\\right), \\quad W_{\\text{poly}} = \\frac{P_2 V_2 - P_1 V_1}{1 - n}$$",
     "calc": "For ideal gas: isothermal n=1; isobaric n=0; reversible adiabatic n=k; isochoric work is zero (limiting n→∞ convention).",
-    "note": "Boundary work for a quasi-equilibrium polytropic process; n≠1 for general formula. Isothermal work assumes ideal gas. Isentropic relation assumes ideal gas with constant specific heats."
+    "note": "Boundary work for a quasi-equilibrium polytropic process; n≠1 for general formula. Isothermal work assumes ideal gas. Isentropic relation assumes ideal gas with constant specific heats. Reference: Suggested textbook for further verification: Çengel & Boles, Thermodynamics: An Engineering Approach.",
+    "topic": "Thermodynamics",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Çengel & Boles, Thermodynamics: An Engineering Approach"
   },
   {
     "type": "FORMULA",
@@ -6233,7 +6353,10 @@ function calculatorSymbols(value = '') {
     "title": "Carnot Heat Engine & Refrigerator COP",
     "formula": "$$\\eta_{\\text{Carnot}} = 1 - \\frac{T_L}{T_H}, \\quad \\text{COP}_R = \\frac{T_L}{T_H - T_L}, \\quad \\text{COP}_{HP} = \\frac{T_H}{T_H - T_L}$$",
     "calc": "Temperatures T_L and T_H MUST be in Kelvin or Rankine!",
-    "note": "COP_HP = COP_R + 1."
+    "note": "COP_HP = COP_R + 1. Carnot relations are reversible-cycle limits between absolute temperatures TH>TL>0. Reference: Suggested textbook for further verification: Çengel & Boles, Thermodynamics: An Engineering Approach.",
+    "topic": "Thermodynamics",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Çengel & Boles, Thermodynamics: An Engineering Approach"
   },
   {
     "type": "FORMULA",
@@ -6241,15 +6364,21 @@ function calculatorSymbols(value = '') {
     "title": "Fluid Mechanics: Continuity & Bernoulli Equation",
     "formula": "$$Q = A_1 v_1 = A_2 v_2, \\quad \\frac{P_1}{\\gamma} + \\frac{v_1^2}{2g} + z_1 = \\frac{P_2}{\\gamma} + \\frac{v_2^2}{2g} + z_2 + h_L$$",
     "calc": "g = 9.81 m/s²; Specific weight of water γ = 9.81 kN/m³ (62.4 lb/ft³)",
-    "note": "Hydrostatic pressure P = ρ g h = γ h."
+    "note": "Hydrostatic pressure P = ρ g h = γ h. Steady incompressible flow without branch flow; Bernoulli expression shown includes losses but no pump or turbine head. Add these terms when present. Reference: Suggested textbook for further verification: Çengel & Cimbala, Fluid Mechanics.",
+    "topic": "Fluids",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Çengel & Cimbala, Fluid Mechanics"
   },
   {
     "type": "FORMULA",
     "cat": "ESAS",
     "title": "Darcy-Weisbach Pipe Head Loss & Reynolds Number",
     "formula": "$$h_f = f \\frac{L}{D} \\frac{v^2}{2g}, \\quad Re = \\frac{\\rho v D}{\\mu} = \\frac{v D}{\\nu}$$",
-    "calc": "Laminar flow (Re < 2100): friction factor f = 64 / Re.",
-    "note": "Turbulent flow occurs when Re > 4000."
+    "calc": "For fully developed laminar circular-pipe flow, Darcy f=64/Re. Transition requires care.",
+    "note": "Use Darcy, not Fanning, friction factor. For circular pipes Re below about 2300 is typically laminar, above about 4000 turbulent, with transition in between. Reference: Suggested textbook for further verification: Çengel & Cimbala, Fluid Mechanics.",
+    "topic": "Fluids",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Çengel & Cimbala, Fluid Mechanics"
   },
   {
     "type": "FORMULA",
@@ -6257,7 +6386,10 @@ function calculatorSymbols(value = '') {
     "title": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
     "formula": "$$\\sigma = \\frac{P}{A}, \\quad \\varepsilon = \\frac{\\delta}{L}, \\quad \\delta = \\frac{P L}{A E}$$",
     "calc": "Elongation δ = (Force × Length) ÷ (Area × Modulus E)",
-    "note": "Factor of Safety FS = Ultimate (or Yield) Strength / Allowable Stress."
+    "note": "Factor of Safety FS = Ultimate (or Yield) Strength / Allowable Stress. Axial stress is average normal stress for centric loading. PL/AE assumes constant P,A,E and linear elastic response. Reference: Suggested textbook for further verification: Hibbeler, Mechanics of Materials.",
+    "topic": "Materials",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Hibbeler, Mechanics of Materials"
   },
   {
     "type": "FORMULA",
@@ -6265,7 +6397,10 @@ function calculatorSymbols(value = '') {
     "title": "Torsion in Circular Shafts & Beam Bending Stress",
     "formula": "$$\\tau_{\\max} = \\frac{T r}{J}, \\quad \\theta = \\frac{T L}{J G}, \\quad \\sigma_b = \\frac{M c}{I}$$",
     "calc": "Solid shaft polar moment J = π d⁴ / 32; Rectangular beam I = b h³ / 12.",
-    "note": "Power transmitted by rotating shaft: P = T ω = 2π N T / 60."
+    "note": "Power transmitted by rotating shaft: P = T ω = 2π N T / 60. Circular shaft linear elastic torsion with constant T,J,G. Bending stress assumes linear elastic beam theory. θ in radians. Reference: Suggested textbook for further verification: Hibbeler, Mechanics of Materials.",
+    "topic": "Materials",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Hibbeler, Mechanics of Materials"
   },
   {
     "type": "FORMULA",
@@ -6273,7 +6408,10 @@ function calculatorSymbols(value = '') {
     "title": "Projectile Motion (Range & Max Height)",
     "formula": "$$H_{\\max} = \\frac{v_0^2 \\sin^2\\theta}{2g}, \\quad R = \\frac{v_0^2 \\sin(2\\theta)}{g}, \\quad t_{\\text{flight}} = \\frac{2 v_0 \\sin\\theta}{g}$$",
     "calc": "DEG mode: Max horizontal range occurs at launch angle θ = 45°.",
-    "note": "Range and flight-time formulas assume equal launch and landing heights, constant gravity and negligible drag."
+    "note": "Range and flight-time formulas assume equal launch and landing heights, constant gravity and negligible drag. Reference: Suggested textbook for further verification: Hibbeler, Engineering Mechanics: Dynamics.",
+    "topic": "Mechanics",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Hibbeler, Engineering Mechanics: Dynamics"
   },
   {
     "type": "FORMULA",
@@ -6281,7 +6419,10 @@ function calculatorSymbols(value = '') {
     "title": "Work, Kinetic Energy & Impulse-Momentum",
     "formula": "$$KE = \\frac{1}{2} m v^2, \\quad PE = m g h, \\quad F\\,\\Delta t = m(v_2 - v_1)$$",
     "calc": "Coefficient of restitution e = (v_B2 - v_A2) / (v_A1 - v_B1) (0 ≤ e ≤ 1).",
-    "note": "Impulse formula uses constant or average net force and constant mass. Elastic collision e=1; perfectly inelastic e=0. Restitution range 0–1 assumes ordinary passive collisions."
+    "note": "Impulse formula uses constant or average net force and constant mass. Elastic collision e=1; perfectly inelastic e=0. Restitution range 0–1 assumes ordinary passive collisions. Reference: Suggested textbook for further verification: Hibbeler, Engineering Mechanics: Dynamics.",
+    "topic": "Mechanics",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Hibbeler, Engineering Mechanics: Dynamics"
   },
   {
     "type": "FORMULA",
@@ -6289,7 +6430,10 @@ function calculatorSymbols(value = '') {
     "title": "Chemistry: Molarity, Molality & Dilution",
     "formula": "$$M=\\frac{n_{\\rm solute}}{V_{\\rm solution,L}},\\quad m=\\frac{n_{\\rm solute}}{m_{\\rm solvent,kg}},\\quad M_1V_1=M_2V_2$$\n$$\\mathrm{pH}=-\\log_{10}a_{\\rm H^+}$$",
     "calc": "pH + pOH = 14 at 25°C; Moles = mass (g) ÷ Molar Mass (g/mol).",
-    "note": "Dilution assumes solute conserved; dilute solutions approximate hydrogen ion activity by concentration. Gas molar volume at 0°C and 1 atm is approximately 22.4 L."
+    "note": "Dilution assumes solute conserved; dilute solutions approximate hydrogen ion activity by concentration. Gas molar volume at 0°C and 1 atm is approximately 22.4 L. Reference: Suggested textbook for further verification: OpenStax Chemistry 2e.",
+    "topic": "Chemistry",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: OpenStax Chemistry 2e"
   },
   {
     "type": "FORMULA",
@@ -6297,7 +6441,10 @@ function calculatorSymbols(value = '') {
     "title": "BJT Transistor Bias & Current Gain",
     "formula": "$$I_E = I_B + I_C, \\quad I_C = \\beta I_B = \\alpha I_E, \\quad \\beta = \\frac{\\alpha}{1 - \\alpha}$$",
     "calc": "Active silicon BJT base-emitter drop V_BE ≈ 0.7 V.",
-    "note": "In saturation, V_CE(sat) ≈ 0.2 V and I_C < β I_B."
+    "note": "In saturation, V_CE(sat) ≈ 0.2 V and I_C < β I_B. Current gain relations approximate forward-active BJT operation; saturation VCE and VBE depend on device and conditions. Reference: Suggested textbook for further verification: Boylestad & Nashelsky, Electronic Devices and Circuit Theory.",
+    "topic": "Electronics",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Boylestad & Nashelsky, Electronic Devices and Circuit Theory"
   },
   {
     "type": "FORMULA",
@@ -6305,7 +6452,10 @@ function calculatorSymbols(value = '') {
     "title": "Operational Amplifier Gain (Inverting & Non-Inverting)",
     "formula": "$$A_{v,\\text{inv}} = -\\frac{R_f}{R_{\\text{in}}}, \\quad A_{v,\\text{non-inv}} = 1 + \\frac{R_f}{R_1}$$",
     "calc": "Ideal virtual short applies under stable negative feedback in linear operation (not saturation); input currents are zero in the ideal model.",
-    "note": "Voltage follower (unity-gain buffer) has R_f = 0, R₁ = ∞ → A_v = 1."
+    "note": "Voltage follower (unity-gain buffer) has R_f = 0, R₁ = ∞ → A_v = 1. Ideal op amp with negative feedback and linear operation. Follower directly connects output to inverting input. Reference: Suggested textbook for further verification: Boylestad & Nashelsky, Electronic Devices and Circuit Theory.",
+    "topic": "Electronics",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Boylestad & Nashelsky, Electronic Devices and Circuit Theory"
   },
   {
     "type": "FORMULA",
@@ -6313,7 +6463,10 @@ function calculatorSymbols(value = '') {
     "title": "Shannon-Hartley Channel Capacity & Decibels",
     "formula": "$$C = B \\log_2\\left(1 + \\frac{S}{N}\\right), \\quad \\text{dB}_P = 10\\log_{10}\\left(\\frac{P_2}{P_1}\\right), \\quad \\text{dB}_V = 20\\log_{10}\\left(\\frac{V_2}{V_1}\\right)$$",
     "calc": "log₂(x) = ln(x) ÷ ln(2) on scientific calculators.",
-    "note": "Voltage ratio dB expression represents power ratio only for equal resistive impedances. +3.0103 dB doubles power."
+    "note": "Voltage ratio dB expression represents power ratio only for equal resistive impedances. +3.0103 dB doubles power. Shannon capacity assumes an additive white Gaussian noise channel; B in Hz and S/N a linear power ratio, not dB. Reference: Suggested textbook for further verification: Haykin, Communication Systems.",
+    "topic": "Electronics",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Haykin, Communication Systems"
   },
   {
     "type": "FORMULA",
@@ -6321,7 +6474,10 @@ function calculatorSymbols(value = '') {
     "title": "Complex Number Polar & Rectangular Conversion",
     "formula": "$$z=x+jy=r\\angle\\theta,\\quad r=\\sqrt{x^2+y^2},\\quad\\theta=\\operatorname{atan2}(y,x)$$",
     "calc": "Use Pol(x,y) or Rec(r,θ) if available on your calculator; key sequences vary by model. Set DEG or RAD as required.",
-    "note": "Use correct quadrant; angle undefined at origin."
+    "note": "Use correct quadrant; angle undefined at origin. Reference: OpenStax Precalculus 2e ch. 8: https://openstax.org/books/precalculus-2e/pages/8-key-concepts.",
+    "topic": "Complex numbers",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "OpenStax Precalculus 2e ch. 8: https://openstax.org/books/precalculus-2e/pages/8-key-concepts"
   },
   {
     "type": "FORMULA",
@@ -6329,7 +6485,10 @@ function calculatorSymbols(value = '') {
     "title": "De Moivre's Theorem & Euler's Formula",
     "formula": "$$(r\\angle\\theta)^n = r^n\\angle(n\\theta), \\quad e^{j\\theta} = \\cos\\theta + j\\sin\\theta$$",
     "calc": "For n-th roots, add 360°k (k = 0, 1, ..., n-1) to θ before dividing by n.",
-    "note": "For nonzero z, complex log is ln r+j(θ+2πk), k integer; principal log uses principal argument. Euler formula uses radians."
+    "note": "For nonzero z, complex log is ln r+j(θ+2πk), k integer; principal log uses principal argument. Euler formula uses radians. Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics.",
+    "topic": "Complex numbers",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics"
   },
   {
     "type": "FORMULA",
@@ -6337,15 +6496,21 @@ function calculatorSymbols(value = '') {
     "title": "Quadratic Formula & Discriminant",
     "formula": "$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\quad x_1 + x_2 = -\\frac{b}{a}, \\quad x_1 x_2 = \\frac{c}{a}$$",
     "calc": "Select polynomial equation mode, degree 2, and enter a,b,c; menu sequence varies by calculator model.",
-    "note": "For real coefficients and a≠0: Δ>0 distinct real roots; Δ=0 repeated real root; Δ<0 complex conjugate roots."
+    "note": "For real coefficients and a≠0: Δ>0 distinct real roots; Δ=0 repeated real root; Δ<0 complex conjugate roots. Reference: Suggested textbook for further verification: OpenStax Precalculus 2e.",
+    "topic": "Algebra",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: OpenStax Precalculus 2e"
   },
   {
     "type": "FORMULA",
     "cat": "MATH",
     "title": "Arithmetic & Geometric Progressions (AP & GP)",
-    "formula": "$$a_n = a_1 + (n-1)d, \\quad S_n = \\frac{n}{2}(a_1 + a_n); \\quad g_n = g_1 r^{n-1}, \\quad S_\\infty = \\frac{g_1}{1 - r}$$",
+    "formula": "$$a_n = a_1 + (n-1)d, \\quad S_n = \\frac{n}{2}(a_1 + a_n); \\quad g_n = g_1 r^{n-1}, \\quad S_\\infty = \\frac{g_1}{1 - r}$$\n$$S_n=g_1\\frac{1-r^n}{1-r}\\quad(r\\ne1),\\qquad S_n=ng_1\\quad(r=1)$$",
     "calc": "Infinite GP sum converges only when |r| < 1.",
-    "note": "Infinite GP sum requires |r|<1. Harmonic progression terms are reciprocals of an arithmetic progression."
+    "note": "Infinite GP sum requires |r|<1. Harmonic progression terms are reciprocals of an arithmetic progression. Finite geometric sum uses r≠1; for r=1 it equals ng1. Infinite sum requires |r|<1. Reference: OpenStax Precalculus 2e ch. 11: https://openstax.org/books/precalculus-2e/pages/11-key-concepts.",
+    "topic": "Series",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "OpenStax Precalculus 2e ch. 11: https://openstax.org/books/precalculus-2e/pages/11-key-concepts"
   },
   {
     "type": "FORMULA",
@@ -6353,23 +6518,32 @@ function calculatorSymbols(value = '') {
     "title": "Law of Sines, Law of Cosines & Triangle Area",
     "formula": "$$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}, \\quad c^2 = a^2 + b^2 - 2ab\\cos C, \\quad K = \\frac{1}{2}ab\\sin C$$",
     "calc": "Heron's Formula: K = √[s(s-a)(s-b)(s-c)] where s = (a+b+c)/2.",
-    "note": "Inradius r = K / s; Circumradius R = (abc) / (4K)."
+    "note": "Inradius r = K / s; Circumradius R = (abc) / (4K). Nondegenerate plane triangle. Law of sines can have two valid solutions in SSA cases. Reference: Suggested textbook for further verification: OpenStax Precalculus 2e.",
+    "topic": "Trigonometry",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: OpenStax Precalculus 2e"
   },
   {
     "type": "FORMULA",
     "cat": "MATH",
     "title": "Trigonometric Double-Angle & Half-Angle Identities",
-    "formula": "$$\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta, \\quad \\cos(2\\theta) = \\cos^2\\theta - \\sin^2\\theta = 1 - 2\\sin^2\\theta$$",
+    "formula": "$$\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta, \\quad \\cos(2\\theta) = \\cos^2\\theta - \\sin^2\\theta = 1 - 2\\sin^2\\theta$$\n$$\\sin^2(\\theta/2)=\\frac{1-\\cos\\theta}{2},\\quad \\cos^2(\\theta/2)=\\frac{1+\\cos\\theta}{2}$$",
     "calc": "Power-reducing: sin²θ = (1 - cos 2θ)/2; cos²θ = (1 + cos 2θ)/2.",
-    "note": "Essential for integrating even powers of sine and cosine."
+    "note": "Essential for integrating even powers of sine and cosine. Half-angle square roots require the sign from the quadrant; identities use consistent angle units. Reference: Suggested textbook for further verification: OpenStax Precalculus 2e.",
+    "topic": "Trigonometry",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: OpenStax Precalculus 2e"
   },
   {
     "type": "FORMULA",
     "cat": "MATH",
     "title": "Conic Sections: Circle, Parabola, Ellipse & Hyperbola",
-    "formula": "$$\\frac{(x-h)^2}{a^2} + \\frac{(y-k)^2}{b^2} = 1\\text{ (Ellipse)}, \\quad c^2 = a^2 - b^2\\text{ (Ellipse)}, \\quad c^2 = a^2 + b^2\\text{ (Hyperbola)}$$",
-    "calc": "Eccentricity e = c / a: Circle e = 0, Ellipse 0 < e < 1, Parabola e = 1, Hyperbola e > 1.",
-    "note": "Latus rectum of ellipse/hyperbola = 2b² / a; parabola = 4a."
+    "formula": "$$(x-h)^2+(y-k)^2=R^2$$\n$$(y-k)^2=4p(x-h)$$\n$$\\frac{(x-h)^2}{a^2}+\\frac{(y-k)^2}{b^2}=1,\\quad c^2=a^2-b^2$$\n$$\\frac{(x-h)^2}{a^2}-\\frac{(y-k)^2}{b^2}=1,\\quad c^2=a^2+b^2$$",
+    "calc": "Use e=c/a for ellipse/hyperbola, e=1 for parabola; circle e=0.",
+    "note": "Use a as the semimajor axis for ellipse or transverse semiaxis for hyperbola. For parabola p is the signed vertex-to-focus displacement; latus rectum length =4|p|. Rotate/swap axes for other orientations. Reference: OpenStax Calculus 2 §7.5: https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections.",
+    "topic": "Analytic geometry",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "OpenStax Calculus 2 §7.5: https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections"
   },
   {
     "type": "FORMULA",
@@ -6377,23 +6551,32 @@ function calculatorSymbols(value = '') {
     "title": "Distance Between Two Points & Point-to-Line",
     "formula": "$$d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}, \\quad d_{\\text{line}} = \\frac{|A x_0 + B y_0 + C|}{\\sqrt{A^2 + B^2}}$$",
     "calc": "Midpoint M = ((x₁ + x₂)/2, (y₁ + y₂)/2).",
-    "note": "For nonvertical perpendicular lines m₁m₂=−1; vertical and horizontal lines are also perpendicular. Point-to-line formula requires A and B not both zero."
+    "note": "For nonvertical perpendicular lines m₁m₂=−1; vertical and horizontal lines are also perpendicular. Point-to-line formula requires A and B not both zero. Reference: Suggested textbook for further verification: OpenStax Precalculus 2e.",
+    "topic": "Analytic geometry",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: OpenStax Precalculus 2e"
   },
   {
     "type": "FORMULA",
     "cat": "MATH",
     "title": "Derivatives of Common Functions & Chain Rule",
     "formula": "$$\\frac{d}{dx}(u^n) = n u^{n-1} u', \\quad \\frac{d}{dx}(\\ln u) = \\frac{u'}{u}, \\quad \\frac{d}{dx}(e^u) = e^u u'$$",
-    "calc": "Use calculator d/dx(f(x), x₀) in RAD mode to verify derivative values numerically!",
-    "note": "For real ln u require u>0; derivative of ln|u| is u′/u for u≠0. d(arctan u)/dx=u′/(1+u²)."
+    "calc": "Use numerical derivative function at the specified point if available; RAD for trig derivatives. Check domain.",
+    "note": "For real ln u require u>0; derivative of ln|u| is u′/u for u≠0. d(arctan u)/dx=u′/(1+u²). Use radians for trigonometric differentiation. Numerical derivatives are checks only, not symbolic proof. Reference: Suggested textbook for further verification: OpenStax Calculus.",
+    "topic": "Calculus",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: OpenStax Calculus"
   },
   {
     "type": "FORMULA",
     "cat": "MATH",
     "title": "L'Hôpital's Rule for Indeterminate Limits",
     "formula": "$$\\lim_{x\\to a} \\frac{f(x)}{g(x)} = \\lim_{x\\to a} \\frac{f'(x)}{g'(x)} \\quad \\left(\\text{for } \\frac{0}{0}\\text{ or }\\frac{\\infty}{\\infty}\\right)$$",
-    "calc": "Plug x = a + 0.0001 into calculator to double-check any limit on board exams.",
-    "note": "Require applicable differentiability, nonzero denominator derivative near the limit point, and existence of derivative-ratio limit (finite or appropriate infinite). sin x/x→1 uses radians."
+    "calc": "Evaluate several approaching points on the required side(s) only as a sanity check; use analytic theorem to establish the limit.",
+    "note": "Require applicable differentiability, nonzero denominator derivative near the limit point, and existence of derivative-ratio limit (finite or appropriate infinite). sin x/x→1 uses radians. Check the indeterminate form and theorem hypotheses; one nearby value is not proof of a limit. Check left/right limits separately when required. Reference: OpenStax Calculus 1 §4.8: https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule.",
+    "topic": "Calculus",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "OpenStax Calculus 1 §4.8: https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
   },
   {
     "type": "FORMULA",
@@ -6401,7 +6584,10 @@ function calculatorSymbols(value = '') {
     "title": "Standard Integration Formulas & Integration by Parts",
     "formula": "$$\\int u\\,dv = u v - \\int v\\,du, \\quad \\int \\frac{dx}{a^2 + x^2} = \\frac{1}{a}\\arctan\\left(\\frac{x}{a}\\right) + C$$",
     "calc": "LIATE priority for choosing u: Logarithmic, Inverse trig, Algebraic, Trig, Exponential.",
-    "note": "Use calculator ∫dx key to verify definite integrals directly."
+    "note": "Use calculator ∫dx key to verify definite integrals directly. The arctangent antiderivative requires a>0 in the standard parameter convention; include integration constant. Reference: Suggested textbook for further verification: OpenStax Calculus.",
+    "topic": "Calculus",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: OpenStax Calculus"
   },
   {
     "type": "FORMULA",
@@ -6409,7 +6595,10 @@ function calculatorSymbols(value = '') {
     "title": "First-Order Linear Differential Equation",
     "formula": "$$\\frac{dy}{dx}+P(x)y=Q(x),\\quad \\mu(x)=e^{\\int P(x)\\,dx},\\quad y\\mu(x)=\\int Q(x)\\mu(x)\\,dx+C$$",
     "calc": "Find integrating factor μ(x) = e^(∫P(x)dx) first.",
-    "note": "Include arbitrary integration constant C; apply initial condition if provided. Work on intervals where coefficients are continuous."
+    "note": "Include arbitrary integration constant C; apply initial condition if provided. Work on intervals where coefficients are continuous. Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics.",
+    "topic": "Differential equations",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics"
   },
   {
     "type": "FORMULA",
@@ -6417,7 +6606,10 @@ function calculatorSymbols(value = '') {
     "title": "Second-Order Homogeneous Linear ODE (Constant Coeff.)",
     "formula": "$$a y'' + b y' + c y = 0 \\implies a r^2 + b r + c = 0$$",
     "calc": "Distinct real roots: y = C₁e^(r₁x) + C₂e^(r₂x); Complex r = α ± jβ: y = e^(αx)(C₁cos βx + C₂sin βx).",
-    "note": "Repeated root r₁ = r₂ = r: y = (C₁ + C₂x)e^(rx)."
+    "note": "Repeated root r₁ = r₂ = r: y = (C₁ + C₂x)e^(rx). Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics.",
+    "topic": "Differential equations",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics"
   },
   {
     "type": "FORMULA",
@@ -6425,39 +6617,54 @@ function calculatorSymbols(value = '') {
     "title": "Laplace Transform Table (Board Exam Essentials)",
     "formula": "$$\\mathcal{L}\\{1\\} = \\frac{1}{s}, \\quad \\mathcal{L}\\{t^n\\} = \\frac{n!}{s^{n+1}}, \\quad \\mathcal{L}\\{e^{-at}\\} = \\frac{1}{s+a}, \\quad \\mathcal{L}\\{\\sin\\omega t\\} = \\frac{\\omega}{s^2+\\omega^2}$$",
     "calc": "Cosine: ℒ{cos ωt} = s / (s² + ω²); Frequency shift: ℒ{e^(-at)f(t)} = F(s + a).",
-    "note": "For t^n table n is a nonnegative integer; transforms require appropriate convergence region. Final value theorem requires all poles of sF(s) in open left half-plane after cancellation. Initial value assumes suitable finite right-hand limit and no impulse."
+    "note": "For t^n table n is a nonnegative integer; transforms require appropriate convergence region. Final value theorem requires all poles of sF(s) in open left half-plane after cancellation. Initial value assumes suitable finite right-hand limit and no impulse. Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics.",
+    "topic": "Transforms",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics"
   },
   {
     "type": "FORMULA",
     "cat": "MATH",
     "title": "Vector Dot Product & Cross Product",
     "formula": "$$\\mathbf{A}\\cdot\\mathbf{B} = |A||B|\\cos\\theta = A_x B_x + A_y B_y + A_z B_z, \\quad |\\mathbf{A}\\times\\mathbf{B}| = |A||B|\\sin\\theta$$",
-    "calc": "Casio: MODE → 8 (VECTOR) → enter VctA and VctB.",
-    "note": "For nonzero vectors, zero dot product implies perpendicularity and zero cross product implies parallel or antiparallel directions."
+    "calc": "Use vector mode if supported, or compute component products; menus vary.",
+    "note": "For nonzero vectors, zero dot product implies perpendicularity and zero cross product implies parallel or antiparallel directions. Vector dot/cross formulas use Euclidean vectors in R³; cross product direction by right-hand rule. Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics.",
+    "topic": "Linear algebra",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics"
   },
   {
     "type": "FORMULA",
     "cat": "MATH",
     "title": "Matrices: 2×2 Determinant, Inverse & Cramer's Rule",
-    "formula": "$$\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc, \\quad A^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$$",
-    "calc": "Casio: MODE → 6 (MATRIX) → MatA → SHIFT 4 (MATRIX) 7 (det).",
-    "note": "A square matrix is singular (non-invertible) if and only if det(A) = 0."
+    "formula": "$$\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc, \\quad A^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$$\n$$x_i=\\frac{\\det A_i}{\\det A}\\quad(\\det A\\ne0)$$",
+    "calc": "Use matrix/determinant mode if supported; for 2×2 use ad−bc directly.",
+    "note": "A square matrix is singular (non-invertible) if and only if det(A) = 0. Matrix inverse and Cramer's rule require nonzero determinant. For Ax=b, replace column i of A by b to form Ai. Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics.",
+    "topic": "Linear algebra",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics"
   },
   {
     "type": "FORMULA",
     "cat": "MATH",
     "title": "Permutations, Combinations & Binomial Probability",
     "formula": "$$n P r = \\frac{n!}{(n-r)!}, \\quad n C r = \\frac{n!}{r!(n-r)!}, \\quad P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}$$",
-    "calc": "Casio: n × (SHIFT × for nPr) r; n ÷ (SHIFT ÷ for nCr) r.",
-    "note": "Use Permutation when order matters; Combination when order does NOT matter."
+    "calc": "Use nPr or nCr functions if available; menus vary.",
+    "note": "Use Permutation when order matters; Combination when order does NOT matter. Permutation/combination formulas require integer 0≤r≤n; binomial requires independent Bernoulli trials with fixed p. Reference: Suggested textbook for further verification: OpenStax Introductory Statistics.",
+    "topic": "Probability",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: OpenStax Introductory Statistics"
   },
   {
     "type": "FORMULA",
     "cat": "MATH",
     "title": "Normal Distribution Z-Score & Sample Variance",
     "formula": "$$Z = \\frac{X - \\mu}{\\sigma}, \\quad s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n - 1}$$",
-    "calc": "Casio: MODE → 3 (STAT) → 1 (1-VAR) → SHIFT 1 (STAT) 4 (Var) → σx or sx.",
-    "note": "Empirical Rule: ~68% within ±1σ, ~95% within ±2σ, ~99.7% within ±3σ."
+    "calc": "Use statistics mode and distinguish population σ from sample s; menus vary by model.",
+    "note": "Empirical Rule: ~68% within ±1σ, ~95% within ±2σ, ~99.7% within ±3σ. Standardization requires σ>0; sample variance requires n≥2. Empirical rule applies to approximately normal distributions. Calculator menu varies by model. Reference: Suggested textbook for further verification: OpenStax Introductory Statistics.",
+    "topic": "Statistics",
+    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "reviewReference": "Suggested textbook for further verification: OpenStax Introductory Statistics"
   },
   {
     "type": "FORMULA",
@@ -8731,6 +8938,7 @@ function calculatorSymbols(value = '') {
           </div>
           <h4 class="text-xs font-bold text-white">${escapeHtml(item.title)}</h4>
           ${item.sourceStatus ? `<p class="text-[10px] ${item.sourceStatus === 'pending-official-verification' ? 'text-amber-300' : 'text-emerald-300'}">${item.sourceStatus === 'pending-official-verification' ? 'Study note — official verification pending' : 'Statute / PRC source checked'}</p>` : ''}
+          ${item.technicalReview ? `<p class="text-[10px] text-slate-400">${escapeHtml(item.technicalReview)}</p>` : ''}
           ${item.sourceStatus && itemType === 'FORMULA' && item.answer ? `<p class="text-[11px] text-slate-200">${escapeHtml(item.answer)}</p><p class="text-[11px] text-amber-300">${escapeHtml(item.trap || '')}</p>` : ''}
 
           ${itemType === 'FORMULA' && isApplicableField(item.formula) ? `
