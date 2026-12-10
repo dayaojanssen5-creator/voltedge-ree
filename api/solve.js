@@ -815,6 +815,9 @@ export default async function handler(req, res) {
     if(!identity.ok)return res.status(401).json({error:'Sign in again to use the AI solver.'});
     const account=await identity.json();
     if(!account.id||!account.email_confirmed_at)return res.status(403).json({error:'Verified account required.'});
+    async function logNotice(kind,source){
+      try{await fetch(quotaUrl+'/rest/v1/rpc/ve_log_notice',{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_kind:kind,p_source:source}),signal:AbortSignal.timeout(1500)});}catch{}
+    }
     let scanReserved=false;
     async function reserveAttempt(isScan){
       const rr=await fetch(quotaUrl+'/rest/v1/rpc/ve_reserve_ai',{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_user:account.id,p_scan:isScan})});
@@ -1006,7 +1009,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const started = Date.now();
       if (remaining <= 0) break;
       let reservation;
-      try{reservation=await reserveAttempt(extracting && targetNumber===null && !scanReserved);}catch{return res.status(503).json({error:'AI budget service unavailable. Try local review.'});}
+      try{reservation=await reserveAttempt(extracting && targetNumber===null && !scanReserved);}catch{await logNotice('website','budget');return res.status(503).json({error:'AI budget service unavailable. Try local review.'});}
       if(!reservation?.ok){lastStatus=429;attempt.status=429;break;}
       if(extracting && targetNumber===null)scanReserved=true;
       const controller = new AbortController();
@@ -1152,7 +1155,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         lastStatus = err?.name === 'AbortError' ? 504 : 502;
         attempt.status = lastStatus;
         console.warn('[solve]', provider, 'request failed', lastStatus);
-      } finally { clearTimeout(timer); attempt.durationMs = Date.now() - started; console.info('[solve]', operation || 'solve', provider, model, attempt.status, attempt.durationMs + 'ms'); }
+      } finally { clearTimeout(timer); if([401,403,429,500,502,503,504].includes(attempt.status)) await logNotice('provider',provider); attempt.durationMs = Date.now() - started; console.info('[solve]', operation || 'solve', provider, model, attempt.status, attempt.durationMs + 'ms'); }
     }
     if (extracting && bestNumberingExtraction) return res.status(200).json(bestNumberingExtraction.result);
     if (!rawProblems && partialProblems) {
