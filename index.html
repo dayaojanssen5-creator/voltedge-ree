@@ -896,6 +896,7 @@
               <button type="button" onclick="veVaultView('THEORY')" class="text-left p-3 rounded-xl bg-[#112240] border border-sky-400/40"><strong class="text-sky-400 text-xs">Engineering Knowledge Bank</strong><p class="text-xs text-slate-300">Curated concepts and reference methods</p></button>
               <button type="button" onclick="veVaultView('GUIDES')" class="text-left p-3 rounded-xl bg-[#112240] border border-emerald-400/40"><strong class="text-emerald-400 text-xs">Smart Guides</strong><p class="text-xs text-slate-300">Worked solutions and calculator techniques</p></button>
               <button type="button" onclick="veVaultView('SAVED')" class="text-left p-3 rounded-xl bg-[#112240] border border-purple-400/40"><strong class="text-purple-300 text-xs">Saved Problems</strong><p class="text-xs text-slate-300">Your personal worked problem collection</p></button>
+              <button type="button" onclick="veVaultView('ENGINEERING')" class="text-left p-3 rounded-xl bg-[#112240] border border-emerald-400/40"><strong class="text-emerald-300 text-xs">Engineering Solver</strong><p class="text-xs text-slate-300">14 modules · local calculations</p></button>
               <button type="button" onclick="veVaultView('NOTATION')" class="text-left p-3 rounded-xl bg-[#112240] border border-cyan-400/40"><strong class="text-cyan-300 text-xs">Scientific Notation &amp; SI Prefixes</strong><p class="text-xs text-slate-300">Powers of ten, decimal places and EE conversions</p></button>
               <button type="button" onclick="veVaultView('CONVERT')" class="text-left p-3 rounded-xl bg-[#112240] border border-cyan-400/40"><strong class="text-cyan-300 text-xs">Unit Conversions</strong><p class="text-xs text-slate-300">Philippine SI-first engineering converter · no AI credits</p></button>
               <button type="button" onclick="veVaultView('MISTAKES')" class="text-left p-3 rounded-xl bg-[#112240] border border-rose-400/40"><strong class="text-rose-300 text-xs">Mistake Notebook</strong><p class="text-xs text-slate-300">Incorrect answers and review topics</p></button>
@@ -904,6 +905,16 @@
             <div id="ve-vault-back" class="hidden">
               <button type="button" onclick="veVaultView('MENU', true)" class="min-h-[44px] px-3 py-2 rounded-xl bg-[#112240] border border-[#1E3A5F] text-amber-400 text-xs font-bold">← Back to Vault</button>
               <h3 id="ve-vault-section-title" class="mt-2 font-heading font-bold text-sm text-white" tabindex="-1"></h3>
+            </div>
+            <div id="ve-vault-engineering" class="hidden space-y-3">
+              <p class="text-xs text-slate-300">Local engineering calculations. Select a method and enter the given values in the displayed units. Only supported question formats are automatically solved; others use the existing AI fallback.</p>
+              <div class="rounded-xl bg-[#112240] border border-emerald-400/30 p-3 space-y-3">
+                <label for="ve-eng-group" class="block text-xs text-emerald-300">Module</label><select id="ve-eng-group" onchange="veEngMethods()" class="w-full rounded-lg p-2 bg-[#0A192F] border border-[#1E3A5F] text-sm text-white"></select>
+                <label for="ve-eng-method" class="block text-xs text-emerald-300">Calculation method</label><select id="ve-eng-method" onchange="veEngFields()" class="w-full rounded-lg p-2 bg-[#0A192F] border border-[#1E3A5F] text-sm text-white"></select>
+                <div id="ve-eng-fields" class="grid grid-cols-2 gap-2"></div>
+                <div class="rounded-lg bg-[#0A192F] p-3 space-y-2"><div class="text-[10px] font-bold text-sky-300">KEYPOINTS &amp; CORE CONCEPT</div><p id="ve-eng-condition" class="text-xs text-slate-300"></p><p id="ve-eng-given" class="text-xs text-slate-300 whitespace-pre-wrap break-words"></p><div class="text-[10px] font-bold text-amber-300">FORMULA</div><p id="ve-eng-formula" class="text-sm text-white break-words"></p><div class="text-[10px] font-bold text-emerald-300">RESULT</div><p id="ve-eng-answer" aria-live="polite" class="text-xl font-bold text-amber-300 break-words"></p></div>
+                <details class="text-xs text-slate-300"><summary class="cursor-pointer text-cyan-300">Supported typed question format</summary><p id="ve-eng-example" class="mt-2 break-words"></p></details>
+              </div><p class="text-[11px] text-slate-400">Original study calculations, with explicit assumptions. No AI solving credits used in this tool. Not a substitute for PEC design verification.</p>
             </div>
             <div id="ve-vault-notation" class="hidden space-y-3">
               <p class="text-xs text-slate-300">Learn powers of ten and SI prefixes used in Philippine engineering. Capitalization matters: M means mega, m means milli, and µ means micro.</p>
@@ -4274,12 +4285,12 @@ function calculatorSymbols(value = '') {
     function veHybridSolve(question,library){
  const original=String(question||'').trim();if(original.length>1200)return null;
  const marks=[...original.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];
- if(!marks.length)return veHybridSolveCore(original,library);
+ if(!marks.length)return veHybridSolveCore(original,library)||veEngAuto(original);
  if(marks.length!==4||marks.map(x=>x[1]).join('')!=='ABCD')return null;
  const stem=original.slice(0,marks[0].index).replace(/\s+/g,' ').trim();
- const result=veHybridSolveCore(stem,library);if(!result)return null;
- const units={'s':['time',1],'ms':['time',0.001],'%':['percent',1],'W': ['power',1],'kW':['power',1e3],'MW':['power',1e6],'rpm':['speed',1],'Ω':['resistance',1],'kΩ':['resistance',1e3],'J':['energy',1],'kJ':['energy',1e3],'Hz':['frequency',1],'kHz':['frequency',1e3],'lm/W':['efficacy',1],'V':['voltage',1],'kV':['voltage',1e3],'PHP':['currency',1]};
- const parse=t=>{const m=t.replace(/−/g,'-').match(/^([+-]?\d+(?:\.\d+)?)\s*(%|W|kW|MW|rpm|Ω|kΩ|J|kJ|Hz|kHz|lm\/W|V|kV|PHP)\.?$/);if(!m)return null;const u=units[m[2]];return {number:Number(m[1])*u[1],dimension:u[0],tolerance:.5*Math.pow(10,-(m[1].split('.')[1]||'').length)*u[1]};};
+ const result=veHybridSolveCore(stem,library)||veEngAuto(stem);if(!result)return null;
+ const units={'s':['time',1],'ms':['time',0.001],'%':['percent',1],'W': ['power',1],'kW':['power',1e3],'MW':['power',1e6],'rpm':['speed',1],'Ω':['resistance',1],'kΩ':['resistance',1e3],'J':['energy',1],'kJ':['energy',1e3],'Hz':['frequency',1],'kHz':['frequency',1e3],'lm/W':['efficacy',1],'V':['voltage',1],'kV':['voltage',1e3],'PHP':['currency',1],'A':['current',1],'mA':['current',1e-3],'µA':['current',1e-6],'μA':['current',1e-6],'C':['charge',1],'mC':['charge',1e-3],'µC':['charge',1e-6],'μC':['charge',1e-6],'H':['inductance',1],'mH':['inductance',1e-3],'N':['force',1],'kvar':['reactive',1],'rad/s':['angular',1],'°':['angle',1],'N·m':['torque',1],'m':['length',1],'H/m':['inductancePerLength',1],'V/m':['field',1]};
+ const parse=t=>{const m=t.replace(/−/g,'-').match(/^([+-]?\d+(?:\.\d+)?)\s*(%|W|kW|MW|rpm|Ω|kΩ|J|kJ|Hz|kHz|lm\/W|V|kV|PHP|A|mA|µA|μA|C|mC|µC|μC|H|mH|N|kvar|rad\/s|°|N·m|m|H\/m|V\/m)\.?$/);if(!m)return null;const u=units[m[2]];return {number:Number(m[1])*u[1],dimension:u[0],tolerance:.5*Math.pow(10,-(m[1].split('.')[1]||'').length)*u[1]};};
  const target=parse(result.answer);if(!target)return null;
  const options=marks.map((m,i)=>({letter:m[1],text:original.slice(m.index+m[0].length,marks[i+1]?.index??original.length).trim()}));
  const parsed=options.map(x=>({...x,parsed:parse(x.text)}));
@@ -9638,8 +9649,125 @@ function calculatorSymbols(value = '') {
       get('ve-sci-decimal').textContent=r?'Decimal: '+r.decimal:'';
       get('ve-sci-eng').textContent=r?'Engineering notation: '+r.engineering:'';
     }
+
+    // Structured deterministic calculations. Inputs are explicitly labeled; no guessed topology or missing values.
+    const VE_ENG_GROUPS=['DC Circuits & Network Theorems','Electrostatics & Capacitance','RC & RL Transients','AC Waveforms & Harmonics','Complex Numbers & Phasors','RLC & Resonance','Three-Phase Circuits','Magnetism & Electromagnetism','DC Motors & Generators','Transformers','Induction Motors','Synchronous Machines','Generator Load Sharing & Frequency Regulation','Transmission Lines & Per-Unit Systems'];
+    const VE_ENG_METHODS=[];
+    function veEngAdd(g,id,title,fields,formula,condition,fn,unit,expected){VE_ENG_METHODS.push({g,id,title,fields,formula,condition,fn,unit,expected});}
+    const veEngPos=(...x)=>x.every(v=>v>0),veEngPF=x=>x>0&&x<=1,veEngPoles=p=>p>=2&&Number.isInteger(p)&&p%2===0,veEngRad=x=>x*Math.PI/180;
+    veEngAdd(0,'ohm','Ohm law current',[['V','V',230],['R','Ω',46]],'I = V / R','Ideal resistive circuit; R > 0.',(v,r)=>r>0?v/r:NaN,'A',5);
+    veEngAdd(0,'parallel','Two resistors in parallel',[['R1','Ω',6],['R2','Ω',3]],'Req = R1 R2 / (R1 + R2)','Two positive resistors in parallel.',(a,b)=>veEngPos(a,b)?a*b/(a+b):NaN,'Ω',2);
+    veEngAdd(0,'norton','Norton current',[['Vth','V',8],['Rth','Ω',4]],'IN = Vth / Rth','Linear resistive two-terminal equivalent.',(v,r)=>r>0?v/r:NaN,'A',2);
+    veEngAdd(0,'millman','Millman two-branch voltage',[['E1','V',12],['R1','Ω',3],['E2','V',6],['R2','Ω',6]],'V = (E1/R1 + E2/R2)/(1/R1 + 1/R2)','Two parallel voltage-source branches; signed EMFs, no extra load.',(e,r,f,t)=>veEngPos(r,t)?(e/r+f/t)/(1/r+1/t):NaN,'V',10);
+    veEngAdd(0,'maxpower','Maximum DC load power',[['Vth','V',8],['Rth','Ω',4]],'Pmax = Vth² / (4 Rth)','Resistive Thevenin network; RL = Rth.',(v,r)=>r>0?v*v/(4*r):NaN,'W',4);
+    veEngAdd(1,'charge','Capacitor charge',[['C','µF',8],['V','V',220]],'Q = (C × 10^-6) V','Linear capacitance; microfarads converted to farads.',(c,v)=>c>0?c*1e-6*v:NaN,'C',.00176);
+    veEngAdd(1,'coulomb','Magnitude of Coulomb force',[['q1','µC',2],['q2','µC',3],['r','m',.2]],'F = k |q1 q2| × 10^-12 / r²','Point charges in vacuum, k = 8.9875517923 × 10^9 N·m²/C².',(a,b,r)=>r>0?8.9875517923e9*Math.abs(a*b)*1e-12/r**2:NaN,'N',1.348132768845);
+    veEngAdd(1,'efield','Electric field magnitude',[['q','µC',2],['r','m',.3]],'E = k |q| × 10^-6 / r²','Point charge in vacuum.',(q,r)=>r>0?8.9875517923e9*Math.abs(q)*1e-6/r**2:NaN,'V/m',199723.3731622222);
+    veEngAdd(1,'capenergy','Capacitor energy',[['C','µF',10],['V','V',100]],'W = ½ (C × 10^-6) V²','Linear capacitor.',(c,v)=>c>0?.5*c*1e-6*v*v:NaN,'J',.05);
+    veEngAdd(2,'rctau','RC time constant',[['R','Ω',40],['C','µF',300]],'τ = R C × 10^-6','R is equivalent resistance seen by capacitor.',(r,c)=>veEngPos(r,c)?r*c*1e-6:NaN,'s',.012);
+    veEngAdd(2,'rltau','RL time constant',[['R','Ω',20],['L','H',.08]],'τ = L / R','R is equivalent resistance seen by inductor.',(r,l)=>veEngPos(r,l)?l/r:NaN,'s',.004);
+    veEngAdd(2,'rcvoltage','RC voltage at time t',[['V0','V',0],['Vfinal','V',100],['tau','s',1],['t','s',1]],'v(t) = Vfinal + (V0 − Vfinal)e^(-t/τ)','First-order linear circuit, constant final value.',(a,b,t,x)=>t>0&&x>=0?b+(a-b)*Math.exp(-x/t):NaN,'V',63.21205588285577);
+    veEngAdd(2,'rlcurrent','RL current at time t',[['I0','A',10],['Ifinal','A',0],['tau','s',.004],['t','s',.004]],'i(t) = Ifinal + (I0 − Ifinal)e^(-t/τ)','First-order linear circuit, constant final value.',(a,b,t,x)=>t>0&&x>=0?b+(a-b)*Math.exp(-x/t):NaN,'A',3.6787944117144233);
+    veEngAdd(2,'decaytime','Time to remaining fraction',[['tau','s',.004],['fraction','ratio',.368]],'t = −τ ln(fraction)','Pure exponential decay, fraction of initial deviation in (0,1].',(t,x)=>t>0&&x>0&&x<=1?-t*Math.log(x):NaN,'s',.003998689405165);
+    veEngAdd(3,'period','Period from frequency',[['f','Hz',200]],'T = 1 / f','Positive frequency.',f=>f>0?1/f:NaN,'s',.005);
+    veEngAdd(3,'omega','Angular frequency',[['f','Hz',50]],'ω = 2πf','Frequency in Hz; result radians per second.',f=>f>0?2*Math.PI*f:NaN,'rad/s',100*Math.PI);
+    veEngAdd(3,'sinerms','Sine RMS',[['peak','A',200]],'Irms = Im / √2','Pure sinusoid (also full-wave rectified sine).',p=>p>=0?p/Math.SQRT2:NaN,'A',141.4213562373095);
+    veEngAdd(3,'halfrms','Half-wave rectified sine RMS',[['peak','A',200]],'Irms = Im / 2','Ideal half-wave rectified sine; full-cycle RMS.',p=>p>=0?p/2:NaN,'A',100);
+    veEngAdd(3,'rectavg','Full-wave rectified sine average',[['peak','A',30]],'Iavg = 2 Im / π','Rectified average; unrectified signed full-cycle average is zero.',p=>p>=0?2*p/Math.PI:NaN,'A',19.09859317102744);
+    veEngAdd(3,'harmonics','Combined DC and harmonic RMS',[['Idc','A',5],['I1','A',10],['I3','A',3],['I5','A',1.5]],'Irms = √(Idc² + I1² + I3² + I5²)','AC components are RMS and distinct integer harmonics.',(a,b,c,d)=>Math.hypot(a,b,c,d),'A',11.672617529928752);
+    veEngAdd(4,'zmag','Impedance magnitude',[['R','Ω',3],['X','Ω',4]],'|Z| = √(R² + X²)','Series impedance Z = R + jX.',(r,x)=>r>=0?Math.hypot(r,x):NaN,'Ω',5);
+    veEngAdd(4,'zangle','Impedance phase angle',[['R','Ω',3],['X','Ω',4]],'θ = atan2(X,R) × 180/π','Signed reactance; nonzero impedance.',(r,x)=>r>=0&&(r!==0||x!==0)?Math.atan2(x,r)*180/Math.PI:NaN,'°',53.13010235415598);
+    veEngAdd(4,'xl','Inductive reactance',[['f','Hz',60],['L','H',.2]],'XL = 2πfL','Ideal inductor.',(f,l)=>veEngPos(f,l)?2*Math.PI*f*l:NaN,'Ω',75.39822368615503);
+    veEngAdd(4,'xc','Capacitive reactance magnitude',[['f','Hz',50],['C','µF',100]],'XC = 1/(2πf C × 10^-6)','Ideal capacitor; impedance is −jXC.',(f,c)=>veEngPos(f,c)?1/(2*Math.PI*f*c*1e-6):NaN,'Ω',31.830988618379067);
+    veEngAdd(4,'realpower','Real power from apparent power',[['S','kVA',40],['PF','ratio',.8]],'P = S × PF','Nonnegative consuming-load apparent power and true PF.',(s,p)=>s>=0&&p>=0&&p<=1?s*p:NaN,'kW',32);
+    veEngAdd(4,'pfcorrection','Power factor correction kvar',[['P','kW',150],['PF1','ratio',.707],['PF2','ratio',.95]],'Qc = P[tan(acos PF1) − tan(acos PF2)]','Sinusoidal lagging load corrected toward unity at constant real power.',(p,a,b)=>p>=0&&veEngPF(a)&&veEngPF(b)&&b>=a?p*(Math.tan(Math.acos(a))-Math.tan(Math.acos(b))):NaN,'kvar',100.74269106553677);
+    veEngAdd(5,'resonance','Ideal LC resonant frequency',[['L','H',.2],['C','µF',50]],'f0 = 1/(2π√(LC × 10^-6))','Ideal LC or series RLC resonance.',(l,c)=>veEngPos(l,c)?1/(2*Math.PI*Math.sqrt(l*c*1e-6)):NaN,'Hz',50.329212104487034);
+    veEngAdd(5,'quality','Series RLC quality factor',[['R','Ω',5],['L','mH',10],['C','µF',100]],'Q = √(L/C)/R (SI units)','Series RLC at resonance.',(r,l,c)=>veEngPos(r,l,c)?Math.sqrt(l*1e-3/(c*1e-6))/r:NaN,'ratio',2);
+    veEngAdd(5,'bandwidth','Series RLC angular bandwidth',[['R','Ω',4],['L','mH',20]],'Δω = R/(L × 10^-3)','Series RLC half-power bandwidth in rad/s, not Hz.',(r,l)=>veEngPos(r,l)?r/(l*1e-3):NaN,'rad/s',200);
+    veEngAdd(5,'critical','Series RLC critical resistance',[['L','H',2],['C','µF',5]],'Rc = 2√(L/(C × 10^-6))','Series RLC natural response; total series resistance.',(l,c)=>veEngPos(l,c)?2*Math.sqrt(l/(c*1e-6)):NaN,'Ω',1264.9110640673516);
+    veEngAdd(5,'dynamic','Practical parallel resonant resistance',[['L','mH',100],['Rcoil','Ω',1],['C','µF',100]],'Rd = L/(Rcoil C) (SI units)','Series RL branch in parallel with ideal C; resonance must exist.',(l,r,c)=>veEngPos(l,r,c)&&l*1e-3/(c*1e-6)>r*r?l*1e-3/(r*c*1e-6):NaN,'Ω',1000);
+    veEngAdd(6,'wyevoltage','Balanced wye phase voltage',[['VL','V',400]],'Vphase = VL / √3','Balanced wye RMS voltage magnitude.',v=>v>=0?v/Math.sqrt(3):NaN,'V',230.94010767585033);
+    veEngAdd(6,'deltacurrent','Balanced delta line current',[['Iphase','A',10]],'IL = √3 Iphase','Balanced delta RMS current magnitude.',i=>i>=0?Math.sqrt(3)*i:NaN,'A',17.32050807568877);
+    veEngAdd(6,'threepower','Balanced three-phase real power',[['VL','V',440],['IL','A',40],['PF','ratio',.866]],'P = √3 VL IL PF','Balanced sinusoidal system; RMS line quantities.',(v,i,p)=>v>=0&&i>=0&&p>=0&&p<=1?Math.sqrt(3)*v*i*p:NaN,'W',26399.225588645);
+    veEngAdd(6,'linecurrent','Three-phase current from MVA',[['S','MVA',200],['VL','kV',170]],'IL = S × 10^6/(√3 VL × 10^3)','Balanced three-phase RMS line current.',(s,v)=>s>=0&&v>0?s*1000/(Math.sqrt(3)*v):NaN,'A',679.2356108113245);
+    veEngAdd(7,'motional','Motional EMF magnitude',[['B','G',20000],['length','m',1],['speed','m/s',40],['angle','°',90]],'e = (B × 10^-4) l v |sin θ|','Straight conductor oriented along v × B; θ between v and B.',(b,l,v,a)=>b>=0&&l>0&&v>=0&&a>=0&&a<=180?b*1e-4*l*v*Math.abs(Math.sin(veEngRad(a))):NaN,'V',80);
+    veEngAdd(7,'coiltorque','Coil torque magnitude',[['B','T',.2],['I','A',60],['turns','count',25],['area','m²',.018],['angle','°',90]],'T = B I N A |sin θ|','Uniform field; θ between coil normal and field.',(b,i,n,a,t)=>b>=0&&i>=0&&n>0&&Number.isInteger(n)&&a>0&&t>=0&&t<=180?b*i*n*a*Math.abs(Math.sin(veEngRad(t))):NaN,'N·m',5.4);
+    veEngAdd(7,'mutual','Mutual inductance from aiding and opposing',[['La','mH',80],['Lo','mH',35]],'M = (La − Lo)/4','Same two coupled coils, with aiding and opposing series connections.',(a,o)=>a>0&&o>=0&&a>=o?(a-o)/4:NaN,'mH',11.25);
+    veEngAdd(8,'dcemf','DC machine generated EMF',[['poles','count',4],['flux','Wb',.025],['speed','rpm',1200],['conductors','count',480],['paths','count',4]],'E = P Φ N Z/(60 a)','Flux per pole; conductors, not turns; a is parallel paths.',(p,f,n,z,a)=>veEngPoles(p)&&f>=0&&n>=0&&z>0&&a>0&&Number.isInteger(z)&&Number.isInteger(a)&&z%a===0?p*f*n*z/(60*a):NaN,'V',240);
+    veEngAdd(8,'lap','Lap winding parallel paths',[['poles','count',4],['multiplicity','count',1]],'a = P m','Multiplex lap winding.',(p,m)=>veEngPoles(p)&&m>0&&Number.isInteger(m)?p*m:NaN,'count',4);
+    veEngAdd(8,'wave','Wave winding parallel paths',[['multiplicity','count',1]],'a = 2m','Multiplex wave winding.',m=>m>0&&Number.isInteger(m)?2*m:NaN,'count',2);
+    veEngAdd(8,'starter','DC motor starting armature current',[['V','V',115],['brushdrop','V',2],['Ra','Ω',.2]],'Ia = (V − Vbrush)/Ra','At standstill back EMF is zero; no additional starting resistance.',(v,b,r)=>v>=b&&b>=0&&r>0?(v-b)/r:NaN,'A',565);
+    veEngAdd(9,'turnratio','Ideal transformer secondary voltage',[['V1','V',230],['N1','count',500],['N2','count',100]],'V2 = V1 N2/N1','Ideal transformer, RMS quantities.',(v,a,b)=>v>=0&&veEngPos(a,b)&&Number.isInteger(a)&&Number.isInteger(b)?v*b/a:NaN,'V',46);
+    veEngAdd(9,'treff','Transformer full-load efficiency',[['rating','kVA',25],['PF','ratio',.8],['coreloss','W',200],['copperloss','W',350]],'η = 100 Pout/(Pout + Pcore + Pcu)','Full-load copper loss; consuming load.',(s,p,c,l)=>s>0&&veEngPF(p)&&c>=0&&l>=0?100*s*1000*p/(s*1000*p+c+l):NaN,'%',97.32360097323601);
+    veEngAdd(10,'slip','Induction motor slip',[['poles','count',4],['f','Hz',60],['speed','rpm',1746]],'s% = 100(Ns − N)/Ns; Ns = 120f/P','Normal motoring; slip between 0 and 100%.',(p,f,n)=>veEngPoles(p)&&f>0&&n>=0&&n<=120*f/p?100*(1-n/(120*f/p)):NaN,'%',3);
+    veEngAdd(10,'rotorfreq','Induction motor rotor frequency',[['f','Hz',60],['slip','%',3]],'fr = f s/100','Normal motoring; slip input in percent.',(f,s)=>f>0&&s>=0&&s<=100?f*s/100:NaN,'Hz',1.8);
+    veEngAdd(11,'syncspeed','Synchronous speed',[['poles','count',4],['f','Hz',60]],'Ns = 120 f/P','Even number of poles.',(p,f)=>veEngPoles(p)&&f>0?120*f/p:NaN,'rpm',1800);
+    veEngAdd(11,'pitch','Alternator pitch factor',[['span','slots',15],['slotsPerPole','slots',18]],'kp = sin(90° × span/slotsPerPole)','Fundamental, positive coil span up to full pitch.',(a,b)=>a>0&&b>=a?Math.sin(Math.PI/2*a/b):NaN,'ratio',.9659258262890682);
+    veEngAdd(11,'alternatore','Alternator phase EMF',[['f','Hz',60],['flux','Wb',.005],['turns','count',2000],['kp','ratio',1],['kd','ratio',1]],'Ephase = 4.44 f Φ N kp kd','Sinusoidal flux; series turns per phase, explicit winding factors.',(f,p,n,k,d)=>veEngPos(f,p,n)&&veEngPF(k)&&veEngPF(d)&&Number.isInteger(n)?4.44*f*p*n*k*d:NaN,'V',2664);
+    veEngAdd(12,'droop','Generator frequency with load',[['fNL','Hz',61],['load','MW',1.8],['slope','MW/Hz',1]],'f = fNL − load/slope','Linear governor characteristic; isolated generator.',(f,p,m)=>f>0&&p>=0&&m>0&&f-p/m>0?f-p/m:NaN,'Hz',59.2);
+    veEngAdd(12,'sharing','Second generator lagging power factor',[['Ptotal','kW',2500],['PFtotal','ratio',.8],['P1','kW',1200],['PF1','ratio',.95]],'PF2 = P2/√(P2² + Q2²); Q = P tan(acos PF)','Both specified loads lagging; returns PF only when remaining Q is nonnegative.',(p,a,x,b)=>p>x&&x>=0&&veEngPF(a)&&veEngPF(b)&&p*Math.tan(Math.acos(a))>=x*Math.tan(Math.acos(b))?(p-x)/Math.hypot(p-x,p*Math.tan(Math.acos(a))-x*Math.tan(Math.acos(b))):NaN,'ratio',.659795255153378);
+    veEngAdd(13,'zbase','Three-phase base impedance',[['Vbase','kV',13],['Sbase','MVA',8]],'Zbase = Vbase²/Sbase','Line-to-line kV and total three-phase MVA.',(v,p)=>veEngPos(v,p)?v*v/p:NaN,'Ω',21.125);
+    veEngAdd(13,'gmd','Three-phase geometric mean distance',[['Dab','m',9],['Dbc','m',9],['Dca','m',18]],'GMD = (Dab Dbc Dca)^(1/3)','Positive conductor center distances.',(a,b,c)=>veEngPos(a,b,c)&&a+b>=c&&a+c>=b&&b+c>=a?Math.cbrt(a*b*c):NaN,'m',11.339289449053858);
+    veEngAdd(13,'lineind','Line inductance per phase',[['GMD','m',2.5],['GMR','m',.0035046]],'L = 2 × 10^-7 ln(GMD/GMR) H/m','Transposed balanced line; inductive GMR, not physical radius.',(d,r)=>d>r&&r>0?2e-7*Math.log(d/r):NaN,'H/m',1.3140000000000001e-6);
+    veEngAdd(13,'reflection','Reflection coefficient (real impedances)',[['ZL','Ω',72],['Z0','Ω',50]],'Γ = (ZL − Z0)/(ZL + Z0)','Real nonnegative load and positive characteristic impedance.',(l,z)=>l>=0&&z>0?(l-z)/(l+z):NaN,'ratio',.18032786885245902);
+    function veEngFormat(v){return Number(v.toPrecision(10)).toString();}
+    function veEngCalculate(id,values){
+      const m=VE_ENG_METHODS.find(x=>x.id===id);
+      if(!m||values.length!==m.fields.length||!values.every(Number.isFinite))return null;
+      const v=m.fn(...values);if(!Number.isFinite(v))return null;
+      return {m,v,answer:veEngFormat(v)+(m.unit==='ratio'||m.unit==='count'?'':' '+m.unit),given:m.fields.map((f,i)=>f[0]+' = '+values[i]+' '+f[1]).join('; ')};
+    }
+    function veEngQuestion(m,values){return m.title+': '+m.fields.map((f,i)=>f[0]+' = '+values[i]+' '+f[1]).join('; ')+'.';}
+    function veEngAuto(question){
+      const q=String(question||'').trim().replace(/^(?:Q(?:uestion)?\s*)?\d+[.)]\s*/i,'').replace(/\s+/g,' ');
+      let result=null;
+      const esc=x=>x.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&'),num='([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)';
+      for(const m of VE_ENG_METHODS){
+        const pattern='^'+esc(m.title)+': '+m.fields.map(f=>esc(f[0])+'\\s*=\\s*'+num+'\\s+'+esc(f[1])).join(';\\s*')+'\\.?$';
+        const hit=q.match(new RegExp(pattern));if(hit){result=veEngCalculate(m.id,hit.slice(1).map(Number));break;}
+      }
+      if(!result){
+        const patterns=[
+          ['ohm',new RegExp('^A '+num+' V DC source supplies a '+num+' (?:Ω|ohm) resistor\\. (?:Find|Calculate|Determine) the current\\.?$','i')],
+          ['charge',new RegExp('^A capacitor of '+num+' (?:µF|μF|uF) is charged to '+num+' V\\. (?:Find|Calculate|Determine) (?:the )?charge\\.?$','i')],
+          ['rctau',new RegExp('^A series RC circuit contains a '+num+' (?:Ω|ohm) resistor and a '+num+' (?:µF|μF|uF) capacitor\\. (?:Find|Calculate|Determine) (?:its|the) time constant\\.?$','i')],
+          ['realpower',new RegExp('^A load has an apparent power of '+num+' kVA and (?:a )?power factor of '+num+'\\. (?:Find|Calculate|Determine) (?:the )?real power\\.?$','i')],
+          ['sinerms',new RegExp('^A sinusoidal current has a peak value of '+num+' A\\. (?:Find|Calculate|Determine) (?:the |its )?RMS current\\.?$','i')],
+          ['lap',new RegExp('^A '+num+'-pole DC machine has a lap winding of multiplicity '+num+'\\. (?:Find|Calculate|Determine) (?:the )?number of parallel paths\\.?$','i')]
+        ];
+        for(const [id,pattern] of patterns){const hit=q.match(pattern);if(hit){result=veEngCalculate(id,hit.slice(1).map(Number));break;}}
+      }
+      if(!result)return null;
+      const {m,answer,given}=result;
+      return {subject:'EE',itemType:'FORMULA',question,formula:m.formula,keypoints:vePrefixKeypoints(question,'Given: '+given+'\nRequired: '+m.title+'\nCondition: '+m.condition),steps:'Given: '+given+'\nUse: '+m.formula+'\nEvaluate with the given values.\nFinal answer: '+answer,calculator:m.formula+'\nInputs: '+given,answer,calculationChecked:true,reviewRequired:false,localSolver:true};
+    }
+    function veEngInit(){
+      const g=document.getElementById('ve-eng-group');
+      if(!g.options.length)VE_ENG_GROUPS.forEach((name,i)=>g.add(new Option(name,i)));
+      veEngMethods();
+    }
+    function veEngMethods(){
+      const g=Number(document.getElementById('ve-eng-group').value),m=document.getElementById('ve-eng-method');
+      m.replaceChildren();VE_ENG_METHODS.filter(x=>x.g===g).forEach(x=>m.add(new Option(x.title,x.id)));veEngFields();
+    }
+    function veEngFields(){
+      const m=VE_ENG_METHODS.find(x=>x.id===document.getElementById('ve-eng-method').value),fields=document.getElementById('ve-eng-fields');
+      fields.replaceChildren();if(!m)return;
+      m.fields.forEach((f,i)=>{const wrap=document.createElement('div'),lab=document.createElement('label'),input=document.createElement('input');lab.textContent=f[0]+' ('+f[1]+')';lab.htmlFor='ve-eng-input-'+i;lab.className='block text-xs text-slate-300 mb-1';input.id=lab.htmlFor;input.type='number';input.step='any';input.value=f[2];input.className='w-full rounded-lg p-2 text-sm bg-[#0A192F] border border-[#1E3A5F] text-white';input.addEventListener('input',veEngRender);wrap.append(lab,input);fields.append(wrap);});veEngRender();
+    }
+    function veEngRender(){
+      const m=VE_ENG_METHODS.find(x=>x.id===document.getElementById('ve-eng-method').value);if(!m)return;
+      const vals=m.fields.map((_,i)=>document.getElementById('ve-eng-input-'+i).value);
+      const res=vals.every(x=>x.trim()!=='')?veEngCalculate(m.id,vals.map(Number)):null;
+      document.getElementById('ve-eng-condition').textContent=m.condition;
+      document.getElementById('ve-eng-formula').textContent=m.formula;
+      document.getElementById('ve-eng-answer').textContent=res?res.answer:'Invalid or incomplete input';
+      document.getElementById('ve-eng-given').textContent=res?vePrefixKeypoints(veEngQuestion(m,vals.map(Number)),res.given):'Check the units and applicability conditions.';
+      document.getElementById('ve-eng-example').textContent=res?veEngQuestion(m,vals.map(Number)):'';
+    }
+
     function veVaultView(view, returnFocus = false) {
-      const labels = {FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & SI Prefixes'};
+      const labels = {FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & SI Prefixes', ENGINEERING:'Engineering Solver'};
       if (!Object.prototype.hasOwnProperty.call(labels, view)) view = 'MENU';
       const menu = document.getElementById('ve-vault-menu');
       const back = document.getElementById('ve-vault-back');
@@ -9657,6 +9785,7 @@ function calculatorSymbols(value = '') {
       mistakes.classList.toggle('hidden', view !== 'MISTAKES');
       document.getElementById('ve-vault-convert').classList.toggle('hidden',view!=='CONVERT');
       document.getElementById('ve-vault-notation').classList.toggle('hidden',view!=='NOTATION');
+      document.getElementById('ve-vault-engineering').classList.toggle('hidden',view!=='ENGINEERING');
       heading.textContent = labels[view] || '';
       if (isMenu) {
         filterVault();
@@ -9669,6 +9798,8 @@ function calculatorSymbols(value = '') {
       if (isGuide) {
         const u=getActiveUser();
         if(u) renderWorkedSolutions(u);
+      } else if (view === 'ENGINEERING') {
+        veEngInit();
       } else if (view === 'NOTATION') {
         veSciRender();
       } else if (view === 'CONVERT') {
