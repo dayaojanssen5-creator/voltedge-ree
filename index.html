@@ -1055,7 +1055,7 @@
               <h3 class="text-sm font-bold text-amber-300">Personal Review Coach</h3>
               <p id="ve-coach-plan" class="text-xs text-slate-300"></p>
               <div id="ve-coach-topics" class="space-y-2"></div>
-              <div class="flex flex-wrap gap-2"><button class="bg-amber-400 text-slate-950 rounded-lg px-3 py-2 text-xs font-bold" onclick="veCoachStart()">Start personalized practice</button><button class="border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs text-sky-300" onclick="veCoachFormula()">Review recommended formulas</button></div>
+              <div class="flex flex-wrap gap-2"><button class="bg-amber-400 text-slate-950 rounded-lg px-3 py-2 text-xs font-bold" onclick="veCoachStart()">Practice up to 10</button><button class="border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs text-sky-300" onclick="veCoachFormula()">Review Guide</button></div>
               <div id="ve-coach-practice" class="hidden space-y-2"></div>
               <p class="text-[10px] text-slate-400">Uses built-in questions and your recorded quiz performance; no AI calls. Coach results are stored separately on this browser and do not change board readiness estimates.</p>
             </section>
@@ -2344,25 +2344,40 @@ function calculatorSymbols(value = '') {
 
     let veCoachSession=null;
     function veCoachTopics(user) {
-      return Object.values(computeAnalyticsBreakdown(user).byTopic).map(t=>({topic:t.topic,subject:t.subject,n:t.FORMULA.attempts+t.THEORY.attempts,k:t.FORMULA.correct+t.THEORY.correct})).filter(t=>t.n>=3).sort((a,b)=>a.k/a.n-b.k/b.n||b.n-a.n);
+      return Object.values(computeAnalyticsBreakdown(user).byTopic).map(t=>({topic:t.topic,subject:t.subject,n:t.FORMULA.attempts+t.THEORY.attempts,k:t.FORMULA.correct+t.THEORY.correct,theory:t.THEORY.attempts>=t.FORMULA.attempts})).filter(t=>t.n>0).sort((a,b)=>Number(b.n>=10)-Number(a.n>=10)||a.k/a.n-b.k/b.n||b.n-a.n);
     }
+    function veCoachTopicName(t){return String(t?.topic||'').replace(/^\[[^•]+•\s*/,'').replace(/\]$/,'').trim();}
     function veCoachRender(user) {
       const root=document.getElementById('ve-coach-topics'),plan=document.getElementById('ve-coach-plan');if(!root||!plan)return;
       const topics=veCoachTopics(user).slice(0,3);root.replaceChildren();
-      plan.textContent=topics.length?'Today: review your weakest measured topic, then practice up to 10 questions.':'Start a baseline practice session, or answer three existing quiz questions per topic to identify weak areas.';
-      for(const t of topics){const p=document.createElement('p');p.className='text-xs text-slate-200';p.textContent=t.topic+' · '+Math.round(t.k/t.n*100)+'% ('+t.n+' attempts)';root.append(p);}
+      plan.textContent=topics[0]?.n>=10?'Today: review your lowest measured accuracy, then practice up to 10 questions.':topics.length?'Preliminary results: practice the suggested topic. At least 10 recorded quiz attempts are required before identifying a measured weakness.':'Start baseline practice. Answer at least 10 recorded quiz questions per topic to measure weak areas.';
+      for(const t of topics){
+        const row=document.createElement('div');row.className='rounded-lg border border-[#1E3A5F] p-2 space-y-1';
+        const p=document.createElement('p');p.className='text-xs text-slate-200 font-semibold';p.textContent=t.topic+' · '+Math.round(t.k/t.n*100)+'% ('+t.n+' attempts)';row.append(p);
+        const track=document.createElement('div');track.className='h-1.5 rounded-full bg-slate-700 overflow-hidden';const fill=document.createElement('div');fill.className='h-full rounded-full bg-amber-400';fill.style.width=Math.round(t.k/t.n*100)+'%';track.append(fill);row.append(track);
+        const note=document.createElement('p');note.className='text-[10px] text-slate-400';note.textContent=t.n<10?'Preliminary assessment · '+t.n+' of 10 minimum attempts':'Measured topic · '+t.n+' recorded attempts';row.append(note);root.append(row);
+      }
       if(veCoachSession?.owner!==user.id){veCoachSession=null;document.getElementById('ve-coach-practice').classList.add('hidden');}
     }
     function veCoachFormula(){
-      const u=getActiveUser();if(!u)return;const t=veCoachTopics(u)[0];switchTab('vault');veVaultView('FORMULA');setVaultCategory(t?.subject||'MATH');
+      const u=getActiveUser();if(!u)return;const t=veCoachTopics(u)[0];const topic=veCoachTopicName(t);
+      const candidates=[topic,...topic.split(/\s*&\s*|\s*\/\s*/)].filter(Boolean);
+      const modes=t?.theory?['THEORY','FORMULA']:['FORMULA','THEORY'];let match=null;
+      for(const mode of modes){for(const query of candidates){if(vaultData.some(x=>x.cat===t?.subject&&(x.type||(isApplicableField(x.formula)?'FORMULA':'THEORY'))===mode&&veVaultSearchScore(x,query)>0)){match={mode,query};break;}}if(match)break;}
+      switchTab('vault');veVaultView(match?.mode||modes[0]);setVaultCategory(t?.subject||'ALL');
+      document.getElementById('vault-topic').value='';document.getElementById('vault-search').value=match?.query||'';filterVault();
+      if(t&&!match)showToast('No exact topic guide found. Showing the subject library instead.');
     }
     function veCoachStart(){
       const u=getActiveUser();if(!u)return;
-      const topics=veCoachTopics(u),misses=new Set([...Object.values(u.dailyAnswers||{}).filter(a=>a?.pickedCorrect===false),...veReadHistory(u,'mistake')].map(a=>a.originalItemId).filter(Boolean));
-      const rank=x=>(misses.has(x.id)?100:0)+Math.max(0,30-topics.findIndex(t=>t.topic===x.topic)*10)*(topics.some(t=>t.topic===x.topic)?1:0);
-      const pool=Object.values(EXERCISE_QUESTION_BANK).flat().filter(x=>x.id&&x.question&&x.answer&&Array.isArray(x.distractors)&&new Set([x.answer,...x.distractors].map(z=>String(z).trim().toLowerCase()).filter(Boolean)).size>=4);
-      const unique=[...new Map(pool.map(x=>[x.id,x])).values()];const items=pickRandomItems(unique,unique.length).sort((a,b)=>rank(b)-rank(a)).slice(0,10);
-      veCoachSession={owner:u.id,items,index:0,correct:0,answered:false,hints:0};veCoachQuestion();
+      const t=veCoachTopics(u)[0],misses=new Set([...Object.values(u.dailyAnswers||{}).filter(a=>a?.pickedCorrect===false),...veReadHistory(u,'mistake')].map(a=>a.originalItemId).filter(Boolean));
+      const pool=Object.entries(EXERCISE_QUESTION_BANK).flatMap(([subject,bank])=>bank.map(x=>({...x,subject:x.subject||subject}))).filter(x=>x.id&&x.question&&x.answer&&Array.isArray(x.distractors)&&new Set([x.answer,...x.distractors].map(z=>String(z).trim().toLowerCase()).filter(Boolean)).size>=4);
+      const unique=[...new Map(pool.map(x=>[x.id,x])).values()];
+      const targeted=t?unique.filter(x=>x.subject===t.subject&&veCoachTopicName(x).toLowerCase()===veCoachTopicName(t).toLowerCase()):unique;
+      if(t&&!targeted.length){showToast('No built-in questions match this topic yet.');return;}
+      const items=pickRandomItems(targeted,targeted.length).sort((a,b)=>Number(misses.has(b.id))-Number(misses.has(a.id))).slice(0,10);
+      if(t&&items.length<10)showToast('Only '+items.length+' matching questions are currently available.');
+      veCoachSession={owner:u.id,items,index:0,correct:0,answered:false,hints:0};veCoachQuestion();document.getElementById('ve-coach-practice').scrollIntoView({block:'nearest',behavior:'smooth'});
     }
     function veCoachQuestion(){
       const u=getActiveUser(),s=veCoachSession,root=document.getElementById('ve-coach-practice');if(!u||!s||s.owner!==u.id)return;
