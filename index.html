@@ -3964,6 +3964,24 @@ function calculatorSymbols(value = '') {
         errorDetail.classList.add('hidden'); retryButton.classList.add('hidden');
         // Read pages sequentially and solve one batch at a time.
         for (const page of pages) { if (pausedReason) break; await extract(page); }
+        // Bounded automatic targeted re-read: preserve original IDs and printed numbers.
+        for(const page of pages){
+          if(pausedReason||!page.extracted||!page.image)continue;
+          const candidates=page.questions.filter(q=>q.scanStatus!=='OK'&&getScannedQuestionNumber(q)!==null);
+          for(const q of candidates.slice(0,2)){
+            const number=getScannedQuestionNumber(q);
+            if(page.questions.filter(x=>getScannedQuestionNumber(x)===number).length!==1)continue;
+            try{
+              ensureOwner();
+              statusText.textContent='Re-reading question '+number+' from original photo…';
+              const reread=await call({operation:'extract',targetQuestionNumber:number,imageBase64:page.image.base64,mimeType:page.image.mimeType,preferFallback:true});
+              ensureOwner();
+              const match=reread.questions?.find(x=>x.scanStatus==='OK'&&getScannedQuestionNumber(x)===number);
+              if(match){q.question=match.question;q.needsImage=match.needsImage!==false;q.scanStatus='OK';questionErrors.delete(q.id);}
+            }catch(e){questionErrors.set(q.id,e.message||'Targeted re-read failed');if(e.status===429||pausedReason)break;}
+          }
+          page.unreadableCount=page.questions.filter(q=>q.scanStatus!=='OK').length;
+        }
         // Only complete, readable, explicitly text-only transcriptions qualify for local calculation.
         for(const page of pages){if(page.partial||page.overLimit||page.limitUncertain)continue;for(const q of page.questions){if(q.scanStatus!=='OK'||q.needsImage!==false||solved.has(q.id))continue;const local=veHybridTry(q.question,'photo');if(!local)continue;const draftId=`${uploadId}_${q.id}`;veQuickContext.set(draftId,{owner:ownerId,question:q.question,originalImage:page.image,image:null});solved.set(q.id,{...local,draftId,question:q.question,questionNumber:getScannedQuestionNumber({question:q.question}),photoIndex:page.photo,photoTotal:pages.length,quickOnly:quickScan});questionErrors.delete(q.id);}}
         await display(false);
@@ -4028,7 +4046,7 @@ function calculatorSymbols(value = '') {
           })
         ];
         errorDetail.textContent = messages.join('\n'); errorDetail.classList.toggle('hidden', !messages.length);
-        const retryable = failedPages.length || missing.some(q => q.scanStatus === 'OK');
+        const retryable = failedPages.length || missing.some(q => q.scanStatus === 'OK' || (getScannedQuestionNumber(q)!==null && pages.some(p=>p.photo===q.photoIndex&&p.image&&p.questions.filter(x=>getScannedQuestionNumber(x)===getScannedQuestionNumber(q)).length===1)));
         retryScanWork = retryable ? runScan : null;
         retryButton.classList.toggle('hidden', !retryable);
         retryButton.textContent = 'Retry remaining questions / photos';
