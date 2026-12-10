@@ -133,6 +133,9 @@
       border-left: 3px solid #FFB703;
     }
 
+    .math-sheet-box.ve-centered-formula { text-align:center; overflow-x:auto; }
+    .ve-centered-formula > div { width:max-content; min-width:100%; text-align:center; }
+    .ve-centered-formula mjx-container { max-width:100%; }
     .kbd-badge {
       display: inline-block;
       padding: 1px 5px;
@@ -1623,7 +1626,7 @@
             <span class="text-[10px] font-heading font-bold uppercase tracking-wider text-emerald-400">⚡ Shortcut Formula</span>
             <span class="text-[9px] font-mono-code text-emerald-300">Board Time-Saver</span>
           </div>
-          <div class="math-sheet-box text-xs">${formatSolutionText(shortcutText)}</div>
+          <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(shortcutText)}</div>
           ${shortcutNote ? `<p class="text-[11px] text-emerald-200/90 leading-relaxed">${formatSolutionText(shortcutNote)}</p>` : ''}
         </div>` : ''}
 
@@ -3206,13 +3209,13 @@ function calculatorSymbols(value = '') {
             ${isApplicableField(item.formula) ? `
             <div class="space-y-1">
               <div class="text-[10px] font-bold uppercase text-amber-400">Formula</div>
-              <div class="math-sheet-box text-xs">${formatSolutionText(item.formula)}</div>
+              <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(item.formula)}</div>
             </div>` : ''}
 
             ${isApplicableField(item.shortcut) ? `
             <div class="space-y-1">
               <div class="text-[10px] font-bold uppercase text-emerald-400">⚡ Shortcut Formula</div>
-              <div class="math-sheet-box text-xs">${formatSolutionText(item.shortcut)}</div>
+              <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(item.shortcut)}</div>
             </div>` : ''}
 
             ${isApplicableField(item.keypoints) ? `
@@ -4511,7 +4514,7 @@ function calculatorSymbols(value = '') {
           sectionsHtml.push(`
             <div class="bg-[#0A192F] border border-amber-400/30 rounded-xl p-3 space-y-2">
               <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-amber-400">${sectionNum++}. Formula Used</div>
-              <div class="math-sheet-box text-xs">${formatSolutionText(draft.formula)}</div>
+              <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(draft.formula)}</div>
               ${buildFormulaExtrasHtml({
                 title: draft.question,
                 formula: draft.formula,
@@ -5206,7 +5209,7 @@ function calculatorSymbols(value = '') {
           ${isApplicableField(item.formula) ? `
           <div class="space-y-1.5">
             <div class="text-[10px] font-bold uppercase text-amber-400">Formula</div>
-            <div class="math-sheet-box text-xs">${formatSolutionText(item.formula)}</div>
+            <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(item.formula)}</div>
             ${buildFormulaExtrasHtml({
               title: item.question,
               formula: item.formula,
@@ -10015,7 +10018,7 @@ function calculatorSymbols(value = '') {
           ${item.sourceStatus && itemType === 'FORMULA' && item.answer ? `<p class="text-[11px] text-slate-200">${escapeHtml(item.answer)}</p><p class="text-[11px] text-amber-300">${escapeHtml(item.trap || '')}</p>` : ''}
 
           ${itemType === 'FORMULA' && isApplicableField(item.formula) ? `
-            <div class="math-sheet-box text-xs">${formatSolutionText(item.formula)}</div>
+            <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(item.formula)}</div>
             ${buildFormulaExtrasHtml(item, `v-${idx}`, true)}
           ` : ''}
 
