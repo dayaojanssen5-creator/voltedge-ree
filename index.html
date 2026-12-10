@@ -1528,14 +1528,29 @@
       if (isHidden) typesetMath(panel);
     }
 
+    function veOpenFormulaPractice(title){
+      const entry=vaultData.find(e=>e.type==='FORMULA'&&e.title===title);if(!entry)return;
+      const terms=veMethodWords(entry.title+' '+(entry.topic||''));
+      const bank=(EXERCISE_QUESTION_BANK[entry.cat]||[]).filter(x=>typeof x.question==='string');
+      const ranked=bank.map(x=>({x,score:[...veMethodWords(x.question)].filter(w=>terms.has(w)).length})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score);
+      switchTab('scan');
+      const prompt=document.getElementById('new-item-prompt');
+      if(prompt){prompt.value=entry.practiceQ||ranked[0]?.x.question||'';if(prompt.value)prompt.scrollIntoView({block:'center',behavior:'smooth'});else showToast('No matching practice problem yet.');}
+    }
     function buildFormulaExtrasHtml(item, uid, includePractice = true) {
       const enh = getFormulaEnhancement(item);
       const shortcutText = item.shortcut || enh.shortcut || '';
       const shortcutNote = item.shortcutNote || enh.shortcutNote || '';
       const practiceQ = item.practiceQ || enh.practiceQ || '';
       const howToUse = item.howToUse || enh.howToUse || '';
+      const supportedCalc = item.calc && !/^(?:n\/a|none)$/i.test(item.calc) ? String(item.calc) : '';
+      const applicability = item.condition || item.note || '';
+      const practiceLink = includePractice && item.type==='FORMULA' ? '<button type="button" class="text-sky-300 text-xs font-bold" data-ve-formula-title="'+escapeHtml(item.title)+'" onclick="veOpenFormulaPractice(this.dataset.veFormulaTitle)">Find related practice →</button>' : '';
 
       return `
+        ${applicability ? '<details class="rounded-lg border border-slate-700 p-2 text-[11px] text-slate-300"><summary class="cursor-pointer text-amber-300">Applicability & limitations</summary><p class="mt-1">'+escapeHtml(applicability)+'</p></details>' : ''}
+        ${supportedCalc ? '<details class="rounded-lg border border-slate-700 p-2 text-[11px] text-slate-300"><summary class="cursor-pointer text-amber-300">Calculator method</summary><p class="mt-1">'+escapeHtml(supportedCalc)+'</p><p class="mt-1">Canon F-789SGA / Casio fx-570ES PLUS: use ordinary calculation mode for real arithmetic, parentheses for denominators, and check DEG/RAD for trigonometry. Exact model-specific key sequences are not asserted here.</p></details>' : ''}
+        ${practiceLink}
         ${shortcutText ? `
         <div class="bg-[#0A192F] border border-emerald-400/35 rounded-xl p-2.5 space-y-1">
           <div class="flex items-center justify-between gap-2">
@@ -4105,6 +4120,12 @@ function calculatorSymbols(value = '') {
  if(m){const [turns,h,flux]=m.slice(1).map(Number);if(!pos(turns,h,flux)||!Number.isInteger(turns))return null;return make('Transformer EMF Equation & Turns Ratio','$$E=4.44fN\\Phi_{max}$$',`${turns} turns; ${h} Hz; ${flux} mWb`,`4.44 × ${h} × ${turns} × ${flux} × 10^-3`,4.44*h*turns*flux*1e-3,'V',machines,'Sinusoidal flux; RMS EMF approximation.');}
  m=match('An investment of (?:₱|PHP )'+n+' earns '+n+'% annual interest compounded annually for '+n+' years\\. (?:Find|Determine|Calculate) the future worth');
  if(m){const [p,i,y]=m.slice(1).map(Number);if(!pos(p,i,y)||!Number.isInteger(y)||y>100||i>100)return null;return make('Compound Interest & Future/Present Worth','$$F=P(1+i)^n$$',`PHP ${p}; ${i}% per year; ${y} years`,`${p} × (1 + ${i/100})^${y}`,p*Math.pow(1+i/100,y),'PHP',economy,'Single initial investment, no intervening cash flows.');}
+ m=match('A first-order RC circuit has equivalent resistance '+n+' k(?:Ω|ohms?) and capacitance '+n+' (?:µF|μF|uF)\\. (?:Find|Determine|Calculate) the time constant');
+ if(m){const [r,c]=m.slice(1).map(Number);if(!pos(r,c))return null;return make('RC & RL First-Order Transient Response','$\\tau=RC$',r+' kΩ; '+c+' µF',r+' × 1000 × '+c+' × 10^-6',r*c*1e-3,'s',circuits,'First-order linear circuit; equivalent resistance seen by capacitor.');}
+ m=match('A first-order RL circuit has equivalent resistance '+n+' (?:Ω|ohms?) and inductance '+n+' H\\. (?:Find|Determine|Calculate) the time constant');
+ if(m){const [r,l]=m.slice(1).map(Number);if(!pos(r,l))return null;return make('RC & RL First-Order Transient Response','$\\tau=L/R$',r+' Ω; '+l+' H',l+' ÷ '+r,l/r,'s',circuits,'First-order linear circuit; equivalent resistance seen by inductor.');}
+ m=match('A '+n+'-pole,? '+n+' Hz induction motor runs at '+n+' rpm\\. (?:Find|Determine|Calculate) (?:its|the) (?:percentage )?slip');
+ if(m){const [p,h,nr]=m.slice(1).map(Number);if(!pos(p,h,nr)||!Number.isInteger(p)||p%2||nr>120*h/p)return null;const ns=120*h/p;return make('Synchronous Speed & Induction Motor Slip','$s=100(N_s-N_r)/N_s$',p+' poles; '+h+' Hz; '+nr+' rpm','100 × ('+ns+' − '+nr+') ÷ '+ns,100*(ns-nr)/ns,'%',machines,'Normal motoring; result expressed as percent slip.');}
  return null;
 }
 
@@ -4115,7 +4136,7 @@ function calculatorSymbols(value = '') {
  if(marks.length!==4||marks.map(x=>x[1]).join('')!=='ABCD')return null;
  const stem=original.slice(0,marks[0].index).replace(/\s+/g,' ').trim();
  const result=veHybridSolveCore(stem,library);if(!result)return null;
- const units={'%':['percent',1],'W': ['power',1],'kW':['power',1e3],'MW':['power',1e6],'rpm':['speed',1],'Ω':['resistance',1],'kΩ':['resistance',1e3],'J':['energy',1],'kJ':['energy',1e3],'Hz':['frequency',1],'kHz':['frequency',1e3],'lm/W':['efficacy',1],'V':['voltage',1],'kV':['voltage',1e3],'PHP':['currency',1]};
+ const units={'s':['time',1],'ms':['time',0.001],'%':['percent',1],'W': ['power',1],'kW':['power',1e3],'MW':['power',1e6],'rpm':['speed',1],'Ω':['resistance',1],'kΩ':['resistance',1e3],'J':['energy',1],'kJ':['energy',1e3],'Hz':['frequency',1],'kHz':['frequency',1e3],'lm/W':['efficacy',1],'V':['voltage',1],'kV':['voltage',1e3],'PHP':['currency',1]};
  const parse=t=>{const m=t.replace(/−/g,'-').match(/^([+-]?\d+(?:\.\d+)?)\s*(%|W|kW|MW|rpm|Ω|kΩ|J|kJ|Hz|kHz|lm\/W|V|kV|PHP)\.?$/);if(!m)return null;const u=units[m[2]];return {number:Number(m[1])*u[1],dimension:u[0],tolerance:.5*Math.pow(10,-(m[1].split('.')[1]||'').length)*u[1]};};
  const target=parse(result.answer);if(!target)return null;
  const options=marks.map((m,i)=>({letter:m[1],text:original.slice(m.index+m[0].length,marks[i+1]?.index??original.length).trim()}));
@@ -6149,14 +6170,16 @@ function calculatorSymbols(value = '') {
     "title": "Per-Unit Impedance Base Conversion",
     "formula": "$$Z_{\\text{pu,new}} = Z_{\\text{pu,old}} \\left(\\frac{\\text{kV}_{B,\\text{old}}}{\\text{kV}_{B,\\text{new}}}\\right)^2 \\left(\\frac{\\text{MVA}_{B,\\text{new}}}{\\text{MVA}_{B,\\text{old}}}\\right)$$",
     "calc": "Z_old × (kV_old ÷ kV_new)² × (MVA_new ÷ MVA_old)",
-    "note": "Base impedance Z_B = (kV_B)² / MVA_B. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
+    "note": "Use consistent voltage and apparent-power bases; for three-phase systems use line-to-line kV and total three-phase MVA. Base impedance is kV²/MVA in ohms. Refer actual impedance to the same physical side before changing bases.",
     "topic": "Power systems",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
     "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
-    "formulaVerification": "partial-source-check",
+    "formulaVerification": "equation-crosschecked",
     "formulaVerificationDate": "2026-12-10",
     "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/03%3A_Polyphase_Networks/3.07%3A_Introduction_To_Per-Unit_Systems",
-    "formulaEvidenceScope": "Per-unit normalization; exact base-conversion equation not fully independently checked."
+    "formulaEvidenceScope": "Base impedance and base conversion, independently derived from Zpu=Z/Zbase; Kirtley section 3.7.",
+    "practiceQ": "A transformer has impedance 0.08 pu on 10 MVA, 13.8 kV base. Convert to 25 MVA at the same voltage base.",
+    "howToUse": "0.08 × (13.8 ÷ 13.8)² × (25 ÷ 10) = 0.20 pu."
   },
   {
     "type": "FORMULA",
@@ -6201,7 +6224,9 @@ function calculatorSymbols(value = '') {
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-10",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained."
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "practiceQ": "A 4-pole, 60 Hz induction motor runs at 1746 rpm. Find its slip and rotor electrical frequency.",
+    "howToUse": "Ns = 120 × 60 ÷ 4 = 1800 rpm; s = (1800 − 1746) ÷ 1800 = 0.03 = 3%; fr = 0.03 × 60 = 1.8 Hz."
   },
   {
     "type": "FORMULA",
@@ -6373,15 +6398,17 @@ function calculatorSymbols(value = '') {
     "cat": "EE",
     "title": "RC & RL First-Order Transient Response",
     "formula": "$$x(t) = x(\\infty) + [x(0^+) - x(\\infty)] e^{-t/\\tau}, \\quad \\tau_{RC} = RC, \\quad \\tau_{RL} = \\frac{L}{R}$$",
-    "calc": "Capacitor voltage v_C(0⁺) = v_C(0⁻); Inductor current i_L(0⁺) = i_L(0⁻).",
+    "calc": "RC: R × C; RL: L ÷ R; for response use e raised to (−t ÷ τ). Convert prefixes first.",
     "note": "R is the equivalent resistance seen by the storage element with independent sources deactivated and dependent sources retained. Approximately 99.3% of the change is complete at 5τ. Applies to first-order linear time-invariant circuits after switching, with a finite constant final value. R is the resistance seen by the storage element. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits.",
     "topic": "Circuits",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
     "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits",
-    "formulaVerification": "partial-source-check",
+    "formulaVerification": "equation-crosschecked",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/10-key-equations",
-    "formulaEvidenceScope": "RC transient; general first-order and RL forms still need matching source."
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits ; https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits",
+    "formulaEvidenceScope": "RC and RL time constants; general response follows from the first-order linear differential equation.",
+    "practiceQ": "A first-order RC circuit has equivalent resistance 2 kΩ and capacitance 50 μF. Find the time constant.",
+    "howToUse": "2000 × 50 × 10^−6 = 0.1 s."
   },
   {
     "type": "FORMULA",
@@ -9327,7 +9354,21 @@ function calculatorSymbols(value = '') {
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
+  },
+  {
+    "type": "FORMULA",
+    "cat": "EE",
+    "topic": "Power plant engineering",
+    "title": "Boiler horsepower and evaporation equivalent",
+    "formula": "$$1\\,\\mathrm{bhp}\\approx9.81\\,\\mathrm{kW_{thermal}},\\qquad P_{\\rm thermal}=\\dot m(h_{\\rm out}-h_{\\rm in})$$",
+    "note": "Boiler horsepower is a thermal rating, not mechanical shaft horsepower. The conventional equivalent evaporation is about 34.5 lb/h from and at 212°F. Use actual enthalpy rise for real steam generation; mass flow in kg/s and enthalpy in kJ/kg yield kW.",
+    "calc": "Thermal kW ÷ 9.81 = boiler hp; kg/h ÷ 3600 × enthalpy rise = thermal kW.",
+    "practiceQ": "A boiler transfers 981 kW of heat to water and steam. Estimate its boiler horsepower.",
+    "howToUse": "981 ÷ 9.81 = 100 boiler hp.",
+    "formulaVerification": "external-check-pending",
+    "formulaEvidenceScope": "Conventional engineering conversion; external source verification pending."
   }
+
 ];
 
     let activeVaultCat = 'ALL';
