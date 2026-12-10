@@ -111,6 +111,9 @@
     #auto-results-container .math-sheet-box {width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;overflow-x:hidden;}
     #auto-results-container .math-sheet-box mjx-container[jax="SVG"] {max-width:100% !important;overflow-x:auto;overflow-y:hidden;vertical-align:middle;}
     #auto-results-container .math-sheet-box mjx-container svg {max-width:none;}
+    .math-sheet-box .ve-standalone-equation { text-align:center; margin:.35rem 0; overflow-x:auto; max-width:100%; }
+    .math-sheet-box .ve-standalone-equation mjx-container[display="true"] { text-align:center !important; margin:.25em 0 !important; }
+    .math-sheet-box:not(.ve-centered-formula) .ve-solution-line { margin:.18rem 0; text-align:left; }
     .ve-solution-heading { font-weight:700; margin-top:.65rem; color:inherit; }
     @media(max-width:480px) { .ve-given-grid { grid-template-columns:minmax(0,1fr) !important; } }
     #main-app-shell, #screen-container, #tab-vault, #ve-vault-library, #vault-list, #vault-list > div, #vault-list > div > div, #guide-solutions-panel, #worked-solutions-list, #worked-solutions-list > div {
@@ -1969,7 +1972,10 @@ function calculatorSymbols(value = '') {
     }
 
     function formatCalculatorText(text = '') {
-      return '<span class="no-theory-clean tex2jax_ignore ve-calculator-input">' + escapeHtml(calculatorSymbols(text)).replace(/\r?\n/g, '<br>') + '</span>';
+      return '<span class="no-theory-clean tex2jax_ignore ve-calculator-input">' + escapeHtml(calculatorSymbols(String(text ?? '').replace(/\$\$([^$\n]+)\$\$|\$([^$\n]+)\$/g, (match, display, inline) => {
+        const body = display ?? inline;
+        return display !== undefined || /[=×÷*/^()\\]|[0-9]\s*[+−-]\s*[0-9]/.test(body) ? body : match;
+      }).replace(/\\\((.*?)\\\)|\\\[(.*?)\\\]/g, (_, a, b) => a ?? b))).replace(/\r?\n/g, '<br>') + '</span>';
     }
 
     function formatSolutionText(text = '') {
@@ -2004,7 +2010,14 @@ function calculatorSymbols(value = '') {
           if (givens.length) html.push('<div class="ve-given-grid">'+givens.map(x=>'<div>'+render(x)+'</div>').join('')+'</div>');
         } else if (/^(?:Required|Concept|Formula|Derivation|Substitution|Calculation|Verification|Unit conversion|Final answer):$/i.test(line)) {
           html.push('<div class="ve-solution-heading">'+escapeHtml(line.slice(0,-1))+'</div>');
-        } else html.push(render(line));
+        } else {
+          const standalone = line.match(/^\s*(\uE000\d+\uE001)(?:\s*[.,;:])?\s*$/);
+          if (standalone) html.push('<div class="ve-standalone-equation">'+render(standalone[1])+'</div>');
+          else html.push('<div class="ve-solution-line">'+render(line.replace(/(\uE000\d+\uE001)([.,;:])(?=\s*$)/g, (all, token, punctuation) => {
+            const expression = restore(token);
+            return /^(?:\$\$|\\\[)/.test(expression) ? token : all;
+          }))+'</div>');
+        }
       }
       return html.join('<br>').replace(/<\/div><br>/g,'</div>');
     }
