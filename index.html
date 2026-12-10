@@ -3885,27 +3885,50 @@ function calculatorSymbols(value = '') {
         pctText.textContent = `${percent}%`; bar.style.width = pctText.textContent;
       };
       // Independent local OCR, advisory only; never infer or shift printed numbers.
-      async function veLocalNumberCheck(file){
-        let worker, timer, expired=false;
+      // Use local OCR to choose orientation without guessing question numbers.
+      async function vePrepareScanPhoto(file){
+        const url=URL.createObjectURL(file);
+        let worker,timer,expired=false;
+        const img=new Image();
+        try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});}
+        finally{URL.revokeObjectURL(url);}
+        function canvasFor(angle){
+          const swap=Math.abs(angle)===90;
+          const scale=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight));
+          const w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));
+          const c=document.createElement('canvas');c.width=swap?h:w;c.height=swap?w:h;
+          const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+          ctx.translate(c.width/2,c.height/2);ctx.rotate(angle*Math.PI/180);
+          ctx.filter='contrast(1.12)';ctx.drawImage(img,-w/2,-h/2,w,h);return c;
+        }
+        const original=canvasFor(0);
+        let best={canvas:original,numbers:[],score:0,angle:0};
         const job=(async()=>{
-          if(!window.Tesseract){
-            await new Promise((resolve,reject)=>{
-              const tag=document.createElement('script');
-              tag.src='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js';
-              tag.onload=resolve;tag.onerror=reject;document.head.appendChild(tag);
-            });
-          }
-          if(expired)return [];
+          if(!window.Tesseract)await new Promise((resolve,reject)=>{
+            const tag=document.createElement('script');tag.src='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js';tag.onload=resolve;tag.onerror=reject;document.head.appendChild(tag);
+          });
+          if(expired)return;
           worker=await window.Tesseract.createWorker('eng');
-          if(expired){await worker.terminate();worker=null;return [];}
-          const result=await worker.recognize(file);
-          const lines=String(result.data.text||'').split(/\r?\n/);
-          const numbers=lines.map(l=>l.match(/^\s*(?:Q(?:uestion)?\s*)?(\d{1,4})[.)]\s+\S/i)?.[1]).filter(Boolean).map(Number);
-          return [...new Set(numbers)].slice(0,20);
+          if(expired){await worker.terminate();worker=null;return;}
+          const angles=original.width>original.height?[90,-90,0]:[0,180];
+          for(const angle of angles){
+            if(expired)break;
+            const canvas=angle===0?original:canvasFor(angle);
+            const result=await worker.recognize(canvas);
+            if(expired)break;
+            const lines=String(result.data.text||'').split(/\r?\n/);
+            const numbers=[...new Set(lines.map(l=>l.match(/^\s*(?:Q(?:uestion)?\s*)?(\d{1,4})[.)]\s+\S/i)?.[1]).filter(Boolean).map(Number))].slice(0,20);
+            const words=String(result.data.text||'').match(/\b(?:the|of|is|and|motor|transformer|which|what|power|current|voltage)\b/gi)||[];
+            const score=numbers.length*5+Math.min(words.length,80)+Number(result.data.confidence||0)/5;
+            if(score>best.score)best={canvas,numbers,score,angle};
+            if(angle===0&&numbers.length>=8&&result.data.confidence>=75)break;
+          }
         })();
-        try{return await Promise.race([job,new Promise(resolve=>{timer=setTimeout(()=>{expired=true;resolve([])},12000)})]);}
-        catch{return [];}
+        try{await Promise.race([job,new Promise(resolve=>{timer=setTimeout(()=>{expired=true;resolve()},22000)})]);}catch{}
         finally{clearTimeout(timer);expired=true;if(worker){try{await worker.terminate()}catch{}}}
+        // Require affirmative OCR evidence before rotating; never assume landscape means sideways.
+        if(best.angle!==0&&(best.numbers.length<3||best.score<35))best={canvas:original,numbers:[],angle:0};
+        return {base64:best.canvas.toDataURL('image/jpeg',0.91).split(',')[1],mimeType:'image/jpeg',localNumbers:best.numbers,rotation:best.angle};
       }
       async function extract(page) {
         if (page.extracted || page.duplicate) return;
@@ -3914,13 +3937,14 @@ function calculatorSymbols(value = '') {
           if (!page.image) {
             const hash = await computeFileSha256(page.file);
             if (hashes.has(hash)) { page.duplicate = true; return; }
-            page.image = await fileToBase64(page.file); hashes.add(hash);
+            statusText.textContent='Checking photo orientation and clarity…';
+            try{page.image=await vePrepareScanPhoto(page.file);}catch{page.image=await fileToBase64(page.file,1800,0.9);}
+            hashes.add(hash);
           }
           statusText.textContent = `Reading photo ${page.photo}/${pages.length}…`;
           const {base64: imageBase64, mimeType} = page.image;
-          const localNumberJob=veLocalNumberCheck(page.file);
+          const localNumbers=page.image.localNumbers||[];
           const data = await call({operation: 'extract', imageBase64, mimeType});
-          const localNumbers=await localNumberJob;
           const aiNumbers=(data.questions||[]).map(q=>getScannedQuestionNumber(q)).filter(n=>n!==null);
           // OCR must agree on a meaningful consecutive run before it is used as a warning.
           const reliableLocal=localNumbers.length>=4&&localNumbers.every((n,i)=>i===0||n===localNumbers[i-1]+1);
