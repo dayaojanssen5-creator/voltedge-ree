@@ -133,9 +133,21 @@
       border-left: 3px solid #FFB703;
     }
 
-    .math-sheet-box.ve-centered-formula { text-align:center; overflow-x:auto; }
+    .math-sheet-box.ve-centered-formula,
+    #vault-list .math-sheet-box.ve-centered-formula,
+    #worked-solutions-list .math-sheet-box.ve-centered-formula,
+    #auto-results-container .math-sheet-box.ve-centered-formula {
+      width:fit-content; max-width:100%; min-width:0; margin-inline:auto;
+      box-sizing:border-box; padding:8px 16px; text-align:center; overflow-x:auto;
+    }
     .ve-centered-formula > div { width:max-content; min-width:100%; text-align:center; }
     .ve-centered-formula mjx-container { max-width:100%; }
+    @media (max-width:480px) {
+      .math-sheet-box.ve-centered-formula,
+      #vault-list .math-sheet-box.ve-centered-formula,
+      #worked-solutions-list .math-sheet-box.ve-centered-formula,
+      #auto-results-container .math-sheet-box.ve-centered-formula { padding:7px 10px; }
+    }
     .kbd-badge {
       display: inline-block;
       padding: 1px 5px;
