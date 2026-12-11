@@ -799,6 +799,23 @@ function applyTrickyReeGuardrails(problem = {}) {
   return attachChoiceLetterIfMissing(problem);
 }
 
+
+// Warm-instance performance history, isolated by provider/model and input type.
+// No additional requests; unknown providers retain their configured order.
+const veProviderHistory=new Map();
+function veProviderKey(provider,model,vision){return JSON.stringify([provider,model,!!vision]);}
+function veRecordProvider(provider,model,vision,status,ms){
+  const key=veProviderKey(provider,model,vision),now=Date.now(),old=veProviderHistory.get(key);
+  const success=status===200;
+  const prior=old&&now-old.at<600000?old:null;
+  veProviderHistory.set(key,{at:now,ms:success?(prior?.ms?prior.ms*.7+ms*.3:ms):prior?.ms||12000,fail:success?0:Math.min(4,(prior?.fail||0)+1),coolUntil:status===429?now+60000:0});
+  if(veProviderHistory.size>100)veProviderHistory.delete(veProviderHistory.keys().next().value);
+}
+function veRankProviders(models,vision){
+  const now=Date.now();
+  return models.map((m,i)=>{const h=veProviderHistory.get(veProviderKey(m.provider,m.model,vision));return {m,i,score:h&&now-h.at<600000?h.ms+h.fail*12000+(h.coolUntil>now?120000:0):12000+i*500};}).sort((a,b)=>a.score-b.score||a.i-b.i).map(x=>x.m);
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -898,6 +915,7 @@ export default async function handler(req, res) {
       // OpenAI fallback only if the assigned Groq attempt fails.
       models = models.filter(m => m.provider === assignedProvider || (assignedProvider === 'groq' && ['nvidia','openai'].includes(m.provider)));
     }
+    if(compactDetail && assignedProvider===undefined)models=veRankProviders(models,needsVision);
     if (!models.length) return localChecked.length ? res.status(200).json({problems:localChecked,model:'local-calculation',scanStatus:'PARTIAL',missingIds:batch.map(q=>q.id),attempts:[]}) : res.status(503).json({error: 'No compatible AI provider configured.'});
     if (!imageBase64 && !batching && (!textPrompt || !String(textPrompt).trim())) {
       return res.status(400).json({ error: 'Provide an image or text prompt to solve.' });
@@ -1166,7 +1184,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         lastStatus = err?.name === 'AbortError' ? 504 : 502;
         attempt.status = lastStatus;
         console.warn('[solve]', provider, 'request failed', lastStatus);
-      } finally { clearTimeout(timer); if([401,403,429,500,502,503,504].includes(attempt.status)) await logNotice('provider',provider); attempt.durationMs = Date.now() - started; console.info('[solve]', operation || 'solve', provider, model, attempt.status, attempt.durationMs + 'ms'); }
+      } finally { clearTimeout(timer); if([401,403,429,500,502,503,504].includes(attempt.status)) await logNotice('provider',provider); attempt.durationMs = Date.now() - started; if(compactDetail && assignedProvider===undefined)veRecordProvider(provider,model,needsVision,attempt.status,attempt.durationMs); console.info('[solve]', operation || 'solve', provider, model, attempt.status, attempt.durationMs + 'ms'); }
     }
     if (extracting && bestNumberingExtraction) return res.status(200).json(bestNumberingExtraction.result);
     if (!rawProblems && partialProblems) {
