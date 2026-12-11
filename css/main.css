@@ -429,11 +429,11 @@
   #exercise-level-gate .gate-subj-card > :not([hidden]) ~ :not([hidden]) { margin-top: 4px; }
   #exercise-level-gate .gate-subj-card p { line-height: 1.4; }
   #open-selected-exercise-btn { min-height: 44px; padding: 9px 10px; }
-  #guide-scan-panel { display: flex; flex-direction: column; gap: 10px; }
+  #guide-scan-panel:not(.hidden):not([hidden]) { display: flex; flex-direction: column; gap: 10px; }
   #guide-scan-panel > * { margin-top: 0 !important; margin-bottom: 0 !important; }
   #guide-scan-panel > div.rounded-2xl { padding: 12px; }
   #guide-scan-panel > div:first-child > :not(.hidden):not([hidden]) { margin-top: 0 !important; margin-bottom: 0 !important; }
-  #guide-scan-panel > div:first-child { display: flex; flex-direction: column; gap: 10px; }
+  #guide-scan-panel > div:first-child:not(.hidden):not([hidden]) { display: flex; flex-direction: column; gap: 10px; }
   #guide-scan-panel > div:first-child > .flex { gap: 7px; }
   #guide-scan-panel > div:first-child h3 { line-height: 1.35; }
   #guide-scan-panel .ve-scan-mode-grid { gap: 7px; }
@@ -442,7 +442,7 @@
   #ocr-status-box { padding: 10px; }
   #ocr-placeholder-note { padding: 3px 0; line-height: 1.4; }
   #tab-analytics > .rounded-2xl, #tab-analytics > section.rounded-2xl { padding: 12px; }
-  #ve-coach { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  #ve-coach:not(.hidden):not([hidden]) { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
   #ve-coach > * { margin-top: 0 !important; margin-bottom: 0 !important; }
   #ve-coach-topics:empty { display: none; }
   #ve-coach > p { line-height: 1.45; }
