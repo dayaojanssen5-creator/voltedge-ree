@@ -2531,7 +2531,7 @@ function calculatorSymbols(value = '') {
       try {
         veHybridStat('apiRequests');if(payload.operation==='extract')veHybridStat('apiExtract');
         const response = await fetch('/api/solve', {
-          method: 'POST', headers, body: JSON.stringify({ ...payload, calculatorModel, ...(payload.operation==='extract'?{}:{methodHints:vePriorMethodHints(Array.isArray(payload.batchQuestions)?payload.batchQuestions.map(q=>q.question):[payload.textPrompt||''],getActiveUser())}) }), signal: controller.signal
+          method: 'POST', headers, body: JSON.stringify({ ...payload, ownerMethodBank: !!currentAuthUser?.id && veAccountRole==='owner', calculatorModel, ...(payload.operation==='extract'?{}:{methodHints:vePriorMethodHints(Array.isArray(payload.batchQuestions)?payload.batchQuestions.map(q=>q.question):[payload.textPrompt||''],getActiveUser())}) }), signal: controller.signal
         });
         const raw = await response.text();
         let data;
