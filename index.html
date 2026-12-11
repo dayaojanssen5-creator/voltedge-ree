@@ -373,6 +373,7 @@
           </section>
 
           <section id="tab-quiz" class="hidden space-y-3.5 animate-view">
+<p id="ve-quiz-eval-note" class="text-[11px] text-slate-400">Evaluation updates after all 50 answers. Set expires 24 hours after starting.</p>
             <aside aria-label="Practice question disclaimer" class="text-[11px] text-slate-400 leading-relaxed px-2 py-1"><strong class="text-slate-300">Independent practice questions.</strong> These questions are for educational review and are not presented as official PRC examination questions. Practice independently, understand the solution, and use AI only as a supplementary guide. VoltEdge REE is not affiliated with or endorsed by PRC or any review center. <button type="button" onclick="openLegalModal('terms')" class="text-sky-300 underline">Terms of Use</button></aside>
             <!-- SUB-VIEW B: RANDOM 50-ITEM EXERCISE QUIZ -->
             <div id="guide-exercise-panel" class="space-y-3">
@@ -1456,7 +1457,7 @@
       user.dailySubject = chosen;
       exerciseDeckOpened = true;
 
-      const updated = await ensureExerciseQuizSet(user, true);
+      const updated = await ensureExerciseQuizSet(user, subjChanged);
       renderExerciseQuestions(updated);
     }
 
@@ -1486,7 +1487,7 @@
       const key = getExerciseStorageKey(user);
       try {
         const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : null;
+        const state=raw?JSON.parse(raw):null;return state&&veDeckExpired(state.dailyItems)?null:state;
       } catch {
         localStorage.removeItem(key);
         return null;
@@ -1838,8 +1839,12 @@ function calculatorSymbols(value = '') {
       return { label: 'BOARD PACE (70%+)', badgeClass: 'text-emerald-400' };
     }
 
+    function veEvaluatedAnswers(user){return Object.fromEntries(Object.entries(user?.dailyAnswers||{}).filter(([id,a])=>a?.evaluatedSet===true&&typeof a.pickedCorrect==='boolean'));}
+    function veCompletedStats(user){const stats={MATH:{attempts:0,correct:0},ESAS:{attempts:0,correct:0},EE:{attempts:0,correct:0}};for(const a of Object.values(veEvaluatedAnswers(user))){if(stats[a.subject]){stats[a.subject].attempts++;if(a.pickedCorrect)stats[a.subject].correct++;}}return stats;}
+    function veDeckExpired(items){if(!Array.isArray(items)||!items.length)return false;const m=String(items[0].id||'').match(/__(\d{13})_[a-z0-9]+$/);return !m||Date.now()-Number(m[1])>=86400000;}
+    function veExpireDeck(user){if(!user||!veDeckExpired(user.dailyItems))return false;user.dailyItems=[];user.dailyQuestionIds=[];user.dailyReviewedIds=[];exerciseDeckOpened=false;Object.keys(exerciseSessionChoicesCache).forEach(k=>delete exerciseSessionChoicesCache[k]);return true;}
     function computeAnalyticsBreakdown(user) {
-      const answers = user?.dailyAnswers || {};
+      const answers = veEvaluatedAnswers(user);
       const allKnownItems = [
         ...(Array.isArray(user?.dailyItems) ? user.dailyItems : []),
         ...(Array.isArray(user?.workedItems) ? user.workedItems : []),
@@ -2059,6 +2064,7 @@ function calculatorSymbols(value = '') {
     }
 
     function syncRatingDisplay(user) {
+      user.subjectStats=veCompletedStats(user);
       const W = { MATH: 0.25, ESAS: 0.30, EE: 0.45 };
       const ids = { MATH: 'math', ESAS: 'esas', EE: 'ee' };
       let num = 0;
@@ -2089,7 +2095,7 @@ function calculatorSymbols(value = '') {
       const ringEl = document.getElementById('ring-progress');
 
       if (homeBadge) {
-        homeBadge.textContent = avg == null ? 'Answer 10+ questions' : `${avg.toFixed(1)}% Estimate`;
+        homeBadge.textContent = avg == null ? 'Complete a 50-item quiz' : `${avg.toFixed(1)}% Estimate`;
       }
       const veRing=document.getElementById('ve-home-ring');const veValue=document.getElementById('ve-home-ring-value');if(veRing)veRing.style.setProperty('--ve-angle',`${avg==null?0:Math.max(0,Math.min(100,avg))*3.6}deg`);if(veValue)veValue.textContent=avg==null?'—':`${avg.toFixed(1)}%`;
       if (projEl) {
@@ -2166,16 +2172,15 @@ function calculatorSymbols(value = '') {
       if (!cloudRow) return localProfile;
       const cloudProfile = mapRowToProfile(cloudRow, currentAuthUser || { id: localProfile.id, email: localProfile.email });
 
-      const activeDailyItems = (localProfile.dailyItems || []).length
-        ? localProfile.dailyItems
-        : (cloudProfile.dailyItems || []);
+      const activeDailyItems = (localProfile.dailyItems || []).filter(Boolean);
+      if(veDeckExpired(activeDailyItems))activeDailyItems.length=0;
       const validIds = new Set(activeDailyItems.map(i => i.id));
 
       const mergedReviewedIds = Array.from(
         new Set([...(cloudProfile.dailyReviewedIds || []), ...(localProfile.dailyReviewedIds || [])])
       ).filter(id => validIds.size === 0 || validIds.has(id));
 
-      const mergedAnswers = { ...(cloudProfile.dailyAnswers || {}), ...(localProfile.dailyAnswers || {}) };
+      const mergedAnswers = { ...(cloudProfile.dailyAnswers || {}), ...(localProfile.dailyAnswers || {}) };for(const [id,a] of Object.entries(cloudProfile.dailyAnswers||{})){if(a?.evaluatedSet===true&&mergedAnswers[id])mergedAnswers[id].evaluatedSet=true;}
 
       const activeQuestionIds = activeDailyItems.length
         ? activeDailyItems.map(i => i.id)
@@ -2216,7 +2221,7 @@ function calculatorSymbols(value = '') {
         streak: Math.max(Number(cloudProfile.streak || 0), Number(localProfile.streak || 0)),
         lastActiveDate: localProfile.lastActiveDate || cloudProfile.lastActiveDate,
         lastStreakAwardDate: localProfile.lastStreakAwardDate || cloudProfile.lastStreakAwardDate,
-        subjectStats: mergedStats,
+        subjectStats: veCompletedStats({dailyAnswers:mergedAnswers}),
         workedItems: Array.from(workedMap.values()),
         customVaultItems: Array.from(vaultMap.values()),
         dailyDate: localProfile.dailyDate || cloudProfile.dailyDate || getLocalDateKey(),
@@ -2389,7 +2394,7 @@ function calculatorSymbols(value = '') {
 
     function buildBalancedRandomQuiz(pool, total = 50, user = null) {
       const unique = Array.from(new Map((pool || []).filter(Boolean).map(item => [item.id, item])).values());
-      const history = Object.entries(user?.dailyAnswers || {}).filter(([id,a]) => a && typeof a.pickedCorrect === 'boolean');
+      const history = Object.entries(veEvaluatedAnswers(user));
       function adaptivePick(items, count) {
         const ranked = items.map(item => {
           const topic = item.topic || `[${item.subject === 'EE' ? 'EE Prof' : item.subject} • General Review]`;
@@ -2496,7 +2501,8 @@ function calculatorSymbols(value = '') {
 
     async function ensureExerciseQuizSet(user, forceNewSet = false) {
       if (!user) return user;
-      const localState = readLocalExerciseQuizState(user);
+      const expired=veExpireDeck(user);
+      const localState = expired?null:readLocalExerciseQuizState(user);
 
       const subj = normalizeSubject(activeExerciseSubject) || normalizeSubject(user.dailySubject);
       if (!subj) return user;
@@ -2558,6 +2564,7 @@ function calculatorSymbols(value = '') {
     async function reshuffleExerciseQuestions() {
       const activeUser = getActiveUser();
       if (!activeUser) return;
+      if((activeUser.dailyReviewedIds||[]).length && (activeUser.dailyReviewedIds||[]).length < (activeUser.dailyItems||[]).length && !confirm('Discard unfinished quiz progress? Mistakes remain saved.'))return;
       const subj = normalizeSubject(activeUser.dailySubject || activeExerciseSubject) || 'EE';
       activeExerciseSubject = subj;
       activeUser.dailySubject = subj;
@@ -2569,6 +2576,7 @@ function calculatorSymbols(value = '') {
     async function selectExerciseChoice(itemId, idx, chosenLetter) {
       const activeUser = getActiveUser();
       if (!activeUser) return;
+      if(veExpireDeck(activeUser)){await persistUserProfile(activeUser);renderExerciseQuestions(activeUser);showToast('Quiz expired. Choose a new set.');return;}
 
       const committedSubj = normalizeSubject(activeUser.dailySubject || activeExerciseSubject);
       if (!exerciseDeckOpened || !committedSubj) {
@@ -2663,20 +2671,6 @@ function calculatorSymbols(value = '') {
       };
       saveLocalExerciseQuizState(activeUser);
 
-      const alreadyReviewed = (activeUser?.dailyReviewedIds || []).includes(itemId);
-      if (activeUser && !alreadyReviewed) {
-        activeUser.subjectStats = activeUser.subjectStats || {
-          MATH: { attempts: 0, correct: 0 },
-          ESAS: { attempts: 0, correct: 0 },
-          EE: { attempts: 0, correct: 0 }
-        };
-        activeUser.subjectStats[subj].attempts = Number(activeUser.subjectStats[subj].attempts || 0) + 1;
-        if (pickedCorrect) {
-          activeUser.subjectStats[subj].correct = Number(activeUser.subjectStats[subj].correct || 0) + 1;
-        }
-        syncRatingDisplay(activeUser);
-      }
-
       if(!pickedCorrect) await veSaveVaultRecord('mistake',{...activeUser.dailyAnswers[itemId],id:crypto.randomUUID(),itemId,at:new Date().toISOString()}).catch(()=>{});
       await markExerciseQuestionReviewed(itemId);
     }
@@ -2732,7 +2726,9 @@ function calculatorSymbols(value = '') {
         newlyReviewed = true;
 
         const targetCount = validIds.length;
-        if (targetCount > 0 && reviewed.size >= targetCount) {
+        if (targetCount === 50 && validIds.every(id=>typeof stored.dailyAnswers?.[id]?.pickedCorrect==='boolean')) {
+          for(const id of validIds)stored.dailyAnswers[id].evaluatedSet=true;
+          syncRatingDisplay(stored);
           if (stored.lastStreakAwardDate !== getLocalDateKey()) {
             stored.streak = (stored.streak || 0) + 1;
             stored.lastStreakAwardDate = getLocalDateKey();
@@ -2751,6 +2747,7 @@ function calculatorSymbols(value = '') {
     }
 
     function updateExerciseProgressUI(user) {
+      veExpireDeck(user);
       const dailyItems = Array.isArray(user.dailyItems) ? user.dailyItems : [];
       const validIds = dailyItems.length ? dailyItems.map(i => i.id) : (user.dailyQuestionIds || []);
       const total = validIds.length || 50;
@@ -2764,6 +2761,7 @@ function calculatorSymbols(value = '') {
       if (countEl) countEl.textContent = `${done} / ${total} Answered`;
       if (barEl) barEl.style.width = `${pct}%`;
       if (homeEl) homeEl.textContent = `${done} / ${total}`;
+      const note=document.getElementById('ve-quiz-eval-note');if(note)note.textContent=done===50?'Evaluation saved.':'Evaluation updates after all 50 answers. Set expires 24 hours after starting.';
       const setHome=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
       setHome('ve-home-review-pct',`${pct}%`);setHome('ve-home-goal-count',`${Math.min(done,10)} / 10`);setHome('ve-review-subject',`${normalizeSubject(user.dailySubject || activeExerciseSubject) || 'Choose a subject'} · Exercise Quiz`);
       const reviewBar=document.getElementById('ve-home-review-bar');if(reviewBar)reviewBar.style.width=`${pct}%`;
@@ -4798,6 +4796,7 @@ function calculatorSymbols(value = '') {
     }
     async function loadUserIntoPortal(user) {
       await veLoadRole();
+      if(veExpireDeck(user))await persistUserProfile(user);
       user = await syncUserStreakOnLogin(user);
       const localState = readLocalExerciseQuizState(user);
       const existingDeck =
@@ -4889,6 +4888,7 @@ function calculatorSymbols(value = '') {
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabName);
       });
+      const expiryUser=getActiveUser();if(expiryUser&&veExpireDeck(expiryUser)){persistUserProfile(expiryUser).catch(()=>{});updateExerciseProgressUI(expiryUser);}
       if (tabName === 'quiz') {
         const user=getActiveUser();
         if(user){
