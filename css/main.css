@@ -397,3 +397,68 @@
   #ve-vault-menu>button p{font-size:11px;line-height:1.3;}
   #ve-vault-menu>details{grid-column:1/-1;min-width:0;}
 }
+
+
+/* Compact phone layouts for Quiz, Scan and Analytics only.
+   Hidden tab siblings must not contribute Tailwind space-y margins. */
+@media (max-width: 639px) {
+  #main-app-shell:has(#tab-quiz:not(.hidden), #tab-guide:not(.hidden), #tab-analytics:not(.hidden)) #screen-container {
+    padding-top: 10px;
+  }
+  #screen-container > div:first-child > :is(#tab-quiz,#tab-guide,#tab-analytics):not(.hidden) {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    min-width: 0;
+  }
+  #tab-quiz:not(.hidden), #tab-guide:not(.hidden), #tab-analytics:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #tab-quiz > *, #tab-guide > *, #tab-analytics > * {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  #tab-quiz > aside { padding: 2px 4px; line-height: 1.45; }
+  #tab-quiz > .flex.justify-end > button { min-height: 40px; padding: 7px 11px; }
+  #ve-quiz-eval-note { line-height: 1.35; }
+  #exercise-level-gate { padding: 12px; }
+  #exercise-level-gate > :not([hidden]) ~ :not([hidden]) { margin-top: 10px; }
+  #exercise-level-gate > .grid { gap: 8px; }
+  #exercise-level-gate .gate-subj-card { padding: 10px 12px; }
+  #exercise-level-gate .gate-subj-card > :not([hidden]) ~ :not([hidden]) { margin-top: 4px; }
+  #exercise-level-gate .gate-subj-card p { line-height: 1.4; }
+  #open-selected-exercise-btn { min-height: 44px; padding: 9px 10px; }
+  #guide-scan-panel { display: flex; flex-direction: column; gap: 10px; }
+  #guide-scan-panel > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+  #guide-scan-panel > div.rounded-2xl { padding: 12px; }
+  #guide-scan-panel > div:first-child > :not(.hidden):not([hidden]) { margin-top: 0 !important; margin-bottom: 0 !important; }
+  #guide-scan-panel > div:first-child { display: flex; flex-direction: column; gap: 10px; }
+  #guide-scan-panel > div:first-child > .flex { gap: 7px; }
+  #guide-scan-panel > div:first-child h3 { line-height: 1.35; }
+  #guide-scan-panel .ve-scan-mode-grid { gap: 7px; }
+  #guide-scan-panel .ve-scan-mode-grid > button { min-height: 64px; padding: 8px; row-gap: 2px; }
+  #guide-scan-panel .ve-scan-mode-grid > button > span { line-height: 1.3; }
+  #ocr-status-box { padding: 10px; }
+  #ocr-placeholder-note { padding: 3px 0; line-height: 1.4; }
+  #tab-analytics > .rounded-2xl, #tab-analytics > section.rounded-2xl { padding: 12px; }
+  #ve-coach { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  #ve-coach > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+  #ve-coach-topics:empty { display: none; }
+  #ve-coach > p { line-height: 1.45; }
+  #ve-coach button { min-height: 36px; padding: 7px 10px; }
+  #tab-analytics .grid:has(#overall-solving-score) {
+    grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding-top: 9px;
+  }
+  #tab-analytics .grid:has(#overall-solving-score) > div { min-width: 0; padding: 9px; }
+  #tab-analytics .grid:has(#overall-solving-score) > div > .flex {
+    flex-wrap: wrap; align-items: baseline; column-gap: 5px; row-gap: 2px;
+  }
+  #tab-analytics .grid:has(#overall-solving-score) > div > .flex > span:first-child {
+    min-width: 0; line-height: 1.3;
+  }
+  #overall-solving-score, #overall-theory-score {
+    white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums;
+  }
+  #overall-solving-status, #overall-theory-status { line-height: 1.3; }
+}
