@@ -4603,6 +4603,31 @@ function calculatorSymbols(value = '') {
       if(res&&m.id==='threepower')veEngPowerTriangle(vals.map(Number));
     }
 
+
+    // Cross-links share the public library only; never expose private VoltLabs entries.
+    function veVaultRelatedHtml(item){
+      if(activeVaultScope==='labs'||item.cat==='MY')return '';
+      const type=item.type||(isApplicableField(item.formula)?'FORMULA':'THEORY'),target=type==='FORMULA'?'THEORY':'FORMULA';
+      const words=s=>new Set(String(s||'').toLowerCase().match(/[a-z0-9]+/g)?.filter(w=>w.length>3&&!['with','from','that','formula','basic','methods','method','theory','engineering','using'].includes(w))||[]);
+      const own=words(item.title),topic=veVaultTopic(item);
+      const related=vaultData.filter(x=>x.cat===item.cat&&!veLabsFormulaItems.has(x)&&(x.type||(isApplicableField(x.formula)?'FORMULA':'THEORY'))===target&&veVaultTopic(x)===topic)
+        .map(x=>({item:x,score:[...words(x.title)].filter(w=>own.has(w)).length}))
+        .sort((a,b)=>b.score-a.score||String(a.item.title).localeCompare(String(b.item.title))).slice(0,4);
+      if(!related.length)return '';
+      const label=target==='FORMULA'?'Related formulas':'Related concepts';
+      return veHandbookSection(label,'<p class="ve-handbook-note">From the same subject and topic.</p>'+related.map(x=>'<button type="button" class="ve-vault-related-link" data-ve-related-key="'+escapeHtml(veHandbookKey(x.item))+'" onclick="veOpenVaultRelated(this.dataset.veRelatedKey)">'+escapeHtml(x.item.title)+' →</button>').join(''));
+    }
+    function veOpenVaultRelated(key){
+      const item=vaultData.find(x=>!veLabsFormulaItems.has(x)&&x.cat!=='MY'&&veHandbookKey(x)===key);
+      if(!item)return;
+      const type=item.type||(isApplicableField(item.formula)?'FORMULA':'THEORY');
+      veVaultView(type==='THEORY'?'KNOWLEDGE':'FORMULA');
+      setVaultCategory(item.cat,false);
+      document.getElementById('vault-topic').value='';
+      filterVault();
+      const index=veVaultResults.findIndex(x=>veHandbookKey(x)===key);
+      if(index>=0)veHandbookShow(index,true);
+    }
     function veVaultView(view, returnFocus = false) {
       const labels = {LABS:'VoltLabs Formulas',FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', KNOWLEDGE:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & SI Prefixes', ENGINEERING:'Engineering Calculator'};
       if(view==='LABS'&&!veCanUsePrivateFormulas()){showToast('This formula collection is private.');return;}
@@ -4617,10 +4642,10 @@ function calculatorSymbols(value = '') {
       const isMenu = view === 'MENU';
       const isGuide = view === 'GUIDES' || view === 'SAVED';
       const isLibrary = ['FORMULA','THEORY','KNOWLEDGE','LABS'].includes(view);
-      activeVaultScope=view==='LABS'?'labs':'foundation';
+      activeVaultScope=view==='LABS'?'labs':(view==='THEORY'||view==='KNOWLEDGE')?'knowledge':'foundation';
       veHandbookSelected='';veHandbookContext='';
       const browse=document.getElementById('ve-handbook-browse');if(browse)browse.open=window.matchMedia('(min-width:1024px)').matches;
-      const typeFilters=document.getElementById('ve-vault-type-filters');if(typeFilters)typeFilters.classList.toggle('hidden',view==='LABS');
+      const typeFilters=document.getElementById('ve-vault-type-filters');if(typeFilters)typeFilters.classList.toggle('hidden',isLibrary);
       menu.classList.toggle('hidden', !isMenu);
       back.classList.toggle('hidden', isMenu);
       library.classList.toggle('hidden', !isLibrary);
@@ -4657,7 +4682,7 @@ function calculatorSymbols(value = '') {
         document.getElementById('vault-search').value = '';
         document.getElementById('vault-topic').value = '';
         setVaultCategory('ALL',false);
-        setVaultType(view==='LABS'?'FORMULA':view==='KNOWLEDGE'?'ALL':view,false);
+        setVaultType(activeVaultScope==='knowledge'?'THEORY':'FORMULA',false);
         filterVault();
       }
       heading.focus({preventScroll:true});
@@ -4744,7 +4769,8 @@ function calculatorSymbols(value = '') {
     }
 
     function setVaultType(type,render=true) {
-      activeVaultType = type;
+      activeVaultType = activeVaultScope==='knowledge'?'THEORY':'FORMULA';
+      type=activeVaultType;
       document.querySelectorAll('.vault-type-btn').forEach((btn, idx) => {
         const order = ['ALL', 'FORMULA', 'THEORY'];
         btn.className = order[idx] === type
@@ -4807,6 +4833,7 @@ function calculatorSymbols(value = '') {
         const itemType = item.type || (isApplicableField(item.formula) ? 'FORMULA' : 'THEORY');
         const inLabs=veLabsFormulaItems.has(item);
         if(activeVaultScope==='labs'?!veCanUsePrivateFormulas()||!inLabs:inLabs)return false;
+        if(itemType!==(activeVaultScope==='knowledge'?'THEORY':'FORMULA'))return false;
         return (activeVaultCat === 'ALL' || item.cat === activeVaultCat) && (activeVaultType === 'ALL' || itemType === activeVaultType);
       });
       const topicSelect=document.getElementById('vault-topic');
@@ -4884,6 +4911,7 @@ function calculatorSymbols(value = '') {
 
           ${itemType === 'THEORY' && item.answer ? `<p class="ve-theory-answer text-slate-200 leading-relaxed">${escapeHtml(item.answer)}</p>${item.trap?`<div class="ve-theory-trap text-slate-300 leading-relaxed"><span class="text-amber-300 font-semibold">Exam trap / condition:</span> ${escapeHtml(item.trap)}</div>`:''}` : ((itemType !== 'FORMULA' || !isApplicableField(item.formula) || (item.condition && veFormulaConditionText(item,item.condition).trim() !== veFormulaConditionText(item,item.note).trim())) && veFormulaConditionText(item,item.note).trim() ? `<div class="ve-vault-study-copy text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(veFormulaConditionText(item,item.note))}</div>` : '')}
           ${itemType==='FORMULA'?veFormulaApplicationsHtml(item,user):''}
+          ${veVaultRelatedHtml(item)}
           ${veCompactFormulaReference(item)}
         `;
         batch.appendChild(card);
