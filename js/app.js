@@ -593,6 +593,20 @@
         .replace(/\r?\n/g, ' ');
     }
 
+    // Presentation only: preserve original OCR text and choice-verification rules.
+    function veFormatScanQuestion(text=''){
+      const q=String(text??'');
+      // Ignore markers inside explicit math, but keep their original offsets.
+      const masked=q.replace(/\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+\$/g,m=>m.replace(/[^\r\n]/g,'~'));
+      const marks=[...masked.matchAll(/(?:^|\s)([A-D])([.)])\s+/g)];
+      const fallback=()=>'<div class="ve-scan-question-stem">'+formatQuestionInline(q)+'</div>';
+      if(marks.length!==4||marks.map(m=>m[1]).join('')!=='ABCD')return fallback();
+      const stem=q.slice(0,marks[0].index).trim();
+      const choices=marks.map((m,i)=>({label:m[1]+m[2],text:q.slice(m.index+m[0].length,marks[i+1]?.index??q.length).trim()}));
+      if(!stem||choices.some(c=>!c.text))return fallback();
+      return '<div class="ve-scan-question-stem">'+formatQuestionInline(stem)+'</div><div class="ve-scan-choices" role="list" aria-label="Original answer choices">'+choices.map(c=>'<div class="ve-scan-choice" role="listitem"><span class="ve-scan-choice-letter">'+c.label+'</span><span class="ve-scan-choice-text">'+formatQuestionInline(c.text)+'</span></div>').join('')+'</div>';
+    }
+
 function calculatorSymbols(value = '') {
   return String(value ?? '')
     .replace(/\\(?:times|cdot)\b/g, '×').replace(/\\div\b/g, '÷')
@@ -3412,7 +3426,7 @@ function calculatorSymbols(value = '') {
           const card=document.createElement('div');
           card.className='bg-[#112240] border border-[#1E3A5F] rounded-xl px-3 py-2 space-y-1';
           const longReview=draft.reviewRequired&&draft.answer.length>150;
-          card.innerHTML=`<div class="flex items-center gap-2 flex-wrap"><span class="text-xs text-slate-400">${draft.questionNumber===null ? "Unnumbered item "+draft.displayQuestionNumber : "Q"+draft.questionNumber}</span><span class="flex-1 min-w-0 break-words text-sm font-bold ${draft.reviewRequired ? "text-amber-300" : draft.calculationChecked ? "text-emerald-400" : "text-slate-200"}">${escapeHtml(longReview?'Review required':draft.answer)}</span><button type="button" id="ve-detail-${escapeHtml(draft.id)}" class="border border-slate-600 rounded-full px-3 py-1 text-xs text-slate-200 font-semibold disabled:opacity-50">Solution</button></div><details class="text-[11px] text-slate-400"><summary class="cursor-pointer">Question · ${draft.localSolver ? (draft.cacheHit?'Repeated local calculation · rechecked':'Local calculation · check givens') : 'AI answer, not independently verified'}</summary><p class="mt-1 text-slate-200">${formatQuestionInline(draft.question)}</p></details>`;
+          card.innerHTML=`<div class="flex items-center gap-2 flex-wrap"><span class="text-xs text-slate-400">${draft.questionNumber===null ? "Unnumbered item "+draft.displayQuestionNumber : "Q"+draft.questionNumber}</span><span class="flex-1 min-w-0 break-words text-sm font-bold ${draft.reviewRequired ? "text-amber-300" : draft.calculationChecked ? "text-emerald-400" : "text-slate-200"}">${escapeHtml(longReview?'Review required':draft.answer)}</span><button type="button" id="ve-detail-${escapeHtml(draft.id)}" class="border border-slate-600 rounded-full px-3 py-1 text-xs text-slate-200 font-semibold disabled:opacity-50">Solution</button></div><details class="text-[11px] text-slate-400"><summary class="cursor-pointer">Question · ${draft.localSolver ? (draft.cacheHit?'Repeated local calculation · rechecked':'Local calculation · check givens') : 'AI answer, not independently verified'}</summary><div class="mt-2 text-slate-200 ve-scan-question">${veFormatScanQuestion(draft.question)}</div></details>`;
           card.querySelector('button').onclick=()=>veOpenSolution(draft.id);
           if(longReview){const detail=document.createElement('details');detail.className='text-xs text-amber-300';const title=document.createElement('summary');title.className='cursor-pointer';title.textContent='Why review is needed';const reason=document.createElement('p');reason.className='mt-1 break-words';reason.textContent=draft.answer;detail.append(title,reason);card.appendChild(detail);}
           if(veQuickContext.get(draft.id)?.originalImage){
@@ -3445,7 +3459,7 @@ function calculatorSymbols(value = '') {
           </div>
 
           ${draft.localSolver ? '<p class="text-[11px] text-emerald-300">Smart Vault local calculation · Check givens and assumptions</p>' : ''}
-          <details class="text-xs text-slate-400"><summary class="cursor-pointer">Original question</summary><div class="mt-2 text-white leading-relaxed">${formatQuestionInline(draft.question)}</div></details>
+          <details class="text-xs text-slate-400"><summary class="cursor-pointer">Original question</summary><div class="mt-2 text-white leading-relaxed ve-scan-question">${veFormatScanQuestion(draft.question)}</div></details>
           ${draft.previousQuickAnswer && !veAnswersAgree(draft.question,draft.previousQuickAnswer,draft.answer) ? `<p class="text-xs text-amber-300">Quick answer differed: ${escapeHtml(draft.previousQuickAnswer)}. Review the detailed answer before saving.</p>` : ''}
 
           <div id="scan-reveal-panel-${idx}" class="hidden space-y-3 pt-2 border-t border-[#1E3A5F]">

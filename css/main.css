@@ -535,3 +535,12 @@
 #auto-results-container .ve-scan-extra[open]>div{margin-top:8px}
 @media(min-width:900px){#auto-results-container .ve-scan-answer{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center}#auto-results-container .ve-scan-answer small{grid-column:1/-1}#auto-results-container .ve-scan-section{padding:14px}#auto-results-container .math-sheet-box.ve-scan-math{font-size:15px}}
 @media(max-width:599px){#auto-results-container .ve-scan-solution-grid{grid-template-columns:minmax(0,1fr)}#auto-results-container .ve-scan-section{padding:10px}}
+
+/* Readable, literal multiple-choice layout in Scan results only. */
+#auto-results-container .ve-scan-question{font-size:13px;line-height:1.55;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#auto-results-container .ve-scan-question-stem{white-space:pre-wrap;line-height:1.6}
+#auto-results-container .ve-scan-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin-top:10px}
+#auto-results-container .ve-scan-choice{display:grid;grid-template-columns:1.5em minmax(0,1fr);gap:6px;align-items:start;padding:7px 9px;background:#0a192f;border:1px solid #233a56;border-radius:8px;min-width:0}
+#auto-results-container .ve-scan-choice-letter{color:#ffbd19;font-weight:700}
+#auto-results-container .ve-scan-choice-text{min-width:0;overflow-wrap:anywhere}
+@media(min-width:900px){#auto-results-container .ve-scan-question{font-size:14px}#auto-results-container .ve-scan-choice{padding:8px 12px}}
