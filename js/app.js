@@ -4882,7 +4882,7 @@ function calculatorSymbols(value = '') {
             </div>
           ` : ''}
 
-          ${itemType === 'THEORY' && item.answer ? `<p class="text-xs text-amber-300 font-semibold">${escapeHtml(item.answer)}</p><div class="text-[11px] text-slate-300"><span class="text-amber-400 font-bold">Exam trap / condition:</span> ${escapeHtml(item.trap)}</div>` : ((itemType !== 'FORMULA' || !isApplicableField(item.formula) || (item.condition && veFormulaConditionText(item,item.condition).trim() !== veFormulaConditionText(item,item.note).trim())) && veFormulaConditionText(item,item.note).trim() ? `<div class="ve-vault-study-copy text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(veFormulaConditionText(item,item.note))}</div>` : '')}
+          ${itemType === 'THEORY' && item.answer ? `<p class="ve-theory-answer text-slate-200 leading-relaxed">${escapeHtml(item.answer)}</p>${item.trap?`<div class="ve-theory-trap text-slate-300 leading-relaxed"><span class="text-amber-300 font-semibold">Exam trap / condition:</span> ${escapeHtml(item.trap)}</div>`:''}` : ((itemType !== 'FORMULA' || !isApplicableField(item.formula) || (item.condition && veFormulaConditionText(item,item.condition).trim() !== veFormulaConditionText(item,item.note).trim())) && veFormulaConditionText(item,item.note).trim() ? `<div class="ve-vault-study-copy text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(veFormulaConditionText(item,item.note))}</div>` : '')}
           ${itemType==='FORMULA'?veFormulaApplicationsHtml(item,user):''}
           ${veCompactFormulaReference(item)}
         `;
