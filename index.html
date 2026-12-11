@@ -1172,9 +1172,10 @@
                 </div>
               </details>
               <p id="ve-account-role" class="text-[11px] text-slate-400">Account: Regular</p>
+              <div id="ve-beta-request-panel" hidden class="rounded-xl border border-[#1E3A5F] p-3 space-y-2"><p class="text-xs text-slate-300">Request free beta access for up to 10 scans per day. Owner approval is required; shared AI limits still apply.</p><button id="ve-beta-request-button" type="button" onclick="veRequestBeta()" class="w-full rounded-lg border border-sky-400/40 p-2 text-xs font-bold text-sky-300">Ask for Beta</button><p id="ve-beta-request-status" role="status" class="text-xs text-slate-300"></p></div>
               <details id="ve-owner-center" hidden class="rounded-xl border border-amber-400/40 p-3 space-y-3">
                 <summary class="cursor-pointer text-sm font-bold text-amber-300">Owner Control Center</summary>
-                <p class="text-xs text-slate-300">Private account management</p>
+                <p class="text-xs text-slate-300">Private account management</p><div class="border border-[#1E3A5F] rounded-lg p-2 space-y-2"><h4 class="text-xs font-bold text-amber-300">Beta access requests</h4><button type="button" onclick="veLoadBetaRequests()" class="text-xs text-sky-300 underline">Refresh requests</button><div id="ve-beta-request-list" class="space-y-2" role="status"></div></div>
                 <label for="ve-beta-email" class="text-xs text-slate-300">Verified tester email</label>
                 <input id="ve-beta-email" type="email" class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-lg p-2 text-xs text-white" placeholder="Tester email address">
                 <div class="grid grid-cols-2 gap-2"><button type="button" onclick="veManageBeta(true)" class="rounded-lg p-2 bg-amber-400 text-slate-950 font-bold text-xs">Grant Beta</button><button type="button" onclick="veManageBeta(false)" class="rounded-lg p-2 border border-[#1E3A5F] text-white text-xs">Revoke Beta</button></div>
@@ -5188,6 +5189,10 @@ function calculatorSymbols(value = '') {
     let veAccountRole='regular';
     function veResetRole(){
       veAccountRole='regular';
+      document.getElementById('ve-beta-request-panel').hidden=true;
+      document.getElementById('ve-beta-request-status').textContent='';
+      document.getElementById('ve-beta-request-button').disabled=true;
+      document.getElementById('ve-beta-request-list').replaceChildren();
       const panel=document.getElementById('ve-owner-center');if(panel){panel.hidden=true;panel.open=false;}
       const label=document.getElementById('ve-account-role');if(label)label.textContent='Account: Regular';
       for(const id of ['ve-beta-email','ve-owner-status','ve-owner-stats','ve-notify-status','ve-notify-events']){const el=document.getElementById(id);if(el){if(id==='ve-beta-email')el.value='';else el.textContent='';}}
@@ -5199,8 +5204,24 @@ function calculatorSymbols(value = '') {
       veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner',beta:'Beta Tester',regular:'Regular'}[veAccountRole]);
       document.getElementById('ve-owner-center').hidden=veAccountRole!=='owner';
-      if(veAccountRole==='owner'){veShowOwnerStats();veLoadNotifications();}
+      if(veAccountRole==='owner'){veShowOwnerStats();veLoadNotifications();veLoadBetaRequests();}else if(veAccountRole==='regular'){veLoadBetaStatus();}
       }catch{if(currentAuthUser?.id===uid)document.getElementById('ve-account-role').textContent='Account: role unavailable';}
+    }
+    async function veLoadBetaStatus(){
+      const uid=currentAuthUser?.id;if(!uid||veAccountRole!=='regular')return;
+      const panel=document.getElementById('ve-beta-request-panel'),btn=document.getElementById('ve-beta-request-button'),status=document.getElementById('ve-beta-request-status');
+      panel.hidden=false;btn.disabled=true;status.textContent='Checking request…';
+      try{const {data,error}=await supabaseClient.from('ve_beta_requests').select('status').eq('user_id',uid).maybeSingle();if(currentAuthUser?.id!==uid||veAccountRole!=='regular')return;if(error)throw error;const state=data?.status;btn.disabled=!!state;status.textContent=state==='pending'?'Request pending owner approval.':state==='declined'?'Request declined.':state==='approved'?'Previous request approved. Contact support if access was revoked.':'';}catch{if(currentAuthUser?.id===uid){status.textContent='Could not check request. Sign in again to retry.';}}
+    }
+    async function veRequestBeta(){
+      const uid=currentAuthUser?.id;if(!uid||veAccountRole!=='regular')return;
+      const btn=document.getElementById('ve-beta-request-button'),status=document.getElementById('ve-beta-request-status');if(btn.disabled)return;btn.disabled=true;
+      try{const {data,error}=await supabaseClient.rpc('ve_request_beta');if(currentAuthUser?.id!==uid||veAccountRole!=='regular')return;if(error)throw error;status.textContent=data==='pending'?'Request sent. Waiting for owner approval.':data==='approved'?'Already approved. Sign in again to refresh your account.':'Request declined.';}catch{if(currentAuthUser?.id===uid){btn.disabled=false;status.textContent='Could not send request. Please retry.';}}
+    }
+    async function veLoadBetaRequests(){
+      const uid=currentAuthUser?.id;if(!uid||veAccountRole!=='owner')return;
+      const list=document.getElementById('ve-beta-request-list');list.textContent='Loading…';
+      try{const {data,error}=await supabaseClient.rpc('ve_list_beta_requests');if(currentAuthUser?.id!==uid||veAccountRole!=='owner')return;if(error)throw error;list.replaceChildren();if(!data?.length){list.textContent='No pending requests.';return;}for(const item of data){const row=document.createElement('div');row.className='border-t border-[#1E3A5F] pt-2 space-y-2';const label=document.createElement('p');label.className='text-xs text-slate-300 break-all';label.textContent=item.email;row.append(label);for(const approve of [true,false]){const b=document.createElement('button');b.type='button';b.className='text-xs rounded border border-[#1E3A5F] px-2 py-1 mr-2 '+(approve?'text-emerald-300':'text-rose-300');b.textContent=approve?'Approve':'Decline';b.onclick=async()=>{if(currentAuthUser?.id!==uid||veAccountRole!=='owner')return;for(const x of row.querySelectorAll('button'))x.disabled=true;try{const {error}=await supabaseClient.rpc('ve_decide_beta_request',{p_user:item.user_id,p_approve:approve});if(error)throw error;if(currentAuthUser?.id===uid)veLoadBetaRequests();}catch{if(currentAuthUser?.id===uid){label.textContent='Update failed. Refresh requests to retry.';for(const x of row.querySelectorAll('button'))x.disabled=false;}}};row.append(b);}list.append(row);}}catch{if(currentAuthUser?.id===uid)list.textContent='Could not load requests.';}
     }
     async function veManageBeta(enable){
       if(veAccountRole!=='owner'||!currentAuthUser?.id)return;
