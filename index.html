@@ -380,14 +380,15 @@
             <div class="flex items-center justify-between">
               <div>
                 <h2 class="font-heading font-extrabold text-base text-white">VoltEdge Smart Vault</h2>
-                <p class="text-xs text-slate-400">Foundation formulas and exam-focused theoretical concepts</p>
+                <p id="ve-vault-role" class="text-xs text-slate-400">Regular access</p>
               </div>
               <span id="vault-count-badge" class="text-[10px] font-mono-code px-2 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30 font-bold">— Library Items</span>
             </div>
 
             <p id="ve-vault-review-notice" class="text-[11px] text-slate-400 leading-relaxed">Study reference library · Technical review in progress. Verify code-specific rules against the applicable PEC edition.</p>
             <div id="ve-vault-menu" class="grid grid-cols-2 gap-2" aria-label="Smart Vault sections">
-              <button type="button" onclick="veVaultView('FORMULA')" class="text-left p-3 rounded-xl bg-[#112240] border border-amber-400/40"><strong class="text-amber-400 text-xs">Foundation Formulas</strong><p class="text-xs text-slate-300">Browse by subject and topic</p></button>
+              <button type="button" onclick="veVaultView('FORMULA')" class="text-left p-3 rounded-xl bg-[#112240] border border-amber-400/40"><strong class="text-amber-400 text-xs">Foundation Formulas</strong><p id="ve-foundation-formula-count" class="text-[11px] text-slate-300">Available to all accounts</p></button>
+              <button type="button" id="ve-labs-formula-tile" disabled onclick="veVaultView('LABS')" class="text-left p-3 rounded-xl bg-[#112240] border border-violet-400/40 disabled:opacity-75"><strong class="text-violet-300 text-xs">VoltLabs Formulas</strong><p id="ve-labs-formula-access" class="text-[11px] text-slate-300">🔒 VoltLabs / Owner only</p></button>
               <button type="button" onclick="veVaultView('THEORY')" class="text-left p-3 rounded-xl bg-[#112240] border border-sky-400/40"><strong class="text-sky-400 text-xs">Engineering Knowledge Bank</strong><p class="text-xs text-slate-300">Curated concepts and reference methods</p></button>
               <button type="button" onclick="veVaultView('GUIDES')" class="text-left p-3 rounded-xl bg-[#112240] border border-emerald-400/40"><strong class="text-emerald-400 text-xs">Smart Guides</strong><p class="text-xs text-slate-300">Worked solutions and calculator techniques</p></button>
               <button type="button" onclick="veVaultView('SAVED')" class="text-left p-3 rounded-xl bg-[#112240] border border-purple-400/40"><strong class="text-purple-300 text-xs">Saved Problems</strong><p class="text-xs text-slate-300">Your personal worked problem collection</p></button>
@@ -487,7 +488,7 @@
               <button type="button" onclick="document.getElementById('vault-search').value='';document.getElementById('vault-topic').value='';filterVault()" class="px-3 py-2 rounded-lg border border-[#1E3A5F] text-xs text-amber-300">Clear search</button>
             </div>
             <!-- TYPE FILTER (ALL / FORMULAS / THEORETICAL) -->
-            <div class="flex gap-1.5 overflow-x-auto pb-1">
+            <div id="ve-vault-type-filters" class="flex gap-1.5 overflow-x-auto pb-1">
               <button onclick="setVaultType('ALL')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-sky-400 text-slate-950 shrink-0">All Types</button>
               <button onclick="setVaultType('FORMULA')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Formulas</button>
               <button onclick="setVaultType('THEORY')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Theoretical</button>
@@ -903,6 +904,6 @@
     <div id="toast" class="hidden fixed top-5 left-1/2 transform -translate-x-1/2 bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-full shadow-xl z-50 whitespace-nowrap"></div>
   </div>
 
-  <script src="/js/portal-loader.js?v=owner-reserve-1"></script>
+  <script src="/js/portal-loader.js?v=vault-access-1"></script>
 </body>
 </html>
