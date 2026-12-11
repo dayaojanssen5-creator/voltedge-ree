@@ -915,19 +915,45 @@ function calculatorSymbols(value = '') {
 
 
     let veCoachSession=null;
+    function veCoachLatest(user){
+      const latest=new Map();
+      for(const r of veReadHistory(user,'coach')){
+        if(!r?.itemId||typeof r.correct!=='boolean')continue;
+        const key=String(r.itemId),old=latest.get(key);
+        if(!old||String(r.at||'')>String(old.at||''))latest.set(key,r);
+      }
+      return latest;
+    }
     function veCoachTopics(user) {
-      return Object.values(computeAnalyticsBreakdown(user).byTopic).map(t=>({topic:t.topic,subject:t.subject,n:t.FORMULA.attempts+t.THEORY.attempts,k:t.FORMULA.correct+t.THEORY.correct,theory:t.THEORY.attempts>=t.FORMULA.attempts})).filter(t=>t.n>0).sort((a,b)=>Number(b.n>=10)-Number(a.n>=10)||a.k/a.n-b.k/b.n||b.n-a.n);
+      const key=(subject,topic)=>subject+'|'+veCoachTopicName({topic}).toLowerCase();
+      const topics=new Map();
+      for(const t of Object.values(computeAnalyticsBreakdown(user).byTopic)){
+        const n=t.FORMULA.attempts+t.THEORY.attempts,k=t.FORMULA.correct+t.THEORY.correct;
+        if(!n)continue;
+        topics.set(key(t.subject,t.topic),{topic:t.topic,subject:t.subject,n,k,theory:t.THEORY.attempts>=t.FORMULA.attempts,pN:0,pK:0});
+      }
+      const bank=new Map(Object.entries(EXERCISE_QUESTION_BANK).flatMap(([subject,items])=>items.map(q=>[String(q.id),{...q,subject:q.subject||subject}])));
+      for(const [id,r] of veCoachLatest(user)){
+        if(r.hints>0)continue;
+        const q=bank.get(id),subject=r.subject||q?.subject,topic=r.topic||q?.topic;
+        if(!topic||!['EE','ESAS','MATH'].includes(subject))continue;
+        const idKey=key(subject,topic);
+        if(!topics.has(idKey))topics.set(idKey,{topic,subject,n:0,k:0,theory:(r.itemType||q?.itemType)==='THEORY',pN:0,pK:0});
+        const t=topics.get(idKey);t.pN++;if(r.correct)t.pK++;
+      }
+      const score=t=>t.n?(t.pN>=3?0.7*t.k/t.n+0.3*t.pK/t.pN:t.k/t.n):t.pN?t.pK/t.pN:1;
+      return [...topics.values()].sort((a,b)=>Number(b.n>=10)-Number(a.n>=10)||score(a)-score(b)||b.n-a.n||b.pN-a.pN);
     }
     function veCoachTopicName(t){return String(t?.topic||'').replace(/^\[[^•]+•\s*/,'').replace(/\]$/,'').trim();}
     function veCoachRender(user) {
       const root=document.getElementById('ve-coach-topics'),plan=document.getElementById('ve-coach-plan');if(!root||!plan)return;
       const topics=veCoachTopics(user).slice(0,3);root.replaceChildren();
-      plan.textContent=topics[0]?.n>=10?'Today: review your lowest measured accuracy, then practice up to 10 questions.':topics.length?'Preliminary results: practice the suggested topic. At least 10 recorded quiz attempts are required before identifying a measured weakness.':'Start baseline practice. Answer at least 10 recorded quiz questions per topic to measure weak areas.';
+      plan.textContent=topics[0]?.n>=10?'Today: review your priority topic, then practice up to 10 questions.':topics.length?'Preliminary results: practice the suggested topic. At least 10 recorded quiz attempts are required before identifying a measured weakness.':'Start baseline practice. Answer at least 10 recorded quiz questions per topic to measure weak areas.';
       for(const t of topics){
         const row=document.createElement('div');row.className='rounded-lg border border-[#1E3A5F] p-2 space-y-1';
-        const p=document.createElement('p');p.className='text-xs text-slate-200 font-semibold';p.textContent=t.topic+' · '+Math.round(t.k/t.n*100)+'% ('+t.n+' attempts)';row.append(p);
-        const track=document.createElement('div');track.className='h-1.5 rounded-full bg-slate-700 overflow-hidden';const fill=document.createElement('div');fill.className='h-full rounded-full bg-amber-400';fill.style.width=Math.round(t.k/t.n*100)+'%';track.append(fill);row.append(track);
-        const note=document.createElement('p');note.className='text-[10px] text-slate-400';note.textContent=t.n<10?'Preliminary assessment · '+t.n+' of 10 minimum attempts':'Measured topic · '+t.n+' recorded attempts';row.append(note);root.append(row);
+        const p=document.createElement('p');p.className='text-xs text-slate-200 font-semibold';p.textContent=t.topic+(t.n?' · Quiz '+Math.round(t.k/t.n*100)+'% ('+t.n+' attempts)':' · Practice only');row.append(p);
+        const track=document.createElement('div');track.className='h-1.5 rounded-full bg-slate-700 overflow-hidden';const fill=document.createElement('div');fill.className='h-full rounded-full bg-amber-400';fill.style.width=Math.round((t.n?t.k/t.n:t.pN?t.pK/t.pN:0)*100)+'%';track.append(fill);row.append(track);
+        const note=document.createElement('p');note.className='text-[10px] text-slate-400';note.textContent=t.n<10?'Preliminary · '+t.n+' of 10 evaluated quiz attempts':'Measured topic · '+t.n+' evaluated quiz attempts';row.append(note);if(t.pN){const practice=document.createElement('p');practice.className='text-[10px] text-cyan-300';practice.textContent='Coach practice: '+t.pK+'/'+t.pN+' correct · latest unassisted answer per question';row.append(practice);}root.append(row);
       }
       if(veCoachSession?.owner!==user.id){veCoachSession=null;document.getElementById('ve-coach-practice').classList.add('hidden');}
     }
@@ -943,6 +969,7 @@ function calculatorSymbols(value = '') {
     function veCoachStart(){
       const u=getActiveUser();if(!u)return;
       const t=veCoachTopics(u)[0],misses=new Set([...Object.values(u.dailyAnswers||{}).filter(a=>a?.pickedCorrect===false),...veReadHistory(u,'mistake')].map(a=>a.originalItemId).filter(Boolean));
+      for(const [id,r] of veCoachLatest(u)){if(r.correct&&!(r.hints>0))misses.delete(id);else if(!r.correct)misses.add(id);}
       const pool=Object.entries(EXERCISE_QUESTION_BANK).flatMap(([subject,bank])=>bank.map(x=>({...x,subject:x.subject||subject}))).filter(x=>x.id&&x.question&&x.answer&&Array.isArray(x.distractors)&&new Set([x.answer,...x.distractors].map(z=>String(z).trim().toLowerCase()).filter(Boolean)).size>=4);
       const unique=[...new Map(pool.map(x=>[x.id,x])).values()];
       const targeted=t?unique.filter(x=>x.subject===t.subject&&veCoachTopicName(x).toLowerCase()===veCoachTopicName(t).toLowerCase()):unique;
@@ -959,7 +986,7 @@ function calculatorSymbols(value = '') {
       const q=s.items[s.index];add('p','Question '+(s.index+1)+' / '+s.items.length+' · '+(q.topic||q.subject),'text-xs text-amber-300');add('p',q.question,'text-sm text-white');
       const feedback=add('p','','text-xs text-slate-300');const choices=document.createElement('div');choices.className='grid gap-2';root.append(choices);
       const vals=[...new Map([q.answer,...q.distractors].map(x=>[String(x).trim().toLowerCase(),String(x).trim()])).values()].filter(Boolean).slice(0,4);
-      for(const val of pickRandomItems(vals,vals.length)){const btn=document.createElement('button');btn.className='text-left border border-[#1E3A5F] rounded-lg p-2 text-xs text-slate-200';btn.textContent=val;choices.append(btn);btn.onclick=()=>{if(s.answered||getActiveUser()?.id!==s.owner)return;s.answered=true;const ok=val===String(q.answer).trim();if(ok)s.correct++;feedback.textContent=(ok?'Correct.':'Not quite.')+' Recorded answer: '+q.answer;for(const b of choices.children)b.disabled=true;hint.disabled=true;const explanation=add('div','','math-sheet-box text-xs');explanation.innerHTML=formatSolutionText(q.solution||q.steps||q.formula||q.answer);typesetMath(root);const next=add('button','Next question','text-xs font-bold text-amber-300 p-2');next.onclick=()=>{s.index++;s.answered=false;s.hints=0;veCoachQuestion();};veSaveVaultRecord('coach',{id:crypto.randomUUID(),at:new Date().toISOString(),itemId:q.id,topic:q.topic,correct:ok,hints:s.hints}).catch(()=>{});};}
+      for(const val of pickRandomItems(vals,vals.length)){const btn=document.createElement('button');btn.className='text-left border border-[#1E3A5F] rounded-lg p-2 text-xs text-slate-200';btn.textContent=val;choices.append(btn);btn.onclick=()=>{if(s.answered||getActiveUser()?.id!==s.owner)return;s.answered=true;const ok=val.trim().toLowerCase()===String(q.answer).trim().toLowerCase();if(ok)s.correct++;feedback.textContent=(ok?'Correct.':'Not quite.')+' Recorded answer: '+q.answer;for(const b of choices.children)b.disabled=true;hint.disabled=true;const explanation=add('div','','math-sheet-box text-xs');explanation.innerHTML=formatSolutionText(q.solution||q.steps||q.formula||q.answer);typesetMath(root);const next=add('button','Next question','text-xs font-bold text-amber-300 p-2');next.onclick=()=>{s.index++;s.answered=false;s.hints=0;veCoachQuestion();};veSaveVaultRecord('coach',{id:crypto.randomUUID(),at:new Date().toISOString(),itemId:q.id,topic:q.topic,subject:q.subject,itemType:q.itemType,correct:ok,hints:s.hints,question:q.question,chosenText:val,correctAnswer:q.answer}).then(()=>{if(getActiveUser()?.id===s.owner)veCoachRender(getActiveUser());}).catch(()=>{});};}
       const hint=add('button','Show concept hint','text-xs text-sky-300 underline p-2');hint.onclick=()=>{if(s.answered)return;s.hints++;feedback.textContent=s.hints===1?'Identify the principle for '+(q.topic||q.subject)+'. Write down known values and required quantity.': 'Check applicable formulas, units and assumptions before selecting your answer.';if(s.hints>=2)hint.disabled=true;};typesetMath(root);
     }
 
@@ -4038,6 +4065,7 @@ function calculatorSymbols(value = '') {
       if (tabName === 'home'||tabName === 'analytics') window.veRefreshMockMonitor?.();
       if (tabName === 'analytics') {
         renderAnalyticsBreakdown(getActiveUser());
+        const coachUser=getActiveUser();if(coachUser?.id)veSyncVaultHistory('coach').then(()=>{if(getActiveUser()?.id===coachUser.id&&!document.getElementById('tab-analytics').classList.contains('hidden'))veCoachRender(getActiveUser());}).catch(()=>{});
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       typesetMath(activeSection);
@@ -4457,6 +4485,8 @@ function calculatorSymbols(value = '') {
         for(const row of data||[])if(row.payload?.id)merged.set(row.payload.id,row.payload);
         if(!data||data.length<500)break;
       }
+      if(getActiveUser()?.id!==user.id)return;
+      for(const r of veReadHistory(user,kind))if(r?.id)merged.set(r.id,r);
       veStoreHistory(user,kind,[...merged.values()].sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))));
     }
     async function veReportIncorrect(idx) {
