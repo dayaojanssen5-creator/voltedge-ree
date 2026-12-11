@@ -506,3 +506,6 @@
 #ve-eng-power svg{display:block;width:100%;max-width:320px;margin:4px auto 0}
 @media(max-width:639px){#ve-vault-engineering .ve-eng-card{padding:11px;gap:8px}}
 @media(max-width:340px){#ve-vault-engineering #ve-eng-fields{grid-template-columns:1fr}}
+
+/* Owner-only reserve: override display utilities, including native details styles. */
+#ve-owner-bank[hidden], #ve-owner-bank:not([data-owner-access="true"]), #ve-board-pilot[hidden], #ve-mock-access[hidden] {display:none!important;}
