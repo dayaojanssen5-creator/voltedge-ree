@@ -1,6 +1,18 @@
 
     const SUPABASE_URL = 'https://lfiujwlvkwmydpvusvxa.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_jzE5PeuwXQhXcAJrBsEgoQ_rc3nLqNY';
+    const veRecoveryCallbackError=(()=>{const hash=new URLSearchParams(location.hash.slice(1)),query=new URLSearchParams(location.search);return hash.get('error_code')||query.get('error_code')||'';})();
+    let veRecoverySessionUser=null,veRecoverySaveBusy=false,veResetRequestBusy=false,veResetNextAllowed=0;
+    function veRecoveryMessage(error,fallback){
+      const code=String(error?.code||'').toLowerCase(),message=String(error?.message||'').toLowerCase();
+      if(code==='otp_expired'||message.includes('expired'))return 'This link has expired or was already used. Request a new reset link.';
+      if(code==='email_address_not_authorized')return 'Email delivery is not available for this account. Contact support.';
+      if(code==='over_email_send_rate_limit'||message.includes('rate limit')||error?.status===429)return 'Too many requests. Try again later; email delivery may be temporarily limited.';
+      if(code==='same_password')return 'Choose a password different from your current password.';
+      if(code==='weak_password')return 'Choose a stronger password.';
+      if(code==='session_not_found'||message.includes('session missing'))return 'Your recovery session is no longer valid. Request a new link.';
+      return fallback;
+    }
     let supabaseClient = null;
     try {
       if (window.supabase && typeof window.supabase.createClient === 'function') {
@@ -27,7 +39,7 @@
       const fb = document.getElementById('new-password-feedback');
       const btn = document.getElementById('new-password-submit-btn');
       const newPassword = inp ? inp.value : '';
-
+      if(veRecoverySaveBusy)return;
       fb.classList.remove('hidden');
       if (!newPassword || newPassword.length < 6) {
         fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-300';
@@ -40,26 +52,32 @@
         return;
       }
 
-      btn.disabled = true;
-      const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
-      btn.disabled = false;
-
+      if(!veRecoverySessionUser){fb.textContent='Request a fresh recovery link first.';return;}
+      btn.disabled=true;veRecoverySaveBusy=true;
+      let error;
+      try{
+        const result=await supabaseClient.auth.getUser();
+        if(result.error)throw result.error;
+        if(result.data?.user?.id!==veRecoverySessionUser)throw {code:'session_not_found'};
+        ({error}=await supabaseClient.auth.updateUser({password:newPassword}));
+      }catch(e){error=e;}finally{btn.disabled=false;veRecoverySaveBusy=false;}
       if (error) {
         fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-300';
-        fb.textContent = 'Failed to update password: ' + error.message;
+        fb.textContent = veRecoveryMessage(error,'Could not update the password. Check your connection or request a new link.');
         return;
       }
 
       fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 border border-emerald-500/40 text-emerald-300';
-      fb.textContent = 'Password updated! You can now sign in with your new password.';
+      veRecoverySessionUser=null;if(inp)inp.value='';
+      fb.textContent = 'Password updated. You can use your new password on your next sign-in.';
       setTimeout(() => closeNewPasswordModal(), 1400);
     }
 
     if (supabaseClient && supabaseClient.auth) {
-      supabaseClient.auth.onAuthStateChange(async (event) => {
-        if (event === 'PASSWORD_RECOVERY') {
-          openNewPasswordModal();
-        }
+      supabaseClient.auth.onAuthStateChange((event,session) => {
+        if (event === 'PASSWORD_RECOVERY' && session?.user?.id) {
+          veRecoverySessionUser=session.user.id;openNewPasswordModal();
+        }else if(event==='SIGNED_OUT'){veRecoverySessionUser=null;}
       });
     }
 
@@ -752,9 +770,9 @@ function calculatorSymbols(value = '') {
       const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
 
       fb.classList.remove('hidden');
-      if (!email) {
+      if (!email || !emailInput?.checkValidity()) {
         fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-300';
-        fb.textContent = 'Enter your registered email address first.';
+        fb.textContent = 'Enter a valid registered email address.';
         if (emailInput) emailInput.focus();
         return;
       }
@@ -765,20 +783,22 @@ function calculatorSymbols(value = '') {
         return;
       }
 
-      btn.disabled = true;
-      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-        redirectTo: window.location.origin
-      });
-      btn.disabled = false;
+      if(veResetRequestBusy)return;
+      if(Date.now()<veResetNextAllowed){fb.textContent='Please wait '+Math.ceil((veResetNextAllowed-Date.now())/1000)+' seconds before requesting another link.';return;}
+      btn.disabled=true;veResetRequestBusy=true;
+      let error;
+      try{({error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin}));}
+      catch(e){error=e;}finally{btn.disabled=false;veResetRequestBusy=false;}
 
       if (error) {
         fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/40 text-rose-300';
-        fb.textContent = error.message || 'Could not send reset email.';
+        fb.textContent = veRecoveryMessage(error,'Could not request a reset link. Check your connection and try again.');
         return;
       }
 
       fb.className = 'px-3 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 border border-emerald-500/40 text-emerald-300';
-      fb.textContent = 'Password reset link sent! Check your email inbox or spam folder.';
+      veResetNextAllowed=Date.now()+60000;
+      fb.textContent = 'If the account exists, a reset link will be sent. Check your inbox or spam, and use the newest link.';
     }
 
     function toggleSamplePreview(show) {
@@ -4693,6 +4713,7 @@ function calculatorSymbols(value = '') {
         const session=data?.session;
         if (!session?.user) {
           veShowLoginAfterRestore();
+          if(veRecoveryCallbackError==='otp_expired'){openResetPasswordModal();const fb=document.getElementById('reset-password-feedback');fb.classList.remove('hidden');fb.textContent=veRecoveryMessage({code:'otp_expired'},'Request a fresh link.');}
           return;
         }
         currentAuthUser = session.user;
