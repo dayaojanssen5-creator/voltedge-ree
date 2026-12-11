@@ -706,10 +706,16 @@ function checkScanNumerical(problem,detailed=false){
  const [res,x,volts]=nums(m);if(!(res>0&&volts>0))return null;v=volts*volts*res/(res*res+x*x);u='W';f='P=VL² R/(R²+X²)';c=volts+'² × '+res+' / ('+res+'² + '+x+'²)';
  }else if((m=match('A single[- ]phase full[- ]wave controlled rectifier supplies a resistive load of '+n+' (?:Ω|ohms?) from a '+n+'[- ]V \\(rms\\),? '+n+'[- ]Hz source\\. If the firing angle is '+n+'°,? what is the average load voltage'))){
  const [res,volts,hz,a]=nums(m);if(!(res>0&&volts>0&&hz>0&&a>=0&&a<=180))return null;v=Math.SQRT2*volts*(1+Math.cos(a*Math.PI/180))/Math.PI;u='V';f='Vdc=√2 Vrms(1+cos α)/π';c='√2 × '+volts+' × (1+cos '+a+'°) / π';
+ }else if((m=match('A '+n+'[- ]kVA transformer has full[- ]load copper loss of '+n+' kW and core loss of '+n+' kW\\. Find its efficiency at '+n+'% load and '+n+' power factor'))){
+ const [rating,cu,core,load,pf]=nums(m);if(!(rating>0&&cu>=0&&core>=0&&load>0&&load<=100&&pf>0&&pf<=1))return null;const x=load/100,p=rating*x*pf;v=100*p/(p+cu*x*x+core);u='%';f='η=100 Pout/(Pout+Pi+x²Pcu)';c=p+' / ('+p+' + '+core+' + '+cu+' × '+x+'²) × 100';
+ }else if((m=match('A balanced three[- ]phase short transmission line delivers '+n+' kW at '+n+' V line[- ]to[- ]line and '+n+' lagging power factor\\. The resistance per phase is '+n+' (?:Ω|ohms?)\\. Find the total copper loss'))){
+ const [p,volts,pf,res]=nums(m);if(!(p>0&&volts>0&&pf>0&&pf<=1&&res>=0))return null;const i=p*1000/(Math.sqrt(3)*volts*pf);v=3*i*i*res;u='W';f='Ploss=3I²R';c='3 × '+i+'² × '+res;
+ }else if((m=match('A series RLC circuit has resistance '+n+' (?:Ω|ohms?), inductive reactance '+n+' (?:Ω|ohms?) and capacitive reactance '+n+' (?:Ω|ohms?)\\. Find the RMS current when supplied with '+n+' V RMS'))){
+ const [res,xl,xc,volts]=nums(m);if(!(res>0&&xl>=0&&xc>=0&&volts>0))return null;v=volts/Math.hypot(res,xl-xc);u='A';f='I=V/√(R²+(XL−XC)²)';c=volts+' / √('+res+'² + ('+xl+' − '+xc+')²)';
  }else return null;
  if(!Number.isFinite(v))return null;
- const units={A:['A',1],mA:['A',.001],kA:['A',1000],Hz:['Hz',1],kHz:['Hz',1000],W:['W',1],kW:['W',1000],MW:['W',1e6],V:['V',1],kV:['V',1000]};
- const parsed=choices.map(o=>{const a=o.text.match(/^([+-]?[\d,]+(?:\.\d+)?)\s*(A|mA|kA|Hz|kHz|W|kW|MW|V|kV)\.?$/);if(!a||units[a[2]][0]!==u)return null;const k=units[a[2]][1];return {...o,value:Number(a[1].replace(/,/g,''))*k,tol:.5*10**(-(a[1].split('.')[1]||'').length)*k};});
+ const units={'%':['%',1],A:['A',1],mA:['A',.001],kA:['A',1000],Hz:['Hz',1],kHz:['Hz',1000],W:['W',1],kW:['W',1000],MW:['W',1e6],V:['V',1],kV:['V',1000]};
+ const parsed=choices.map(o=>{const a=o.text.match(/^([+-]?[\d,]+(?:\.\d+)?)\s*(%|A|mA|kA|Hz|kHz|W|kW|MW|V|kV)\.?$/);if(!a||units[a[2]][0]!==u)return null;const k=units[a[2]][1];return {...o,value:Number(a[1].replace(/,/g,''))*k,tol:.5*10**(-(a[1].split('.')[1]||'').length)*k};});
  if(parsed.some(x=>!x))return null;
  const hits=parsed.filter(x=>Math.abs(x.value-v)<=x.tol+1e-8),result=Number(v.toPrecision(8))+' '+u;
  const answer=hits.length===1?hits[0].letter+'. '+hits[0].text:'No unique correct option — '+result;
