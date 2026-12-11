@@ -6,6 +6,25 @@ const complex=(s)=>[...s.matchAll(/(\d+(?:\.\d+)?)\s*([+−-])\s*j\s*(\d+(?:\.\d
 const pf=(s)=>[...s.matchAll(/(?:\b0?\.\d+|\b1\.0+)\s*(?:lagging|leading)/gi)].map(m=>({v:parseFloat(m[0]),sign:/leading/i.test(m[0])?-1:1}));
 function choicesOf(q){const m=[...q.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];if(m.map(x=>x[1]).join('')!=='ABCD')return [];return m.map((x,i)=>({letter:x[1],text:q.slice(x.index+x[0].length,m[i+1]?.index??q.length).trim()}));}
 const rules=[
+
+{topic:'Transformer approximate regulation',match:s=>/transformer/i.test(s)&&/voltage regulation/i.test(s)&&/approximate/i.test(s)&&/single.phase/i.test(s)&&/full.load/i.test(s)&&/referred to (?:the )?high.voltage/i.test(s),solve:s=>{
+ const kva=num(s,rx('[- ]?kVA\\b')),v=s.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*[- ]?V\b/i),z=complex(s),p=pf(s);
+ if(!(kva>0)||!v||!(+v[1]>+v[2]&&+v[2]>0)||z.length!==1||p.length!==1||!(p[0].v>0&&p[0].v<=1))return;
+ const i=kva*1000/+v[1], [r,x]=z[0],cos=p[0].v,sin=p[0].sign*Math.sqrt(1-cos*cos);
+ return {value:100*i*(r*cos+x*sin)/+v[1],unit:'%',formula:'VR%=100 I(R cosθ + X sinθ)/V',given:'S = '+kva+' kVA; V_H = '+v[1]+' V; R = '+r+' Ω; X = '+x+' Ω; PF = '+cos,steps:'Rated HV current = '+i.toFixed(6)+' A. Use signed sinθ = '+sin.toFixed(6)+' for the specified PF; calculate approximate voltage drop on HV side.',check:'All quantities are on the same reference winding.'};}},
+{topic:'Balanced delta real power',match:s=>/balanced/i.test(s)&&/delta/i.test(s)&&/total real power/i.test(s)&&/impedance/i.test(s)&&!/unbalanced|source impedance|parallel|series/i.test(s),solve:s=>{
+ const z=complex(s),v=num(s,rx('[- ]?V\\b'));if(z.length!==1||!(v>0)||!/each branch|per branch|per phase/i.test(s))return;
+ const [r,x]=z[0];if(!(r>0))return;const i=v/Math.hypot(r,x);
+ return {value:3*i*i*r/1e6,unit:'MW',formula:'P=3V_L²R/(R²+X²)',given:'V_L = '+v+' V; R = '+r+' Ω; X = '+x+' Ω',steps:'Branch current = '+i.toFixed(6)+' A; multiply branch I²R by three and convert W to MW.',check:'Cross-check with √3 V_L I_L cosθ; delta phase voltage equals line voltage.'};}},
+{topic:'Transposed line inductance',match:s=>/transposed/i.test(s)&&/inductance/i.test(s)&&/per phase/i.test(s)&&/GMR/i.test(s)&&/spacing/i.test(s)&&!/bundle|double.circuit/i.test(s),solve:s=>{
+ const d=s.match(/(?:spacing|spacings|distances)\s*(?:of|are|=|:)?\s*(\d+(?:\.\d+)?)\s*(?:m\s*)?,\s*(\d+(?:\.\d+)?)\s*(?:m\s*)?(?:,?\s*and|,)\s*(\d+(?:\.\d+)?)\s*m\b/i),g=num(s,/\bGMR\s*(?:of|is|=|:)?\s*(\d+(?:\.\d+)?)\s*m\b/i);
+ if(!d||!(g>0)||d.slice(1).some(x=>!(+x>g)))return;
+ const gm=Math.cbrt(+d[1]*+d[2]*+d[3]);return {value:.2*Math.log(gm/g),unit:'mH/km',formula:'L=0.2 ln(GMD/GMR) mH/km',given:'Spacings = '+d.slice(1).join(', ')+' m; GMR = '+g+' m',steps:'GMD = '+gm.toFixed(8)+' m; use natural logarithm of GMD/GMR.',check:'GMR is already the effective radius; do not multiply it by 0.7788 again.'};}},
+{topic:'Ordinary sinking fund deposit',match:s=>/annual deposit/i.test(s)&&/end of each year/i.test(s)&&/accumulate/i.test(s)&&/compounded annually/i.test(s)&&!/initial deposit|beginning|monthly|withdraw/i.test(s),solve:s=>{
+ const f=s.match(/accumulate\s*(?:₱|PHP|P)\s*([\d,]+(?:\.\d+)?)/i),n=num(s,rx('years?\\b')),p=num(s,rx('%'));
+ if(!f||!(n>0&&Number.isInteger(n)&&p>0))return;const F=Number(f[1].replace(/,/g,'')),i=p/100;
+ return {subject:'ESAS',value:F*i/Math.expm1(n*Math.log1p(i)),unit:'PHP',formula:'A=Fi/((1+i)^n−1)',given:'F = ₱'+F+'; i = '+p+'%; n = '+n+' years',steps:'Use ordinary annuity future-worth relation F=A((1+i)^n−1)/i; rearrange for A.',check:'Deposits occur at the end of each year; substitute A back into future-worth relation.'};}},
+
 {topic:'Balanced delta line current',match:s=>/balanced/i.test(s)&&/delta/i.test(s)&&/line current/i.test(s)&&/impedance/i.test(s)&&!/unbalanced|parallel|series|source impedance|phase current and/i.test(s),solve:s=>{
  const z=complex(s),v=num(s,rx('(?:-\\s*)?V\\b'));if(z.length!==1||!(v>0)||! /(?:per branch|per phase|each branch)/i.test(s))return;
  const [r,x]=z[0],mag=Math.hypot(r,x),i=v/mag;
@@ -32,12 +51,12 @@ export function solveOwnerReasoning(problem){
  const q=String(problem.question||''),choices=choicesOf(q);if(choices.length!==4)return null;
  const stem=q.slice(0,q.search(/(?:^|\s)A[.)]\s+/));
  if(/figure|diagram|shown below|shown above|unreadable|\[unclear\]/i.test(stem))return null;
- const matches=rules.filter(r=>r.match(stem));if(matches.length!==1)return null;
- const rule=matches[0],r=rule.solve(stem);if(!r||!Number.isFinite(r.value)||r.value<=0)return null;
+ const matches=rules.filter(r=>r.match(stem)).map(rule=>({rule,r:rule.solve(stem)})).filter(x=>x.r);if(matches.length!==1)return null;
+ const {rule,r}=matches[0];if(!r||!Number.isFinite(r.value)||r.value<=0)return null;
  const unit=r.unit.toLowerCase();
- const parsed=choices.map(c=>{const m=c.text.match(/^(\d+(?:\.\d+)?)\s*([a-zA-Z]+)?\s*$/);if(!m||m[2]&&m[2].toLowerCase()!==unit)return null;const precision=(m[1].split('.')[1]||'').length;return {...c,number:+m[1],tolerance:0.5*10**(-precision)+1e-9};});
+ const parsed=choices.map(c=>{const normalized=c.text.replace(/,/g,'').replace(/^(?:₱|PHP\s*|P(?=\d))\s*/i,'');const m=normalized.match(/^(\d+(?:\.\d+)?)\s*([a-zA-Z%/]+)?\s*$/);if(!m||m[2]&&m[2].toLowerCase()!==unit)return null;const precision=(m[1].split('.')[1]||'').length;return {...c,number:+m[1],tolerance:0.5*10**(-precision)+1e-9};});
  if(parsed.some(x=>!x))return null;
- const hits=parsed.filter(c=>Math.abs(c.number-r.value)<=c.tolerance);if(hits.length!==1)return null;
- const answer=hits[0].letter+'. '+hits[0].text;
- return {...problem,subject:'EE',itemType:'FORMULA',scanStatus:'OK',answer,calculationChecked:true,reviewRequired:false,reasoningTopic:rule.topic,formula:r.formula,steps:'Given:\n'+r.given+'\nRequired:\n'+rule.topic+'\nCalculation:\n'+r.steps+'\nResult: '+r.value.toPrecision(7)+' '+r.unit+'\nVerification: '+r.check,calculator:'Use direct arithmetic or complex mode as applicable; result '+r.value.toPrecision(7)+' '+r.unit,shortcut:'N/A',keypoints:r.check,distractors:[]};
+ const hits=parsed.filter(c=>Math.abs(c.number-r.value)<=c.tolerance);if(hits.length>1)return null;
+ const answer=hits.length?hits[0].letter+'. '+hits[0].text:'No matching option; calculated '+r.value.toPrecision(7)+' '+r.unit;
+ return {...problem,subject:r.subject||'EE',itemType:'FORMULA',scanStatus:'OK',answer,calculationChecked:true,reviewRequired:!hits.length,reasoningTopic:rule.topic,formula:r.formula,steps:'Given:\n'+r.given+'\nRequired:\n'+rule.topic+'\nCalculation:\n'+r.steps+'\nResult: '+r.value.toPrecision(7)+' '+r.unit+'\nVerification: '+r.check,calculator:'Use direct arithmetic or complex mode as applicable; result '+r.value.toPrecision(7)+' '+r.unit,shortcut:'N/A',keypoints:r.check,distractors:[]};
 }
