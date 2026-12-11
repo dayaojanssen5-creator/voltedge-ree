@@ -1134,7 +1134,29 @@ const vaultData = [
       "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
       "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
     },
-    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
+    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)",
+    "workedSteps": [
+      {
+        "label": "Given",
+        "value": "L = 0.1 H · C = 100 μF = 0.0001 F · R = 10 Ω"
+      },
+      {
+        "label": "Formula",
+        "value": "$$f_r=\\frac1{2\\pi\\sqrt{LC}},\\quad Q=\\frac{2\\pi f_rL}{R}$$"
+      },
+      {
+        "label": "Resonant frequency",
+        "value": "$$f_r=\\frac1{2\\pi\\sqrt{0.1(0.0001)}}\\approx50.33\\ \\mathrm{Hz}$$"
+      },
+      {
+        "label": "Quality factor",
+        "value": "$$Q=\\frac{2\\pi(50.3292)(0.1)}{10}\\approx3.162$$"
+      },
+      {
+        "label": "Final answer",
+        "value": "fᵣ ≈ 50.33 Hz; Q ≈ 3.162"
+      }
+    ]
   },
   {
     "type": "FORMULA",
@@ -1179,7 +1201,29 @@ const vaultData = [
       "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
       "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
     },
-    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
+    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)",
+    "workedSteps": [
+      {
+        "label": "Given",
+        "value": "Nₚ = 800 · Nₛ = 200 · Vₚ = 240 V RMS"
+      },
+      {
+        "label": "Formula",
+        "value": "$$V_s=V_p\\frac{N_s}{N_p}$$"
+      },
+      {
+        "label": "Substitute",
+        "value": "$$V_s=240\\frac{200}{800}$$"
+      },
+      {
+        "label": "Simplify",
+        "value": "Vₛ = 240(0.25)"
+      },
+      {
+        "label": "Final answer",
+        "value": "Vₛ = 60 V RMS"
+      }
+    ]
   },
   {
     "type": "FORMULA",
@@ -2615,7 +2659,29 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A small hydro station has net head 10 m, flow 2 m³/s and overall efficiency 80%. Using water density 1000 kg/m³ and g=9.81 m/s², find electrical output.",
     "howToUse": "P=1000×9.81×2×10×0.8=156,960 W=156.96 kW.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "workedSteps": [
+      {
+        "label": "Given",
+        "value": "ρ = 1000 kg/m³ · g = 9.81 m/s² · Q = 2 m³/s · H = 10 m · η = 0.8"
+      },
+      {
+        "label": "Formula",
+        "value": "$$P=\\rho gQH_{\\rm net}\\eta$$"
+      },
+      {
+        "label": "Substitute",
+        "value": "$$P=1000(9.81)(2)(10)(0.8)$$"
+      },
+      {
+        "label": "Calculate",
+        "value": "P = 156,960 W"
+      },
+      {
+        "label": "Final answer",
+        "value": "P = 156.96 kW"
+      }
+    ]
   },
   {
     "type": "FORMULA",
@@ -2673,7 +2739,29 @@ const vaultData = [
       "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
     },
     "technicalReview": "2026-12-11: equation/reference and original numerical example reviewed; independent technical review remains pending.",
-    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
+    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)",
+    "workedSteps": [
+      {
+        "label": "Given",
+        "value": "R₁ = 10 Ω · α₁ = 0.004/°C · ΔT = 30°C"
+      },
+      {
+        "label": "Formula",
+        "value": "$$R_2=R_1(1+\\alpha_1\\Delta T)$$"
+      },
+      {
+        "label": "Substitute",
+        "value": "$$R_2=10(1+0.004\\times30)$$"
+      },
+      {
+        "label": "Simplify",
+        "value": "$$R_2=10(1+0.12)=10(1.12)$$"
+      },
+      {
+        "label": "Final answer",
+        "value": "$$R_2=11.2\\ \\Omega$$"
+      }
+    ]
   },
   {
     "type": "FORMULA",
@@ -2699,7 +2787,29 @@ const vaultData = [
       "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
     },
     "technicalReview": "2026-12-11: equation/reference and original numerical example reviewed; independent technical review remains pending.",
-    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
+    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)",
+    "workedSteps": [
+      {
+        "label": "Given",
+        "value": "R₁ = 6 Ω · R₂ = 3 Ω · parallel"
+      },
+      {
+        "label": "Formula",
+        "value": "$$R_p=\\left(\\frac1{R_1}+\\frac1{R_2}\\right)^{-1}$$"
+      },
+      {
+        "label": "Substitute",
+        "value": "$$R_p=\\left(\\frac16+\\frac13\\right)^{-1}$$"
+      },
+      {
+        "label": "Simplify",
+        "value": "$$R_p=\\left(\\frac12\\right)^{-1}$$"
+      },
+      {
+        "label": "Final answer",
+        "value": "Rₚ = 2 Ω"
+      }
+    ]
   },
   {
     "type": "FORMULA",
@@ -4953,7 +5063,29 @@ const vaultData = [
       "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
       "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
     },
-    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
+    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)",
+    "workedSteps": [
+      {
+        "label": "Given",
+        "value": "V = 24 V · R = 6 Ω"
+      },
+      {
+        "label": "Formula",
+        "value": "$$I=\\frac VR,\\quad P=VI$$"
+      },
+      {
+        "label": "Substitute",
+        "value": "$$I=\\frac{24}{6}=4\\ \\mathrm A$$"
+      },
+      {
+        "label": "Calculate power",
+        "value": "$$P=24(4)=96\\ \\mathrm W$$"
+      },
+      {
+        "label": "Final answer",
+        "value": "I = 4 A; P = 96 W"
+      }
+    ]
   },
   {
     "type": "FORMULA",
@@ -4980,7 +5112,29 @@ const vaultData = [
       "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
       "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
     },
-    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
+    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)",
+    "workedSteps": [
+      {
+        "label": "Given",
+        "value": "Vₛ = 30 V · R₁ = 2 Ω · R₂ = 8 Ω"
+      },
+      {
+        "label": "Formula",
+        "value": "$$V_2=V_s\\frac{R_2}{R_1+R_2}$$"
+      },
+      {
+        "label": "Substitute",
+        "value": "$$V_2=30\\frac8{2+8}$$"
+      },
+      {
+        "label": "Simplify",
+        "value": "V₂ = 30(0.8)"
+      },
+      {
+        "label": "Final answer",
+        "value": "V₂ = 24 V"
+      }
+    ]
   },
   {
     "type": "FORMULA",
@@ -5007,7 +5161,29 @@ const vaultData = [
       "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
       "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
     },
-    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
+    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)",
+    "workedSteps": [
+      {
+        "label": "Given",
+        "value": "Iₜ = 9 A · R₁ = 3 Ω · R₂ = 6 Ω"
+      },
+      {
+        "label": "Formula",
+        "value": "$$I_1=I_T\\frac{R_2}{R_1+R_2}$$"
+      },
+      {
+        "label": "Substitute",
+        "value": "$$I_1=9\\frac6{3+6}$$"
+      },
+      {
+        "label": "Simplify",
+        "value": "$$I_1=9\\left(\\frac23\\right)$$"
+      },
+      {
+        "label": "Final answer",
+        "value": "I₁ = 6 A"
+      }
+    ]
   },
   {
     "type": "FORMULA",
@@ -5026,7 +5202,29 @@ const vaultData = [
     "technicalReview": "2026-12-11: equation/reference and original numerical example reviewed; independent technical review remains pending.",
     "calc": "8 + 2 − 3 = 7 A",
     "trap": "Keep current direction and voltage rise/drop signs consistent.",
-    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
+    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)",
+    "workedSteps": [
+      {
+        "label": "Given",
+        "value": "Incoming: 8 A and 2 A · Known outgoing: 3 A"
+      },
+      {
+        "label": "Formula",
+        "value": "$$\\sum I_{\\mathrm{in}}=\\sum I_{\\mathrm{out}}$$"
+      },
+      {
+        "label": "Substitute",
+        "value": "8 + 2 = 3 + I"
+      },
+      {
+        "label": "Simplify",
+        "value": "I = 10 − 3"
+      },
+      {
+        "label": "Final answer",
+        "value": "I = 7 A outgoing"
+      }
+    ]
   },
   {
     "type": "FORMULA",
@@ -5230,7 +5428,29 @@ const vaultData = [
     "formulaVerificationDate": "2026-12-11",
     "technicalReview": "2026-12-11: derivation and arithmetic rechecked; external source verification pending.",
     "trap": "Use total distance divided by total elapsed time. The shortcut assumes equal distances, not equal travel times.",
-    "calc": "2 × 30 × 60 ÷ (30 + 60) = 40 km/h"
+    "calc": "2 × 30 × 60 ÷ (30 + 60) = 40 km/h",
+    "workedSteps": [
+      {
+        "label": "Given",
+        "value": "60 km at 30 km/h; 60 km at 60 km/h"
+      },
+      {
+        "label": "Formula",
+        "value": "$$v_{\\rm avg}=\\frac{d_{\\rm total}}{t_{\\rm total}}$$"
+      },
+      {
+        "label": "Calculate time",
+        "value": "$$t=\\frac{60}{30}+\\frac{60}{60}=3\\ \\mathrm h$$"
+      },
+      {
+        "label": "Substitute",
+        "value": "$$v_{\\rm avg}=\\frac{60+60}{3}$$"
+      },
+      {
+        "label": "Final answer",
+        "value": "40 km/h"
+      }
+    ]
   },
   {
     "type": "FORMULA",
