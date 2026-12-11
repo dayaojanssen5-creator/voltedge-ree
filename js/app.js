@@ -3743,7 +3743,7 @@ function calculatorSymbols(value = '') {
     let veAccountRole='regular';
     function veResetRole(){
       const hybrid=document.getElementById('ve-hybrid-stats');if(hybrid){hybrid.open=false;hybrid.querySelectorAll('[data-hybrid]').forEach(e=>e.textContent='0');}
-      window.veResetBoardPilot?.();
+      window.veResetBoardPilot?.();window.veResetMockMonitor?.();
       window.veResetUserDirectory?.();
       veAccountRole='regular';
       document.getElementById('ve-beta-request-panel').hidden=true;
@@ -3911,6 +3911,7 @@ function calculatorSymbols(value = '') {
       if (tabName === 'vault') {
         veVaultView('MENU');
       }
+      if (tabName === 'home'||tabName === 'analytics') window.veRefreshMockMonitor?.();
       if (tabName === 'analytics') {
         renderAnalyticsBreakdown(getActiveUser());
       }
