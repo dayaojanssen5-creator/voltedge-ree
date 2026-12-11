@@ -693,7 +693,32 @@ function checkExplicitTransientOrSlip(problem,detailed=false){
  if(detailed)Object.assign(out,{itemType:'FORMULA',formula,calculator:calc,shortcut:'N/A',keypoints:note,steps:note+'\nCalculation: '+calc+'\nResult: '+answer,distractors:[]});
  return out;
 }
+function checkScanNumerical(problem,detailed=false){
+ const q=String(problem.question||''),choices=printedChoices(q);if(choices.length!==4)return null;
+ const stem=q.slice(0,q.search(/(?:^|\s)A[.)]\s+/)).replace(/^\s*\d+[.)]\s*/,'').replace(/\s+/g,' ').trim();
+ const n='([\\d,]+(?:\\.\\d+)?)', match=p=>stem.match(new RegExp('^'+p+'[.?]?$','i')), nums=m=>m.slice(1).map(x=>Number(x.replace(/,/g,'')));
+ let m,v,u,f,c;
+ if((m=match('A (?:3|three)[- ]phase,? 4[- ]wire wye system has line[- ]to[- ]neutral voltage of '+n+' V\\. A single[- ]phase load of '+n+' kW at '+n+' (?:lagging|leading) is connected between one line and neutral\\. What is the line current for that load'))){
+ const [volts,p,pf]=nums(m);if(!(volts>0&&p>0&&pf>0&&pf<=1))return null;v=p*1000/(volts*pf);u='A';f='I=P/(V PF)';c=p+' × 1000 / ('+volts+' × '+pf+')';
+ }else if((m=match('A '+n+'[- ]Hz,? '+n+'[- ]pole,? (?:3|three)[- ]phase induction motor has a full[- ]load slip of '+n+'%\\. What is the rotor frequency at full load'))){
+ const [hz,p,slip]=nums(m);if(!(hz>0&&p>=2&&p%2===0&&slip>=0&&slip<=100))return null;v=hz*slip/100;u='Hz';f='fr=s f';c=hz+' × '+slip+' / 100';
+ }else if((m=match('The per[- ]phase impedance of a balanced Y[- ]connected load is Z\\s*=\\s*'+n+'\\s*\\+\\s*j\\s*'+n+'\\s*(?:Ω|ohms?)\\. If it is supplied by a '+n+'[- ]V,? (?:3|three)[- ]phase source,? determine the total real power'))){
+ const [res,x,volts]=nums(m);if(!(res>0&&volts>0))return null;v=volts*volts*res/(res*res+x*x);u='W';f='P=VL² R/(R²+X²)';c=volts+'² × '+res+' / ('+res+'² + '+x+'²)';
+ }else if((m=match('A single[- ]phase full[- ]wave controlled rectifier supplies a resistive load of '+n+' (?:Ω|ohms?) from a '+n+'[- ]V \\(rms\\),? '+n+'[- ]Hz source\\. If the firing angle is '+n+'°,? what is the average load voltage'))){
+ const [res,volts,hz,a]=nums(m);if(!(res>0&&volts>0&&hz>0&&a>=0&&a<=180))return null;v=Math.SQRT2*volts*(1+Math.cos(a*Math.PI/180))/Math.PI;u='V';f='Vdc=√2 Vrms(1+cos α)/π';c='√2 × '+volts+' × (1+cos '+a+'°) / π';
+ }else return null;
+ if(!Number.isFinite(v))return null;
+ const units={A:['A',1],mA:['A',.001],kA:['A',1000],Hz:['Hz',1],kHz:['Hz',1000],W:['W',1],kW:['W',1000],MW:['W',1e6],V:['V',1],kV:['V',1000]};
+ const parsed=choices.map(o=>{const a=o.text.match(/^([+-]?[\d,]+(?:\.\d+)?)\s*(A|mA|kA|Hz|kHz|W|kW|MW|V|kV)\.?$/);if(!a||units[a[2]][0]!==u)return null;const k=units[a[2]][1];return {...o,value:Number(a[1].replace(/,/g,''))*k,tol:.5*10**(-(a[1].split('.')[1]||'').length)*k};});
+ if(parsed.some(x=>!x))return null;
+ const hits=parsed.filter(x=>Math.abs(x.value-v)<=x.tol+1e-8),result=Number(v.toPrecision(8))+' '+u;
+ const answer=hits.length===1?hits[0].letter+'. '+hits[0].text:'No unique correct option — '+result;
+ const out={...problem,answer,calculationChecked:true,reviewRequired:hits.length!==1};
+ if(detailed)Object.assign(out,{itemType:'FORMULA',formula:f,calculator:c,steps:'Formula: '+f+'\nCalculation: '+c+'\nResult: '+result,keypoints:'Independent calculation from stated conditions.',distractors:[]});
+ return out;
+}
 function checkSupportedProblem(problem, detailed=false) {
+  const numerical=checkScanNumerical(problem,detailed);if(numerical)return numerical;
   const transientOrSlip=checkExplicitTransientOrSlip(problem,detailed);if(transientOrSlip)return transientOrSlip;
   const explicit=checkExplicitStudyProblem(problem,detailed);if(explicit)return explicit;
   const floodResult=checkFloodlighting(problem,detailed);
