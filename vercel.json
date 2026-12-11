@@ -10,5 +10,15 @@
       "path": "/api/notifications",
       "schedule": "0 13 * * *"
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/quiz.html",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/mock-exam.html",
+      "destination": "/index.html"
+    }
   ]
 }
