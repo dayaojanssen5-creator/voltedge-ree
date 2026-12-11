@@ -515,3 +515,23 @@
 #guide-scan-panel .ve-scan-mode-grid > button > span:first-child{grid-row:1 / 3}
 #ocr-placeholder-note{display:none!important}
 @media(max-width:639px),(pointer:coarse){#tab-guide .ve-desktop-shortcut{display:none!important}}
+
+/* Compact scan solution cards, scoped to the Scan view. */
+#auto-results-container .ve-scan-answer{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 12px;border:1px solid #29405e;border-radius:12px;background:#112240;overflow-wrap:anywhere}
+#auto-results-container .ve-scan-answer span,#auto-results-container .ve-scan-answer small{font-size:11px;color:#a8b8cb}
+#auto-results-container .ve-scan-answer strong{font-size:15px;color:#d1fae5;line-height:1.4}
+#auto-results-container .ve-scan-solution-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;align-items:start;min-width:0}
+#auto-results-container .ve-scan-section{min-width:0;max-width:100%;padding:12px;border:1px solid #233a56;border-radius:12px;background:#112240;color:#e2e8f0;overflow-wrap:anywhere}
+#auto-results-container .ve-scan-section h4{font-size:13px;color:#ffbd19;font-weight:700;margin:0 0 8px}
+#auto-results-container .ve-scan-calculation h4,#auto-results-container .ve-scan-theory h4{color:#6ee7b7}
+#auto-results-container .ve-scan-calculator-section h4{color:#7dd3fc}
+#auto-results-container .math-sheet-box.ve-scan-math{background:transparent;color:inherit;border:0;border-radius:0;padding:0;width:100%;max-width:100%;font-size:14px;line-height:1.55;overflow-x:auto}
+#auto-results-container .ve-scan-math .ve-standalone-equation{margin:8px 0}
+#auto-results-container .ve-scan-math.ve-centered-formula>div{width:100%;min-width:0;max-width:100%;overflow-x:auto}
+#auto-results-container .ve-scan-math .ve-given-heading,#auto-results-container .ve-scan-math .ve-solution-heading{font-size:12px;color:#cbd5e1;margin-top:5px}
+#auto-results-container .ve-scan-calculator{font-size:13px;line-height:1.6;overflow-wrap:anywhere;background:#081224;border-radius:8px;padding:8px}
+#auto-results-container .ve-scan-extra{margin-top:8px;padding-top:8px;border-top:1px solid #29405e;font-size:12px;color:#cbd5e1}
+#auto-results-container .ve-scan-extra summary{cursor:pointer;color:#93c5fd}
+#auto-results-container .ve-scan-extra[open]>div{margin-top:8px}
+@media(min-width:900px){#auto-results-container .ve-scan-answer{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center}#auto-results-container .ve-scan-answer small{grid-column:1/-1}#auto-results-container .ve-scan-section{padding:14px}#auto-results-container .math-sheet-box.ve-scan-math{font-size:15px}}
+@media(max-width:599px){#auto-results-container .ve-scan-solution-grid{grid-template-columns:minmax(0,1fr)}#auto-results-container .ve-scan-section{padding:10px}}

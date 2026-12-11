@@ -251,7 +251,7 @@
       const arrowSpan = btn.querySelector('.arrow-glyph');
       const labelSpan = btn.querySelector('.arrow-label');
       if (arrowSpan) arrowSpan.textContent = isHidden ? '↓' : '→';
-      if (labelSpan) labelSpan.textContent = isHidden ? 'Hide Formula & Answer' : 'Show Formula & Answer';
+      if (labelSpan) labelSpan.textContent = isHidden ? 'Hide solution' : 'Show solution';
       if (isHidden) typesetMath(panel);
     }
 
@@ -3305,6 +3305,51 @@ function calculatorSymbols(value = '') {
         .map(entry => entry.problem);
     }
 
+    function veSplitSolutionSteps(raw){
+      const blocks={given:[],required:[],solution:[],verification:[]};
+      let section='solution';
+      // Preserve original math and legacy free-form steps; only move explicit headings.
+      const lines=String(raw||'').replace(/\r\n/g,'\n').split('\n');
+      let displayMath=false;
+      for(const line of lines){
+        const heading=!displayMath&&line.match(/^\s*(?:\d+[.)]\s*)?(Given(?: parameters)?|Required|Concept|Formula|Derivation|Substitution|Calculation|Solution|Verification|Unit conversion|Final answer)\s*:\s*(.*)$/i);
+        if(heading){
+          const name=heading[1].toLowerCase();
+          section=name.startsWith('given')?'given':name==='required'?'required':name==='verification'?'verification':'solution';
+          if(section==='solution'&&!/^(?:solution|calculation|substitution)$/i.test(name))blocks[section].push(heading[1]+':');
+          if(heading[2])blocks[section].push(heading[2]);
+        }else blocks[section].push(line);
+        const delimiters=line.match(/\$\$|\\\[|\\\]/g)||[];
+        if(delimiters.length%2)displayMath=!displayMath;
+      }
+      return Object.fromEntries(Object.entries(blocks).map(([k,v])=>[k,v.join('\n').trim()]));
+    }
+    function veCompactSolutionHtml(draft){
+      const applicable=isApplicableField;
+      const format=formatSolutionText;
+      const answer='<div class="ve-scan-answer"><span>'+ (draft.reviewRequired?'Provisional answer · Review required':'Answer') +'</span><strong>'+escapeHtml(draft.answer)+'</strong><small>'+ (draft.calculationChecked?'Calculation checked — confirm givens':'AI answer · Not independently verified')+'</small></div>';
+      const section=(label,body,cls='')=>'<section class="ve-scan-section '+cls+'"><h4>'+label+'</h4>'+body+'</section>';
+      const detail=(label,body,open=false)=>applicable(body)?'<details class="ve-scan-extra"'+(open?' open':'')+'><summary>'+label+'</summary><div class="math-sheet-box ve-scan-math">'+format(body)+'</div></details>':'';
+      const numerical=draft.itemType!=='THEORY'&&(draft.itemType==='FORMULA'||applicable(draft.formula)||applicable(draft.calculator));
+      if(!numerical){
+        const explanation=applicable(draft.steps)?draft.steps:draft.keypoints;
+        const more=applicable(draft.keypoints)&&String(draft.keypoints).trim()!==String(explanation||'').trim()?detail('Additional notes',draft.keypoints,draft.reviewRequired):'';
+        return answer+section('Explanation','<div class="math-sheet-box ve-scan-math">'+format(explanation||'Explanation unavailable.')+'</div>'+more,'ve-scan-theory');
+      }
+      const parts=veSplitSolutionSteps(draft.steps);
+      const given=[parts.given?'Given:\n'+parts.given:'',parts.required?'Required:\n'+parts.required:''].filter(Boolean).join('\n');
+      const notes=applicable(draft.keypoints)?detail('Conditions & important notes',draft.keypoints,draft.reviewRequired):'';
+      const verify=detail('Verification details',parts.verification,draft.reviewRequired);
+      const calculator=applicable(draft.calculator)?'<div class="ve-scan-calculator">'+formatCalculatorText(draft.calculator)+'</div>':'';
+      const shortcut=applicable(draft.shortcut)?detail('Additional shortcut',draft.shortcut):'';
+      const cards=[];
+      if(given)cards.push(section('1. Given &amp; Required','<div class="math-sheet-box ve-scan-math">'+format(given)+'</div>'));
+      if(applicable(draft.formula))cards.push(section('2. Formula','<div class="math-sheet-box ve-scan-math ve-centered-formula">'+format(draft.formula)+'</div>'));
+      cards.push(section('3. Solution','<div class="math-sheet-box ve-scan-math">'+format(parts.solution||(!given?draft.steps:''))+'</div>'+notes+verify,'ve-scan-calculation'));
+      if(calculator||shortcut)cards.push(section('4. Calculator Shortcut',calculator+shortcut,'ve-scan-calculator-section'));
+      return answer+'<div class="ve-scan-solution-grid">'+cards.join('')+'</div>';
+    }
+
     async function renderAutoResultCards(problems, {save = true, preserveReveal = false} = {}) {
       const expanded = new Set(preserveReveal ? lastSolvedDrafts.filter((draft, idx) => document.getElementById(`scan-reveal-btn-${idx}`)?.getAttribute('aria-expanded') === 'true').map(draft => draft.id) : []);
       veResults = problems.slice();
@@ -3328,6 +3373,7 @@ function calculatorSymbols(value = '') {
         return ({
         id: item.draftId || `w_${Date.now()}_${idx}`,
         subject: ['EE', 'ESAS', 'MATH'].includes(item.subject) ? item.subject : 'EE',
+        itemType: item.itemType,
         questionNumber: existingQuestionNumber,
         displayQuestionNumber,
         question: existingQuestionNumber !== null && getScannedQuestionNumber({question:item.question}) === null ? `${existingQuestionNumber}. ${item.question || ''}` : (item.question || document.getElementById('new-item-prompt').value.trim()),
@@ -3379,80 +3425,31 @@ function calculatorSymbols(value = '') {
                            draft.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15 border-sky-500/30' :
                            'text-amber-400 bg-amber-400/15 border-amber-400/30';
 
-        let sectionNum = 1;
-        const sectionsHtml = [];
-
-        sectionsHtml.push(`
-          <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Final Answer:</span>
-            <span class="text-xs font-mono-code font-bold text-white">${escapeHtml(draft.answer)}</span>
-          </div>
-        `);
-
-        if (draft.formula) {
-          sectionsHtml.push(`
-            <div class="bg-[#0A192F] border border-amber-400/30 rounded-xl p-3 space-y-2">
-              <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-amber-400">${sectionNum++}. Formula Used</div>
-              <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(draft.formula)}</div>
-              ${buildFormulaExtrasHtml({
-                title: draft.question,
-                formula: draft.formula,
-                shortcut: draft.shortcut,
-                calc: draft.calculator
-              }, `scan-f-${idx}`, false)}
-            </div>
-          `);
-        }
-
-        if (isApplicableField(draft.keypoints)) {
-          sectionsHtml.push(`
-            <div class="bg-[#0A192F] border border-sky-400/30 rounded-xl p-3 space-y-2">
-              <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-sky-400">${sectionNum++}. Keypoints &amp; Core Concept</div>
-              <div class="text-xs text-slate-200 leading-relaxed">${formatSolutionText(draft.keypoints)}</div>
-            </div>
-          `);
-        }
-
-        if (draft.calculator) {
-          sectionsHtml.push(`
-            <div class="bg-[#0A192F] border border-purple-400/30 rounded-xl p-3 space-y-1">
-              <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-purple-300">${sectionNum++}. How to Input in Scientific Calculator</div>
-              <div class="text-xs font-mono-code text-slate-200 leading-relaxed">${formatCalculatorText(draft.calculator)}</div>
-            </div>
-          `);
-        }
-
-        const stepLabel = (draft.formula || draft.calculator) ? 'Step-by-Step Solution' : 'Explanation & Reasoning';
-        sectionsHtml.push(`
-          <div class="bg-[#0A192F] border border-emerald-400/30 rounded-xl p-3 space-y-1.5">
-            <div class="text-[10px] font-heading font-bold uppercase tracking-wider text-emerald-400">${sectionNum++}. ${stepLabel}</div>
-            <div class="math-sheet-box ve-fit-solution text-xs">${formatSolutionText(draft.steps)}</div>
-          </div>
-        `);
+        const compactSolution=veCompactSolutionHtml(draft);
 
         const card = document.createElement('div');
         card.className = 'bg-[#081224] border border-[#1E3A5F] rounded-2xl p-3.5 space-y-3';
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-1.5">
-              ${draft.questionNumber === null ? `<span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-amber-400 text-slate-950">#${draft.displayQuestionNumber}</span>` : ''}
+              <span class="text-xs text-slate-400">Q${draft.questionNumber ?? draft.displayQuestionNumber}</span>
               <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded border ${badgeColor}">${escapeHtml(draft.subject)}</span>
             </div>
             <button type="button" id="scan-reveal-btn-${idx}" aria-expanded="false"
               onclick="toggleScanReveal(${idx})"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-300 font-bold text-xs transition cursor-pointer">
               <span class="arrow-glyph font-mono-code text-sm">→</span>
-              <span class="arrow-label">Show Formula &amp; Answer</span>
+              <span class="arrow-label">Show solution</span>
             </button>
             <button type="button" onclick="veReportIncorrect(${idx})" class="text-xs text-rose-300 underline px-2 py-1">Report incorrect answer</button>
           </div>
 
           ${draft.localSolver ? '<p class="text-[11px] text-emerald-300">Smart Vault local calculation · Check givens and assumptions</p>' : ''}
-          <p class="text-xs text-white font-semibold leading-relaxed">${formatQuestionInline(draft.question)}</p>
+          <details class="text-xs text-slate-400"><summary class="cursor-pointer">Original question</summary><div class="mt-2 text-white leading-relaxed">${formatQuestionInline(draft.question)}</div></details>
           ${draft.previousQuickAnswer && !veAnswersAgree(draft.question,draft.previousQuickAnswer,draft.answer) ? `<p class="text-xs text-amber-300">Quick answer differed: ${escapeHtml(draft.previousQuickAnswer)}. Review the detailed answer before saving.</p>` : ''}
 
           <div id="scan-reveal-panel-${idx}" class="hidden space-y-3 pt-2 border-t border-[#1E3A5F]">
-            ${sectionsHtml.join('')}
+            ${compactSolution}
           </div>
 
           <button type="button" onclick="switchTab('vault'); veVaultView('GUIDES');"
