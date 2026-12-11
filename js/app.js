@@ -2368,7 +2368,7 @@ function calculatorSymbols(value = '') {
       cleanTheoryFormatting(root);
       const render = () => {
         if (!root.isConnected || typeof window.MathJax?.typesetPromise !== 'function') return;
-        mathRenderQueue = mathRenderQueue.catch(() => {}).then(() => window.MathJax.typesetPromise([root])).catch(err => console.warn('Math rendering:', err?.message || err));
+        mathRenderQueue = mathRenderQueue.catch(() => {}).then(() => root.isConnected ? window.MathJax.typesetPromise([root]) : undefined).catch(err => console.warn('Math rendering:', err?.message || err));
       };
       if (typeof window.MathJax?.typesetPromise === 'function') render();
       else {
@@ -3878,8 +3878,10 @@ function calculatorSymbols(value = '') {
       const tile=document.getElementById('ve-labs-formula-tile'),label=document.getElementById('ve-labs-formula-access'),role=document.getElementById('ve-vault-role'),base=document.getElementById('ve-foundation-formula-count');
       if(tile){tile.disabled=!allowed;tile.hidden=!allowed;tile.classList.toggle('hidden',!allowed);}
       if(label)label.textContent=allowed?(veLabsFormulaItems.size?veLabsFormulaItems.size+' early-access formulas':'Early access · loading / unavailable'):'Owner only';
-      if(role)role.textContent=veAccountRole==='owner'?'Owner access':veAccountRole==='beta'?'VoltLabs access':'Regular access';
+      if(role)role.textContent=veAccountRole==='owner'?'Owner access':veAccountRole==='beta'?'Beta access':'Regular access';
       if(base)base.textContent=vaultData.filter(x=>x.type==='FORMULA'&&!veLabsFormulaItems.has(x)).length+' formulas · all accounts';
+      const badge=document.getElementById('vault-count-badge');
+      if(badge)badge.textContent=vaultData.filter(x=>!veLabsFormulaItems.has(x)||allowed).length+' Library Items';
     }
     function veClearLabsFormulas(){
       veLabsFormulaGeneration++;
@@ -3907,7 +3909,7 @@ function calculatorSymbols(value = '') {
       }catch(e){if(generation===veLabsFormulaGeneration&&currentAuthUser?.id===uid){const el=document.getElementById('ve-labs-formula-access');if(el)el.textContent='Early-access formulas unavailable';}console.warn('VoltLabs formula loading failed',e);}
     }
     function veCanUseEngineering(){return !!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);}
-    function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'VoltLabs / Owner':'🔒 VoltLabs / Owner only';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
+    function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'Beta / Owner':'🔒 Beta access';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
     function veResetRole(){
       const hybrid=document.getElementById('ve-hybrid-stats');if(hybrid){hybrid.open=false;hybrid.querySelectorAll('[data-hybrid]').forEach(e=>e.textContent='0');}
       window.veResetBoardPilot?.();window.veResetMockMonitor?.();
@@ -4087,8 +4089,8 @@ function calculatorSymbols(value = '') {
         renderAnalyticsBreakdown(getActiveUser());
         const coachUser=getActiveUser();if(coachUser?.id)veSyncVaultHistory('coach').then(()=>{if(getActiveUser()?.id===coachUser.id&&!document.getElementById('tab-analytics').classList.contains('hidden'))veCoachRender(getActiveUser());}).catch(()=>{});
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      typesetMath(activeSection);
+      window.scrollTo({ top: 0, behavior: tabName==='vault'?'auto':'smooth' });
+      if(tabName!=='vault')typesetMath(activeSection);
     }
 
     function showToast(msg) {
@@ -4197,6 +4199,26 @@ function calculatorSymbols(value = '') {
     let activeVaultCat = 'ALL';
     let activeVaultType = 'ALL';
     let activeVaultScope = 'foundation';
+    const VE_VAULT_BATCH_SIZE=20;
+    let veVaultResults=[],veVaultRendered=0,veVaultSearchTimer=null;
+    function veVaultLibraryVisible(){
+      return !document.getElementById('tab-vault')?.classList.contains('hidden') &&
+        !document.getElementById('ve-vault-library')?.classList.contains('hidden') &&
+        !document.getElementById('main-app-shell')?.classList.contains('hidden');
+    }
+    function veClearVaultResults(){
+      clearTimeout(veVaultSearchTimer);veVaultSearchTimer=null;
+      veVaultResults=[];veVaultRendered=0;
+      const list=document.getElementById('vault-list');
+      if(list?.hasChildNodes()){
+        try{window.MathJax?.typesetClear?.([list]);}catch{}
+        list.replaceChildren();
+      }
+    }
+    function veScheduleVaultSearch(){
+      clearTimeout(veVaultSearchTimer);
+      veVaultSearchTimer=setTimeout(filterVault,150);
+    }
 
 
     const VE_UNIT_GROUPS=[["Energy / work","J",[["J",1],["kJ",1000],["MJ",1000000],["Wh",3600],["kWh",3600000],["cal (thermochemical)",4.184],["kcal (thermochemical)",4184],["Btu (IT)",1055.05585262],["Btu (thermochemical)",1054.35026444],["hp·h (mechanical)",2684519.537696173]],"1 kWh = 3600 kJ. Example: 2.5 kWh = 9000 kJ. Energy is not power."],["Power","W",[["W",1],["kW",1000],["MW",1000000],["hp (mechanical)",745.6998715822702],["hp (metric)",735.49875],["boiler hp (thermal)",9809.5],["Btu/h (IT)",0.2930710701722222],["TR (refrigeration)",3516.8528420666667]],"1 mechanical hp ≈ 746 W; 1 boiler hp ≈ 9.81 kW thermal; 1 TR ≈ 3.517 kW cooling, not electrical input."],["Pressure","Pa",[["Pa",1],["kPa",1000],["MPa",1000000],["bar",100000],["atm",101325],["psi",6894.757293168],["kgf/cm²",98066.5],["mmHg (conventional)",133.322387415]],"1 atm = 101.325 kPa. Keep gauge and absolute pressure distinct."],["Temperature","K",[["K",1,0],["°C",1,273.15],["°F",0.5555555555555556,255.3722222222222],["°R",0.5555555555555556,0]],"Absolute temperature: K = °C + 273.15; °F = 1.8°C + 32. Use K or °R in absolute-temperature ratios."],["Temperature difference","K difference",[["K difference",1],["°C difference",1],["°F difference",0.5555555555555556],["°R difference",0.5555555555555556]],"A 10°C temperature rise equals 18°F rise. Do not add 32 to a difference."],["Magnetic flux","Wb",[["Wb",1],["mWb",0.001],["µWb",0.000001],["Mx",1e-8]],"1 Wb = 100 million maxwells."],["Magnetic flux density","T",[["T",1],["mT",0.001],["µT",0.000001],["G (gauss)",0.0001]],"20,000 G = 2 T."],["Torque","N·m",[["N·m",1],["kN·m",1000],["lbf·ft",1.3558179483314],["lbf·in",0.1129848290276167],["kgf·m",9.80665]],"Torque is not energy, even though N·m and J have equivalent dimensions."],["Capacitance","F",[["F",1],["mF",0.001],["µF",0.000001],["nF",1e-9],["pF",1e-12]],"0.1 µF = 100 nF = 100,000 pF."],["Inductance","H",[["H",1],["mH",0.001],["µH",0.000001],["nH",1e-9]],"5 mH = 0.005 H."],["Illuminance","lx",[["lx",1],["klx",1000],["fc (foot-candle)",10.763910416709722]],"1 fc ≈ 10.764 lx. Do not confuse lumens, candela and lux."],["Angular speed","rad/s",[["rad/s",1],["rpm",0.10471975511965977],["rev/s",6.283185307179586]],"1800 rpm = 60π rad/s ≈ 188.496 rad/s."],["Length","m",[["m",1],["km",1000],["cm",0.01],["mm",0.001],["µm",0.000001],["in",0.0254],["ft",0.3048],["yd",0.9144],["mi",1609.344],["mil (0.001 in)",0.0000254]],"1 in = 25.4 mm; 1 ft = 0.3048 m."],["Area / conductor cross-section","m²",[["m²",1],["cm²",0.0001],["mm²",0.000001],["in²",0.00064516],["ft²",0.09290304],["circular mil (cmil)",5.067074790974978e-10],["kcmil",5.067074790974978e-7],["ha",10000]],"1 kcmil ≈ 0.5067075 mm². Use PEC conductor tables for actual ampacity, not area alone."],["Mass","kg",[["kg",1],["g",0.001],["mg",0.000001],["t (metric tonne)",1000],["lb (avoirdupois)",0.45359237],["oz (avoirdupois)",0.028349523125]],"1 lb = 0.45359237 kg; mass differs from weight (force)."],["Volume","m³",[["m³",1],["L",0.001],["mL",0.000001],["cm³",0.000001],["ft³",0.028316846592000004],["US gal",0.003785411784],["Imperial gal",0.00454609]],"1 L = 1000 mL. US and Imperial gallons differ."],["Force","N",[["N",1],["kN",1000],["lbf",4.4482216152605],["kgf",9.80665],["dyn",0.00001]],"1 kgf = 9.80665 N (standard gravity)."],["Voltage","V",[["V",1],["mV",0.001],["µV",0.000001],["kV",1000],["MV",1000000]],"1 kV = 1000 V. RMS and peak conversion requires waveform knowledge."],["Current","A",[["A",1],["mA",0.001],["µA",0.000001],["kA",1000]],"180 mA = 0.18 A."],["Resistance","Ω",[["Ω",1],["mΩ",0.001],["kΩ",1000],["MΩ",1000000]],"13.2 kΩ = 13,200 Ω."],["Frequency","Hz",[["Hz",1],["kHz",1000],["MHz",1000000],["GHz",1000000000]],"Philippine AC utility frequency is nominally 60 Hz; use the frequency given in each problem."],["Apparent power","VA",[["VA",1],["kVA",1000],["MVA",1000000]],"kVA is not kW; for real power multiply by power factor under the applicable conditions."],["Reactive power","var",[["var",1],["kvar",1000],["Mvar",1000000]],"1000 var = 1 kvar. Keep reactive and real power distinct."],["Time","s",[["s",1],["ms",0.001],["µs",0.000001],["min",60],["h",3600],["day (24 h)",86400]],"1 h = 3600 s. Use consistent time units in energy and heat-rate equations."],["Angle","rad",[["rad",1],["°",0.017453292519943295],["rev",6.283185307179586]],"180° = π rad; select calculator DEG or RAD to match the problem."]];
@@ -4443,11 +4465,12 @@ function calculatorSymbols(value = '') {
       document.getElementById('ve-vault-notation').classList.toggle('hidden',view!=='NOTATION');
       document.getElementById('ve-vault-engineering').classList.toggle('hidden',view!=='ENGINEERING');
       heading.textContent = labels[view] || '';
+      if(!isLibrary)veClearVaultResults();
       if (isMenu) {
-        filterVault();
+        veVaultAccessUI();
         if (returnFocus) {
           menu.querySelector('button')?.focus({preventScroll:true});
-          window.scrollTo({top:0,behavior:'smooth'});
+          window.scrollTo({top:0,behavior:'auto'});
         }
         return;
       }
@@ -4468,12 +4491,13 @@ function calculatorSymbols(value = '') {
       } else {
         document.getElementById('vault-search').value = '';
         document.getElementById('vault-topic').value = '';
-        setVaultCategory('ALL');
-        setVaultType(view==='LABS'?'FORMULA':view);
+        setVaultCategory('ALL',false);
+        setVaultType(view==='LABS'?'FORMULA':view,false);
+        filterVault();
       }
       heading.focus({preventScroll:true});
-      window.scrollTo({top:0,behavior:'smooth'});
-      typesetMath(document.getElementById('tab-vault'));
+      window.scrollTo({top:0,behavior:'auto'});
+      if(!isLibrary)typesetMath(document.getElementById('tab-vault'));
     }
     function veReadHistory(user, kind) {
       if(!user?.id)return [];
@@ -4543,7 +4567,7 @@ function calculatorSymbols(value = '') {
       if(misses.length>100){const p=document.createElement('p');p.className='text-xs text-slate-400';p.textContent='Showing latest 100 incorrect attempts; earlier history retained.';panel.append(p);}
     }
 
-    function setVaultCategory(cat) {
+    function setVaultCategory(cat,render=true) {
       activeVaultCat = cat;
       document.querySelectorAll('.vault-cat-btn').forEach((btn, idx) => {
         const order = ['ALL', 'EE', 'ESAS', 'MATH'];
@@ -4551,10 +4575,10 @@ function calculatorSymbols(value = '') {
           ? 'vault-cat-btn active px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950 shrink-0'
           : 'vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0';
       });
-      filterVault();
+      if(render)filterVault();
     }
 
-    function setVaultType(type) {
+    function setVaultType(type,render=true) {
       activeVaultType = type;
       document.querySelectorAll('.vault-type-btn').forEach((btn, idx) => {
         const order = ['ALL', 'FORMULA', 'THEORY'];
@@ -4562,7 +4586,7 @@ function calculatorSymbols(value = '') {
           ? 'vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-sky-400 text-slate-950 shrink-0'
           : 'vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0';
       });
-      filterVault();
+      if(render)filterVault();
     }
 
     function veVaultTopic(item) {
@@ -4609,9 +4633,10 @@ function calculatorSymbols(value = '') {
     }
     function filterVault() {
       veVaultAccessUI();
-      const q = document.getElementById('vault-search').value.toLowerCase();
+      veClearVaultResults();
+      if(!veVaultLibraryVisible())return;
+      const q = document.getElementById('vault-search').value.trim().toLowerCase();
       const list = document.getElementById('vault-list');
-      list.innerHTML = '';
 
       const base = vaultData.filter(item => {
         const itemType = item.type || (isApplicableField(item.formula) ? 'FORMULA' : 'THEORY');
@@ -4627,19 +4652,30 @@ function calculatorSymbols(value = '') {
         topicSelect.replaceChildren(new Option('All Topics',''),...topics.map(t=>new Option(t,t)));
         topicSelect.value=selected;
       }
-      const filtered=base.filter(item=>!selected||veVaultTopic(item)===selected)
-        .map(item=>({item,score:veVaultSearchScore(item,q)})).filter(x=>x.score>0)
-        .sort((a,b)=>b.score-a.score).map(x=>x.item);
+      const scoped=base.filter(item=>!selected||veVaultTopic(item)===selected);
+      veVaultResults=q?scoped.map(item=>({item,score:veVaultSearchScore(item,q)})).filter(x=>x.score>0)
+        .sort((a,b)=>b.score-a.score).map(x=>x.item):scoped;
+      const countBadge=document.getElementById('vault-count-badge');
+      if(countBadge)countBadge.textContent=veVaultResults.length+' matching items';
 
-      const countBadge = document.getElementById('vault-count-badge');
-      if (countBadge) countBadge.textContent = `${vaultData.length} Library Items`;
-
-      if (filtered.length === 0) {
-        list.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No matching formulas or theoretical concepts found.</div>`;
+      if(!veVaultResults.length){
+        list.innerHTML='<div class="text-center py-8 text-xs text-slate-400">No matching formulas or theoretical concepts found.</div>';
         return;
       }
-
-      filtered.forEach((item, idx) => {
+      veAppendVaultBatch();
+    }
+    function veAppendVaultBatch(){
+      if(!veVaultLibraryVisible()||(activeVaultScope==='labs'&&!veCanUsePrivateFormulas()))return;
+      const list=document.getElementById('vault-list');
+      const start=veVaultRendered;
+      const end=Math.min(start+VE_VAULT_BATCH_SIZE,veVaultResults.length);
+      if(start>=end)return;
+      document.getElementById('ve-vault-more')?.remove();
+      const batch=document.createElement('div');
+      batch.className='space-y-3';
+      const user=getActiveUser();
+      veVaultResults.slice(start,end).forEach((item,offset)=>{
+        const idx=start+offset;
         const itemType = item.type || (isApplicableField(item.formula) ? 'FORMULA' : 'THEORY');
         const isMy = item.cat === 'MY';
         const displaySubj = isMy ? (item.subjectTag || 'MY') : item.cat;
@@ -4664,7 +4700,7 @@ function calculatorSymbols(value = '') {
           </div>
           <h4 class="text-xs font-bold text-white">${escapeHtml(item.title)}</h4>
           ${item.sourceStatus ? `<p class="text-[10px] ${item.sourceStatus === 'pending-official-verification' ? 'text-amber-300' : 'text-emerald-300'}">${item.sourceStatus === 'pending-official-verification' ? 'Study note — official verification pending' : 'Statute / PRC source checked'}</p>` : ''}
-          ${itemType === 'FORMULA' ? veFormulaApplicationsHtml(item,getActiveUser()) : ''}
+          ${itemType === 'FORMULA' ? veFormulaApplicationsHtml(item,user) : ''}
           ${item.formulaVerification ? `<div class="text-[10px] text-slate-300 rounded-lg border border-[#1E3A5F] p-2"><strong>${escapeHtml(({ "equation-crosschecked":"Core equations cross-checked", "partial-source-check":"Partial source check", "pec-secondary-crosscheck":"PEC reproduction cross-check — official copy pending", "external-check-pending":"Independent source check pending" })[item.formulaVerification] || item.formulaVerification)}</strong><p>${escapeHtml(item.formulaEvidenceScope || '')}</p>${item.formulaEvidence ? `<p class="break-all">${escapeHtml(item.formulaEvidence)}</p>` : ''}<p>Audit: ${escapeHtml(item.formulaVerificationDate || '')}</p></div>` : ''}
           ${item.technicalReview ? `<p class="text-[10px] text-slate-400">${escapeHtml(item.technicalReview)}</p>` : ''}
           ${item.sourceStatus && itemType === 'FORMULA' && item.answer ? `<p class="text-[11px] text-slate-200">${escapeHtml(item.answer)}</p><p class="text-[11px] text-amber-300">${escapeHtml(item.trap || '')}</p>` : ''}
@@ -4682,10 +4718,23 @@ function calculatorSymbols(value = '') {
 
           ${itemType === 'THEORY' && item.answer ? `<p class="text-xs text-amber-300 font-semibold">${escapeHtml(item.answer)}</p><div class="text-[11px] text-slate-300"><span class="text-amber-400 font-bold">Exam trap / condition:</span> ${escapeHtml(item.trap)}</div>` : `<p class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.note)}</p>`}
         `;
-        list.appendChild(card);
+        batch.appendChild(card);
       });
-
-      typesetMath(list);
+      list.appendChild(batch);
+      veVaultRendered=end;
+      const controls=document.createElement('div');
+      controls.id='ve-vault-more';controls.className='text-center py-3 space-y-2';
+      const count=document.createElement('p');count.className='text-xs text-slate-400';
+      count.textContent='Showing '+end+' of '+veVaultResults.length;
+      controls.appendChild(count);
+      if(end<veVaultResults.length){
+        const button=document.createElement('button');
+        button.type='button';button.className='min-h-[44px] px-4 py-2 rounded-xl border border-[#1E3A5F] bg-[#112240] text-amber-300 text-xs font-bold';
+        button.textContent='Load more';button.addEventListener('click',veAppendVaultBatch);
+        controls.appendChild(button);
+      }
+      list.appendChild(controls);
+      typesetMath(batch);
     }
 
     let veRestoreAbandoned = false;
