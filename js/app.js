@@ -84,8 +84,8 @@
     function veQuizMode(v){return ['THEORY','SOLVING','MIXED'].includes(v)?v:'MIXED';}
     function veDeckMode(items){return veQuizMode(items?.[0]?.exerciseQuizMode);}
     function veQuizModeLabel(mode){return ({THEORY:'Theory',SOLVING:'Solving',MIXED:'Mixed'})[veQuizMode(mode)];}
-    function veQuizQuota(mode,total=50){mode=veQuizMode(mode);const solving=mode==='THEORY'?0:mode==='SOLVING'?total:Math.floor(total*.8);return {solving,theory:total-solving};}
-    function veSyncQuizModes(){document.querySelectorAll('[data-quiz-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quizMode===selectedQuizMode)));const n=document.getElementById('ve-regular-mode-note');if(n)n.textContent=({THEORY:'50 theoretical questions',SOLVING:'50 calculation problems',MIXED:'40 solving + 10 theory'})[selectedQuizMode]+' · Solutions after answering';}
+    function veQuizQuota(mode,total=50){mode=veQuizMode(mode);const solving=mode==='THEORY'?0:mode==='SOLVING'?total:total-Math.round(total*.3);return {solving,theory:total-solving};}
+    function veSyncQuizModes(){document.querySelectorAll('[data-quiz-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quizMode===selectedQuizMode)));const n=document.getElementById('ve-regular-mode-note');if(n)n.textContent=({THEORY:'50 theoretical questions',SOLVING:'50 calculation problems',MIXED:'35 solving + 15 theory'})[selectedQuizMode]+' · Solutions after answering';}
     function vePickQuizMode(mode){selectedQuizMode=veQuizMode(mode);veSyncQuizModes();syncGatePickerUI(selectedGateSubject);}
     function veConfirmQuizChange(user){const count=user?.dailyItems?.length||0;return !count||((user.dailyReviewedIds||[]).length>=count)||confirm('Replace unfinished practice set? Your answer history is retained.');}
     let exerciseDeckOpened = false;
@@ -1630,7 +1630,7 @@ function calculatorSymbols(value = '') {
         user.dailyQuizMix = { solving: balanced.solvingCount, theory: balanced.theoryCount, short: balanced.short };
         user.dailyDate = getLocalDateKey();
         user.dailySubject = subj;
-        user.dailyItems = picked.map(i => ({...i, exerciseQuizMode: mode, masteryVersion: 1, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
+        user.dailyItems = picked.map(i => ({...i, exerciseQuizMode: mode, exerciseQuizQuota: veQuizQuota(mode), masteryVersion: 1, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
         user.dailyQuestionIds = user.dailyItems.map(i => i.id);
         user.dailyReviewedIds = [];
         await persistUserProfile(user);
@@ -1890,7 +1890,8 @@ function calculatorSymbols(value = '') {
       }
 
       const mix = {solving:dailyItems.filter(i=>classifyExerciseItem(i)==='SOLVING').length,theory:dailyItems.filter(i=>classifyExerciseItem(i)==='THEORY').length};
-      const quota=veQuizQuota(veDeckMode(dailyItems));
+      const deckMode=veDeckMode(dailyItems);
+      const quota=dailyItems[0]?.exerciseQuizQuota || (deckMode==='MIXED'?{solving:40,theory:10}:veQuizQuota(deckMode));
       if (dailyItems.some(i=>i.masteryVersion===1) && (mix.solving !== quota.solving || mix.theory !== quota.theory)) {
         list.insertAdjacentHTML('afterbegin', `<div class="rounded-xl border border-amber-400/35 bg-amber-400/10 px-3 py-2 text-[11px] text-amber-200">Current bank mix: ${mix.solving} solving + ${mix.theory} theoretical. Target: ${quota.solving} solving + ${quota.theory} theory. More eligible questions are needed; no duplicates.</div>`);
       }
