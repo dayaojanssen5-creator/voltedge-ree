@@ -612,3 +612,20 @@
 @media(min-width:1024px){#vault-list .ve-handbook-section-body,#vault-list .ve-handbook-section-body p,#vault-list .ve-handbook-section-body .ve-vault-study-copy,#vault-list .ve-handbook-section-body .ve-solution-line{font-size:14px!important}#vault-list .ve-computation-value,#vault-list .ve-computation-value .ve-solution-line{font-size:16px!important}#vault-list .ve-handbook-section>summary{font-size:14px!important}#vault-list .ve-handbook-input{font-size:15px!important}}
 #vault-list .ve-handbook-section-body .ve-handbook-note,#vault-list .ve-handbook-section-body .ve-handbook-note a{font-size:11px!important;line-height:1.45!important;color:#94a3b8}
 #vault-list .ve-handbook-models p{font-size:12px!important;line-height:1.45!important;margin:2px 0}
+
+/* Readable handbook instructions, scoped to Vault only. */
+#vault-list .ve-handbook-section>summary{font-size:16px!important}
+#vault-list .ve-handbook-section-body,#vault-list .ve-handbook-section-body p,#vault-list .ve-handbook-section-body .ve-vault-study-copy,#vault-list .ve-handbook-section-body .ve-solution-line,#vault-list .ve-handbook-models p{font-size:14px!important;line-height:1.55!important}
+#vault-list .ve-computation-label,#vault-list .ve-solve-meta{font-size:13px!important;color:#cbd5e1}
+#vault-list .ve-handbook-input{font-size:16px!important}
+#vault-list .ve-handbook-section-body .ve-handbook-note,#vault-list .ve-handbook-section-body .ve-handbook-note a{font-size:12px!important;color:#b8c6da}
+#vault-list .ve-handbook-section-body .ve-guess-hint{color:#fcd34d;background:#ffb7030d;border-left:3px solid #ffb703;padding:7px 10px;margin:8px 0}
+#vault-list .ve-study-diagram{display:block;width:100%;max-width:440px;height:auto;margin:12px auto 4px;background:#0a192f;border:1px solid #294564;border-radius:8px;color:#e2e8f0;stroke:currentColor;stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#vault-list .ve-study-diagram text{stroke:none;fill:currentColor;font-size:13px;font-family:inherit}
+@media(min-width:1024px){
+#vault-list .ve-handbook-section>summary{font-size:18px!important}
+#vault-list .ve-handbook-section-body,#vault-list .ve-handbook-section-body p,#vault-list .ve-handbook-section-body .ve-vault-study-copy,#vault-list .ve-handbook-section-body .ve-solution-line,#vault-list .ve-handbook-models p{font-size:16px!important}
+#vault-list .ve-computation-label,#vault-list .ve-solve-meta{font-size:15px!important}
+#vault-list .ve-handbook-input{font-size:18px!important}
+#vault-list .ve-handbook-section-body .ve-handbook-note,#vault-list .ve-handbook-section-body .ve-handbook-note a{font-size:13px!important}
+}
