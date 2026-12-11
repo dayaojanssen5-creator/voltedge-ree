@@ -2640,20 +2640,23 @@ function calculatorSymbols(value = '') {
     }
     async function veOpenSolution(id) {
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) { showToast('Answers are still arriving. Open this solution after the active request finishes.'); return; }
-      if (Date.now() < scanCooldownUntil) { showToast(`AI cooldown: ${Math.ceil((scanCooldownUntil-Date.now())/1000)}s remaining.`); return; }
       const entry = veResults.find(x => x.draftId === id);
       const context = veQuickContext.get(id);
       if (!entry || !entry.quickOnly || !context || context.owner !== currentAuthUser?.id) return;
+      const reusable=(entry.localSolver===true||entry.calculationChecked===true)&&!!entry.steps&&!entry.reviewRequired;
+      if(!reusable && Date.now()<scanCooldownUntil){showToast(`AI cooldown: ${Math.ceil((scanCooldownUntil-Date.now())/1000)}s remaining.`);return;}
       veDetailBusy = true;
       const button = document.getElementById('ve-detail-'+id);
-      if (button) {button.disabled=true;button.textContent='Solving…';}
+      let noticeTimer;
+      if (button) {button.disabled=true;button.textContent=reusable?'Opening…':'Solving…';}
       try {
-        if(entry.localSolver === true && entry.steps && !entry.reviewRequired) {
+        if(reusable) {
           veHybridStat('detailAvoided');
           const updated={...entry,quickOnly:false,veOpen:true};
           await renderAutoResultCards(veResults.map(x=>x.draftId===id?updated:x),{save:false,preserveReveal:true});return;
         }
-        const payload = {operation:'batch', batchQuestions:[{id:'detail1', question:context.question, needsImage:!!context.image}], verifyAccuracy:true};
+        noticeTimer=setTimeout(()=>{if(button?.isConnected)button.textContent='Checking…';},8000);
+        const payload = {operation:'batch', batchQuestions:[{id:'detail1', question:context.question, needsImage:!!context.image}], verifyAccuracy:true, fastDetail:true};
         if (context.image) {payload.imageBase64=context.image.base64;payload.mimeType=context.image.mimeType;}
         const data = await callSolveApi(payload);
         if (context.owner !== currentAuthUser?.id) return;
@@ -2665,7 +2668,7 @@ function calculatorSymbols(value = '') {
       } catch(error) {
         if (scanShouldPause(error)) scanCooldownUntil=Date.now()+veCooldown(error);
         showToast(error.message || 'Solution unavailable. Retry later.');
-      } finally {veDetailBusy=false; if(button && button.isConnected){button.disabled=false;button.textContent='Solution';}}
+      } finally {clearTimeout(noticeTimer);veDetailBusy=false; if(button && button.isConnected){button.disabled=false;button.textContent='Solution';}}
     }
     async function veSaveDetail(id) {
       if (veDetailBusy || scanBatchInProgress || textSolveInProgress) {showToast('Finish the current request first.'); return;}
@@ -3323,8 +3326,10 @@ function calculatorSymbols(value = '') {
         if (draft.quickOnly) {
           const card=document.createElement('div');
           card.className='bg-[#112240] border border-[#1E3A5F] rounded-xl px-3 py-2 space-y-1';
-          card.innerHTML=`<div class="flex items-center gap-2 flex-wrap"><span class="text-xs text-slate-400">${draft.questionNumber===null ? "Unnumbered item "+draft.displayQuestionNumber : "Q"+draft.questionNumber}</span><span class="flex-1 min-w-0 break-words text-sm font-bold ${draft.reviewRequired ? "text-amber-300" : draft.calculationChecked ? "text-emerald-400" : "text-slate-200"}">${escapeHtml(draft.answer)}</span><button type="button" id="ve-detail-${escapeHtml(draft.id)}" class="border border-slate-600 rounded-full px-3 py-1 text-xs text-slate-200 font-semibold disabled:opacity-50">Solution</button></div><details class="text-[11px] text-slate-400"><summary class="cursor-pointer">Question · ${draft.localSolver ? (draft.cacheHit?'Repeated local calculation · rechecked':'Local calculation · check givens') : 'AI answer, not independently verified'}</summary><p class="mt-1 text-slate-200">${formatQuestionInline(draft.question)}</p></details>`;
+          const longReview=draft.reviewRequired&&draft.answer.length>150;
+          card.innerHTML=`<div class="flex items-center gap-2 flex-wrap"><span class="text-xs text-slate-400">${draft.questionNumber===null ? "Unnumbered item "+draft.displayQuestionNumber : "Q"+draft.questionNumber}</span><span class="flex-1 min-w-0 break-words text-sm font-bold ${draft.reviewRequired ? "text-amber-300" : draft.calculationChecked ? "text-emerald-400" : "text-slate-200"}">${escapeHtml(longReview?'Review required':draft.answer)}</span><button type="button" id="ve-detail-${escapeHtml(draft.id)}" class="border border-slate-600 rounded-full px-3 py-1 text-xs text-slate-200 font-semibold disabled:opacity-50">Solution</button></div><details class="text-[11px] text-slate-400"><summary class="cursor-pointer">Question · ${draft.localSolver ? (draft.cacheHit?'Repeated local calculation · rechecked':'Local calculation · check givens') : 'AI answer, not independently verified'}</summary><p class="mt-1 text-slate-200">${formatQuestionInline(draft.question)}</p></details>`;
           card.querySelector('button').onclick=()=>veOpenSolution(draft.id);
+          if(longReview){const detail=document.createElement('details');detail.className='text-xs text-amber-300';const title=document.createElement('summary');title.className='cursor-pointer';title.textContent='Why review is needed';const reason=document.createElement('p');reason.className='mt-1 break-words';reason.textContent=draft.answer;detail.append(title,reason);card.appendChild(detail);}
           if(veQuickContext.get(draft.id)?.originalImage){
             const re=document.createElement('button');re.type='button';re.className='text-xs text-amber-300 underline';re.textContent=draft.reviewRequired?'Review original choices':'Re-read choices';re.onclick=()=>veRecheckChoice(draft.id);card.appendChild(re);
           }
