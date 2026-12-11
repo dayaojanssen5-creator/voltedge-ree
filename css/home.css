@@ -68,3 +68,34 @@
                 #tab-home .ve-home-grid > .ve-home-tile:last-child > h3 {text-align:center;}
               }
             
+/* Laptop Home only: equal-height rows, compact readiness, no mobile changes. */
+@media (min-width:1024px) {
+  #tab-home:not(.hidden) {
+    grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+    grid-template-areas:"count ready" "stats goal" "review review";
+    grid-auto-rows:auto;
+    gap:16px;
+    align-items:stretch;
+  }
+  #tab-home .ve-home-card {padding:16px;border-radius:14px;}
+  #tab-home .ve-countdown {display:flex;flex-direction:column;justify-content:flex-start;gap:4px;}
+  #tab-home .ve-home-clock {gap:8px;margin-top:auto;padding-top:12px;}
+  #tab-home .ve-home-clock>div {padding:12px 3px;}
+  #tab-home .ve-ready {display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;row-gap:5px;align-content:start;align-items:center;}
+  #tab-home .ve-ready>.ve-home-top,#tab-home .ve-ready>p {grid-column:1/-1;}
+  #tab-home .ve-ready>.ve-readiness-ring {grid-column:1;grid-row:3/6;width:100px;height:100px;margin:8px 0;}
+  #tab-home .ve-ready>.ve-readiness-ring>div {width:86px;height:86px;}
+  #tab-home .ve-ready>.ve-home-score {grid-column:2;margin:3px 0;min-width:0;}
+  #tab-home .ve-ready>.ve-home-score>.ve-home-top {gap:5px;font-size:12px;}
+  #tab-home .ve-ready>.ve-home-score>.ve-home-top>span {min-width:0;overflow-wrap:anywhere;}
+  #tab-home .ve-dashboard-stats {gap:12px;align-items:stretch;}
+  #tab-home .ve-dashboard-stat {display:flex;flex-direction:column;justify-content:center;}
+  #tab-home .ve-dashboard-stat strong {font-size:28px;}
+  #tab-home .ve-goal {display:flex;flex-direction:column;justify-content:center;}
+  #tab-home .ve-goal .ve-home-action {align-self:flex-start;}
+  #tab-home .ve-review {display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,32%);column-gap:24px;align-items:center;}
+  #tab-home .ve-review>.ve-home-kicker,#tab-home .ve-review>h3,#tab-home .ve-review>p,#tab-home .ve-review>.ve-home-track,#tab-home .ve-review>.ve-home-top {grid-column:1;}
+  #tab-home .ve-review>.ve-resume {grid-column:2;grid-row:1/6;margin-top:0;min-height:44px;}
+  #tab-home>[data-ve-mock-monitor]:not([hidden]) {grid-column:1/-1;grid-row:auto;}
+  #tab-home>[data-ve-mock-monitor][hidden] {display:none!important;}
+}
