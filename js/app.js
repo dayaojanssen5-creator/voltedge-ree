@@ -935,7 +935,7 @@ function calculatorSymbols(value = '') {
       const u=getActiveUser();if(!u)return;const t=veCoachTopics(u)[0];const topic=veCoachTopicName(t);
       const candidates=[topic,...topic.split(/\s*&\s*|\s*\/\s*/)].filter(Boolean);
       const modes=t?.theory?['THEORY','FORMULA']:['FORMULA','THEORY'];let match=null;
-      for(const mode of modes){for(const query of candidates){const matches=vaultData.filter(x=>x.cat===t?.subject&&(x.type||(isApplicableField(x.formula)?'FORMULA':'THEORY'))===mode&&veVaultSearchScore(x,query)>0);const item=matches.find(x=>!veLabsFormulaItems.has(x))||matches.find(x=>veCanUseEngineering());if(item){match={mode:veLabsFormulaItems.has(item)?'LABS':mode,query};break;}}if(match)break;}
+      for(const mode of modes){for(const query of candidates){const matches=vaultData.filter(x=>x.cat===t?.subject&&(x.type||(isApplicableField(x.formula)?'FORMULA':'THEORY'))===mode&&veVaultSearchScore(x,query)>0);const item=matches.find(x=>!veLabsFormulaItems.has(x))||matches.find(x=>veCanUsePrivateFormulas());if(item){match={mode:veLabsFormulaItems.has(item)?'LABS':mode,query};break;}}if(match)break;}
       switchTab('vault');veVaultView(match?.mode||modes[0]);setVaultCategory(t?.subject||'ALL');
       document.getElementById('vault-topic').value='';document.getElementById('vault-search').value=match?.query||'';filterVault();
       if(t&&!match)showToast('No exact topic guide found. Showing the subject library instead.');
@@ -3825,11 +3825,12 @@ function calculatorSymbols(value = '') {
     let veAccountRole='regular';
     let veLabsFormulaGeneration=0;
     const veLabsFormulaItems=new Set();
+    function veCanUsePrivateFormulas(){return !!currentAuthUser?.id&&veAccountRole==='owner';}
     function veVaultAccessUI(){
-      const allowed=!!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);
+      const allowed=veCanUsePrivateFormulas();
       const tile=document.getElementById('ve-labs-formula-tile'),label=document.getElementById('ve-labs-formula-access'),role=document.getElementById('ve-vault-role'),base=document.getElementById('ve-foundation-formula-count');
-      if(tile)tile.disabled=!allowed;
-      if(label)label.textContent=allowed?(veLabsFormulaItems.size?veLabsFormulaItems.size+' early-access formulas':'Early access · loading / unavailable'):'🔒 VoltLabs / Owner only';
+      if(tile){tile.disabled=!allowed;tile.hidden=!allowed;tile.classList.toggle('hidden',!allowed);}
+      if(label)label.textContent=allowed?(veLabsFormulaItems.size?veLabsFormulaItems.size+' early-access formulas':'Early access · loading / unavailable'):'Owner only';
       if(role)role.textContent=veAccountRole==='owner'?'Owner access':veAccountRole==='beta'?'VoltLabs access':'Regular access';
       if(base)base.textContent=vaultData.filter(x=>x.type==='FORMULA'&&!veLabsFormulaItems.has(x)).length+' formulas · all accounts';
     }
@@ -3842,13 +3843,13 @@ function calculatorSymbols(value = '') {
       if(document.getElementById('vault-list'))filterVault();
     }
     async function veLoadLabsFormulas(){
-      if(!currentAuthUser?.id||!['owner','beta'].includes(veAccountRole)||!supabaseClient)return;
       veVaultAccessUI();
+      if(!veCanUsePrivateFormulas()||!supabaseClient)return;
       const uid=currentAuthUser.id, generation=veLabsFormulaGeneration;
       try{
         const {data,error}=await supabaseClient.from('ve_labs_formulas').select('entry').order('title');
         if(error)throw error;
-        if(generation!==veLabsFormulaGeneration||currentAuthUser?.id!==uid||!['owner','beta'].includes(veAccountRole))return;
+        if(generation!==veLabsFormulaGeneration||currentAuthUser?.id!==uid||!veCanUsePrivateFormulas())return;
         for(const row of data||[]){
           const item=row.entry;
           if(!item||item.type!=='FORMULA'||!item.title||vaultData.some(x=>x.title===item.title))continue;
@@ -4371,7 +4372,7 @@ function calculatorSymbols(value = '') {
 
     function veVaultView(view, returnFocus = false) {
       const labels = {LABS:'VoltLabs Formulas',FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & SI Prefixes', ENGINEERING:'Engineering Calculator'};
-      if(view==='LABS'&&!veCanUseEngineering()){showToast('VoltLabs formulas are available to beta and owner accounts.');return;}
+      if(view==='LABS'&&!veCanUsePrivateFormulas()){showToast('This formula collection is private.');return;}
       if(view==='ENGINEERING'&&!veCanUseEngineering()){showToast('Engineering Calculator is available to beta and owner accounts.');return;}
       if (!Object.prototype.hasOwnProperty.call(labels, view)) view = 'MENU';
       const menu = document.getElementById('ve-vault-menu');
@@ -4565,7 +4566,7 @@ function calculatorSymbols(value = '') {
       const base = vaultData.filter(item => {
         const itemType = item.type || (isApplicableField(item.formula) ? 'FORMULA' : 'THEORY');
         const inLabs=veLabsFormulaItems.has(item);
-        if(activeVaultScope==='labs'?!veCanUseEngineering()||!inLabs:inLabs)return false;
+        if(activeVaultScope==='labs'?!veCanUsePrivateFormulas()||!inLabs:inLabs)return false;
         return (activeVaultCat === 'ALL' || item.cat === activeVaultCat) && (activeVaultType === 'ALL' || itemType === activeVaultType);
       });
       const topicSelect=document.getElementById('vault-topic');
