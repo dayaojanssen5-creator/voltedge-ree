@@ -1396,32 +1396,89 @@ function calculatorSymbols(value = '') {
       return 'SOLVING';
     }
 
-    function buildBalancedRandomQuiz(pool, total = 50, user = null) {
-      const unique = Array.from(new Map((pool || []).filter(Boolean).map(item => [item.id, item])).values());
-      const history = Object.entries(veEvaluatedAnswers(user));
-      function adaptivePick(items, count) {
-        const ranked = items.map(item => {
-          const topic = item.topic || `[${item.subject === 'EE' ? 'EE Prof' : item.subject} • General Review]`;
-          const related = history.filter(([id,a]) => a.subject === item.subject && a.topic === topic);
-          const missed = related.filter(([id,a]) => !a.pickedCorrect).length;
-          const weight = 1 + 3 * missed / (related.length + 2) + (history.some(([id,a]) => (id === item.id || id.startsWith(item.id + "__")) && !a.pickedCorrect) ? 2 : 0);
-          return {item, rank: -Math.log(Math.max(Math.random(), 1e-12))/weight};
-        });
-        return ranked.sort((a,b)=>a.rank-b.rank).slice(0,count).map(x=>x.item);
+    function veMasteryDifficulty(item) {
+      const raw=item?.masteryDifficulty ?? item?.difficulty ?? item?.level;
+      if (raw===2 || /^(hard|advanced|difficult)$/i.test(String(raw))) return 2;
+      if (raw===1 || /^(medium|moderate|intermediate)$/i.test(String(raw))) return 1;
+      return 0;
+    }
+
+    function veMasteryTopic(item) {
+      const subject=String(item?.subject||'').toUpperCase();
+      const topic=String(item?.topic||'General Review').replace(/^\[|\]$/g,'').replace(/^(?:EE Prof|EE|ESAS|MATH|Mathematics)\s*[•:]\s*/i,'').trim().toLowerCase();
+      return subject+'|'+(topic||'general review');
+    }
+
+    function veMasteryIdentity(item,id) {
+      const prompt=String(item?.question||item?.prompt||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+      return prompt?'q:'+prompt:'id:'+String(item?.originalItemId||id||item?.id||'').split('__')[0];
+    }
+
+    function veMasteryStates(user) {
+      const states=new Map();
+      const records=Object.entries(user?.dailyAnswers||{}).filter(([id,a])=>a&&typeof a.pickedCorrect==='boolean');
+      for(const [id,a] of records){
+        const key=veMasteryTopic(a);
+        if(!states.has(key)) states.set(key,{level:0,correct:new Set(),wrong:0,attempts:0,missed:0});
+        const s=states.get(key);s.attempts++;if(!a.pickedCorrect)s.missed++;
       }
-      const solving = unique.filter(item => classifyExerciseItem(item) === 'SOLVING');
-      const theory = unique.filter(item => classifyExerciseItem(item) === 'THEORY');
-      if (unique.length < total) {
-        const items = pickRandomItems(unique, total);
-        return { items, solvingCount: items.filter(i => classifyExerciseItem(i) === 'SOLVING').length,
-          theoryCount: items.filter(i => classifyExerciseItem(i) === 'THEORY').length, short: total - items.length };
+      // Old records have no trustworthy answer order; use them for topic weighting,
+      // never reconstruct a consecutive streak from unordered JSONB keys.
+      const ordered=records.filter(([id,a])=>a.masteryVersion===1&&[0,1,2].includes(a.masteryDifficulty)&&Number.isFinite(Date.parse(a.answeredAt))).sort((a,b)=>Date.parse(a[1].answeredAt)-Date.parse(b[1].answeredAt)||a[0].localeCompare(b[0]));
+      for(const [id,a] of ordered){
+        const s=states.get(veMasteryTopic(a)),level=a.masteryDifficulty;
+        // A saved deck can contain lower-level review questions or questions selected
+        // before a promotion. Only current-level attempts affect progression.
+        if(level!==s.level)continue;
+        if(a.pickedCorrect){
+          s.wrong=0;
+          s.correct.add(veMasteryIdentity(a,id));
+          if(s.correct.size>=3&&s.level<2){s.level++;s.correct.clear();}
+        }else{
+          s.correct.clear();s.wrong++;
+          if(s.wrong>=2){s.level=Math.max(0,s.level-1);s.wrong=0;}
+        }
       }
-      const selected = [...adaptivePick(solving, 35), ...adaptivePick(theory, 15)];
-      const ids = new Set(selected.map(item => item.id));
-      const fill = pickRandomItems(unique.filter(item => !ids.has(item.id)), total - selected.length);
-      const items = pickRandomItems([...selected, ...fill], total);
-      return { items, solvingCount: items.filter(i => classifyExerciseItem(i) === 'SOLVING').length,
-        theoryCount: items.filter(i => classifyExerciseItem(i) === 'THEORY').length, short: 0 };
+      return states;
+    }
+
+    function buildBalancedRandomQuiz(pool,total=50,user=null) {
+      const unique=[],ids=new Set(),prompts=new Set();
+      for(const item of pool||[]){
+        if(!item?.id||!item?.question||!String(item.answer??'').trim())continue;
+        const id=String(item.originalItemId||item.id).split('__')[0],prompt=veMasteryIdentity(item,id);
+        if(ids.has(id)||prompts.has(prompt))continue;
+        ids.add(id);prompts.add(prompt);unique.push(item);
+      }
+      const mastery=veMasteryStates(user);
+      const targetSolving=Math.floor(total*.8),targetTheory=total-targetSolving;
+      function select(kind,count){
+        const groups=new Map();
+        for(const item of unique){
+          if(classifyExerciseItem(item)!==kind)continue;
+          const topic=veMasteryTopic(item),state=mastery.get(topic)||{level:0,attempts:0,missed:0};
+          const difficulty=veMasteryDifficulty(item);
+          if(difficulty>state.level)continue;
+          if(!groups.has(topic))groups.set(topic,{state,items:[],used:0});
+          groups.get(topic).items.push({item,difficulty,tie:Math.random()});
+        }
+        const available=[...groups.values()];
+        for(const group of available)group.items.sort((a,b)=>b.difficulty-a.difficulty||a.tie-b.tie);
+        const picked=[];
+        while(picked.length<count){
+          const candidates=available.filter(g=>g.items.length);
+          if(!candidates.length)break;
+          // One question per topic per round where possible; weak topics win ties.
+          const min=Math.min(...candidates.map(g=>g.used));
+          const round=candidates.filter(g=>g.used===min);
+          const ranked=round.map(g=>({g,rank:-Math.log(Math.max(Math.random(),1e-12))/(1+3*g.state.missed/(g.state.attempts+2))})).sort((a,b)=>a.rank-b.rank);
+          const group=ranked[0].g;group.used++;picked.push(group.items.shift().item);
+        }
+        return picked;
+      }
+      const solving=select('SOLVING',targetSolving),theory=select('THEORY',targetTheory);
+      const items=pickRandomItems([...solving,...theory],total);
+      return {items,solvingCount:solving.length,theoryCount:theory.length,short:total-items.length};
     }
 
     function pickRandomItems(arr, count = 50) {
@@ -1553,7 +1610,7 @@ function calculatorSymbols(value = '') {
         user.dailyQuizMix = { solving: balanced.solvingCount, theory: balanced.theoryCount, short: balanced.short };
         user.dailyDate = getLocalDateKey();
         user.dailySubject = subj;
-        user.dailyItems = picked.map(i => ({...i, originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
+        user.dailyItems = picked.map(i => ({...i, masteryVersion: 1, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
         user.dailyQuestionIds = user.dailyItems.map(i => i.id);
         user.dailyReviewedIds = [];
         await persistUserProfile(user);
@@ -1666,6 +1723,9 @@ function calculatorSymbols(value = '') {
       activeUser.dailyAnswers[itemId] = {
         chosenText,
         pickedCorrect,
+        masteryVersion: 1,
+        masteryDifficulty: veMasteryDifficulty(item),
+        answeredAt: new Date().toISOString(),
         originalItemId: item?.originalItemId || item?.id || itemId,
         question: String(item?.question || '').slice(0,12000),
         correctAnswer: String(item?.answer || '').slice(0,2000),
@@ -1810,8 +1870,8 @@ function calculatorSymbols(value = '') {
       }
 
       const mix = user.dailyQuizMix;
-      if (dailyItems.length === 50 && mix && (mix.solving !== 35 || mix.theory !== 15)) {
-        list.insertAdjacentHTML('afterbegin', `<div class="rounded-xl border border-amber-400/35 bg-amber-400/10 px-3 py-2 text-[11px] text-amber-200">Current bank mix: ${mix.solving} solving + ${mix.theory} theoretical. The quiz uses the available unique questions; add more tagged questions of the missing type to reach the requested 35 + 15 split.</div>`);
+      if (dailyItems.some(i=>i.masteryVersion===1) && mix && (mix.solving !== 40 || mix.theory !== 10)) {
+        list.insertAdjacentHTML('afterbegin', `<div class="rounded-xl border border-amber-400/35 bg-amber-400/10 px-3 py-2 text-[11px] text-amber-200">Current bank mix: ${mix.solving} solving + ${mix.theory} theoretical. Additional eligible questions are needed to reach the 40 solving + 10 theory split. No questions are duplicated.</div>`);
       }
 
       const reviewedSet = new Set(user.dailyReviewedIds || []);
