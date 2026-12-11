@@ -374,6 +374,7 @@
 
           <section id="tab-quiz" class="hidden space-y-3.5 animate-view">
 <p id="ve-quiz-eval-note" class="text-[11px] text-slate-400">Evaluation updates after all 50 answers. Set expires 24 hours after starting.</p>
+<details id="ve-board-pilot" hidden class="bg-[#112240] border border-amber-400/35 rounded-xl p-3 space-y-3"><summary class="cursor-pointer font-bold text-amber-300 text-sm">Board-style Practice · Beta &amp; Owner</summary><p class="text-xs text-slate-300">15 original sample questions across EE, Mathematics and ESAS. Not official PRC questions. Answers and solutions are revealed after submission. Separate practice score; no AI calls. Complete within 24 hours.</p><button type="button" id="ve-board-start" class="rounded-lg bg-amber-400 text-slate-950 font-bold p-2 text-xs">Start / Resume</button><div id="ve-board-body" class="space-y-3"></div></details>
             <aside aria-label="Practice question disclaimer" class="text-[11px] text-slate-400 leading-relaxed px-2 py-1"><strong class="text-slate-300">Independent practice questions.</strong> These questions are for educational review and are not presented as official PRC examination questions. Practice independently, understand the solution, and use AI only as a supplementary guide. VoltEdge REE is not affiliated with or endorsed by PRC or any review center. <button type="button" onclick="openLegalModal('terms')" class="text-sky-300 underline">Terms of Use</button></aside>
             <!-- SUB-VIEW B: RANDOM 50-ITEM EXERCISE QUIZ -->
             <div id="guide-exercise-panel" class="space-y-3">
@@ -2178,7 +2179,7 @@ function calculatorSymbols(value = '') {
 
       const mergedReviewedIds = Array.from(
         new Set([...(cloudProfile.dailyReviewedIds || []), ...(localProfile.dailyReviewedIds || [])])
-      ).filter(id => validIds.size === 0 || validIds.has(id));
+      ).filter(id => validIds.has(id));
 
       const mergedAnswers = { ...(cloudProfile.dailyAnswers || {}), ...(localProfile.dailyAnswers || {}) };for(const [id,a] of Object.entries(cloudProfile.dailyAnswers||{})){if(a?.evaluatedSet===true&&mergedAnswers[id])mergedAnswers[id].evaluatedSet=true;}
 
@@ -2520,7 +2521,7 @@ function calculatorSymbols(value = '') {
             ...(localState.dailyReviewedIds || [])
           ]);
           user.dailyReviewedIds = Array.from(mergedReviewed).filter(id => localValidIds.has(id));
-          user.dailyAnswers = { ...(user.dailyAnswers || {}), ...(localState.dailyAnswers || {}) };
+          const prior=user.dailyAnswers||{};user.dailyAnswers = { ...prior, ...(localState.dailyAnswers || {}) };for(const [id,a] of Object.entries(prior)){if(a?.evaluatedSet===true&&user.dailyAnswers[id])user.dailyAnswers[id].evaluatedSet=true;}
           if (localState.dailyChoicesCache && typeof localState.dailyChoicesCache === 'object') {
             Object.assign(exerciseSessionChoicesCache, localState.dailyChoicesCache);
           }
@@ -4738,6 +4739,7 @@ function calculatorSymbols(value = '') {
 
     let veAccountRole='regular';
     function veResetRole(){
+      window.veResetBoardPilot?.();
       window.veResetUserDirectory?.();
       veAccountRole='regular';
       document.getElementById('ve-beta-request-panel').hidden=true;
@@ -4755,6 +4757,7 @@ function calculatorSymbols(value = '') {
       veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner',beta:'Beta Tester',regular:'Regular'}[veAccountRole]);
       document.getElementById('ve-owner-center').hidden=veAccountRole!=='owner';
+      if(['owner','beta'].includes(veAccountRole))document.getElementById('ve-board-pilot').hidden=false;
       if(veAccountRole==='owner'){veShowOwnerStats();veLoadNotifications();veLoadBetaRequests();}else if(veAccountRole==='regular'){veLoadBetaStatus();}
       }catch{if(currentAuthUser?.id===uid)document.getElementById('ve-account-role').textContent='Account: role unavailable';}
     }
@@ -5481,5 +5484,7 @@ function calculatorSymbols(value = '') {
   </script>
 
 <script src="/js/owner-users.js"></script>
+<script src="/js/board-pilot.js"></script>
+<script>setInterval(()=>{const u=getActiveUser();if(u&&veExpireDeck(u)){persistUserProfile(u).catch(()=>{});renderExerciseQuestions(u);}},30000);</script>
 </body>
 </html>
