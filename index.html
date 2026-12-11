@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/main.css?v=knowledge-all-reference-1">
+  <link rel="stylesheet" href="/css/main.css?v=handbook-1">
 
 
 
@@ -492,7 +492,7 @@
               <button onclick="setVaultType('THEORY')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Theory</button>
             </div>
 
-            <div id="vault-list" class="space-y-3"></div>
+            <div class="ve-handbook-layout"><details id="ve-handbook-browse" class="ve-handbook-nav"><summary>Browse topics &amp; entries <span id="ve-handbook-current"></span></summary><div id="ve-handbook-topics" aria-label="Topic navigator"></div></details><div class="ve-handbook-reader"><div id="vault-list" class="space-y-3"></div><div id="ve-handbook-pager" class="ve-handbook-pager" hidden><button type="button" id="ve-handbook-prev" onclick="veHandbookMove(-1)">‹ Previous</button><span id="ve-handbook-position" aria-live="polite"></span><button type="button" id="ve-handbook-next" onclick="veHandbookMove(1)">Next ›</button></div></div></div>
             </div>
           </section>
 
@@ -914,6 +914,6 @@
       </div>
     </div>
   </dialog>
-  <script src="/js/portal-loader.js?v=knowledge-all-reference-1"></script>
+  <script src="/js/portal-loader.js?v=handbook-1"></script>
 </body>
 </html>

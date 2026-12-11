@@ -4271,8 +4271,54 @@ function calculatorSymbols(value = '') {
     let activeVaultCat = 'ALL';
     let activeVaultType = 'ALL';
     let activeVaultScope = 'foundation';
-    const VE_VAULT_BATCH_SIZE=20;
     let veVaultResults=[],veVaultRendered=0,veVaultSearchTimer=null;
+
+    let veHandbookSelected='',veHandbookContext='';
+    const VE_HANDBOOK_GROUPS={
+      EE:[
+        ['Electric Circuits 1','Circuits'],['Electric Circuits 2'],['Electric Circuits 3'],['Electrical Machines 1','Transformers','DC machines'],['Electrical Machines 2','Induction motors','Synchronous machines'],['Electrical Apparatus and Devices','Electrical apparatus and devices'],['Power Plant and Substation Engineering','Power plant engineering','Substation design'],['Power Systems and Distribution','Power systems'],['Electrical System and Illumination Design','Electrical wiring design','Illumination'],['Electronics and Industrial Electronics','Electronics','Industrial electronics','Electronic communications'],['Electric Instruments','Instrumentation'],['Feedback Control Systems','Feedback control systems'],['Research Methods','Research methods'],['Electromagnetics','Electrostatics','Electromagnetics']],
+      ESAS:[['Engineering Mechanics','Mechanics'],['Fundamentals of Deformable Bodies','Materials'],['Fluid Mechanics','Fluids'],['Basic Thermodynamics','Thermodynamics'],['Engineering Economics','Economics'],['Physics and Materials Science','Physics'],['Chemistry and Environmental Science','Chemistry','Environmental science'],['Computer Fundamentals and Programming','Computer programming','Microprocessor systems'],['Logic Circuits and Switching Theory','Logic circuits and switching theory'],['Electronic Communication and Electronics','Electronics'],['PEC, Safety and EE Laws','Engineering law','Electrical safety','PEC formulas','PEC 2017','Service and wiring','Hazardous locations','Grounding','Obligations and contracts','Professional ethics','Occupational safety','EE laws','Power industry standards','PEC 2009','PEC location classifications','PEC wireways','PEC grounding','PEC navigation','PEC and EE laws','Philippine EE laws','Grid operations alerts'],['Technopreneurship and Project Management','Project management','Technopreneurship']],
+      MATH:[['Algebra and Complex Numbers','Algebra','Series','Complex numbers'],['Trigonometry','Trigonometry'],['Analytic Geometry','Analytic geometry'],['Calculus 1 — Differential','Calculus'],['Calculus 2 — Integral'],['Differential Equations','Differential equations'],['Engineering Mathematics for EE','Transforms','Linear algebra'],['Probability, Statistics and Data Analysis','Probability','Statistics','Engineering data analysis'],['Numerical Methods and Analysis','Numerical methods']]
+    };
+    function veHandbookTopic(item){
+      const t=veVaultTopic(item).toLowerCase(),n=String(item.title||'').toLowerCase();
+      if(item.cat==='EE'&&t==='circuits'){
+        if(/three.phase|two.wattmeter/.test(n))return 'Electric Circuits 3';
+        if(/\bac\b|rlc|resonance|power factor|waveform|harmonic|transient/.test(n)&&!/maximum power transfer/.test(n))return 'Electric Circuits 2';
+      }
+      if(item.cat==='MATH'&&t==='calculus'&&/integr|antiderivative|substitution|partial fractions|area between|volumes/.test(n))return 'Calculus 2 — Integral';
+      return (VE_HANDBOOK_GROUPS[item.cat]||[]).find(g=>g.slice(1).some(x=>x.toLowerCase()===t))?.[0]||veVaultTopic(item);
+    }
+    const VE_HANDBOOK_STARTERS=["ohm's law and basic dc power","conductor resistance and temperature","series and parallel resistance","voltage divider (unloaded)","current divider (two parallel resistors)","kirchhoff's current and voltage laws","delta-wye & wye-delta impedance transform","millman's theorem (parallel voltage-source branches)","thevenin and norton source equivalence","maximum power transfer theorem (ac & dc)","waveform rms and average","complex ac power","series rlc resonance & quality factor","balanced three-phase power (line values)","two-wattmeter method (power & angle)","exponent, radical and logarithm laws","factoring and inequality rules","quadratic formula & discriminant","right triangle and fundamental trigonometric identities","derivatives of common functions & chain rule","differentiation product and quotient rules","basic antiderivatives and u-substitution","standard integration formulas & integration by parts"];
+    function veHandbookKey(item){return [item.cat,item.type||'',veVaultTopic(item),item.title].join('|');}
+    function veHandbookGroup(item){return item.cat+' · '+veHandbookTopic(item);}
+    function veHandbookSort(a,b){
+      const order=['EE','ESAS','MATH','MY'],rank=(arr,v)=>{const x=arr.indexOf(v);return x<0?999:x;};
+      return rank(order,a.cat)-rank(order,b.cat)||rank((VE_HANDBOOK_GROUPS[a.cat]||[]).map(g=>g[0]),veHandbookTopic(a))-rank((VE_HANDBOOK_GROUPS[b.cat]||[]).map(g=>g[0]),veHandbookTopic(b))||veHandbookTopic(a).localeCompare(veHandbookTopic(b))||rank(VE_HANDBOOK_STARTERS,String(a.title).toLowerCase())-rank(VE_HANDBOOK_STARTERS,String(b.title).toLowerCase())||((a.type==='FORMULA'?0:1)-(b.type==='FORMULA'?0:1));
+    }
+    function veHandbookStorageKey(){return 've-handbook-v1:'+(currentAuthUser?.id||'guest')+':'+activeVaultScope+':'+activeVaultType;}
+    function veHandbookLast(){try{return localStorage.getItem(veHandbookStorageKey())||'';}catch{return '';}}
+    function veHandbookRemember(item){try{localStorage.setItem(veHandbookStorageKey(),veHandbookKey(item));}catch{}}
+    function veHandbookSection(label,html,kind=''){return html?'<details class="ve-handbook-section '+kind+'"><summary>'+escapeHtml(label)+'</summary><div class="ve-handbook-section-body">'+html+'</div></details>':'';}
+    const VE_HANDBOOK_SHORTCUTS={
+      'Series and parallel resistance':{formula:'$R_p=\\frac{R_1R_2}{R_1+R_2}$',note:'Two positive parallel resistors only; for more, use the reciprocal sum or combine pairs successively.',example:'For 6 Ω and 3 Ω: (6 × 3) ÷ (6 + 3) = 2 Ω.',derive:'$\\left(\\frac1{R_1}+\\frac1{R_2}\\right)^{-1}=\\frac{R_1R_2}{R_1+R_2}$',solve:'Given Rp = 4 Ω and R1 = 6 Ω, find R2. Enter (6×X)÷(6+X)−4 as a zero expression, activate SOLVE in COMP if supported, and start at X=10. Expected positive root: 12 Ω. Check by substitution; exclude X=−6.'},
+      'Equal-distance average speed':{formula:'$v_{avg}=\\frac{2v_1v_2}{v_1+v_2}$',standard:'$v_{avg}=\\frac{d_{total}}{t_{total}}$',note:'Two equal-distance legs at positive speeds, without stops. Use total distance / total elapsed time otherwise.',example:'2 × 30 × 60 ÷ (30 + 60) = 40 km/h.',derive:'$\\frac{2d}{d/v_1+d/v_2}=\\frac{2v_1v_2}{v_1+v_2}$'}
+    };
+    function veHandbookExtras(item){
+      const enh=getFormulaEnhancement(item),special=VE_HANDBOOK_SHORTCUTS[item.title],shortcut=special?.formula||item.shortcut||enh.shortcut||'',note=special?.note||item.shortcutNote||enh.shortcutNote||'',practice=item.practiceQ||enh.practiceQ||'',how=item.howToUse||enh.howToUse||'';
+      const conditions=veFormulaConditionText(item,item.condition||item.note||'');
+      const guide=VE_FORMULA_CALCULATOR_GUIDES.get(item.title);
+      const calc=isApplicableField(item.calc)?String(item.calc):'';
+      const calcText=guide||calc||special?.example?('<div class="space-y-2">'+(guide?'<p>'+escapeHtml(guide.approach)+'</p>':'')+(calc?'<p>'+formatCalculatorText(calc)+'</p>':'')+(special?.example?'<p>'+escapeHtml(special.example)+'</p>':'')+'<p class="text-slate-400">Canon F-789SGA: '+escapeHtml(guide?.canon||'Normal arithmetic / COMP')+'<br>Casio fx-570MS: '+escapeHtml(guide?.casio||'Normal arithmetic / COMP')+'</p><p class="text-slate-400">Exact model-specific key sequences require verification.</p></div>'):'';
+      return (conditions?'<div class="ve-vault-study-copy text-slate-300"><strong class="text-amber-300">When to use</strong><div>'+formatSolutionText(conditions)+'</div></div>':'')
+      +veHandbookSection('How to use', (practice?'<div class="ve-vault-study-copy">'+formatSolutionText(practice)+'</div>':'')+(how?'<div class="ve-vault-study-copy">'+formatSolutionText(how)+'</div>':''))
+      +veHandbookSection('Shortcut Formula',shortcut?'<div class="math-sheet-box ve-centered-formula">'+formatSolutionText(shortcut)+'</div>'+(special?.example?'<p>'+escapeHtml(special.example)+'</p>':'')+(note?'<div class="ve-vault-study-copy text-amber-300">Note: '+formatSolutionText(note)+'</div>':'')+(special?.derive?'<div class="text-slate-400">Derivation</div><div>'+formatSolutionText(special.derive)+'</div>':''):'','ve-handbook-shortcut')
+      +veHandbookSection('Calculator Technique',calcText)
+      +veHandbookSection('SOLVE Calculator Shortcut',special?.solve?'<p>'+escapeHtml(special.solve)+'</p><p class="text-slate-400">SOLVE workflow example; exact keys and mode on each model are not yet tested.</p>':'')
+      +veHandbookSection('Common Mistakes',item.trap?'<p>'+escapeHtml(item.trap)+'</p>':'')
+      +'<button type="button" class="text-sky-300 text-xs font-bold" data-ve-formula-title="'+escapeHtml(item.title)+'" onclick="veOpenFormulaPractice(this.dataset.veFormulaTitle)">Find related practice →</button>';
+    }
+
     function veVaultLibraryVisible(){
       return !document.getElementById('tab-vault')?.classList.contains('hidden') &&
         !document.getElementById('ve-vault-library')?.classList.contains('hidden') &&
@@ -4282,6 +4328,8 @@ function calculatorSymbols(value = '') {
       clearTimeout(veVaultSearchTimer);veVaultSearchTimer=null;
       veVaultResults=[];veVaultRendered=0;
       const list=document.getElementById('vault-list');
+      document.getElementById('ve-handbook-topics')?.replaceChildren();
+      const pager=document.getElementById('ve-handbook-pager');if(pager)pager.hidden=true;
       if(list?.hasChildNodes()){
         try{window.MathJax?.typesetClear?.([list]);}catch{}
         list.replaceChildren();
@@ -4527,6 +4575,8 @@ function calculatorSymbols(value = '') {
       const isGuide = view === 'GUIDES' || view === 'SAVED';
       const isLibrary = ['FORMULA','THEORY','KNOWLEDGE','LABS'].includes(view);
       activeVaultScope=view==='LABS'?'labs':'foundation';
+      veHandbookSelected='';veHandbookContext='';
+      const browse=document.getElementById('ve-handbook-browse');if(browse)browse.open=window.matchMedia('(min-width:1024px)').matches;
       const typeFilters=document.getElementById('ve-vault-type-filters');if(typeFilters)typeFilters.classList.toggle('hidden',view==='LABS');
       menu.classList.toggle('hidden', !isMenu);
       back.classList.toggle('hidden', isMenu);
@@ -4718,15 +4768,16 @@ function calculatorSymbols(value = '') {
       });
       const topicSelect=document.getElementById('vault-topic');
       let selected=topicSelect?.value||'';
-      const topics=[...new Set(base.map(veVaultTopic))].sort((a,b)=>a.localeCompare(b));
+      const ordered=base.slice().sort(veHandbookSort);
+      const topics=[...new Set(ordered.map(veHandbookGroup))];
       if(!topics.includes(selected))selected='';
       if(topicSelect){
         topicSelect.replaceChildren(new Option('All Topics',''),...topics.map(t=>new Option(t,t)));
         topicSelect.value=selected;
       }
-      const scoped=base.filter(item=>!selected||veVaultTopic(item)===selected);
+      const scoped=ordered.filter(item=>!selected||veHandbookGroup(item)===selected);
       veVaultResults=q?scoped.map(item=>({item,score:veVaultSearchScore(item,q)})).filter(x=>x.score>0)
-        .sort((a,b)=>b.score-a.score).map(x=>x.item):scoped;
+        .sort((a,b)=>b.score-a.score||veHandbookSort(a.item,b.item)).map(x=>x.item):scoped;
       const countBadge=document.getElementById('vault-count-badge');
       if(countBadge)countBadge.textContent=veVaultResults.length+' matching items';
 
@@ -4734,15 +4785,18 @@ function calculatorSymbols(value = '') {
         list.innerHTML='<div class="text-center py-8 text-xs text-slate-400">No matching formulas or theoretical concepts found.</div>';
         return;
       }
-      veAppendVaultBatch();
+      const context=veHandbookStorageKey();if(context!==veHandbookContext){veHandbookContext=context;veHandbookSelected=veHandbookLast();}
+      const chosen=veVaultResults.findIndex(x=>veHandbookKey(x)===veHandbookSelected);veHandbookShow(chosen>=0?chosen:0);
     }
-    function veAppendVaultBatch(){
+    window.matchMedia('(min-width:1024px)').addEventListener('change',e=>{const nav=document.getElementById('ve-handbook-browse');if(nav)nav.open=e.matches;});
+    function veHandbookMove(delta){veHandbookShow(veVaultRendered+delta,true);}
+    function veHandbookShow(position,focus=false){
       if(!veVaultLibraryVisible()||(activeVaultScope==='labs'&&!veCanUsePrivateFormulas()))return;
       const list=document.getElementById('vault-list');
-      const start=veVaultRendered;
-      const end=Math.min(start+VE_VAULT_BATCH_SIZE,veVaultResults.length);
-      if(start>=end)return;
-      document.getElementById('ve-vault-more')?.remove();
+      if(!veVaultResults.length)return;
+      const start=Math.max(0,Math.min(position,veVaultResults.length-1)),end=start+1;
+      const selected=veVaultResults[start];veHandbookSelected=veHandbookKey(selected);veHandbookRemember(selected);
+      try{window.MathJax?.typesetClear?.([list]);}catch{}list.replaceChildren();
       const batch=document.createElement('div');
       batch.className='space-y-3';
       const user=getActiveUser();
@@ -4768,16 +4822,15 @@ function calculatorSymbols(value = '') {
               <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${isMy ? `My • ${escapeHtml(displaySubj)}` : escapeHtml(displaySubj)}</span>
               <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${typeBadgeClass}">${itemType === 'THEORY' ? 'Theory' : 'Formula'}</span>
             </div>
-            <span class="text-[10px] text-slate-400 font-mono-code">${escapeHtml(veVaultTopic(item))}</span>
+            <span class="text-[10px] text-slate-400 font-mono-code">${escapeHtml(veHandbookTopic(item))}</span>
           </div>
           <h4 class="text-xs font-bold text-white">${escapeHtml(item.title)}</h4>
           ${item.sourceStatus ? `<p class="text-[10px] ${item.sourceStatus === 'pending-official-verification' ? 'text-amber-300' : 'text-emerald-300'}">${item.sourceStatus === 'pending-official-verification' ? 'Study note — official verification pending' : 'Statute / PRC source checked'}</p>` : ''}
-          ${itemType === 'FORMULA' ? veFormulaApplicationsHtml(item,user) : ''}
           ${item.sourceStatus && itemType === 'FORMULA' && item.answer ? `<p class="text-[11px] text-slate-200">${escapeHtml(item.answer)}</p><p class="text-[11px] text-amber-300">${escapeHtml(item.trap || '')}</p>` : ''}
 
           ${itemType === 'FORMULA' && isApplicableField(item.formula) ? `
-            <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(item.formula)}</div>
-            ${buildFormulaExtrasHtml(item, `v-${idx}`, true)}
+            <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(VE_HANDBOOK_SHORTCUTS[item.title]?.standard||item.formula)}</div>
+            ${veHandbookExtras(item)}
           ` : ''}
 
           ${itemType !== 'FORMULA' && isApplicableField(item.calc) ? `
@@ -4787,25 +4840,27 @@ function calculatorSymbols(value = '') {
           ` : ''}
 
           ${itemType === 'THEORY' && item.answer ? `<p class="text-xs text-amber-300 font-semibold">${escapeHtml(item.answer)}</p><div class="text-[11px] text-slate-300"><span class="text-amber-400 font-bold">Exam trap / condition:</span> ${escapeHtml(item.trap)}</div>` : ((itemType !== 'FORMULA' || !isApplicableField(item.formula) || (item.condition && veFormulaConditionText(item,item.condition).trim() !== veFormulaConditionText(item,item.note).trim())) && veFormulaConditionText(item,item.note).trim() ? `<div class="ve-vault-study-copy text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(veFormulaConditionText(item,item.note))}</div>` : '')}
+          ${itemType==='FORMULA'?veFormulaApplicationsHtml(item,user):''}
           ${veCompactFormulaReference(item)}
         `;
         batch.appendChild(card);
       });
       list.appendChild(batch);
-      veVaultRendered=end;
-      const controls=document.createElement('div');
-      controls.id='ve-vault-more';controls.className='text-center py-3 space-y-2';
-      const count=document.createElement('p');count.className='text-xs text-slate-400';
-      count.textContent='Showing '+end+' of '+veVaultResults.length;
-      controls.appendChild(count);
-      if(end<veVaultResults.length){
-        const button=document.createElement('button');
-        button.type='button';button.className='min-h-[44px] px-4 py-2 rounded-xl border border-[#1E3A5F] bg-[#112240] text-amber-300 text-xs font-bold';
-        button.textContent='Load more';button.addEventListener('click',veAppendVaultBatch);
-        controls.appendChild(button);
+      veVaultRendered=start;
+      const pager=document.getElementById('ve-handbook-pager');pager.hidden=false;
+      document.getElementById('ve-handbook-position').textContent=(start+1)+' / '+veVaultResults.length;
+      document.getElementById('ve-handbook-prev').disabled=start===0;document.getElementById('ve-handbook-next').disabled=end>=veVaultResults.length;
+      const nav=document.getElementById('ve-handbook-topics'),groups=new Map();nav.replaceChildren();
+      for(const [i,item] of veVaultResults.entries()){const g=veHandbookGroup(item);if(!groups.has(g))groups.set(g,[]);groups.get(g).push([i,item]);}
+      const current=veHandbookGroup(selected);document.getElementById('ve-handbook-current').textContent=current;
+      for(const [group,items] of groups){const details=document.createElement('details'),summary=document.createElement('summary');details.className='ve-handbook-group';details.open=group===current;summary.textContent=group+' ('+items.length+')';details.append(summary);
+        const entries=document.createElement('div');entries.className='ve-handbook-entries';details.append(entries);
+        const populate=()=>{if(entries.childNodes.length)return;for(const [i,item] of items){const btn=document.createElement('button');btn.type='button';btn.textContent=item.title;btn.className='ve-handbook-entry';if(i===start)btn.setAttribute('aria-current','true');btn.onclick=()=>{document.getElementById('ve-handbook-browse').open=window.matchMedia('(min-width:1024px)').matches;veHandbookShow(i,true);};entries.append(btn);}};
+        details.addEventListener('toggle',()=>{if(details.open)populate();});if(details.open)populate();nav.append(details);
       }
-      list.appendChild(controls);
       typesetMath(batch);
+      if(focus){const heading=list.querySelector('h4');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:'nearest',behavior:'auto'});}}
+
     }
 
     let veRestoreAbandoned = false;
