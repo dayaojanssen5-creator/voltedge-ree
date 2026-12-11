@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/main.css?v=owner-reserve-1">
+  <link rel="stylesheet" href="/css/main.css?v=scan-compact-1">
 
 
 
@@ -276,7 +276,7 @@
             <div class="ve-scan-heading bg-[#112240] border border-[#1E3A5F] rounded-xl flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <h2 class="font-heading font-extrabold text-sm text-white">Scan &amp; Solve</h2>
-                <p class="text-xs text-slate-400">Upload one photo of problems. Answers are sorted by question number, lowest first.</p>
+                
               </div>
               <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-1.5 text-center shrink-0">
                 <div id="guide-count-label" class="font-mono-code text-sm font-bold text-amber-400">10</div>
@@ -286,47 +286,45 @@
 
             <!-- SUB-VIEW A: UPLOAD + AUTOMATIC BREAKDOWN -->
             <div id="guide-scan-panel" class="space-y-3.5">
-              <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3">
+              <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-3 space-y-2.5">
                 <div class="flex items-start justify-between gap-2.5 flex-wrap">
                   <div class="flex items-start gap-2.5">
                     <span class="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     </span>
                     <div>
-                      <h3 class="font-heading font-bold text-sm text-white">Upload Question Photo (Up to 20 Questions)</h3>
+                      <h3 class="font-heading font-bold text-sm text-white">Scan Questions</h3>
                     </div>
                   </div>
                   <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30">
-                    1 PHOTO · MAX 20 QUESTIONS
+                    1 photo · Up to 20 questions
                   </span>
                 </div>
 
                 <div class="ve-scan-mode-grid grid grid-cols-2 gap-2" role="group" aria-label="Scan and solve mode">
                   <button type="button" id="ve-mode-quick" aria-pressed="true" onclick="veSetMode('quick')" class="text-left rounded-xl p-3 bg-[#112240] border border-amber-400 space-y-2">
-                    <span class="block text-amber-400 text-xl">⚡</span><span class="block text-white font-bold text-xs">Quick Answer</span><span class="block text-slate-300 text-[11px]">Final answers first</span><span class="block text-amber-400 font-bold text-[11px]">Prioritize speed</span>
+                    <span class="block text-amber-400 text-xl">⚡</span><span class="block text-white font-bold text-xs">Quick Answer</span><span class="block text-slate-300 text-[11px]">Answers first</span>
                   </button>
                   <button type="button" id="ve-mode-detail" aria-pressed="false" onclick="veSetMode('detail')" class="text-left rounded-xl p-3 bg-[#112240] border border-[#1E3A5F] space-y-2">
-                    <span class="block text-sky-400 text-xl">▤</span><span class="block text-white font-bold text-xs">Detailed Solution</span><span class="block text-slate-300 text-[11px]">Formulas, steps and calculator techniques</span><span class="block text-sky-400 font-bold text-[11px]">Prioritize learning</span>
+                    <span class="block text-sky-400 text-xl">▤</span><span class="block text-white font-bold text-xs">Detailed Solution</span><span class="block text-slate-300 text-[11px]">Steps &amp; formulas</span>
                   </button>
                 </div>
-                <p class="text-[10px] text-slate-400">AI answers may be wrong. Quick answers are saved only after opening and reviewing a full solution.</p>
+                <p class="text-[10px] text-slate-400">AI can make mistakes. Review full solutions to save quick answers.</p>
                 <input id="ocr-gallery-input" type="file" accept="image/*" onchange="handleImageScanAndSolve(event)" class="hidden" />
 
                 <div>
                   <button type="button" onclick="document.getElementById('ocr-gallery-input').click()"
                     class="w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow">
-                    <span>🖼️ Upload Photo (1 at a time)</span>
-                    <kbd class="kbd-badge">Alt+I</kbd>
+                    <span>Upload Photo</span>
+                    <kbd class="kbd-badge ve-desktop-shortcut">Alt+I</kbd>
                   </button>
                 </div>
 
-                <p class="text-[11px] text-slate-300 leading-relaxed">Privacy reminder: upload only authorized study questions. Crop out names, IDs, and other personal or confidential information. Images or extracted text may be sent to external AI providers. <button type="button" onclick="openLegalModal('privacy')" class="text-sky-300 underline">Privacy Notice</button></p>
+                <p class="text-[11px] text-slate-300 leading-relaxed">Use authorized questions only. Remove personal and confidential data. Uploads may be sent to AI providers. <button type="button" onclick="openLegalModal('privacy')" class="text-sky-300 underline">Privacy Notice</button></p>
                 <div id="ocr-status-box" class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 space-y-2">
                   <img id="ocr-preview-img" src="" alt="Uploaded problem preview" class="hidden w-full h-auto object-contain rounded-lg border border-[#1E3A5F] cursor-zoom-in" />
                   <div id="ocr-multi-thumbs" class="hidden flex flex-wrap gap-1.5 pt-1"></div>
-                  <div id="ocr-placeholder-note" class="text-center py-2 text-[11px] text-slate-400">
-                    Tap <span class="text-amber-400 font-semibold">Upload Photo</span> (<kbd class="kbd-badge">Alt+I</kbd>, one photo) — or paste questions below
-                  </div>
+                  <div id="ocr-placeholder-note" aria-hidden="true"></div>
                   <div class="flex items-center justify-between text-[11px]">
                     <span id="ocr-status-text" class="text-amber-400 font-semibold">Ready to upload &amp; solve</span>
                     <span id="ocr-pct-text" class="font-mono-code text-slate-300">0%</span>
@@ -339,9 +337,9 @@
                 </div>
               </div>
 
-              <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3">
+              <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-3 space-y-2.5">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-amber-400">PROBLEM &amp; AUTO-SOLUTION</h3>
+                  <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-amber-400">Text Solver</h3>
                   <div class="flex items-center gap-1.5">
                     <button type="button" onclick="resetScanWorkspace()"
                       class="px-2.5 py-1.5 rounded-lg bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-slate-300 font-bold text-xs transition">
@@ -349,16 +347,16 @@
                     </button>
                     <button id="solve-text-btn" type="button" onclick="solveCurrentText()"
                       class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition disabled:opacity-60 flex items-center gap-1.5">
-                      <span>⚡ Solve Text Now</span>
-                      <kbd class="kbd-badge">Ctrl+Enter</kbd>
+                      <span>Solve</span>
+                      <kbd class="kbd-badge ve-desktop-shortcut">Ctrl+Enter</kbd>
                     </button>
                   </div>
                 </div>
 
                 <div>
-                  <label class="block text-[11px] text-slate-300 mb-1">Question(s) (Extracted from uploaded photos or typed — press <kbd class="kbd-badge">Ctrl+Enter</kbd> to solve)</label>
-                  <p class="text-[11px] text-slate-400 mb-2">Hybrid beta: supported questions use local calculations; unclear or unsupported questions use AI.</p>
-                  <textarea id="new-item-prompt" rows="6" placeholder="Upload one photo above or paste one or multiple REE / ESAS / Math questions here..."
+                  <label for="new-item-prompt" class="sr-only">Questions</label>
+                  
+                  <textarea id="new-item-prompt" rows="4" placeholder="Type or paste questions here…"
                     class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3.5 py-2.5 sm:text-sm leading-relaxed text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
                 </div>
 
