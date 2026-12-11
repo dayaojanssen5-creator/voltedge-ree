@@ -4485,5 +4485,93 @@ const vaultData = [
   "note": "Each separate limit must converge to a finite value. Split at internal singularities and evaluate one-sided limits independently.",
   "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
   "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked."
+},
+{
+  "type": "FORMULA",
+  "cat": "EE",
+  "topic": "Feedback and control systems",
+  "title": "Linearity and Superposition",
+  "formula": "$$\\mathcal{T}[c_1x_1+c_2x_2]=c_1\\mathcal{T}[x_1]+c_2\\mathcal{T}[x_2]$$\n$$y(t)=\\sum_{i=1}^{n}y_i(t)$$",
+  "note": "A linear system satisfies additivity and homogeneity. The sum of individual zero-state responses is the response to the summed inputs.",
+  "trap": "For superposition of input responses, use zero initial conditions or account for the initial-condition response only once.",
+  "calc": "Identify the applicable quantities and assumptions before substitution or symbolic simplification.",
+  "technicalReview": "Adapted from user-provided electrical instruments and feedback/control systems review pages; independent source verification not performed."
+},
+{
+  "type": "FORMULA",
+  "cat": "EE",
+  "topic": "Feedback and control systems",
+  "title": "General Linear Constant-Coefficient Differential Equation",
+  "formula": "$$\\sum_{i=0}^{n}a_i\\frac{d^iy}{dt^i}=\\sum_{j=0}^{m}b_j\\frac{d^jx}{dt^j}$$",
+  "note": "The input x(t) is known, y(t) is the output, and coefficients are constant. The equation order is n when a_n is nonzero.",
+  "trap": "The zeroth derivative means the original function; do not assume m=n.",
+  "calc": "Identify the applicable quantities and assumptions before substitution or symbolic simplification.",
+  "technicalReview": "Adapted from user-provided electrical instruments and feedback/control systems review pages; independent source verification not performed."
+},
+{
+  "type": "FORMULA",
+  "cat": "EE",
+  "topic": "Feedback and control systems",
+  "title": "Free and Forced Response",
+  "formula": "$$y(t)=y_{\\mathrm{free}}(t)+y_{\\mathrm{forced}}(t)$$",
+  "note": "For the zero-input/zero-state decomposition of a linear system, the free response is due to initial conditions and the forced response is due to the applied input with zero initial conditions.",
+  "trap": "Apply the actual initial conditions when determining the total response.",
+  "calc": "Identify the applicable quantities and assumptions before substitution or symbolic simplification.",
+  "technicalReview": "Adapted from user-provided electrical instruments and feedback/control systems review pages; independent source verification not performed."
+},
+{
+  "type": "FORMULA",
+  "cat": "EE",
+  "topic": "Feedback and control systems",
+  "title": "Force–Voltage Analogy (Mass–Inductance)",
+  "formula": "$$F\\leftrightarrow v,\\quad \\dot{x}\\leftrightarrow i$$\n$$m\\leftrightarrow L,\\quad b\\leftrightarrow R,\\quad k\\leftrightarrow\\frac{1}{C}$$",
+  "note": "Force maps to voltage; velocity maps to current. Mechanical mass m, viscous damping b and spring stiffness k correspond to inductance, resistance and inverse capacitance.",
+  "trap": "Do not confuse spring stiffness with capacitance itself.",
+  "calc": "Identify the applicable quantities and assumptions before substitution or symbolic simplification.",
+  "technicalReview": "Adapted from user-provided electrical instruments and feedback/control systems review pages; independent source verification not performed."
+},
+{
+  "type": "FORMULA",
+  "cat": "EE",
+  "topic": "Feedback and control systems",
+  "title": "Force–Current Analogy (Mass–Capacitance)",
+  "formula": "$$F\\leftrightarrow i,\\quad \\dot{x}\\leftrightarrow v$$\n$$m\\leftrightarrow C,\\quad b\\leftrightarrow G=\\frac{1}{R},\\quad k\\leftrightarrow\\frac{1}{L}$$",
+  "note": "Force maps to current; velocity maps to voltage. Mechanical mass, damping and spring stiffness correspond to capacitance, conductance and inverse inductance.",
+  "trap": "The damping analog is conductance, not resistance.",
+  "calc": "Identify the applicable quantities and assumptions before substitution or symbolic simplification.",
+  "technicalReview": "Adapted from user-provided electrical instruments and feedback/control systems review pages; independent source verification not performed."
+},
+{
+  "type": "FORMULA",
+  "cat": "EE",
+  "topic": "Feedback and control systems",
+  "title": "Transfer Function (Zero Initial Conditions)",
+  "formula": "$$H(s)=\\left.\\frac{Y(s)}{X(s)}\\right|_{\\text{zero initial conditions}}$$\n$$Y(s)=H(s)X(s)+Y_{\\mathrm{initial}}(s)$$",
+  "note": "For a linear time-invariant system, the transfer function is the Laplace-domain output/input ratio with zero initial conditions. The initial-condition contribution is separate.",
+  "trap": "Do not divide the total nonzero-initial-condition output by the input to obtain the transfer function.",
+  "calc": "Identify the applicable quantities and assumptions before substitution or symbolic simplification.",
+  "technicalReview": "Adapted from user-provided electrical instruments and feedback/control systems review pages; independent source verification not performed."
+},
+{
+  "type": "FORMULA",
+  "cat": "EE",
+  "topic": "Feedback and control systems",
+  "title": "Mason’s Gain Formula (Signal Flow Graph)",
+  "formula": "$$\\frac{C(s)}{R(s)}=\\frac{\\sum_{k=1}^{N}M_k\\Delta_k}{\\Delta}$$\n$$\\Delta=1-\\sum_i L_i+\\sum_{\\substack{i<j\\\\\\mathrm{non\\!-\\!touching}}}L_iL_j-\\sum_{\\substack{i<j<\\ell\\\\\\mathrm{pairwise\\ non\\!-\\!touching}}}L_iL_jL_\\ell+\\cdots$$",
+  "note": "M_k is the kth forward-path gain. L_i denotes a signed loop gain. Compute Δ_k with loops touching the kth path excluded, using the same alternating-sign determinant rule.",
+  "trap": "A set of non-touching loops must share no nodes. Preserve the signs of individual loop gains.",
+  "calc": "Identify the applicable quantities and assumptions before substitution or symbolic simplification.",
+  "technicalReview": "Adapted from user-provided electrical instruments and feedback/control systems review pages; independent source verification not performed."
+},
+{
+  "type": "FORMULA",
+  "cat": "EE",
+  "topic": "Electrical instruments",
+  "title": "Thermocouple EMF (Seebeck Effect)",
+  "formula": "$$E_{\\mathrm{th}}\\approx S(T_{\\mathrm{hot}}-T_{\\mathrm{cold}})$$",
+  "note": "The review sheet states proportionality between thermoelectric EMF and hot-to-cold junction temperature difference. S is the effective Seebeck coefficient in V/K, assumed approximately constant over the temperature interval.",
+  "trap": "This is a local linear approximation; real thermocouple response can be nonlinear.",
+  "calc": "Identify the applicable quantities and assumptions before substitution or symbolic simplification.",
+  "technicalReview": "Adapted from user-provided electrical instruments and feedback/control systems review pages; independent source verification not performed."
 }
 ];
