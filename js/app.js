@@ -2710,8 +2710,8 @@ function calculatorSymbols(value = '') {
       try {const n=await autoSaveDraftsToWorkedGuides([draft]);showToast(n?'Saved to Worked Guides':'Already saved or unavailable');} catch(e){showToast(e.message||'Save failed');} finally {veDetailBusy=false;}
     }
 
-    // One timer per account and active run. Retries accumulate active processing time,
-    // excluding the idle/cooldown period between attempts.
+    // One timer per account and run. Scan includes retry and cooldown waits;
+    // text solve retains active processing time.
     let veSolveClock=null,veSolveClockInterval=null,veClockRoleRefresh=null;
     function veSolveClockAllowed(){return typeof veCanUseEngineering==='function'&&veCanUseEngineering();}
     function veSolveClockClear(){
@@ -2742,12 +2742,15 @@ function calculatorSymbols(value = '') {
       if(!resume||!veSolveClock||veSolveClock.owner!==owner||veSolveClock.kind!==kind){
         veSolveClockClear();veSolveClock={owner,kind,elapsed:0,started:null,status:'Processing',count:null,attempts:0};
       }
-      const s=veSolveClock;s.started=performance.now();s.status='Processing';s.attempts++;
+      const s=veSolveClock;if(s.started===null)s.started=performance.now();s.status='Processing';s.attempts++;
       clearInterval(veSolveClockInterval);veSolveClockPaint();veSolveClockInterval=setInterval(veSolveClockPaint,250);
     }
     function veSolveClockFinish(status,count=null){
       if(!veSolveClock||veSolveClock.started===null)return;
-      const s=veSolveClock;s.elapsed+=performance.now()-s.started;s.started=null;s.status=status;s.count=count;
+      const s=veSolveClock;
+      // Scan retries share one wall-clock timer, including cooldown and manual retry waits.
+      if(s.kind==='scan'&&status!=='Completed'&&retryScanWork){s.status='Waiting for retry';s.count=count;veSolveClockPaint();return;}
+      s.elapsed+=performance.now()-s.started;s.started=null;s.status=status;s.count=count;
       clearInterval(veSolveClockInterval);veSolveClockInterval=null;veSolveClockPaint();
     }
 
