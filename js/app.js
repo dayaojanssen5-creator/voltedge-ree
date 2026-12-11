@@ -273,12 +273,27 @@
         casio:'COMP for real arithmetic; CMPLX only when complex arithmetic is required',
         approach:'Choose the applicable formula and convert units first. Enter the substituted numerical expression with parentheses. If the task requires symbolic derivation or code-table selection, perform that step manually. No specialized shortcut is verified for this entry.'
       };
-      return '<details class="rounded-lg border border-emerald-400/30 bg-[#0A192F] p-2.5 text-[11px] text-slate-200"><summary class="cursor-pointer font-bold text-emerald-300">Calculator techniques · Canon &amp; Casio</summary>'
-        + '<p class="mt-2 leading-relaxed"><strong class="text-amber-300">How to approach:</strong> '+escapeHtml(guide.approach)+'</p>'
-        + '<div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">'
-        + '<div class="rounded-lg border border-[#1E3A5F] p-2"><strong class="text-sky-300">Canon F-789SGA</strong><p class="text-slate-300 mt-1">'+escapeHtml(guide.canon)+'</p><p class="text-slate-400 mt-1">Transparent casing for PRC use.</p></div>'
-        + '<div class="rounded-lg border border-[#1E3A5F] p-2"><strong class="text-sky-300">Casio fx-570MS</strong><p class="text-slate-300 mt-1">'+escapeHtml(guide.casio)+'</p></div></div>'
-        + '<p class="mt-2 text-[10px] text-slate-400">Use the mode/function named above, not an assumed key sequence. Check units, signs, angle setting and final rounding. <a href="https://ij.manual.canon/cal/webmanual/WebPortal/pdf/F-789SGA%20%28EXP%29_EN.pdf" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline">Canon manual</a> · <a href="https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/calculation_calculator/calculation_modes.html" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline">Casio manual</a> · <a href="https://www.prc.gov.ph/index.php/node/6984" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline">PRC list</a>. Follow the applicable REE examination program.</p></details>';
+      return '<details class="rounded-lg border border-emerald-400/30 bg-[#0A192F] p-2 text-[11px] text-slate-200"><summary class="cursor-pointer font-bold text-emerald-300">How to approach</summary><p class="mt-1 leading-relaxed">'+escapeHtml(guide.approach)+'</p></details>';
+    }
+
+    function veCompactFormulaReference(item) {
+      const labels={"equation-crosschecked":"Equations cross-checked","partial-source-check":"Partial source check","pec-secondary-crosscheck":"PEC secondary source · official check pending","external-check-pending":"Source check pending"};
+      const evidence=String(item.formulaEvidence||'').trim();
+      let evidenceHtml='';
+      if(evidence){
+        try{const url=new URL(evidence);if(url.protocol==='https:'||url.protocol==='http:')evidenceHtml='<a class="text-sky-300 underline break-words" href="'+escapeHtml(url.href)+'" target="_blank" rel="noopener noreferrer">Open source · '+escapeHtml(url.hostname)+'</a>';}catch{}
+        if(!evidenceHtml)evidenceHtml='<p class="break-words">'+escapeHtml(evidence)+'</p>';
+      }
+      const status=labels[item.formulaVerification]||item.formulaVerification||'Study reference';
+      if(!item.formulaVerification&&!evidence&&!item.reviewReference&&!item.technicalReview)return '';
+      return '<details class="text-[10px] text-slate-300 rounded-lg border border-[#1E3A5F] px-2 py-1.5"><summary class="cursor-pointer break-words">Reference · '+escapeHtml(status)+'</summary><div class="mt-1 space-y-1">'+(item.formulaEvidenceScope?'<p>'+escapeHtml(item.formulaEvidenceScope)+'</p>':'')+evidenceHtml+(item.reviewReference?'<p>'+escapeHtml(item.reviewReference)+'</p>':'')+(item.formulaVerificationDate?'<p>Audit: '+escapeHtml(item.formulaVerificationDate)+'</p>':'')+(item.technicalReview?'<p class="text-slate-400">'+escapeHtml(item.technicalReview)+'</p>':'')+'</div></details>';
+    }
+    function veFormulaConditionText(item,value){
+      const raw=String(value||'');
+      if(!item.reviewReference)return raw;
+      const suffix='Reference: '+item.reviewReference+'.';
+      const pos=raw.indexOf(suffix);
+      return pos<0?raw:raw.slice(0,pos).trimEnd()+raw.slice(pos+suffix.length);
     }
 
     function buildFormulaExtrasHtml(item, uid, includePractice = true) {
@@ -288,7 +303,7 @@
       const practiceQ = item.practiceQ || enh.practiceQ || '';
       const howToUse = item.howToUse || enh.howToUse || '';
       const supportedCalc = item.calc && !/^(?:n\/a|none)$/i.test(item.calc) ? String(item.calc) : '';
-      const applicability = item.condition || item.note || '';
+      const applicability = veFormulaConditionText(item,item.condition || item.note || '');
       const practiceLink = includePractice && item.type==='FORMULA' ? '<button type="button" class="text-sky-300 text-xs font-bold" data-ve-formula-title="'+escapeHtml(item.title)+'" onclick="veOpenFormulaPractice(this.dataset.veFormulaTitle)">Find related practice →</button>' : '';
 
       return `
@@ -4758,8 +4773,7 @@ function calculatorSymbols(value = '') {
           <h4 class="text-xs font-bold text-white">${escapeHtml(item.title)}</h4>
           ${item.sourceStatus ? `<p class="text-[10px] ${item.sourceStatus === 'pending-official-verification' ? 'text-amber-300' : 'text-emerald-300'}">${item.sourceStatus === 'pending-official-verification' ? 'Study note — official verification pending' : 'Statute / PRC source checked'}</p>` : ''}
           ${itemType === 'FORMULA' ? veFormulaApplicationsHtml(item,user) : ''}
-          ${item.formulaVerification ? `<div class="text-[10px] text-slate-300 rounded-lg border border-[#1E3A5F] p-2"><strong>${escapeHtml(({ "equation-crosschecked":"Core equations cross-checked", "partial-source-check":"Partial source check", "pec-secondary-crosscheck":"PEC reproduction cross-check — official copy pending", "external-check-pending":"Independent source check pending" })[item.formulaVerification] || item.formulaVerification)}</strong><p>${escapeHtml(item.formulaEvidenceScope || '')}</p>${item.formulaEvidence ? `<p class="break-all">${escapeHtml(item.formulaEvidence)}</p>` : ''}<p>Audit: ${escapeHtml(item.formulaVerificationDate || '')}</p></div>` : ''}
-          ${item.technicalReview ? `<p class="text-[10px] text-slate-400">${escapeHtml(item.technicalReview)}</p>` : ''}
+          ${itemType === 'FORMULA' ? veCompactFormulaReference(item) : (item.technicalReview ? `<p class="text-[10px] text-slate-400">${escapeHtml(item.technicalReview)}</p>` : '')}
           ${item.sourceStatus && itemType === 'FORMULA' && item.answer ? `<p class="text-[11px] text-slate-200">${escapeHtml(item.answer)}</p><p class="text-[11px] text-amber-300">${escapeHtml(item.trap || '')}</p>` : ''}
 
           ${itemType === 'FORMULA' && isApplicableField(item.formula) ? `
@@ -4767,13 +4781,13 @@ function calculatorSymbols(value = '') {
             ${buildFormulaExtrasHtml(item, `v-${idx}`, true)}
           ` : ''}
 
-          ${isApplicableField(item.calc) ? `
+          ${itemType !== 'FORMULA' && isApplicableField(item.calc) ? `
             <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-lg px-2.5 py-1.5 text-[11px] font-mono-code text-amber-300">
               <span class="text-slate-400">Calc:</span> ${formatCalculatorText(item.calc)}
             </div>
           ` : ''}
 
-          ${itemType === 'THEORY' && item.answer ? `<p class="text-xs text-amber-300 font-semibold">${escapeHtml(item.answer)}</p><div class="text-[11px] text-slate-300"><span class="text-amber-400 font-bold">Exam trap / condition:</span> ${escapeHtml(item.trap)}</div>` : `<p class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.note)}</p>`}
+          ${itemType === 'THEORY' && item.answer ? `<p class="text-xs text-amber-300 font-semibold">${escapeHtml(item.answer)}</p><div class="text-[11px] text-slate-300"><span class="text-amber-400 font-bold">Exam trap / condition:</span> ${escapeHtml(item.trap)}</div>` : `<p class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(veFormulaConditionText(item,item.note))}</p>`}
         `;
         batch.appendChild(card);
       });
