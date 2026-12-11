@@ -509,7 +509,7 @@
             <section data-ve-mock-monitor hidden class="bg-[#112240] border border-violet-400/30 rounded-2xl p-4 space-y-3"><div class="flex items-center justify-between gap-2"><h3 class="font-bold text-violet-300">Mock Exam Analytics</h3><button type="button" onclick="veRefreshMockMonitor()" class="text-xs text-sky-300">Refresh</button></div><p class="text-xs text-slate-400" data-mock="status">—</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Latest</p><strong class="text-lg text-violet-300" data-mock="latest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Average</p><strong class="text-lg text-violet-300" data-mock="average">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Highest</p><strong class="text-lg text-violet-300" data-mock="highest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Completed</p><strong class="text-lg text-violet-300" data-mock="completed">—</strong></div></div><p class="text-xs text-amber-300" data-mock="active">—</p><h4 class="text-xs font-bold text-white">Subject performance</h4><div data-mock="subjects"></div><details><summary class="text-xs font-bold text-white cursor-pointer">Recent completed exams (up to 20)</summary><div data-mock="history"></div></details><p class="text-[10px] text-slate-400">Elapsed time includes pauses. In-progress answers are saved on this browser. Pilot scores are separate from projected board readiness.</p><button type="button" onclick="switchTab('mock')" class="text-xs text-violet-300">Open Mock Exam →</button></section>
 <section id="ve-coach" class="bg-[#112240] border border-[#1E3A5F] rounded-xl p-3 space-y-3">
               <h3 class="text-sm font-bold text-amber-300">Personal Review Coach</h3>
-              <p id="ve-coach-plan" class="text-xs text-slate-300"></p>
+              <p id="ve-coach-plan" class="text-xs text-slate-300"></p><p class="text-[10px] text-slate-400">Learns from quiz and coach practice. Practice does not change evaluated board-readiness scores.</p>
               <div id="ve-coach-topics" class="space-y-2"></div>
               <div class="flex flex-wrap gap-2"><button class="bg-amber-400 text-slate-950 rounded-lg px-3 py-2 text-xs font-bold" onclick="veCoachStart()">Practice up to 10</button><button class="border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs text-sky-300" onclick="veCoachFormula()">Review Guide</button></div>
               <div id="ve-coach-practice" class="hidden space-y-2"></div>
@@ -904,6 +904,6 @@
     <div id="toast" class="hidden fixed top-5 left-1/2 transform -translate-x-1/2 bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-full shadow-xl z-50 whitespace-nowrap"></div>
   </div>
 
-  <script src="/js/portal-loader.js?v=vault-owner-2"></script>
+  <script src="/js/portal-loader.js?v=adaptive-coach-1"></script>
 </body>
 </html>
