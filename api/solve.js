@@ -565,7 +565,7 @@ async function loadCurrentVaultReferences(){
   try{
     const {readFile}=await import('node:fs/promises');
     const {join}=await import('node:path');
-    const html=await readFile(join(process.cwd(),'index.html'),'utf8');
+    const html=await readFile(join(process.cwd(),'data/vault.js'),'utf8').catch(()=>readFile(join(process.cwd(),'index.html'),'utf8'));
     const start=html.indexOf('const vaultData = [');
     if(start<0)throw Error('Missing vault');
     const tail=html.slice(start+'const vaultData = '.length);
