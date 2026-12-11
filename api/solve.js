@@ -832,6 +832,14 @@ export default async function handler(req, res) {
     if(!identity.ok)return res.status(401).json({error:'Sign in again to use the AI solver.'});
     const account=await identity.json();
     if(!account.id||!account.email_confirmed_at)return res.status(403).json({error:'Verified account required.'});
+    // Owner-only experiment. Never trust a client-supplied account role.
+    let ownerMethodBank=false;
+    if(req.body?.ownerMethodBank===true && operation!=='extract'){
+      try{
+        const rr=await fetch(quotaUrl+'/rest/v1/ve_account_roles?select=role&user_id=eq.'+encodeURIComponent(account.id),{headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey},signal:AbortSignal.timeout(1500)});
+        if(rr.ok){const rows=await rr.json();ownerMethodBank=Array.isArray(rows)&&rows.length===1&&rows[0].role==='owner';}
+      }catch{}
+    }
     async function logNotice(kind,source){
       try{await fetch(quotaUrl+'/rest/v1/rpc/ve_log_notice',{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_kind:kind,p_source:source}),signal:AbortSignal.timeout(1500)});}catch{}
     }
@@ -993,6 +1001,13 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     if(!extracting&&!quick)effectiveInstruction+='\nCOMPACT SOLUTION FORMAT: Numerical steps contain Given: (one variable and unit per line), Required:, then Calculation: with only necessary derivation and substitution, each complete equation on its own line in paired display TeX. Include a concise concept or SI conversion only where needed. Put the primary equations in formula; calculator field gives exact input, mode and result. Do not duplicate the steps in keypoints or shortcut. Keypoints must retain any critical assumptions, conditions, ambiguity or discrepancies. Verify calculations before answering; use a concise Verification: line only for material checks or uncertainty. Never hide a failed check as rounding. Recalculate with full precision; if a check does not reproduce the given constraint, correct the calculation or flag it. Theory: short answer and 1–3 sentence explanation in steps, N/A for irrelevant fields. Preserve the schema and all accuracy rules.';
     const quickSchema = {type:'json_schema',json_schema:{name:'quick_answers',strict:true,schema:{type:'object',additionalProperties:false,required:['problems'],properties:{problems:{type:'array',items:{type:'object',additionalProperties:false,required:['batchId','subject','answer','scanStatus'],properties:{batchId:{type:'string'},subject:{type:'string',enum:['EE','ESAS','MATH']},answer:{type:'string'},scanStatus:{type:'string',enum:['OK','UNREADABLE']}}}}}}}};
 
+    if(ownerMethodBank&&!extracting){
+      try{
+        const {retrieveOwnerMethods}=await import('./_knowledge/method-bank.js');
+        const methods=retrieveOwnerMethods(batching?batch.map(q=>q.question):[textPrompt||'']);
+        if(methods)effectiveInstruction+='\nOWNER METHOD BANK (candidate reference methods, not certified answer keys): identify topic, requested quantity, givens and constraints; compare applicable methods BEFORE computing; reject incompatible formulas; cross-check via an alternative method where possible; do not invent values or claim independent verification from AI review alone. Keep output schema unchanged.\n'+methods;
+      }catch(e){console.warn('Owner method bank unavailable',e?.message);}
+    }
     const parts = [{ text: effectiveInstruction }];
 
     if (imageBase64) {
