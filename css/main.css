@@ -561,3 +561,9 @@
   #vault-list a, #vault-list button { font-size: 15px !important; }
   #vault-list .math-sheet-box mjx-container { font-size: inherit; }
 }
+
+/* Prevent invalid paragraph nesting from losing typography; keep mobile study copy compact. */
+@media (max-width: 1023px) {
+  #vault-list .ve-vault-study-copy, #vault-list .ve-vault-study-copy .ve-solution-line { font-size: 13px; line-height: 1.6; }
+  #vault-list [id^="howto-panel-"] .ve-solution-line { font-size: 13px; line-height: 1.6; }
+}

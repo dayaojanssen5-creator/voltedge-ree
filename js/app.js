@@ -317,12 +317,12 @@
             <span class="text-[9px] font-mono-code text-emerald-300">Board Time-Saver</span>
           </div>
           <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(shortcutText)}</div>
-          ${shortcutNote ? `<p class="text-[11px] text-emerald-200/90 leading-relaxed">${formatSolutionText(shortcutNote)}</p>` : ''}
+          ${shortcutNote ? `<div class="ve-vault-study-copy text-[11px] text-emerald-200/90 leading-relaxed">${formatSolutionText(shortcutNote)}</div>` : ''}
         </div>` : ''}
 
         ${includePractice && (practiceQ || howToUse) ? `
         <div class="bg-[#0A192F] border border-sky-400/30 rounded-xl p-2.5 space-y-1.5">
-          ${practiceQ ? `<div class="text-[10px] font-heading font-bold uppercase tracking-wider text-sky-400">Practice Question for this Formula</div><p class="text-xs text-slate-200 leading-relaxed">${formatSolutionText(practiceQ)}</p>` : `<div class="text-[10px] font-heading font-bold uppercase tracking-wider text-sky-400">Formula application guide</div>`}
+          ${practiceQ ? `<div class="text-[10px] font-heading font-bold uppercase tracking-wider text-sky-400">Practice Question for this Formula</div><div class="ve-vault-study-copy text-xs text-slate-200 leading-relaxed">${formatSolutionText(practiceQ)}</div>` : `<div class="text-[10px] font-heading font-bold uppercase tracking-wider text-sky-400">Formula application guide</div>`}
 
           <button type="button" id="howto-btn-${uid}" aria-expanded="false"
             onclick="toggleArrowPanel('howto-btn-${uid}', 'howto-panel-${uid}')"
@@ -4787,7 +4787,7 @@ function calculatorSymbols(value = '') {
             </div>
           ` : ''}
 
-          ${itemType === 'THEORY' && item.answer ? `<p class="text-xs text-amber-300 font-semibold">${escapeHtml(item.answer)}</p><div class="text-[11px] text-slate-300"><span class="text-amber-400 font-bold">Exam trap / condition:</span> ${escapeHtml(item.trap)}</div>` : `<p class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(veFormulaConditionText(item,item.note))}</p>`}
+          ${itemType === 'THEORY' && item.answer ? `<p class="text-xs text-amber-300 font-semibold">${escapeHtml(item.answer)}</p><div class="text-[11px] text-slate-300"><span class="text-amber-400 font-bold">Exam trap / condition:</span> ${escapeHtml(item.trap)}</div>` : ((itemType !== 'FORMULA' || !isApplicableField(item.formula) || (item.condition && veFormulaConditionText(item,item.condition).trim() !== veFormulaConditionText(item,item.note).trim())) && veFormulaConditionText(item,item.note).trim() ? `<div class="ve-vault-study-copy text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(veFormulaConditionText(item,item.note))}</div>` : '')}
         `;
         batch.appendChild(card);
       });
