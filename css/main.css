@@ -478,3 +478,11 @@
  #tab-mock > details{padding:12px;}
  #ve-board-start{min-height:44px;}
 }
+
+/* Regular quiz type selector */
+.ve-regular-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px!important;}
+.ve-regular-modes>button{min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 3px;background:#0a192f;border:1px solid #233a56;border-radius:8px;color:#94a3b8;line-height:1.25;}
+.ve-regular-modes>button strong{font-size:12px;}
+.ve-regular-modes>button small{font-size:10px;}
+.ve-regular-modes>button[aria-pressed="true"]{color:#ffbd19;border-color:#665020;background:#302b20;}
+.ve-regular-modes>button:focus-visible{outline:2px solid #ffbd19;outline-offset:2px;}

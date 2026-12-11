@@ -80,6 +80,14 @@
 
     let activeExerciseSubject = null;
     let selectedGateSubject = null;
+    let selectedQuizMode = 'MIXED';
+    function veQuizMode(v){return ['THEORY','SOLVING','MIXED'].includes(v)?v:'MIXED';}
+    function veDeckMode(items){return veQuizMode(items?.[0]?.exerciseQuizMode);}
+    function veQuizModeLabel(mode){return ({THEORY:'Theory',SOLVING:'Solving',MIXED:'Mixed'})[veQuizMode(mode)];}
+    function veQuizQuota(mode,total=50){mode=veQuizMode(mode);const solving=mode==='THEORY'?0:mode==='SOLVING'?total:Math.floor(total*.8);return {solving,theory:total-solving};}
+    function veSyncQuizModes(){document.querySelectorAll('[data-quiz-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quizMode===selectedQuizMode)));const n=document.getElementById('ve-regular-mode-note');if(n)n.textContent=({THEORY:'50 theoretical questions',SOLVING:'50 calculation problems',MIXED:'40 solving + 10 theory'})[selectedQuizMode]+' · Solutions after answering';}
+    function vePickQuizMode(mode){selectedQuizMode=veQuizMode(mode);veSyncQuizModes();syncGatePickerUI(selectedGateSubject);}
+    function veConfirmQuizChange(user){const count=user?.dailyItems?.length||0;return !count||((user.dailyReviewedIds||[]).length>=count)||confirm('Replace unfinished practice set? Your answer history is retained.');}
     let exerciseDeckOpened = false;
 
     const EXERCISE_QUESTION_BANK = {
@@ -400,12 +408,12 @@
         if (!selectedGateSubject) {
           openBtn.disabled = true;
           openBtn.className = 'w-full py-3 rounded-xl bg-[#0A192F] border border-[#1E3A5F] text-slate-500 font-heading font-extrabold text-xs uppercase tracking-wide transition cursor-not-allowed';
-          openBtn.textContent = 'Choose ESAS, Mathematics, or EE Prof to Start 50-Item Random Quiz';
+          openBtn.textContent = 'Select a subject to start';
         } else {
           openBtn.disabled = false;
           openBtn.className = 'w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs uppercase tracking-wide shadow-lg transition cursor-pointer';
           const labelMap = { ESAS: 'ESAS & PEC', MATH: 'Mathematics', EE: 'EE Prof' };
-          openBtn.textContent = `Start ${labelMap[selectedGateSubject]} (50-Item Random Quiz) →`;
+          openBtn.textContent = `Start ${labelMap[selectedGateSubject]} · ${veQuizModeLabel(selectedQuizMode)} →`;
         }
       }
     }
@@ -429,6 +437,7 @@
       const showGate = !exerciseDeckOpened || !chosenSubj || !hasDeck;
 
       if (showGate) {
+        veSyncQuizModes();
         syncGatePickerUI(selectedGateSubject || chosenSubj);
         gateEl.classList.remove('hidden');
         headerEl.classList.add('hidden');
@@ -444,6 +453,7 @@
       const user = getActiveUser();
       exerciseDeckOpened = false;
       selectedGateSubject = normalizeSubject(user?.dailySubject || activeExerciseSubject);
+      selectedQuizMode = veDeckMode(user?.dailyItems);
       syncExerciseGateVisibility(user);
     }
 
@@ -456,12 +466,12 @@
         return;
       }
 
-      const subjChanged = chosen !== normalizeSubject(user.dailySubject);
+      const subjChanged = chosen !== normalizeSubject(user.dailyItems?.[0]?.subject || user.dailySubject);
+      const modeChanged = selectedQuizMode !== veDeckMode(user.dailyItems);
+      if ((subjChanged || modeChanged) && !veConfirmQuizChange(user)) return;
       activeExerciseSubject = chosen;
-      user.dailySubject = chosen;
       exerciseDeckOpened = true;
-
-      const updated = await ensureExerciseQuizSet(user, subjChanged);
+      const updated = await ensureExerciseQuizSet(user, subjChanged || modeChanged, selectedQuizMode);
       renderExerciseQuestions(updated);
     }
 
@@ -471,14 +481,14 @@
       if (!nextSubj) return;
       const prevSubj = normalizeSubject(user?.dailySubject || activeExerciseSubject);
 
+      if (!user) return;
+      const subjChanged = nextSubj !== prevSubj;
+      if (subjChanged && !veConfirmQuizChange(user)) return;
+      const mode=veDeckMode(user.dailyItems);
       activeExerciseSubject = nextSubj;
       syncSubjectButtonsUI(activeExerciseSubject);
-      if (!user) return;
-
-      const subjChanged = nextSubj !== prevSubj;
-      user.dailySubject = nextSubj;
       exerciseDeckOpened = true;
-      const updated = await ensureExerciseQuizSet(user, subjChanged);
+      const updated = await ensureExerciseQuizSet(user, subjChanged, mode);
       renderExerciseQuestions(updated);
     }
 
@@ -1442,7 +1452,7 @@ function calculatorSymbols(value = '') {
       return states;
     }
 
-    function buildBalancedRandomQuiz(pool,total=50,user=null) {
+    function buildBalancedRandomQuiz(pool,total=50,user=null,mode='MIXED') {
       const unique=[],ids=new Set(),prompts=new Set();
       for(const item of pool||[]){
         if(!item?.id||!item?.question||!String(item.answer??'').trim())continue;
@@ -1451,7 +1461,7 @@ function calculatorSymbols(value = '') {
         ids.add(id);prompts.add(prompt);unique.push(item);
       }
       const mastery=veMasteryStates(user);
-      const targetSolving=Math.floor(total*.8),targetTheory=total-targetSolving;
+      const {solving:targetSolving,theory:targetTheory}=veQuizQuota(mode,total);
       function select(kind,count){
         const groups=new Map();
         for(const item of unique){
@@ -1560,17 +1570,18 @@ function calculatorSymbols(value = '') {
       return options;
     }
 
-    async function ensureExerciseQuizSet(user, forceNewSet = false) {
+    async function ensureExerciseQuizSet(user, forceNewSet = false, requestedMode = null) {
       if (!user) return user;
       const expired=veExpireDeck(user);
       const localState = expired?null:readLocalExerciseQuizState(user);
 
       const subj = normalizeSubject(activeExerciseSubject) || normalizeSubject(user.dailySubject);
       if (!subj) return user;
+      const mode=veQuizMode(requestedMode || user.dailyItems?.[0]?.exerciseQuizMode || localState?.dailyItems?.[0]?.exerciseQuizMode || selectedQuizMode);
 
       if (!forceNewSet && localState && Array.isArray(localState.dailyItems) && localState.dailyItems.length > 0) {
         const localSubj = normalizeSubject(localState.subject);
-        if (localSubj === subj) {
+        if (localSubj === subj && veDeckMode(localState.dailyItems)===mode) {
           const localValidIds = new Set(localState.dailyItems.map(i => i.id));
           user.dailySubject = subj;
           activeExerciseSubject = subj;
@@ -1595,7 +1606,8 @@ function calculatorSymbols(value = '') {
 
       const hasValidExistingItems =
         !forceNewSet &&
-        normalizeSubject(user.dailySubject) === subj &&
+        normalizeSubject(user.dailyItems?.[0]?.subject) === subj &&
+        veDeckMode(user.dailyItems) === mode &&
         Array.isArray(user.dailyItems) &&
         user.dailyItems.length > 0;
 
@@ -1604,13 +1616,21 @@ function calculatorSymbols(value = '') {
           ? EXERCISE_QUESTION_BANK[subj]
           : (Array.isArray(user.workedItems) ? user.workedItems : starterWorkedItems()).filter(i => normalizeSubject(i.subject) === subj);
 
-        Object.keys(exerciseSessionChoicesCache).forEach(k => delete exerciseSessionChoicesCache[k]);
-        const balanced = buildBalancedRandomQuiz(bankPool, 50, user);
+        const balanced = buildBalancedRandomQuiz(bankPool, 50, user, mode);
         const picked = balanced.items;
+        if (!picked.length) {
+          const prior=normalizeSubject(user.dailyItems?.[0]?.subject);
+          user.dailySubject=prior||'';
+          activeExerciseSubject=prior||null;
+          exerciseDeckOpened=false;
+          showToast('No eligible '+veQuizModeLabel(mode).toLowerCase()+' questions for this subject yet.');
+          return user;
+        }
+        Object.keys(exerciseSessionChoicesCache).forEach(k => delete exerciseSessionChoicesCache[k]);
         user.dailyQuizMix = { solving: balanced.solvingCount, theory: balanced.theoryCount, short: balanced.short };
         user.dailyDate = getLocalDateKey();
         user.dailySubject = subj;
-        user.dailyItems = picked.map(i => ({...i, masteryVersion: 1, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
+        user.dailyItems = picked.map(i => ({...i, exerciseQuizMode: mode, masteryVersion: 1, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
         user.dailyQuestionIds = user.dailyItems.map(i => i.id);
         user.dailyReviewedIds = [];
         await persistUserProfile(user);
@@ -1629,9 +1649,9 @@ function calculatorSymbols(value = '') {
       const subj = normalizeSubject(activeUser.dailySubject || activeExerciseSubject) || 'EE';
       activeExerciseSubject = subj;
       activeUser.dailySubject = subj;
-      const updated = await ensureExerciseQuizSet(activeUser, true);
+      const updated = await ensureExerciseQuizSet(activeUser, true, veDeckMode(activeUser.dailyItems));
       renderExerciseQuestions(updated);
-      showToast(`Shuffled new 50-item random ${subj} set!`);
+      if(exerciseDeckOpened)showToast(`New ${veQuizModeLabel(veDeckMode(updated.dailyItems))} set · ${updated.dailyItems.length} items`);
     }
 
     async function selectExerciseChoice(itemId, idx, chosenLetter) {
@@ -1825,7 +1845,7 @@ function calculatorSymbols(value = '') {
       if (countEl) countEl.textContent = `${done} / ${total} Answered`;
       if (barEl) barEl.style.width = `${pct}%`;
       if (homeEl) homeEl.textContent = `${done} / ${total}`;
-      const note=document.getElementById('ve-quiz-eval-note');if(note)note.textContent=done===50?'Evaluation saved.':'Evaluation updates after all 50 answers. Set expires 24 hours after starting.';
+      const note=document.getElementById('ve-quiz-eval-note');if(note)note.textContent=done===50?'Evaluation saved.':'Results after 50 answers · 24-hour limit';
       const setHome=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
       setHome('ve-home-review-pct',`${pct}%`);setHome('ve-home-goal-count',`${Math.min(done,10)} / 10`);setHome('ve-review-subject',`${normalizeSubject(user.dailySubject || activeExerciseSubject) || 'Choose a subject'} · Exercise Quiz`);
       const reviewBar=document.getElementById('ve-home-review-bar');if(reviewBar)reviewBar.style.width=`${pct}%`;
@@ -1844,7 +1864,7 @@ function calculatorSymbols(value = '') {
       }
 
       const labelEl = document.getElementById('exercise-level-label');
-      if (labelEl) labelEl.textContent = `RANDOM EXERCISE QUIZ • ${subj || 'EE'} • ${dailyItems.length || 50} ITEMS`;
+      if (labelEl) labelEl.textContent = `${veQuizModeLabel(veDeckMode(dailyItems)).toUpperCase()} • ${subj || 'EE'} • ${dailyItems.length || 50} ITEMS`;
       updateExerciseProgressUI(user);
 
       const list = document.getElementById('exercise-questions-list');
@@ -1869,9 +1889,10 @@ function calculatorSymbols(value = '') {
         list.insertAdjacentHTML('beforeend', `<div class="rounded-xl border border-amber-400/35 bg-amber-400/10 px-3 py-2 text-[11px] text-amber-200">This subject currently has ${dailyItems.length} unique questions available. Add ${shortage} more questions to its question bank to complete a full 50-item set. Questions are not duplicated.</div>`);
       }
 
-      const mix = user.dailyQuizMix;
-      if (dailyItems.some(i=>i.masteryVersion===1) && mix && (mix.solving !== 40 || mix.theory !== 10)) {
-        list.insertAdjacentHTML('afterbegin', `<div class="rounded-xl border border-amber-400/35 bg-amber-400/10 px-3 py-2 text-[11px] text-amber-200">Current bank mix: ${mix.solving} solving + ${mix.theory} theoretical. Additional eligible questions are needed to reach the 40 solving + 10 theory split. No questions are duplicated.</div>`);
+      const mix = {solving:dailyItems.filter(i=>classifyExerciseItem(i)==='SOLVING').length,theory:dailyItems.filter(i=>classifyExerciseItem(i)==='THEORY').length};
+      const quota=veQuizQuota(veDeckMode(dailyItems));
+      if (dailyItems.some(i=>i.masteryVersion===1) && (mix.solving !== quota.solving || mix.theory !== quota.theory)) {
+        list.insertAdjacentHTML('afterbegin', `<div class="rounded-xl border border-amber-400/35 bg-amber-400/10 px-3 py-2 text-[11px] text-amber-200">Current bank mix: ${mix.solving} solving + ${mix.theory} theoretical. Target: ${quota.solving} solving + ${quota.theory} theory. More eligible questions are needed; no duplicates.</div>`);
       }
 
       const reviewedSet = new Set(user.dailyReviewedIds || []);
@@ -3873,11 +3894,13 @@ function calculatorSymbols(value = '') {
       if (existingDeck) {
         activeExerciseSubject = normalizeSubject(localState?.subject) || normalizeSubject(user.dailySubject) || 'EE';
         selectedGateSubject = activeExerciseSubject;
+        selectedQuizMode = veDeckMode(localState?.dailyItems?.length?localState.dailyItems:user.dailyItems);
         exerciseDeckOpened = Boolean(localState?.exerciseDeckOpened);
         user = await ensureExerciseQuizSet(user, false);
       } else {
         activeExerciseSubject = null;
         selectedGateSubject = null;
+        selectedQuizMode = 'MIXED';
         exerciseDeckOpened = false;
       }
 
@@ -3940,6 +3963,7 @@ function calculatorSymbols(value = '') {
       exerciseDeckOpened = false;
       activeExerciseSubject = null;
       selectedGateSubject = null;
+      selectedQuizMode = 'MIXED';
       setRegStep(false);
       restoreLastLoginEmail();
       document.getElementById('main-app-shell').classList.add('hidden');

@@ -16,9 +16,11 @@
                     <span class="text-[10px] text-slate-400">Shortcuts: <kbd class="kbd-badge">1-4</kbd> Answer • <kbd class="kbd-badge">R</kbd> Breakdown</span>
                   </div>
                   <h3 class="font-heading font-extrabold text-base text-white">Choose Subject</h3>
-                  <p class="text-xs text-slate-400 leading-relaxed">
-                    <strong class="text-emerald-300">40 solving</strong> + <strong class="text-sky-300">10 theory</strong>. Solutions unlock after answering.
-                  </p>
+                  <div class="ve-regular-modes" role="group" aria-label="Quiz question type">
+                    <button type="button" data-quiz-mode="THEORY" aria-pressed="false" onclick="vePickQuizMode('THEORY')"><strong>Theory</strong><small>50 theory</small></button>
+                    <button type="button" data-quiz-mode="SOLVING" aria-pressed="false" onclick="vePickQuizMode('SOLVING')"><strong>Solving</strong><small>50 solving</small></button>
+                    <button type="button" data-quiz-mode="MIXED" aria-pressed="true" onclick="vePickQuizMode('MIXED')"><strong>Mixed</strong><small>40 + 10</small></button>
+                  </div><p id="ve-regular-mode-note" class="text-xs text-slate-400">40 solving + 10 theory · Solutions after answering</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -61,17 +63,17 @@
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                   <div>
                     <span id="exercise-level-label" class="text-[10px] font-mono-code font-bold uppercase text-amber-400">RANDOM EXERCISE QUIZ • 50 ITEMS</span>
-                    <h3 class="font-heading font-extrabold text-sm text-white">50-Item Random Drill (Answer First to Unlock Solution)</h3>
+                    <h3 class="font-heading font-extrabold text-sm text-white">Practice questions</h3>
                     <p class="text-[10px] text-slate-400 mt-0.5">Shortcuts: <kbd class="kbd-badge">1-4</kbd> Pick A–D on next unanswered • <kbd class="kbd-badge">R</kbd> Toggle unlocked breakdown</p>
                   </div>
                   <div class="flex items-center gap-1.5">
                     <button type="button" onclick="returnToLevelPicker()"
                       class="px-2.5 py-1.5 rounded-lg bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-slate-300 font-bold text-[11px] transition">
-                      ⇄ Subjects
+                      ⇄ Mode / Subject
                     </button>
                     <button type="button" id="exercise-reshuffle-btn" onclick="reshuffleExerciseQuestions()"
                       class="px-3 py-1.5 rounded-lg bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-amber-300 font-bold text-[11px] transition">
-                      🔀 Reshuffle 50
+                      New set
                     </button>
                   </div>
                 </div>
