@@ -322,7 +322,7 @@
 
                 <p class="text-[11px] text-slate-300 leading-relaxed">Use authorized questions only. Remove personal and confidential data. Uploads may be sent to AI providers. <button type="button" onclick="openLegalModal('privacy')" class="text-sky-300 underline">Privacy Notice</button></p>
                 <div id="ocr-status-box" class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 space-y-2">
-                  <img id="ocr-preview-img" src="" alt="Uploaded problem preview" class="hidden w-full h-auto object-contain rounded-lg border border-[#1E3A5F] cursor-zoom-in" />
+                  <img id="ocr-preview-img" src="" alt="Uploaded problem preview" role="button" tabindex="0" aria-label="View uploaded photo" aria-haspopup="dialog" class="hidden w-full h-auto object-contain rounded-lg border border-[#1E3A5F] cursor-zoom-in" />
                   <div id="ocr-multi-thumbs" class="hidden flex flex-wrap gap-1.5 pt-1"></div>
                   <div id="ocr-placeholder-note" aria-hidden="true"></div>
                   <div class="flex items-center justify-between text-[11px]">
@@ -902,6 +902,18 @@
     <div id="toast" class="hidden fixed top-5 left-1/2 transform -translate-x-1/2 bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-full shadow-xl z-50 whitespace-nowrap"></div>
   </div>
 
-  <script src="/js/portal-loader.js?v=solution-fast-1"></script>
+  <!-- In-page Scan photo viewer: native dialog stays above navigation and restores focus. -->
+  <dialog id="ve-scan-photo-dialog" aria-labelledby="ve-scan-photo-title" onclose="veFinishScanPhotoClose()" style="position:fixed;inset:0;margin:auto;padding:0;border:0;background:#081224;color:#fff;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;overflow:hidden">
+    <div style="display:flex;flex-direction:column;width:100%;height:100%;min-height:0">
+      <header style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));background:#112240;border-bottom:1px solid #1e3a5f;flex-shrink:0">
+        <h2 id="ve-scan-photo-title" class="text-sm font-bold">Uploaded photo</h2>
+        <button id="ve-scan-photo-exit" type="button" autofocus onclick="veCloseScanPhoto()" aria-label="Exit photo viewer" style="min-height:44px;min-width:76px;padding:8px 14px;border:1px solid #64748b;border-radius:10px;background:#0a192f;color:white;font-size:14px;font-weight:700">✕ Exit</button>
+      </header>
+      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))">
+        <img id="ve-scan-photo-full" alt="Uploaded question photo in full view" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain">
+      </div>
+    </div>
+  </dialog>
+  <script src="/js/portal-loader.js?v=photo-viewer-1"></script>
 </body>
 </html>

@@ -2695,6 +2695,44 @@ function calculatorSymbols(value = '') {
       finally { scanBatchInProgress = false; }
     }
 
+    let veScanPhotoOverflow=null;
+    let veScanPhotoFocus=null;
+    function veOpenScanPhoto(){
+      const preview=document.getElementById('ocr-preview-img');
+      const dialog=document.getElementById('ve-scan-photo-dialog');
+      const photo=document.getElementById('ve-scan-photo-full');
+      const src=preview?.getAttribute('src');
+      if(!src||preview.classList.contains('hidden')||!dialog||dialog.open||!photo)return;
+      // Use the existing local preview URL; never open a new tab or upload again.
+      photo.src=src;
+      veScanPhotoFocus=document.activeElement;
+      dialog.showModal();
+      veScanPhotoOverflow=document.body.style.overflow;
+      document.body.style.overflow='hidden';
+      document.getElementById('ve-scan-photo-exit')?.focus({preventScroll:true});
+    }
+    function veFinishScanPhotoClose(){
+      const dialog=document.getElementById('ve-scan-photo-dialog');
+      if(dialog?.open)return;
+      document.getElementById('ve-scan-photo-full')?.removeAttribute('src');
+      if(veScanPhotoOverflow!==null){document.body.style.overflow=veScanPhotoOverflow;veScanPhotoOverflow=null;}
+      const focus=veScanPhotoFocus;veScanPhotoFocus=null;
+      if(focus?.isConnected)focus.focus({preventScroll:true});
+    }
+    function veCloseScanPhoto(){
+      const dialog=document.getElementById('ve-scan-photo-dialog');
+      if(dialog?.open)dialog.close();
+      veFinishScanPhotoClose();
+    }
+    function veReleaseScanPreview(){
+      veCloseScanPhoto();
+      const preview=document.getElementById('ocr-preview-img');
+      if(preview){if(preview.src.startsWith('blob:'))URL.revokeObjectURL(preview.src);preview.removeAttribute('src');}
+      const thumbs=document.getElementById('ocr-multi-thumbs');
+      thumbs?.querySelectorAll('img').forEach(img=>{if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src);});
+      thumbs?.replaceChildren();
+    }
+
     async function handleImageScanAndSolve(event) {
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) {
         showToast('A scan is already processing. Please wait for it to finish.');
@@ -2725,12 +2763,13 @@ function calculatorSymbols(value = '') {
       const bar = document.getElementById('ocr-progress-bar');
 
       // Always preview Photo 1 first
-      if (previewImg.src.startsWith("blob:")) URL.revokeObjectURL(previewImg.src);
+      veReleaseScanPreview();
       previewImg.src = URL.createObjectURL(files[0]);
       previewImg.classList.remove('hidden');
       placeholderNote.classList.add('hidden');
 
-      previewImg.onclick = () => { const w = window.open('', '_blank'); if (w) { w.opener = null; const img = w.document.createElement('img'); img.src = previewImg.src; img.style.cssText = 'max-width:100%;height:auto;display:block;margin:auto'; w.document.body.appendChild(img); } };
+      previewImg.onclick = veOpenScanPhoto;
+      previewImg.onkeydown = event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();veOpenScanPhoto();}};
       if (multiThumbs) {
         if (files.length > 1) {
           multiThumbs.classList.remove('hidden');
@@ -3043,7 +3082,7 @@ function calculatorSymbols(value = '') {
       document.getElementById('new-item-prompt').value = '';
       document.getElementById('auto-result-wrapper').classList.add('hidden');
       document.getElementById('auto-results-container').innerHTML = '';
-      document.getElementById('ocr-preview-img').src = '';
+      veReleaseScanPreview();
       document.getElementById('ocr-preview-img').classList.add('hidden');
       const multiThumbs = document.getElementById('ocr-multi-thumbs');
       if (multiThumbs) {
@@ -4042,6 +4081,8 @@ function calculatorSymbols(value = '') {
     }
 
     async function confirmLogout() {
+      veReleaseScanPreview();
+      document.getElementById('ocr-preview-img')?.classList.add('hidden');
       veResetRole();
       veClearRetry(); retryScanWork=null; veQuickContext.clear(); veResults=[];
       closeLogoutModal();
