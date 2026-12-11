@@ -2686,7 +2686,7 @@ function calculatorSymbols(value = '') {
           await renderAutoResultCards(veResults.map(x=>x.draftId===id?updated:x),{save:false,preserveReveal:true});return;
         }
         noticeTimer=setTimeout(()=>{if(button?.isConnected)button.textContent='Checking…';},8000);
-        const payload = {operation:'batch', batchQuestions:[{id:'detail1', question:context.question, needsImage:!!context.image}], verifyAccuracy:true, fastDetail:true};
+        const payload = {operation:'batch', batchQuestions:[{id:'detail1', question:context.question, needsImage:!!context.image}], verifyAccuracy:true, fastDetail:veCanUseEngineering()};
         if (context.image) {payload.imageBase64=context.image.base64;payload.mimeType=context.image.mimeType;}
         const data = await callSolveApi(payload);
         if (context.owner !== currentAuthUser?.id) return;
@@ -3950,7 +3950,7 @@ function calculatorSymbols(value = '') {
       const tile=document.getElementById('ve-labs-formula-tile'),label=document.getElementById('ve-labs-formula-access'),role=document.getElementById('ve-vault-role'),base=document.getElementById('ve-foundation-formula-count');
       if(tile){tile.disabled=!allowed;tile.hidden=!allowed;tile.classList.toggle('hidden',!allowed);}
       if(label)label.textContent=allowed?(veLabsFormulaItems.size?veLabsFormulaItems.size+' early-access formulas':'Early access · loading / unavailable'):'Owner only';
-      if(role)role.textContent=veAccountRole==='owner'?'Owner access':veAccountRole==='beta'?'Beta access':'Regular access';
+      if(role)role.textContent=veAccountRole==='owner'?'Owner · Development':veAccountRole==='beta'?'Beta · Experimental':'Regular · Stable';
       if(base)base.textContent=vaultData.filter(x=>x.type==='FORMULA'&&!veLabsFormulaItems.has(x)).length+' formulas · all accounts';
       const badge=document.getElementById('vault-count-badge');
       if(badge)badge.textContent=vaultData.filter(x=>!veLabsFormulaItems.has(x)||allowed).length+' Library Items';
@@ -3992,7 +3992,7 @@ function calculatorSymbols(value = '') {
       document.getElementById('ve-beta-request-button').disabled=true;
       document.getElementById('ve-beta-request-list').replaceChildren();document.getElementById('ve-beta-count').hidden=true;document.getElementById('ve-beta-count').textContent='';
       const panel=document.getElementById('ve-owner-center');if(panel){panel.hidden=true;panel.open=false;}
-      const label=document.getElementById('ve-account-role');if(label)label.textContent='Account: Regular';
+      const label=document.getElementById('ve-account-role');if(label)label.textContent='Account: Regular · Stable';
       for(const id of ['ve-beta-email','ve-owner-status','ve-owner-stats','ve-notify-status','ve-notify-events']){const el=document.getElementById(id);if(el){if(id==='ve-beta-email')el.value='';else el.textContent='';}}
     }
     async function veLoadRole(){
@@ -4000,7 +4000,7 @@ function calculatorSymbols(value = '') {
       try{const {data,error}=await supabaseClient.from('ve_account_roles').select('role').eq('user_id',uid).maybeSingle();
       if(currentAuthUser?.id!==uid)return;if(error)throw error;
       veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veEngAccessUI();
-      document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner',beta:'Beta Tester',regular:'Regular'}[veAccountRole]);
+      document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner · Development',beta:'Beta · Experimental',regular:'Regular · Stable'}[veAccountRole]);
       document.getElementById('ve-owner-center').hidden=veAccountRole!=='owner';
       if(['owner','beta'].includes(veAccountRole)){document.getElementById('ve-board-pilot').hidden=false;document.getElementById('ve-mock-access').hidden=true;window.veShowBoardPilot?.();}
       if(veAccountRole==='owner'){veShowOwnerStats();veLoadNotifications();veLoadBetaRequests();}else if(veAccountRole==='regular'){veLoadBetaStatus();}
