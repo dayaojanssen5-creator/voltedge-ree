@@ -712,6 +712,10 @@ function checkScanNumerical(problem,detailed=false){
  const [p,volts,pf,res]=nums(m);if(!(p>0&&volts>0&&pf>0&&pf<=1&&res>=0))return null;const i=p*1000/(Math.sqrt(3)*volts*pf);v=3*i*i*res;u='W';f='Ploss=3I²R';c='3 × '+i+'² × '+res;
  }else if((m=match('A series RLC circuit has resistance '+n+' (?:Ω|ohms?), inductive reactance '+n+' (?:Ω|ohms?) and capacitive reactance '+n+' (?:Ω|ohms?)\\. Find the RMS current when supplied with '+n+' V RMS'))){
  const [res,xl,xc,volts]=nums(m);if(!(res>0&&xl>=0&&xc>=0&&volts>0))return null;v=volts/Math.hypot(res,xl-xc);u='A';f='I=V/√(R²+(XL−XC)²)';c=volts+' / √('+res+'² + ('+xl+' − '+xc+')²)';
+ }else if((m=match('For the RLC series circuit, R\\s*=\\s*'+n+'\\s*Ω, L\\s*=\\s*'+n+'\\s*mH, C\\s*=\\s*'+n+'\\s*[µμu]F at '+n+' Hz, find the current if the applied voltage is '+n+' V \\(rms\\)'))){
+ const [res,l,cap,hz,volts]=nums(m);if(!(res>0&&l>0&&cap>0&&hz>0&&volts>0))return null;const w=2*Math.PI*hz;v=volts/Math.hypot(res,w*l/1000-1/(w*cap/1e6));u='A';f='I=V/√(R²+(ωL−1/ωC)²)';c='ω='+w+' rad/s';
+ }else if((m=match('A '+n+'[- ]kVA, '+n+'/'+n+'[- ]kV,? (?:3|three)[- ]phase transformer has a percent impedance of '+n+'%\\. What is the short[- ]circuit current on the '+n+'[- ]kV side'))){
+ const [rating,high,low,z,side]=nums(m);if(!(rating>0&&high>0&&low>0&&z>0&&(side===high||side===low)))return null;v=rating/(Math.sqrt(3)*side)/(z/100);u='A';f='Isc=S/(√3 V Zpu)';c=rating+' / (√3 × '+side+' × '+z+'/100)';
  }else return null;
  if(!Number.isFinite(v))return null;
  const units={'%':['%',1],A:['A',1],mA:['A',.001],kA:['A',1000],Hz:['Hz',1],kHz:['Hz',1000],W:['W',1],kW:['W',1000],MW:['W',1e6],V:['V',1],kV:['V',1000]};
@@ -776,7 +780,11 @@ function veScanQuickChoice(problem) {
   const norm = v => String(v).normalize('NFC').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim().replace(/\.$/,'');
   const choice = selected && choices.find(c=>c.letter===selected[1].toUpperCase());
   const value = selected ? selected[2].replace(/\s+\(calculated [^\n]+\)$/i,'') : '';
-  if (!choice || norm(choice.text)!==norm(value)) return {...problem,reviewRequired:true};
+  if (!choice || norm(choice.text)!==norm(value)) {
+    const matches=choices.filter(c=>norm(c.text)===norm(value));
+    if(selected&&matches.length===1)return {...problem,answer:matches[0].letter+'. '+matches[0].text,reviewRequired:problem.reviewRequired===true,choiceLetterCorrected:true};
+    return {...problem,reviewRequired:true};
+  }
   return problem;
 }
 
@@ -963,7 +971,7 @@ export default async function handler(req, res) {
       for(const q of batch){
         const input={question:q.question,batchId:q.id,answer:'',subject:'EE',...(quick?{quickOnly:true}:{})};
         const p=(ownerReasoning&&q.needsImage===false?ownerReasoning(input):null)||checkSupportedProblem(input,true);
-        if(p.calculationChecked===true && p.reviewRequired===false)localChecked.push(p);
+        if(p.calculationChecked===true && (p.reviewRequired===false || /^No unique correct option — /i.test(p.answer)))localChecked.push(p);
       }
       const localIds=new Set(localChecked.map(p=>p.batchId));
       batch=batch.filter(q=>!localIds.has(q.id));
@@ -1289,7 +1297,8 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         if (!photoQuick) return checkSupportedProblem(item);
         const original = batch.find(q=>q.id===item.batchId);
         // Never let a text-only formula matcher override an answer that requires a diagram.
-        const checked = original?.needsImage === false ? checkSupportedProblem(item) : item;
+        const grounded = original ? {...item,question:original.question} : item;
+        const checked = original?.needsImage === false ? checkSupportedProblem(grounded) : grounded;
         return veScanQuickChoice(checked);
       });
       return res.status(200).json({problems:[...localChecked,...problems], model: activeModel, scanStatus: responsePartial ? 'PARTIAL' : 'OK', ...(batching?{missingIds:batch.filter(q=>!recoveredById.has(q.id)).map(q=>q.id)}:{}), attempts, retryAfterSeconds});
