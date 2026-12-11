@@ -3821,7 +3821,7 @@ function calculatorSymbols(value = '') {
       veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner',beta:'Beta Tester',regular:'Regular'}[veAccountRole]);
       document.getElementById('ve-owner-center').hidden=veAccountRole!=='owner';
-      if(['owner','beta'].includes(veAccountRole))document.getElementById('ve-board-pilot').hidden=false;
+      if(['owner','beta'].includes(veAccountRole)){document.getElementById('ve-board-pilot').hidden=false;document.getElementById('ve-mock-access').hidden=true;window.veShowBoardPilot?.();}
       if(veAccountRole==='owner'){veShowOwnerStats();veLoadNotifications();veLoadBetaRequests();}else if(veAccountRole==='regular'){veLoadBetaStatus();}
       }catch{if(currentAuthUser?.id===uid)document.getElementById('ve-account-role').textContent='Account: role unavailable';}
     }
@@ -3967,7 +3967,7 @@ function calculatorSymbols(value = '') {
           } else renderExerciseQuestions(user);
         }
       }
-      if (tabName === 'mock') {const panel=document.getElementById('ve-board-pilot');if(panel&&!panel.hidden)panel.open=true;}
+      if (tabName === 'mock') {const panel=document.getElementById('ve-board-pilot');if(panel&&!panel.hidden){panel.open=true;window.veShowBoardPilot?.();}}
       if (tabName === 'vault') {
         veVaultView('MENU');
       }

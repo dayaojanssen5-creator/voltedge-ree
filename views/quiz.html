@@ -3,21 +3,21 @@
   <button type="button" class="ve-quiz-switch is-active" aria-current="page"><span>Regular Quiz</span><small>50 items / subject</small></button>
   <button type="button" class="ve-quiz-switch" onclick="switchTab('mock')"><span>Mock Exam</span><small>100 items · Weekly</small></button>
 </div>
-<p id="ve-quiz-eval-note" class="text-[11px] text-slate-400">Evaluation updates after all 50 answers. Set expires 24 hours after starting.</p>
+<p id="ve-quiz-eval-note" class="text-[11px] text-slate-400">Results after 50 answers · 24-hour limit</p>
 
-            <aside aria-label="Practice question disclaimer" class="text-[11px] text-slate-400 leading-relaxed px-2 py-1"><strong class="text-slate-300">Independent practice questions.</strong> These questions are for educational review and are not presented as official PRC examination questions. Practice independently, understand the solution, and use AI only as a supplementary guide. VoltEdge REE is not affiliated with or endorsed by PRC or any review center. <button type="button" onclick="openLegalModal('terms')" class="text-sky-300 underline">Terms of Use</button></aside>
+            <aside aria-label="Practice question disclaimer" class="text-[11px] text-slate-400 px-2 py-1">Independent practice, not official PRC questions. <button type="button" onclick="openLegalModal('terms')" class="text-sky-300 underline">Terms of Use</button></aside>
             <!-- SUB-VIEW B: RANDOM 50-ITEM EXERCISE QUIZ -->
             <div id="guide-exercise-panel" class="space-y-3">
               <!-- SUBJECT PICKER SCREEN -->
               <div id="exercise-level-gate" class="bg-[#112240] border border-amber-400/35 rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="space-y-1">
                   <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <span class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-amber-400">RANDOM EXERCISE QUIZ • 50 ITEMS / SUBJECT</span>
+                    <span class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-amber-400">PRACTICE QUIZ</span>
                     <span class="text-[10px] text-slate-400">Shortcuts: <kbd class="kbd-badge">1-4</kbd> Answer • <kbd class="kbd-badge">R</kbd> Breakdown</span>
                   </div>
-                  <h3 class="font-heading font-extrabold text-base text-white">Choose Subject (50 Questions)</h3>
+                  <h3 class="font-heading font-extrabold text-base text-white">Choose Subject</h3>
                   <p class="text-xs text-slate-400 leading-relaxed">
-                    Each subject has 50 questions: <strong class="text-emerald-300">40 solving</strong> and <strong class="text-sky-300">10 theoretical</strong>. Questions from the selected subject's question bank are shuffled together. Pick an answer first to unlock the solution.
+                    <strong class="text-emerald-300">40 solving</strong> + <strong class="text-sky-300">10 theory</strong>. Solutions unlock after answering.
                   </p>
                 </div>
 
@@ -28,7 +28,7 @@
                       <span class="text-xs font-heading font-extrabold text-sky-400">ESAS &amp; PEC</span>
                       <span class="text-[10px] font-mono-code text-slate-400">50 Items</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 leading-snug">40 Solving + 10 Theoretical (RA 7920, PEC, Thermo, Econ, Mechanics).</p>
+                    <p class="text-[11px] text-slate-400 leading-snug">PEC, Thermodynamics, Economics, Mechanics</p>
                   </button>
 
                   <button type="button" id="gate-subj-MATH" onclick="previewGateSubject('MATH')"
@@ -37,7 +37,7 @@
                       <span class="text-xs font-heading font-extrabold text-amber-400">MATHEMATICS</span>
                       <span class="text-[10px] font-mono-code text-slate-400">50 Items</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 leading-snug">40 Solving + 10 Theoretical (Algebra, Calculus, ODE, Laplace, Prob/Stats).</p>
+                    <p class="text-[11px] text-slate-400 leading-snug">Algebra, Calculus, ODE, Probability</p>
                   </button>
 
                   <button type="button" id="gate-subj-EE" onclick="previewGateSubject('EE')"
@@ -46,13 +46,13 @@
                       <span class="text-xs font-heading font-extrabold text-emerald-400">EE PROF</span>
                       <span class="text-[10px] font-mono-code text-slate-400">50 Items</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 leading-snug">40 Solving + 10 Theoretical (Circuits, Machines, Transformers, Power Systems).</p>
+                    <p class="text-[11px] text-slate-400 leading-snug">Circuits, Machines, Transformers, Power Systems</p>
                   </button>
                 </div>
 
                 <button type="button" id="open-selected-exercise-btn" disabled onclick="openExerciseDeckWithSelectedSubject()"
                   class="w-full py-3 rounded-xl bg-[#0A192F] border border-[#1E3A5F] text-slate-500 font-heading font-extrabold text-xs uppercase tracking-wide transition cursor-not-allowed">
-                  Choose ESAS, Mathematics, or EE Prof to Start 50-Item Random Quiz
+                  Select a subject to start
                 </button>
               </div>
 
