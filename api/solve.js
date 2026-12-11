@@ -716,6 +716,8 @@ function checkScanNumerical(problem,detailed=false){
  const [res,l,cap,hz,volts]=nums(m);if(!(res>0&&l>0&&cap>0&&hz>0&&volts>0))return null;const w=2*Math.PI*hz;v=volts/Math.hypot(res,w*l/1000-1/(w*cap/1e6));u='A';f='I=V/√(R²+(ωL−1/ωC)²)';c='ω='+w+' rad/s';
  }else if((m=match('A '+n+'[- ]kVA, '+n+'/'+n+'[- ]kV,? (?:3|three)[- ]phase transformer has a percent impedance of '+n+'%\\. What is the short[- ]circuit current on the '+n+'[- ]kV side'))){
  const [rating,high,low,z,side]=nums(m);if(!(rating>0&&high>0&&low>0&&z>0&&(side===high||side===low)))return null;v=rating/(Math.sqrt(3)*side)/(z/100);u='A';f='Isc=S/(√3 V Zpu)';c=rating+' / (√3 × '+side+' × '+z+'/100)';
+ }else if((m=match('A (?:3|three)[- ]phase motor delivers '+n+' kW at '+n+' V line[- ]to[- ]line, draws '+n+' A and operates at '+n+' power factor\\. Find its efficiency'))){
+ const [p,volts,i,pf]=nums(m);if(!(p>0&&volts>0&&i>0&&pf>0&&pf<=1))return null;v=100*p*1000/(Math.sqrt(3)*volts*i*pf);if(v>100)return null;u='%';f='η=100 Pout/(√3 VL IL PF)';c=p+' × 100000 / (√3 × '+volts+' × '+i+' × '+pf+')';
  }else return null;
  if(!Number.isFinite(v))return null;
  const units={'%':['%',1],A:['A',1],mA:['A',.001],kA:['A',1000],Hz:['Hz',1],kHz:['Hz',1000],W:['W',1],kW:['W',1000],MW:['W',1e6],V:['V',1],kV:['V',1000]};
@@ -967,8 +969,9 @@ export default async function handler(req, res) {
       if(p)return res.status(200).json({problems:[p],model:'local-reasoning',scanStatus:'OK',attempts:[]});
     }
     const localChecked=[];
-    if(batching && !needsVision){
+    if(batching){
       for(const q of batch){
+        if(q.needsImage!==false)continue;
         const input={question:q.question,batchId:q.id,answer:'',subject:'EE',...(quick?{quickOnly:true}:{})};
         const p=(ownerReasoning&&q.needsImage===false?ownerReasoning(input):null)||checkSupportedProblem(input,true);
         if(p.calculationChecked===true && (p.reviewRequired===false || /^No unique correct option — /i.test(p.answer)))localChecked.push(p);
