@@ -935,7 +935,7 @@ function calculatorSymbols(value = '') {
       const u=getActiveUser();if(!u)return;const t=veCoachTopics(u)[0];const topic=veCoachTopicName(t);
       const candidates=[topic,...topic.split(/\s*&\s*|\s*\/\s*/)].filter(Boolean);
       const modes=t?.theory?['THEORY','FORMULA']:['FORMULA','THEORY'];let match=null;
-      for(const mode of modes){for(const query of candidates){if(vaultData.some(x=>x.cat===t?.subject&&(x.type||(isApplicableField(x.formula)?'FORMULA':'THEORY'))===mode&&veVaultSearchScore(x,query)>0)){match={mode,query};break;}}if(match)break;}
+      for(const mode of modes){for(const query of candidates){const matches=vaultData.filter(x=>x.cat===t?.subject&&(x.type||(isApplicableField(x.formula)?'FORMULA':'THEORY'))===mode&&veVaultSearchScore(x,query)>0);const item=matches.find(x=>!veLabsFormulaItems.has(x))||matches.find(x=>veCanUseEngineering());if(item){match={mode:veLabsFormulaItems.has(item)?'LABS':mode,query};break;}}if(match)break;}
       switchTab('vault');veVaultView(match?.mode||modes[0]);setVaultCategory(t?.subject||'ALL');
       document.getElementById('vault-topic').value='';document.getElementById('vault-search').value=match?.query||'';filterVault();
       if(t&&!match)showToast('No exact topic guide found. Showing the subject library instead.');
@@ -3825,14 +3825,25 @@ function calculatorSymbols(value = '') {
     let veAccountRole='regular';
     let veLabsFormulaGeneration=0;
     const veLabsFormulaItems=new Set();
+    function veVaultAccessUI(){
+      const allowed=!!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);
+      const tile=document.getElementById('ve-labs-formula-tile'),label=document.getElementById('ve-labs-formula-access'),role=document.getElementById('ve-vault-role'),base=document.getElementById('ve-foundation-formula-count');
+      if(tile)tile.disabled=!allowed;
+      if(label)label.textContent=allowed?(veLabsFormulaItems.size?veLabsFormulaItems.size+' early-access formulas':'Early access · loading / unavailable'):'🔒 VoltLabs / Owner only';
+      if(role)role.textContent=veAccountRole==='owner'?'Owner access':veAccountRole==='beta'?'VoltLabs access':'Regular access';
+      if(base)base.textContent=vaultData.filter(x=>x.type==='FORMULA'&&!veLabsFormulaItems.has(x)).length+' formulas · all accounts';
+    }
     function veClearLabsFormulas(){
       veLabsFormulaGeneration++;
       for(let i=vaultData.length-1;i>=0;i--)if(veLabsFormulaItems.has(vaultData[i]))vaultData.splice(i,1);
       veLabsFormulaItems.clear();
+      if(activeVaultScope==='labs')veVaultView('MENU');
+      veVaultAccessUI();
       if(document.getElementById('vault-list'))filterVault();
     }
     async function veLoadLabsFormulas(){
       if(!currentAuthUser?.id||!['owner','beta'].includes(veAccountRole)||!supabaseClient)return;
+      veVaultAccessUI();
       const uid=currentAuthUser.id, generation=veLabsFormulaGeneration;
       try{
         const {data,error}=await supabaseClient.from('ve_labs_formulas').select('entry').order('title');
@@ -3843,11 +3854,12 @@ function calculatorSymbols(value = '') {
           if(!item||item.type!=='FORMULA'||!item.title||vaultData.some(x=>x.title===item.title))continue;
           vaultData.push(item);veLabsFormulaItems.add(item);
         }
+        veVaultAccessUI();
         if(document.getElementById('vault-list'))filterVault();
-      }catch(e){console.warn('VoltLabs formula loading failed',e);}
+      }catch(e){if(generation===veLabsFormulaGeneration&&currentAuthUser?.id===uid){const el=document.getElementById('ve-labs-formula-access');if(el)el.textContent='Early-access formulas unavailable';}console.warn('VoltLabs formula loading failed',e);}
     }
     function veCanUseEngineering(){return !!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);}
-    function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'Beta / Owner':'🔒 Beta access';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
+    function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'VoltLabs / Owner':'🔒 VoltLabs / Owner only';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
     function veResetRole(){
       const hybrid=document.getElementById('ve-hybrid-stats');if(hybrid){hybrid.open=false;hybrid.querySelectorAll('[data-hybrid]').forEach(e=>e.textContent='0');}
       window.veResetBoardPilot?.();window.veResetMockMonitor?.();
@@ -4135,6 +4147,7 @@ function calculatorSymbols(value = '') {
 
     let activeVaultCat = 'ALL';
     let activeVaultType = 'ALL';
+    let activeVaultScope = 'foundation';
 
 
     const VE_UNIT_GROUPS=[["Energy / work","J",[["J",1],["kJ",1000],["MJ",1000000],["Wh",3600],["kWh",3600000],["cal (thermochemical)",4.184],["kcal (thermochemical)",4184],["Btu (IT)",1055.05585262],["Btu (thermochemical)",1054.35026444],["hp·h (mechanical)",2684519.537696173]],"1 kWh = 3600 kJ. Example: 2.5 kWh = 9000 kJ. Energy is not power."],["Power","W",[["W",1],["kW",1000],["MW",1000000],["hp (mechanical)",745.6998715822702],["hp (metric)",735.49875],["boiler hp (thermal)",9809.5],["Btu/h (IT)",0.2930710701722222],["TR (refrigeration)",3516.8528420666667]],"1 mechanical hp ≈ 746 W; 1 boiler hp ≈ 9.81 kW thermal; 1 TR ≈ 3.517 kW cooling, not electrical input."],["Pressure","Pa",[["Pa",1],["kPa",1000],["MPa",1000000],["bar",100000],["atm",101325],["psi",6894.757293168],["kgf/cm²",98066.5],["mmHg (conventional)",133.322387415]],"1 atm = 101.325 kPa. Keep gauge and absolute pressure distinct."],["Temperature","K",[["K",1,0],["°C",1,273.15],["°F",0.5555555555555556,255.3722222222222],["°R",0.5555555555555556,0]],"Absolute temperature: K = °C + 273.15; °F = 1.8°C + 32. Use K or °R in absolute-temperature ratios."],["Temperature difference","K difference",[["K difference",1],["°C difference",1],["°F difference",0.5555555555555556],["°R difference",0.5555555555555556]],"A 10°C temperature rise equals 18°F rise. Do not add 32 to a difference."],["Magnetic flux","Wb",[["Wb",1],["mWb",0.001],["µWb",0.000001],["Mx",1e-8]],"1 Wb = 100 million maxwells."],["Magnetic flux density","T",[["T",1],["mT",0.001],["µT",0.000001],["G (gauss)",0.0001]],"20,000 G = 2 T."],["Torque","N·m",[["N·m",1],["kN·m",1000],["lbf·ft",1.3558179483314],["lbf·in",0.1129848290276167],["kgf·m",9.80665]],"Torque is not energy, even though N·m and J have equivalent dimensions."],["Capacitance","F",[["F",1],["mF",0.001],["µF",0.000001],["nF",1e-9],["pF",1e-12]],"0.1 µF = 100 nF = 100,000 pF."],["Inductance","H",[["H",1],["mH",0.001],["µH",0.000001],["nH",1e-9]],"5 mH = 0.005 H."],["Illuminance","lx",[["lx",1],["klx",1000],["fc (foot-candle)",10.763910416709722]],"1 fc ≈ 10.764 lx. Do not confuse lumens, candela and lux."],["Angular speed","rad/s",[["rad/s",1],["rpm",0.10471975511965977],["rev/s",6.283185307179586]],"1800 rpm = 60π rad/s ≈ 188.496 rad/s."],["Length","m",[["m",1],["km",1000],["cm",0.01],["mm",0.001],["µm",0.000001],["in",0.0254],["ft",0.3048],["yd",0.9144],["mi",1609.344],["mil (0.001 in)",0.0000254]],"1 in = 25.4 mm; 1 ft = 0.3048 m."],["Area / conductor cross-section","m²",[["m²",1],["cm²",0.0001],["mm²",0.000001],["in²",0.00064516],["ft²",0.09290304],["circular mil (cmil)",5.067074790974978e-10],["kcmil",5.067074790974978e-7],["ha",10000]],"1 kcmil ≈ 0.5067075 mm². Use PEC conductor tables for actual ampacity, not area alone."],["Mass","kg",[["kg",1],["g",0.001],["mg",0.000001],["t (metric tonne)",1000],["lb (avoirdupois)",0.45359237],["oz (avoirdupois)",0.028349523125]],"1 lb = 0.45359237 kg; mass differs from weight (force)."],["Volume","m³",[["m³",1],["L",0.001],["mL",0.000001],["cm³",0.000001],["ft³",0.028316846592000004],["US gal",0.003785411784],["Imperial gal",0.00454609]],"1 L = 1000 mL. US and Imperial gallons differ."],["Force","N",[["N",1],["kN",1000],["lbf",4.4482216152605],["kgf",9.80665],["dyn",0.00001]],"1 kgf = 9.80665 N (standard gravity)."],["Voltage","V",[["V",1],["mV",0.001],["µV",0.000001],["kV",1000],["MV",1000000]],"1 kV = 1000 V. RMS and peak conversion requires waveform knowledge."],["Current","A",[["A",1],["mA",0.001],["µA",0.000001],["kA",1000]],"180 mA = 0.18 A."],["Resistance","Ω",[["Ω",1],["mΩ",0.001],["kΩ",1000],["MΩ",1000000]],"13.2 kΩ = 13,200 Ω."],["Frequency","Hz",[["Hz",1],["kHz",1000],["MHz",1000000],["GHz",1000000000]],"Philippine AC utility frequency is nominally 60 Hz; use the frequency given in each problem."],["Apparent power","VA",[["VA",1],["kVA",1000],["MVA",1000000]],"kVA is not kW; for real power multiply by power factor under the applicable conditions."],["Reactive power","var",[["var",1],["kvar",1000],["Mvar",1000000]],"1000 var = 1 kvar. Keep reactive and real power distinct."],["Time","s",[["s",1],["ms",0.001],["µs",0.000001],["min",60],["h",3600],["day (24 h)",86400]],"1 h = 3600 s. Use consistent time units in energy and heat-rate equations."],["Angle","rad",[["rad",1],["°",0.017453292519943295],["rev",6.283185307179586]],"180° = π rad; select calculator DEG or RAD to match the problem."]];
@@ -4357,7 +4370,8 @@ function calculatorSymbols(value = '') {
     }
 
     function veVaultView(view, returnFocus = false) {
-      const labels = {FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & SI Prefixes', ENGINEERING:'Engineering Calculator'};
+      const labels = {LABS:'VoltLabs Formulas',FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & SI Prefixes', ENGINEERING:'Engineering Calculator'};
+      if(view==='LABS'&&!veCanUseEngineering()){showToast('VoltLabs formulas are available to beta and owner accounts.');return;}
       if(view==='ENGINEERING'&&!veCanUseEngineering()){showToast('Engineering Calculator is available to beta and owner accounts.');return;}
       if (!Object.prototype.hasOwnProperty.call(labels, view)) view = 'MENU';
       const menu = document.getElementById('ve-vault-menu');
@@ -4368,7 +4382,9 @@ function calculatorSymbols(value = '') {
       const mistakes = document.getElementById('ve-vault-mistakes');
       const isMenu = view === 'MENU';
       const isGuide = view === 'GUIDES' || view === 'SAVED';
-      const isLibrary = view === 'FORMULA' || view === 'THEORY';
+      const isLibrary = view === 'FORMULA' || view === 'THEORY' || view === 'LABS';
+      activeVaultScope=view==='LABS'?'labs':'foundation';
+      const typeFilters=document.getElementById('ve-vault-type-filters');if(typeFilters)typeFilters.classList.toggle('hidden',view==='LABS');
       menu.classList.toggle('hidden', !isMenu);
       back.classList.toggle('hidden', isMenu);
       library.classList.toggle('hidden', !isLibrary);
@@ -4404,7 +4420,7 @@ function calculatorSymbols(value = '') {
         document.getElementById('vault-search').value = '';
         document.getElementById('vault-topic').value = '';
         setVaultCategory('ALL');
-        setVaultType(view);
+        setVaultType(view==='LABS'?'FORMULA':view);
       }
       heading.focus({preventScroll:true});
       window.scrollTo({top:0,behavior:'smooth'});
@@ -4541,12 +4557,15 @@ function calculatorSymbols(value = '') {
       return 1+(title.includes(q)?20:0)+(topic.includes(q)?8:0)+terms.reduce((n,x)=>n+(title.includes(x)?4:0)+(topic.includes(x)?2:0),0);
     }
     function filterVault() {
+      veVaultAccessUI();
       const q = document.getElementById('vault-search').value.toLowerCase();
       const list = document.getElementById('vault-list');
       list.innerHTML = '';
 
       const base = vaultData.filter(item => {
         const itemType = item.type || (isApplicableField(item.formula) ? 'FORMULA' : 'THEORY');
+        const inLabs=veLabsFormulaItems.has(item);
+        if(activeVaultScope==='labs'?!veCanUseEngineering()||!inLabs:inLabs)return false;
         return (activeVaultCat === 'ALL' || item.cat === activeVaultCat) && (activeVaultType === 'ALL' || itemType === activeVaultType);
       });
       const topicSelect=document.getElementById('vault-topic');
