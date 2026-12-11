@@ -3823,11 +3823,13 @@ function calculatorSymbols(value = '') {
     }
 
     let veAccountRole='regular';
+    function veCanUseEngineering(){return !!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);}
+    function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'Beta / Owner':'🔒 Beta access';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
     function veResetRole(){
       const hybrid=document.getElementById('ve-hybrid-stats');if(hybrid){hybrid.open=false;hybrid.querySelectorAll('[data-hybrid]').forEach(e=>e.textContent='0');}
       window.veResetBoardPilot?.();window.veResetMockMonitor?.();
       window.veResetUserDirectory?.();
-      veAccountRole='regular';
+      veAccountRole='regular';veEngAccessUI();
       document.getElementById('ve-beta-request-panel').hidden=true;
       document.getElementById('ve-beta-request-status').textContent='';
       document.getElementById('ve-beta-request-button').disabled=true;
@@ -3840,7 +3842,7 @@ function calculatorSymbols(value = '') {
       veResetRole();const uid=currentAuthUser?.id;if(!uid||!supabaseClient)return;
       try{const {data,error}=await supabaseClient.from('ve_account_roles').select('role').eq('user_id',uid).maybeSingle();
       if(currentAuthUser?.id!==uid)return;if(error)throw error;
-      veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';
+      veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veEngAccessUI();
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner',beta:'Beta Tester',regular:'Regular'}[veAccountRole]);
       document.getElementById('ve-owner-center').hidden=veAccountRole!=='owner';
       if(['owner','beta'].includes(veAccountRole)){document.getElementById('ve-board-pilot').hidden=false;document.getElementById('ve-mock-access').hidden=true;window.veShowBoardPilot?.();}
@@ -4253,32 +4255,86 @@ function calculatorSymbols(value = '') {
       return {subject:'EE',itemType:'FORMULA',question,formula:m.formula,keypoints:vePrefixKeypoints(question,'Given: '+given+'\nRequired: '+m.title+'\nCondition: '+m.condition),steps:'Given: '+given+'\nUse: '+m.formula+'\nEvaluate with the given values.\nFinal answer: '+answer,calculator:m.formula+'\nInputs: '+given,answer,calculationChecked:true,reviewRequired:false,localSolver:true};
     }
     function veEngInit(){
+      if(!veCanUseEngineering())return;
       const g=document.getElementById('ve-eng-group');
       if(!g.options.length)VE_ENG_GROUPS.forEach((name,i)=>g.add(new Option(name,i)));
       veEngMethods();
     }
     function veEngMethods(){
+      if(!veCanUseEngineering())return;
       const g=Number(document.getElementById('ve-eng-group').value),m=document.getElementById('ve-eng-method');
       m.replaceChildren();VE_ENG_METHODS.filter(x=>x.g===g).forEach(x=>m.add(new Option(x.title,x.id)));veEngFields();
     }
     function veEngFields(){
+      if(!veCanUseEngineering())return;
       const m=VE_ENG_METHODS.find(x=>x.id===document.getElementById('ve-eng-method').value),fields=document.getElementById('ve-eng-fields');
       fields.replaceChildren();if(!m)return;
       m.fields.forEach((f,i)=>{const wrap=document.createElement('div'),lab=document.createElement('label'),input=document.createElement('input');lab.textContent=f[0]+' ('+f[1]+')';lab.htmlFor='ve-eng-input-'+i;lab.className='block text-xs text-slate-300 mb-1';input.id=lab.htmlFor;input.type='number';input.step='any';input.value=f[2];input.className='w-full rounded-lg p-2 text-sm bg-[#0A192F] border border-[#1E3A5F] text-white';input.addEventListener('input',veEngRender);wrap.append(lab,input);fields.append(wrap);});veEngRender();
     }
+    function veEngReset(){if(veCanUseEngineering())veEngFields();}
+    function veEngRead(){
+      if(!veCanUseEngineering())return null;
+      const m=VE_ENG_METHODS.find(x=>x.id===document.getElementById('ve-eng-method').value);
+      if(!m)return null;
+      const vals=m.fields.map((_,i)=>document.getElementById('ve-eng-input-'+i)?.value??'');
+      return {m,vals,res:vals.every(x=>x.trim()!=='')?veEngCalculate(m.id,vals.map(Number)):null};
+    }
+    function veEngSubstitute(m,v){
+      const f=x=>veEngFormat(x);
+      const n=v.map(f);
+      switch(m.id){
+        case 'threepower':return 'P = √3 × '+n[0]+' × '+n[1]+' × '+n[2]+' W';
+        case 'ohm':return 'I = '+n[0]+' / '+n[1]+' A';
+        case 'resonance':return 'f₀ = 1 / [2π√('+n[0]+' × '+n[1]+' × 10⁻⁶)] Hz';
+        case 'syncspeed':return 'Nₛ = 120 × '+n[1]+' / '+n[0]+' rpm';
+        case 'treff':return 'Pout = '+n[0]+' × 1000 × '+n[1]+' W\nη = 100 × Pout / (Pout + '+n[2]+' + '+n[3]+')';
+        case 'zbase':return 'Zbase = '+n[0]+'² / '+n[1]+' Ω';
+        default:return m.fields.map((field,i)=>field[0]+' = '+n[i]+' '+field[1]).join('; ');
+      }
+    }
+    async function veEngCopy(){
+      const read=veEngRead();if(!read?.res)return;
+      const value=read.m.title+'\n'+read.res.given+'\n'+read.m.formula+'\n'+read.res.answer;
+      try{await navigator.clipboard.writeText(value);showToast('Result copied.');}
+      catch{showToast('Clipboard unavailable. Select the result to copy.');}
+    }
+    function veEngPowerTriangle(v){
+      const root=document.getElementById('ve-eng-power');root.replaceChildren();root.hidden=true;
+      const [volts,amps,pf]=v,s=Math.sqrt(3)*volts*amps/1000,p=s*pf,q=s*Math.sqrt(Math.max(0,1-pf*pf));
+      if(![s,p,q].every(Number.isFinite))return;
+      root.hidden=false;
+      const fmt=x=>veEngFormat(x);
+      for(const [name,value] of [['Real power',fmt(p)+' kW'],['Apparent power',fmt(s)+' kVA'],['Reactive power magnitude',fmt(q)+' kvar'],['Phase angle',fmt(Math.acos(pf)*180/Math.PI)+'°']]){
+        const row=document.createElement('div');row.className='ve-eng-power-row';const label=document.createElement('span'),out=document.createElement('strong');label.textContent=name;out.textContent=value;row.append(label,out);root.append(row);
+      }
+      if(s<=0)return;
+      const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 300 152');svg.setAttribute('role','img');svg.setAttribute('aria-label','Power triangle showing magnitudes of real, reactive and apparent power');
+      const x=30+105*pf,y=122-105*Math.sqrt(Math.max(0,1-pf*pf));
+      const add=(tag,attrs,txt)=>{const e=document.createElementNS(ns,tag);for(const [k,val] of Object.entries(attrs))e.setAttribute(k,String(val));if(txt)e.textContent=txt;svg.append(e);};
+      add('path',{d:'M30 122 H'+x+' V'+y+' Z',fill:'#38bdf8','fill-opacity':'.12',stroke:'#38bdf8','stroke-width':2});
+      add('text',{x:(30+x)/2,y:140,fill:'#34d399','font-size':12,'text-anchor':'middle'},'P');
+      add('text',{x:x+10,y:(122+y)/2,fill:'#ffbd19','font-size':12},'|Q|');
+      add('text',{x:(30+x)/2-10,y:(122+y)/2-8,fill:'#38bdf8','font-size':12},'S');
+      add('text',{x:190,y:30,fill:'#94a3b8','font-size':11},'Power triangle');
+      add('text',{x:190,y:48,fill:'#94a3b8','font-size':10},'Magnitude only');
+      root.append(svg);
+    }
     function veEngRender(){
-      const m=VE_ENG_METHODS.find(x=>x.id===document.getElementById('ve-eng-method').value);if(!m)return;
-      const vals=m.fields.map((_,i)=>document.getElementById('ve-eng-input-'+i).value);
-      const res=vals.every(x=>x.trim()!=='')?veEngCalculate(m.id,vals.map(Number)):null;
+      const read=veEngRead();if(!read)return;
+      const {m,vals,res}=read;
       document.getElementById('ve-eng-condition').textContent=m.condition;
       document.getElementById('ve-eng-formula').textContent=m.formula;
       document.getElementById('ve-eng-answer').textContent=res?res.answer:'Invalid or incomplete input';
-      document.getElementById('ve-eng-given').textContent=res?vePrefixKeypoints(veEngQuestion(m,vals.map(Number)),res.given):'Check the units and applicability conditions.';
+      document.getElementById('ve-eng-given').textContent=res?veEngSubstitute(m,vals.map(Number)):'Check the input values and units.';
       document.getElementById('ve-eng-example').textContent=res?veEngQuestion(m,vals.map(Number)):'';
+      document.getElementById('ve-eng-copy').disabled=!res;
+      const extra=document.getElementById('ve-eng-power');extra.hidden=true;extra.replaceChildren();
+      if(res&&m.id==='threepower')veEngPowerTriangle(vals.map(Number));
     }
 
     function veVaultView(view, returnFocus = false) {
-      const labels = {FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & SI Prefixes', ENGINEERING:'Engineering Solver'};
+      const labels = {FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & SI Prefixes', ENGINEERING:'Engineering Calculator'};
+      if(view==='ENGINEERING'&&!veCanUseEngineering()){showToast('Engineering Calculator is available to beta and owner accounts.');return;}
       if (!Object.prototype.hasOwnProperty.call(labels, view)) view = 'MENU';
       const menu = document.getElementById('ve-vault-menu');
       const back = document.getElementById('ve-vault-back');
