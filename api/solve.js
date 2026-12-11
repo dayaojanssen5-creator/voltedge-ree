@@ -897,10 +897,19 @@ export default async function handler(req, res) {
     }
     // Solve fully supported text batches without consuming an AI request.
     // Do not bypass image-dependent or ambiguous reference-based questions.
+    let ownerReasoning=null;
+    if(ownerMethodBank&&!needsVision){
+      try{ownerReasoning=(await import('./_knowledge/reasoning-engine.mjs')).solveOwnerReasoning;}catch(e){console.warn('Owner reasoning unavailable',e?.message);}
+    }
+    if(ownerReasoning&&!batching&&!extracting&&typeof textPrompt==='string'){
+      const p=ownerReasoning({question:textPrompt,answer:'',...(quick?{quickOnly:true}:{})});
+      if(p)return res.status(200).json({problems:[p],model:'local-reasoning',scanStatus:'OK',attempts:[]});
+    }
     const localChecked=[];
     if(batching && !needsVision){
       for(const q of batch){
-        const p=checkSupportedProblem({question:q.question,batchId:q.id,answer:'',subject:'EE',...(quick?{quickOnly:true}:{})},true);
+        const input={question:q.question,batchId:q.id,answer:'',subject:'EE',...(quick?{quickOnly:true}:{})};
+        const p=(ownerReasoning&&q.needsImage===false?ownerReasoning(input):null)||checkSupportedProblem(input,true);
         if(p.calculationChecked===true && p.reviewRequired===false)localChecked.push(p);
       }
       const localIds=new Set(localChecked.map(p=>p.batchId));
