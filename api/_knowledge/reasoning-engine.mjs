@@ -4,7 +4,7 @@ const num=(s,re)=>{const m=s.match(re);return m?Number(m[1]):NaN;};
 const rx=(suffix)=>new RegExp(N+'\\s*'+suffix,'i');
 const complex=(s)=>[...s.matchAll(/(\d+(?:\.\d+)?)\s*([+−-])\s*j\s*(\d+(?:\.\d+)?)/gi)].map(m=>[+m[1],(m[2]==='+'?1:-1)*+m[3]]);
 const pf=(s)=>[...s.matchAll(/(?:\b0?\.\d+|\b1\.0+)\s*(?:lagging|leading)/gi)].map(m=>({v:parseFloat(m[0]),sign:/leading/i.test(m[0])?-1:1}));
-function choicesOf(q){const m=[...q.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];if(m.map(x=>x[1]).join('')!=='ABCD')return [];return m.map((x,i)=>({letter:x[1],text:q.slice(x.index+x[0].length,m[i+1]?.index??q.length).trim()}));}
+function choicesOf(q){const m=[...q.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)].slice(-4);if(m.map(x=>x[1]).join('')!=='ABCD')return [];return m.map((x,i)=>({letter:x[1],start:x.index,text:q.slice(x.index+x[0].length,m[i+1]?.index??q.length).trim()}));}
 const rules=[
 
 {topic:'Transformer approximate regulation',match:s=>/transformer/i.test(s)&&/voltage regulation/i.test(s)&&/approximate/i.test(s)&&/single.phase/i.test(s)&&/full.load/i.test(s)&&/referred to (?:the )?high.voltage/i.test(s),solve:s=>{
@@ -49,7 +49,7 @@ const rules=[
 ];
 export function solveOwnerReasoning(problem){
  const q=String(problem.question||''),choices=choicesOf(q);if(choices.length!==4)return null;
- const stem=q.slice(0,q.search(/(?:^|\s)A[.)]\s+/));
+ const stem=q.slice(0,choices[0].start);
  if(/figure|diagram|shown below|shown above|unreadable|\[unclear\]/i.test(stem))return null;
  const matches=rules.filter(r=>r.match(stem)).map(rule=>({rule,r:rule.solve(stem)})).filter(x=>x.r);if(matches.length!==1)return null;
  const {rule,r}=matches[0];if(!r||!Number.isFinite(r.value)||r.value<=0)return null;
