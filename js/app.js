@@ -2709,6 +2709,47 @@ function calculatorSymbols(value = '') {
       veDetailBusy=true;
       try {const n=await autoSaveDraftsToWorkedGuides([draft]);showToast(n?'Saved to Worked Guides':'Already saved or unavailable');} catch(e){showToast(e.message||'Save failed');} finally {veDetailBusy=false;}
     }
+
+    // One timer per account and active run. Retries accumulate active processing time,
+    // excluding the idle/cooldown period between attempts.
+    let veSolveClock=null,veSolveClockInterval=null;
+    function veSolveClockAllowed(){return typeof veCanUseEngineering==='function'&&veCanUseEngineering();}
+    function veSolveClockClear(){
+      clearInterval(veSolveClockInterval);veSolveClockInterval=null;veSolveClock=null;
+      document.getElementById('ve-solve-clock')?.remove();
+    }
+    function veSolveClockPaint(){
+      if(!veSolveClockAllowed()||!veSolveClock||veSolveClock.owner!==currentAuthUser?.id){veSolveClockClear();return;}
+      let el=document.getElementById('ve-solve-clock');
+      if(!el){
+        const anchor=document.getElementById('ocr-status-text')||document.getElementById('auto-result-wrapper');
+        if(!anchor)return;
+        el=document.createElement('div');el.id='ve-solve-clock';
+        el.className='text-xs text-sky-200 border border-sky-400/30 rounded-lg px-3 py-2 mt-2 tabular-nums';
+        el.setAttribute('role','status');el.setAttribute('aria-live','off');
+        // Place outside the progress status row and outside the replaceable result cards.
+        const target=document.getElementById('auto-result-wrapper');
+        if(target)target.before(el);else anchor.parentElement.after(el);
+      }
+      const s=veSolveClock,elapsed=s.elapsed+(s.started===null?0:performance.now()-s.started),seconds=Math.floor(elapsed/1000);
+      const fmt=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+      el.textContent=(s.kind==='scan'?'Scan + solve':'Text solve')+' · '+fmt+' · '+s.status+(s.count!==null?' · '+s.count+' answered':'')+(s.attempts>1?' · '+s.attempts+' attempts':'');
+    }
+    function veSolveClockStart(kind,resume=false){
+      if(!veSolveClockAllowed()){veSolveClockClear();return;}
+      const owner=currentAuthUser?.id;
+      if(!resume||!veSolveClock||veSolveClock.owner!==owner||veSolveClock.kind!==kind){
+        veSolveClockClear();veSolveClock={owner,kind,elapsed:0,started:null,status:'Processing',count:null,attempts:0};
+      }
+      const s=veSolveClock;s.started=performance.now();s.status='Processing';s.attempts++;
+      clearInterval(veSolveClockInterval);veSolveClockPaint();veSolveClockInterval=setInterval(veSolveClockPaint,250);
+    }
+    function veSolveClockFinish(status,count=null){
+      if(!veSolveClock||veSolveClock.started===null)return;
+      const s=veSolveClock;s.elapsed+=performance.now()-s.started;s.started=null;s.status=status;s.count=count;
+      clearInterval(veSolveClockInterval);veSolveClockInterval=null;veSolveClockPaint();
+    }
+
     let scanBatchInProgress = false;
     let retryScanWork = null;
     // A final 502 can mean both providers failed; avoid immediate request storms.
@@ -2719,10 +2760,11 @@ function calculatorSymbols(value = '') {
       if (Date.now() < scanCooldownUntil) { showToast(`AI cooldown: retry in ${Math.ceil((scanCooldownUntil-Date.now())/1000)} seconds.`); return; }
       veClearRetry();
       scanBatchInProgress = true;
+      veSolveClockStart('scan',true);
       document.getElementById('scan-retry-btn').classList.add('hidden');
       try { await retryScanWork(); }
       catch (error) { showToast(error.message || 'Retry failed.'); }
-      finally { scanBatchInProgress = false; }
+      finally { scanBatchInProgress = false; veSolveClockFinish('Interrupted',veResults.length); }
     }
 
     let veScanPhotoOverflow=null;
@@ -2781,6 +2823,7 @@ function calculatorSymbols(value = '') {
       }
 
       scanBatchInProgress = true;
+      veSolveClockStart('scan');
       const files = rawFiles;
       const quickScan = veMode === "quick";
       veClearRetry(); veRetryCount = 0; veQuickContext.clear(); veResults = [];
@@ -3091,6 +3134,7 @@ function calculatorSymbols(value = '') {
           statusText.textContent = quickScan ? `Answers ready • ${solved.size} questions • tap Solution for details` : `Solved ${solved.size} questions • ${savedTotal} new saved`;
           pctText.textContent = '100%'; bar.style.width = '100%';
         }
+        veSolveClockFinish(!failedPages.length&&!missing.length&&allQuestions().length?'Completed':'Partial',solved.size);
         showToast(statusText.textContent);
       }
       try { await runScan(); }
@@ -3098,11 +3142,12 @@ function calculatorSymbols(value = '') {
         statusText.textContent = err.message || 'Scan interrupted';
         errorDetail.textContent = statusText.textContent; errorDetail.classList.remove('hidden');
         showToast(statusText.textContent);
-      } finally { scanBatchInProgress = false; event.target.value = ''; }
+      } finally { scanBatchInProgress = false; veSolveClockFinish('Interrupted',veResults.length); event.target.value = ''; }
     }
 
     function resetScanWorkspace() {
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) { showToast('A scan is still processing.'); return; }
+      veSolveClockClear();
       veClearRetry(); veQuickContext.clear(); veResults = [];
       retryScanWork = null;
       document.getElementById('scan-retry-btn')?.classList.add('hidden');
@@ -3263,6 +3308,7 @@ function calculatorSymbols(value = '') {
       document.getElementById('scan-error-detail')?.classList.add('hidden');
       const btn = document.getElementById('solve-text-btn');
       textSolveInProgress = true;
+      veSolveClockStart('text');
       if (btn) btn.disabled = true;
       showToast('Solving problem(s)...');
       try {
@@ -3277,6 +3323,7 @@ function calculatorSymbols(value = '') {
         const withIds=problems.map((item,i)=>({...item,draftId:`w_${Date.now()}_text${i}`,quickOnly:quickText}));
         for(const item of withIds) veQuickContext.set(item.draftId,{owner,question:item.question,image:null});
         const savedCount = await renderAutoResultCards(withIds,{save:!quickText});
+        veSolveClockFinish(data.scanStatus==='PARTIAL'?'Partial':'Completed',withIds.filter(x=>x.answer).length);
         if (savedCount > 0) {
           showToast(`Solved & saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}`);
         } else {
@@ -3286,6 +3333,7 @@ function calculatorSymbols(value = '') {
         showToast(err.message || 'Connect /api/solve on Vercel to auto-solve');
       } finally {
         textSolveInProgress = false;
+        veSolveClockFinish('Interrupted',veResults.length);
         if (btn) btn.disabled = false;
       }
     }
@@ -3983,6 +4031,7 @@ function calculatorSymbols(value = '') {
     function veCanUseEngineering(){return !!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);}
     function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'Beta / Owner':'🔒 Beta access';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
     function veResetRole(){
+      veSolveClockClear();
       const hybrid=document.getElementById('ve-hybrid-stats');if(hybrid){hybrid.open=false;hybrid.querySelectorAll('[data-hybrid]').forEach(e=>e.textContent='0');}
       window.veResetBoardPilot?.();window.veResetMockMonitor?.();
       window.veResetUserDirectory?.();
