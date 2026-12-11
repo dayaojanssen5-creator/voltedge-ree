@@ -1,0 +1,24 @@
+// Owner experimental method retrieval: curated candidate methods, never answer keys.
+const METHODS=[
+{topic:'Power factor correction',match:/power factor|\bpf\b|capacitor bank|kvar|mvar/i,methods:'Use Qc=P(tan acos PF1−tan acos PF2) for lagging correction at fixed real power; alternative tan θ=√(1−PF²)/PF. For leading use signed Q. Voltage is not needed for var rating; for capacitance allocate Q per branch and use actual branch voltage.'},
+{topic:'Transformer regulation and efficiency',match:/transformer|voltage regulation/i,methods:'Refer V, I, R, X to the same winding. Approx VR%=100 I(R cosθ±X sinθ)/rated V, plus lagging. Alternative per-unit Rpu cosθ±Xpu sinθ. Exact regulation requires phasor magnitude. Efficiency=output/(output+core+I²R loss); copper loss scales as load fraction squared; max efficiency when variable copper loss equals constant core loss.'},
+{topic:'Balanced three-phase networks',match:/three.phase|3.phase|delta.connected|wye.connected|star.connected/i,methods:'Balanced delta: Vphase=VLL, Iline=√3 Iphase. Wye: Vphase=VLL/√3, Iline=Iphase. Compute branch complex current Vphase/Z, then convert. Cross-check S=√3 VLL Iline=3 Vphase Iphase.'},
+{topic:'AC phasor networks',match:/impedance|phasor|alternator|synchronous generator|rlc/i,methods:'Use rectangular complex arithmetic; series Z adds, parallel admittance Y=Σ1/Z, total I=VY; never add current magnitudes unless in phase. Generator Ephase=Vphase+(Ra+jXs)Ia; motor sign reversed. Use lagging current angle negative relative to V. Convert line/phase at end. RLC series X=ωL−1/(ωC).'},
+{topic:'Induction and DC machines',match:/induction motor|rotor copper|slip|dc shunt|dc motor|back emf/i,methods:'Ns=120f/poles; s=(Ns−Nr)/Ns; Pag=rotor copper loss/s, Pdev=(1−s)Pag. DC shunt Ia=Iline−If, If=V/Rf, Eb=V−IaRa; N2/N1=(Eb2/Eb1)(Φ1/Φ2).'},
+{topic:'Protection and faults',match:/relay|pickup|plug setting|fault current|thevenin reactance|\bct\b/i,methods:'CT secondary current=primary current/CT ratio; PSM=secondary fault current/pickup current in secondary amperes; substitute in the stated relay curve and TMS, no assumed curve. Three-phase bolted fault Ipu=Vpu/Z1pu; Ibase=Sbase/(√3 VLLbase).'},
+{topic:'Transmission lines',match:/transmission line|ab\s*cd|nominal\s*[πp]|gmr|gmd|phase spacing|inductance per phase/i,methods:'Nominal π: A=D=1+ZY/2, B=Z, C=Y(1+ZY/4); distinguish nominal T. Transposed line GMD=(Dab Dbc Dca)^(1/3); L=2e−7 ln(GMD/GMR) H/m; multiply by 1e6 for mH/km. Do not use physical radius in place of given GMR.'},
+{topic:'Economy and probability',match:/present worth|net present|salvage|annuity|probability|at least|independent components/i,methods:'NPW=−initial+annual net cash flow(P/A,i,n)+salvage(P/F,i,n), end-of-period unless stated. At least k successes: use binomial sum or complement, with independent constant-p trials; check bounds 0≤P≤1.'},
+{topic:'Fluid and hydro',match:/pump|hydro|head|flow rate|bernoulli/i,methods:'Hydraulic power=ρgQH; pump electrical input divides by pump and motor efficiency; hydro generator output multiplies by efficiencies. Use net/total dynamic head as stated. Check dimensional result W.'},
+{topic:'Laplace and eigenvalues',match:/laplace|eigenvalue|symmetric matrix/i,methods:'Complete square for inverse Laplace and split numerator into shifted s term and constant; verify by forward transform. Eigenvalues solve det(A−λI)=0; for symmetric matrices eigenvalues real, check trace and determinant; verify largest not merely first root.'},
+{topic:'Lighting',match:/illuminance|luminous|candlepower|floodlight|luminaire/i,methods:'Point source E=I cosθ/d² with angle to surface normal; horizontal floor E=Ih/d³. Uniform flux E=Φ/A; lumen method divides required lumens by utilization, maintenance and lumens per fixture. Round fixture counts upward.'},
+{topic:'Numerical analysis',match:/newton|bisection|secant|simpson|trapezoid|interpolation/i,methods:'Choose method explicitly requested. Bisection needs sign-changing continuous bracket; Newton requires nonzero derivative; secant distinct function values; Simpson 1/3 even equal subintervals. Verify residual or approximation error where possible.'}
+];
+export function retrieveOwnerMethods(questions){
+ const output=[];let remaining=4200;
+ for(const [i,q] of questions.slice(0,20).entries()){
+  const stem=String(q||'').split(/(?:^|\s)A[.)]\s+/)[0].slice(0,12000);
+  const matches=METHODS.filter(m=>m.match.test(stem)).slice(0,3);
+  for(const m of matches){const line='Input '+(i+1)+' | '+m.topic+': '+m.methods+'\n';if(line.length>remaining)continue;output.push(line);remaining-=line.length;}
+ }
+ return output.join('');
+}
