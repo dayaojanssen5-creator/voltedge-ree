@@ -730,6 +730,25 @@ function checkSupportedProblem(problem, detailed=false) {
   return {...problem,reviewRequired:problem.reviewRequired===true||/^(?:no correct option|no matching|no exact|cannot determine|insufficient|review required|unreadable)/i.test(String(problem.answer||'').trim())};
 }
 
+// A matching letter/text pair is an integrity check, not proof of engineering accuracy.
+// Do not rewrite an inconsistent AI answer to make it appear correct.
+function veScanQuickChoice(problem) {
+  const q = String(problem.question || '');
+  const a = String(problem.answer || '').trim();
+  const choices = printedChoices(q);
+  const uncertain = /^(?:no (?:correct|unique|matching|exact)|cannot determine|insufficient|review required|unreadable|ambiguous)/i.test(a);
+  if (uncertain) return {...problem, reviewRequired:true};
+  if (choices.length !== 4) {
+    return /(?:^|\s)[A-D][.)]\s+/.test(q) ? {...problem,reviewRequired:true} : problem;
+  }
+  const selected = a.match(/^([A-D])[.)]\s*(.+)$/is);
+  const norm = v => String(v).normalize('NFC').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim().replace(/\.$/,'');
+  const choice = selected && choices.find(c=>c.letter===selected[1].toUpperCase());
+  const value = selected ? selected[2].replace(/\s+\(calculated [^\n]+\)$/i,'') : '';
+  if (!choice || norm(choice.text)!==norm(value)) return {...problem,reviewRequired:true};
+  return problem;
+}
+
 function attachChoiceLetterIfMissing(problem = {}) {
   const qText = String(problem.question || '');
   const ans = String(problem.answer || '').trim();
@@ -873,6 +892,9 @@ export default async function handler(req, res) {
     const expectedFirst = extracting && targetNumber === null && Number.isInteger(expectedFirstQuestionNumber) && expectedFirstQuestionNumber >= 1 && expectedFirstQuestionNumber <= 9999 ? expectedFirstQuestionNumber : null;
     const batching = operation === 'batch';
     const quick = quickAnswer === true && !extracting;
+    // Photo scan batches use stable p<page>q<item> IDs. Keep typed and detailed modes unchanged.
+    const photoQuick = quick && batching && Array.isArray(batchQuestions) &&
+      batchQuestions.length > 0 && batchQuestions.every(q => /^p\d+q\d+$/.test(q?.id || ''));
     // Experimental compact AI profile is authorized server-side; failure defaults to stable.
     let experimentalDetail=false;
     if(fastDetail===true && batching && !quick && Array.isArray(batchQuestions) && batchQuestions.length===1){
@@ -1017,6 +1039,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         if(methods)effectiveInstruction+='\nOWNER METHOD BANK (candidate reference methods, not certified answer keys): identify topic, requested quantity, givens and constraints; compare applicable methods BEFORE computing; reject incompatible formulas; cross-check via an alternative method where possible; do not invent values or claim independent verification from AI review alone. Keep output schema unchanged.\n'+methods;
       }catch(e){console.warn('Owner method bank unavailable',e?.message);}
     }
+    if (photoQuick) effectiveInstruction += '\nSCAN ACCURACY PRIORITY: For each ID separately, identify exactly what is asked, the givens and units; solve from first principles before looking at options. For numerical items independently recompute or check by substitution and dimensional analysis. For theory evaluate each option against the governing principle, including NOT/EXCEPT and limiting conditions. Never carry data or an answer over from a neighboring question. If a unique printed choice is justified, output its letter followed by its exact printed option text, without paraphrasing. If a numerical option matches only at its displayed rounding precision, append (calculated VALUE UNIT). If none matches or the photo conflicts with the transcription, report No correct option or Review required with the actual result; never invent a choice. Keep the final output concise and do not treat a valid JSON record as proof of correctness.';
     const parts = [{ text: effectiveInstruction }];
 
     if (imageBase64) {
@@ -1094,8 +1117,8 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             messages: [{role: 'user', content: [{type: 'text', text: effectiveInstruction}, ...content]}],
             response_format: {type: 'json_object'}
           } : isGroq ? {
-            model, temperature: 0, reasoning_effort: quick || compactDetail ? 'low' : 'medium', include_reasoning: false,
-            max_completion_tokens: quick ? 2500 : 3500,
+            model, temperature: 0, reasoning_effort: photoQuick ? 'medium' : quick || compactDetail ? 'low' : 'medium', include_reasoning: false,
+            max_completion_tokens: photoQuick ? 3500 : quick ? 2500 : 3500,
             messages: [
               {role: 'system', content: effectiveInstruction},
               {role: 'user', content: parts.slice(1).map(p => p.text || '').join('\n')}
@@ -1231,7 +1254,13 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         subject: ['EE','ESAS','MATH'].includes(item.subject) ? item.subject : 'EE',
         answer: String(item.answer || '').trim(), quickOnly: true,
         ...(batching ? {batchId: item.batchId} : {})
-      })).filter(item => item.question && item.answer).map(item=>checkSupportedProblem(item));
+      })).filter(item => item.question && item.answer).map(item=>{
+        if (!photoQuick) return checkSupportedProblem(item);
+        const original = batch.find(q=>q.id===item.batchId);
+        // Never let a text-only formula matcher override an answer that requires a diagram.
+        const checked = original?.needsImage === false ? checkSupportedProblem(item) : item;
+        return veScanQuickChoice(checked);
+      });
       return res.status(200).json({problems:[...localChecked,...problems], model: activeModel, scanStatus: responsePartial ? 'PARTIAL' : 'OK', ...(batching?{missingIds:batch.filter(q=>!recoveredById.has(q.id)).map(q=>q.id)}:{}), attempts, retryAfterSeconds});
     }
     const problems = rawProblems.map(item => {
