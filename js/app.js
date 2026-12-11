@@ -3436,19 +3436,20 @@ function calculatorSymbols(value = '') {
         ? `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Problem' : 'Problems'} Solved • ${autoSavedCount} New Saved`
         : `${lastSolvedDrafts.length} ${lastSolvedDrafts.length === 1 ? 'Answer' : 'Answers'} Available`;
       container.innerHTML = '';
+      const disclaimer=document.createElement('p');disclaimer.className='text-[11px] text-slate-400';disclaimer.textContent='Study aid — AI and local calculations may contain errors. Check the original question and units; flagged items need extra review.';container.appendChild(disclaimer);
 
       lastSolvedDrafts.forEach((draft, idx) => {
         if (draft.quickOnly) {
           const card=document.createElement('div');
           card.className='bg-[#112240] border border-[#1E3A5F] rounded-xl px-3 py-2 space-y-1';
           const longReview=draft.reviewRequired&&draft.answer.length>150;
-          card.innerHTML=`<div class="flex items-center gap-2 flex-wrap"><span class="text-xs text-slate-400">${draft.questionNumber===null ? "Unnumbered item "+draft.displayQuestionNumber : "Q"+draft.questionNumber}</span><span class="flex-1 min-w-0 break-words text-sm font-bold ${draft.reviewRequired ? "text-amber-300" : draft.calculationChecked ? "text-emerald-400" : "text-slate-200"}">${escapeHtml(longReview?'Review required':draft.answer)}</span><button type="button" id="ve-detail-${escapeHtml(draft.id)}" class="border border-slate-600 rounded-full px-3 py-1 text-xs text-slate-200 font-semibold disabled:opacity-50">Solution</button></div><details class="text-[11px] text-slate-400"><summary class="cursor-pointer">Question · ${draft.localSolver ? (draft.cacheHit?'Repeated local calculation · rechecked':'Local calculation · check givens') : 'AI answer, not independently verified'}</summary><div class="mt-2 text-slate-200 ve-scan-question">${veFormatScanQuestion(draft.question)}</div></details>`;
+          card.innerHTML=`<div class="flex items-center gap-2 flex-wrap"><span class="text-xs text-slate-400">${draft.questionNumber===null ? "Unnumbered item "+draft.displayQuestionNumber : "Q"+draft.questionNumber}</span><span class="flex-1 min-w-0 break-words text-sm font-bold ${draft.reviewRequired ? "text-amber-300" : draft.calculationChecked ? "text-emerald-400" : "text-slate-200"}">${escapeHtml(longReview?'Review required':draft.answer)}</span><button type="button" id="ve-detail-${escapeHtml(draft.id)}" class="border border-slate-600 rounded-full px-3 py-1 text-xs text-slate-200 font-semibold disabled:opacity-50">Solution</button></div><details class="text-[11px] text-slate-400"><summary class="cursor-pointer">Question · ${draft.localSolver ? (draft.cacheHit?'Repeated local calculation · rechecked':'Local calculation · check givens') : 'View question'}</summary><div class="mt-2 text-slate-200 ve-scan-question">${veFormatScanQuestion(draft.question)}</div></details>`;
           card.querySelector('button').onclick=()=>veOpenSolution(draft.id);
           if(longReview){const detail=document.createElement('details');detail.className='text-xs text-amber-300';const title=document.createElement('summary');title.className='cursor-pointer';title.textContent='Why review is needed';const reason=document.createElement('p');reason.className='mt-1 break-words';reason.textContent=draft.answer;detail.append(title,reason);card.appendChild(detail);}
           if(veQuickContext.get(draft.id)?.originalImage){
             const re=document.createElement('button');re.type='button';re.className='text-xs text-amber-300 underline';re.textContent=draft.reviewRequired?'Review original choices':'Re-read choices';re.onclick=()=>veRecheckChoice(draft.id);card.appendChild(re);
           }
-          if(draft.reviewRequired){const note=document.createElement('p');note.className='text-xs text-amber-300';note.textContent='Needs review — compare the choices against the original photo.';card.appendChild(note);}
+          if(draft.reviewRequired){const note=document.createElement('p');note.className='text-xs text-amber-300';note.textContent='Needs review — verify the original question and choices.';card.appendChild(note);}
           container.appendChild(card);return;
         }
         const badgeColor = draft.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' :
