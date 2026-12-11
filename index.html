@@ -689,7 +689,7 @@
               <div id="analytics-topic-breakdown-list" class="space-y-2"></div>
             </div>
 
-            <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3">
+            <div class="bg-[#112240] border border-[#1E3A5F] rounded-xl p-3 space-y-2.5">
               <div class="flex items-center gap-3">
                 <div id="profile-initials" class="w-11 h-11 rounded-full bg-amber-400/20 border border-amber-400 text-amber-400 font-heading font-extrabold flex items-center justify-center text-sm shrink-0">EE</div>
                 <div class="min-w-0">
@@ -698,13 +698,14 @@
                 </div>
               </div>
 
-              <div class="space-y-1">
-                <label for="calculator-model" class="text-xs font-bold text-amber-300">Calculator preference</label>
+              <details class="border-t border-[#1E3A5F] pt-2 space-y-2">
+                <summary class="cursor-pointer text-xs font-semibold text-slate-200 py-1">Calculator settings <span class="text-slate-400 font-normal">· Optional</span></summary>
+                <label for="calculator-model" class="text-xs text-slate-300">Your calculator</label>
                 <select id="calculator-model" onchange="saveCalculatorPreference()" class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-lg p-2 text-xs text-white"><option value="auto">Automatic / model-neutral</option><option value="Canon F-789SGA">Canon F-789SGA (transparent casing)</option><option value="Casio fx-570MS">Casio fx-570MS</option></select>
-                <p id="calculator-pref-status" class="text-[10px] text-slate-400" role="status">Used for new AI solutions. Existing saved solutions are unchanged.</p><p class="text-[10px] text-slate-400">Both supported models appear on the <a class="text-sky-300 underline" href="https://www.prc.gov.ph/node/6984" target="_blank" rel="noopener noreferrer">PRC general list</a>; check the applicable REE exam program. Canon F-789SGA requires transparent casing.</p>
-              </div>
-              <details class="rounded-xl border border-[#1E3A5F] p-3 space-y-2">
-                <summary class="cursor-pointer text-sm font-bold text-amber-300">Privacy &amp; Security</summary>
+                <p id="calculator-pref-status" class="text-[10px] text-slate-400" role="status">Optional: tailors calculator instructions for new AI solutions. Quiz scores and saved solutions are unchanged.</p><p class="text-[10px] text-slate-400">Both supported models appear on the <a class="text-sky-300 underline" href="https://www.prc.gov.ph/node/6984" target="_blank" rel="noopener noreferrer">PRC general list</a>; check the applicable REE exam program. Canon F-789SGA requires transparent casing.</p>
+              </details>
+              <details class="border-t border-[#1E3A5F] pt-2 space-y-2">
+                <summary class="cursor-pointer text-xs font-semibold text-slate-200 py-1">Privacy &amp; Security</summary>
                 <div class="grid gap-2 text-xs pt-2">
                   <button type="button" onclick="openLegalModal('terms')" class="text-left text-sky-300 p-2">Terms of Use</button>
                   <button type="button" onclick="openLegalModal('privacy')" class="text-left text-sky-300 p-2">Privacy Notice</button>
@@ -715,8 +716,8 @@
                   <p class="text-[10px] text-slate-400">Requests are handled by email, not automatically. Use your registered email; never send your password. Copyright reports should identify the affected material and your rights or authorization.</p>
                 </div>
               </details>
-              <p id="ve-account-role" class="text-[11px] text-slate-400">Account: Regular</p>
-              <div id="ve-beta-request-panel" hidden class="rounded-xl border border-[#1E3A5F] p-3 space-y-2"><p class="text-xs text-slate-300">Request free beta access for up to 10 scans per day. Owner approval is required; shared AI limits still apply.</p><button id="ve-beta-request-button" type="button" onclick="veRequestBeta()" class="w-full rounded-lg border border-sky-400/40 p-2 text-xs font-bold text-sky-300">Ask for Beta</button><p id="ve-beta-request-status" role="status" class="text-xs text-slate-300"></p></div>
+              <p id="ve-account-role" class="text-[11px] text-slate-400 border-t border-[#1E3A5F] pt-2">Account: Regular</p>
+              <div id="ve-beta-request-panel" hidden class="space-y-1.5"><p class="text-xs text-slate-400">Beta: up to 10 scans/day with approval. Shared limits apply.</p><button id="ve-beta-request-button" type="button" onclick="veRequestBeta()" class="rounded-lg border border-sky-400/40 px-3 py-1.5 text-xs font-semibold text-sky-300 disabled:opacity-50">Ask for Beta</button><p id="ve-beta-request-status" role="status" class="text-xs text-slate-300"></p></div>
               <details id="ve-owner-center" hidden class="rounded-xl border border-amber-400/40 p-3 space-y-3">
                 <summary class="cursor-pointer text-sm font-bold text-amber-300">Owner Control Center <span id="ve-beta-count" hidden class="ml-1 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] text-slate-950"></span></summary>
                 <p class="text-xs text-slate-300">Private account management</p><div class="border border-[#1E3A5F] rounded-lg p-2 space-y-2"><h4 class="text-xs font-bold text-amber-300">Beta access requests</h4><button type="button" onclick="veLoadBetaRequests()" class="text-xs text-sky-300 underline">Refresh requests</button><div id="ve-beta-request-list" class="space-y-2" role="status"></div></div>
@@ -728,7 +729,7 @@
                 <button type="button" onclick="veShowOwnerStats()" class="text-xs text-sky-300 underline">Refresh API counters</button>
                 <p id="ve-owner-stats" class="text-xs text-slate-300 whitespace-pre-wrap"></p><div class="border-t border-[#1E3A5F] pt-3 space-y-2"><h4 class="text-sm font-bold text-amber-300">Notification Settings</h4><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="usage" disabled class="accent-amber-400">AI usage warnings (80% and 100%)</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="provider" disabled class="accent-amber-400">Repeated AI provider failures</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="security" disabled class="accent-amber-400">Critical security alerts</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="website" disabled class="accent-amber-400">Serious website errors</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="summary" disabled class="accent-amber-400">Daily performance summary</label><button type="button" onclick="veSaveNotifications()" class="w-full rounded-lg bg-amber-400 p-2 text-xs font-bold text-slate-950">Save notification settings</button><button type="button" onclick="veLoadNotifications()" class="text-xs text-sky-300 underline">Refresh alerts</button><p id="ve-notify-status" role="status" class="text-xs text-slate-400">Email delivery requires server configuration.</p><div id="ve-notify-events" class="text-xs text-slate-300 whitespace-pre-wrap"></div></div>
               </details>
-              <button onclick="requestLogout()" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-bold text-xs transition flex items-center justify-center gap-2">
+              <button onclick="requestLogout()" class="w-full py-2 border-t border-[#1E3A5F] text-rose-400 hover:text-rose-300 font-semibold text-xs transition flex items-center justify-center gap-2">
                 <span>Log Out / Switch Account</span>
               </button>
             </div>
@@ -4762,12 +4763,12 @@ function calculatorSymbols(value = '') {
       const uid=currentAuthUser?.id;if(!uid||veAccountRole!=='regular')return;
       const panel=document.getElementById('ve-beta-request-panel'),btn=document.getElementById('ve-beta-request-button'),status=document.getElementById('ve-beta-request-status');
       panel.hidden=false;btn.disabled=true;status.textContent='Checking request…';
-      try{const {data,error}=await supabaseClient.from('ve_beta_requests').select('status').eq('user_id',uid).maybeSingle();if(currentAuthUser?.id!==uid||veAccountRole!=='regular')return;if(error)throw error;const state=data?.status;btn.disabled=!!state;status.textContent=state==='pending'?'Request pending owner approval.':state==='declined'?'Request declined.':state==='approved'?'Previous request approved. Contact support if access was revoked.':'';}catch{if(currentAuthUser?.id===uid){status.textContent='Could not check request. Sign in again to retry.';}}
+      try{const {data,error}=await supabaseClient.from('ve_beta_requests').select('status').eq('user_id',uid).maybeSingle();if(currentAuthUser?.id!==uid||veAccountRole!=='regular')return;if(error)throw error;const state=data?.status;btn.disabled=!!state;status.textContent=state==='pending'?'Pending approval.':state==='declined'?'Request declined.':state==='approved'?'Previous request approved. Contact support if access was revoked.':'';}catch{if(currentAuthUser?.id===uid){status.textContent='Could not check request. Sign in again to retry.';}}
     }
     async function veRequestBeta(){
       const uid=currentAuthUser?.id;if(!uid||veAccountRole!=='regular')return;
       const btn=document.getElementById('ve-beta-request-button'),status=document.getElementById('ve-beta-request-status');if(btn.disabled)return;btn.disabled=true;
-      try{const {data,error}=await supabaseClient.rpc('ve_request_beta');if(currentAuthUser?.id!==uid||veAccountRole!=='regular')return;if(error)throw error;status.textContent=data==='pending'?'Request sent. Waiting for owner approval.':data==='approved'?'Already approved. Sign in again to refresh your account.':'Request declined.';}catch{if(currentAuthUser?.id===uid){btn.disabled=false;status.textContent='Could not send request. Please retry.';}}
+      try{const {data,error}=await supabaseClient.rpc('ve_request_beta');if(currentAuthUser?.id!==uid||veAccountRole!=='regular')return;if(error)throw error;status.textContent=data==='pending'?'Pending approval.':data==='approved'?'Already approved. Sign in again to refresh your account.':'Request declined.';}catch{if(currentAuthUser?.id===uid){btn.disabled=false;status.textContent='Could not send request. Please retry.';}}
     }
     async function veLoadBetaRequests(){
       const uid=currentAuthUser?.id;if(!uid||veAccountRole!=='owner')return;
@@ -4827,7 +4828,7 @@ function calculatorSymbols(value = '') {
       document.getElementById('profile-name').textContent = user.name;
       document.getElementById('profile-email').textContent = user.email;
       document.getElementById('calculator-model').value = normalizeCalculatorModel(currentAuthUser?.user_metadata?.calculator_model);
-      document.getElementById('calculator-pref-status').textContent = 'Used for new AI solutions. Existing saved solutions are unchanged.';
+      document.getElementById('calculator-pref-status').textContent = 'Optional: tailors calculator instructions for new AI solutions. Quiz scores and saved solutions are unchanged.';
 
       document.getElementById('exam-schedule-select').value =
         String(user.batch || '').startsWith('September') ? '2027-09-03T08:00:00+08:00' : '2027-04-26T08:00:00+08:00';
