@@ -4485,4 +4485,5 @@ const vaultData = [
   "note": "Each separate limit must converge to a finite value. Split at internal singularities and evaluate one-sided limits independently.",
   "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
   "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked."
-}];
+}
+];
