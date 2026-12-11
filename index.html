@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/main.css?v=vault-mobile-copy-1">
+  <link rel="stylesheet" href="/css/main.css?v=knowledge-all-reference-1">
 
 
 
@@ -387,7 +387,7 @@
             <div id="ve-vault-menu" class="grid grid-cols-2 gap-2" aria-label="Smart Vault sections">
               <button type="button" onclick="veVaultView('FORMULA')" class="text-left p-3 rounded-xl bg-[#112240] border border-amber-400/40"><strong class="text-amber-400 text-xs">Foundation Formulas</strong><p id="ve-foundation-formula-count" class="text-[11px] text-slate-300">Available to all accounts</p></button>
               <button type="button" id="ve-labs-formula-tile" hidden disabled onclick="veVaultView('LABS')" class="hidden text-left p-3 rounded-xl bg-[#112240] border border-violet-400/40 disabled:opacity-75"><strong class="text-violet-300 text-xs">VoltLabs Formulas</strong><p id="ve-labs-formula-access" class="text-[11px] text-slate-300">Owner only</p></button>
-              <button type="button" onclick="veVaultView('THEORY')" class="text-left p-3 rounded-xl bg-[#112240] border border-sky-400/40"><strong class="text-sky-400 text-xs">Engineering Knowledge Bank</strong><p class="text-xs text-slate-300">Curated concepts and reference methods</p></button>
+              <button type="button" onclick="veVaultView('KNOWLEDGE')" class="text-left p-3 rounded-xl bg-[#112240] border border-sky-400/40"><strong class="text-sky-400 text-xs">Engineering Knowledge Bank</strong><p class="text-xs text-slate-300">Curated concepts and reference methods</p></button>
               <button type="button" onclick="veVaultView('GUIDES')" class="text-left p-3 rounded-xl bg-[#112240] border border-emerald-400/40"><strong class="text-emerald-400 text-xs">Smart Guides</strong><p class="text-xs text-slate-300">Worked solutions and calculator techniques</p></button>
               <button type="button" onclick="veVaultView('SAVED')" class="text-left p-3 rounded-xl bg-[#112240] border border-purple-400/40"><strong class="text-purple-300 text-xs">Saved Problems</strong><p class="text-xs text-slate-300">Your personal worked problem collection</p></button>
               <button type="button" id="ve-eng-tile" disabled onclick="veVaultView('ENGINEERING')" class="text-left p-3 rounded-xl bg-[#112240] border border-emerald-400/40"><strong class="text-emerald-300 text-xs">Engineering Calculator</strong><p class="text-xs text-slate-300">55 methods · 14 modules</p><span id="ve-eng-access" class="text-[10px] text-amber-300">🔒 Beta access</span></button>
@@ -487,9 +487,9 @@
             </div>
             <!-- TYPE FILTER (ALL / FORMULAS / THEORETICAL) -->
             <div id="ve-vault-type-filters" class="flex gap-1.5 overflow-x-auto pb-1">
-              <button onclick="setVaultType('ALL')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-sky-400 text-slate-950 shrink-0">All Types</button>
+              <button onclick="setVaultType('ALL')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-sky-400 text-slate-950 shrink-0">All</button>
               <button onclick="setVaultType('FORMULA')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Formulas</button>
-              <button onclick="setVaultType('THEORY')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Theoretical</button>
+              <button onclick="setVaultType('THEORY')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Theory</button>
             </div>
 
             <div id="vault-list" class="space-y-3"></div>
@@ -914,6 +914,6 @@
       </div>
     </div>
   </dialog>
-  <script src="/js/portal-loader.js?v=owner-retired-1"></script>
+  <script src="/js/portal-loader.js?v=knowledge-all-reference-1"></script>
 </body>
 </html>

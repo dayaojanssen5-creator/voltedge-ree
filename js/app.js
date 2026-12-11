@@ -285,8 +285,8 @@
         if(!evidenceHtml)evidenceHtml='<p class="break-words">'+escapeHtml(evidence)+'</p>';
       }
       const status=labels[item.formulaVerification]||item.formulaVerification||'Study reference';
-      if(!item.formulaVerification&&!evidence&&!item.reviewReference&&!item.technicalReview)return '';
-      return '<details class="text-[10px] text-slate-300 rounded-lg border border-[#1E3A5F] px-2 py-1.5"><summary class="cursor-pointer break-words">Reference · '+escapeHtml(status)+'</summary><div class="mt-1 space-y-1">'+(item.formulaEvidenceScope?'<p>'+escapeHtml(item.formulaEvidenceScope)+'</p>':'')+evidenceHtml+(item.reviewReference?'<p>'+escapeHtml(item.reviewReference)+'</p>':'')+(item.formulaVerificationDate?'<p>Audit: '+escapeHtml(item.formulaVerificationDate)+'</p>':'')+(item.technicalReview?'<p class="text-slate-400">'+escapeHtml(item.technicalReview)+'</p>':'')+'</div></details>';
+      if(!item.formulaVerification&&!evidence&&!item.reviewReference&&!item.technicalReview&&!item.formulaEvidenceScope&&!item.formulaVerificationDate)return '<p class="ve-vault-reference ve-vault-reference-missing">Reference: '+(item.sourceStatus==='pending-official-verification'?'Official verification pending':'Source details not documented')+'</p>';
+      return '<details class="ve-vault-reference text-slate-400"><summary class="cursor-pointer break-words">Reference · '+escapeHtml(status)+'</summary><div class="mt-1 space-y-1">'+(item.formulaEvidenceScope?'<p>'+escapeHtml(item.formulaEvidenceScope)+'</p>':'')+evidenceHtml+(item.reviewReference?'<p>'+escapeHtml(item.reviewReference)+'</p>':'')+(item.formulaVerificationDate?'<p>Audit: '+escapeHtml(item.formulaVerificationDate)+'</p>':'')+(item.technicalReview?'<p class="text-slate-400">'+escapeHtml(item.technicalReview)+'</p>':'')+'</div></details>';
     }
     function veFormulaConditionText(item,value){
       const raw=String(value||'');
@@ -4513,7 +4513,7 @@ function calculatorSymbols(value = '') {
     }
 
     function veVaultView(view, returnFocus = false) {
-      const labels = {LABS:'VoltLabs Formulas',FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & SI Prefixes', ENGINEERING:'Engineering Calculator'};
+      const labels = {LABS:'VoltLabs Formulas',FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', KNOWLEDGE:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & SI Prefixes', ENGINEERING:'Engineering Calculator'};
       if(view==='LABS'&&!veCanUsePrivateFormulas()){showToast('This formula collection is private.');return;}
       if(view==='ENGINEERING'&&!veCanUseEngineering()){showToast('Engineering Calculator is available to beta and owner accounts.');return;}
       if (!Object.prototype.hasOwnProperty.call(labels, view)) view = 'MENU';
@@ -4525,7 +4525,7 @@ function calculatorSymbols(value = '') {
       const mistakes = document.getElementById('ve-vault-mistakes');
       const isMenu = view === 'MENU';
       const isGuide = view === 'GUIDES' || view === 'SAVED';
-      const isLibrary = view === 'FORMULA' || view === 'THEORY' || view === 'LABS';
+      const isLibrary = ['FORMULA','THEORY','KNOWLEDGE','LABS'].includes(view);
       activeVaultScope=view==='LABS'?'labs':'foundation';
       const typeFilters=document.getElementById('ve-vault-type-filters');if(typeFilters)typeFilters.classList.toggle('hidden',view==='LABS');
       menu.classList.toggle('hidden', !isMenu);
@@ -4564,7 +4564,7 @@ function calculatorSymbols(value = '') {
         document.getElementById('vault-search').value = '';
         document.getElementById('vault-topic').value = '';
         setVaultCategory('ALL',false);
-        setVaultType(view==='LABS'?'FORMULA':view,false);
+        setVaultType(view==='LABS'?'FORMULA':view==='KNOWLEDGE'?'ALL':view,false);
         filterVault();
       }
       heading.focus({preventScroll:true});
@@ -4766,14 +4766,13 @@ function calculatorSymbols(value = '') {
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-1.5">
               <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${isMy ? `My • ${escapeHtml(displaySubj)}` : escapeHtml(displaySubj)}</span>
-              <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${typeBadgeClass}">${itemType === 'THEORY' ? 'Theoretical' : 'Formula'}</span>
+              <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${typeBadgeClass}">${itemType === 'THEORY' ? 'Theory' : 'Formula'}</span>
             </div>
             <span class="text-[10px] text-slate-400 font-mono-code">${escapeHtml(veVaultTopic(item))}</span>
           </div>
           <h4 class="text-xs font-bold text-white">${escapeHtml(item.title)}</h4>
           ${item.sourceStatus ? `<p class="text-[10px] ${item.sourceStatus === 'pending-official-verification' ? 'text-amber-300' : 'text-emerald-300'}">${item.sourceStatus === 'pending-official-verification' ? 'Study note — official verification pending' : 'Statute / PRC source checked'}</p>` : ''}
           ${itemType === 'FORMULA' ? veFormulaApplicationsHtml(item,user) : ''}
-          ${itemType === 'FORMULA' ? veCompactFormulaReference(item) : (item.technicalReview ? `<p class="text-[10px] text-slate-400">${escapeHtml(item.technicalReview)}</p>` : '')}
           ${item.sourceStatus && itemType === 'FORMULA' && item.answer ? `<p class="text-[11px] text-slate-200">${escapeHtml(item.answer)}</p><p class="text-[11px] text-amber-300">${escapeHtml(item.trap || '')}</p>` : ''}
 
           ${itemType === 'FORMULA' && isApplicableField(item.formula) ? `
@@ -4788,6 +4787,7 @@ function calculatorSymbols(value = '') {
           ` : ''}
 
           ${itemType === 'THEORY' && item.answer ? `<p class="text-xs text-amber-300 font-semibold">${escapeHtml(item.answer)}</p><div class="text-[11px] text-slate-300"><span class="text-amber-400 font-bold">Exam trap / condition:</span> ${escapeHtml(item.trap)}</div>` : ((itemType !== 'FORMULA' || !isApplicableField(item.formula) || (item.condition && veFormulaConditionText(item,item.condition).trim() !== veFormulaConditionText(item,item.note).trim())) && veFormulaConditionText(item,item.note).trim() ? `<div class="ve-vault-study-copy text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(veFormulaConditionText(item,item.note))}</div>` : '')}
+          ${veCompactFormulaReference(item)}
         `;
         batch.appendChild(card);
       });

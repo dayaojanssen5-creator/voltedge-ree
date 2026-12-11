@@ -567,3 +567,9 @@
   #vault-list .ve-vault-study-copy, #vault-list .ve-vault-study-copy .ve-solution-line { font-size: 13px; line-height: 1.6; }
   #vault-list [id^="howto-panel-"] .ve-solution-line { font-size: 13px; line-height: 1.6; }
 }
+
+/* Compact reference footer, intentionally exempt from desktop study-text enlargement. */
+#vault-list .ve-vault-reference { margin-top: 8px; padding: 6px 0 0; border-top: 1px solid #1E3A5F; color: #94a3b8; font-size: 11px !important; line-height: 1.45 !important; overflow-wrap: anywhere; }
+#vault-list .ve-vault-reference > summary, #vault-list .ve-vault-reference p, #vault-list .ve-vault-reference a { font-size: 11px !important; line-height: 1.45 !important; }
+#vault-list .ve-vault-reference > summary { min-height: 24px; }
+#vault-list .ve-vault-reference-missing { opacity: .9; }
