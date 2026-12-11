@@ -1,0 +1,43 @@
+// Owner experimental rules. Exact supported configurations only; never infer missing values.
+const N='(\\d+(?:\\.\\d+)?)';
+const num=(s,re)=>{const m=s.match(re);return m?Number(m[1]):NaN;};
+const rx=(suffix)=>new RegExp(N+'\\s*'+suffix,'i');
+const complex=(s)=>[...s.matchAll(/(\d+(?:\.\d+)?)\s*([+−-])\s*j\s*(\d+(?:\.\d+)?)/gi)].map(m=>[+m[1],(m[2]==='+'?1:-1)*+m[3]]);
+const pf=(s)=>[...s.matchAll(/(?:\b0?\.\d+|\b1\.0+)\s*(?:lagging|leading)/gi)].map(m=>({v:parseFloat(m[0]),sign:/leading/i.test(m[0])?-1:1}));
+function choicesOf(q){const m=[...q.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];if(m.map(x=>x[1]).join('')!=='ABCD')return [];return m.map((x,i)=>({letter:x[1],text:q.slice(x.index+x[0].length,m[i+1]?.index??q.length).trim()}));}
+const rules=[
+{topic:'Balanced delta line current',match:s=>/balanced/i.test(s)&&/delta/i.test(s)&&/line current/i.test(s)&&/impedance/i.test(s)&&!/unbalanced|parallel|series|source impedance|phase current and/i.test(s),solve:s=>{
+ const z=complex(s),v=num(s,rx('(?:-\\s*)?V\\b'));if(z.length!==1||!(v>0)||! /(?:per branch|per phase|each branch)/i.test(s))return;
+ const [r,x]=z[0],mag=Math.hypot(r,x),i=v/mag;
+ return {value:Math.sqrt(3)*i,unit:'A',formula:'I_L=√3 V_L/|Z_φ|',given:'V_L = '+v+' V; Z_φ = '+r+' + j('+x+') Ω',steps:'Balanced delta: V_phase = V_line. |Z| = '+mag+' Ω; phase current = '+i.toFixed(6)+' A; multiply by √3.',check:'Line current is √3 times branch current; do not use the wye relationship.'};}},
+{topic:'Parallel AC current',match:s=>/parallel/i.test(s)&&/total (?:supply |line )?current/i.test(s)&&/impedance|Z\s*_?\s*[12]/i.test(s)&&!/three.phase|delta|wye|series|source impedance/i.test(s),solve:s=>{
+ const z=complex(s),v=num(s,rx('V\\b'));if(z.length!==2||!(v>0)||z.some(([r,x])=>r*r+x*x===0))return;
+ const currents=z.map(([r,x])=>[v*r/(r*r+x*x),-v*x/(r*r+x*x)]),a=currents[0][0]+currents[1][0],b=currents[0][1]+currents[1][1];
+ return {value:Math.hypot(a,b),unit:'A',formula:'I=V/Z₁+V/Z₂',given:'V = '+v+' V; Z₁ = '+z[0].join(', ')+' Ω; Z₂ = '+z[1].join(', ')+' Ω (real, imaginary)',steps:'Compute each branch current as a complex number; sum real and imaginary parts: '+a.toFixed(6)+' + j('+b.toFixed(6)+') A. Take magnitude.',check:'Parallel branch currents must be added as phasors, not magnitudes.'};}},
+{topic:'Y-connected alternator internal voltage',match:s=>/alternator|synchronous generator/i.test(s)&&/Y.connected|wye.connected|star.connected/i.test(s)&&/internal generated line voltage/i.test(s)&&/armature resistance (?:is )?negligible|neglect armature resistance/i.test(s),solve:s=>{
+ const v=num(s,rx('(?:-\\s*)?V\\b')),i=num(s,rx('A\\b')),x=num(s,rx('(?:Ω|ohms?)')),p=pf(s);if(!(v>0&&i>0&&x>0)||p.length!==1||!(p[0].v>0&&p[0].v<=1))return;
+ const c=p[0].v,si=p[0].sign*Math.sqrt(1-c*c),a=v/Math.sqrt(3)+x*i*si,b=x*i*c;
+ return {value:Math.sqrt(3)*Math.hypot(a,b),unit:'V',formula:'E_φ=V_L/√3+jX_s I_a; E_L=√3|E_φ|',given:'V_L = '+v+' V; I_a = '+i+' A; X_s = '+x+' Ω; PF = '+c,steps:'Generator phasor relation: E_phase = '+a.toFixed(6)+' + j'+b.toFixed(6)+' V. Convert its magnitude to line voltage.',check:'Generator adds jXsI; lagging current has negative phase angle. Convert phase to line only at the end.'};}},
+{topic:'Inverse-time overcurrent relay',match:s=>/overcurrent relay/i.test(s)&&/pickup/i.test(s)&&/TMS/i.test(s)&&/0?\.14/.test(s)&&/0?\.02/.test(s),solve:s=>{
+ const ct=s.match(/(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)/),pick=num(s,/pickup(?:\s+current)?(?:\s+of|\s+is|\s*=)?\s*(\d+(?:\.\d+)?)\s*A/i),tms=num(s,/\bTMS\s*(?:=|of|is)?\s*(\d*\.?\d+)/i),fault=num(s,/(?:primary fault(?:\s+current)?|fault current)(?:\s+of|\s+is|\s*=)?\s*(\d+(?:\.\d+)?)\s*A/i);
+ if(!ct||!(+ct[1]>0&&+ct[2]>0&&pick>0&&tms>0&&fault>0)||!/primary fault/i.test(s)||!/0?\.14\s*(?:[×*]\s*)?\(?\s*TMS/i.test(s)||!/M\s*(?:\^|\*\*)\s*\{?0?\.02\}?\s*[-−]\s*1/i.test(s))return;
+ const sec=fault*+ct[2]/+ct[1],m=sec/pick;if(!(m>1))return;
+ return {value:.14*tms/(Math.pow(m,.02)-1),unit:'s',formula:'t=0.14 TMS/(M^0.02−1)',given:'CT = '+ct[1]+':'+ct[2]+'; pickup = '+pick+' A; TMS = '+tms+'; primary fault = '+fault+' A',steps:'Secondary fault current = '+sec+' A; M = '+m+'; substitute in the explicitly supplied curve.',check:'Pickup and fault current must be referred to the same CT secondary.'};}},
+{topic:'Lagging power factor correction',match:s=>/power factor|\bPF\b/i.test(s)&&/capacitor bank|reactive power|compensation/i.test(s)&&!/leading|capacitance|current required/i.test(s),solve:s=>{
+ const p=num(s,rx('MW\\b')),f=pf(s);if(!(p>0)||f.length!==2||!(f[0].v>0&&f[1].v>f[0].v&&f[1].v<=1))return;
+ const t=c=>Math.sqrt(1-c*c)/c;
+ return {value:p*(t(f[0].v)-t(f[1].v)),unit:'Mvar',formula:'Q_c=P(tan θ₁−tan θ₂)',given:'P = '+p+' MW; PF₁ = '+f[0].v+'; PF₂ = '+f[1].v,steps:'Compute tan θ = √(1−PF²)/PF for each condition; subtract the final reactive demand from the initial reactive demand.',check:'Fixed real power and lagging PF correction; voltage is not needed to find reactive power.'};}}
+];
+export function solveOwnerReasoning(problem){
+ const q=String(problem.question||''),choices=choicesOf(q);if(choices.length!==4)return null;
+ const stem=q.slice(0,q.search(/(?:^|\s)A[.)]\s+/));
+ if(/figure|diagram|shown below|shown above|unreadable|\[unclear\]/i.test(stem))return null;
+ const matches=rules.filter(r=>r.match(stem));if(matches.length!==1)return null;
+ const rule=matches[0],r=rule.solve(stem);if(!r||!Number.isFinite(r.value)||r.value<=0)return null;
+ const unit=r.unit.toLowerCase();
+ const parsed=choices.map(c=>{const m=c.text.match(/^(\d+(?:\.\d+)?)\s*([a-zA-Z]+)?\s*$/);if(!m||m[2]&&m[2].toLowerCase()!==unit)return null;const precision=(m[1].split('.')[1]||'').length;return {...c,number:+m[1],tolerance:0.5*10**(-precision)+1e-9};});
+ if(parsed.some(x=>!x))return null;
+ const hits=parsed.filter(c=>Math.abs(c.number-r.value)<=c.tolerance);if(hits.length!==1)return null;
+ const answer=hits[0].letter+'. '+hits[0].text;
+ return {...problem,subject:'EE',itemType:'FORMULA',scanStatus:'OK',answer,calculationChecked:true,reviewRequired:false,reasoningTopic:rule.topic,formula:r.formula,steps:'Given:\n'+r.given+'\nRequired:\n'+rule.topic+'\nCalculation:\n'+r.steps+'\nResult: '+r.value.toPrecision(7)+' '+r.unit+'\nVerification: '+r.check,calculator:'Use direct arithmetic or complex mode as applicable; result '+r.value.toPrecision(7)+' '+r.unit,shortcut:'N/A',keypoints:r.check,distractors:[]};
+}
