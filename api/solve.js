@@ -848,7 +848,15 @@ export default async function handler(req, res) {
     const expectedFirst = extracting && targetNumber === null && Number.isInteger(expectedFirstQuestionNumber) && expectedFirstQuestionNumber >= 1 && expectedFirstQuestionNumber <= 9999 ? expectedFirstQuestionNumber : null;
     const batching = operation === 'batch';
     const quick = quickAnswer === true && !extracting;
-    const compactDetail = fastDetail === true && batching && !quick && Array.isArray(batchQuestions) && batchQuestions.length===1;
+    // Experimental compact AI profile is authorized server-side; failure defaults to stable.
+    let experimentalDetail=false;
+    if(fastDetail===true && batching && !quick && Array.isArray(batchQuestions) && batchQuestions.length===1){
+      try{
+        const roles=await fetch(quotaUrl+'/rest/v1/ve_account_roles?select=role&user_id=eq.'+encodeURIComponent(account.id),{headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey},signal:AbortSignal.timeout(1500)});
+        if(roles.ok){const rows=await roles.json();experimentalDetail=Array.isArray(rows)&&rows.length===1&&['beta','owner'].includes(rows[0].role);}
+      }catch{}
+    }
+    const compactDetail=experimentalDetail;
     let batch = batching && Array.isArray(batchQuestions) ? batchQuestions : [];
     if (batching && (!batch.length || batch.length > (quick ? 10 : 3) || batch.some(q =>
       !q || typeof q.id !== 'string' || !/^[a-zA-Z0-9_-]{1,64}$/.test(q.id) ||
