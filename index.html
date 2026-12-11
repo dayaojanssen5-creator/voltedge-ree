@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/main.css?v=handbook-1">
+  <link rel="stylesheet" href="/css/main.css?v=streak-electric-1">
 
 
 
@@ -194,9 +194,9 @@
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <div class="flex items-center gap-1 bg-[#112240] border border-[#1E3A5F] px-2.5 py-1 rounded-full">
-              <span class="text-xs">⚡</span>
-              <span id="header-streak" class="text-xs font-bold text-amber-400">1d</span>
+            <div id="ve-header-streak-badge" data-streak-tier="0" class="ve-streak-meter flex items-center gap-1 bg-[#112240] border border-[#1E3A5F] px-2.5 py-1 rounded-full" title="Daily login streak">
+              <svg class="ve-streak-bolt" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.8 2 3.5 13h7.2L9.9 22l10.6-12h-7.3l.6-8z"/></svg>
+              <span id="header-streak" class="text-xs font-bold">0d</span>
             </div>
             <button onclick="requestLogout()" title="Log Out" class="p-1.5 rounded-full bg-[#112240] border border-[#1E3A5F] text-slate-400 hover:text-rose-400 hover:border-rose-500/40 transition">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -260,7 +260,7 @@
               <div class="ve-home-muted" style="margin-top:6px"><span id="batch-badge">PRC APRIL 26–27, 2027 REE EXAM</span><br><span id="filing-info">LERIS Filing: Jan 26 – Mar 29, 2027 • Day 1 Starts 8:00 AM PHT</span></div>
               <div class="ve-home-clock"><div><div id="cd-days" class="ve-home-number">--</div><span class="ve-home-muted">Days</span></div><div><div id="cd-hours" class="ve-home-number">--</div><span class="ve-home-muted">Hours</span></div><div><div id="cd-mins" class="ve-home-number">--</div><span class="ve-home-muted">Mins</span></div><div><div id="cd-secs" class="ve-home-number">--</div><span class="ve-home-muted">Secs</span></div></div>
             </div>
-            <div class="ve-dashboard-stats"><div class="ve-home-card ve-dashboard-stat">⚡ Study streak<strong id="ve-home-streak">—</strong></div><div class="ve-home-card ve-dashboard-stat">✓ Quiz progress<strong id="home-exercise-progress">0 / 50</strong></div></div>
+            <div class="ve-dashboard-stats"><div id="ve-home-streak-card" class="ve-home-card ve-dashboard-stat ve-streak-meter" data-streak-tier="0"><div class="ve-streak-label"><svg class="ve-streak-bolt" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.8 2 3.5 13h7.2L9.9 22l10.6-12h-7.3l.6-8z"/></svg><span>Login streak</span></div><strong id="ve-home-streak">0 days</strong></div><div class="ve-home-card ve-dashboard-stat">✓ Quiz progress<strong id="home-exercise-progress">0 / 50</strong></div></div>
 <div class="ve-home-card ve-review"><div class="ve-home-kicker">YOUR NEXT STEP</div><h3 style="margin:8px 0 4px;color:white">Continue your review</h3><p class="ve-home-muted" id="ve-review-subject">Exercise Quiz</p><div class="ve-home-track" style="margin:12px 0 5px"><div id="ve-home-review-bar" style="width:0%;background:#ffbd19"></div></div><div class="ve-home-top ve-home-muted"><span>Exercise progress</span><span id="ve-home-review-pct">0%</span></div><button type="button" id="home-exercise-cta" class="ve-resume" onclick="switchTab('quiz')">Continue practice →</button><span id="home-guide-status" class="sr-only"></span></div>
 <div data-ve-mock-monitor hidden class="ve-home-card"><div class="ve-home-kicker">MOCK EXAM · BETA / OWNER</div><h3 class="text-white font-bold mt-2">Latest score <span data-mock="latest" class="text-violet-300">—</span></h3><p data-mock="active" class="ve-home-muted">—</p><p data-mock="status" class="ve-home-muted">—</p><button type="button" class="ve-resume" onclick="switchTab('mock')">Open Mock Exam →</button></div>
 <div class="ve-home-card ve-ready">
@@ -914,6 +914,6 @@
       </div>
     </div>
   </dialog>
-  <script src="/js/portal-loader.js?v=handbook-1"></script>
+  <script src="/js/portal-loader.js?v=streak-electric-1"></script>
 </body>
 </html>

@@ -1308,9 +1308,8 @@ function calculatorSymbols(value = '') {
         name: localProfile.name || cloudProfile.name,
         school: localProfile.school || cloudProfile.school,
         batch: localProfile.batch || cloudProfile.batch,
-        streak: Math.max(Number(cloudProfile.streak || 0), Number(localProfile.streak || 0)),
-        lastActiveDate: localProfile.lastActiveDate || cloudProfile.lastActiveDate,
-        lastStreakAwardDate: localProfile.lastStreakAwardDate || cloudProfile.lastStreakAwardDate,
+        ...veMergeStreak(cloudProfile,localProfile),
+        lastActiveDate: [localProfile.lastActiveDate,cloudProfile.lastActiveDate].filter(Boolean).sort().pop()||'',
         subjectStats: veCompletedStats({dailyAnswers:mergedAnswers}),
         workedItems: Array.from(workedMap.values()),
         customVaultItems: Array.from(vaultMap.values()),
@@ -1413,7 +1412,7 @@ function calculatorSymbols(value = '') {
         batch: fallbackMeta.batch || authUser.user_metadata?.batch || 'April 2027 REE',
         streak: 1,
         lastActiveDate: getLocalDateKey(),
-        lastStreakAwardDate: '',
+        lastStreakAwardDate: getLocalDateKey(),
         mathPct: 0,
         esasPct: 0,
         eePct: 0,
@@ -1437,26 +1436,35 @@ function calculatorSymbols(value = '') {
       return initialProfile;
     }
 
+    function veStreakDays(value){return Math.max(0,Math.floor(Number(value)||0));}
+    function veStreakTier(days){days=veStreakDays(days);return days===0?0:days<=7?1:days<=14?2:days<=30?3:days<=60?4:days<=99?5:6;}
+    function veMergeStreak(cloud,local){
+      const c=String(cloud.lastStreakAwardDate||''),l=String(local.lastStreakAwardDate||'');
+      if(c>l)return {streak:veStreakDays(cloud.streak),lastStreakAwardDate:c};
+      if(l>c)return {streak:veStreakDays(local.streak),lastStreakAwardDate:l};
+      return {streak:Math.max(veStreakDays(cloud.streak),veStreakDays(local.streak)),lastStreakAwardDate:l||c};
+    }
+    function veNextLoginStreak(user,today){
+      const previous=user.lastStreakAwardDate||user.lastActiveDate||'';
+      const count=veStreakDays(user.streak),gap=previous?getDayDifference(previous,today):Infinity;
+      if(gap<0)return {streak:count,lastStreakAwardDate:user.lastStreakAwardDate||previous};
+      if(gap===0)return {streak:Math.max(1,count),lastStreakAwardDate:today};
+      return {streak:gap===1?count+1:1,lastStreakAwardDate:today};
+    }
+    function veRenderStreak(user){
+      const days=veStreakDays(user?.streak),tier=veStreakTier(days),label=days+' consecutive login '+(days===1?'day':'days');
+      const header=document.getElementById('header-streak'),home=document.getElementById('ve-home-streak');
+      if(header)header.textContent=days+'d';if(home)home.textContent=days+(days===1?' day':' days');
+      for(const id of ['ve-header-streak-badge','ve-home-streak-card']){const el=document.getElementById(id);if(el){el.dataset.streakTier=String(tier);el.title=label;}}
+    }
     async function syncUserStreakOnLogin(user) {
-      if (!user) return user;
-      const todayKey = getLocalDateKey();
-      const anchorDate = user.lastStreakAwardDate || user.lastActiveDate;
-
-      if (!anchorDate) {
-        user.lastActiveDate = todayKey;
+      if(!user)return user;
+      const today=getLocalDateKey(),next=veNextLoginStreak(user,today);
+      if(user.streak!==next.streak||user.lastStreakAwardDate!==next.lastStreakAwardDate||user.lastActiveDate!==today){
+        Object.assign(user,next,{lastActiveDate:today});
         await persistUserProfile(user);
-        return user;
+        return getActiveUser()||user;
       }
-
-      const gap = getDayDifference(anchorDate, todayKey);
-      if (gap > 1) {
-        user.streak = 0;
-      }
-      if (user.lastActiveDate !== todayKey) {
-        user.lastActiveDate = todayKey;
-        await persistUserProfile(user);
-      }
-
       return user;
     }
 
@@ -1889,14 +1897,7 @@ function calculatorSymbols(value = '') {
         if (targetCount === 50 && validIds.every(id=>typeof stored.dailyAnswers?.[id]?.pickedCorrect==='boolean')) {
           for(const id of validIds)stored.dailyAnswers[id].evaluatedSet=true;
           syncRatingDisplay(stored);
-          if (stored.lastStreakAwardDate !== getLocalDateKey()) {
-            stored.streak = (stored.streak || 0) + 1;
-            stored.lastStreakAwardDate = getLocalDateKey();
-            document.getElementById('header-streak').textContent = `${stored.streak}d`;const homeStreak=document.getElementById('ve-home-streak');if(homeStreak)homeStreak.textContent=`${stored.streak||0} days`;
-            showToast(`50-Item Set Complete! Streak: ${stored.streak}d ⚡`);
-          } else {
-            showToast('50-Item Set Complete! Check Analytics for your Theoretical vs. Solving breakdown.');
-          }
+          showToast('50-Item Set Complete! Check Analytics for your Theoretical vs. Solving breakdown.');
         }
       }
 
@@ -4069,8 +4070,7 @@ function calculatorSymbols(value = '') {
       const initials = escapeHtml(user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'EE');
 
       document.getElementById('header-welcome').innerHTML = `Welcome back, <span class="text-slate-200 font-medium">Future Engr. ${firstName}</span>`;
-      document.getElementById('header-streak').textContent = `${user.streak}d`;
-      const homeStreak=document.getElementById('ve-home-streak');if(homeStreak)homeStreak.textContent=`${user.streak||0} days`;
+      veRenderStreak(user);
       const homeDate=document.getElementById('ve-home-date');if(homeDate)homeDate.textContent=new Intl.DateTimeFormat('en-PH',{weekday:'long',month:'long',day:'numeric',timeZone:'Asia/Manila'}).format(new Date());
 
       document.getElementById('profile-initials').textContent = initials;
