@@ -2713,7 +2713,7 @@ function calculatorSymbols(value = '') {
     // One timer per account and run. Scan includes retry and cooldown waits;
     // text solve retains active processing time.
     let veSolveClock=null,veSolveClockInterval=null,veClockRoleRefresh=null;
-    function veSolveClockAllowed(){return typeof veCanUseEngineering==='function'&&veCanUseEngineering();}
+    function veSolveClockAllowed(kind=veSolveClock?.kind){return kind==='scan'?!!currentAuthUser?.id:typeof veCanUseEngineering==='function'&&veCanUseEngineering();}
     function veSolveClockClear(){
       clearInterval(veSolveClockInterval);veSolveClockInterval=null;veSolveClock=null;
       document.getElementById('ve-solve-clock')?.remove();
@@ -2737,7 +2737,7 @@ function calculatorSymbols(value = '') {
       el.textContent=(s.kind==='scan'?'Scan + solve':'Text solve')+' · '+fmt+' · '+s.status+(s.count!==null?' · '+s.count+' answered':'')+(s.attempts>1?' · '+s.attempts+' attempts':'');
     }
     function veSolveClockStart(kind,resume=false){
-      if(!veSolveClockAllowed()){veSolveClockClear();return;}
+      if(!veSolveClockAllowed(kind)){veSolveClockClear();return;}
       const owner=currentAuthUser?.id;
       if(!resume||!veSolveClock||veSolveClock.owner!==owner||veSolveClock.kind!==kind){
         veSolveClockClear();veSolveClock={owner,kind,elapsed:0,started:null,status:'Processing',count:null,attempts:0};
@@ -4057,7 +4057,7 @@ function calculatorSymbols(value = '') {
       if(currentAuthUser?.id!==uid)return;if(error)throw error;
       veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veEngAccessUI();
       veClockRoleRefresh=null;
-      if(!veCanUseEngineering())veSolveClockClear();else if(veSolveClock)veSolveClockPaint();
+      if(!veSolveClockAllowed())veSolveClockClear();else if(veSolveClock)veSolveClockPaint();
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner · Development',beta:'Beta · Experimental',regular:'Regular · Stable'}[veAccountRole]);
       document.getElementById('ve-owner-center').hidden=veAccountRole!=='owner';
       if(['owner','beta'].includes(veAccountRole)){document.getElementById('ve-board-pilot').hidden=false;document.getElementById('ve-mock-access').hidden=true;window.veShowBoardPilot?.();}
