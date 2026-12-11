@@ -2712,13 +2712,14 @@ function calculatorSymbols(value = '') {
 
     // One timer per account and active run. Retries accumulate active processing time,
     // excluding the idle/cooldown period between attempts.
-    let veSolveClock=null,veSolveClockInterval=null;
+    let veSolveClock=null,veSolveClockInterval=null,veClockRoleRefresh=null;
     function veSolveClockAllowed(){return typeof veCanUseEngineering==='function'&&veCanUseEngineering();}
     function veSolveClockClear(){
       clearInterval(veSolveClockInterval);veSolveClockInterval=null;veSolveClock=null;
       document.getElementById('ve-solve-clock')?.remove();
     }
     function veSolveClockPaint(){
+      if(veClockRoleRefresh&&veClockRoleRefresh===currentAuthUser?.id&&veSolveClock?.owner===veClockRoleRefresh&&!veSolveClockAllowed())return;
       if(!veSolveClockAllowed()||!veSolveClock||veSolveClock.owner!==currentAuthUser?.id){veSolveClockClear();return;}
       let el=document.getElementById('ve-solve-clock');
       if(!el){
@@ -2727,9 +2728,9 @@ function calculatorSymbols(value = '') {
         el=document.createElement('div');el.id='ve-solve-clock';
         el.className='text-xs text-sky-200 border border-sky-400/30 rounded-lg px-3 py-2 mt-2 tabular-nums';
         el.setAttribute('role','status');el.setAttribute('aria-live','off');
-        // Place outside the progress status row and outside the replaceable result cards.
-        const target=document.getElementById('auto-result-wrapper');
-        if(target)target.before(el);else anchor.parentElement.after(el);
+        // Keep the frozen timer immediately below the photo/status box, independent of result rendering.
+        const target=document.getElementById('ocr-status-box');
+        if(target)target.after(el);else anchor.parentElement.after(el);
       }
       const s=veSolveClock,elapsed=s.elapsed+(s.started===null?0:performance.now()-s.started),seconds=Math.floor(elapsed/1000);
       const fmt=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
@@ -4030,8 +4031,8 @@ function calculatorSymbols(value = '') {
     }
     function veCanUseEngineering(){return !!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);}
     function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'Beta / Owner':'🔒 Beta access';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
-    function veResetRole(){
-      veSolveClockClear();
+    function veResetRole(preserveClock=false){
+      if(!preserveClock){veClockRoleRefresh=null;veSolveClockClear();}else document.getElementById('ve-solve-clock')?.remove();
       const hybrid=document.getElementById('ve-hybrid-stats');if(hybrid){hybrid.open=false;hybrid.querySelectorAll('[data-hybrid]').forEach(e=>e.textContent='0');}
       window.veResetBoardPilot?.();window.veResetMockMonitor?.();
       window.veResetUserDirectory?.();
@@ -4045,16 +4046,21 @@ function calculatorSymbols(value = '') {
       for(const id of ['ve-beta-email','ve-owner-status','ve-owner-stats','ve-notify-status','ve-notify-events']){const el=document.getElementById(id);if(el){if(id==='ve-beta-email')el.value='';else el.textContent='';}}
     }
     async function veLoadRole(){
-      veResetRole();const uid=currentAuthUser?.id;if(!uid||!supabaseClient)return;
+      // Preserve the active or completed clock across same-account role refreshes.
+      const preservedClock=veSolveClock?.owner===currentAuthUser?.id?veSolveClock:null;
+      veClockRoleRefresh=preservedClock?currentAuthUser?.id:null;
+      veResetRole(!!preservedClock);const uid=currentAuthUser?.id;if(!uid||!supabaseClient){veClockRoleRefresh=null;veSolveClockClear();return;}
       try{const {data,error}=await supabaseClient.from('ve_account_roles').select('role').eq('user_id',uid).maybeSingle();
       if(currentAuthUser?.id!==uid)return;if(error)throw error;
       veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veEngAccessUI();
+      veClockRoleRefresh=null;
+      if(!veCanUseEngineering())veSolveClockClear();else if(veSolveClock)veSolveClockPaint();
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner · Development',beta:'Beta · Experimental',regular:'Regular · Stable'}[veAccountRole]);
       document.getElementById('ve-owner-center').hidden=veAccountRole!=='owner';
       if(['owner','beta'].includes(veAccountRole)){document.getElementById('ve-board-pilot').hidden=false;document.getElementById('ve-mock-access').hidden=true;window.veShowBoardPilot?.();}
       if(veAccountRole==='owner'){veShowOwnerStats();veLoadNotifications();veLoadBetaRequests();}else if(veAccountRole==='regular'){veLoadBetaStatus();}
       await veLoadLabsFormulas();
-      }catch{if(currentAuthUser?.id===uid)document.getElementById('ve-account-role').textContent='Account: role unavailable';}
+      }catch{if(currentAuthUser?.id===uid){veClockRoleRefresh=null;veSolveClockClear();document.getElementById('ve-account-role').textContent='Account: role unavailable';}}
     }
     async function veLoadBetaStatus(){
       const uid=currentAuthUser?.id;if(!uid||veAccountRole!=='regular')return;
