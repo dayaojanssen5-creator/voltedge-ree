@@ -3823,13 +3823,36 @@ function calculatorSymbols(value = '') {
     }
 
     let veAccountRole='regular';
+    let veLabsFormulaGeneration=0;
+    const veLabsFormulaItems=new Set();
+    function veClearLabsFormulas(){
+      veLabsFormulaGeneration++;
+      for(let i=vaultData.length-1;i>=0;i--)if(veLabsFormulaItems.has(vaultData[i]))vaultData.splice(i,1);
+      veLabsFormulaItems.clear();
+      if(document.getElementById('vault-list'))filterVault();
+    }
+    async function veLoadLabsFormulas(){
+      if(!currentAuthUser?.id||!['owner','beta'].includes(veAccountRole)||!supabaseClient)return;
+      const uid=currentAuthUser.id, generation=veLabsFormulaGeneration;
+      try{
+        const {data,error}=await supabaseClient.from('ve_labs_formulas').select('entry').order('title');
+        if(error)throw error;
+        if(generation!==veLabsFormulaGeneration||currentAuthUser?.id!==uid||!['owner','beta'].includes(veAccountRole))return;
+        for(const row of data||[]){
+          const item=row.entry;
+          if(!item||item.type!=='FORMULA'||!item.title||vaultData.some(x=>x.title===item.title))continue;
+          vaultData.push(item);veLabsFormulaItems.add(item);
+        }
+        if(document.getElementById('vault-list'))filterVault();
+      }catch(e){console.warn('VoltLabs formula loading failed',e);}
+    }
     function veCanUseEngineering(){return !!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);}
     function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'Beta / Owner':'🔒 Beta access';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
     function veResetRole(){
       const hybrid=document.getElementById('ve-hybrid-stats');if(hybrid){hybrid.open=false;hybrid.querySelectorAll('[data-hybrid]').forEach(e=>e.textContent='0');}
       window.veResetBoardPilot?.();window.veResetMockMonitor?.();
       window.veResetUserDirectory?.();
-      veAccountRole='regular';veEngAccessUI();
+      veAccountRole='regular';veClearLabsFormulas();veEngAccessUI();
       document.getElementById('ve-beta-request-panel').hidden=true;
       document.getElementById('ve-beta-request-status').textContent='';
       document.getElementById('ve-beta-request-button').disabled=true;
@@ -3847,6 +3870,7 @@ function calculatorSymbols(value = '') {
       document.getElementById('ve-owner-center').hidden=veAccountRole!=='owner';
       if(['owner','beta'].includes(veAccountRole)){document.getElementById('ve-board-pilot').hidden=false;document.getElementById('ve-mock-access').hidden=true;window.veShowBoardPilot?.();}
       if(veAccountRole==='owner'){veShowOwnerStats();veLoadNotifications();veLoadBetaRequests();}else if(veAccountRole==='regular'){veLoadBetaStatus();}
+      await veLoadLabsFormulas();
       }catch{if(currentAuthUser?.id===uid)document.getElementById('ve-account-role').textContent='Account: role unavailable';}
     }
     async function veLoadBetaStatus(){
