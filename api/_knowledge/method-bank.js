@@ -29,7 +29,7 @@ export function scanTrapHints(stem){
 }
 
 export function retrieveOwnerMethods(questions){
- const output=[];let remaining=4200;
+ const output=['For every input: read the entire stem and all choices before declaring missing information. Identify the requested quantity; distinguish essential data from redundant or implicitly derivable data. Try alternative valid equations, cancellation, standard explicitly applicable relationships and logical elimination. Do not invent values or reconstruct unreadable text from guesses. If a unique result follows, answer and explain the derivation; if an assumption is necessary, label it and report conditional results; flag only unresolved essential ambiguity. Choices may check a derivation but must not manufacture missing givens.\n'];let remaining=4200-output[0].length;
  for(const [i,q] of questions.slice(0,20).entries()){
   const stem=String(q||'').split(/(?:^|\s)A[.)]\s+/)[0].slice(0,12000);
   const traps=scanTrapHints(stem);
