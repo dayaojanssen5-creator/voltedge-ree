@@ -2604,40 +2604,28 @@ function calculatorSymbols(value = '') {
     function veCooldown(error) { return Math.max(30, Number(error.retryAfterSeconds) || 60)*1000; }
     // Expand only choices that can be unambiguously recovered from the original transcription.
 
-    function veChoiceConflict(question,answer) {
-      const q=String(question||''), raw=String(answer||'').trim();
-      const marks=[...q.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];
-      if(!marks.length)return false;
-      if(marks.length!==4||marks.map(m=>m[1]).join('')!=='ABCD')return true;
-      const letter=raw.match(/^([A-D])[.)]\s*(.+)$/i);
-      if(!letter)return true;
-      const idx='ABCD'.indexOf(letter[1].toUpperCase());
-      const choice=q.slice(marks[idx].index+marks[idx][0].length,marks[idx+1]?.index??q.length).trim();
-      const normalize=t=>t.normalize('NFKC').toLowerCase().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(/\.$/,'');
-      const value=letter[2].replace(/\s+\(calculated .+\)$/i,'').trim();
-      return !choice||normalize(choice)!==normalize(value);
-    }
-
-    function veAnswerIdentity(question, answer) {
-      const raw=String(answer||'').trim();
-      const q=String(question||'');
-      const markers=[...q.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];
-      const choices=markers.length===4 && markers.map(m=>m[1]).join('')==='ABCD'
-        ? markers.map((m,i)=>({letter:m[1],text:q.slice(m.index+m[0].length,markers[i+1]?.index??q.length).trim()})) : [];
-      const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1').replace(/r\.p\.m\.?/g,'rpm').replace(/\s+/g,' ').replace(/\.$/,'').trim();
-      const letter=raw.match(/^([A-D])(?:[.)]\s*(.*)|\s+(.+)|$)/i);
-      const letterValue=letter ? (letter[2] ?? letter[3] ?? '') : '';
-      if(letter){
-        const c=choices.find(x=>x.letter===letter[1].toUpperCase());
-        if(c && c.text && (!letterValue || norm(letterValue)===norm(c.text))) return {display:c.letter+'. '+c.text,key:'choice:'+c.letter};
-        if(c && letterValue && norm(letterValue).startsWith(norm(c.text)+' (calculated ')) return {display:raw,key:'choice:'+c.letter};
-        return {display:raw,key:norm(raw)};
-      }
-      const matches=choices.filter(c=>norm(c.text)===norm(raw));
-      if(matches.length===1) return {display:matches[0].letter+'. '+matches[0].text,key:'choice:'+matches[0].letter};
-      return {display:raw,key:norm(raw)};
-    }
-    function veAnswersAgree(question,a,b) {
+    function veScanChoices(q){
+ q=String(q||'');const marks=[...q.matchAll(/(?:^|\s)([A-D])[.)]\s*/g)];
+ const candidates=marks.filter(m=>m[1]==='A').map(a=>marks.slice(marks.indexOf(a))).filter(m=>m.length===4&&m.map(x=>x[1]).join('')==='ABCD');
+ if(candidates.length!==1)return [];
+ const m=candidates[0];return m.map((x,i)=>({letter:x[1],text:q.slice(x.index+x[0].length,m[i+1]?.index??q.length).trim()})).filter(x=>x.text);
+}
+function veScanNorm(v){return String(v||'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim().replace(/\.$/,'');}
+function veScanEqual(a,b){return veScanNorm(a)===veScanNorm(b);}
+function veChoiceConflict(question,answer){
+ const c=veScanChoices(question),raw=String(answer||'').trim();
+ if(c.length!==4)return /(?:^|\s)[A-D][.)]/.test(question);
+ const m=raw.match(/^([A-D])(?:[.)]\s*|\s+)(.+)$/s);
+ return !m||!veScanEqual(c.find(x=>x.letter===m[1])?.text,m[2].replace(/\s+\(calculated [^\n]+\)$/i,''));
+}
+function veAnswerIdentity(question,answer){
+ const raw=String(answer||'').trim(),c=veScanChoices(question),m=raw.match(/^([A-D])(?:[.)]\s*|\s+)(.+)$/s);
+ const value=m?m[2].replace(/\s+\(calculated [^\n]+\)$/i,''):raw;
+ const hits=c.filter(x=>veScanEqual(x.text,value));
+ if(hits.length===1&&(!m||hits[0].letter===m[1]))return {display:hits[0].letter+'. '+hits[0].text,key:'choice:'+hits[0].letter};
+ return {display:raw,key:veScanNorm(raw)};
+}
+function veAnswersAgree(question,a,b) {
       return veAnswerIdentity(question,a).key===veAnswerIdentity(question,b).key;
     }
     async function veReadOriginalChoice(context) {
@@ -2906,6 +2894,14 @@ function calculatorSymbols(value = '') {
         document.getElementById('new-item-prompt').value = promptItems.map(q => q.question).join('\n\n');
         if (ordered.length) savedTotal += await renderAutoResultCards(ordered, {save: final && !quickScan, preserveReveal: true});
         const total = allQuestions().length;
+        document.getElementById('ve-scan-diagnostics')?.remove();
+        if(currentAuthUser?.id===ownerId && veAccountRole==='owner'){
+          const panel=document.createElement('details');panel.id='ve-scan-diagnostics';
+          const summary=document.createElement('summary');summary.textContent='Owner · Scan diagnostics';panel.append(summary);
+          const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font-size:12px';
+          pre.textContent=allQuestions().map(q=>{const x=solved.get(q.id);return JSON.stringify({number:getScannedQuestionNumber(q),ocr:q.scanStatus,needsImage:q.needsImage,choices:veScanChoices(q.question).length,question:q.question,answer:x?.answer,source:x?.localSolver?'browser calculation':x?.calculationChecked?'server calculation':x?.scanProvider||'pending',review:x?.reviewRequired,choiceConflict:x?veChoiceConflict(q.question,x.answer):null,error:questionErrors.get(q.id)},null,2);}).join('\n\n');
+          panel.append(pre);document.getElementById('ocr-status-box')?.after(panel);
+        }
         const percent = total ? Math.min(99, Math.round(solved.size / total * 100)) : 0;
         statusText.textContent = `Solved ${solved.size}/${total} recognized questions`;
         pctText.textContent = `${percent}%`; bar.style.width = pctText.textContent;
@@ -3022,7 +3018,7 @@ function calculatorSymbols(value = '') {
             if (q && !solved.has(q.id)) {
               const draftId=`${uploadId}_${q.id}`;
               veQuickContext.set(draftId,{owner:ownerId, question:q.question, originalImage:page.image, image:q.needsImage !== false ? page.image : null});
-              solved.set(q.id, {...item, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
+              solved.set(q.id, {...item, scanProvider:data.model||provider, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
             }
           }
           for (const q of pending) if (!solved.has(q.id)) questionErrors.set(q.id, 'Incomplete AI response');
@@ -4035,6 +4031,7 @@ function calculatorSymbols(value = '') {
     function veCanUseEngineering(){return !!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);}
     function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'Beta / Owner':'🔒 Beta access';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
     function veResetRole(preserveClock=false){
+      document.getElementById('ve-scan-diagnostics')?.remove();
       if(!preserveClock){veClockRoleRefresh=null;veSolveClockClear();}else document.getElementById('ve-solve-clock')?.remove();
       const hybrid=document.getElementById('ve-hybrid-stats');if(hybrid){hybrid.open=false;hybrid.querySelectorAll('[data-hybrid]').forEach(e=>e.textContent='0');}
       window.veResetBoardPilot?.();window.veResetMockMonitor?.();
