@@ -2941,7 +2941,8 @@ function veAnswersAgree(question,a,b) {
           for(const angle of angles){
             if(expired)break;
             const canvas=angle===0?original:canvasFor(angle);
-            let result=await worker.recognize(canvas);
+            const read=async(c,offset=0)=>{const out=await worker.recognize(c,{}, {text:true,blocks:true});out.scanLines=(out.data.blocks||[]).flatMap(b=>(b.paragraphs||[]).flatMap(p=>(p.lines||[]).map(l=>({text:l.text,box:{x0:l.bbox.x0+offset,x1:l.bbox.x1+offset,y0:l.bbox.y0,y1:l.bbox.y1}}))));return out;};
+            let result=await read(canvas);
             // Detect a central vertical whitespace gutter before attempting column OCR.
             if(angle===0&&canvas.width>=canvas.height*0.65&&!expired){
               const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
@@ -2950,9 +2951,9 @@ function veAnswersAgree(question,a,b) {
               let cut=0,lowest=1;for(let x=Math.floor(w*.43);x<w*.57;x+=3){const d=density(x);if(d<lowest){lowest=d;cut=x;}}
               if(cut&&lowest<.015&&density(Math.floor(w*.3))>.025&&density(Math.floor(w*.7))>.025){
                 const parts=[];
-                for(const [left,right] of [[0,cut],[cut,w]]){if(expired)break;const c=document.createElement('canvas');c.width=right-left;c.height=h;c.getContext('2d').drawImage(canvas,left,0,right-left,h,0,0,right-left,h);parts.push(await worker.recognize(c));}
+                for(const [left,right] of [[0,cut],[cut,w]]){if(expired)break;const c=document.createElement('canvas');c.width=right-left;c.height=h;c.getContext('2d').drawImage(canvas,left,0,right-left,h,0,0,right-left,h);parts.push(await read(c,left));}
                 const nums=t=>[...String(t).matchAll(/^\s*(\d{1,4})[.)]\s+\S/gm)].map(m=>Number(m[1]));
-                if(parts.length===2){const a=nums(parts[0].data.text),b=nums(parts[1].data.text);if(a.length>=3&&b.length>=3&&Math.max(...a)<Math.min(...b)){result={data:{text:parts.map(p=>p.data.text).join('\n'),confidence:Math.min(...parts.map(p=>p.data.confidence))}};}}
+                if(parts.length===2){const a=nums(parts[0].data.text),b=nums(parts[1].data.text);if(a.length>=3&&b.length>=3&&Math.max(...a)<Math.min(...b)){result={scanLines:parts.flatMap(p=>p.scanLines||[]),data:{text:parts.map(p=>p.data.text).join('\n'),confidence:Math.min(...parts.map(p=>p.data.confidence))}};}}
               }
             }
             if(expired)break;
@@ -2960,7 +2961,7 @@ function veAnswersAgree(question,a,b) {
             const numbers=[...new Set(lines.map(l=>l.match(/^\s*(?:Q(?:uestion)?\s*)?(\d{1,4})[.)]\s+\S/i)?.[1]).filter(Boolean).map(Number))].slice(0,20);
             const words=String(result.data.text||'').match(/\b(?:the|of|is|and|motor|transformer|which|what|power|current|voltage)\b/gi)||[];
             const score=numbers.length*5+Math.min(words.length,80)+Number(result.data.confidence||0)/5;
-            if(score>best.score)best={canvas,numbers,score,angle,localText:String(result.data.text||''),confidence:Number(result.data.confidence||0)};
+            if(score>best.score)best={canvas,numbers,score,angle,localText:String(result.data.text||''),confidence:Number(result.data.confidence||0),scanLines:result.scanLines||[]};
             if(angle===0&&numbers.length>=8&&result.data.confidence>=75)break;
           }
         })();
@@ -2968,7 +2969,21 @@ function veAnswersAgree(question,a,b) {
         finally{clearTimeout(timer);expired=true;if(worker){try{await worker.terminate()}catch{}}}
         // Require affirmative OCR evidence before rotating; never assume landscape means sideways.
         if(best.angle!==0&&(best.numbers.length<3||best.score<35))best={canvas:original,numbers:[],angle:0};
-        return {base64:best.canvas.toDataURL('image/jpeg',0.91).split(',')[1],mimeType:'image/jpeg',localNumbers:best.numbers,localText:best.localText||'',localConfidence:best.confidence||0,rotation:best.angle};
+        const crops={};
+        const lines=best.scanLines||[];
+        const anchors=lines.map((l,i)=>({i,n:Number(l.text.match(/^\s*(\d{1,4})[.)]\s*\S/)?.[1])})).filter(x=>Number.isFinite(x.n));
+        for(let j=0;j<anchors.length;j++){
+          const a=anchors[j];if(anchors.filter(x=>x.n===a.n).length!==1)continue;
+          const group=lines.slice(a.i,anchors[j+1]?.i??lines.length);
+          if(!group.some(l=>/^\s*D[.)]/.test(l.text)))continue;
+          const boxes=group.map(l=>l.box),pad=18;
+          const x=Math.max(0,Math.floor(Math.min(...boxes.map(b=>b.x0))-pad)),y=Math.max(0,Math.floor(Math.min(...boxes.map(b=>b.y0))-pad));
+          const right=Math.min(best.canvas.width,Math.ceil(Math.max(...boxes.map(b=>b.x1))+pad)),bottom=Math.min(best.canvas.height,Math.ceil(Math.max(...boxes.map(b=>b.y1))+pad));
+          if(right<=x||bottom<=y||bottom-y>best.canvas.height*.65)continue;
+          const c=document.createElement('canvas');c.width=right-x;c.height=bottom-y;c.getContext('2d').drawImage(best.canvas,x,y,c.width,c.height,0,0,c.width,c.height);
+          crops[a.n]=c.toDataURL('image/jpeg',.95).split(',')[1];
+        }
+        return {crops,base64:best.canvas.toDataURL('image/jpeg',0.91).split(',')[1],mimeType:'image/jpeg',localNumbers:best.numbers,localText:best.localText||'',localConfidence:best.confidence||0,rotation:best.angle};
       }
       async function extract(page) {
         if (page.extracted || page.duplicate) return;
@@ -3007,7 +3022,7 @@ function veAnswersAgree(question,a,b) {
           const localText=page.image.localText||'';
           const starts=[...localText.matchAll(/^\s*(\d{1,4})[.)]\s+(?=\S)/gm)];
           for(let i=0;i<starts.length;i++){const m=starts[i],n=Number(m[1]);const block=localText.slice(m.index,starts[i+1]?.index??localText.length);if(localBlocks.has(n))localBlocks.set(n,null);else localBlocks.set(n,block);}
-          const normalizeEvidence=t=>String(t||'').normalize('NFC').replace(/μ/g,'µ').replace(/(\d)\s*(k?)Q(?=\s|[.,;]|$)/g,'$1 $2Ω').replace(/(\d)\s*kw\b/g,'$1 kW').replace(/(\d)\s*([A-Za-zΩµ%]+)/g,'$1$2').replace(/\s+/g,' ').trim();
+          const normalizeEvidence=t=>String(t||'').normalize('NFC').replace(/μ/g,'µ').replace(/(\d)\s*uF\b/g,'$1 µF').replace(/(\d)\s*(k?)Q(?=\s|[.,;]|$)/g,'$1 $2Ω').replace(/(\d)\s*kw\b/g,'$1 kW').replace(/(\d)\s*([A-Za-zΩµ%]+)/g,'$1$2').replace(/\s+/g,' ').trim();
           const stemOf=t=>String(t).split(/\n\s*A[.)]\s*/)[0];
           for(const q of page.questions){
             const local=localBlocks.get(getScannedQuestionNumber(q));
@@ -3082,16 +3097,25 @@ function veAnswersAgree(question,a,b) {
         // Bounded automatic targeted re-read: preserve original IDs and printed numbers.
         for(const page of pages){
           if(pausedReason||!page.extracted||!page.image)continue;
-          const candidates=page.questions.filter(q=>q.scanStatus!=='OK'&&getScannedQuestionNumber(q)!==null);
-          for(const q of candidates.slice(0,2)){
+          const candidates=page.questions.filter(q=>getScannedQuestionNumber(q)!==null&&(q.scanStatus!=='OK'||(q.disputedChoices?.length>=2&&page.image.crops?.[getScannedQuestionNumber(q)]))).sort((a,b)=>Number(b.scanStatus!=='OK')-Number(a.scanStatus!=='OK'));
+          for(const q of candidates.slice(0,3)){
             const number=getScannedQuestionNumber(q);
             if(page.questions.filter(x=>getScannedQuestionNumber(x)===number).length!==1)continue;
             try{
               ensureOwner();
               statusText.textContent='Re-reading question '+number+' from original photo…';
-              const reread=await call({operation:'extract',targetQuestionNumber:number,imageBase64:page.image.base64,mimeType:page.image.mimeType,preferFallback:true});
+              const crop=page.image.crops?.[number];
+              const reread=await call({operation:'extract',targetQuestionNumber:number,imageBase64:crop||page.image.base64,mimeType:page.image.mimeType,preferFallback:true});
               ensureOwner();
               const match=reread.questions?.find(x=>x.scanStatus==='OK'&&getScannedQuestionNumber(x)===number);
+              if(match&&crop&&q.localTranscription&&match.needsImage===false&&veScanChoices(match.question).length===4){
+                const norm=t=>String(t).replace(/μ/g,'µ').replace(/(\d)\s*uF\b/g,'$1 µF').replace(/(\d)\s*(k?)Q(?=\s|[.,;]|$)/g,'$1 $2Ω').replace(/(\d)\s*kw\b/g,'$1 kW').replace(/\s+/g,'').toLowerCase();
+                const stem=t=>String(t).split(/\n\s*A[.)]/)[0];
+                const agrees=[q.question,q.localTranscription].some(t=>norm(stem(t))===norm(stem(match.question)));
+                const localChoices=veScanChoices(q.localTranscription),newChoices=veScanChoices(match.question);
+                const choiceAgreement=localChoices.length===4&&newChoices.every((c,i)=>norm(c.text)===norm(localChoices[i].text));
+                if(agrees&&choiceAgreement){q.question=match.question;q.needsImage=false;q.scanStatus='OK';q.ocrEvidence='cropped reread corroborated';delete q.disputedChoices;questionErrors.delete(q.id);continue;}
+              }
               if(match&&q.localTranscription&&veScanNorm(match.question)!==veScanNorm(q.question)){q.ocrEvidence='conflicting re-read — review original';continue;}
               if(match&&q.localTranscription){q.ocrEvidence='AI re-read agrees; local OCR disagrees';continue;}
               if(match){q.question=match.question;q.needsImage=match.needsImage!==false;q.scanStatus='OK';questionErrors.delete(q.id);}
@@ -3100,7 +3124,7 @@ function veAnswersAgree(question,a,b) {
           page.unreadableCount=page.questions.filter(q=>q.scanStatus!=='OK').length;
         }
         // Only complete, readable, explicitly text-only transcriptions qualify for local calculation.
-        for(const page of pages){if(page.partial||page.overLimit||page.limitUncertain)continue;for(const q of page.questions){if(q.scanStatus!=='OK'||q.needsImage!==false||solved.has(q.id))continue;const local=veHybridTry(q.question,'photo');if(!local)continue;const draftId=`${uploadId}_${q.id}`;veQuickContext.set(draftId,{owner:ownerId,question:q.question,originalImage:page.image,image:null});solved.set(q.id,{...local,draftId,question:q.question,questionNumber:getScannedQuestionNumber({question:q.question}),photoIndex:page.photo,photoTotal:pages.length,quickOnly:quickScan});questionErrors.delete(q.id);}}
+        for(const page of pages){if(page.partial||page.overLimit||page.limitUncertain)continue;for(const q of page.questions){if(q.scanStatus!=='OK'||q.needsImage!==false||solved.has(q.id))continue;const local=veHybridTry(q.question,'photo');if(!local)continue;const draftId=`${uploadId}_${q.id}`;veQuickContext.set(draftId,{owner:ownerId,question:q.question,originalImage:page.image,image:null});solved.set(q.id,{...local,reviewRequired:!!local.reviewRequired||!!q.disputedChoices?.length,draftId,question:q.question,questionNumber:getScannedQuestionNumber({question:q.question}),photoIndex:page.photo,photoTotal:pages.length,quickOnly:quickScan});questionErrors.delete(q.id);}}
         await display(false);
         // Initial allocation by original page position: 10 / 5 / 5.
         // Each provider is serial internally, but the three queues run concurrently.
