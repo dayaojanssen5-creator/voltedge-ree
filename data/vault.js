@@ -1686,8 +1686,8 @@ const vaultData = [
     "sourceStatus": "pending-official-verification",
     "formulaVerification": "pec-secondary-crosscheck",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://pdfcoffee.com/pec1-2017-philippine-electrical-code-part-1-2017-edition-pdf-free.html",
-    "formulaEvidenceScope": "PEC 2017 4.30.2.2 and Table 4.30.4.2; qualifying continuous-duty motor and applicable inverse-time breaker row.",
+    "formulaEvidence": "https://library.donboscomakati.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=25561",
+    "formulaEvidenceScope": "PEC 2017 4.30.2.2 and Table 4.30.4.2; qualifying continuous-duty motor and applicable inverse-time breaker row. See the library catalog for the IIEE print edition; the listing does not verify this rule.",
     "practiceQ": "In a classroom exercise using a 125% conductor-sizing factor and 250% inverse-time breaker limit, a motor has a given table FLC of 20 A. Calculate the respective ampere values before standard-size rules.",
     "howToUse": "Conductor minimum=1.25×20=25 A; initial breaker limit=2.5×20=50 A. Check applicable PEC edition, tables and exceptions before actual design.",
     "exampleStatus": "original-study-example-review-pending"
@@ -4293,8 +4293,8 @@ const vaultData = [
     "sourceStatus": "pending-official-verification",
     "formulaVerification": "pec-secondary-crosscheck",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://pdfcoffee.com/pec1-2017-philippine-electrical-code-part-1-2017-edition-pdf-free.html",
-    "formulaEvidenceScope": "PEC 2017 4.40.2.2(A)(1), including greater current basis and exception."
+    "formulaEvidence": "https://library.donboscomakati.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=25561",
+    "formulaEvidenceScope": "PEC 2017 4.40.2.2(A)(1), including greater current basis and exception. See the library catalog for the IIEE print edition; the listing does not verify this rule."
   },
   {
     "cat": "ESAS",
@@ -4309,8 +4309,8 @@ const vaultData = [
     "sourceStatus": "pending-official-verification",
     "formulaVerification": "pec-secondary-crosscheck",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://pdfcoffee.com/pec1-2017-philippine-electrical-code-part-1-2017-edition-pdf-free.html",
-    "formulaEvidenceScope": "PEC 2017 4.30.2.4; continuous motor group and other load provisions."
+    "formulaEvidence": "https://library.donboscomakati.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=25561",
+    "formulaEvidenceScope": "PEC 2017 4.30.2.4; continuous motor group and other load provisions. See the library catalog for the IIEE print edition; the listing does not verify this rule."
   },
   {
     "cat": "ESAS",
@@ -4325,8 +4325,8 @@ const vaultData = [
     "sourceStatus": "pending-official-verification",
     "formulaVerification": "pec-secondary-crosscheck",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://pdfcoffee.com/pec1-2017-philippine-electrical-code-part-1-2017-edition-pdf-free.html",
-    "formulaEvidenceScope": "PEC 2017 4.30.5.2 and Table 4.30.4.2; check the conditional feeder rule."
+    "formulaEvidence": "https://library.donboscomakati.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=25561",
+    "formulaEvidenceScope": "PEC 2017 4.30.5.2 and Table 4.30.4.2; check the conditional feeder rule. See the library catalog for the IIEE print edition; the listing does not verify this rule."
   },
   {
     "cat": "ESAS",
@@ -4341,8 +4341,8 @@ const vaultData = [
     "sourceStatus": "pending-official-verification",
     "formulaVerification": "pec-secondary-crosscheck",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://pdfcoffee.com/pec1-2017-philippine-electrical-code-part-1-2017-edition-pdf-free.html",
-    "formulaEvidenceScope": "PEC 2017 4.45.1.13(A), including overload-prevented exception."
+    "formulaEvidence": "https://library.donboscomakati.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=25561",
+    "formulaEvidenceScope": "PEC 2017 4.45.1.13(A), including overload-prevented exception. See the library catalog for the IIEE print edition; the listing does not verify this rule."
   },
   {
     "cat": "ESAS",
@@ -4373,8 +4373,8 @@ const vaultData = [
     "sourceStatus": "pending-official-verification",
     "formulaVerification": "pec-secondary-crosscheck",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://pdfcoffee.com/pec1-2017-philippine-electrical-code-part-1-2017-edition-pdf-free.html",
-    "formulaEvidenceScope": "PEC 2017 4.60.1.8(A); motor capacitor conductors have additional condition."
+    "formulaEvidence": "https://library.donboscomakati.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=25561",
+    "formulaEvidenceScope": "PEC 2017 4.60.1.8(A); motor capacitor conductors have additional condition. See the library catalog for the IIEE print edition; the listing does not verify this rule."
   },
   {
     "cat": "ESAS",
@@ -4389,8 +4389,8 @@ const vaultData = [
     "sourceStatus": "pending-official-verification",
     "formulaVerification": "pec-secondary-crosscheck",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://pdfcoffee.com/pec1-2017-philippine-electrical-code-part-1-2017-edition-pdf-free.html",
-    "formulaEvidenceScope": "PEC 2017 6.90.2.2(B)(1)–(2), before and after adjustment requirements."
+    "formulaEvidence": "https://library.donboscomakati.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=25561",
+    "formulaEvidenceScope": "PEC 2017 6.90.2.2(B)(1)–(2), before and after adjustment requirements. See the library catalog for the IIEE print edition; the listing does not verify this rule."
   },
   {
     "cat": "ESAS",
