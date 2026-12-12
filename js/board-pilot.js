@@ -2,7 +2,7 @@
 let run=null,seq=0,statusSeq=0,timer=null;
 function stopTimer(){if(timer!==null)clearInterval(timer);timer=null;}
 const $=id=>document.getElementById(id);
-function allowed(){return ['owner','beta'].includes(veAccountRole)&&!!currentAuthUser?.id;}
+function allowed(){return veAccountRole==='owner'&&!!currentAuthUser?.id;}
 function add(parent,tag,txt,cls){const x=document.createElement(tag);x.textContent=txt;x.className=cls||'';parent.append(x);return x;}
 function key(){return 've-board-pilot:'+run.uid+':'+run.id;}
 function save(){try{localStorage.setItem(key(),JSON.stringify(run.answers));}catch{}}

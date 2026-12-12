@@ -4072,6 +4072,7 @@ function veAnswersAgree(question,a,b) {
       if(!preserveClock){veClockRoleRefresh=null;veSolveClockClear();}else document.getElementById('ve-solve-clock')?.remove();
       const hybrid=document.getElementById('ve-hybrid-stats');if(hybrid){hybrid.open=false;hybrid.querySelectorAll('[data-hybrid]').forEach(e=>e.textContent='0');}
       window.veResetBoardPilot?.();window.veResetMockMonitor?.();
+      const ownerMockSwitch=document.getElementById('ve-owner-mock-switch');if(ownerMockSwitch)ownerMockSwitch.hidden=true;
       window.veResetUserDirectory?.();
       veAccountRole='regular';veClearLabsFormulas();veEngAccessUI();
       document.getElementById('ve-beta-request-panel').hidden=true;
@@ -4094,7 +4095,7 @@ function veAnswersAgree(question,a,b) {
       if(!veSolveClockAllowed())veSolveClockClear();else if(veSolveClock)veSolveClockPaint();
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner · Development',beta:'Beta · Experimental',regular:'Regular · Stable'}[veAccountRole]);
       document.getElementById('ve-owner-center').hidden=veAccountRole!=='owner';
-      if(['owner','beta'].includes(veAccountRole)){document.getElementById('ve-board-pilot').hidden=false;document.getElementById('ve-mock-access').hidden=true;window.veShowBoardPilot?.();}
+      if(veAccountRole==='owner'){const ownerMockSwitch=document.getElementById('ve-owner-mock-switch');if(ownerMockSwitch)ownerMockSwitch.hidden=false;document.getElementById('ve-board-pilot').hidden=false;document.getElementById('ve-mock-access').hidden=true;window.veShowBoardPilot?.();}
       if(veAccountRole==='owner'){veShowOwnerStats();veLoadNotifications();veLoadBetaRequests();}else if(veAccountRole==='regular'){veLoadBetaStatus();}
       await veLoadLabsFormulas();
       }catch{if(currentAuthUser?.id===uid){veClockRoleRefresh=null;veSolveClockClear();document.getElementById('ve-account-role').textContent='Account: role unavailable';}}

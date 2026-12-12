@@ -1,6 +1,6 @@
 (function(){
 let seq=0;
-const allowed=()=>!!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);
+const allowed=()=>!!currentAuthUser?.id&&veAccountRole==='owner';
 const nodes=()=>Array.from(document.querySelectorAll('[data-ve-mock-monitor]'));
 const pct=v=>v==null?'—':Number(v).toFixed(1)+'%';
 function set(n,k,v){const x=n.querySelector('[data-mock="'+k+'"]');if(x)x.textContent=v;}

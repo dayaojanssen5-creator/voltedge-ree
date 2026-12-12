@@ -1657,59 +1657,29 @@ const vaultData = [
   {
     "type": "FORMULA",
     "cat": "ESAS",
+    "topic": "PEC formulas",
     "title": "PEC Voltage Drop (Single-Phase & Three-Phase)",
     "formula": "$$\\text{VD}_{1\\phi} = \\frac{2 K I L}{\\text{CM}}, \\quad \\text{VD}_{3\\phi} = \\frac{\\sqrt{3} K I L}{\\text{CM}}$$",
-    "calc": "Copper K ≈ 12.9 Ω·CM/ft; Aluminum K ≈ 21.2 Ω·CM/ft (L = one-way length in ft)",
-    "note": "Resistive approximation for one-way conductor length in feet, circular mils and K in Ω·cmil/ft; unity power factor or DC assumption. For AC with significant reactance or nonunity PF, use impedance-based calculation. 3% branch and 5% combined are efficiency guidance in the cited fine-print note, not a universal mandatory limit. Reference: PEC 2017 Part 1 §2.10.2.1(A), FPN No. 4; secondary reproduction: https://filipinoengineer.com/wiki/PEC%3APhilippine_Electrical_Code_2017_Part_1/Chapter_2._Wiring_and_Protection/Article_2.10_-_Branch_Circuits.",
-    "topic": "PEC formulas",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; official PEC edition/table verification pending.",
-    "reviewReference": "PEC 2017 Part 1 §2.10.2.1(A), FPN No. 4; secondary reproduction: https://filipinoengineer.com/wiki/PEC%3APhilippine_Electrical_Code_2017_Part_1/Chapter_2._Wiring_and_Protection/Article_2.10_-_Branch_Circuits",
-    "sourceStatus": "pending-official-verification",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
-    "practiceQ": "For a classroom voltage-drop estimate, a single-phase copper circuit carries 20 A over 100 ft one way. Use K=12.9 Ω·CM/ft and conductor area 10,000 CM. Estimate voltage drop.",
-    "howToUse": "VD=2×12.9×20×100/10,000=5.16 V. This is a simplified study estimate, not a code-compliance determination.",
-    "exampleStatus": "original-study-example-review-pending"
+    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
     "cat": "ESAS",
+    "topic": "PEC formulas",
     "title": "PEC Motor Branch Circuit Conductor & OCPD",
     "formula": "$$I_{\\text{cond}} \\ge 1.25\\, I_{\\text{FLC}}, \\quad I_{\\text{breaker (inv-time)}} \\le 2.50\\, I_{\\text{FLC}}$$",
-    "calc": "Use applicable code table full-load current where required; exceptions exist. Motor overload protection is a separate calculation, commonly based on nameplate current.",
-    "note": "For a qualifying continuous-duty single motor, use applicable code-table FLC rather than nameplate when required. The 250% value is a common table maximum for specified motors and inverse-time breakers, not a universal limit; standard-size and starting exceptions may apply. Overload protection is separate. Reference: PEC 2017 Part 1 §4.30.2.2(A), Table 4.30.4.2; secondary worked example: https://filipinoengineer.com/blog/2026/04/pec-2017-motors-motor-circuits-controllers-for-a-single-motor.html. The reproduced 2017 motor table supports 250% inverse-time breaker for the stated motor class, subject to exceptions and actual motor type.",
-    "topic": "PEC formulas",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; official PEC edition/table verification pending.",
-    "reviewReference": "PEC 2017 Part 1 §4.30.2.2(A), Table 4.30.4.2; secondary worked example: https://filipinoengineer.com/blog/2026/04/pec-2017-motors-motor-circuits-controllers-for-a-single-motor.html",
-    "sourceStatus": "pending-official-verification",
-    "formulaVerification": "pec-secondary-crosscheck",
-    "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://library.donboscomakati.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=25561",
-    "formulaEvidenceScope": "PEC 2017 4.30.2.2 and Table 4.30.4.2; qualifying continuous-duty motor and applicable inverse-time breaker row. See the library catalog for the IIEE print edition; the listing does not verify this rule.",
-    "practiceQ": "In a classroom exercise using a 125% conductor-sizing factor and 250% inverse-time breaker limit, a motor has a given table FLC of 20 A. Calculate the respective ampere values before standard-size rules.",
-    "howToUse": "Conductor minimum=1.25×20=25 A; initial breaker limit=2.5×20=50 A. Check applicable PEC edition, tables and exceptions before actual design.",
-    "exampleStatus": "original-study-example-review-pending"
+    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
     "cat": "ESAS",
+    "topic": "PEC formulas",
     "title": "PEC Continuous vs. Non-Continuous Load Sizing",
     "formula": "$$I_{\\text{OCPD/cond}} \\ge 1.25\\, I_{\\text{continuous}} + 1.00\\, I_{\\text{non-continuous}}$$",
-    "calc": "1.25 × Continuous Load + Non-continuous Load",
-    "note": "Minimum conductor ampacity and OCPD sizing are separate requirements; the displayed general rule is for applicable branch circuits, subject to listed 100%-rated assemblies and other exceptions. Reference: PEC 2017 Part 1 §2.10.2.1(A), §2.10.2.2(A); secondary reproduction: https://filipinoengineer.com/wiki/PEC%3APhilippine_Electrical_Code_2017_Part_1/Chapter_2._Wiring_and_Protection/Article_2.10_-_Branch_Circuits.",
-    "topic": "PEC formulas",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; official PEC edition/table verification pending.",
-    "reviewReference": "PEC 2017 Part 1 §2.10.2.1(A), §2.10.2.2(A); secondary reproduction: https://filipinoengineer.com/wiki/PEC%3APhilippine_Electrical_Code_2017_Part_1/Chapter_2._Wiring_and_Protection/Article_2.10_-_Branch_Circuits",
-    "sourceStatus": "pending-official-verification",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
-    "practiceQ": "A study circuit has a 16 A continuous load and 9 A noncontinuous load. Using the stated 125%/100% rule, find the calculated minimum current rating before standard-size selection.",
-    "howToUse": "1.25×16+9=29 A. Actual selection requires the applicable PEC provisions and equipment ratings.",
-    "exampleStatus": "original-study-example-review-pending"
+    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -3575,498 +3545,6 @@ const vaultData = [
   {
     "cat": "ESAS",
     "type": "THEORY",
-    "topic": "PEC 2017",
-    "title": "Purpose and minimum safety",
-    "answer": "Practical protection of people and property against electrical hazards; compliance sets a minimum safety baseline, not a guarantee of efficiency or future capacity.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC 2017",
-    "title": "Mandatory versus permissive rules",
-    "answer": "Mandatory provisions require or prohibit actions; permissive provisions allow alternatives without requiring them.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC 2017",
-    "title": "Explanatory notes and appendices",
-    "answer": "Informational material is distinguished from enforceable requirements.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC 2017",
-    "title": "Approval and enforcement",
-    "answer": "Lecture identifies the Board of Electrical Engineering under PRC and the Office of the Building Official in implementation. Check official authority and jurisdiction.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC 2017",
-    "title": "Scope and exclusions",
-    "answer": "Lecture covers building and premises wiring and associated equipment, with exclusions for certain vehicle, aircraft and railway rolling-stock installations.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC 2017",
-    "title": "Electrical inspection",
-    "answer": "Consider installation suitability, mechanical integrity, connection space, insulation, heating, arcing and equipment ratings.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Service and wiring",
-    "title": "Service drop and lateral",
-    "answer": "A service drop is overhead supply conductors to the service point; a service lateral is the underground counterpart.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Service and wiring",
-    "title": "Service equipment",
-    "answer": "Main supply control and disconnecting equipment, commonly switches or circuit breakers and associated protective devices.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Service and wiring",
-    "title": "Service entrance conductors",
-    "answer": "Conductors connecting the service equipment to the applicable service supply connection.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Service and wiring",
-    "title": "Feeder versus branch circuit",
-    "answer": "A feeder supplies the final branch-circuit protective device; branch-circuit conductors extend from that device to outlets.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Service and wiring",
-    "title": "Panelboard versus switchboard",
-    "answer": "Panelboards are typically front-access cabinet assemblies; switchboards are larger assemblies with buses, switching and protective devices.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Service and wiring",
-    "title": "Nominal voltage",
-    "answer": "Assigned voltage designation; actual operating voltage can differ.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Service and wiring",
-    "title": "Wiring method categories",
-    "answer": "Lecture groups methods into wiring on insulators, cable wiring and raceway methods. Suitability depends on installation conditions.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Service and wiring",
-    "title": "Service clearance and burial depth",
-    "answer": "Lecture lists overhead clearances and burial depths by installation type. Do not use a single value universally; consult official PEC tables and exceptions.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Hazardous locations",
-    "title": "Class I",
-    "answer": "Flammable gases or vapors may form ignitable mixtures.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Hazardous locations",
-    "title": "Class II",
-    "answer": "Hazards arise from combustible dust.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Hazardous locations",
-    "title": "Class III",
-    "answer": "Hazards arise from readily ignitable fibers or flyings.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Grounding",
-    "title": "System grounding",
-    "answer": "Intentional grounding of a system or circuit conductor.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Grounding",
-    "title": "Equipment grounding",
-    "answer": "Connection of exposed normally non-current-carrying conductive parts into the equipment grounding and bonding system.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Obligation and its elements",
-    "answer": "A legal duty to give, do or refrain from doing; parties, prestation and juridical tie are basic elements.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Sources of obligations",
-    "answer": "Law, contracts, quasi-contracts, criminal acts and quasi-delicts.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Civil and natural obligations",
-    "answer": "Civil obligations may be judicially enforced; natural obligations have a different legal effect.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Fortuitous event",
-    "answer": "An event that could not be foreseen or, if foreseen, was inevitable; liability depends on applicable legal exceptions.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Kinds of obligations",
-    "answer": "Pure, conditional, with a period, alternative, facultative, divisible, joint, solidary and with penal clause.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Extinguishment",
-    "answer": "Payment or performance, loss of the thing due, remission, merger, compensation and novation are among the listed methods.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Payment and consignation",
-    "answer": "Payment is ordinarily to the creditor or authorized recipient; consignation involves depositing the due performance under legally prescribed conditions.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Contract essentials",
-    "answer": "Consent, object and cause are essential requisites. Natural and accidental elements are distinct categories.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Contract stages",
-    "answer": "Negotiation, perfection and consummation.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Contract characteristics",
-    "answer": "Binding force, autonomy, mutuality and relativity.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Consent defects",
-    "answer": "Mistake, violence, intimidation, undue influence and fraud may vitiate consent.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Defective contracts",
-    "answer": "Rescissible, voidable, unenforceable and void or inexistent contracts are distinct categories.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Onerous and gratuitous contracts",
-    "answer": "Onerous contracts involve reciprocal value or consideration; gratuitous contracts confer a benefit without equivalent return.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Unilateral and bilateral contracts",
-    "answer": "Distinguished by whether obligations arise for one or both parties.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Professional ethics",
-    "title": "Professional life",
-    "answer": "Prioritize public safety, integrity, competence, honest representations and the dignity of the profession.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification. Historical 1995 lecture material; check PRC's revised 2024 Code of Ethics before applying current requirements.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Professional ethics",
-    "title": "Client and employer relations",
-    "answer": "Disclose conflicts, protect confidentiality, communicate limitations and hazards, and seek appropriate expert assistance.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification. Historical 1995 lecture material; check PRC's revised 2024 Code of Ethics before applying current requirements.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Professional ethics",
-    "title": "Relations with fellow engineers",
-    "answer": "Give proper credit, avoid unfair attacks and unauthorized alterations of signed plans, and report ethical violations through appropriate channels.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification. Historical 1995 lecture material; check PRC's revised 2024 Code of Ethics before applying current requirements.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Professional ethics",
-    "title": "Board Resolution No. 22 series of 1995",
-    "answer": "Lecture identifies this as the Code of Ethics for Electrical Engineers; official text and current applicability need verification.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification. Historical 1995 lecture material; check PRC's revised 2024 Code of Ethics before applying current requirements.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Occupational safety",
-    "title": "OSH rule topics",
-    "answer": "Lecture covers PPE, hazardous materials, welding, machine guarding, electrical safety, fire protection and occupational health.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Occupational safety",
-    "title": "Electrical safety rules 1210–1214",
-    "answer": "Lecture associates these rules with electrical safety, PEC, inspection, fees and electrical plan preparation; check current DOLE requirements.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "EE laws",
-    "title": "RA 7920 — New Electrical Engineering Law",
-    "answer": "Regulation of electrical engineering practice, licensing and registration. Lecture identifies Board Resolution No. 18 series of 1995 as its IRR.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "EE laws",
-    "title": "RA 184 — Old Electrical Engineering Law",
-    "answer": "Historical statute on regulation and registration of electrical engineers and electricians.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, first five photographed spreads. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
     "topic": "EE laws",
     "title": "RA 7832 — Anti-electricity pilferage",
     "answer": "Penalizes electricity pilferage and theft of electric transmission lines or materials.",
@@ -4075,66 +3553,6 @@ const vaultData = [
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "EE laws",
-    "title": "RA 9136 — EPIRA",
-    "answer": "Reforms the electric power industry. Lecture reports nine chapters and 81 sections.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, additional laws page. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Power industry standards",
-    "title": "Philippine Grid Code (PGC)",
-    "answer": "Lecture identifies ERC Resolution No. 22 series of 2016 and ten chapters. Verify edition and subsequent amendments.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, additional laws page. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Power industry standards",
-    "title": "Philippine Distribution Code (PDC)",
-    "answer": "Lecture describes nine chapters. Resolution number is unclear in the photograph and omitted pending verification.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, additional laws page. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Power industry standards",
-    "title": "Wholesale Electricity Spot Market (WESM)",
-    "answer": "Lecture reports eleven chapters in its referenced material; the applicable rules edition must be checked.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, additional laws page. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "EE laws",
-    "title": "RA 9513 — Renewable Energy Act of 2008",
-    "answer": "Promotes development, use and commercialization of renewable energy resources. Lecture reports nine chapters and 40 sections.",
-    "note": "Source: user-supplied PEC 2017 / Standard Practices / EE Laws review lecture, additional laws page. Study summary; pending official verification.",
-    "trap": "Do not treat lecture notes as current legal or installation requirements.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
   },
   {
     "cat": "ESAS",
@@ -4185,272 +3603,67 @@ const vaultData = [
     "sourceStatus": "statute-source-checked"
   },
   {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC 2009",
-    "title": "NEC reference for PEC 2009 Part 1",
-    "answer": "Check the official PEC 2009 introduction for the source editions used in that revision.",
-    "note": "Keep historical source editions separate from the edition applicable to current work.",
-    "trap": "Check the applicable code edition, conditions, and exceptions.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC 2009",
-    "title": "Basic rule exception — review question",
-    "answer": "Check the applicable PEC edition for its categories and definitions of rules.",
-    "note": "Study the categories in the code rather than memorizing an answer choice.",
-    "trap": "Check the applicable code edition, conditions, and exceptions.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC location classifications",
-    "title": "Dry location",
-    "answer": "A dry location is not ordinarily exposed to dampness or water.",
-    "note": "Use the definitions in the applicable code edition.",
-    "trap": "Check the applicable code edition, conditions, and exceptions.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC location classifications",
-    "title": "Damp location",
-    "answer": "A damp location is exposed to moisture but not normally saturated with water.",
-    "note": "Use the definitions in the applicable code edition.",
-    "trap": "Check the applicable code edition, conditions, and exceptions.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC location classifications",
-    "title": "Wet location — vehicle washing areas",
-    "answer": "A wet location is one where water exposure can saturate equipment or surfaces.",
-    "note": "Classify the actual exposure using the applicable code definition.",
-    "trap": "Check the applicable code edition, conditions, and exceptions.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC wireways",
-    "title": "Wireway conductor count — review question",
-    "answer": "Wireway usage is subject to limits and adjustment rules in the applicable PEC edition.",
-    "note": "Check conductor count, fill, and ampacity adjustment separately.",
-    "trap": "Check the applicable code edition, conditions, and exceptions.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC grounding",
-    "title": "Multiple rod, pipe or plate electrodes — spacing",
-    "answer": "Grounding electrode separation depends on the applicable code provision.",
-    "note": "Verify the current edition and the electrode arrangement before applying a distance.",
-    "trap": "Check the applicable code edition, conditions, and exceptions.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC navigation",
-    "title": "CAPS code reference mnemonic",
-    "answer": "Read a code reference in order: chapter, article, part, then section.",
-    "note": "Follow any subsection or table reference to find the full rule.",
-    "trap": "Check the applicable code edition, conditions, and exceptions.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
     "type": "FORMULA",
+    "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "Hermetic motor-compressor disconnect",
     "formula": "$$I_D\\geq1.15\\max(I_{\\mathrm{rated-load}},I_{\\mathrm{branch-selection}})$$",
-    "answer": "Compare the current ratings specified in the applicable PEC disconnect provision.",
-    "note": "Use the appropriate current basis and check applicable exceptions. Official PEC verification remains pending.",
-    "trap": "Check applicable current definition and exceptions.",
-    "calc": "",
-    "sourceStatus": "pending-official-verification",
-    "formulaVerification": "pec-secondary-crosscheck",
-    "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://library.donboscomakati.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=25561",
-    "formulaEvidenceScope": "PEC 2017 4.40.2.2(A)(1), including greater current basis and exception. See the library catalog for the IIEE print edition; the listing does not verify this rule."
+    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formulaVerification": "external-check-pending"
   },
   {
-    "cat": "ESAS",
     "type": "FORMULA",
+    "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "Multiple motor feeder minimum ampacity",
     "formula": "$$I_f\\geq1.25I_{max}+\\sum I_{other}$$",
-    "answer": "Start with the motor feeder ampacity relationship shown and check the duty and loads covered by the code.",
-    "note": "Check the applicable PEC motor-group provision and account for other loads separately. Official PEC verification remains pending.",
-    "trap": "Use applicable motor full-load currents and other loads.",
-    "calc": "",
-    "sourceStatus": "pending-official-verification",
-    "formulaVerification": "pec-secondary-crosscheck",
-    "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://library.donboscomakati.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=25561",
-    "formulaEvidenceScope": "PEC 2017 4.30.2.4; continuous motor group and other load provisions. See the library catalog for the IIEE print edition; the listing does not verify this rule."
+    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formulaVerification": "external-check-pending"
   },
   {
-    "cat": "ESAS",
     "type": "FORMULA",
+    "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "Multiple motor feeder non-time-delay fuse study method",
     "formula": "$$I_{\\mathrm{feeder,OCPD}}\\leq I_{\\mathrm{largest,branch\\,SCPD}}+\\sum I_{\\mathrm{other,FLC}}$$\n$$I_{\\mathrm{classroom}}=3I_{\\max}+\\sum I_{\\mathrm{other}}$$",
-    "answer": "Check the permitted branch protective-device rating and the remaining motor currents under the applicable feeder rule.",
-    "note": "The result is not necessarily a standard fuse rating. Official PEC verification remains pending.",
-    "trap": "Check the applicable code edition, conditions, and exceptions.",
-    "calc": "",
-    "sourceStatus": "pending-official-verification",
-    "formulaVerification": "pec-secondary-crosscheck",
-    "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://library.donboscomakati.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=25561",
-    "formulaEvidenceScope": "PEC 2017 4.30.5.2 and Table 4.30.4.2; check the conditional feeder rule. See the library catalog for the IIEE print edition; the listing does not verify this rule."
+    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formulaVerification": "external-check-pending"
   },
   {
-    "cat": "ESAS",
     "type": "FORMULA",
+    "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "Generator conductor minimum ampacity",
     "formula": "$$I_{cond}\\geq1.15I_{nameplate}$$",
-    "answer": "Check generator conductor sizing against the nameplate rating and the applicable provision.",
-    "note": "Check the scope and exceptions in the applicable PEC edition. Official PEC verification remains pending.",
-    "trap": "Check applicable exceptions.",
-    "calc": "",
-    "sourceStatus": "pending-official-verification",
-    "formulaVerification": "pec-secondary-crosscheck",
-    "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://library.donboscomakati.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=25561",
-    "formulaEvidenceScope": "PEC 2017 4.45.1.13(A), including overload-prevented exception. See the library catalog for the IIEE print edition; the listing does not verify this rule."
+    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formulaVerification": "external-check-pending"
   },
   {
-    "cat": "ESAS",
     "type": "FORMULA",
+    "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "Supervised transformer protection classroom case",
     "formula": "$$I_P=\\frac{S}{\\sqrt3 V_P},\\quad I_S=\\frac{S}{\\sqrt3 V_S}$$\n$$I_{fuse,max}=3I_P,\\quad I_{CB,max}=2.5I_S$$",
-    "answer": "Use transformer rated currents as the starting point for reviewing protection requirements.",
-    "note": "Do not generalize the displayed multipliers. Check the applicable table, voltage class, device type, and exceptions. Official PEC verification remains pending.",
-    "trap": "Check the applicable code edition, conditions, and exceptions.",
-    "calc": "",
-    "sourceStatus": "pending-official-verification",
-    "formulaVerification": "pec-secondary-crosscheck",
-    "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://filipinoengineer.com/blog/2025/02/overcurrent-protection-for-transformers-according-to-the-philippine-electrical-code-pec.html",
-    "formulaEvidenceScope": "Reproduced Table 4.50.1.3(A), supervised location, impedance ≤6%, with secondary protection."
+    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formulaVerification": "external-check-pending"
   },
   {
-    "cat": "ESAS",
     "type": "FORMULA",
+    "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "Capacitor circuit conductor minimum ampacity",
     "formula": "$$I_{cond}\\geq1.35I_{rated}$$",
-    "answer": "Capacitor conductor sizing starts with the rated current and the applicable code conditions.",
-    "note": "Check additional requirements for motor-connected capacitors. Official PEC verification remains pending.",
-    "trap": "Use rated capacitor current and applicable conditions.",
-    "calc": "",
-    "sourceStatus": "pending-official-verification",
-    "formulaVerification": "pec-secondary-crosscheck",
-    "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://library.donboscomakati.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=25561",
-    "formulaEvidenceScope": "PEC 2017 4.60.1.8(A); motor capacitor conductors have additional condition. See the library catalog for the IIEE print edition; the listing does not verify this rule."
+    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formulaVerification": "external-check-pending"
   },
   {
-    "cat": "ESAS",
     "type": "FORMULA",
+    "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "Solar photovoltaic conductor sizing study rule",
     "formula": "$$I_{cond}\\geq1.25I_{computed}$$",
-    "answer": "Use the applicable PV circuit current and compare the sizing criteria before and after adjustment.",
-    "note": "Check code scope, correction factors, and installation conditions. Official PEC verification remains pending.",
-    "trap": "Distinguish computed circuit current from module short-circuit current; verify other factors and exceptions.",
-    "calc": "",
-    "sourceStatus": "pending-official-verification",
-    "formulaVerification": "pec-secondary-crosscheck",
-    "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://library.donboscomakati.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=25561",
-    "formulaEvidenceScope": "PEC 2017 6.90.2.2(B)(1)–(2), before and after adjustment requirements. See the library catalog for the IIEE print edition; the listing does not verify this rule."
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC and EE laws",
-    "title": "Single grounding electrode resistance review threshold",
-    "formula": "",
-    "answer": "Grounding electrode resistance may affect whether supplemental electrodes are required.",
-    "note": "Check the applicable PEC provision and its exceptions before using a threshold.",
-    "trap": "Supplemental electrode rules and exceptions may apply; not a universal grounding-system resistance requirement.",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC and EE laws",
-    "title": "Arc-fault circuit interrupter (AFCI)",
-    "formula": "",
-    "answer": "An AFCI detects signs of electrical arcing and opens the circuit.",
-    "note": "An AFCI and a GFCI address different hazards.",
-    "trap": "Distinguish AFCI from GFCI and interrupting capacity.",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC and EE laws",
-    "title": "Lighting panelboard overcurrent device count — classroom PEC",
-    "formula": "",
-    "answer": "Check the applicable PEC provisions for lighting panelboards and protective devices.",
-    "note": "Do not transfer numerical limits from one edition, code, or equipment type to another.",
-    "trap": "Do not substitute older NEC 42-device rule. Verify official PEC edition and applicability.",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC and EE laws",
-    "title": "RA 7920 legislative origin — classroom answer",
-    "formula": "",
-    "answer": "The legislative record of the Philippine Electrical Engineering Law is available in the text of RA 7920.",
-    "note": "Source: https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
-    "trap": "Verify official statute before treating as authoritative.",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "PEC and EE laws",
-    "title": "Board of Electrical Engineering composition",
-    "formula": "",
-    "answer": "The Board has a chairperson and two members under RA 7920.",
-    "note": "Source: RA 7920, Article II, Section 3. https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
-    "trap": "Verify RA 7920 official text.",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
+    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "cat": "ESAS",
@@ -4563,78 +3776,6 @@ const vaultData = [
   {
     "cat": "ESAS",
     "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Contract specifications — general clause",
-    "answer": "General clauses cover scope, bidding requirements and legal terms, as explained on the instructor's whiteboard.",
-    "note": "Source: user-supplied instructor whiteboard, question 30. Classroom-confirmed terminology; no specific PEC provision established.",
-    "trap": "Contract conditions are another typical example; terminology may vary by contract.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Obligations and contracts",
-    "title": "Contract specifications — specific clause",
-    "answer": "Specific clauses describe technical details and types of construction. Classroom Q30: A.",
-    "note": "Source: user-supplied instructor whiteboard, question 30. Classroom-confirmed terminology; no specific PEC provision established.",
-    "trap": "Material and workmanship requirements are supplemental examples. Do not confuse technical specifications with general contract conditions.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Professional ethics",
-    "title": "Ethics versus criminal law — review question",
-    "answer": "Q31: B. Ethics concerns moral conduct and professional duties; a definition solely about legal control of criminality is the exception.",
-    "note": "Source: Instructor whiteboard Q31. Instructor-confirmed review material where numbered. Historical/source-based study note; further official verification of applicability pending.",
-    "trap": "Ethics and legal obligations overlap but are not identical.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Professional ethics",
-    "title": "Effectivity of the 1995 EE Code of Ethics",
-    "answer": "Q32: B. Commission approval and fifteen days following publication, as stated in the historical review material.",
-    "note": "Source: 1995 Code of Ethics, Board Resolution No. 22, https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/40335. Instructor-confirmed review material where numbered. Historical/source-based study note; further official verification of applicability pending.",
-    "trap": "Historical edition; check revised 2024 code for current practice.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Professional ethics",
-    "title": "Professional dignity — Article I Section 2",
-    "answer": "Q33: B. Uphold the dignity and honor of the profession.",
-    "note": "Source: 1995 Code of Ethics, Board Resolution No. 22, https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/40335. Instructor-confirmed review material where numbered. Historical/source-based study note; further official verification of applicability pending.",
-    "trap": "Historical 1995 edition.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Professional ethics",
-    "title": "Confidentiality — Article II Section 7",
-    "answer": "Q34: B. Protect confidential information concerning the client or employer unless consent is obtained, under the historical provision.",
-    "note": "Source: 1995 Code of Ethics, Board Resolution No. 22, https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/40335. Instructor-confirmed review material where numbered. Historical/source-based study note; further official verification of applicability pending.",
-    "trap": "Printed question incorrectly cites Article III Section 7, which concerns reputation. Historical 1995 edition; check current rules.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
     "topic": "Professional ethics",
     "title": "Disciplinary grounds — RA 7920 Section 29",
     "answer": "Q35: A in the instructor key. Merely receiving plans for approval does not establish improper signing; signing or sealing work neither prepared by the engineer nor performed under immediate supervision can be grounds for discipline.",
@@ -4643,18 +3784,6 @@ const vaultData = [
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Professional ethics",
-    "title": "Continuing competence and public service",
-    "answer": "Q36: B. Improve professional skills and knowledge to deliver better service to the public.",
-    "note": "Source: 1995 Code of Ethics, Board Resolution No. 22, https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/40335; Article I Section 3. Instructor-confirmed review material where numbered. Historical/source-based study note; further official verification of applicability pending.",
-    "trap": "Historical review wording; check revised code.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
   },
   {
     "cat": "ESAS",
@@ -4671,42 +3800,6 @@ const vaultData = [
   {
     "cat": "ESAS",
     "type": "THEORY",
-    "topic": "Occupational safety",
-    "title": "OSHS abbreviation",
-    "answer": "Q38: A. Occupational Safety and Health Standards.",
-    "note": "Source: DOLE OSHS 2020 compilation, https://oshc.dole.gov.ph/wp-content/uploads/2020/12/OSH-Standard-2020.pdf. Instructor-confirmed review material where numbered. Historical/source-based study note; further official verification of applicability pending.",
-    "trap": "Distinguish standards from a management system.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Occupational safety",
-    "title": "OSHS Rule 1210",
-    "answer": "Q39: D. Electrical Safety.",
-    "note": "Source: DOLE OSHS 2020 compilation, https://oshc.dole.gov.ph/wp-content/uploads/2020/12/OSH-Standard-2020.pdf. Instructor-confirmed review material where numbered. Historical/source-based study note; further official verification of applicability pending.",
-    "trap": "Use the relevant edition and subsequent DOLE issuances.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Occupational safety",
-    "title": "OSHS health and safety committee — Type D",
-    "answer": "Q40: D. Under the historical Rule 1042.04 classification, fewer than 100 workers fall under Type D.",
-    "note": "Source: DOLE OSHS 2020 compilation, https://oshc.dole.gov.ph/wp-content/uploads/2020/12/OSH-Standard-2020.pdf; Rule 1042.04. Instructor-confirmed review material where numbered. Historical/source-based study note; further official verification of applicability pending.",
-    "trap": "Historical classification; current committee requirements may be affected by later rules.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
     "topic": "EE laws",
     "title": "PSALM Corporation",
     "answer": "Q41: B. Power Sector Assets and Liabilities Management Corporation.",
@@ -4715,66 +3808,6 @@ const vaultData = [
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Grid operations alerts",
-    "title": "Blue Alert — PGC 2016",
-    "answer": "Q42: A in the classroom key. Under PGC 2016 a tropical disturbance is predicted to reach land within 24 hours.",
-    "note": "Source: PGC 2016, GO 6.4.1.1, https://policy.thinkbluedata.com/node/2978. Instructor-confirmed review material where numbered. Historical/source-based study note; further official verification of applicability pending.",
-    "trap": "Entering PAR is distinct from landfall; the printed question conflates them. Verify newer code editions when applicable.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Grid operations alerts",
-    "title": "Weather Disturbance Alert — PGC 2016",
-    "answer": "Weather disturbance already within PAR.",
-    "note": "Source: PGC 2016, GO 6.4.1.1, https://policy.thinkbluedata.com/node/2978. Instructor-confirmed review material where numbered. Historical/source-based study note; further official verification of applicability pending.",
-    "trap": "Not a prediction of landfall.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Grid operations alerts",
-    "title": "Yellow Alert — PGC 2016",
-    "answer": "Primary or secondary reserve is below the required quantity.",
-    "note": "Source: PGC 2016, GO 6.4.1.1, https://policy.thinkbluedata.com/node/2978. Instructor-confirmed review material where numbered. Historical/source-based study note; further official verification of applicability pending.",
-    "trap": "Reserve deficiency, distinct from the Red Alert triggers.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Grid operations alerts",
-    "title": "Red Alert — PGC 2016",
-    "answer": "Primary reserve exhausted, operating margin below the largest synchronized unit load, generation availability below demand, or critical/imminent transmission overload.",
-    "note": "Source: PGC 2016, GO 6.4.1.1, https://policy.thinkbluedata.com/node/2978. Instructor-confirmed review material where numbered. Historical/source-based study note; further official verification of applicability pending.",
-    "trap": "Any listed trigger may apply; do not assume all are required.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Grid operations alerts",
-    "title": "Security Red Alert — PGC 2016",
-    "answer": "Peace-and-order concerns may interfere with grid operation.",
-    "note": "Source: PGC 2016, GO 6.4.1.1, https://policy.thinkbluedata.com/node/2978. Instructor-confirmed review material where numbered. Historical/source-based study note; further official verification of applicability pending.",
-    "trap": "Distinct from Red Alert for power system conditions.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
   },
   {
     "cat": "ESAS",
@@ -4799,30 +3832,6 @@ const vaultData = [
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Power industry standards",
-    "title": "Large customer — demand threshold",
-    "answer": "Q45: A. 1 MW or alternative threshold specified by ERC.",
-    "note": "Source: PDC 2017 reproduction, https://studylib.net/doc/25782951/philippine-distribution-code; definitions; see also https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/39531. Instructor-confirmed review material where numbered. Historical/source-based study note; further official verification of applicability pending.",
-    "trap": "Not necessarily the current retail contestability threshold.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
-  },
-  {
-    "cat": "ESAS",
-    "type": "THEORY",
-    "topic": "Power industry standards",
-    "title": "Power factor — PDC and utility tariff",
-    "answer": "Q46: C (85%, 85%) in instructor key. PDC 2017 sets a minimum 0.85 lagging at the connection point; penalties and incentives depend on the approved tariff.",
-    "note": "Source: PDC 2017 Section 3.4.4.1; ERC FOI reply https://www.foi.gov.ph/requests/regulation-on-power-factor-penalties-incentives/. Instructor-confirmed review material where numbered. Historical/source-based study note; further official verification of applicability pending.",
-    "trap": "Do not treat every utility tariff as identical.",
-    "formula": "",
-    "calc": "",
-    "sourceStatus": "pending-official-verification"
   },
   {
     "cat": "ESAS",
@@ -4867,12 +3876,8 @@ const vaultData = [
     "topic": "Algebra",
     "title": "Exponent, Radical and Logarithm Laws",
     "formula": "$$a^ma^n=a^{m+n},\\quad \\frac{a^m}{a^n}=a^{m-n},\\quad (a^m)^n=a^{mn}$$\n$$a^{-n}=\\frac1{a^n},\\quad a^{m/n}=\\sqrt[n]{a^m}$$\n$$\\log_b(xy)=\\log_b x+\\log_b y$$\n$$\\log_b(x/y)=\\log_b x-\\log_b y,\\quad \\log_b(x^r)=r\\log_b x$$\n$$\\log_b x=\\frac{\\ln x}{\\ln b}$$",
-    "note": "Use positive bases for general real powers; logarithms require positive arguments and b>0, b≠1. Even roots require nonnegative radicands in real arithmetic.",
-    "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
-    "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked.",
-    "practiceQ": "A simplified amplifier chain has three successive voltage gains of 10 each. Express the total gain as a power of ten and find its base-10 logarithm.",
-    "howToUse": "10³=1000; log₁₀(1000)=3.",
-    "exampleStatus": "original-study-example-review-pending"
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -4880,12 +3885,8 @@ const vaultData = [
     "topic": "Algebra",
     "title": "Factoring and Inequality Rules",
     "formula": "$$x^2-a^2=(x+a)(x-a)$$\n$$x^3\\pm a^3=(x\\pm a)(x^2\\mp ax+a^2)$$\n$$x^2\\pm2ax+a^2=(x\\pm a)^2$$\n$$a<b,\\ c<0\\ \\Rightarrow\\ ac>bc$$",
-    "note": "Reverse an inequality when multiplying or dividing by a negative number. Check denominators and domains.",
-    "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
-    "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked.",
-    "practiceQ": "A rectangular equipment enclosure has width x−3 and length x+3 metres. Its area is 16 m². Find x, assuming positive dimensions.",
-    "howToUse": "(x−3)(x+3)=x²−9=16; x²=25; x=5 (x>3).",
-    "exampleStatus": "original-study-example-review-pending"
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -4893,12 +3894,8 @@ const vaultData = [
     "topic": "Analytic Geometry",
     "title": "Straight Lines and Slope",
     "formula": "$$m=\\frac{y_2-y_1}{x_2-x_1},\\quad y=mx+b$$\n$$y-y_1=m(x-x_1)$$",
-    "note": "Slope is undefined for vertical lines; their equation is x = constant.",
-    "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
-    "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked.",
-    "practiceQ": "A linear sensor gives 2 V at 10°C and 6 V at 30°C. Find its sensitivity and voltage at 20°C.",
-    "howToUse": "m=(6−2)/(30−10)=0.2 V/°C; V=2+0.2(20−10)=4 V.",
-    "exampleStatus": "original-study-example-review-pending"
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -4906,12 +3903,8 @@ const vaultData = [
     "topic": "Trigonometry",
     "title": "Right Triangle and Fundamental Trigonometric Identities",
     "formula": "$$\\sin\\theta=\\frac{O}{H},\\quad\\cos\\theta=\\frac{A}{H},\\quad\\tan\\theta=\\frac{O}{A}$$\n$$\\csc\\theta=\\frac1{\\sin\\theta},\\quad\\sec\\theta=\\frac1{\\cos\\theta},\\quad\\cot\\theta=\\frac1{\\tan\\theta}$$\n$$\\sin^2\\theta+\\cos^2\\theta=1$$\n$$1+\\tan^2\\theta=\\sec^2\\theta,\\quad1+\\cot^2\\theta=\\csc^2\\theta$$\n$$\\sin(-\\theta)=-\\sin\\theta,\\quad\\cos(-\\theta)=\\cos\\theta,\\quad\\tan(-\\theta)=-\\tan\\theta$$\n$$\\theta_{\\rm rad}=\\frac{\\pi\\theta_{\\rm deg}}{180}$$",
-    "note": "O, A and H denote opposite, adjacent and hypotenuse. Reciprocal identities apply where both expressions are defined. Set DEG or RAD correctly.",
-    "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
-    "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked.",
-    "practiceQ": "A ladder 5 m long leans against a vertical wall with its foot 3 m away. Find the angle it makes with level ground.",
-    "howToUse": "cos θ=3/5; θ=cos⁻¹(0.6)=53.13° (DEG).",
-    "exampleStatus": "original-study-example-review-pending"
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -4919,12 +3912,8 @@ const vaultData = [
     "topic": "Trigonometry",
     "title": "Sum and Difference Identities",
     "formula": "$$\\sin(A\\pm B)=\\sin A\\cos B\\pm\\cos A\\sin B$$\n$$\\cos(A\\pm B)=\\cos A\\cos B\\mp\\sin A\\sin B$$\n$$\\tan(A\\pm B)=\\frac{\\tan A\\pm\\tan B}{1\\mp\\tan A\\tan B}$$\n$$\\tan(2A)=\\frac{2\\tan A}{1-\\tan^2 A}$$",
-    "note": "Tangent formulas require defined terms and nonzero denominators. Half-angle square-root signs depend on the quadrant.",
-    "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
-    "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked.",
-    "practiceQ": "A signal phase shift is 75°. Use the sum identity to express sin75° exactly.",
-    "howToUse": "sin(45°+30°)=√2/2×√3/2+√2/2×1/2=(√6+√2)/4.",
-    "exampleStatus": "original-study-example-review-pending"
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -4932,12 +3921,8 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Differentiation Product and Quotient Rules",
     "formula": "$$(uv)'=u'v+uv',\\quad (u/v)'=\\frac{u'v-uv'}{v^2}$$\n$$(\\sin x)'=\\cos x,\\quad(\\cos x)'=-\\sin x$$\n$$(\\tan x)'=\\sec^2 x,\\quad(\\cot x)'=-\\csc^2 x$$\n$$(\\sec x)'=\\sec x\\tan x,\\quad(\\csc x)'=-\\csc x\\cot x$$\n$$(\\arcsin x)'=\\frac1{\\sqrt{1-x^2}},\\quad(\\arctan x)'=\\frac1{1+x^2}$$\n$$(a^x)'=a^x\\ln a$$",
-    "note": "Use radians for trig differentiation. Quotient rule requires v≠0; arcsine derivative requires |x|<1; exponential base a>0.",
-    "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
-    "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked.",
-    "practiceQ": "A normalized signal is f(t)=t²e^t. Determine its rate of change at t=1.",
-    "howToUse": "f′=2te^t+t²e^t; f′(1)=3e≈8.155.",
-    "exampleStatus": "original-study-example-review-pending"
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -4945,12 +3930,8 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Critical Points, Extrema and Inflection Points",
     "formula": "$$f'(c)=0\\quad\\text{or } f'(c)\\text{ does not exist}$$\n$$f'(c)=0,\\ f''(c)>0\\Rightarrow\\text{local minimum}$$\n$$f'(c)=0,\\ f''(c)<0\\Rightarrow\\text{local maximum}$$",
-    "note": "Critical points must lie in the domain. First derivative changing + to − gives local maximum, − to + gives minimum. Inflection requires a change of concavity; f''=0 alone is insufficient.",
-    "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
-    "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked.",
-    "practiceQ": "A simplified production cost function is C(x)=x²−12x+100 for x≥0. Find the production value that minimizes cost.",
-    "howToUse": "C′=2x−12=0 at x=6; C″=2>0; minimum C(6)=64 cost units.",
-    "exampleStatus": "original-study-example-review-pending"
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -4958,12 +3939,8 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Basic Antiderivatives and U-Substitution",
     "formula": "$$\\int x^n dx=\\frac{x^{n+1}}{n+1}+C,\\quad n\\ne-1$$\n$$\\int\\frac{dx}{x}=\\ln|x|+C,\\quad\\int e^x dx=e^x+C$$\n$$\\int\\sin x\\,dx=-\\cos x+C,\\quad\\int\\cos x\\,dx=\\sin x+C$$\n$$\\int\\sec^2 x\\,dx=\\tan x+C,\\quad\\int\\csc^2 x\\,dx=-\\cot x+C$$\n$$\\int\\frac{dx}{\\sqrt{a^2-x^2}}=\\arcsin(x/a)+C$$\n$$\\int f(g(x))g'(x)\\,dx=\\int f(u)\\,du,\\quad u=g(x)$$",
-    "note": "Use a>0 and |x|<a for the arcsine integral. Include integration constant for indefinite integrals and transform bounds for definite substitutions.",
-    "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
-    "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked.",
-    "practiceQ": "A normalized flow rate varies as q(t)=2t(t²+1)². Find an antiderivative for accumulated volume.",
-    "howToUse": "Let u=t²+1, du=2t dt; ∫q dt=∫u² du=(t²+1)³/3+C.",
-    "exampleStatus": "original-study-example-review-pending"
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -4971,12 +3948,8 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Trigonometric Substitution and Partial Fractions",
     "formula": "$$\\sqrt{a^2-x^2}:\\ x=a\\sin\\theta$$\n$$\\sqrt{x^2-a^2}:\\ x=a\\sec\\theta$$\n$$\\sqrt{a^2+x^2}:\\ x=a\\tan\\theta$$\n$$\\frac{P(x)}{(x-r)(x-s)}=\\frac{A}{x-r}+\\frac{B}{x-s}$$",
-    "note": "Take a>0 and select valid substitution intervals. Partial fraction example requires distinct r,s and numerator degree below denominator; repeated or irreducible factors require different terms.",
-    "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
-    "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked.",
-    "practiceQ": "In analyzing a rational system response, integrate 1/[(x+1)(x+2)] with respect to x.",
-    "howToUse": "1/[(x+1)(x+2)]=1/(x+1)−1/(x+2); integral=ln|x+1|−ln|x+2|+C, on intervals avoiding poles.",
-    "exampleStatus": "original-study-example-review-pending"
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -4984,12 +3957,8 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Area Between Curves and Average Function Value",
     "formula": "$$A=\\int_a^b[f(x)-g(x)]\\,dx$$\n$$A=\\int_c^d[x_{\\rm right}(y)-x_{\\rm left}(y)]\\,dy$$\n$$f_{\\rm avg}=\\frac1{b-a}\\int_a^b f(x)\\,dx$$",
-    "note": "For area, use upper minus lower or right minus left and split at crossings. Average value requires b>a and integrability.",
-    "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
-    "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked.",
-    "practiceQ": "A region is bounded by y=x and y=x² between x=0 and x=1. Find its area.",
-    "howToUse": "A=∫₀¹(x−x²) dx=1/2−1/3=1/6 square units.",
-    "exampleStatus": "original-study-example-review-pending"
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -4997,12 +3966,8 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Volumes of Revolution: Disk, Washer and Shell",
     "formula": "$$V=\\pi\\int_a^b R(x)^2\\,dx$$\n$$V=\\pi\\int_a^b[R(x)^2-r(x)^2]\\,dx$$\n$$V=2\\pi\\int_a^b \\rho(x)h(x)\\,dx$$",
-    "note": "R and r are outer and inner radii; ρ is distance to axis and h is shell height. Choose integration direction for the axis and avoid overlapping shells.",
-    "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
-    "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked.",
-    "practiceQ": "A solid is formed by revolving the region under y=x from x=0 to x=2 about the x-axis. Find its volume.",
-    "howToUse": "V=π∫₀²x² dx=8π/3 cubic units.",
-    "exampleStatus": "original-study-example-review-pending"
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5010,12 +3975,8 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Improper Integrals",
     "formula": "$$\\int_a^\\infty f(x)\\,dx=\\lim_{b\\to\\infty}\\int_a^b f(x)\\,dx$$\n$$\\int_{-\\infty}^{\\infty}f(x)\\,dx=\\int_{-\\infty}^{c}f(x)\\,dx+\\int_c^\\infty f(x)\\,dx$$",
-    "note": "Each separate limit must converge to a finite value. Split at internal singularities and evaluate one-sided limits independently.",
-    "calc": "Choose the applicable formula and check units, domain and angle mode. Symbolic calculus requires manual derivation.",
-    "technicalReview": "Study formulas selected from user-provided mathematics reference sheets; independently published source not checked.",
-    "practiceQ": "A normalized transient has power p(t)=e^(−2t) for t≥0. Evaluate its total accumulated energy over all time.",
-    "howToUse": "∫₀∞e^(−2t)dt=lim(b→∞)(1−e^(−2b))/2=1/2 energy unit.",
-    "exampleStatus": "original-study-example-review-pending"
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5023,48 +3984,8 @@ const vaultData = [
     "topic": "Circuits",
     "title": "Ohm's law and basic DC power",
     "formula": "$$V=IR,\\quad P=VI=I^2R=V^2/R$$",
-    "note": "Ohmic resistor, constant resistance; DC or RMS values for pure AC resistance.",
-    "practiceQ": "A 24 V supply is connected to a 6 Ω resistor. Find current and power.",
-    "howToUse": "I = 24/6 = 4 A. P = 24 × 4 = 96 W.",
-    "reviewReference": "Private study reference: EE_FORMULAS.pdf p. 1",
-    "formulaVerification": "equation-crosschecked",
-    "formulaVerificationDate": "2026-12-11",
-    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/9-key-equations",
-    "formulaEvidenceScope": "Ohm's law and resistive power",
-    "technicalReview": "2026-12-11: equation/reference and original numerical example reviewed; independent technical review remains pending.",
-    "calc": "24 ÷ 6 = 4 A; 24 × 4 = 96 W",
-    "trap": "Use RMS voltage/current for average AC resistive power, not peak. Convert kΩ to Ω.",
-    "solveGuide": {
-      "expression": "24 ÷ X − 4",
-      "guess": 5,
-      "result": "6 Ω",
-      "condition": "Find R when V=24 V and I=4 A. Direct division is faster; SOLVE is useful when R occurs elsewhere in an equation.",
-      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
-      "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
-    },
-    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)",
-    "workedSteps": [
-      {
-        "label": "Given",
-        "value": "V = 24 V · R = 6 Ω"
-      },
-      {
-        "label": "Formula",
-        "value": "$$I=\\frac VR,\\quad P=VI$$"
-      },
-      {
-        "label": "Substitute",
-        "value": "$$I=\\frac{24}{6}=4\\ \\mathrm A$$"
-      },
-      {
-        "label": "Calculate power",
-        "value": "$$P=24(4)=96\\ \\mathrm W$$"
-      },
-      {
-        "label": "Final answer",
-        "value": "I = 4 A; P = 96 W"
-      }
-    ]
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5072,48 +3993,8 @@ const vaultData = [
     "topic": "Circuits",
     "title": "Voltage divider (unloaded)",
     "formula": "$$V_k=V_s\\frac{R_k}{\\sum_i R_i}$$",
-    "note": "Series resistors, ideal supply and no external load across the selected resistor.",
-    "practiceQ": "A 30 V source supplies 2 Ω and 8 Ω in series. Find voltage across 8 Ω.",
-    "howToUse": "V = 30 × 8/(2+8) = 24 V.",
-    "reviewReference": "Private study reference: EE_FORMULAS.pdf p. 2",
-    "formulaVerification": "equation-crosschecked",
-    "formulaVerificationDate": "2026-12-11",
-    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/10-key-equations",
-    "formulaEvidenceScope": "Derived from Ohm's law and common series current",
-    "technicalReview": "2026-12-11: equation/reference and original numerical example reviewed; independent technical review remains pending.",
-    "calc": "30 × 8 ÷ (2 + 8) = 24 V",
-    "trap": "A load connected across the output changes the effective resistance.",
-    "solveGuide": {
-      "expression": "30 × X ÷ (2 + X) − 24",
-      "guess": 6,
-      "result": "8 Ω",
-      "condition": "Find the second series resistor with the first 2 Ω, supply 30 V and output 24 V across X; unloaded output.",
-      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
-      "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
-    },
-    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)",
-    "workedSteps": [
-      {
-        "label": "Given",
-        "value": "Vₛ = 30 V · R₁ = 2 Ω · R₂ = 8 Ω"
-      },
-      {
-        "label": "Formula",
-        "value": "$$V_2=V_s\\frac{R_2}{R_1+R_2}$$"
-      },
-      {
-        "label": "Substitute",
-        "value": "$$V_2=30\\frac8{2+8}$$"
-      },
-      {
-        "label": "Simplify",
-        "value": "V₂ = 30(0.8)"
-      },
-      {
-        "label": "Final answer",
-        "value": "V₂ = 24 V"
-      }
-    ]
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5121,48 +4002,8 @@ const vaultData = [
     "topic": "Circuits",
     "title": "Current divider (two parallel resistors)",
     "formula": "$$I_1=I_T\\frac{R_2}{R_1+R_2},\\quad I_2=I_T\\frac{R_1}{R_1+R_2}$$",
-    "note": "Only two positive resistances in parallel; total current enters their junction.",
-    "practiceQ": "A 9 A current splits between 3 Ω and 6 Ω resistors. Find current in 3 Ω.",
-    "howToUse": "I₁ = 9 × 6/(3+6) = 6 A.",
-    "reviewReference": "Private study reference: EE_FORMULAS.pdf p. 2",
-    "formulaVerification": "equation-crosschecked",
-    "formulaVerificationDate": "2026-12-11",
-    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/10-key-equations",
-    "formulaEvidenceScope": "Derived using junction rule and equal branch voltage",
-    "technicalReview": "2026-12-11: equation/reference and original numerical example reviewed; independent technical review remains pending.",
-    "calc": "9 × 6 ÷ (3 + 6) = 6 A",
-    "trap": "Use the other branch resistance in the numerator, not the resistance of the branch being solved.",
-    "solveGuide": {
-      "expression": "9 × X ÷ (3 + X) − 6",
-      "guess": 5,
-      "result": "6 Ω",
-      "condition": "Find the other branch resistance when 6 A flows in the 3 Ω branch and total current is 9 A.",
-      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
-      "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
-    },
-    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)",
-    "workedSteps": [
-      {
-        "label": "Given",
-        "value": "Iₜ = 9 A · R₁ = 3 Ω · R₂ = 6 Ω"
-      },
-      {
-        "label": "Formula",
-        "value": "$$I_1=I_T\\frac{R_2}{R_1+R_2}$$"
-      },
-      {
-        "label": "Substitute",
-        "value": "$$I_1=9\\frac6{3+6}$$"
-      },
-      {
-        "label": "Simplify",
-        "value": "$$I_1=9\\left(\\frac23\\right)$$"
-      },
-      {
-        "label": "Final answer",
-        "value": "I₁ = 6 A"
-      }
-    ]
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5170,40 +4011,8 @@ const vaultData = [
     "topic": "Circuits",
     "title": "Kirchhoff's current and voltage laws",
     "formula": "$$\\sum I_{\\rm in}=\\sum I_{\\rm out},\\quad \\sum_{\\rm loop}\\Delta V=0$$",
-    "note": "Lumped circuit model; include induced EMF as a circuit source when relevant.",
-    "practiceQ": "A node receives 8 A and 2 A. One outgoing branch carries 3 A. Find the other outgoing current.",
-    "howToUse": "I = 8 + 2 − 3 = 7 A.",
-    "reviewReference": "Private study reference: EE_FORMULAS.pdf p. 2",
-    "formulaVerification": "equation-crosschecked",
-    "formulaVerificationDate": "2026-12-11",
-    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/10-key-equations",
-    "formulaEvidenceScope": "Junction and loop conservation rules",
-    "technicalReview": "2026-12-11: equation/reference and original numerical example reviewed; independent technical review remains pending.",
-    "calc": "8 + 2 − 3 = 7 A",
-    "trap": "Keep current direction and voltage rise/drop signs consistent.",
-    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)",
-    "workedSteps": [
-      {
-        "label": "Given",
-        "value": "Incoming: 8 A and 2 A · Known outgoing: 3 A"
-      },
-      {
-        "label": "Formula",
-        "value": "$$\\sum I_{\\mathrm{in}}=\\sum I_{\\mathrm{out}}$$"
-      },
-      {
-        "label": "Substitute",
-        "value": "8 + 2 = 3 + I"
-      },
-      {
-        "label": "Simplify",
-        "value": "I = 10 − 3"
-      },
-      {
-        "label": "Final answer",
-        "value": "I = 7 A outgoing"
-      }
-    ]
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5211,13 +4020,8 @@ const vaultData = [
     "topic": "Circuits",
     "title": "Millman's theorem (parallel voltage-source branches)",
     "formula": "$$V=\\frac{\\sum_i E_i/R_i}{\\sum_i 1/R_i}$$",
-    "note": "Parallel branches each contain a signed ideal voltage source in series with finite positive resistance; a passive branch has E=0. No additional current injection.",
-    "practiceQ": "Two parallel branches have 12 V in series with 3 Ω and 6 V in series with 6 Ω, same polarity. Find terminal voltage.",
-    "howToUse": "V = (12/3 + 6/6)/(1/3 + 1/6) = 10 V.",
-    "reviewReference": "Private study reference: EE_FORMULAS.pdf p. 2",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Reviewed by mathematical derivation and sample calculation; independent published reference check pending."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5225,15 +4029,8 @@ const vaultData = [
     "topic": "Electromagnetics",
     "title": "Magnetic flux and flux density",
     "formula": "$$\\Phi=\\int_A\\mathbf B\\cdot d\\mathbf A,\\quad \\Phi=BA\\cos\\theta$$",
-    "note": "Uniform field for the second formula; θ is angle from the surface normal. B in tesla, area in m².",
-    "practiceQ": "A uniform 0.8 T field is perpendicular to a 0.025 m² coil. Find flux through one turn.",
-    "howToUse": "Φ = 0.8 × 0.025 = 0.020 Wb.",
-    "reviewReference": "Private study reference: EE_FORMULAS.pdf p. 4",
-    "formulaVerification": "equation-crosschecked",
-    "formulaVerificationDate": "2026-12-11",
-    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/13-key-equations",
-    "formulaEvidenceScope": "Standard relationship cross-checked or derived from linked textbook section; original example independently calculated.",
-    "technicalReview": "Study-use review and numerical example check; not independent professional certification."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5241,13 +4038,8 @@ const vaultData = [
     "topic": "DC machines",
     "title": "DC motor starting resistance",
     "formula": "$$I_{a,0}=\\frac{V_t}{R_a+R_s},\\quad R_s=\\frac{V_t}{I_{a,0}}-R_a$$",
-    "note": "At standstill back EMF is zero; neglect brush drops, use total fixed armature-circuit resistance for Ra. Steady initial current estimate, not instantaneous inductive response.",
-    "practiceQ": "A 120 V DC motor has armature resistance 0.5 Ω. Limit starting current to 20 A. Find external resistance.",
-    "howToUse": "Rs = 120/20 − 0.5 = 5.5 Ω.",
-    "reviewReference": "Private study reference: EE_FORMULAS.pdf p. 14",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Reviewed by mathematical derivation and sample calculation; independent published reference check pending."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5255,13 +4047,8 @@ const vaultData = [
     "topic": "Transformers",
     "title": "Transformer short-circuit test (single phase)",
     "formula": "$$R_e=\\frac{P_{sc}}{I_{sc}^2},\\quad Z_e=\\frac{V_{sc}}{I_{sc}},\\quad X_e=\\sqrt{Z_e^2-R_e^2}$$",
-    "note": "Single-phase test; all readings referred to energized winding, rated frequency; core loss negligible at reduced test voltage.",
-    "practiceQ": "Short-circuit readings are 20 V, 5 A and 60 W. Find equivalent resistance and reactance.",
-    "howToUse": "Re = 60/25 = 2.4 Ω; Ze = 20/5 = 4 Ω; Xe = √(16−5.76) = 3.2 Ω.",
-    "reviewReference": "Private study reference: EE_FORMULAS.pdf p. 17",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Reviewed by mathematical derivation and sample calculation; independent published reference check pending."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5269,13 +4056,8 @@ const vaultData = [
     "topic": "Transformers",
     "title": "Open-delta transformer bank capacity",
     "formula": "$$S_{VV}=\\sqrt3 S_{\\rm unit},\\quad S_{VV}/S_{\\Delta\\Delta}=1/\\sqrt3$$",
-    "note": "Identical rated single-phase units and balanced three-phase load. Compare two-unit open delta with three-unit closed delta of the same individual rating.",
-    "practiceQ": "Two 25 kVA transformers form an open-delta bank. Find capacity.",
-    "howToUse": "S = √3 × 25 = 43.30 kVA.",
-    "reviewReference": "Private study reference: EE_FORMULAS.pdf pp. 18–19",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Reviewed by mathematical derivation and sample calculation; independent published reference check pending."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5283,15 +4065,8 @@ const vaultData = [
     "topic": "Mechanics",
     "title": "Circular motion and frictionless banking",
     "formula": "$$a_c=\\frac{v^2}{r}=\\omega^2r,\\quad F_c=ma_c,\\quad \\tan\\theta=\\frac{v^2}{rg}$$",
-    "note": "Circular path; banking formula assumes horizontal-radius curve, no lateral friction and steady speed.",
-    "practiceQ": "A vehicle travels 15 m/s on a frictionless banked curve of radius 50 m. Find banking angle (g=9.81 m/s²).",
-    "howToUse": "θ = arctan(225/(50×9.81)) = 24.64° approximately.",
-    "reviewReference": "Private study reference: ESAS_FORMULAS.pdf pp. 3–4",
-    "formulaVerification": "equation-crosschecked",
-    "formulaVerificationDate": "2026-12-11",
-    "formulaEvidence": "https://openstax.org/books/university-physics-volume-1/pages/6-3-centripetal-force",
-    "formulaEvidenceScope": "Standard relationship cross-checked or derived from linked textbook section; original example independently calculated.",
-    "technicalReview": "Study-use review and numerical example check; not independent professional certification."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5299,15 +4074,8 @@ const vaultData = [
     "topic": "Mechanics",
     "title": "Linear spring energy",
     "formula": "$$F=kx,\\quad U=\\frac12kx^2$$",
-    "note": "Linear ideal spring measured from unstretched equilibrium; k in N/m and x in m.",
-    "practiceQ": "A 400 N/m spring is compressed 0.15 m. Find stored energy.",
-    "howToUse": "U = 0.5 × 400 × 0.15² = 4.5 J.",
-    "reviewReference": "Private study reference: ESAS_FORMULAS.pdf pp. 6, 14",
-    "formulaVerification": "equation-crosschecked",
-    "formulaVerificationDate": "2026-12-11",
-    "formulaEvidence": "https://openstax.org/books/university-physics-volume-1/pages/8-key-equations",
-    "formulaEvidenceScope": "Standard relationship cross-checked or derived from linked textbook section; original example independently calculated.",
-    "technicalReview": "Study-use review and numerical example check; not independent professional certification."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5315,13 +4083,8 @@ const vaultData = [
     "topic": "Materials",
     "title": "Young's modulus in linear elasticity",
     "formula": "$$E=\\frac{\\Delta\\sigma}{\\Delta\\varepsilon},\\quad \\sigma=E\\varepsilon$$",
-    "note": "Uniaxial linear-elastic response; strain dimensionless. Do not use beyond proportional limit.",
-    "practiceQ": "Stress increases by 80 MPa and strain by 0.0004 in the elastic region. Find E.",
-    "howToUse": "E = 80 MPa/0.0004 = 200,000 MPa = 200 GPa.",
-    "reviewReference": "Private study reference: ESAS_FORMULAS.pdf p. 11",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Reviewed by mathematical derivation and sample calculation; independent published reference check pending."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5329,13 +4092,8 @@ const vaultData = [
     "topic": "Materials",
     "title": "Maximum transverse shear stress in solid beams",
     "formula": "$$\\tau_{\\max,\\rm rectangular}=\\frac{3V}{2A},\\quad \\tau_{\\max,\\rm circular}=\\frac{4V}{3A}$$",
-    "note": "Homogeneous solid rectangular or circular beam cross-section, elementary transverse beam shear; V is transverse shear force, not torsional load.",
-    "practiceQ": "A solid circular beam section of area 600 mm² carries a 9 kN shear force. Find maximum shear stress.",
-    "howToUse": "τmax = 4 × 9000/(3 × 600) = 20 MPa.",
-    "reviewReference": "Private study reference: ESAS_FORMULAS.pdf p. 16 (corrected)",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Reviewed by mathematical derivation and sample calculation; independent published reference check pending."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5343,13 +4101,8 @@ const vaultData = [
     "topic": "Fluids",
     "title": "Buoyant force and floating fraction",
     "formula": "$$F_b=\\rho_f gV_{\\rm displaced},\\quad \\frac{V_{\\rm sub}}{V_{\\rm body}}=\\frac{\\rho_b}{\\rho_f}$$",
-    "note": "Second relation assumes free floating static equilibrium, uniform body density and negligible air buoyancy.",
-    "practiceQ": "A block of density 750 kg/m³ floats in water of density 1000 kg/m³. Find submerged percentage.",
-    "howToUse": "750/1000 × 100 = 75%.",
-    "reviewReference": "Private study reference: ESAS_FORMULAS.pdf p. 20",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Reviewed by mathematical derivation and sample calculation; independent published reference check pending."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5357,13 +4110,8 @@ const vaultData = [
     "topic": "Economics",
     "title": "Perpetuity present worth",
     "formula": "$$P=\\frac{A}{i}$$",
-    "note": "Equal end-of-period cash flows forever, constant positive effective interest per payment period; first payment one period from now.",
-    "practiceQ": "An end-of-year maintenance payment of ₱12,000 continues indefinitely at 6% annual interest. Find present worth.",
-    "howToUse": "P = 12000/0.06 = ₱200,000.",
-    "reviewReference": "Private study reference: ESAS_FORMULAS.pdf p. 38",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Reviewed by mathematical derivation and sample calculation; independent published reference check pending."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5371,13 +4119,8 @@ const vaultData = [
     "topic": "Economics",
     "title": "Annuity due present and future worth",
     "formula": "$$P_{\\rm due}=A(1+i)\\frac{1-(1+i)^{-n}}{i},\\quad F_{\\rm due}=A(1+i)\\frac{(1+i)^n-1}{i}$$",
-    "note": "n equal payments at beginnings of periods; future value at end of period n; for i=0 both equal nA.",
-    "practiceQ": "Deposit ₱1,000 at the beginning of each of two years at 10%. Find value at end of year two.",
-    "howToUse": "F = 1000(1.1²+1.1) = ₱2,310.",
-    "reviewReference": "Private study reference: ESAS_FORMULAS.pdf p. 38",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Reviewed by mathematical derivation and sample calculation; independent published reference check pending."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5385,13 +4128,8 @@ const vaultData = [
     "topic": "Economics",
     "title": "Capital recovery and sinking fund factors",
     "formula": "$$A_{\\rm CR}=P\\frac{i(1+i)^n}{(1+i)^n-1},\\quad A_{\\rm SF}=F\\frac{i}{(1+i)^n-1}$$",
-    "note": "Equal end-of-period payments and constant nonzero periodic rate; i=0 gives P/n or F/n respectively. No salvage value in the capital recovery example.",
-    "practiceQ": "Accumulate ₱21,000 through two equal year-end deposits at 10%. Find each deposit.",
-    "howToUse": "A = 21000 × 0.10/(1.1²−1) = ₱10,000.",
-    "reviewReference": "Private study reference: ESAS_FORMULAS.pdf p. 42",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Reviewed by mathematical derivation and sample calculation; independent published reference check pending."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5399,37 +4137,8 @@ const vaultData = [
     "topic": "Algebra",
     "title": "Equal-distance average speed",
     "formula": "$$v_{\\rm avg}=\\frac{2v_1v_2}{v_1+v_2}$$",
-    "note": "Two equal-distance legs, positive speeds, no stops. General rule is total distance divided by total elapsed time.",
-    "practiceQ": "Travel 60 km at 30 km/h and another 60 km at 60 km/h. Find average speed.",
-    "howToUse": "Total distance = 120 km; total time = 2+1 = 3 h; average = 40 km/h.",
-    "reviewReference": "Private study reference: MATH_FORMULAS.pdf p. 2 (corrected)",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "2026-12-11: derivation and arithmetic rechecked; external source verification pending.",
-    "trap": "Use total distance divided by total elapsed time. The shortcut assumes equal distances, not equal travel times.",
-    "calc": "2 × 30 × 60 ÷ (30 + 60) = 40 km/h",
-    "workedSteps": [
-      {
-        "label": "Given",
-        "value": "60 km at 30 km/h; 60 km at 60 km/h"
-      },
-      {
-        "label": "Formula",
-        "value": "$$v_{\\rm avg}=\\frac{d_{\\rm total}}{t_{\\rm total}}$$"
-      },
-      {
-        "label": "Calculate time",
-        "value": "$$t=\\frac{60}{30}+\\frac{60}{60}=3\\ \\mathrm h$$"
-      },
-      {
-        "label": "Substitute",
-        "value": "$$v_{\\rm avg}=\\frac{60+60}{3}$$"
-      },
-      {
-        "label": "Final answer",
-        "value": "40 km/h"
-      }
-    ]
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5437,13 +4146,8 @@ const vaultData = [
     "topic": "Statistics",
     "title": "Quadratic mean (root mean square)",
     "formula": "$$x_{\\rm rms}=\\sqrt{\\frac{1}{n}\\sum_{i=1}^n x_i^2}$$",
-    "note": "Finite list of n real values, n>0; not arithmetic mean.",
-    "practiceQ": "Find the quadratic mean of 3 and 4.",
-    "howToUse": "RMS = √[(9+16)/2] = 3.5355.",
-    "reviewReference": "Private study reference: MATH_FORMULAS.pdf p. 1 (corrected)",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Reviewed by mathematical derivation and sample calculation; independent published reference check pending."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5451,15 +4155,8 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Radius of curvature of a graph",
     "formula": "$$R=\\frac{(1+(y')^2)^{3/2}}{|y''|}$$",
-    "note": "Twice differentiable graph y=f(x), nonzero second derivative; zero curvature implies infinite radius when defined.",
-    "practiceQ": "Find the radius of curvature of y=x² at x=0.",
-    "howToUse": "y′=2x=0, y″=2; R=(1+0)^(3/2)/2=0.5.",
-    "reviewReference": "Private study reference: MATH_FORMULAS.pdf p. 30 (absolute value added)",
-    "formulaVerification": "equation-crosschecked",
-    "formulaVerificationDate": "2026-12-11",
-    "formulaEvidence": "https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature",
-    "formulaEvidenceScope": "Standard relationship cross-checked or derived from linked textbook section; original example independently calculated.",
-    "technicalReview": "Study-use review and numerical example check; not independent professional certification."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5467,13 +4164,8 @@ const vaultData = [
     "topic": "Differential equations",
     "title": "Newton's law of cooling",
     "formula": "$$\\frac{dT}{dt}=-k(T-T_s),\\quad T=T_s+(T_0-T_s)e^{-kt}$$",
-    "note": "Constant surrounding temperature, constant k>0, consistent time units. Temperature differences may be in Celsius.",
-    "practiceQ": "An object at 80°C cools in 20°C air with k=0.1 min⁻¹. Find temperature at 10 min.",
-    "howToUse": "T = 20+60e^(−1) = 42.07°C.",
-    "reviewReference": "Private study reference: MATH_FORMULAS.pdf p. 34 (sign corrected)",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Reviewed by mathematical derivation and sample calculation; independent published reference check pending."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5481,13 +4173,8 @@ const vaultData = [
     "topic": "Linear algebra",
     "title": "Eigenvalues of a square matrix",
     "formula": "$$\\det(A-\\lambda I)=0$$",
-    "note": "Square matrix; roots counted with algebraic multiplicity. Eigenvectors are nonzero solutions of (A−λI)v=0.",
-    "practiceQ": "Find the eigenvalues of the matrix with rows (4,1) and (2,3).",
-    "howToUse": "(4−λ)(3−λ)−2=λ²−7λ+10=(λ−5)(λ−2). Eigenvalues 5 and 2.",
-    "reviewReference": "Private study reference: MATH_FORMULAS.pdf p. 40",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Reviewed by mathematical derivation and sample calculation; independent published reference check pending."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5495,15 +4182,8 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Gradient and directional derivative",
     "formula": "$$\\nabla f=(f_x,f_y,f_z),\\quad D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u$$",
-    "note": "Differentiable scalar field; direction vector u must have unit length.",
-    "practiceQ": "Find directional derivative of f=x²+3y at (2,1) along the positive x-axis.",
-    "howToUse": "∇f=(4,3); u=(1,0); derivative = 4.",
-    "reviewReference": "Private study reference: MATH_FORMULAS.pdf p. 39",
-    "formulaVerification": "equation-crosschecked",
-    "formulaVerificationDate": "2026-12-11",
-    "formulaEvidence": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
-    "formulaEvidenceScope": "Standard relationship cross-checked or derived from linked textbook section; original example independently calculated.",
-    "technicalReview": "Study-use review and numerical example check; not independent professional certification."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5511,15 +4191,8 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Divergence and curl of a vector field",
     "formula": "$$\\nabla\\cdot\\mathbf F=P_x+Q_y+R_z,\\quad \\nabla\\times\\mathbf F=(R_y-Q_z,\\ P_z-R_x,\\ Q_x-P_y)$$",
-    "note": "Differentiable Cartesian vector field F=(P,Q,R). Divergence is scalar; curl is vector.",
-    "practiceQ": "For F=(2x,3y,4z), find divergence and curl.",
-    "howToUse": "Divergence=2+3+4=9. All cross-partials vanish, so curl=(0,0,0).",
-    "reviewReference": "Private study reference: MATH_FORMULAS.pdf pp. 39–40",
-    "formulaVerification": "equation-crosschecked",
-    "formulaVerificationDate": "2026-12-11",
-    "formulaEvidence": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
-    "formulaEvidenceScope": "Standard relationship cross-checked or derived from linked textbook section; original example independently calculated.",
-    "technicalReview": "Study-use review and numerical example check; not independent professional certification."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5527,15 +4200,8 @@ const vaultData = [
     "topic": "Probability",
     "title": "Conditional probability and multiplication rule",
     "formula": "$$P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)},\\quad P(A\\cap B)=P(A)P(B\\mid A)$$",
-    "note": "Conditioned event must have positive probability. Use P(A)P(B) only for independent events.",
-    "practiceQ": "A bag contains three red and two blue balls. Draw two without replacement. Find probability both are red.",
-    "howToUse": "P=(3/5)(2/4)=0.30.",
-    "reviewReference": "Private study reference: MATH_FORMULAS.pdf pp. 43–44 (independence clarified)",
-    "formulaVerification": "equation-crosschecked",
-    "formulaVerificationDate": "2026-12-11",
-    "formulaEvidence": "https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability",
-    "formulaEvidenceScope": "Standard relationship cross-checked or derived from linked textbook section; original example independently calculated.",
-    "technicalReview": "Study-use review and numerical example check; not independent professional certification."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5543,15 +4209,8 @@ const vaultData = [
     "topic": "Probability",
     "title": "Poisson distribution",
     "formula": "$$P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!},\\quad \\lambda=rt,\\quad E[X]=\\operatorname{Var}(X)=\\lambda$$",
-    "note": "Homogeneous Poisson process for counts over an interval; independent increments and constant rate r; k is a nonnegative integer.",
-    "practiceQ": "A process averages 2 independent arrivals per hour. Find probability of zero arrivals in one hour.",
-    "howToUse": "λ=2; P(0)=e^(−2)=0.135335 approximately.",
-    "reviewReference": "Private study reference: MATH_FORMULAS.pdf p. 45",
-    "formulaVerification": "equation-crosschecked",
-    "formulaVerificationDate": "2026-12-11",
-    "formulaEvidence": "https://openstax.org/books/introductory-statistics-2e/pages/4-6-poisson-distribution",
-    "formulaEvidenceScope": "Standard relationship cross-checked or derived from linked textbook section; original example independently calculated.",
-    "technicalReview": "Study-use review and numerical example check; not independent professional certification."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
@@ -5559,13 +4218,8 @@ const vaultData = [
     "topic": "Probability",
     "title": "Multinomial distribution",
     "formula": "$$P=\\frac{n!}{\\prod_i r_i!}\\prod_i p_i^{r_i},\\quad \\sum_i r_i=n,\\quad\\sum_i p_i=1$$",
-    "note": "Independent identical trials, mutually exclusive exhaustive categories, fixed probabilities. Factorial coefficient alone counts arrangements.",
-    "practiceQ": "A device gives A, B or C with probabilities 0.5, 0.3 and 0.2. In three independent trials find probability of one of each.",
-    "howToUse": "P=3! × 0.5 × 0.3 × 0.2=0.18.",
-    "reviewReference": "Private study reference: MATH_FORMULAS.pdf p. 44 (probability factors added)",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Reviewed by mathematical derivation and sample calculation; independent published reference check pending."
+    "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
+    "formulaVerification": "external-check-pending"
   },
   {
     "type": "FORMULA",
