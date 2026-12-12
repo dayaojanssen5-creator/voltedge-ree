@@ -74,3 +74,29 @@ class handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type","application/json")
         self.end_headers()
         self.wfile.write(body)
+
+    def do_POST(self):
+        import os, hmac, hashlib
+        key=os.environ.get("SUPABASE_SERVICE_ROLE_KEY","").strip()
+        expected=hmac.new(key.encode(),b"voltedge-python-preview-v1",hashlib.sha256).hexdigest()
+        if not key or not hmac.compare_digest(self.headers.get("X-Scan-Internal",""),expected):
+            self.send_error(403)
+            return
+        try:
+            size=int(self.headers.get("Content-Length","0"))
+            if not 0<size<=130000: raise ValueError()
+            items=json.loads(self.rfile.read(size))
+            if not isinstance(items,list) or not 1<=len(items)<=10: raise ValueError()
+            results=[]
+            for q in items:
+                if not isinstance(q,dict) or not isinstance(q.get("question"),str) or len(q["question"])>12000 or q.get("needsImage") is not False: continue
+                result=solve(q["question"])
+                if result: results.append(dict(result,batchId=q["id"]))
+            body=json.dumps({"results":results}).encode()
+        except (ValueError,TypeError,KeyError):
+            self.send_error(400)
+            return
+        self.send_response(200)
+        self.send_header("Content-Type","application/json")
+        self.end_headers()
+        self.wfile.write(body)
