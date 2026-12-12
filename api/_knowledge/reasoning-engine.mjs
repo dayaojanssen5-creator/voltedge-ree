@@ -42,7 +42,7 @@ const rules=[
  if(!ct||!(+ct[1]>0&&+ct[2]>0&&pick>0&&tms>0&&fault>0)||!/primary fault/i.test(s)||!/0?\.14\s*(?:[×*]\s*)?\(?\s*TMS/i.test(s)||!/M\s*(?:\^|\*\*)\s*\{?0?\.02\}?\s*[-−]\s*1/i.test(s))return;
  const sec=fault*+ct[2]/+ct[1],m=sec/pick;if(!(m>1))return;
  return {value:.14*tms/(Math.pow(m,.02)-1),unit:'s',formula:'t=0.14 TMS/(M^0.02−1)',given:'CT = '+ct[1]+':'+ct[2]+'; pickup = '+pick+' A; TMS = '+tms+'; primary fault = '+fault+' A',steps:'Secondary fault current = '+sec+' A; M = '+m+'; substitute in the explicitly supplied curve.',check:'Pickup and fault current must be referred to the same CT secondary.'};}},
-{topic:'Lagging power factor correction',match:s=>/power factor|\bPF\b/i.test(s)&&/capacitor bank|reactive power|compensation/i.test(s)&&!/leading|capacitance|current required/i.test(s),solve:s=>{
+{topic:'Lagging power factor correction',match:s=>/power factor|\bPF\b|\blagging\b/i.test(s)&&/capacitor bank|reactive power|compensation/i.test(s)&&!/leading|capacitance|current required/i.test(s),solve:s=>{
  const p=num(s,rx('MW\\b')),f=pf(s);if(!(p>0)||f.length!==2||!(f[0].v>0&&f[1].v>f[0].v&&f[1].v<=1))return;
  const t=c=>Math.sqrt(1-c*c)/c;
  return {value:p*(t(f[0].v)-t(f[1].v)),unit:'Mvar',formula:'Q_c=P(tan θ₁−tan θ₂)',given:'P = '+p+' MW; PF₁ = '+f[0].v+'; PF₂ = '+f[1].v,steps:'Compute tan θ = √(1−PF²)/PF for each condition; subtract the final reactive demand from the initial reactive demand.',check:'Fixed real power and lagging PF correction; voltage is not needed to find reactive power.'};}}
