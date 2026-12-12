@@ -13,10 +13,27 @@ const METHODS=[
 {topic:'Lighting',match:/illuminance|luminous|candlepower|floodlight|luminaire/i,methods:'Point source E=I cosθ/d² with angle to surface normal; horizontal floor E=Ih/d³. Uniform flux E=Φ/A; lumen method divides required lumens by utilization, maintenance and lumens per fixture. Round fixture counts upward.'},
 {topic:'Numerical analysis',match:/newton|bisection|secant|simpson|trapezoid|interpolation/i,methods:'Choose method explicitly requested. Bisection needs sign-changing continuous bracket; Newton requires nonzero derivative; secant distinct function values; Simpson 1/3 even equal subintervals. Verify residual or approximation error where possible.'}
 ];
+
+// Curated trap checks are candidate guidance, not evidence that an answer is correct.
+const TRAPS=[
+ [/\b(?:not|except|false|incorrect|least likely)\b/i,'Check requested polarity; evaluate every option before selecting the exception.'],
+ [/\b(?:rms|peak|peak.to.peak|instantaneous)\b/i,'Distinguish RMS, peak and peak-to-peak; sqrt(2) conversion applies to sinusoidal waveforms only.'],
+ [/\b(?:leading|lagging|capacitive|inductive)\b/i,'Keep signed reactive power and current angle; check generator versus motor convention.'],
+ [/\b(?:line.to.line|line voltage|phase voltage|delta|wye|star)\b/i,'Identify line/phase and connection before converting; do not assume balanced operation.'],
+ [/\b(?:kW|MW|kV|mA|mH|kHz|mm|cm)\b|[µμ]F/i,'Normalize units before arithmetic and convert back only at the end.'],
+ [/\b(?:maximum|minimum|nearest|at least|at most|approximately)\b/i,'Check requested extremum, inequality or rounding; retain precision until final result.'],
+ [/\b(?:efficiency|losses|input power|output power)\b/i,'Check direction of energy flow and whether losses are already included; efficiency is output/input.']
+];
+export function scanTrapHints(stem){
+ return TRAPS.filter(([pattern])=>pattern.test(stem)).map(([,hint])=>hint);
+}
+
 export function retrieveOwnerMethods(questions){
  const output=[];let remaining=4200;
  for(const [i,q] of questions.slice(0,20).entries()){
   const stem=String(q||'').split(/(?:^|\s)A[.)]\s+/)[0].slice(0,12000);
+  const traps=scanTrapHints(stem);
+  if(traps.length){const line='Input '+(i+1)+' | Trap checks: '+traps.slice(0,3).join(' ')+'\n';if(line.length<=remaining){output.push(line);remaining-=line.length;}}
   const matches=METHODS.filter(m=>m.match.test(stem)).slice(0,3);
   for(const m of matches){const line='Input '+(i+1)+' | '+m.topic+': '+m.methods+'\n';if(line.length>remaining)continue;output.push(line);remaining-=line.length;}
  }
