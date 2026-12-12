@@ -718,10 +718,18 @@ function checkScanNumerical(problem,detailed=false){
  const [rating,high,low,z,side]=nums(m);if(!(rating>0&&high>0&&low>0&&z>0&&(side===high||side===low)))return null;v=rating/(Math.sqrt(3)*side)/(z/100);u='A';f='Isc=S/(√3 V Zpu)';c=rating+' / (√3 × '+side+' × '+z+'/100)';
  }else if((m=match('A (?:3|three)[- ]phase motor delivers '+n+' kW at '+n+' V line[- ]to[- ]line, draws '+n+' A and operates at '+n+' power factor\\. Find its efficiency'))){
  const [p,volts,i,pf]=nums(m);if(!(p>0&&volts>0&&i>0&&pf>0&&pf<=1))return null;v=100*p*1000/(Math.sqrt(3)*volts*i*pf);if(v>100)return null;u='%';f='η=100 Pout/(√3 VL IL PF)';c=p+' × 100000 / (√3 × '+volts+' × '+i+' × '+pf+')';
+ }else if((m=match('An? initially uncharged capacitor of '+n+' (?:µF|μF|uF) is charged through a '+n+' (?:Ω|ohms?) resistor from a '+n+' V DC source\\. (?:Find|Determine|Calculate) the capacitor voltage after '+n+' ms'))){
+ const [cap,res,volts,t]=nums(m);if(!(cap>0&&res>0&&volts>0&&t>=0))return null;v=volts*(-Math.expm1(-t/1000/(res*cap/1e6)));u='V';f='Vc=V(1−exp(−t/RC))';c='t/RC='+t/1000/(res*cap/1e6);
+ }else if((m=match('A series RL circuit with resistance '+n+' (?:Ω|ohms?) and inductance '+n+' H is connected to a '+n+' V DC source at zero initial current\\. (?:Find|Determine|Calculate) the current after '+n+' s'))){
+ const [res,l,volts,t]=nums(m);if(!(res>0&&l>0&&volts>0&&t>=0))return null;v=volts/res*(-Math.expm1(-res*t/l));u='A';f='I=V/R(1−exp(−Rt/L))';c='Rt/L='+res*t/l;
+ }else if((m=match('A series RLC circuit has inductance '+n+' mH\\. (?:Find|Determine|Calculate) the capacitance required for resonance at '+n+' Hz'))){
+ const [l,hz]=nums(m);if(!(l>0&&hz>0))return null;v=1/((2*Math.PI*hz)**2*l/1000);u='F';f='C=1/(4π²f²L)';c='1/(4π² × '+hz+'² × '+l+'/1000)';
+ }else if((m=match('A balanced three[- ]phase transmission line carries '+n+' A and has resistance of '+n+' (?:Ω|ohms?) per phase\\. (?:Find|Determine|Calculate) the total (?:copper|resistive) loss'))){
+ const [i,res]=nums(m);if(!(i>=0&&res>=0))return null;v=3*i*i*res;u='W';f='P=3I²R';c='3 × '+i+'² × '+res;
  }else return null;
  if(!Number.isFinite(v))return null;
- const units={'%':['%',1],A:['A',1],mA:['A',.001],kA:['A',1000],Hz:['Hz',1],kHz:['Hz',1000],W:['W',1],kW:['W',1000],MW:['W',1e6],V:['V',1],kV:['V',1000]};
- const parsed=choices.map(o=>{const a=o.text.match(/^([+-]?[\d,]+(?:\.\d+)?)\s*(%|A|mA|kA|Hz|kHz|W|kW|MW|V|kV)\.?$/);if(!a||units[a[2]][0]!==u)return null;const k=units[a[2]][1];return {...o,value:Number(a[1].replace(/,/g,''))*k,tol:.5*10**(-(a[1].split('.')[1]||'').length)*k};});
+ const units={'%':['%',1],A:['A',1],mA:['A',.001],kA:['A',1000],Hz:['Hz',1],kHz:['Hz',1000],W:['W',1],kW:['W',1000],MW:['W',1e6],V:['V',1],kV:['V',1000],F:['F',1],mF:['F',.001],µF:['F',1e-6],μF:['F',1e-6],uF:['F',1e-6],nF:['F',1e-9]};
+ const parsed=choices.map(o=>{const a=o.text.match(/^([+-]?[\d,]+(?:\.\d+)?)\s*(%|A|mA|kA|Hz|kHz|W|kW|MW|V|kV|F|mF|µF|μF|uF|nF)\.?$/);if(!a||units[a[2]][0]!==u)return null;const k=units[a[2]][1];return {...o,value:Number(a[1].replace(/,/g,''))*k,tol:.5*10**(-(a[1].split('.')[1]||'').length)*k};});
  if(parsed.some(x=>!x))return null;
  const hits=parsed.filter(x=>Math.abs(x.value-v)<=x.tol+1e-8),result=Number(v.toPrecision(8))+' '+u;
  const answer=hits.length===1?hits[0].letter+'. '+hits[0].text:'No unique correct option — '+result;
