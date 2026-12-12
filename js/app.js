@@ -2615,6 +2615,7 @@ function veScanEqual(a,b){return veScanNorm(a)===veScanNorm(b);}
 function veChoiceConflict(question,answer){
  const c=veScanChoices(question),raw=String(answer||'').trim();
  if(c.length!==4)return /(?:^|\s)[A-D][.)]/.test(question);
+ if(new Set(c.map(x=>veScanNorm(x.text))).size!==4)return true;
  const m=raw.match(/^([A-D])(?:[.)]\s*|\s+)(.+)$/s);
  return !m||!veScanEqual(c.find(x=>x.letter===m[1])?.text,m[2].replace(/\s+\(calculated [^\n]+\)$/i,''));
 }
@@ -2897,6 +2898,8 @@ function veAnswersAgree(question,a,b) {
         if (ordered.length) savedTotal += await renderAutoResultCards(ordered, {save: final && !quickScan, preserveReveal: true});
         const total = allQuestions().length;
         document.getElementById('ve-scan-diagnostics')?.remove();
+        document.getElementById('ve-copy-scan-answers')?.remove();
+        if(ordered.length){const b=document.createElement('button');b.id='ve-copy-scan-answers';b.type='button';b.textContent='Copy all answers';b.style.cssText='margin:8px 0;padding:8px 12px;border:1px solid currentColor;border-radius:8px';b.onclick=async()=>{if(currentAuthUser?.id!==ownerId)return;const value=promptItems.map(q=>{const x=solved.get(q.id);return (getScannedQuestionNumber(q)??'?')+'. '+(x?.answer||'Unresolved')+(x?.reviewRequired?' [Review required]':'');}).join('\n');try{await navigator.clipboard.writeText(value);b.textContent='Copied!';}catch{const t=document.createElement('textarea');t.value=value;b.after(t);t.select();b.textContent='Select and copy';}};document.getElementById('ocr-status-box')?.after(b);}
         if(currentAuthUser?.id===ownerId && veAccountRole==='owner'){
           const panel=document.createElement('details');panel.id='ve-scan-diagnostics';
           const summary=document.createElement('summary');summary.textContent='Owner · Scan diagnostics';panel.append(summary);
@@ -2938,7 +2941,20 @@ function veAnswersAgree(question,a,b) {
           for(const angle of angles){
             if(expired)break;
             const canvas=angle===0?original:canvasFor(angle);
-            const result=await worker.recognize(canvas);
+            let result=await worker.recognize(canvas);
+            // Detect a central vertical whitespace gutter before attempting column OCR.
+            if(angle===0&&canvas.width>=canvas.height*0.65&&!expired){
+              const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+              const pixels=ctx.getImageData(0,0,w,h).data;
+              const density=x=>{let n=0,total=0;for(let y=Math.floor(h*.12);y<h*.96;y+=4){const p=(y*w+x)*4;n+=pixels[p]+pixels[p+1]+pixels[p+2]<420?1:0;total++;}return n/total;};
+              let cut=0,lowest=1;for(let x=Math.floor(w*.43);x<w*.57;x+=3){const d=density(x);if(d<lowest){lowest=d;cut=x;}}
+              if(cut&&lowest<.015&&density(Math.floor(w*.3))>.025&&density(Math.floor(w*.7))>.025){
+                const parts=[];
+                for(const [left,right] of [[0,cut],[cut,w]]){if(expired)break;const c=document.createElement('canvas');c.width=right-left;c.height=h;c.getContext('2d').drawImage(canvas,left,0,right-left,h,0,0,right-left,h);parts.push(await worker.recognize(c));}
+                const nums=t=>[...String(t).matchAll(/^\s*(\d{1,4})[.)]\s+\S/gm)].map(m=>Number(m[1]));
+                if(parts.length===2){const a=nums(parts[0].data.text),b=nums(parts[1].data.text);if(a.length>=3&&b.length>=3&&Math.max(...a)<Math.min(...b)){result={data:{text:parts.map(p=>p.data.text).join('\n'),confidence:Math.min(...parts.map(p=>p.data.confidence))}};}}
+              }
+            }
             if(expired)break;
             const lines=String(result.data.text||'').split(/\r?\n/);
             const numbers=[...new Set(lines.map(l=>l.match(/^\s*(?:Q(?:uestion)?\s*)?(\d{1,4})[.)]\s+\S/i)?.[1]).filter(Boolean).map(Number))].slice(0,20);
@@ -3072,8 +3088,8 @@ function veAnswersAgree(question,a,b) {
               const reread=await call({operation:'extract',targetQuestionNumber:number,imageBase64:page.image.base64,mimeType:page.image.mimeType,preferFallback:true});
               ensureOwner();
               const match=reread.questions?.find(x=>x.scanStatus==='OK'&&getScannedQuestionNumber(x)===number);
-              if(match&&q.ocrEvidence==='numeric disagreement'&&veScanNorm(match.question)!==veScanNorm(q.question)){q.ocrEvidence='conflicting re-read — review original';continue;}
-              if(match&&q.ocrEvidence==='numeric disagreement'){q.ocrEvidence='AI re-read agrees; local OCR disagrees';continue;}
+              if(match&&q.localTranscription&&veScanNorm(match.question)!==veScanNorm(q.question)){q.ocrEvidence='conflicting re-read — review original';continue;}
+              if(match&&q.localTranscription){q.ocrEvidence='AI re-read agrees; local OCR disagrees';continue;}
               if(match){q.question=match.question;q.needsImage=match.needsImage!==false;q.scanStatus='OK';questionErrors.delete(q.id);}
             }catch(e){questionErrors.set(q.id,e.message||'Targeted re-read failed');if(e.status===429||pausedReason)break;}
           }
