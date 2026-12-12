@@ -2748,6 +2748,7 @@ function veAnswersAgree(question,a,b) {
     let scanCooldownUntil = 0;
     const scanShouldPause = error => !error?.status || [401,403,429,500,502,503,504].includes(error.status);
     async function retryPendingScan() {
+      if(!veCanUseEngineering()){showToast('Scan is temporarily under maintenance.');return;}
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy || !retryScanWork) return;
       if (Date.now() < scanCooldownUntil) { showToast(`AI cooldown: retry in ${Math.ceil((scanCooldownUntil-Date.now())/1000)} seconds.`); return; }
       veClearRetry();
@@ -2798,6 +2799,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     async function handleImageScanAndSolve(event) {
+      if(!veCanUseEngineering()){event.target.value='';showToast('Scan is temporarily under maintenance.');return;}
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) {
         showToast('A scan is already processing. Please wait for it to finish.');
         return;
@@ -4190,6 +4192,7 @@ function veAnswersAgree(question,a,b) {
     function veRouteTab(){return location.pathname==='/quiz.html'?'quiz':location.pathname==='/mock-exam.html'?'mock':'home';}
     window.addEventListener('popstate',()=>{if(getActiveUser())switchTab(veRouteTab(),false);});
     function switchTab(tabName, updateRoute=true) {
+      if(tabName==='guide'&&!veCanUseEngineering()){showToast('Scan is temporarily under maintenance. Available to Owner and Beta testers only.');return;}
       if(updateRoute){const path=tabName==='quiz'?'/quiz.html':tabName==='mock'?'/mock-exam.html':'/';if(location.pathname!==path)history.pushState(null,'',path);}
       ['home', 'guide', 'quiz', 'mock', 'vault', 'analytics'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add('hidden');
