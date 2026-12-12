@@ -344,11 +344,13 @@ function classifyExtraction(parsed, extracted, incomplete, limit) {
   const partial = incomplete || parsed.scanStatus !== 'OK' || extracted.some(q=>q.scanStatus !== 'OK') || distinct !== extracted.length || contradictory;
   return {moreQuestions,partial};
 }
-function printedChoices(text) {
-  const a = [...String(text||'').matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];
-  if (a.length !== 4 || a.map(x=>x[1]).join('') !== 'ABCD') return [];
-  return a.map((m,i)=>({letter:m[1],text:String(text).slice(m.index+m[0].length,a[i+1]?.index ?? text.length).trim()}));
+function printedChoices(q){
+ q=String(q||'');const marks=[...q.matchAll(/(?:^|\s)([A-D])[.)]\s*/g)];
+ const candidates=marks.filter(m=>m[1]==='A').map(a=>marks.slice(marks.indexOf(a))).filter(m=>m.length===4&&m.map(x=>x[1]).join('')==='ABCD');
+ if(candidates.length!==1)return [];
+ const m=candidates[0];return m.map((x,i)=>({letter:x[1],text:q.slice(x.index+x[0].length,m[i+1]?.index??q.length).trim()})).filter(x=>x.text);
 }
+function scanChoiceNorm(v){return String(v||'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim().replace(/\.$/,'');}
 // Narrow, deterministic review calculations. Code-edition-dependent values are
 // supplied study conventions, not a certification of current installation rules.
 function checkReviewLoad(problem, detailed=false) {
@@ -786,8 +788,8 @@ function veScanQuickChoice(problem) {
   if (choices.length !== 4) {
     return /(?:^|\s)[A-D][.)]\s+/.test(q) ? {...problem,reviewRequired:true} : problem;
   }
-  const selected = a.match(/^([A-D])[.)]\s*(.+)$/is);
-  const norm = v => String(v).normalize('NFC').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim().replace(/\.$/,'');
+  const selected = a.match(/^([A-D])(?:[.)]\s*|\s+)(.+)$/s);
+  const norm = scanChoiceNorm;
   const choice = selected && choices.find(c=>c.letter===selected[1].toUpperCase());
   const value = selected ? selected[2].replace(/\s+\(calculated [^\n]+\)$/i,'') : '';
   if (!choice || norm(choice.text)!==norm(value)) {
