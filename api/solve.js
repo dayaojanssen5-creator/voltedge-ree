@@ -988,9 +988,28 @@ export default async function handler(req, res) {
       if(p)return res.status(200).json({problems:[p],model:'local-reasoning',scanStatus:'OK',attempts:[]});
     }
     const localChecked=[];
+    if(photoQuick && process.env.VERCEL_URL && /^[a-z0-9-]+\.vercel\.app$/i.test(process.env.VERCEL_URL)){
+      try{
+        const candidates=batch.filter(q=>q.needsImage===false);
+        if(candidates.length){
+          const {createHmac}=await import('node:crypto');
+          const token=createHmac('sha256',quotaKey).update('voltedge-python-preview-v1').digest('hex');
+          const response=await fetch('https://'+process.env.VERCEL_URL+'/api/python-check',{method:'POST',headers:{'Content-Type':'application/json','X-Scan-Internal':token},body:JSON.stringify(candidates.map(q=>({id:q.id,question:q.question,needsImage:false}))),signal:AbortSignal.timeout(5000)});
+          if(response.ok){
+            const data=await response.json();
+            for(const p of Array.isArray(data.results)?data.results:[]){
+              const q=candidates.find(q=>q.id===p.batchId);
+              if(!q||localChecked.some(x=>x.batchId===q.id)||typeof p.answer!=='string'||!printedChoices(q.question).some(c=>typeof c==='object'&&c!==null))continue;
+              const checked=veScanQuickChoice({question:q.question,batchId:q.id,subject:'EE',answer:p.answer,scanStatus:'OK',calculationChecked:true,reviewRequired:false,quickOnly:true,scanProvider:'python-calculation'});
+              if(checked.reviewRequired!==true)localChecked.push(checked);
+            }
+          }
+        }
+      }catch(e){console.warn('Python preview fallback',e?.name);}
+    }
     if(batching){
       for(const q of batch){
-        if(q.needsImage!==false)continue;
+        if(q.needsImage!==false||localChecked.some(p=>p.batchId===q.id))continue;
         const input={question:q.question,batchId:q.id,answer:'',subject:'EE',...(quick?{quickOnly:true}:{})};
         const p=(ownerReasoning&&q.needsImage===false?ownerReasoning(input):null)||checkSupportedProblem(input,true);
         if(p.calculationChecked===true && (p.reviewRequired===false || /^No unique correct option — /i.test(p.answer)))localChecked.push(p);
