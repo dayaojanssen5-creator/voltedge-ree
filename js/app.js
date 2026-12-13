@@ -2558,9 +2558,10 @@ function veApplyPythonPlanResult(item,result){
  if(item.coordinatorKind!=='numerical')return out;
  const a=String(item.answer||'').trim().match(/^([A-D])(?:[.)]|\s)/i)?.[1]?.toUpperCase();
  const b=String(result?.answer||'').trim().match(/^([A-D])(?:[.)]|\s)/i)?.[1]?.toUpperCase();
- const arithmetic=result?.arithmetic_checked===true&&Number.isFinite(result.value);
+ const complexResult=result?.kind==='complex'&&Number.isFinite(result.valueReal)&&Number.isFinite(result.valueImag);
+ const arithmetic=result?.arithmetic_checked===true&&(complexResult||Number.isFinite(result.value));
  const agrees=arithmetic&&result.unique===true&&!!a&&a===b;
- return {...out,pythonArithmeticChecked:arithmetic,pythonAgrees:agrees,pythonResult:arithmetic?{value:result.value,unit:String(result.unit||''),answer:result.answer||null}:null,reviewRequired:true,
+ return {...out,pythonArithmeticChecked:arithmetic,pythonAgrees:agrees,pythonResult:arithmetic?{...(complexResult?{kind:'complex',valueReal:result.valueReal,valueImag:result.valueImag}:{value:result.value}),unit:String(result.unit||''),answer:result.answer||null}:null,reviewRequired:true,
  coordinatorEvidence:agrees?'Python arithmetic agrees; formula applicability not independently verified':arithmetic?'Python calculation and AI answer do not uniquely agree':'Python plan unsupported or unavailable'};
 }
     // OWNER PLAN CHECK END
