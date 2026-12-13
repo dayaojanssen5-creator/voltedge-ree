@@ -2645,8 +2645,19 @@ function veApplyPythonPlanResult(item,result,requestStatus){
 function veScanNorm(v){return String(v||'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim().replace(/\.$/,'');}
 function veScanEqual(a,b){return veScanNorm(a)===veScanNorm(b);}
 // OWNER OCR INTEGRITY START
+function veEquivalentNotation(text){
+ // Only explicit mathematical representations, not uncertain OCR substitutions.
+ return String(text??'')
+ .replace(/(?<=\d)\s*\^(?:o|°|\\circ)\s*C\b/gu,'°C')
+ .replace(/(?<=\d)\s*°\s*C\b/gu,'°C')
+ .replace(/\b(?:kg\/m|m|s)\s*\^(?:\{([23])\}|([23]))(?=\s|\/|[.,;)]|$)/gu,(m,a,b)=>m.split('^')[0].trim()+({'2':'²','3':'³'}[a||b]))
+ .replace(/\bj\s*\^(?:\{2\}|2)(?=\s|[=.,;)]|$)/gu,'j²')
+ .replace(/\brho(?=\s*=\s*[-+]?\d[\d,.]*\s*kg\/m(?:³|\^3))/g,'ρ')
+ .replace(/\bf(?:''|″|")(?=\([a-z]\))/gu,"f''")
+ .replace(/\bf′(?=\([a-z]\))/gu,"f'");
+}
 function veIntegrityNormalize(text){
- return String(text??'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–—]/g,'-').replace(/\s+/g,' ').trim()
+ return veEquivalentNotation(String(text??'').normalize('NFC')).replace(/μ/g,'µ').replace(/[−–—]/g,'-').replace(/\s+/g,' ').trim()
  // Normalize only spacing/hyphenation of explicit, case-sensitive engineering units.
  // Never substitute digits, math operators, unit magnitude, or engineering conditions.
  .replace(/(\d)(?:[ \t]*-[ \t]*|[ \t]*)(kVA|MVA|VA|MW|kW|mW|W|kV|V|kA|mA|A|kHz|Hz|rpm|kΩ|Ω|µF|uF|pF|nF|mF|mH|H|kPa|MPa|Pa|kvar|Mvar|°C|%)(?![A-Za-z0-9])/g,'$1 $2');
@@ -2707,7 +2718,7 @@ function veProvisionalSymbolCandidate(primary,local,candidate,confidence,n,first
  if(!p?.unique||!firstReading?.unique)return null;
  // Compare only equivalent notation between independent vision readings.
  // Keep strict source confirmation unchanged; all results here remain provisional.
- const notation=t=>t.replace(/\bat t\s*=\s*(?=\d+(?:\.\d+)?\s+s\b)/g,'at ')
+ const notation=t=>veEquivalentNotation(t).replace(/\bat t\s*=\s*(?=\d+(?:\.\d+)?\s+s\b)/g,'at ')
  .replace(/\bf(?:''|″|")(?=\([a-z]\))/gu,"f''")
  .replace(/\bf′(?=\([a-z]\))/gu,"f'");
  if(notation(p.stem)!==notation(firstReading.stem))return null;
