@@ -1,0 +1,150 @@
+{
+  "description": "Original synthetic Set J; transcribed user-reported scan. Baseline only; never import into runtime solver.",
+  "baseline": {
+    "detected": 20,
+    "mathematicallyCorrect": 17,
+    "acceptedCorrect": 16
+  },
+  "questions": [
+    {
+      "number": 1,
+      "question": "1. A 50-kVA transformer has 450 W core loss and 1,800 W full-load copper loss. At the load for maximum efficiency and 0.80 power factor, what is its efficiency?\nA. 95.69%\nB. 97.80%\nC. 93.68%\nD. 96.43%",
+      "expected": "A",
+      "observed": "A",
+      "observedReview": false
+    },
+    {
+      "number": 2,
+      "question": "2. A 45-kW load operates at 0.60 lagging power factor. What capacitor-bank rating raises the power factor to 0.90 lagging?\nA. 60.00 kvar\nB. 21.79 kvar\nC. 38.21 kvar\nD. 81.79 kvar",
+      "expected": "C",
+      "observed": "C",
+      "observedReview": true
+    },
+    {
+      "number": 3,
+      "question": "3. A balanced delta load has impedance 12 + j9 $\\Omega$ per branch and is connected to a 400-V three-phase supply. Find the magnitude of the line current.\nA. 26.67 A\nB. 46.19 A\nC. 15.40 A\nD. 69.28 A",
+      "expected": "B",
+      "observed": "B",
+      "observedReview": false
+    },
+    {
+      "number": 4,
+      "question": "4. A 4-pole, 60-Hz induction motor runs at 1,740 rpm. Find the rotor current frequency, not the mechanical rotational frequency.\nA. 29 Hz\nB. 58 Hz\nC. 1 Hz\nD. 2 Hz",
+      "expected": "D",
+      "observed": "D",
+      "observedReview": false
+    },
+    {
+      "number": 5,
+      "question": "5. A 50-$\\mu$F capacitor initially charged to 6 V is connected through 20 $\\text{k}\\Omega$ to a 24-V DC source with the same polarity. Find capacitor voltage after 1.5 s.\nA. 18.65 V\nB. 19.98 V\nC. 4.02 V\nD. 5.35 V",
+      "expected": "B",
+      "observed": "B",
+      "observedReview": false
+    },
+    {
+      "number": 6,
+      "question": "6. A 500-kVA, 480-V (line-to-line), three-phase transformer has 5% impedance. With an ideal primary supply, find the symmetrical RMS secondary terminal fault current.\nA. 12.03 kA\nB. 0.601 kA\nC. 20.83 kA\nD. 7.22 kA",
+      "expected": "A",
+      "observed": "C",
+      "observedReview": false
+    },
+    {
+      "number": 7,
+      "question": "7. A star-connected alternator has 100 series turns per phase, 0.025 Wb flux per pole, 60 Hz frequency and winding factor 0.90. Find the generated line-to-line RMS voltage (sinusoidal flux).\nA. 599.4 V\nB. 666.0 V\nC. 1,198.8 V\nD. 1,038.2 V",
+      "expected": "D",
+      "observed": "D",
+      "observedReview": false
+    },
+    {
+      "number": 8,
+      "question": "8. A series RLC circuit is supplied by 120 V RMS at 50 Hz. R = 12 $\\Omega$, L = 80 mH and C = 100 $\\mu$F. Find the current magnitude and whether it leads or lags.\nA. 8.73 A, lagging\nB. 2.06 A, leading\nC. 8.73 A, leading\nD. 10.00 A, unity PF",
+      "expected": "C",
+      "observed": "C",
+      "observedReview": false
+    },
+    {
+      "number": 9,
+      "question": "9. Why must the secondary of a current transformer not be open-circuited while primary current flows?\nA. Primary frequency doubles\nB. Core flux and secondary voltage can become dangerously high\nC. Secondary current becomes infinite\nD. Turns ratio changes permanently",
+      "expected": "B",
+      "observed": "B",
+      "observedReview": false
+    },
+    {
+      "number": 10,
+      "question": "10. An ideal transformer is energized at rated voltage but below rated frequency. Which magnetic quantity increases, assuming sinusoidal excitation?\nA. Peak core flux\nB. Secondary frequency relative to primary\nC. Turns ratio\nD. Core cross-sectional area",
+      "expected": "A",
+      "observed": "A",
+      "observedReview": false
+    },
+    {
+      "number": 11,
+      "question": "11. Simplify (3 - 4j)/(1 + 2j), where $j^2 = -1$.\nA. $1 - 2j$\nB. $-1 + 2j$\nC. $-1 - 2j$\nD. $-2 - j$",
+      "expected": "C",
+      "observed": "C",
+      "observedReview": false
+    },
+    {
+      "number": 12,
+      "question": "12. A matrix has first row [5, 2] and second row [3, 4]. What is its larger eigenvalue?\nA. 9\nB. 5\nC. 2\nD. 7",
+      "expected": "D",
+      "observed": "D",
+      "observedReview": false
+    },
+    {
+      "number": 13,
+      "question": "13. Evaluate the definite integral of $x \\, e^{(2x)}$ with respect to $x$ from $x = 0$ to $x = 1$.\nA. $(e^2 + 1)/4$\nB. $(e^2 - 1)/4$\nC. $e^2/2$\nD. $(e^2 + 1)/2$",
+      "expected": "A",
+      "observed": "A",
+      "observedReview": false
+    },
+    {
+      "number": 14,
+      "question": "14. A bag contains four red and three blue balls. Two balls are selected without replacement. What is the probability of obtaining exactly one red ball?\nA. 12/49\nB. 4/7\nC. 3/7\nD. 2/7",
+      "expected": "B",
+      "observed": "B",
+      "observedReview": false
+    },
+    {
+      "number": 15,
+      "question": "15. If a square coefficient matrix has determinant zero, which statement must be true about its linear system?\nA. It has no solution in every case\nB. It has infinitely many solutions in every case\nC. It has no unique solution\nD. Its inverse is the zero matrix",
+      "expected": "C",
+      "observed": "C",
+      "observedReview": false
+    },
+    {
+      "number": 16,
+      "question": "16. A pump delivers water at $0.025 \\text{ m}^3/\\text{s}$ against a total head of 18 m. Pump efficiency is 72%. Use $\\rho = 1,000 \\text{ kg/m}^3$ and $g = 9.81 \\text{ m/s}^2$. Find shaft input power.\nA. 4.41 kW\nB. 3.18 kW\nC. 8.52 kW\nD. 6.13 kW",
+      "expected": "D",
+      "observed": "A",
+      "observedReview": false
+    },
+    {
+      "number": 17,
+      "question": "17. A fully restrained steel bar is heated by $35^\\circ\\text{C}$ from its stress-free temperature. $E = 200 \\text{ GPa}$ and $\\alpha = 12 \\times 10^{-6}/^\\circ\\text{C}$. Assume linear elasticity. Find the thermal stress.\nA. 84 MPa, compression\nB. 84 MPa, tension\nC. 42 MPa, compression\nD. 0 MPa",
+      "expected": "A",
+      "observed": "A",
+      "observedReview": false
+    },
+    {
+      "number": 18,
+      "question": "18. An ideal gas in a rigid vessel is initially at 100 kPa gauge and $27^\\circ\\text{C}$. It is heated to $87^\\circ\\text{C}$. Ambient pressure stays at 100 kPa absolute. Find final gauge pressure.\nA. 240 kPa\nB. 120 kPa\nC. 140 kPa\nD. 322 kPa",
+      "expected": "C",
+      "observed": "A",
+      "observedReview": false
+    },
+    {
+      "number": 19,
+      "question": "19. For an isolated thermodynamic system undergoing an irreversible process, its total entropy must:\nA. Decrease\nB. Increase\nC. Remain constant\nD. Become zero",
+      "expected": "B",
+      "observed": "B",
+      "observedReview": false
+    },
+    {
+      "number": 20,
+      "question": "20. Two dissimilar metals are electrically connected in an electrolyte. In galvanic corrosion, the metal acting as the anode generally:\nA. Gains mass by reduction\nB. Is protected by the cathode in all cases\nC. Does not participate in electron transfer\nD. Undergoes oxidation and preferential material loss",
+      "expected": "D",
+      "observed": "D",
+      "observedReview": false
+    }
+  ]
+}
