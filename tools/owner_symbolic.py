@@ -9,6 +9,12 @@ MODELS['induction']=('steady-motoring',(ns,nr,slip,pg,pc,pm),(slip*ns-ns+nr,pc-p
 voltage,current,apparent,real,pf,reactive=s.symbols('v i s p pf q', positive=True)
 MODELS['threePhase']=('balanced-rms-lagging-load',(voltage,current,apparent,real,pf,reactive),(apparent-s.sqrt(3)*voltage*current,real-apparent*pf,apparent**2-real**2-reactive**2))
 
+current,hours,charge,voltage,energy=s.symbols('current hours charge voltage energy',positive=True)
+MODELS['battery']=('constant-current-nominal-voltage',(current,hours,charge,voltage,energy),(charge-current*hours,energy-voltage*charge))
+v,i,p,irradiance,area,incident,eta=s.symbols('v i p irradiance area incident eta',positive=True)
+MODELS['solar']=('steady-pv-operating-point',(v,i,p,irradiance,area,incident,eta),(p-v*i,incident-irradiance*area,p-incident*eta))
+f,period,cycles,time=s.symbols('f period cycles time',positive=True)
+MODELS['clock']=('constant-clock',(f,period,cycles,time),(period*f-1,time-cycles*period))
 def solve(model, assumption, given, target):
     if model not in MODELS: return {'status':'unsupported'}
     required,symbols,equations=MODELS[model]
@@ -25,6 +31,8 @@ def solve(model, assumption, given, target):
     all_values={**known,**result}
     if model=='induction' and not (0<all_values[slip]<1): return {'status':'invalid-derived'}
     if model=='threePhase' and not (0<all_values[pf]<1): return {'status':'invalid-derived'}
+    if model=='solar' and not (0<all_values[eta]<=1): return {'status':'invalid-derived'}
+    if model=='clock' and all_values[cycles].is_integer is not True: return {'status':'invalid-derived'}
     value=float(result[names[target]])
     return {'status':'solved','value':value} if math.isfinite(value) else {'status':'unresolved'}
 if __name__=='__main__':
@@ -39,4 +47,10 @@ if __name__=='__main__':
         ('threePhase','balanced-rms-lagging-load',{'v':500,'p':12000,'q':9000},'i',10*math.sqrt(3))]:
         out=solve(model,assumption,given,target)
         assert out['status']=='solved' and math.isclose(out['value'],expected)
-    print('9/9 passed')
+    for model,assumption,given,target,expected in [
+        ('battery','constant-current-nominal-voltage',{'current':3,'hours':4,'voltage':24},'energy',288),
+        ('solar','steady-pv-operating-point',{'v':30,'i':4,'irradiance':800,'area':1},'eta',0.15),
+        ('clock','constant-clock',{'f':2000000,'cycles':150},'time',0.000075)]:
+        out=solve(model,assumption,given,target)
+        assert out['status']=='solved' and math.isclose(out['value'],expected)
+    print('12/12 passed')
