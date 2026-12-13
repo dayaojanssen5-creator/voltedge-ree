@@ -1,0 +1,141 @@
+{
+  "cases": [
+    [
+      "EE",
+      "Power Factor Correction Capacitor kVAR",
+      "A 50 kW plant draws 62.5 kVA before compensation and 50 kVA afterward. Find reactive power supplied by the capacitor.",
+      "25 kvar|37.5 kvar|50 kvar|62.5 kvar",
+      "B"
+    ],
+    [
+      "EE",
+      "Induction Motor Power Flow & Torque",
+      "A motor has synchronous speed 1500 rpm and rotor speed 1440 rpm. Rotor copper losses are 800 W. Find developed mechanical power.",
+      "19.2 kW|20 kW|16 kW|32 kW",
+      "A"
+    ],
+    [
+      "EE",
+      "Maximum Power Transfer Theorem (AC & DC)",
+      "A source equivalent is 30 V RMS in series with 3+j4 Ω. Find maximum average load power with conjugate matching.",
+      "75 W|60 W|90 W|150 W",
+      "A"
+    ],
+    [
+      "ESAS",
+      "Thermal expansion and constrained stress",
+      "A bar cannot expand longitudinally. Its modulus is 100 GPa and expansion coefficient 20×10⁻⁶/K. Heating by 30 K produces what axial stress magnitude?",
+      "30 MPa|60 MPa|90 MPa|120 MPa",
+      "B"
+    ],
+    [
+      "ESAS",
+      "Capital recovery and sinking fund factors",
+      "A reserve must reach 3310 pesos in three years. At 10% effective annual interest, what constant payment at each year end is needed?",
+      "900|1000|1100|1200",
+      "B"
+    ],
+    [
+      "ESAS",
+      "Ideal Gas Law & First Law of Thermodynamics",
+      "A closed stationary system rejects 40 kJ of heat while 100 kJ of shaft work is supplied to it. Determine change in stored internal energy.",
+      "140 kJ|60 kJ|-60 kJ|-140 kJ",
+      "B"
+    ],
+    [
+      "MATH",
+      "Newton-Raphson iteration",
+      "Use one Newton iteration for x²−7=0 beginning at x=3.",
+      "2.6667|2.3333|2.5|3.3333",
+      "A"
+    ],
+    [
+      "MATH",
+      "Conditional probability and multiplication rule",
+      "Among 200 tested units, 40 are defective and 10 of those have cracked cases. Given a defective unit, find probability its case is cracked.",
+      "0.05|0.2|0.25|0.4",
+      "C"
+    ],
+    [
+      "MATH",
+      "Area Between Curves and Average Function Value",
+      "Determine the finite region area bounded by y=4x and y=x².",
+      "8|10.6667|16|21.3333",
+      "B"
+    ]
+  ],
+  "rows": [
+    {
+      "subject": "EE",
+      "title": "Power Factor Correction Capacitor kVAR",
+      "hit": true,
+      "first": "Power Factor Correction Capacitor kVAR",
+      "answer": null,
+      "correct": false
+    },
+    {
+      "subject": "EE",
+      "title": "Induction Motor Power Flow & Torque",
+      "hit": false,
+      "first": "Synchronous Speed & Induction Motor Slip",
+      "answer": null,
+      "correct": false
+    },
+    {
+      "subject": "EE",
+      "title": "Maximum Power Transfer Theorem (AC & DC)",
+      "hit": true,
+      "first": "Maximum Power Transfer Theorem (AC & DC)",
+      "answer": null,
+      "correct": false
+    },
+    {
+      "subject": "ESAS",
+      "title": "Thermal expansion and constrained stress",
+      "hit": true,
+      "first": "Thermal expansion and constrained stress",
+      "answer": null,
+      "correct": false
+    },
+    {
+      "subject": "ESAS",
+      "title": "Capital recovery and sinking fund factors",
+      "hit": false,
+      "first": "Compound Interest & Future/Present Worth",
+      "answer": null,
+      "correct": false
+    },
+    {
+      "subject": "ESAS",
+      "title": "Ideal Gas Law & First Law of Thermodynamics",
+      "hit": false,
+      "first": "Work and energy",
+      "answer": null,
+      "correct": false
+    },
+    {
+      "subject": "MATH",
+      "title": "Newton-Raphson iteration",
+      "hit": true,
+      "first": "Newton-Raphson iteration",
+      "answer": null,
+      "correct": false
+    },
+    {
+      "subject": "MATH",
+      "title": "Conditional probability and multiplication rule",
+      "hit": false,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "subject": "MATH",
+      "title": "Area Between Curves and Average Function Value",
+      "hit": true,
+      "first": "Area Between Curves and Average Function Value",
+      "answer": null,
+      "correct": false
+    }
+  ],
+  "description": "Fresh transfer variants, three per subject; local engine only"
+}
