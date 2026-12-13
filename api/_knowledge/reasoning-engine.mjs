@@ -222,7 +222,7 @@ mkRule('Vector dot product',s=>requested(s,/\bdot product of vectors\b/i)&&!/cro
 mkRule('Unbiased sample variance',s=>/\bsample\b/i.test(s)&&requested(s,/\bsample variance\b/i)&&!/population variance|grouped frequency|weighted/i.test(s),s=>{
  const a=listN(s);if(!a||a.length<2||a.length>100)return;const mean=a.reduce((x,y)=>x+y,0)/a.length;return ma(a.reduce((v,x)=>v+(x-mean)**2,0)/(a.length-1),'','s²=Σ(x_i−x̄)²/(n−1)','Values='+a.join(', ')+'; mean='+mean,'Calculate squared deviations and divide by n−1.','Sample variance differs from population variance.');}),
 mkRule('Independent binomial exact success probability',s=>/\bindependent trials\b/i.test(s)&&requested(s,/\bprobability of exactly\b/i)&&!/at least|at most|without replacement|varying probability/i.test(s),s=>{
- const p=named(s,'success probability'),n=quantity(s,/(\d+)\s+trials\b/gi),k=quantity(s,/exactly\s+(\d+)\s+successes\b/gi);if(!finite(p,n,k)||p<0||p>1||n<1||n>200||k<0||k>n)return;return ma(comb(n,k)*p**k*(1-p)**(n-k),'','P(X=k)=C(n,k)p^k(1−p)^(n−k)','p='+p+'; n='+n+'; k='+k,'Multiply number of arrangements by probability of each sequence.','Fixed success probability and independent trials; exact, not cumulative.');}),
+ const p=named(s,'success probability'),n=quantity(s,/(\d+)\s+trials\b/gi),k=quantity(s,/exactly\s+(\d+)\s+success(?:es)?\b/gi);if(!finite(p,n,k)||p<0||p>1||n<1||n>200||k<0||k>n)return;return ma(comb(n,k)*p**k*(1-p)**(n-k),'','P(X=k)=C(n,k)p^k(1−p)^(n−k)','p='+p+'; n='+n+'; k='+k,'Multiply number of arrangements by probability of each sequence.','Fixed success probability and independent trials; exact, not cumulative.');}),
 mkRule('Larger real quadratic root',s=>/quadratic equation/i.test(s)&&requested(s,/\blarger real root\b/i)&&!/complex roots|sum of roots/i.test(s),s=>{
  const p=quad(s);if(!p||p[0]===0)return;const [a,b,c]=p,d=b*b-4*a*c;if(d<=0)return;const x1=(-b+Math.sqrt(d))/(2*a),x2=(-b-Math.sqrt(d))/(2*a);return ma(Math.max(x1,x2),'','x=(-b±√(b²−4ac))/(2a)','a='+a+'; b='+b+'; c='+c,'Find both real roots and select larger numerical value.','The plus branch is not always the larger root when a is negative.');}),
 mkRule('Cartesian point to line distance',s=>requested(s,/\bdistance from point\b/i)&&/\bto the line\b/i.test(s)&&!/three.dimensional|segment/i.test(s),s=>{
@@ -252,7 +252,15 @@ export function solveOwnerReasoning(problem){
  const unit=r.unit.toLowerCase();
  const parsed=choices.map(c=>{const normalized=c.text.replace(/,/g,'').replace(/^(?:₱|PHP\s*|P(?=\d))\s*/i,'');const cleaned=normalized.replace(/−/g,'-');if(r.signed&&unit===''){const f=cleaned.match(/^([+-]?\d+(?:\.\d+)?)\s*\/\s*([+-]?\d+(?:\.\d+)?)$/);if(f&&+f[2]!==0)return {...c,number:+f[1]/+f[2],tolerance:1e-9};}const m=cleaned.match(r.signed?/^([+-]?\d+(?:\.\d+)?)\s*([a-zA-Z%/²³]+)?\s*$/:/^(\d+(?:\.\d+)?)\s*([a-zA-Z%/]+)?\s*$/);if(!m||m[2]&&m[2].toLowerCase()!==unit)return null;const precision=(m[1].split('.')[1]||'').length;return {...c,number:+m[1],tolerance:0.5*10**(-precision)+1e-9};});
  if(parsed.some(x=>!x))return null;
- const hits=parsed.filter(c=>Math.abs(c.number-r.value)<=c.tolerance);if(hits.length>1)return null;
+ let hits=parsed.filter(c=>Math.abs(c.number-r.value)<=c.tolerance);
+ // Resolve mixed precision only if every competing hit is vastly coarser
+ // and materially less accurate. Do not override explicit rounding requests.
+ if(hits.length>1&&r.signed&&!/\b(?:round(?:ed|ing)?|nearest|significant figures|decimal places)\b/i.test(stem)){
+   const rank=[...hits].sort((a,b)=>Math.abs(a.number-r.value)-Math.abs(b.number-r.value));
+   const best=rank[0],error=Math.abs(best.number-r.value),scale=Math.max(Math.abs(r.value),1e-12);
+   if(rank.slice(1).every(c=>c.tolerance>=100*best.tolerance&&Math.abs(c.number-r.value)>=Math.max(100*error,0.05*scale,1e-9)))hits=[best];
+ }
+ if(hits.length>1)return null;
  const answer=hits.length?hits[0].letter+'. '+hits[0].text:'No matching option; calculated '+r.value.toPrecision(7)+' '+r.unit;
  return {...problem,subject:r.subject||'EE',itemType:'FORMULA',scanStatus:'OK',answer,calculationChecked:true,reviewRequired:!hits.length,reasoningTopic:rule.topic,formula:r.formula,steps:'Given:\n'+r.given+'\nRequired:\n'+rule.topic+'\nCalculation:\n'+r.steps+'\nResult: '+r.value.toPrecision(7)+' '+r.unit+'\nVerification: '+r.check,calculator:'Use direct arithmetic or complex mode as applicable; result '+r.value.toPrecision(7)+' '+r.unit,shortcut:'N/A',keypoints:r.check,distractors:[]};
 }
