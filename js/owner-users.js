@@ -12,3 +12,40 @@ $('ve-users-prev').disabled=offset===0;$('ve-users-next').disabled=offset+25>=da
 }catch{if(request===generation&&currentAuthUser?.id===uid){status.textContent='Unable to load accounts. Refresh to retry.';$('ve-users-summary').textContent='';}}};
 $('ve-users-form').addEventListener('submit',e=>{e.preventDefault();veLoadUserDirectory();});$('ve-users-prev').onclick=()=>{offset=Math.max(0,offset-25);veLoadUserDirectory(false);};$('ve-users-next').onclick=()=>{offset+=25;veLoadUserDirectory(false);};$('ve-user-directory').addEventListener('toggle',()=>{if($('ve-user-directory').open)veLoadUserDirectory();});
 })();
+/* Phase 11 Owner preview: one original synthetic fixture only. */
+(function(){
+'use strict';
+const host=document.getElementById('ve-owner-center');
+if(!host||document.getElementById('ve-owner-hybrid-preview'))return;
+const section=document.createElement('details');section.id='ve-owner-hybrid-preview';section.className='border border-amber-400/40 rounded-lg p-3 space-y-2';
+const heading=document.createElement('summary');heading.className='text-amber-300 font-bold text-sm cursor-pointer';heading.textContent='Experimental Scan · Phase 11';
+const info=document.createElement('p');info.className='text-xs text-slate-300';info.textContent='Owner preview only. Tests one original synthetic RLC image using Gemini and Python. Existing Scan stays unchanged. No uploads, no automatic retries.';
+const status=document.createElement('p');status.className='text-xs text-slate-300';status.setAttribute('role','status');status.textContent='Check availability before starting.';
+const check=document.createElement('button');check.type='button';check.className='text-xs text-sky-300 underline p-2';check.textContent='Check availability';
+const run=document.createElement('button');run.type='button';run.className='rounded-lg bg-amber-400 text-slate-950 font-bold text-xs p-2 disabled:opacity-50';run.textContent='Run one synthetic test';run.disabled=true;
+section.append(heading,info,status,check,run);host.append(section);
+let busy=false,readyUser=null;
+async function call(live){
+ if(busy||veAccountRole!=='owner'||!currentAuthUser?.id)return;
+ const uid=currentAuthUser.id;
+ if(live&&readyUser!==uid)return;
+ if(live&&!confirm('Send one original synthetic image to the separately confirmed free-tier AI provider? Existing quotas apply.'))return;
+ busy=true;check.disabled=true;run.disabled=true;readyUser=null;status.textContent=live?'Running one synthetic test…':'Checking server authorization…';
+ try{
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error||!data?.session?.access_token)throw Error('Sign in again.');
+  const opts={method:live?'POST':'GET',cache:'no-store',headers:{Authorization:'Bearer '+data.session.access_token},signal:AbortSignal.timeout(45000)};
+  if(live){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify({action:'synthetic-smoke'});}
+  const response=await fetch('/api/owner-hybrid',opts);
+  const r=await response.json();
+  if(currentAuthUser?.id!==uid||veAccountRole!=='owner')return;
+  status.textContent=String(r.status||'Test unavailable')+(r.fixture_verified===true&&Number.isFinite(r.current_a)?' · Python: '+r.current_a+' A':'');
+  if(!live&&response.ok&&r.enabled===true)readyUser=uid;
+ }catch{if(currentAuthUser?.id===uid&&veAccountRole==='owner')status.textContent='Preview unavailable or request timed out. No automatic retry.';}
+ finally{busy=false;check.disabled=false;run.disabled=readyUser!==currentAuthUser?.id||veAccountRole!=='owner';}
+}
+check.onclick=()=>call(false);run.onclick=()=>call(true);
+section.addEventListener('toggle',()=>{if(!section.open){readyUser=null;run.disabled=true;}});
+const priorReset=window.veResetUserDirectory;
+window.veResetUserDirectory=function(...args){readyUser=null;run.disabled=true;section.open=false;status.textContent='Check availability before starting.';return priorReset?.apply(this,args);};
+})();
