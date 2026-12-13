@@ -1,0 +1,172 @@
+{
+  "description": "Synthetic VoltEdge Set K baseline. Reference key from original examination; observed values from user-supplied scan diagnostics. Test data only; never import into production solver.",
+  "baseline": {
+    "questionsDetected": 20,
+    "mathematicallyCorrect": 12,
+    "acceptedCorrect": 9,
+    "knownMaterialOCRCases": 9,
+    "independentEvidenceUnavailable": 19
+  },
+  "results": [
+    {
+      "number": 1,
+      "expected": "B. 33.00 kvar",
+      "observed": "B. 33.00 kvar",
+      "review": false,
+      "correctAgainstOriginal": true,
+      "ocrDefect": null
+    },
+    {
+      "number": 2,
+      "expected": "C. 14.43 kA",
+      "observed": "No correct option (23.09 kA)",
+      "review": true,
+      "correctAgainstOriginal": false,
+      "ocrDefect": "8% read as 5%; option B also changed"
+    },
+    {
+      "number": 3,
+      "expected": "A. 1.5 Hz",
+      "observed": "A",
+      "review": true,
+      "correctAgainstOriginal": true,
+      "ocrDefect": null
+    },
+    {
+      "number": 4,
+      "expected": "D. 5.00 V",
+      "observed": "No correct option (2.40 V)",
+      "review": true,
+      "correctAgainstOriginal": false,
+      "ocrDefect": "0.6931 read as 0.9931"
+    },
+    {
+      "number": 5,
+      "expected": "B. 13.78 kW",
+      "observed": "B",
+      "review": true,
+      "correctAgainstOriginal": true,
+      "ocrDefect": null
+    },
+    {
+      "number": 6,
+      "expected": "C. 97.23%",
+      "observed": "C 97.20%",
+      "review": false,
+      "correctAgainstOriginal": false,
+      "ocrDefect": "Correct option 97.23% read as 97.20%; other wording changed"
+    },
+    {
+      "number": 7,
+      "expected": "A. 99.03 V",
+      "observed": "A 99.03 V",
+      "review": false,
+      "correctAgainstOriginal": true,
+      "ocrDefect": null
+    },
+    {
+      "number": 8,
+      "expected": "D. 32.36 kvar",
+      "observed": "C 9.86 kvar",
+      "review": false,
+      "correctAgainstOriginal": false,
+      "ocrDefect": "Leading changed to lagging; choice A changed"
+    },
+    {
+      "number": 9,
+      "expected": "B. Core loss",
+      "observed": "B Core loss",
+      "review": false,
+      "correctAgainstOriginal": true,
+      "ocrDefect": null
+    },
+    {
+      "number": 10,
+      "expected": "C. Real power delivered",
+      "observed": "C Real power delivered",
+      "review": false,
+      "correctAgainstOriginal": true,
+      "ocrDefect": null
+    },
+    {
+      "number": 11,
+      "expected": "A. 1 + 2j",
+      "observed": "C. 11 − 2j",
+      "review": false,
+      "correctAgainstOriginal": false,
+      "ocrDefect": "Division changed to multiplication; choice C changed"
+    },
+    {
+      "number": 12,
+      "expected": "D. 3",
+      "observed": "D. 3",
+      "review": false,
+      "correctAgainstOriginal": true,
+      "ocrDefect": null
+    },
+    {
+      "number": 13,
+      "expected": "B. 1 − 3e^(−2)",
+      "observed": "B. 1 − 3e^(−2)",
+      "review": true,
+      "correctAgainstOriginal": true,
+      "ocrDefect": "Distinct choices replaced by duplicate choices"
+    },
+    {
+      "number": 14,
+      "expected": "C. 8/15",
+      "observed": "C. 8/15",
+      "review": false,
+      "correctAgainstOriginal": true,
+      "ocrDefect": null
+    },
+    {
+      "number": 15,
+      "expected": "A. a is a stationary point",
+      "observed": "A. a is a stationary point",
+      "review": false,
+      "correctAgainstOriginal": true,
+      "ocrDefect": null
+    },
+    {
+      "number": 16,
+      "expected": "C. 12.26 kW",
+      "observed": "C 12.26 kW",
+      "review": false,
+      "correctAgainstOriginal": true,
+      "ocrDefect": null
+    },
+    {
+      "number": 17,
+      "expected": "B. 125.02 kPa",
+      "observed": "B 126.02 kPa",
+      "review": false,
+      "correctAgainstOriginal": false,
+      "ocrDefect": "125.02 read as 126.02"
+    },
+    {
+      "number": 18,
+      "expected": "D. 61.44%",
+      "observed": "D 61.44%",
+      "review": false,
+      "correctAgainstOriginal": true,
+      "ocrDefect": null
+    },
+    {
+      "number": 19,
+      "expected": "A. 12.68%",
+      "observed": "C 10.47%",
+      "review": false,
+      "correctAgainstOriginal": false,
+      "ocrDefect": "12% read as 10%; answer options changed"
+    },
+    {
+      "number": 20,
+      "expected": "B. The bar expands with zero axial thermal stress",
+      "observed": "A The bar develops compressive thermal stress",
+      "review": false,
+      "correctAgainstOriginal": false,
+      "ocrDefect": "Free changed to fixed; options changed"
+    }
+  ]
+}
