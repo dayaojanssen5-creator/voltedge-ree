@@ -15,6 +15,18 @@ v,i,p,irradiance,area,incident,eta=s.symbols('v i p irradiance area incident eta
 MODELS['solar']=('steady-pv-operating-point',(v,i,p,irradiance,area,incident,eta),(p-v*i,incident-irradiance*area,p-incident*eta))
 f,period,cycles,time=s.symbols('f period cycles time',positive=True)
 MODELS['clock']=('constant-clock',(f,period,cycles,time),(period*f-1,time-cycles*period))
+
+# Additional positive-domain models; explicit assumptions required.
+def register(name, assumption, names, build):
+    variables=s.symbols(names,positive=True)
+    MODELS[name]=(assumption,variables,build(*variables))
+register('transformer','ideal-transformer','vp vs np ns ip isec',lambda vp,vs,np,ns,ip,isec:(vp*ns-vs*np,vp*ip-vs*isec))
+register('resonance','ideal-series-lc','f l c',lambda f,l,c:(4*s.pi**2*f**2*l*c-1,))
+register('hydro','steady-net-head','rho g flow head eta power',lambda rho,g,flow,head,eta,power:(power-rho*g*flow*head*eta,))
+register('breakEven','constant-unit-economics','fixed price variable units revenue cost',lambda fixed,price,variable,units,revenue,cost:(revenue-price*units,cost-fixed-variable*units,revenue-cost))
+register('thermal','heat-engine','heat work rejected eta',lambda heat,work,rejected,eta:(heat-work-rejected,work-heat*eta))
+register('arithmetic','positive-arithmetic-sequence','first last count step total',lambda first,last,count,step,total:(last-first-(count-1)*step,2*total-count*(first+last)))
+
 def solve(model, assumption, given, target):
     if model not in MODELS: return {'status':'unsupported'}
     required,symbols,equations=MODELS[model]
@@ -33,6 +45,8 @@ def solve(model, assumption, given, target):
     if model=='threePhase' and not (0<all_values[pf]<1): return {'status':'invalid-derived'}
     if model=='solar' and not (0<all_values[eta]<=1): return {'status':'invalid-derived'}
     if model=='clock' and all_values[cycles].is_integer is not True: return {'status':'invalid-derived'}
+    if model in ('hydro','thermal') and not (0<all_values[names['eta']]<=1): return {'status':'invalid-derived'}
+    if model=='arithmetic' and all_values[names['count']].is_integer is not True: return {'status':'invalid-derived'}
     value=float(result[names[target]])
     return {'status':'solved','value':value} if math.isfinite(value) else {'status':'unresolved'}
 if __name__=='__main__':
@@ -53,4 +67,13 @@ if __name__=='__main__':
         ('clock','constant-clock',{'f':2000000,'cycles':150},'time',0.000075)]:
         out=solve(model,assumption,given,target)
         assert out['status']=='solved' and math.isclose(out['value'],expected)
-    print('12/12 passed')
+    for model,assumption,given,target,expected in [
+        ('transformer','ideal-transformer',{'vp':240,'np':600,'ns':150,'ip':2},'isec',8),
+        ('resonance','ideal-series-lc',{'l':0.1,'c':0.0001},'f',1/(2*math.pi*math.sqrt(0.00001))),
+        ('hydro','steady-net-head',{'rho':1000,'g':9.81,'flow':0.2,'head':10,'eta':0.8},'power',15696),
+        ('breakEven','constant-unit-economics',{'fixed':1000,'price':50,'variable':30},'units',50),
+        ('thermal','heat-engine',{'heat':500,'work':150},'eta',0.3),
+        ('arithmetic','positive-arithmetic-sequence',{'first':3,'step':4,'count':10},'total',210)]:
+        out=solve(model,assumption,given,target)
+        assert out['status']=='solved' and math.isclose(out['value'],expected), (model,out)
+    print('18/18 passed')
