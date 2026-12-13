@@ -995,7 +995,7 @@ export default async function handler(req, res) {
         if(q.needsImage!==false)continue;
         const input={question:q.question,batchId:q.id,answer:'',subject:'EE',...(quick?{quickOnly:true}:{})};
         const p=(ownerReasoning&&q.needsImage===false?ownerReasoning(input):null)||checkSupportedProblem(input,true);
-        if(p.calculationChecked===true && (p.reviewRequired===false || /^No unique correct option — /i.test(p.answer)))localChecked.push(p);
+        if((p.calculationChecked===true || (ownerMethodBank && p.conceptChecked===true)) && (p.reviewRequired===false || /^No unique correct option — /i.test(p.answer)))localChecked.push(p);
       }
       const localIds=new Set(localChecked.map(p=>p.batchId));
       batch=batch.filter(q=>!localIds.has(q.id));
