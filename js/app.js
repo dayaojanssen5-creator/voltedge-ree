@@ -2217,7 +2217,7 @@ function calculatorSymbols(value = '') {
     function vePriorMethodHints(questions,user,library=vaultData) {
       const allow=new Set(library.filter(e=>e.type==='FORMULA').map(e=>e.title));
       const out=new Set();
-      const saved=(user?.workedItems||[]).filter(x=>!x.reviewRequired&&x.methodMatchKind==='formula-overlap'&&Array.isArray(x.vaultFormulaTitles)).slice(0,300);
+      const saved=(user?.workedItems||[]).filter(x=>!x.reviewRequired&&(veAccountRole!=='owner'||(x.calculationChecked===true&&x.unverified!==true))&&x.methodMatchKind==='formula-overlap'&&Array.isArray(x.vaultFormulaTitles)).slice(0,300);
       for(const question of questions.slice(0,20)){
         const a=veMethodWords(question);if(a.size<4)continue;
         const ranked=saved.map(x=>{const b=veMethodWords(x.question),n=[...a].filter(k=>b.has(k)).length;return {x,n,score:n/(new Set([...a,...b]).size||1)};}).filter(x=>x.n>=4&&x.score>=0.65).sort((a,b)=>b.score-a.score);
