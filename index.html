@@ -33,6 +33,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/main.css?v=separate-vault-1">
+  <!-- Mobile authentication fields: prevent iOS focus auto-zoom without disabling pinch zoom. -->
+  <style id="ve-auth-mobile-focus">
+    @media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1023px) {
+      #auth-screen input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+      #auth-screen select,
+      #reset-password-modal input,
+      #new-password-modal input {
+        font-size: 16px !important;
+        line-height: 1.4;
+      }
+    }
+  </style>
 
 
 
