@@ -979,6 +979,11 @@ export default async function handler(req, res) {
     }
     // Solve fully supported text batches without consuming an AI request.
     // Do not bypass image-dependent or ambiguous reference-based questions.
+    let ownerQuantity=null;
+    // Only the verified owner, on the dedicated preview branch. Never enable on main.
+    if(ownerMethodBank && batching && process.env.VERCEL_ENV==='preview' && process.env.VERCEL_GIT_COMMIT_REF==='owner-hybrid-phase11'){
+      try{ownerQuantity=(await import('./_knowledge/owner-quantity-guard.mjs')).ownerQuantityGuard;}catch(e){console.warn('Owner quantity guard unavailable',e?.message);}
+    }
     let ownerReasoning=null;
     if(ownerMethodBank&&!needsVision){
       try{ownerReasoning=(await import('./_knowledge/reasoning-engine.mjs')).solveOwnerReasoning;}catch(e){console.warn('Owner reasoning unavailable',e?.message);}
@@ -992,6 +997,10 @@ export default async function handler(req, res) {
       for(const q of batch){
         if(q.needsImage!==false)continue;
         const input={question:q.question,batchId:q.id,answer:'',subject:'EE',...(quick?{quickOnly:true}:{})};
+        // The independent guard is authoritative only for its explicitly supported text-only forms.
+        // Recognized invalid conditions / no matching choices must stay held, not be handed to AI.
+        const quantity=ownerQuantity?ownerQuantity(input):null;
+        if(quantity){localChecked.push(quantity);continue;}
         const p=(ownerReasoning&&q.needsImage===false?ownerReasoning(input):null)||checkSupportedProblem(input,true);
         if(p.calculationChecked===true && (p.reviewRequired===false || /^No unique correct option — /i.test(p.answer)))localChecked.push(p);
       }
