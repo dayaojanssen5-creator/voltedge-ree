@@ -2553,7 +2553,9 @@ function calculatorSymbols(value = '') {
     // OWNER PLAN CHECK START
 function veApplyPythonPlanResult(item,result){
  const {calculationPlan,...out}=item;
- if(item.calculationChecked===true||item.coordinatorKind!=='numerical')return out;
+ if(item.calculationChecked===true)return out;
+ if(item.coordinatorKind==='unknown')return {...out,reviewRequired:true,coordinatorEvidence:'AI did not identify a reliable solution type; review required'};
+ if(item.coordinatorKind!=='numerical')return out;
  const a=String(item.answer||'').trim().match(/^([A-D])(?:[.)]|\s)/i)?.[1]?.toUpperCase();
  const b=String(result?.answer||'').trim().match(/^([A-D])(?:[.)]|\s)/i)?.[1]?.toUpperCase();
  const arithmetic=result?.arithmetic_checked===true&&Number.isFinite(result.value);
@@ -2680,7 +2682,13 @@ function veRecoveryCandidate(primary,local,candidate,confidence,expectedNumber){
  if(!candidate||candidate.scanStatus!=='OK'||candidate.needsImage!==false||!Number.isInteger(expectedNumber))return null;
  const number=t=>Number(String(t??'').match(/^\s*(\d{1,4})[.)]\s/)?.[1]??NaN);
  if(number(primary)!==expectedNumber||number(local)!==expectedNumber||number(candidate.question)!==expectedNumber)return null;
- const evidence=veIntegrityDecision(candidate.question,local,confidence,false);
+ let evidence=veIntegrityDecision(candidate.question,local,confidence,false);
+ // Recover only a duplicated choice-label glyph, never alter the stem or choice contents.
+ // Require both vision transcriptions to match exactly and all four choices to match local evidence.
+ if(evidence==='independent OCR unavailable'&&veIntegrityDecision(candidate.question,primary,100,false)==='compared — full text agrees'){
+   const repaired=String(local??'').replace(/(^|\n)([ \t]*)([A-D])\3[.)]/gi,(m,line,space,letter)=>line+space+letter.toUpperCase()+'.');
+   if(repaired!==local)evidence=veIntegrityDecision(candidate.question,repaired,confidence,false);
+ }
  if(evidence!=='compared — full text agrees')return null;
  return candidate.question;
 }
