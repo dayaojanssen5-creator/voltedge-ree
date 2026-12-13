@@ -3117,7 +3117,8 @@ function veAnswersAgree(question,a,b) {
           }
         }
         const percent = total ? Math.min(99, Math.round(solved.size / total * 100)) : 0;
-        statusText.textContent = `Solved ${solved.size}/${total} recognized questions`;
+        const reviewCount=[...solved.values()].filter(x=>x.reviewRequired).length;
+        statusText.textContent = strictIntegrity ? `Returned ${solved.size}/${total} answers • ${solved.size-reviewCount} accepted • ${reviewCount} need review` : `Solved ${solved.size}/${total} recognized questions`;
         pctText.textContent = `${percent}%`; bar.style.width = pctText.textContent;
       };
       // Independent local OCR, advisory only; never infer or shift printed numbers.
@@ -3532,6 +3533,10 @@ function veAnswersAgree(question,a,b) {
         else {
           statusText.textContent = quickScan ? `Answers ready • ${solved.size} questions • tap Solution for details` : `Solved ${solved.size} questions • ${savedTotal} new saved`;
           pctText.textContent = '100%'; bar.style.width = '100%';
+        }
+        if(strictIntegrity&&allQuestions().length){
+          const reviewCount=[...solved.values()].filter(x=>x.reviewRequired).length;
+          statusText.textContent=(failedPages.length||missing.length?'Partial results':'Answers returned')+' • '+solved.size+'/'+allQuestions().length+' • '+(solved.size-reviewCount)+' accepted • '+reviewCount+' need review';
         }
         veSolveClockFinish(!failedPages.length&&!missing.length&&allQuestions().length?'Completed':'Partial',solved.size);
         showToast(statusText.textContent);
