@@ -909,6 +909,14 @@ function veRankProviders(models,vision){
   return models.map((m,i)=>{const h=veProviderHistory.get(veProviderKey(m.provider,m.model,vision));return {m,i,score:h&&now-h.at<600000?h.ms+h.fail*12000+(h.coolUntil>now?120000:0):12000+i*500};}).sort((a,b)=>a.score-b.score||a.i-b.i).map(x=>x.m);
 }
 
+// OWNER PROVIDER ROUTING START
+function ownerScanProviders(models,confirmed,assigned,needsVision,recovery){
+ const allowed=models.filter(m=>(m.provider==='groq'&&confirmed.groq===true)||(m.provider==='gemini'&&confirmed.gemini===true));
+ const order=recovery?['gemini','groq']:['groq','gemini'];
+ if(assigned!==undefined)return allowed.filter(m=>m.provider===assigned).slice(0,1);
+ return allowed.sort((a,b)=>order.indexOf(a.provider)-order.indexOf(b.provider)).slice(0,recovery?1:2);
+}
+// OWNER PROVIDER ROUTING END
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -1044,9 +1052,15 @@ export default async function handler(req, res) {
       ...(openaiKey && !extracting && !needsVision && !quick ? [{provider:'openai',model:openaiModel}] : []),
       ...visionModels
     ];
-    // Recovery uses only the explicitly zero-priced router. No paid fallback.
-    if(ownerOcrRecovery||ownerFreeScan)models=models.filter(m=>m.provider==='openrouter'&&m.model==='openrouter/free').slice(0,1);
-    if (targetNumber !== null) models.sort((a,b)=>(a.provider==='nvidia'?0:a.provider==='groq'?2:1)-(b.provider==='nvidia'?0:b.provider==='groq'?2:1));
+    // Owner preview uses only explicitly confirmed free-tier accounts. Never assume an API key is free.
+    if(ownerOcrRecovery||ownerFreeScan){
+      const confirmed={groq:process.env.VE_OWNER_GROQ_FREE_CONFIRMED==='true',gemini:process.env.VE_OWNER_GEMINI_FREE_CONFIRMED==='true'};
+      const assigned=batching?assignedProvider:undefined;
+      if(assigned!==undefined&&!['groq','gemini'].includes(assigned))return res.status(400).json({error:'Owner Scan supports Groq and Gemini only.'});
+      models=ownerScanProviders(models,confirmed,assigned,needsVision,ownerOcrRecovery);
+      if(!models.length&&!localChecked.length)return res.status(503).json({error:'Owner Scan requires a configured Groq or Gemini key with confirmed free-tier status. No paid or OpenRouter fallback.'});
+    }
+    if (targetNumber !== null && !ownerFreeScan) models.sort((a,b)=>(a.provider==='nvidia'?0:a.provider==='groq'?2:1)-(b.provider==='nvidia'?0:b.provider==='groq'?2:1));
     // A scheduled batch uses exactly one provider; client redistributes only missing IDs.
     if (batching && assignedProvider !== undefined && !ownerFreeScan) {
       if (!['groq','gemini','openrouter'].includes(assignedProvider)) return res.status(400).json({error:'Invalid provider assignment.'});
@@ -1054,7 +1068,7 @@ export default async function handler(req, res) {
       // OpenAI fallback only if the assigned Groq attempt fails.
       models = models.filter(m => m.provider === assignedProvider || (assignedProvider === 'groq' && ['nvidia','openai'].includes(m.provider)));
     }
-    if(compactDetail && assignedProvider===undefined)models=veRankProviders(models,needsVision);
+    if(compactDetail && assignedProvider===undefined && !ownerFreeScan)models=veRankProviders(models,needsVision);
     if (!models.length) return localChecked.length ? res.status(200).json({problems:localChecked,model:'local-calculation',scanStatus:'PARTIAL',missingIds:batch.map(q=>q.id),attempts:[]}) : res.status(503).json({error: 'No compatible AI provider configured.'});
     if (!imageBase64 && !batching && (!textPrompt || !String(textPrompt).trim())) {
       return res.status(400).json({ error: 'Provide an image or text prompt to solve.' });
@@ -1170,10 +1184,9 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
 
     // Switch models on timeout, transient HTTP failure, or unreadable output.
     // Timeout covers both response headers and body. No parallel duplicate requests.
-    // Owner free vision has no paid fallback. Allow longer complete-page reads,
-    // with one quota-checked retry only for early transient failures.
+    // Owner vision tries at most two confirmed free providers, within the existing quota and deadline.
     const ownerVisionRetry=ownerFreeScan&&extracting&&!ownerOcrRecovery&&targetNumber===null;
-    const timeoutMs = ownerVisionRetry ? 40000 : ownerFreeScan&&extracting ? 34000 : extracting ? 20000 : ownerFreeScan ? 35000 : 25000;
+    const timeoutMs = ownerVisionRetry ? (models.length===2?24000:40000) : ownerFreeScan&&extracting ? 34000 : extracting ? 20000 : ownerFreeScan ? 35000 : 25000;
     const deadline = Date.now() + 49000;
     let rawProblems = null;
     let bestNumberingExtraction = null;
@@ -1191,7 +1204,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     const attemptModels=ownerVisionRetry&&models.length===1?[models[0],models[0]]:models;
     for (const { provider, model } of attemptModels) {
       const remaining = deadline - Date.now();
-      if(ownerVisionRetry&&attempts.length&&(![500,502,503,504].includes(lastStatus)||remaining<15000))break;
+      if(ownerVisionRetry&&attempts.length&&(!(models.length===2?[401,403,422,429,500,502,503,504]:[500,502,503,504]).includes(lastStatus)||remaining<15000))break;
       const attempt = {provider, model, status: 0};
       attempts.push(attempt);
       const started = Date.now();
