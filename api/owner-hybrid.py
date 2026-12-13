@@ -171,8 +171,9 @@ def execute(bearer, action, env=None, send=request, payload=None):
         return result(403,'Preview branch only')
     if not isinstance(bearer,str) or not re.fullmatch(r'Bearer [A-Za-z0-9._~-]{1,8192}',bearer):
         return result(401,'Sign in required')
-    base = (env.get('SUPABASE_URL') or env.get('NEXT_PUBLIC_SUPABASE_URL') or '').rstrip('/')
-    key = env.get('SUPABASE_SERVICE_ROLE_KEY','')
+    # Match the existing /api/solve authorization project when no URL is configured.
+    base = (env.get('SUPABASE_URL') or env.get('NEXT_PUBLIC_SUPABASE_URL') or 'https://lfiujwlvkwmydpvusvxa.supabase.co').strip().rstrip('/')
+    key = env.get('SUPABASE_SERVICE_ROLE_KEY','').strip()
     parsed = urlsplit(base)
     if not key or parsed.scheme != 'https' or not (parsed.hostname or '').endswith('.supabase.co') or parsed.netloc != parsed.hostname or parsed.path or parsed.query or parsed.fragment:
         return result(503,'Authorization service unavailable')
