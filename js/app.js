@@ -2643,6 +2643,27 @@ function veIntegrityLock(question,text,evidence){
  question.ocrEvidence=evidence;question.scanStatus='OK';return true;
 }
 // OWNER OCR INTEGRITY END
+// OWNER OCR LAYOUT START
+function veFindColumnGutter(pixels,w,h){
+ if(w<300||h<300||pixels.length!==w*h*4)return null;
+ const d=new Float64Array(w);
+ for(let x=0;x<w;x++){let n=0,t=0;for(let y=Math.floor(h*.07);y<Math.floor(h*.96);y+=4){const i=4*(y*w+x);n+=pixels[i]+pixels[i+1]+pixels[i+2]<420?1:0;t++;}d[x]=n/t;}
+ const radius=Math.max(2,Math.floor(w*.006)),sums=new Float64Array(w+1);
+ for(let i=0;i<w;i++)sums[i+1]=sums[i]+d[i];
+ const sm=Array.from(d,(_,x)=>{const a=Math.max(0,x-radius),b=Math.min(w,x+radius+1);return (sums[b]-sums[a])/(b-a);});
+ const median=(a,b)=>{const v=sm.slice(Math.floor(w*a),Math.floor(w*b)).sort((a,b)=>a-b);return v[Math.floor(v.length/2)]||0;};
+ const side=Math.min(median(.12,.4),median(.6,.88));if(side<.018)return null;
+ const lo=Math.floor(w*.43),hi=Math.ceil(w*.57),threshold=Math.min(.015,side*.22),runs=[];let start=-1;
+ for(let x=lo;x<=hi;x++){if(x<hi&&sm[x]<=threshold){if(start<0)start=x;}else if(start>=0){if(x-start>=Math.max(5,Math.floor(w*.006)))runs.push([start,x-1]);start=-1;}}
+ if(!runs.length)return null;runs.sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]));return Math.round((runs[0][0]+runs[0][1])/2);
+}
+
+function veColumnNumbers(t){return [...String(t??'').matchAll(/^[ \t]*(\d{1,4})[.)][ \t]*\S/gm)].map(m=>Number(m[1]));}
+
+function veValidColumnPair(left,right){const a=veColumnNumbers(left),b=veColumnNumbers(right);const ordered=v=>v.length>=2&&v.every((n,i)=>n>0&&(i===0||n===v[i-1]+1));return ordered(a)&&ordered(b)&&a[a.length-1]+1===b[0]&&a.length+b.length<=40;}
+
+function veOcrQuestionBlocks(texts){const blocks=new Map();for(const text of texts){const clean=String(text??'').replace(/\r/g,'').split('\n').filter(line=>!(/^\s*(?:ELECTRICAL ENGINEERING|MATHEMATICS|ENGINEERING SCIENCES(?:\s*\(ESAS\))?|ESAS)\s*$/i.test(line)||/^\s*Practice questions only\b.*Not an official PRC examination\s*$/i.test(line))).join('\n');const starts=[...clean.matchAll(/^[ \t]*(\d{1,4})[.)][ \t]*(?=\S)/gm)];for(let i=0;i<starts.length;i++){const m=starts[i],n=Number(m[1]),block=clean.slice(m.index,starts[i+1]?.index??clean.length).trim();blocks.set(n,blocks.has(n)?null:block);}}return blocks;}
+// OWNER OCR LAYOUT END
 function veChoiceConflict(question,answer){
  const c=veScanChoices(question),raw=String(answer||'').trim();
  if(c.length!==4)return /(?:^|\s)[A-D][.)]/.test(question);
@@ -2938,7 +2959,7 @@ function veAnswersAgree(question,a,b) {
           const panel=document.createElement('details');panel.id='ve-scan-diagnostics';
           const summary=document.createElement('summary');summary.textContent='Owner · Scan diagnostics';panel.append(summary);
           const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font-size:12px';
-          pre.textContent=allQuestions().map(q=>{const x=solved.get(q.id);return JSON.stringify({number:getScannedQuestionNumber(q),ocr:q.scanStatus,ocrEvidence:q.ocrEvidence,localTranscription:q.localTranscription,needsImage:q.needsImage,choices:veScanChoices(q.question).length,question:q.question,answer:x?.answer,source:x?.localSolver?'browser calculation':x?.calculationChecked?'server calculation':x?.scanProvider||'pending',review:x?.reviewRequired,choiceConflict:x?veChoiceConflict(q.question,x.answer):null,error:questionErrors.get(q.id)},null,2);}).join('\n\n');
+          pre.textContent=allQuestions().map(q=>{const x=solved.get(q.id);return JSON.stringify({number:getScannedQuestionNumber(q),ocr:q.scanStatus,ocrEvidence:q.ocrEvidence,ocrLayout:q.ocrLayout,localTranscription:q.localTranscription,needsImage:q.needsImage,choices:veScanChoices(q.question).length,question:q.question,answer:x?.answer,source:x?.localSolver?'browser calculation':x?.calculationChecked?'server calculation':x?.scanProvider||'pending',review:x?.reviewRequired,choiceConflict:x?veChoiceConflict(q.question,x.answer):null,error:questionErrors.get(q.id)},null,2);}).join('\n\n');
           const copy=document.createElement('button');copy.type='button';copy.textContent='Copy diagnostics';copy.style.cssText='margin:8px 0;padding:8px 12px;border:1px solid currentColor;border-radius:8px;font-size:13px';copy.addEventListener('click',async()=>{if(currentAuthUser?.id!==ownerId||veAccountRole!=='owner')return;try{await navigator.clipboard.writeText(pre.textContent);copy.textContent='Copied!';}catch{const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Selected — copy manually';}});panel.append(copy,pre);document.getElementById('ocr-status-box')?.after(panel);
         }
 
@@ -2985,7 +3006,7 @@ function veAnswersAgree(question,a,b) {
         finally{URL.revokeObjectURL(url);}
         function canvasFor(angle){
           const swap=Math.abs(angle)===90;
-          const scale=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight));
+          const scale=Math.min(1,(strictIntegrity?3600:2400)/Math.max(img.naturalWidth,img.naturalHeight));
           const w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));
           const c=document.createElement('canvas');c.width=swap?h:w;c.height=swap?w:h;
           const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
@@ -3005,9 +3026,31 @@ function veAnswersAgree(question,a,b) {
           for(const angle of angles){
             if(expired)break;
             const canvas=angle===0?original:canvasFor(angle);
-            let result=await worker.recognize(canvas);
-            // Detect a central vertical whitespace gutter before attempting column OCR.
-            if(angle===0&&canvas.width>=canvas.height*0.65&&!expired){
+            let result,splitColumns=null;
+            if(strictIntegrity&&!expired){
+              const w=canvas.width,h=canvas.height,px=canvas.getContext('2d').getImageData(0,0,w,h).data;
+              const cut=veFindColumnGutter(px,w,h);
+              if(cut){
+                const parts=[];
+                try{
+                  await worker.setParameters({tessedit_pageseg_mode:'6'});
+                  for(const [left,right] of [[0,cut],[cut,w]]){
+                    if(expired)break;
+                    const c=document.createElement('canvas');c.width=right-left;c.height=h;c.getContext('2d').drawImage(canvas,left,0,right-left,h,0,0,right-left,h);
+                    const p=await worker.recognize(c);if(expired)break;
+                    parts.push({text:String(p.data.text||''),confidence:Number(p.data.confidence||0)});
+                  }
+                }catch{}
+                finally{if(!expired){try{await worker.setParameters({tessedit_pageseg_mode:'3'});}catch{}}}
+                if(parts.length===2&&veValidColumnPair(parts[0].text,parts[1].text)){
+                  splitColumns=parts;
+                  result={data:{text:parts.map(p=>p.text).join('\n'),confidence:Math.min(...parts.map(p=>p.confidence))}};
+                }
+              }
+            }
+            if(expired)break;
+            if(!result)result=await worker.recognize(canvas);
+            if(!strictIntegrity&&angle===0&&canvas.width>=canvas.height*0.65&&!expired){
               const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
               const pixels=ctx.getImageData(0,0,w,h).data;
               const density=x=>{let n=0,total=0;for(let y=Math.floor(h*.12);y<h*.96;y+=4){const p=(y*w+x)*4;n+=pixels[p]+pixels[p+1]+pixels[p+2]<420?1:0;total++;}return n/total;};
@@ -3024,15 +3067,17 @@ function veAnswersAgree(question,a,b) {
             const numbers=[...new Set(lines.map(l=>l.match(/^\s*(?:Q(?:uestion)?\s*)?(\d{1,4})[.)]\s+\S/i)?.[1]).filter(Boolean).map(Number))].slice(0,20);
             const words=String(result.data.text||'').match(/\b(?:the|of|is|and|motor|transformer|which|what|power|current|voltage)\b/gi)||[];
             const score=numbers.length*5+Math.min(words.length,80)+Number(result.data.confidence||0)/5;
-            if(score>best.score)best={canvas,numbers,score,angle,localText:String(result.data.text||''),confidence:Number(result.data.confidence||0)};
+            if(score>best.score||splitColumns&&angle===0)best={canvas,numbers,score,angle,localText:String(result.data.text||''),confidence:Number(result.data.confidence||0),columns:splitColumns};
+            if(splitColumns&&angle===0&&numbers.length>=4)break;
             if(angle===0&&numbers.length>=8&&result.data.confidence>=75)break;
           }
         })();
-        try{await Promise.race([job,new Promise(resolve=>{timer=setTimeout(()=>{expired=true;resolve()},22000)})]);}catch{}
+        try{await Promise.race([job,new Promise(resolve=>{timer=setTimeout(()=>{expired=true;resolve()},strictIntegrity?45000:22000)})]);}catch{}
         finally{clearTimeout(timer);expired=true;if(worker){try{await worker.terminate()}catch{}}}
         // Require affirmative OCR evidence before rotating; never assume landscape means sideways.
         if(best.angle!==0&&(best.numbers.length<3||best.score<35))best={canvas:original,numbers:[],angle:0};
-        return {base64:best.canvas.toDataURL('image/jpeg',0.91).split(',')[1],mimeType:'image/jpeg',localNumbers:best.numbers,localText:best.localText||'',localConfidence:best.confidence||0,rotation:best.angle};
+        const aiCanvas=strictIntegrity&&Math.max(best.canvas.width,best.canvas.height)>2400?(()=>{const c=document.createElement('canvas'),scale=2400/Math.max(best.canvas.width,best.canvas.height);c.width=Math.round(best.canvas.width*scale);c.height=Math.round(best.canvas.height*scale);c.getContext('2d').drawImage(best.canvas,0,0,c.width,c.height);return c;})():best.canvas;
+        return {base64:aiCanvas.toDataURL('image/jpeg',0.91).split(',')[1],mimeType:'image/jpeg',localNumbers:best.numbers,localText:best.localText||'',localConfidence:best.confidence||0,localColumns:best.columns||null,localLayout:best.columns?'separate columns':'whole page',rotation:best.angle};
       }
       async function extract(page) {
         if (page.extracted || page.duplicate) return;
@@ -3067,10 +3112,10 @@ function veAnswersAgree(question,a,b) {
             return [{...q, id: `p${page.photo}q${index+1}`, photoIndex: page.photo, photoTotal: pages.length}];
           });
           // Independent browser OCR is evidence only; never silently replace printed values.
-          const localBlocks=new Map();
+          const localBlocks=strictIntegrity?veOcrQuestionBlocks(page.image.localColumns?.map(c=>c.text)||[page.image.localText||'']):new Map();
           const localText=page.image.localText||'';
           const starts=[...localText.matchAll(/^\s*(\d{1,4})[.)]\s+(?=\S)/gm)];
-          for(let i=0;i<starts.length;i++){const m=starts[i],n=Number(m[1]);const block=localText.slice(m.index,starts[i+1]?.index??localText.length);if(localBlocks.has(n))localBlocks.set(n,null);else localBlocks.set(n,block);}
+          if(!strictIntegrity)for(let i=0;i<starts.length;i++){const m=starts[i],n=Number(m[1]);const block=localText.slice(m.index,starts[i+1]?.index??localText.length);if(localBlocks.has(n))localBlocks.set(n,null);else localBlocks.set(n,block);}
           const signature=t=>(String(t).match(/\d+(?:\.\d+)?\s*(?:kVA|kW|MW|mW|kΩ|Ω|µF|μF|mA|Hz|rpm|V|A|W|%|H|s)(?![A-Za-z])/g)||[]).map(x=>x.replace(/\s/g,'').replace(/μ/g,'µ')).sort().join('|');
           for(const q of page.questions){
             const local=localBlocks.get(getScannedQuestionNumber(q));
@@ -3079,7 +3124,9 @@ function veAnswersAgree(question,a,b) {
             if(strictIntegrity){
               q.ocrOriginal=q.question;
               q.localTranscription=local||undefined;
-              const evidence=veIntegrityDecision(q.question,local,Number(page.image.localConfidence||0),q.needsImage!==false);
+              q.ocrLayout=page.image.localLayout||'unavailable';
+              const column=page.image.localColumns?.find(c=>veColumnNumbers(c.text).includes(getScannedQuestionNumber(q)));
+              const evidence=veIntegrityDecision(q.question,local,Number(column?.confidence??page.image.localConfidence??0),q.needsImage!==false);
               q.ocrEvidence=evidence;
               q.ocrIntegrityHold=q.scanStatus!=='OK'||evidence!=='compared — full text agrees';
               if(q.ocrIntegrityHold){q.scanStatus='UNREADABLE';questionErrors.set(q.id,evidence);}
