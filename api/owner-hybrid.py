@@ -1,5 +1,5 @@
 """Preview-only, Owner-only Phase 11 synthetic vision-to-Python smoke test."""
-import base64, json, math, os, re, urllib.request, urllib.error, uuid
+import ast, base64, json, math, os, re, urllib.request, urllib.error, uuid
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlsplit
 
@@ -55,82 +55,113 @@ def check_provider(data):
 def calculate_plan(question, plan):
     if type(question) is not str or not 1 <= len(question) <= 12000 or type(plan) is not dict or set(plan) != {'unit','tree'}:
         raise ValueError('Invalid plan')
-    unit = plan['unit']
-    if type(unit) is not str or len(unit) > 24 or not re.fullmatch(r'[A-Za-z0-9%Ωµμ°·/^²³ -]*', unit):
+    unit=plan['unit']
+    if type(unit) is not str or len(unit)>24 or not re.fullmatch(r'[A-Za-z0-9%Ωµμ°·/^²³ -]*',unit):
         raise ValueError('Invalid unit')
-    marks = list(re.finditer(r'(?m)^[ \t]*([A-D])[.)][ \t]*', question))
-    if [m.group(1) for m in marks] != list('ABCD'):
+    marks=list(re.finditer(r'(?m)^[ \t]*([A-D])[.)][ \t]*',question))
+    if [m.group(1) for m in marks]!=list('ABCD'):
         raise ValueError('Four ordered options required')
-    stem = re.sub(r'^\s*\d+[.)]\s*', '', question[:marks[0].start()]).replace('−','-').replace('–','-')
+    stem=re.sub(r'^\s*\d+[.)]\s*','',question[:marks[0].start()]).replace('−','-').replace('–','-')
     def canon_num(s):
         return float(s.replace(',','').replace('−','-'))
-    numeric = r'(?<![\w.,])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\d|\.\d|,\d)'
-    givens = {canon_num(m.group()) for m in re.finditer(numeric, stem)}
-    constants = {'pi':math.pi,'e':math.e,'one':1,'two':2,'three':3,'hundred':100,'thousand':1000,'kelvin_offset':273.15}
-    count = 0
-    used = 0
+    numeric=r'(?<![\w.,])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\d|\.\d|,\d)'
+    givens={canon_num(m.group()) for m in re.finditer(numeric,stem)}
+    constants={'pi':math.pi,'e':math.e,'zero':0,'one':1,'two':2,'three':3,'hundred':100,'thousand':1000,'kelvin_offset':273.15,'j':1j}
+    count=0
+    used=0
     def bounded(v):
-        if not math.isfinite(v) or abs(v)>1e50:
+        z=complex(v)
+        if not (math.isfinite(z.real) and math.isfinite(z.imag)) or abs(z)>1e50:
             raise ValueError('Numerical range exceeded')
         return v
-    def visit(node, depth=0):
-        nonlocal count, used
-        count += 1
-        if count>80 or depth>12 or type(node) is not dict:
-            raise ValueError('Plan too complex')
-        if set(node)=={'given'}:
-            s=node['given']
-            if type(s) is not str or len(s)>32 or not re.fullmatch(numeric,s.replace('−','-')):
-                raise ValueError('Invalid given')
-            v=canon_num(s)
-            if v not in givens:
-                raise ValueError('Given not printed in stem')
-            used+=1
-            return bounded(v)
-        if set(node)=={'constant'} and type(node['constant']) is str and node['constant'] in constants:
-            return constants[node['constant']]
-        if set(node)!={'op','args'} or type(node['op']) is not str or type(node['args']) is not list:
-            raise ValueError('Invalid operation')
-        op=node['op']
-        arity={'add':2,'sub':2,'mul':2,'div':2,'pow':2,'sqrt':1,'ln':1,'exp':1,'sin':1,'cos':1,'tan':1,'acos':1,'abs':1,'neg':1,'comb':2}
-        if op not in arity or len(node['args'])!=arity[op]:
-            raise ValueError('Unsupported operation')
-        a=[visit(x,depth+1) for x in node['args']]
-        x=a[0]; y=a[1] if len(a)>1 else 0
+    def real(v):
+        if isinstance(v,complex):
+            if v.imag!=0: raise ValueError('Real operand required')
+            return v.real
+        return v
+    def apply(op,a):
+        x=a[0];y=a[1] if len(a)>1 else 0
         if op=='add': v=x+y
         elif op=='sub': v=x-y
         elif op=='mul': v=x*y
         elif op=='div': v=x/y
         elif op=='pow':
+            y=real(y)
             if abs(y)>100: raise ValueError('Exponent too large')
-            v=math.pow(x,y)
+            v=math.pow(real(x),y)
+        elif op=='complex': v=complex(real(x),real(y))
+        elif op=='conj': v=complex(x).conjugate()
+        elif op=='real': v=complex(x).real
+        elif op=='imag': v=complex(x).imag
+        elif op=='abs': v=abs(x)
+        elif op=='neg': v=-x
         elif op=='comb':
+            x,y=real(x),real(y)
             if not (0<=y<=x<=1000 and x==int(x) and y==int(y)): raise ValueError('Invalid combinations')
             v=math.comb(int(x),int(y))
-        else:
-            v={'sqrt':math.sqrt,'ln':math.log,'exp':math.exp,'sin':math.sin,'cos':math.cos,'tan':math.tan,'acos':math.acos,'abs':abs,'neg':lambda n:-n}[op](x)
+        else: v={'sqrt':math.sqrt,'ln':math.log,'exp':math.exp,'sin':math.sin,'cos':math.cos,'tan':math.tan,'acos':math.acos}[op](real(x))
         return bounded(v)
+    arity={'add':2,'sub':2,'mul':2,'div':2,'pow':2,'sqrt':1,'ln':1,'exp':1,'sin':1,'cos':1,'tan':1,'acos':1,'abs':1,'neg':1,'comb':2,'complex':2,'conj':1,'real':1,'imag':1}
+    def visit(node,depth=0):
+        nonlocal count,used
+        count+=1
+        if count>80 or depth>12 or type(node) is not dict: raise ValueError('Plan too complex')
+        if set(node)=={'given'}:
+            s=node['given']
+            if type(s) is not str or len(s)>32 or not re.fullmatch(numeric,s.replace('−','-')): raise ValueError('Invalid given')
+            v=canon_num(s)
+            if v not in givens: raise ValueError('Given not printed in stem')
+            used+=1
+            return bounded(v)
+        if set(node)=={'constant'} and type(node['constant']) is str and node['constant'] in constants: return constants[node['constant']]
+        if set(node)!={'op','args'} or type(node['op']) is not str or type(node['args']) is not list: raise ValueError('Invalid operation')
+        op=node['op']
+        if op not in arity or len(node['args'])!=arity[op]: raise ValueError('Unsupported operation')
+        return apply(op,[visit(x,depth+1) for x in node['args']])
     value=visit(plan['tree'])
-    if not used:
-        raise ValueError('No printed givens used')
-    # Match the literal options, not an AI-provided letter. No implicit unit conversion.
+    if not used: raise ValueError('No printed givens used')
+    # A separate, non-executing parser for dimensionless mathematical choices.
+    # No eval/exec, call, attribute, index, string, name other than e/pi/j, or arbitrary code.
+    def expression_option(label):
+        if len(label)>160 or not re.fullmatch(r'[0-9eπpij+\-*/^(). \t]+',label): raise ValueError('Unsupported option expression')
+        expr=label.replace('π','pi').replace('^','**')
+        expr=re.sub(r'(?<=\d)\s*(?=e\s*\*\*|pi\b)', '*',expr)
+        expr=re.sub(r'(?<![\w.])j\b','1j',expr).strip()
+        parsed=ast.parse(expr,mode='eval')
+        if sum(1 for _ in ast.walk(parsed))>80: raise ValueError('Option too complex')
+        binary={ast.Add:'add',ast.Sub:'sub',ast.Mult:'mul',ast.Div:'div',ast.Pow:'pow'}
+        def read(node,depth=0):
+            if depth>12: raise ValueError('Option too deep')
+            if type(node) is ast.Constant and type(node.value) in (int,float,complex): return bounded(node.value)
+            if type(node) is ast.Name and node.id in ('e','pi'): return constants[node.id]
+            if type(node) is ast.UnaryOp and type(node.op) in (ast.UAdd,ast.USub):
+                v=read(node.operand,depth+1);return bounded(v if type(node.op) is ast.UAdd else -v)
+            if type(node) is ast.BinOp and type(node.op) in binary: return apply(binary[type(node.op)],[read(node.left,depth+1),read(node.right,depth+1)])
+            raise ValueError('Unsupported option syntax')
+        return read(parsed.body)
     hits=[]
     for i,m in enumerate(marks):
         label=question[m.end():marks[i+1].start() if i+1<len(marks) else len(question)].strip()
         clean=label.replace('−','-').replace('–','-')
         fraction=re.fullmatch(r'([-+]?\d+)\s*/\s*(\d+)',clean)
+        mm=re.fullmatch(r'([-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(.*)',clean)
         if fraction and unit=='':
             n,d=map(int,fraction.groups())
             if not d: raise ValueError('Invalid fraction')
-            option=n/d; tol=1e-10
-        else:
-            mm=re.fullmatch(r'([-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(.*)',clean)
-            if not mm or mm[2].strip().replace('μ','µ')!=unit.strip().replace('μ','µ'):
-                raise ValueError('Option unit or format differs')
-            option=canon_num(mm[1]); tol=0.5*10**(-len(mm[1].partition('.')[2]))
-        if abs(value-option)<=tol+1e-10:
-            hits.append((m[1],label))
-    return {'value':value,'unit':unit,'answer':hits[0][0]+'. '+hits[0][1] if len(hits)==1 else None,'unique':len(hits)==1,'arithmetic_checked':True,'semantic_verified':False}
+            option=n/d;tol=1e-10
+        elif mm and mm[2].strip().replace('μ','µ')==unit.strip().replace('μ','µ'):
+            option=canon_num(mm[1]);tol=0.5*10**(-len(mm[1].partition('.')[2]))
+        elif unit=='':
+            try: option=expression_option(clean)
+            except (SyntaxError,TypeError,OverflowError,ZeroDivisionError) as exc: raise ValueError('Unsupported option expression') from exc
+            tol=1e-9*max(1,abs(option))
+        else: raise ValueError('Option unit or format differs')
+        if abs(value-option)<=tol+1e-10: hits.append((m[1],label))
+    z=complex(value)
+    result={'unit':unit,'answer':hits[0][0]+'. '+hits[0][1] if len(hits)==1 else None,'unique':len(hits)==1,'arithmetic_checked':True,'semantic_verified':False}
+    if z.imag!=0: result.update(kind='complex',valueReal=z.real,valueImag=z.imag)
+    else: result.update(kind='real',value=z.real)
+    return result
 
 def execute(bearer, action, env=None, send=request, payload=None):
     env = os.environ if env is None else env
