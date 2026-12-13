@@ -2614,13 +2614,17 @@ function veScanNorm(v){return String(v||'').normalize('NFC').replace(/μ/g,'µ')
 function veScanEqual(a,b){return veScanNorm(a)===veScanNorm(b);}
 // OWNER OCR INTEGRITY START
 function veIntegrityNormalize(text){
- return String(text??'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim();
+ return String(text??'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–—]/g,'-').replace(/\s+/g,' ').trim()
+ // Normalize only spacing/hyphenation of explicit, case-sensitive engineering units.
+ // Never substitute digits, math operators, unit magnitude, or engineering conditions.
+ .replace(/(\d)(?:[ \t]*-[ \t]*|[ \t]*)(kVA|MVA|VA|MW|kW|mW|W|kV|V|kA|mA|A|kHz|Hz|rpm|kΩ|Ω|µF|uF|pF|nF|mF|mH|H|kPa|MPa|Pa|kvar|Mvar|°C|%)(?![A-Za-z0-9])/g,'$1 $2');
 }
 
 function veIntegrityParts(text){
  const raw=String(text??'').trim();
- const marks=[...raw.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];
- if(marks.length!==4||marks.map(m=>m[1]).join('')!=='ABCD')return null;
+ // Local OCR frequently omits the space after a line-start choice label.
+ const marks=[...raw.matchAll(/(?:^|\n)[ \t]*([A-D])[.)][ \t]*|[ \t]+([A-D])[.)][ \t]+/g)];
+ if(marks.length!==4||marks.map(m=>m[1]||m[2]).join('')!=='ABCD')return null;
  const stem=veIntegrityNormalize(raw.slice(0,marks[0].index));
  const choices=marks.map((m,i)=>veIntegrityNormalize(raw.slice(m.index+m[0].length,marks[i+1]?.index??raw.length)));
  if(!stem||choices.some(x=>!x))return null;
