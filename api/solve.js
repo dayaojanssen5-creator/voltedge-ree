@@ -923,7 +923,12 @@ function ownerScanProviders(models,confirmed,assigned,needsVision,recovery){
  const allowed=models.filter(m=>(m.provider==='groq'&&confirmed.groq===true)||(m.provider==='gemini'&&confirmed.gemini===true));
  const order=recovery?['gemini','groq']:['groq','gemini'];
  if(assigned!==undefined)return allowed.filter(m=>m.provider===assigned).slice(0,1);
- return allowed.sort((a,b)=>order.indexOf(a.provider)-order.indexOf(b.provider)).slice(0,recovery?1:2);
+ return allowed.sort((a,b)=>order.indexOf(a.provider)-order.indexOf(b.provider)).slice(0,2);
+}
+function ownerVisionFallbackAllowed(status,remaining,providerCount,recovery){
+ if(remaining<15000)return false;
+ if(recovery&&providerCount<2)return false;
+ return (providerCount===2?[422,429,500,502,503,504]:[500,502,503,504]).includes(status);
 }
 // OWNER PROVIDER ROUTING END
 export default async function handler(req, res) {
@@ -1196,7 +1201,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     // Switch models on timeout, transient HTTP failure, or unreadable output.
     // Timeout covers both response headers and body. No parallel duplicate requests.
     // Owner vision tries at most two confirmed free providers, within the existing quota and deadline.
-    const ownerVisionRetry=ownerFreeScan&&extracting&&!ownerOcrRecovery&&targetNumber===null;
+    const ownerVisionRetry=ownerFreeScan&&extracting&&!ownerOcrRegionSheet&&targetNumber===null;
     const timeoutMs = ownerVisionRetry ? (models.length===2?24000:40000) : ownerFreeScan&&extracting ? 34000 : extracting ? 20000 : ownerFreeScan ? 35000 : 25000;
     const deadline = Date.now() + 49000;
     let rawProblems = null;
@@ -1212,10 +1217,10 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     const recoveredById = new Map();
     const unreadable = item => item?.scanStatus === 'UNREADABLE' ||
       /^(?:cannot determine|unreadable|unable to read|illegible|insufficient data|see solution|n\/a)\b/i.test(String(item?.answer || '').trim());
-    const attemptModels=ownerVisionRetry&&models.length===1?[models[0],models[0]]:models;
+    const attemptModels=ownerVisionRetry&&!ownerOcrRecovery&&models.length===1?[models[0],models[0]]:models;
     for (const { provider, model } of attemptModels) {
       const remaining = deadline - Date.now();
-      if(ownerVisionRetry&&attempts.length&&(!(models.length===2?[401,403,422,429,500,502,503,504]:[500,502,503,504]).includes(lastStatus)||remaining<15000))break;
+      if(ownerVisionRetry&&attempts.length&&!ownerVisionFallbackAllowed(lastStatus,remaining,models.length,ownerOcrRecovery))break;
       const attempt = {provider, model, status: 0};
       attempts.push(attempt);
       const started = Date.now();
