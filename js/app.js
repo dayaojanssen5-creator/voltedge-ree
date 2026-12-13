@@ -2775,7 +2775,7 @@ function veAnswersAgree(question,a,b) {
         if (context.owner !== currentAuthUser?.id) return;
         const item = data.problems?.find(x => x.batchId === 'detail1');
         if (!item || !item.steps || !item.answer) throw new Error('No complete solution returned. Try again.');
-        const updated = {...entry,...item, draftId:id, question:context.question, quickOnly:false, veOpen:true, previousQuickAnswer:entry.answer, reviewRequired:!!item.reviewRequired || (!veAnswersAgree(context.question,entry.answer,item.answer) && !item.calculationChecked)};
+        const updated = {...entry,...item, draftId:id, question:context.question, quickOnly:false, veOpen:true, previousQuickAnswer:entry.answer, reviewRequired:!!item.reviewRequired || (!!entry.coordinatorEvidence && !item.calculationChecked) || (!veAnswersAgree(context.question,entry.answer,item.answer) && !item.calculationChecked)};
         const all = veResults.map(x=>x.draftId===id?updated:x);
         await renderAutoResultCards(all,{save:false,preserveReveal:true});
       } catch(error) {
@@ -3002,7 +3002,7 @@ function veAnswersAgree(question,a,b) {
           const panel=document.createElement('details');panel.id='ve-scan-diagnostics';
           const summary=document.createElement('summary');summary.textContent='Owner · Scan diagnostics';panel.append(summary);
           const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font-size:12px';
-          pre.textContent=allQuestions().map(q=>{const x=solved.get(q.id);return JSON.stringify({number:getScannedQuestionNumber(q),ocr:q.scanStatus,ocrEvidence:q.ocrEvidence,ocrLayout:q.ocrLayout,ocrOriginal:q.ocrOriginal,ocrRecovery:q.ocrRecovery,localTranscription:q.localTranscription,needsImage:q.needsImage,choices:veScanChoices(q.question).length,question:q.question,answer:x?.answer,source:x?.localSolver?'browser calculation':x?.calculationChecked?'server calculation':x?.scanProvider||'pending',review:x?.reviewRequired,choiceConflict:x?veChoiceConflict(q.question,x.answer):null,error:questionErrors.get(q.id)},null,2);}).join('\n\n');
+          pre.textContent=allQuestions().map(q=>{const x=solved.get(q.id);return JSON.stringify({number:getScannedQuestionNumber(q),ocr:q.scanStatus,ocrEvidence:q.ocrEvidence,ocrLayout:q.ocrLayout,ocrOriginal:q.ocrOriginal,ocrRecovery:q.ocrRecovery,localTranscription:q.localTranscription,needsImage:q.needsImage,choices:veScanChoices(q.question).length,question:q.question,answer:x?.answer,coordinatorMethod:x?.coordinatorMethod,pythonEvidence:x?.coordinatorEvidence,pythonResult:x?.pythonResult,source:x?.localSolver?'browser calculation':x?.calculationChecked?'server calculation':x?.scanProvider||'pending',review:x?.reviewRequired,choiceConflict:x?veChoiceConflict(q.question,x.answer):null,error:questionErrors.get(q.id)},null,2);}).join('\n\n');
           const copy=document.createElement('button');copy.type='button';copy.textContent='Copy diagnostics';copy.style.cssText='margin:8px 0;padding:8px 12px;border:1px solid currentColor;border-radius:8px;font-size:13px';copy.addEventListener('click',async()=>{if(currentAuthUser?.id!==ownerId||veAccountRole!=='owner')return;try{await navigator.clipboard.writeText(pre.textContent);copy.textContent='Copied!';}catch{const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Selected — copy manually';}});panel.append(copy,pre);document.getElementById('ocr-status-box')?.after(panel);
         }
 
@@ -3644,7 +3644,7 @@ function veAnswersAgree(question,a,b) {
     function veCompactSolutionHtml(draft){
       const applicable=isApplicableField;
       const format=formatSolutionText;
-      const answer='<div class="ve-scan-answer"><span>'+ (draft.reviewRequired?'Provisional answer · Review required':'Answer') +'</span><strong>'+escapeHtml(draft.answer)+'</strong><small>'+ (draft.calculationChecked?'Calculation checked — confirm givens':'AI answer · Not independently verified')+'</small></div>';
+      const answer='<div class="ve-scan-answer"><span>'+ (draft.reviewRequired?'Provisional answer · Review required':'Answer') +'</span><strong>'+escapeHtml(draft.answer)+'</strong><small>'+ (draft.calculationChecked?'Calculation checked — confirm givens':draft.coordinatorEvidence?escapeHtml(draft.coordinatorEvidence):'AI answer · Not independently verified')+'</small></div>';
       const section=(label,body,cls='')=>'<section class="ve-scan-section '+cls+'"><h4>'+label+'</h4>'+body+'</section>';
       const detail=(label,body,open=false)=>applicable(body)?'<details class="ve-scan-extra"'+(open?' open':'')+'><summary>'+label+'</summary><div class="math-sheet-box ve-scan-math">'+format(body)+'</div></details>':'';
       const numerical=draft.itemType!=='THEORY'&&(draft.itemType==='FORMULA'||applicable(draft.formula)||applicable(draft.calculator));
@@ -3707,6 +3707,8 @@ function veAnswersAgree(question,a,b) {
         localSolver:item.localSolver===true,
         cacheHit:item.cacheHit===true,
         reviewRequired: item.reviewRequired === true || veChoiceConflict(item.question || '',item.answer),
+        coordinatorEvidence: item.coordinatorEvidence || '',
+        pythonArithmeticChecked: item.pythonArithmeticChecked===true,
         calculationChecked: item.calculationChecked === true,
         previousQuickAnswer: item.previousQuickAnswer || "",
         veOpen: item.veOpen === true,
