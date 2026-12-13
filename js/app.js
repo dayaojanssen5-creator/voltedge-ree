@@ -2736,6 +2736,14 @@ function veProvisionalSymbolCandidate(primary,local,candidate,confidence,n,first
  if(!a.every((v,i)=>glyphs(v)===glyphs(b[i])))return null;
  return candidate.question;
 }
+function veStopRecovery(error){
+ const status=error?.status;
+ // Quota/auth/global configuration failures stop the upload. A transient provider
+ // failure with actual attempt evidence does not discard the other column.
+ if([401,403,429].includes(status))return true;
+ if(status===503&&!(Array.isArray(error.attempts)&&error.attempts.length))return true;
+ return false;
+}
 // OWNER CROP RECOVERY END
 // OWNER OCR LAYOUT START
 function veFindColumnGutter(pixels,w,h){
@@ -3079,7 +3087,7 @@ function veAnswersAgree(question,a,b) {
           const panel=document.createElement('details');panel.id='ve-scan-diagnostics';
           const summary=document.createElement('summary');summary.textContent='Owner · Scan diagnostics';panel.append(summary);
           const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font-size:12px';
-          pre.textContent=allQuestions().map(q=>{const x=solved.get(q.id);return JSON.stringify({number:getScannedQuestionNumber(q),ocr:q.scanStatus,ocrEvidence:q.ocrEvidence,ocrLayout:q.ocrLayout,ocrOriginal:q.ocrOriginal,ocrRecovery:q.ocrRecovery,ocrRecoveryProvider:q.ocrRecoveryProvider,ocrTargetRecovery:q.ocrTargetRecovery,ocrTargetProvider:q.ocrTargetProvider,ocrProvisional:q.ocrProvisional,ocrProviders:q.ocrProviders,localTranscription:q.localTranscription,needsImage:q.needsImage,choices:veScanChoices(q.question).length,question:q.question,answer:x?.answer,coordinatorMethod:x?.coordinatorMethod,pythonEvidence:x?.coordinatorEvidence,pythonResult:x?.pythonResult,source:x?.localSolver?'browser calculation':x?.calculationChecked?'server calculation':x?.scanProvider||'pending',review:x?.reviewRequired,choiceConflict:x?veChoiceConflict(q.question,x.answer):null,error:questionErrors.get(q.id)},null,2);}).join('\n\n');
+          pre.textContent=allQuestions().map(q=>{const x=solved.get(q.id);return JSON.stringify({number:getScannedQuestionNumber(q),ocr:q.scanStatus,ocrEvidence:q.ocrEvidence,ocrLayout:q.ocrLayout,ocrOriginal:q.ocrOriginal,ocrRecovery:q.ocrRecovery,ocrRecoveryProvider:q.ocrRecoveryProvider,ocrRecoveryError:q.ocrRecoveryError,ocrRecoveryAttempts:q.ocrRecoveryAttempts,ocrTargetRecovery:q.ocrTargetRecovery,ocrTargetProvider:q.ocrTargetProvider,ocrProvisional:q.ocrProvisional,ocrProviders:q.ocrProviders,localTranscription:q.localTranscription,needsImage:q.needsImage,choices:veScanChoices(q.question).length,question:q.question,answer:x?.answer,coordinatorMethod:x?.coordinatorMethod,pythonEvidence:x?.coordinatorEvidence,pythonResult:x?.pythonResult,source:x?.localSolver?'browser calculation':x?.calculationChecked?'server calculation':x?.scanProvider||'pending',review:x?.reviewRequired,choiceConflict:x?veChoiceConflict(q.question,x.answer):null,error:questionErrors.get(q.id)},null,2);}).join('\n\n');
           const copy=document.createElement('button');copy.type='button';copy.textContent='Copy diagnostics';copy.style.cssText='margin:8px 0;padding:8px 12px;border:1px solid currentColor;border-radius:8px;font-size:13px';copy.addEventListener('click',async()=>{if(currentAuthUser?.id!==ownerId||veAccountRole!=='owner')return;try{await navigator.clipboard.writeText(pre.textContent);copy.textContent='Copied!';}catch{const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Selected — copy manually';}});panel.append(copy,pre);document.getElementById('ocr-status-box')?.after(panel);
         }
 
@@ -3377,9 +3385,14 @@ function veAnswersAgree(question,a,b) {
                   }
                 }
               }catch(e){
-                for(const q of held)q.ocrRecovery='Crop recovery unavailable; source review remains required';
-                // Do not retry an unavailable free provider, or switch to paid models.
-                if(e.status===429||e.status===401||e.status===403||e.status===503){recoveryRemaining=0;regionRecoveryRemaining=0;}
+                for(const q of held){
+                  q.ocrRecovery='Crop recovery unavailable; source review remains required';
+                  q.ocrRecoveryError=String(e.message||'Recovery request failed').slice(0,350);
+                  q.ocrRecoveryAttempts=(Array.isArray(e.attempts)?e.attempts:[]).map(a=>({provider:a.provider,status:a.status,durationMs:a.durationMs}));
+                }
+                // Do not cancel the other column after a transient provider failure.
+                // Every server attempt still reserves ordinary AI quota.
+                if(veStopRecovery(e)){recoveryRemaining=0;regionRecoveryRemaining=0;}
               }
             }
             page.unreadableCount=page.questions.filter(q=>q.scanStatus!=='OK').length;
@@ -3510,6 +3523,7 @@ function veAnswersAgree(question,a,b) {
           ...pages.filter(p => p.limitUncertain).map(p => `Photo ${p.photo}: reached the ${MAX_SCAN_QUESTIONS}-question limit; check the original for additional questions and upload those separately.`),
           ...pages.filter(p=>p.numberingWarning).map(p=>`Photo ${p.photo}: detected ${p.detectedRange}; some printed numbers may be inconsistent. Answers remain available; compare labels with the original photo.`),
           ...partialPages.map(p => p.unreadableCount > 0 ? `Photo ${p.photo}: ${p.unreadableCount} unreadable question(s). Retake those areas.` : `Photo ${p.photo}: ${p.questions.length} questions recognized. Compare the question count with the original photo; no unreadable question was flagged.`),
+          ...pages.flatMap(p=>[...new Set(p.questions.map(q=>q.ocrRecoveryError).filter(Boolean))].map(error=>`Photo ${p.photo}: OCR recovery failed — ${error}`)),
           ...pages.filter(p=>p.questions.some(q=>q.ocrProvisional)).map(p=>`Photo ${p.photo}: ${p.questions.filter(q=>q.ocrProvisional).length} provisional symbol-conflict answer(s) — confirm in OCR source review; not verified.`),
           ...pages.flatMap(page => {
             const grouped = new Map();
