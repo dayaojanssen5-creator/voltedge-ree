@@ -332,11 +332,27 @@ mkRule('Area between polynomial curves with up to quadratic difference',s=>reque
  const m=s.match(/area between curves y\s*=\s*(.+?)\s+and y\s*=\s*(.+?)\s+over\s+([+-]?\d+(?:\.\d+)?)\s*(?:≤|<=)\s*x\s*(?:≤|<=)\s*([+-]?\d+(?:\.\d+)?)/i);if(!m)return;const p=polynomial(m[1]),q=polynomial(m[2]),a=+m[3],b=+m[4];if(!p||!q||b<=a)return;const d=p.map((x,i)=>x-q[i]),deg=polynomialDegree(d);if(deg>2)return;const roots=[];if(deg===1)roots.push(-d[0]/d[1]);if(deg===2){const D=d[1]**2-4*d[2]*d[0];if(D>=0)roots.push((-d[1]-Math.sqrt(D))/(2*d[2]),(-d[1]+Math.sqrt(D))/(2*d[2]));}const cuts=[a,...new Set(roots.filter(x=>x>a&&x<b).sort((x,y)=>x-y)),b];let A=0;for(let i=1;i<cuts.length;i++)A+=Math.abs(piAt(d,cuts[i])-piAt(d,cuts[i-1]));return ma(A,'','A=∫|f(x)−g(x)| dx','f='+m[1]+'; g='+m[2]+'; a='+a+'; b='+b,'Find intersections within the interval; integrate signed difference separately between crossings and add absolute contributions.','Geometric area is nonnegative; split where the upper curve changes.');})
 ];
 
+const balancedLinePower=mkRule('Balanced three-phase line power',s=>/\b(?:three.phase|3.phase|3φ)\b/i.test(s)&&/\bbalanced\b/i.test(s)&&requested(s,/\b(?:real|active|reactive|apparent) power\b/i)&&!/unbalanced|impedance|phase current|phase voltage|losses|efficiency/i.test(s),s=>{
+ const v=quantity(s,/(?:line.to.line voltage\s*(?:is|of|=|:)?\s*(\d+(?:\.\d+)?)\s*V\b)/gi);
+ const v2=quantity(s,/(\d+(?:\.\d+)?)\s*V\s*(?:line.to.line|between lines)\b/gi);
+ const i=quantity(s,/line current\s*(?:is|of|=|:)?\s*(\d+(?:\.\d+)?)\s*A\b/gi);
+ const i2=quantity(s,/(\d+(?:\.\d+)?)\s*A\s*line current\b/gi);
+ const V=Number.isFinite(v)?v:v2,I=Number.isFinite(i)?i:i2;
+ const pf=named(s,'power factor'),pf2=quantity(s,/(\d+(?:\.\d+)?)\s*(?:(?:lagging|leading)\s+)?power factor\b/gi),p=Number.isFinite(pf)?pf:pf2;
+ if(!positive(V,I)||Number.isFinite(v)&&Number.isFinite(v2)||Number.isFinite(i)&&Number.isFinite(i2))return;
+ const target=s.match(/\b(?:find|calculate|determine|compute|what is|obtain)\b[\s\S]*$/i)?.[0]||'';
+ const S=Math.sqrt(3)*V*I/1000;
+ if(/apparent power/i.test(target)&&/\bkVA\b/i.test(target))return sr('EE',S,'kVA','S=√3 V_LL I_L/1000','V_LL='+V+' V; I_L='+I+' A','Multiply RMS line quantities by √3.','Balanced load; use line quantities.');
+ if(!positive(p)||p>1)return;
+ if(/(?:real|active) power/i.test(target)&&/\bkW\b/i.test(target))return sr('EE',S*p,'kW','P=√3 V_LL I_L PF/1000','V_LL='+V+' V; I_L='+I+' A; PF='+p,'Multiply apparent power by power factor.','Balanced RMS line quantities; no additional efficiency factor.');
+ if(/reactive power/i.test(target)&&/\bkvar\b/i.test(target)&&/lagging/i.test(s)&&!/leading/i.test(s))return sr('EE',S*Math.sqrt(1-p*p),'kvar','Q=√3 V_LL I_L √(1−PF²)/1000','V_LL='+V+' V; I_L='+I+' A; PF='+p,'Multiply apparent power by sin φ.','Lagging load; positive reactive power.');
+});
+
 export function solveOwnerReasoning(problem){
  const q=String(problem.question||''),choices=choicesOf(q);if(choices.length!==4)return null;
  const stem=q.slice(0,choices[0].start);
  if(/figure|diagram|shown below|shown above|unreadable|\[unclear\]|\b(?:NOT|EXCEPT|incorrect|false statement)\b/i.test(stem.replace(/\border does not matter\b/gi,'order irrelevant')))return null;
- const matches=[...rules,...extraRules,...subjectRules,...mixedRules,...novelRules].filter(r=>r.match(stem)).map(rule=>({rule,r:rule.solve(stem)})).filter(x=>x.r);if(matches.length===0)return solveOwnerConcept(problem,stem,choices);if(matches.length!==1)return null;
+ const matches=[...rules,...extraRules,...subjectRules,...mixedRules,...novelRules,balancedLinePower].filter(r=>r.match(stem)).map(rule=>({rule,r:rule.solve(stem)})).filter(x=>x.r);if(matches.length===0)return solveOwnerConcept(problem,stem,choices);if(matches.length!==1)return null;
  const {rule,r}=matches[0];if(!r||!Number.isFinite(r.value)||(!r.signed&&r.value<=0))return null;
  const normalizeUnit=u=>String(u||'').replace(/\s+/g,'').replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/^°$/,'deg').replace(/^degrees?$/i,'deg').toLowerCase();
  const unit=normalizeUnit(r.unit);
@@ -348,7 +364,7 @@ export function solveOwnerReasoning(problem){
  if(hits.length>1&&r.signed&&!/\b(?:round(?:ed|ing)?|nearest|significant figures|decimal places)\b/i.test(stem)){
    const rank=[...hits].sort((a,b)=>Math.abs(a.number-r.value)-Math.abs(b.number-r.value));
    const best=rank[0],error=Math.abs(best.number-r.value),scale=Math.max(Math.abs(r.value),1e-12);
-   if(rank.slice(1).every(c=>c.tolerance>=100*best.tolerance&&Math.abs(c.number-r.value)>=Math.max(100*error,0.05*scale,1e-9)))hits=[best];
+   if(rank.slice(1).every(c=>c.tolerance>=100*best.tolerance&&Math.abs(c.number-r.value)>=Math.max(100*error,0.01*scale,1e-9)))hits=[best];
  }
  if(hits.length>1)return null;
  const answer=hits.length?hits[0].letter+'. '+hits[0].text:'No matching option; calculated '+r.value.toPrecision(7)+' '+r.unit;
