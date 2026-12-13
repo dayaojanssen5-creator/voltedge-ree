@@ -56,6 +56,8 @@ def calculate_plan(question, plan):
     if type(question) is not str or not 1 <= len(question) <= 12000 or type(plan) is not dict or set(plan) != {'unit','tree'}:
         raise ValueError('Invalid plan')
     unit=plan['unit']
+    if type(unit) is str and unit.strip().lower() in ('dimensionless','unitless','none'):
+        unit=''
     if type(unit) is not str or len(unit)>24 or not re.fullmatch(r'[A-Za-z0-9%Ωµμ°·/^²³ -]*',unit):
         raise ValueError('Invalid unit')
     marks=list(re.finditer(r'(?m)^[ \t]*([A-D])[.)][ \t]*',question))
@@ -66,7 +68,7 @@ def calculate_plan(question, plan):
         return float(s.replace(',','').replace('−','-'))
     numeric=r'(?<![\w.,])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\d|\.\d|,\d)'
     givens={canon_num(m.group()) for m in re.finditer(numeric,stem)}
-    constants={'pi':math.pi,'e':math.e,'zero':0,'one':1,'two':2,'three':3,'hundred':100,'thousand':1000,'kelvin_offset':273.15,'j':1j}
+    constants={'pi':math.pi,'e':math.e,'zero':0,'one':1,'two':2,'three':3,'four':4,'hundred':100,'thousand':1000,'kelvin_offset':273.15,'j':1j}
     count=0
     used=0
     def bounded(v):
@@ -108,6 +110,10 @@ def calculate_plan(question, plan):
         if count>80 or depth>12 or type(node) is not dict: raise ValueError('Plan too complex')
         if set(node)=={'given'}:
             s=node['given']
+            # Some providers serialize a printed given as a JSON number.
+            # Retain the identical stem-membership check; do not accept booleans or derived numbers.
+            if type(s) in (int,float):
+                s=str(s)
             if type(s) is not str or len(s)>32 or not re.fullmatch(numeric,s.replace('−','-')): raise ValueError('Invalid given')
             v=canon_num(s)
             if v not in givens: raise ValueError('Given not printed in stem')
@@ -163,6 +169,24 @@ def calculate_plan(question, plan):
     else: result.update(kind='real',value=z.real)
     return result
 
+# Report a fixed, non-sensitive rejection reason; never echo provider input or exceptions.
+def plan_rejection_reason(exc):
+    if isinstance(exc, ZeroDivisionError): return 'division-by-zero'
+    if isinstance(exc, OverflowError): return 'numeric-overflow'
+    return {
+        'Invalid plan':'plan-schema', 'Invalid unit':'unit-schema',
+        'Four ordered options required':'choice-layout',
+        'Invalid given':'given-format', 'Given not printed in stem':'unprinted-given',
+        'Numerical range exceeded':'numeric-range', 'Real operand required':'real-operand-required',
+        'Exponent too large':'exponent-limit', 'Invalid combinations':'combinations-domain',
+        'Plan too complex':'plan-limit', 'Invalid operation':'operation-schema',
+        'Unsupported operation':'unsupported-operation', 'No printed givens used':'no-givens',
+        'Unsupported option expression':'choice-expression', 'Option too complex':'choice-expression-limit',
+        'Option too deep':'choice-expression-limit', 'Unsupported option syntax':'choice-expression',
+        'Invalid fraction':'choice-fraction', 'Option unit or format differs':'choice-unit-mismatch',
+        'math domain error':'math-domain'
+    }.get(str(exc),'unsupported-plan')
+
 def execute(bearer, action, env=None, send=request, payload=None):
     env = os.environ if env is None else env
     def result(code, status, **extra):
@@ -201,8 +225,8 @@ def execute(bearer, action, env=None, send=request, payload=None):
             seen.add(item['id'])
             try:
                 records.append(dict(id=item['id'], **calculate_plan(item['question'],item['plan'])))
-            except (ValueError, TypeError, OverflowError, ZeroDivisionError):
-                records.append(dict(id=item['id'],arithmetic_checked=False,semantic_verified=False,error='Plan rejected or unsupported'))
+            except (ValueError, TypeError, OverflowError, ZeroDivisionError) as exc:
+                records.append(dict(id=item['id'],arithmetic_checked=False,semantic_verified=False,error='Plan rejected or unsupported',reason=plan_rejection_reason(exc)))
         return result(200,'Calculation plans evaluated',results=records)
     enabled = env.get('VE_OWNER_HYBRID_ENABLED')=='true' and env.get('VE_OWNER_FREE_TIER_CONFIRMED')=='true' and bool(env.get('VE_OWNER_GEMINI_API_KEY'))
     if action == 'status':
