@@ -48,7 +48,7 @@ export function solveOwnerEquationText(problem){
  const q=String(problem.question||'');
  const opts=[...q.matchAll(/(?:^|\n)\s*([A-D])[.)]\s*([^\n]+)/g)];
  if(opts.map(x=>x[1]).join('')!=='ABCD')return null;
- const stem=q.slice(0,opts[0].index);
+ const stem=q.slice(0,opts[0].index).replace(/^\s*\d+[.)]\s+/, '');
  if(!/\binduction motor\b/i.test(stem)||!/\b(?:motoring|motor operates|motor runs)\b/i.test(stem)||/diagram|figure|unreadable|unclear|except|not|generator|braking|shaft|output power|efficiency|mechanical losses|no.load|starting/i.test(stem))return null;
  const req=stem.match(/\b(?:find|calculate|determine|compute|what is)\b([^?]*)/i);
  if(!req)return null;
