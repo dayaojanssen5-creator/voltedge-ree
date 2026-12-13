@@ -1097,8 +1097,11 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
 
     if(ownerMethodBank&&!extracting){
       try{
-        const {retrieveOwnerMethods}=await import('./_knowledge/method-bank.js');
+        const {retrieveOwnerMethods,ownerMethodCandidateContext}=await import('./_knowledge/method-bank.js');
         const methods=retrieveOwnerMethods(batching?batch.map(q=>q.question):[textPrompt||'']);
+        const refs=await loadCurrentVaultReferences(true);
+        const candidates=ownerMethodCandidateContext(batching?batch:[{id:'single',question:textPrompt||''}],refs);
+        if(candidates)effectiveInstruction+='\nOWNER PER-QUESTION METHOD SELECTION (candidate hypotheses, not answers): For each matching ID, identify required quantity and givens, compare applicability, use the relevant equation or theory principle, and independently calculate. If the candidate is tentative or unmatched, reason from first principles. A reference-required or image-required state requires the applicable source or original image, not a guessed value. Keep output schema unchanged.\n'+candidates;
         if(methods)effectiveInstruction+='\nOWNER METHOD BANK (candidate reference methods, not certified answer keys): identify topic, requested quantity, givens and constraints; compare applicable methods BEFORE computing; reject incompatible formulas; cross-check via an alternative method where possible; do not invent values or claim independent verification from AI review alone. Keep output schema unchanged.\n'+methods;
       }catch(e){console.warn('Owner method bank unavailable',e?.message);}
     }
