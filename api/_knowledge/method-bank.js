@@ -1,3 +1,4 @@
+import {selectAcApproach} from './ac-approaches.mjs';
 // Owner experimental method retrieval: curated candidate methods, never answer keys.
 const METHODS=[
 {topic:'Power factor correction',match:/power factor|\bpf\b|capacitor bank|kvar|mvar/i,methods:'Use Qc=P(tan acos PF1−tan acos PF2) for lagging correction at fixed real power; alternative tan θ=√(1−PF²)/PF. For leading use signed Q. Voltage is not needed for var rating; for capacitance allocate Q per branch and use actual branch voltage.'},
@@ -32,13 +33,32 @@ export function scanTrapHints(stem){
  return TRAPS.filter(([pattern])=>pattern.test(stem)).map(([,hint])=>hint);
 }
 
+function scanMethodStem(text){
+ const raw=String(text||'');
+ const lineStart=raw.search(/(?:^|\n)[ \t]*A[.)][ \t]+/);
+ if(lineStart>=0)return raw.slice(0,lineStart);
+ const marks=[...raw.matchAll(/(?:^|[ \t])([A-D])[.)][ \t]+/g)];
+ const suffix=marks.slice(-4);
+ return suffix.map(m=>m[1]).join('')==='ABCD'?raw.slice(0,suffix[0].index):raw;
+}
+
 export function retrieveOwnerMethods(questions){
  const output=['For every input: read the entire stem and all choices before declaring missing information. Identify the requested quantity; distinguish essential data from redundant or implicitly derivable data. Try alternative valid equations, cancellation, standard explicitly applicable relationships and logical elimination. Do not invent values or reconstruct unreadable text from guesses. If a unique result follows, answer and explain the derivation; if an assumption is necessary, label it and report conditional results; flag only unresolved essential ambiguity. Choices may check a derivation but must not manufacture missing givens.\n'];let remaining=4200-output[0].length;
- for(const [i,q] of questions.slice(0,20).entries()){
-  const stem=String(q||'').split(/(?:^|\s)A[.)]\s+/)[0].slice(0,12000);
+ const items=questions.slice(0,20).map(q=>{
+  // Keep units like 10 A. in the stem and exclude choices from routing.
+  const stem=scanMethodStem(q).slice(0,12000);
+  return {stem,ac:selectAcApproach(stem)};
+ });
+ // Give each item its most specific route before filling the remaining budget with broad hints.
+ for(const [i,{ac}] of items.entries()){
+  if(!ac)continue;
+  const line='Input '+(i+1)+' | AC approach ['+ac.id+']: '+ac.hint+' Check these conditions against the source before applying.\n';
+  if(line.length<=remaining){output.push(line);remaining-=line.length;}
+ }
+ for(const [i,{stem,ac}] of items.entries()){
   const traps=scanTrapHints(stem);
   if(traps.length){const line='Input '+(i+1)+' | Trap checks: '+traps.slice(0,3).join(' ')+'\n';if(line.length<=remaining){output.push(line);remaining-=line.length;}}
-  const matches=METHODS.filter(m=>m.match.test(stem)).slice(0,3);
+  const matches=METHODS.filter(m=>m.match.test(stem)&&(!ac||!['Power factor correction','AC phasor networks','Balanced three-phase networks'].includes(m.topic))).slice(0,3);
   for(const m of matches){const line='Input '+(i+1)+' | '+m.topic+': '+m.methods+'\n';if(line.length>remaining)continue;output.push(line);remaining-=line.length;}
  }
  return output.join('');

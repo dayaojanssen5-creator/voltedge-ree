@@ -169,6 +169,49 @@ def calculate_plan(question, plan):
     else: result.update(kind='real',value=z.real)
     return result
 
+# Rebuild one supported plan directly from source text, not the AI answer.
+# Leave all other problem types to the existing path.
+def symmetric_eigen_fallback(question):
+    if type(question) is not str or len(question) > 12000:
+        return None
+    stem = re.split(r'(?m)^[ \t]*A[.)][ \t]*', question, maxsplit=1)[0]
+    stem = re.sub(r'^\s*\d+[.)]\s*', '', stem).replace('−', '-').replace('–', '-')
+    stem = ' '.join(stem.split())
+    n = r'([+-]?\d{1,8}(?:\.\d{1,8})?)'
+    row = rf'\[\s*{n}\s*,\s*{n}\s*\]'
+    m = re.fullmatch(
+        rf'(?:A|The) (?:real )?symmetric (?:(?:2\s*[x×]\s*2) )?matrix '
+        rf'(?:has |is given by )(?:its )?(?:first row|row 1)(?: is| =)? {row}'
+        rf'(?:,? and|;) (?:its )?(?:second row|row 2)(?: is| =)? {row}\. '
+        rf'(?:Find|Determine|Calculate|Compute) (?:its |the )?(smaller|smallest|larger|largest) eigenvalue[.?]?',
+        stem, re.I)
+    if not m or float(m[2]) != float(m[3]):
+        return None
+    def g(v): return {'given': v}
+    def c(v): return {'constant': v}
+    def op(name,*args): return {'op':name,'args':list(args)}
+    a,b,d = g(m[1]),g(m[2]),g(m[4])
+    disc = op('add', op('pow',op('sub',a,d),c('two')),op('mul',c('four'),op('pow',b,c('two'))))
+    signed = 'sub' if m[5].lower().startswith('small') else 'add'
+    return {'unit':'','tree':op('div',op(signed,op('add',a,d),op('sqrt',disc)),c('two'))}
+
+def evaluate_owner_plan(question,plan):
+    try:
+        return calculate_plan(question,plan)
+    except (ValueError, TypeError, OverflowError, ZeroDivisionError) as exc:
+        reason = plan_rejection_reason(exc)
+        # A source/choice issue is never repaired by replacing the calculation plan.
+        if reason.startswith('choice-'):
+            raise
+        alternative = symmetric_eigen_fallback(question)
+        if alternative is None:
+            raise
+        try:
+            result = calculate_plan(question,alternative)
+        except (ValueError, TypeError, OverflowError, ZeroDivisionError):
+            raise exc from None
+        return dict(result, fallback_method='symmetric-eigenvalue', initial_plan_reason=reason)
+
 # Report a fixed, non-sensitive rejection reason; never echo provider input or exceptions.
 def plan_rejection_reason(exc):
     if isinstance(exc, ZeroDivisionError): return 'division-by-zero'
@@ -224,7 +267,7 @@ def execute(bearer, action, env=None, send=request, payload=None):
                 return result(400,'Invalid calculation record')
             seen.add(item['id'])
             try:
-                records.append(dict(id=item['id'], **calculate_plan(item['question'],item['plan'])))
+                records.append(dict(id=item['id'], **evaluate_owner_plan(item['question'],item['plan'])))
             except (ValueError, TypeError, OverflowError, ZeroDivisionError) as exc:
                 records.append(dict(id=item['id'],arithmetic_checked=False,semantic_verified=False,error='Plan rejected or unsupported',reason=plan_rejection_reason(exc)))
         return result(200,'Calculation plans evaluated',results=records)
