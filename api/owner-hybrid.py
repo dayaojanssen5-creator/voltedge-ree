@@ -64,7 +64,7 @@ def calculate_plan(question, plan):
     stem = re.sub(r'^\s*\d+[.)]\s*', '', question[:marks[0].start()]).replace('−','-').replace('–','-')
     def canon_num(s):
         return float(s.replace(',','').replace('−','-'))
-    numeric = r'(?<![\w.])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![\d.])'
+    numeric = r'(?<![\w.,])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\d|\.\d|,\d)'
     givens = {canon_num(m.group()) for m in re.finditer(numeric, stem)}
     constants = {'pi':math.pi,'e':math.e,'one':1,'two':2,'three':3,'hundred':100,'thousand':1000,'kelvin_offset':273.15}
     count = 0
