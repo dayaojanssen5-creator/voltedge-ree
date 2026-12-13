@@ -42,3 +42,38 @@ export function planOwnerEquations({model,assumption,given,target}={}){
  for(const step of [...steps].reverse())if(needed.has(step.output)){path.unshift(step);step.inputs.forEach(k=>needed.add(k));}
  return {status:'solved',value:values[target],target,steps:path,values};
 }
+
+// Conservative text adapter: explicit named quantities only, no inferred assumptions.
+export function solveOwnerEquationText(problem){
+ const q=String(problem.question||'');
+ const opts=[...q.matchAll(/(?:^|\n)\s*([A-D])[.)]\s*([^\n]+)/g)];
+ if(opts.map(x=>x[1]).join('')!=='ABCD')return null;
+ const stem=q.slice(0,opts[0].index);
+ if(!/\binduction motor\b/i.test(stem)||!/\b(?:motoring|motor operates|motor runs)\b/i.test(stem)||/diagram|figure|unreadable|unclear|except|not|generator|braking|shaft|output power|efficiency|mechanical losses|no.load|starting/i.test(stem))return null;
+ const req=stem.match(/\b(?:find|calculate|determine|compute|what is)\b([^?]*)/i);
+ if(!req)return null;
+ const targetText=req[1],targets=[['pm',/developed mechanical power/i],['nr',/rotor speed/i],['pg',/air.gap power/i],['pc',/rotor copper loss/i],['s',/\bslip\b/i],['ns',/synchronous speed/i]].filter(x=>x[1].test(targetText));
+ if(targets.length!==1)return null;
+ const target=targets[0][0],given={};
+ const prefix=stem.slice(0,req.index);
+ const fields=[['ns','synchronous speed','rpm'],['nr','rotor speed','rpm'],['pc','rotor copper loss','W|kW'],['pm','developed mechanical power','W|kW'],['pg','air.gap power','W|kW'],['f','(?:supply )?frequency','Hz'],['p','(?:number of )?poles',''],['s','slip','%']];
+ for(const [k,label,unit] of fields){
+ const re=new RegExp('\\b'+label+'\\s*(?:is|of|=|:)?\\s*(\\d+(?:\\.\\d+)?)\\s*('+unit+')'+(unit&&unit!=='%'?'\\b':''),'gi');
+ const hits=[...prefix.matchAll(re)];if(hits.length>1)return null;
+ if(hits.length){const m=hits[0];given[k]=+m[1]*(m[2].toLowerCase()==='kw'?1000:m[2]==='%'?.01:1);}
+ }
+ if(Object.hasOwn(given,target))return null;
+ // Reject extra numeric data that the adapter did not interpret.
+ const numberCount=(prefix.match(/\d+(?:\.\d+)?/g)||[]).length;
+ if(numberCount!==Object.keys(given).length)return null;
+ const result=planOwnerEquations({model:'induction',assumption:'steady-motoring',given,target});
+ if(result.status!=='solved'||!result.steps.length)return null;
+ const unit=target==='s'?'%':target==='nr'||target==='ns'?'rpm':/\bkW\b/i.test(targetText)?'kW':/\bW\b/i.test(targetText)?'W':null;
+ if(!unit)return null;
+ const value=result.value*(unit==='%'?100:unit==='kW'?.001:1);
+ const parsed=opts.map(m=>{const a=m[2].trim().match(/^(\d+(?:\.\d+)?)\s*(kW|W|rpm|%)$/i);return a&&a[2].toLowerCase()===unit.toLowerCase()?{letter:m[1],text:m[2].trim(),n:+a[1],tol:.5*10**(-(a[1].split('.')[1]||'').length)}:null;});
+ if(parsed.some(x=>!x))return null;
+ const hits=parsed.filter(x=>Math.abs(x.n-value)<=x.tol+1e-9);if(hits.length!==1)return null;
+ const trace=result.steps.map(x=>x.equation+': '+x.output+' = '+x.value.toPrecision(8)).join('\n');
+ return {...problem,subject:'EE',itemType:'FORMULA',scanStatus:'OK',answer:hits[0].letter+'. '+hits[0].text,calculationChecked:true,reviewRequired:false,reasoningTopic:'Induction motor equation network',formula:result.steps.map(x=>x.equation).join(' → '),steps:'Given: '+JSON.stringify(given)+'\n'+trace+'\nResult: '+value.toPrecision(8)+' '+unit,calculator:'Use the displayed equation chain.',shortcut:'N/A',keypoints:'Steady motoring; rotor power balance checked.',distractors:[]};
+}
