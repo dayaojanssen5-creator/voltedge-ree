@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {createVaultIndex} from '../api/_knowledge/owner-local-rag.mjs';
+const fixtures=[{"title":"Transformer fault current","topic":"Power systems","formula":"I=S/(sqrt(3)VZ)","note":"Three phase fault current, impedance.","verification":"equation-crosschecked"},{"title":"Complement probability","topic":"Probability","formula":"1-C(N-D,k)/C(N,k)","note":"Defective components sampled without replacement"},{"title":"Pump shaft input","topic":"Fluids","formula":"rho*g*Q*H/eta","note":"Hydraulic power and efficiency"},{"title":"PEC code rule","topic":"Electrical wiring design","note":"transformer fault current probability"},{"title":"Carnot efficiency","topic":"Thermodynamics","formula":"1-Tc/Th","note":"Reversible heat engine reservoir absolute temperature"}];
+const r=createVaultIndex(fixtures);
+assert.ok(r(['three phase transformer fault current'],true).includes('Transformer fault current'));
+assert.ok(r(['defective components drawn without replacement'],true).includes('Complement probability'));
+assert.ok(r(['pump shaft input hydraulic power'],true).includes('Pump shaft input'));
+assert.ok(!r(['transformer fault current probability'],true).includes('PEC code rule'));
+assert.equal(r(['find'],true),'');
+assert.ok(r(['transformer fault current','reversible heat engine'],true).includes('Carnot efficiency'));
+assert.ok(r(['defective components without replacement'],true).includes('provisional study reference'));
+assert.ok(r(['transformer fault current'],true).includes('equation cross-checked'));
+assert.equal(r(['transformer fault current'],true),r(['transformer fault current'],true));
+console.log('9/9 local RAG checks passed');
