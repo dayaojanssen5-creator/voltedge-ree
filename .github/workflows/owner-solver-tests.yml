@@ -4,7 +4,9 @@ on:
   push:
     paths:
       - 'api/_knowledge/**'
-      - 'tools/owner_symbolic.py'
+      - 'tools/owner*.py'
+      - 'data/owner-equation-registry.json'
+      - 'tests/owner_registry_test.py'
       - 'tests/owner-symbolic-parity*'
       - '.github/workflows/owner-solver-tests.yml'
 permissions:
@@ -24,3 +26,5 @@ jobs:
       - run: python -m pip install sympy==1.14.0
       - run: python tools/owner_symbolic.py
       - run: node --test tests/owner-symbolic-parity.test.mjs
+
+      - run: python -m unittest discover -s tests -p owner_registry_test.py -v
