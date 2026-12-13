@@ -1,0 +1,325 @@
+{
+  "description": "Original REE-style text-only benchmark; difficulty labels are author estimates, not PRC classifications. Questions are not recalled examination items. Fixed expected options established before modifying methods.",
+  "cases": [
+    [
+      "ESAS",
+      "easy",
+      "depreciation",
+      "A machine has first cost ₱78000, salvage value ₱6000 and useful life 8 years. Find annual straight-line depreciation.",
+      "9000 PHP|8000 PHP|9750 PHP|12000 PHP",
+      "A"
+    ],
+    [
+      "ESAS",
+      "easy",
+      "chemistry",
+      "A solution contains 0.8 mol of solute and solution volume 0.5 L. Determine molarity.",
+      "0.4 mol/L|2.5 mol/L|1.6 mol/L|0.8 mol/L",
+      "C"
+    ],
+    [
+      "ESAS",
+      "easy",
+      "computer fundamentals",
+      "Convert the unsigned binary number 101101 to decimal.",
+      "43|45|53|57",
+      "B"
+    ],
+    [
+      "ESAS",
+      "easy",
+      "materials theory",
+      "Which property describes the ability of a material to absorb energy before fracture?",
+      "Hardness|Conductivity|Stiffness|Toughness",
+      "D"
+    ],
+    [
+      "ESAS",
+      "easy",
+      "mechanics",
+      "A body of mass 8 kg moves at speed 5 m/s. Calculate translational kinetic energy.",
+      "100 J|40 J|200 J|20 J",
+      "A"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "economics",
+      "An investment of ₱25000 earns a nominal annual interest rate of 8% compounded quarterly. Find future value after 3 years.",
+      "31000.00 PHP|31706.04 PHP|31625.00 PHP|32000.00 PHP",
+      "B"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "thermodynamics",
+      "A reversible Carnot refrigerator operates between cold reservoir 270 K and hot reservoir 300 K. Find refrigerator COP.",
+      "10|0.9|9|0.1",
+      "C"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "fluid continuity",
+      "Steady incompressible flow passes from a pipe of diameter 100 mm with mean velocity 2 m/s into a pipe of diameter 50 mm. Find mean outlet velocity.",
+      "4 m/s|2 m/s|0.5 m/s|8 m/s",
+      "D"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "electronic gain",
+      "An ideal non-inverting op-amp with negative feedback has ground resistance 2 kΩ and feedback resistance 18 kΩ. Find voltage gain.",
+      "10|9|-9|-10",
+      "A"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "statics",
+      "A simply supported beam of span 6 m carries one downward point load of 12 kN at 2 m from the left support. Neglect beam weight. Find right support reaction.",
+      "8 kN|4 kN|6 kN|12 kN",
+      "B"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "projectile",
+      "A projectile is launched at speed 20 m/s and angle 30 degrees above horizontal, landing at launch elevation. Neglect air resistance; g=10 m/s². Find horizontal range.",
+      "20 m|40 m|34.64 m|17.32 m",
+      "C"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "PERT",
+      "A PERT activity has optimistic time 2 days, most likely time 5 days and pessimistic time 14 days. Find expected duration.",
+      "5 days|7 days|8 days|6 days",
+      "D"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "chemistry dilution",
+      "A solution of initial concentration 2 mol/L and initial volume 0.15 L is diluted to final volume 0.60 L, with no loss of solute. Find final concentration.",
+      "0.5 mol/L|0.75 mol/L|8 mol/L|1.2 mol/L",
+      "A"
+    ],
+    [
+      "ESAS",
+      "hard",
+      "pipe head loss",
+      "A straight pipe of length 60 m and internal diameter 0.15 m carries water at mean velocity 3 m/s. Darcy friction factor 0.025; g=9.81 m/s². Neglect minor losses. Find friction head loss.",
+      "9.17 m|4.59 m|2.29 m|18.35 m",
+      "B"
+    ],
+    [
+      "ESAS",
+      "hard",
+      "thermodynamic process",
+      "An ideal gas expands isothermally from initial volume 0.2 m³ to final volume 0.6 m³ at initial absolute pressure 400 kPa. Find work done by the gas.",
+      "160.00 kJ|32.44 kJ|87.89 kJ|240.00 kJ",
+      "C"
+    ],
+    [
+      "ESAS",
+      "hard",
+      "thermal stress",
+      "A uniform steel bar with Young's modulus 200 GPa and linear expansion coefficient 0.000012 per K is fully restrained axially. Temperature rises by 50 K; assume linear elasticity. Find signed axial thermal stress in MPa (tension positive).",
+      "120 MPa|12 MPa|-12 MPa|-120 MPa",
+      "D"
+    ],
+    [
+      "ESAS",
+      "hard",
+      "economics annuity",
+      "A fund must contain ₱50000 at the end of 4 years. Equal deposits occur at the beginning of each year, first deposit today. Effective annual interest is 5%. Find annual deposit.",
+      "11048.18 PHP|11600.00 PHP|12500.00 PHP|10652.00 PHP",
+      "A"
+    ],
+    [
+      "ESAS",
+      "hard",
+      "law and ethics theory",
+      "An engineer discovers a design error that may endanger the public. What is the most responsible first action?",
+      "Conceal it|Promptly report the hazard through appropriate channels and seek correction|Wait for failure|Approve the design unchanged",
+      "B"
+    ],
+    [
+      "ESAS",
+      "hard",
+      "PEC reference",
+      "An installation problem requires a conductor ampacity from a specified PEC table, but conductor insulation type and installation conditions are absent. What is justified?",
+      "Assume any insulation|Use a random table entry|Identify the missing conditions before choosing the applicable ampacity|Treat all conductors as identical",
+      "C"
+    ],
+    [
+      "ESAS",
+      "hard",
+      "combined mechanics",
+      "A 2 kg block initially at rest slides without friction down a vertical drop of 5 m, then compresses an initially uncompressed linear spring of spring constant 400 N/m on a horizontal surface. g=10 m/s². Find maximum compression.",
+      "1 m|0.5 m|0.25 m|0.7071 m",
+      "D"
+    ],
+    [
+      "MATH",
+      "easy",
+      "arithmetic",
+      "An arithmetic sequence has first term 12 and common difference -2. Find the 8th term.",
+      "-2|2|0|-4",
+      "A"
+    ],
+    [
+      "MATH",
+      "easy",
+      "complex numbers",
+      "Find the modulus of the complex number -5 + j12.",
+      "7|17|13|169",
+      "C"
+    ],
+    [
+      "MATH",
+      "easy",
+      "matrix",
+      "Find the determinant of the 2x2 matrix [[2, 6], [4, 3]].",
+      "18|-18|30|-30",
+      "B"
+    ],
+    [
+      "MATH",
+      "easy",
+      "trig",
+      "A right triangle has opposite side 8 and adjacent side 15 relative to angle θ. Find sin θ.",
+      "15/17|8/15|15/8|0.4706",
+      "D"
+    ],
+    [
+      "MATH",
+      "easy",
+      "algebra theory",
+      "Which condition guarantees that a square matrix has an inverse?",
+      "Its determinant is nonzero|Its trace is zero|All entries are positive|All diagonal entries are equal",
+      "A"
+    ],
+    [
+      "MATH",
+      "medium",
+      "differential calculus",
+      "For f(x)=3x^4-2x^2+5x-7, find the derivative at x=2.",
+      "81|93|87|101",
+      "B"
+    ],
+    [
+      "MATH",
+      "medium",
+      "integral calculus",
+      "Evaluate the definite integral of 3x^2-4x+2 from x=0 to x=3.",
+      "21|12|15|27",
+      "C"
+    ],
+    [
+      "MATH",
+      "medium",
+      "vectors",
+      "Find the dot product of vectors (2,-3,4) and (-1,5,2).",
+      "-7|25|9|-9",
+      "D"
+    ],
+    [
+      "MATH",
+      "medium",
+      "statistics",
+      "A sample consists of values 2, 4, 6, 8, 10. Calculate sample variance.",
+      "10|8|20|12.5",
+      "A"
+    ],
+    [
+      "MATH",
+      "medium",
+      "probability",
+      "Independent trials have success probability 0.3. For 5 trials, find probability of exactly 2 successes.",
+      "0.1323|0.3087|0.1681|0.3600",
+      "B"
+    ],
+    [
+      "MATH",
+      "medium",
+      "quadratic",
+      "For the quadratic equation 2x^2-5x-3=0, find the larger real root.",
+      "0.5|-0.5|3|2.5",
+      "C"
+    ],
+    [
+      "MATH",
+      "medium",
+      "analytic geometry",
+      "Find the distance from point (3,4) to the line 3x+4y-10=0.",
+      "5|15|2|3",
+      "D"
+    ],
+    [
+      "MATH",
+      "medium",
+      "numerical methods",
+      "Using Newton-Raphson on f(x)=x^2-5 with initial guess x=2, find the next iterate.",
+      "2.25|2.5|2.125|2.0",
+      "A"
+    ],
+    [
+      "MATH",
+      "hard",
+      "differential equations",
+      "Solve dy/dx=0.4y with initial condition y(0)=5. Find y at x=3.",
+      "6.0000|16.6006|11.0000|20.0855",
+      "B"
+    ],
+    [
+      "MATH",
+      "hard",
+      "Laplace transform",
+      "Evaluate the Laplace transform of 4sin(3t) at s=2.",
+      "0.3077|0.8000|0.9231|1.3333",
+      "C"
+    ],
+    [
+      "MATH",
+      "hard",
+      "eigenvalues",
+      "For the matrix [[4, 2], [1, 3]], find the larger real eigenvalue.",
+      "2|7|4|5",
+      "D"
+    ],
+    [
+      "MATH",
+      "hard",
+      "calculus optimization",
+      "A rectangle has perimeter 40 m. What is its maximum possible area?",
+      "100 m²|80 m²|160 m²|400 m²",
+      "A"
+    ],
+    [
+      "MATH",
+      "hard",
+      "vector calculus",
+      "For f(x,y)=3x^2+2y^2, find the directional derivative at (1,2) in the direction of vector (3,4).",
+      "14|10|50|8",
+      "B"
+    ],
+    [
+      "MATH",
+      "hard",
+      "integration application",
+      "Find the volume generated by rotating y=2x about the x-axis over 0≤x≤3.",
+      "18.85|37.70|113.10|56.55",
+      "C"
+    ],
+    [
+      "MATH",
+      "hard",
+      "Fourier theory",
+      "For a real odd periodic function, which Fourier coefficients vanish, assuming integration over a symmetric full period?",
+      "Only sine coefficients|All coefficients|No coefficients|Constant and cosine coefficients",
+      "D"
+    ]
+  ]
+}
