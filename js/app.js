@@ -2996,7 +2996,7 @@ function veAnswersAgree(question,a,b) {
       const hashes = new Set();
       let preferFallback = false, savedTotal = 0, pausedReason = '', rateLimited = false;
       const providerBlockedUntil = new Map();
-      const providerNames = strictIntegrity?['openrouter']:['groq','gemini','openrouter'];
+      const providerNames = strictIntegrity?['groq','gemini']:['groq','gemini','openrouter'];
       const uploadId = `w_${Date.now()}_${Math.random().toString(36).slice(2,8)}`;
       const ensureOwner = () => { if ((currentAuthUser?.id || null) !== ownerId) throw new Error('Account changed. Start a new scan.'); };
       const recordProvider = data => {
@@ -3348,7 +3348,7 @@ function veAnswersAgree(question,a,b) {
             for (let i=0; i<page.questions.length; i++) {
               const q=page.questions[i];
               if (q.scanStatus !== 'OK' || solved.has(q.id)) continue;
-              const preferred = strictIntegrity?'openrouter':i<10 ? 'groq' : i<15 ? 'gemini' : 'openrouter';
+              const preferred = strictIntegrity?(i%2===0?'groq':'gemini'):i<10 ? 'groq' : i<15 ? 'gemini' : 'openrouter';
               const available=[preferred,...providerNames.filter(p=>p!==preferred)].filter(p=>
                 (providerBlockedUntil.get(p)||0)<=Date.now() && !(tried.get(q.id)||new Set()).has(p));
               if (!available.length) continue;
