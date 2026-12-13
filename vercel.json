@@ -2,7 +2,7 @@
   "functions": {
     "api/solve.js": {
       "maxDuration": 60,
-      "includeFiles": "{index.html,data/vault.js}"
+      "includeFiles": "{index.html,data/vault.js,data/formula-guides/*.js}"
     }
   },
   "crons": [
