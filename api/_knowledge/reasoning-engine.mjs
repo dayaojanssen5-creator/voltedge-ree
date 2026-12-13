@@ -112,14 +112,64 @@ const extraRules=[
  return result(2*a*b/(a+b),'km/h','v_avg=2v₁v₂/(v₁+v₂)','v1='+a+' km/h; v2='+b+' km/h; equal distances','Total distance 2d divided by elapsed time d/v1+d/v2.','Arithmetic mean is valid for equal times, not equal distances.','MATH');}}
 ];
 
+
+// Owner ESAS and mathematics: select by named givens, target and applicability.
+const named=(s,label,unit='')=>quantity(s,new RegExp(label+'\\s*(?:is|of|=|:)?\\s*([+-]?\\d+(?:\\.\\d+)?)\\s*'+unit,'gi'));
+const money=(s,label)=>quantity(s,new RegExp(label+'\\s*(?:is|of|=|:)?\\s*(?:₱|PHP\\s*|P(?=\\d))\\s*(\\d+(?:\\.\\d+)?)','gi'));
+const finite=(...v)=>v.every(Number.isFinite);
+const sr=(subject,value,unit,formula,given,steps,check)=>({...result(value,unit,formula,given,steps,check,subject),signed:true});
+const es=(...v)=>sr('ESAS',...v), ma=(...v)=>sr('MATH',...v);
+const points2=s=>{const p=[...s.matchAll(/\(\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\)/g)];return p.length===2?p.map(x=>[+x[1],+x[2]]):null;};
+const subjectRules=[
+{topic:'Straight-line annual depreciation',match:s=>requested(s,/\b(?:annual straight.line depreciation|straight.line annual depreciation)\b/i)&&!/declining.balance|sum.of.years|partial year/i.test(s),solve:s=>{
+ const p=money(s,'first cost'),v=money(s,'salvage value'),n=named(s,'useful life','years?\\b');if(!positive(p,n)||!finite(v)||v<0||v>p)return;return es((p-v)/n,'PHP','D=(FC−SV)/n','FC='+p+'; SV='+v+'; n='+n,'Subtract salvage value and divide by useful life.','Annual expense, not book value or declining balance.');}},
+{topic:'Break-even quantity',match:s=>requested(s,/\bbreak.even (?:quantity|units|output)\b/i)&&!/multiple products|target profit|sales revenue/i.test(s),solve:s=>{
+ const f=money(s,'fixed cost'),p=money(s,'selling price'),v=money(s,'variable cost');if(!positive(f,p)||!finite(v)||v<0||p<=v||!/selling price[^,;.]*?per unit/i.test(s)||!/variable cost[^,;.]*?per unit/i.test(s))return;return es(f/(p-v),'','Q=FC/(p−v)','FC='+f+'; p='+p+'; v='+v,'Divide fixed cost by positive unit contribution.','Mathematical break-even; indivisible units may require rounding up.');}},
+{topic:'Carnot engine efficiency',match:s=>/\bCarnot (?:heat )?engine\b/i.test(s)&&requested(s,/\b(?:thermal efficiency|efficiency)\s+in percent\b/i)&&!/refrigerator|heat pump|Celsius|°C|°F/i.test(s),solve:s=>{
+ const h=named(s,'hot reservoir','K\\b'),l=named(s,'cold reservoir','K\\b');if(!positive(h,l)||h<=l)return;return es(100*(1-l/h),'%','η=(1−T_L/T_H)×100','T_H='+h+' K; T_L='+l+' K','Divide absolute cold temperature by hot temperature and subtract from unity.','Use Kelvin; COP is not engine efficiency.');}},
+{topic:'Translational kinetic energy',match:s=>requested(s,/\b(?:translational )?kinetic energy\b/i)&&!/rotation|rotating|angular|relativistic|change in|initial and final|potential energy/i.test(s),solve:s=>{
+ const m=named(s,'mass','kg\\b'),v=named(s,'speed','m/s\\b');if(!positive(m)||!finite(v)||v<0)return;return es(.5*m*v*v,'J','KE=½mv²','m='+m+' kg; v='+v+' m/s','Square speed and multiply by half the mass.','Translational energy only; mass is not weight.');}},
+{topic:'Linear spring potential energy',match:s=>/\blinear spring\b/i.test(s)&&requested(s,/\b(?:stored elastic energy|elastic potential energy|spring potential energy)\b/i)&&!/nonlinear|variable stiffness|initial extension|preload/i.test(s),solve:s=>{
+ const k=named(s,'spring constant','N/m\\b'),x=named(s,'(?:compression|extension|displacement)','m\\b');if(!positive(k)||!finite(x))return;return es(.5*k*x*x,'J','U=½kx²','k='+k+' N/m; x='+x+' m','Square displacement from natural length and multiply by k/2.','kx is force, not energy; requires linear spring.');}},
+{topic:'Freely floating submerged fraction',match:s=>/\bfreely floating\b/i.test(s)&&requested(s,/\b(?:submerged percentage|percentage submerged|percent submerged)\b/i)&&!/tethered|fully submerged|additional load|accelerat/i.test(s),solve:s=>{
+ const a=named(s,'body density','kg/m(?:³|\\^3|3)'),b=named(s,'fluid density','kg/m(?:³|\\^3|3)');if(!positive(a,b)||a>b)return;return es(100*a/b,'%','V_sub/V=ρ_body/ρ_fluid','ρ_body='+a+'; ρ_fluid='+b,'Equate buoyancy and weight; convert density ratio to percent.','Free floating static equilibrium only.');}},
+{topic:'Ideal inverting op-amp gain',match:s=>/\bideal inverting op.amp\b/i.test(s)&&/negative feedback/i.test(s)&&requested(s,/\bvoltage gain\b/i)&&!/non.inverting|saturation|open.loop|finite gain|positive feedback/i.test(s),solve:s=>{
+ const a=named(s,'input resistance','k(?:Ω|ohms?\\b)'),b=named(s,'feedback resistance','k(?:Ω|ohms?\\b)');if(!positive(a,b))return;return es(-b/a,'','A_v=−R_f/R_in','R_in='+a+' kΩ; R_f='+b+' kΩ','Divide feedback resistance by input resistance and retain minus sign.','Inverting gain, not 1+Rf/Rin.');}},
+{topic:'Ideal ADC quantization step',match:s=>/\bideal\b/i.test(s)&&/\bADC\b/i.test(s)&&requested(s,/\bquantization step in mV\b/i)&&!/endpoint|2\^n\s*[-−]\s*1|differential nonlinearity/i.test(s),solve:s=>{
+ const n=quantity(s,/(\d+)[- ]bit\b/gi),v=named(s,'input voltage span','V\\b');if(!positive(n,v)||n>32)return;return es(1000*v/2**n,'mV','q=V_span/2^n','n='+n+'; V_span='+v+' V','Divide voltage span by number of codes and convert to mV.','Uniform ADC step; endpoint convention may differ.');}},
+{topic:'Molarity of a solution',match:s=>requested(s,/\bmolarity\b/i)&&!/molality|dilution|mixed solutions|reaction consumes/i.test(s),solve:s=>{
+ const n=quantity(s,/(\d+(?:\.\d+)?)\s*mol\s+of solute\b/gi),v=named(s,'solution volume','L\\b');if(!finite(n)||n<0||!positive(v))return;return es(n/v,'mol/L','M=n_solute/V_solution','n='+n+' mol; V='+v+' L','Divide moles of solute by final solution volume in liters.','Not solvent mass or volume.');}},
+{topic:'Uniform axial normal stress',match:s=>/uniform axial tension/i.test(s)&&requested(s,/\btensile stress in MPa\b/i)&&!/bending|torsion|shear|stress concentration|buckling/i.test(s),solve:s=>{
+ const f=named(s,'axial force','kN\\b'),a=named(s,'cross.sectional area','mm(?:²|\\^2|2)');if(!positive(f,a))return;return es(1000*f/a,'MPa','σ=F/A','F='+f+' kN; A='+a+' mm²','Convert kN to N and divide by area in mm².','N/mm² equals MPa; uniform axial stress only.');}},
+{topic:'Arithmetic progression nth term',match:s=>/\barithmetic (?:progression|sequence)\b/i.test(s)&&requested(s,/\b\d+(?:st|nd|rd|th)\s+term\b/i)&&!/sum|average|geometric/i.test(s),solve:s=>{
+ const a=named(s,'first term'),d=named(s,'common difference'),n=quantity(s,/(\d+)(?:st|nd|rd|th)\s+term\b/gi);if(!finite(a,d)||!positive(n))return;return ma(a+(n-1)*d,'','a_n=a_1+(n−1)d','a1='+a+'; d='+d+'; n='+n,'Count n−1 equal increments from first term.','Nth term is not the sum.');}},
+{topic:'Finite geometric series sum',match:s=>/\bgeometric (?:series|progression)\b/i.test(s)&&requested(s,/\bfinite sum\b/i)&&!/infinite|arithmetic/i.test(s),solve:s=>{
+ const a=named(s,'first term'),r=named(s,'common ratio'),n=quantity(s,/(\d+)\s+terms\b/gi);if(!finite(a,r)||!positive(n)||n>1000)return;return ma(r===1?a*n:a*(1-r**n)/(1-r),'','S_n=a(1−r^n)/(1−r); r=1: na','a='+a+'; r='+r+'; n='+n,'Apply finite sum; ratio one requires na.','Infinite sum has different conditions; no division by zero.');}},
+{topic:'Combinations without replacement',match:s=>/distinct objects/i.test(s)&&/without replacement/i.test(s)&&/order does not matter/i.test(s)&&requested(s,/\bnumber of combinations\b/i)&&!/order matters|ordered arrangements/i.test(s),solve:s=>{
+ const n=quantity(s,/(\d+)\s+distinct objects\b/gi),k=quantity(s,/\bchoose\s+(\d+)\b/gi);if(!positive(n)||!finite(k)||k<0||k>n||n>1000)return;let v=1;for(let j=1;j<=Math.min(k,n-k);j++)v*=(n-j+1)/j;return ma(v,'','C(n,k)=n!/[k!(n−k)!]','n='+n+'; k='+k,'Count selections using the binomial coefficient.','Order is irrelevant; permutations count arrangements.');}},
+{topic:'Cartesian distance between points',match:s=>requested(s,/\bdistance between points\b/i)&&!/point.to.line|manhattan|geodesic|three.dimensional/i.test(s),solve:s=>{
+ const p=points2(s);if(!p)return;const [[a,b],[c,d]]=p;return ma(Math.hypot(c-a,d-b),'','d=√[(x₂−x₁)²+(y₂−y₁)²]',JSON.stringify(p),'Square coordinate differences, add, and take square root.','Distance is nonnegative; not slope.');}},
+{topic:'Slope of a line through two points',match:s=>requested(s,/\bslope of the line through points\b/i)&&!/tangent|normal|perpendicular|parallel to/i.test(s),solve:s=>{
+ const p=points2(s);if(!p)return;const [[a,b],[c,d]]=p;if(c===a)return;return ma((d-b)/(c-a),'','m=(y₂−y₁)/(x₂−x₁)',JSON.stringify(p),'Use the same point order in both differences.','Vertical slope undefined; horizontal slope zero.');}},
+{topic:'Quadratic roots sum',match:s=>/\bquadratic equation\b/i.test(s)&&requested(s,/\bsum of the roots\b/i)&&!/sum of squares|positive roots only|real roots only/i.test(s),solve:s=>{
+ const m=s.match(/([+-]?\d+(?:\.\d+)?)\s*x\s*(?:\^2|²)\s*([+-])\s*(\d+(?:\.\d+)?)\s*x\s*([+-])\s*(\d+(?:\.\d+)?)\s*=\s*0\b/i);if(!m)return;const a=+m[1],b=(m[2]==='-'?-1:1)*+m[3];if(a===0)return;return ma(-b/a,'','x₁+x₂=−b/a','a='+a+'; b='+b,'Apply Vieta’s relation.','Leading coefficient nonzero; retain sign of b.');}},
+{topic:'Two by two matrix determinant',match:s=>requested(s,/\bdeterminant of the 2[x×]2 matrix\b/i)&&!/inverse|eigenvalue|product of matrices/i.test(s),solve:s=>{
+ const m=s.match(/\[\s*\[\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\]\s*,\s*\[\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\]\s*\]/);if(!m)return;const [a,b,c,d]=m.slice(1).map(Number);return ma(a*d-b*c,'','det(A)=ad−bc','a='+a+'; b='+b+'; c='+c+'; d='+d,'Subtract off-diagonal product from main diagonal product.','Determinants can be negative or zero.');}},
+{topic:'Population z-score',match:s=>/\bpopulation mean\b/i.test(s)&&/\bpopulation standard deviation\b/i.test(s)&&requested(s,/\bz.score\b/i)&&!/sample mean|sample standard deviation|standard error/i.test(s),solve:s=>{
+ const m=named(s,'population mean'),sd=named(s,'population standard deviation'),x=named(s,'observation');if(!finite(m,x)||!positive(sd))return;return ma((x-m)/sd,'','z=(x−μ)/σ','x='+x+'; μ='+m+'; σ='+sd,'Subtract population mean and divide by population standard deviation.','Below-mean observation yields negative z.');}},
+{topic:'Conditional probability from intersection',match:s=>requested(s,/\bP\(A\|B\)/i)&&!/independent|complement/i.test(s),solve:s=>{
+ const a=quantity(s,/P\(A\s+and\s+B\)\s*=\s*(\d+(?:\.\d+)?)/gi),b=quantity(s,/P\(B\)\s*=\s*(\d+(?:\.\d+)?)/gi);if(!finite(a)||!positive(b)||a<0||a>b||b>1)return;return ma(a/b,'','P(A|B)=P(A∩B)/P(B)','P(A∩B)='+a+'; P(B)='+b,'Divide joint probability by conditioning event probability.','P(B)>0; do not reverse A and B.');}},
+{topic:'Poisson exact count probability',match:s=>/\bPoisson distribution\b/i.test(s)&&requested(s,/\bprobability of exactly\b/i)&&!/at least|at most|cumulative|per hour|per minute/i.test(s),solve:s=>{
+ const l=named(s,'mean count'),k=quantity(s,/\bexactly\s+(\d+)\s+events?\b/gi);if(!finite(l,k)||l<0||k<0||k>170||l>700)return;let logFact=0;for(let j=2;j<=k;j++)logFact+=Math.log(j);const p=l===0?(k===0?1:0):Math.exp(-l+k*Math.log(l)-logFact);return ma(p,'','P(X=k)=e^(−λ)λ^k/k!','λ='+l+'; k='+k,'Evaluate the exact probability mass function, including 0!=1.','Mean count must correspond to requested interval; not cumulative.');}}
+];
 export function solveOwnerReasoning(problem){
  const q=String(problem.question||''),choices=choicesOf(q);if(choices.length!==4)return null;
  const stem=q.slice(0,choices[0].start);
- if(/figure|diagram|shown below|shown above|unreadable|\[unclear\]|\b(?:NOT|EXCEPT|incorrect|false statement)\b/i.test(stem))return null;
- const matches=[...rules,...extraRules].filter(r=>r.match(stem)).map(rule=>({rule,r:rule.solve(stem)})).filter(x=>x.r);if(matches.length!==1)return null;
- const {rule,r}=matches[0];if(!r||!Number.isFinite(r.value)||r.value<=0)return null;
+ if(/figure|diagram|shown below|shown above|unreadable|\[unclear\]|\b(?:NOT|EXCEPT|incorrect|false statement)\b/i.test(stem.replace(/\border does not matter\b/gi,'order irrelevant')))return null;
+ const matches=[...rules,...extraRules,...subjectRules].filter(r=>r.match(stem)).map(rule=>({rule,r:rule.solve(stem)})).filter(x=>x.r);if(matches.length!==1)return null;
+ const {rule,r}=matches[0];if(!r||!Number.isFinite(r.value)||(!r.signed&&r.value<=0))return null;
  const unit=r.unit.toLowerCase();
- const parsed=choices.map(c=>{const normalized=c.text.replace(/,/g,'').replace(/^(?:₱|PHP\s*|P(?=\d))\s*/i,'');const m=normalized.match(/^(\d+(?:\.\d+)?)\s*([a-zA-Z%/]+)?\s*$/);if(!m||m[2]&&m[2].toLowerCase()!==unit)return null;const precision=(m[1].split('.')[1]||'').length;return {...c,number:+m[1],tolerance:0.5*10**(-precision)+1e-9};});
+ const parsed=choices.map(c=>{const normalized=c.text.replace(/,/g,'').replace(/^(?:₱|PHP\s*|P(?=\d))\s*/i,'');const m=normalized.replace(/−/g,'-').match(r.signed?/^([+-]?\d+(?:\.\d+)?)\s*([a-zA-Z%/]+)?\s*$/:/^(\d+(?:\.\d+)?)\s*([a-zA-Z%/]+)?\s*$/);if(!m||m[2]&&m[2].toLowerCase()!==unit)return null;const precision=(m[1].split('.')[1]||'').length;return {...c,number:+m[1],tolerance:0.5*10**(-precision)+1e-9};});
  if(parsed.some(x=>!x))return null;
  const hits=parsed.filter(c=>Math.abs(c.number-r.value)<=c.tolerance);if(hits.length>1)return null;
  const answer=hits.length?hits[0].letter+'. '+hits[0].text:'No matching option; calculated '+r.value.toPrecision(7)+' '+r.unit;
