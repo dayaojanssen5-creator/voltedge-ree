@@ -51,6 +51,7 @@ export function planOwnerEquations({model,assumption,given,target}={}){
 
 // Conservative text adapter: explicit named quantities only, no inferred assumptions.
 export function solveOwnerEquationText(problem){
+ const additional=solveAdditionalEquationText(problem);if(additional)return additional;
  const q=String(problem.question||'');
  const opts=[...q.matchAll(/(?:^|\n)\s*([A-D])[.)]\s*([^\n]+)/g)];
  if(opts.map(x=>x[1]).join('')!=='ABCD')return null;
@@ -82,4 +83,33 @@ export function solveOwnerEquationText(problem){
  const hits=parsed.filter(x=>Math.abs(x.n-value)<=x.tol+1e-9);if(hits.length!==1)return null;
  const trace=result.steps.map(x=>x.equation+': '+x.output+' = '+x.value.toPrecision(8)).join('\n');
  return {...problem,subject:'EE',itemType:'FORMULA',scanStatus:'OK',answer:hits[0].letter+'. '+hits[0].text,calculationChecked:true,reviewRequired:false,reasoningTopic:'Induction motor equation network',formula:result.steps.map(x=>x.equation).join(' → '),steps:'Given: '+JSON.stringify(given)+'\n'+trace+'\nResult: '+value.toPrecision(8)+' '+unit,calculator:'Use the displayed equation chain.',shortcut:'N/A',keypoints:'Steady motoring; rotor power balance checked.',distractors:[]};
+}
+
+function solveAdditionalEquationText(problem){
+ const q=String(problem.question||'');
+ const opts=[...q.matchAll(/(?:^|\n)\s*([A-D])[.)]\s*([^\n]+)/g)];
+ if(opts.map(x=>x[1]).join('')!=='ABCD')return null;
+ const stem=q.slice(0,opts[0].index).replace(/^\s*\d+[.)]\s+/,'');
+ if(/diagram|figure|except|unreadable|not|losses|variable current|multiple/i.test(stem))return null;
+ const req=stem.match(/\b(?:find|calculate|determine|compute|what is)\b([^?]*)/i);if(!req)return null;
+ const configs=[
+ ['battery','constant-current-nominal-voltage',/\bbattery\b/i,/\bconstant current\b/i,[['current','(?:constant )?current','A'],['hours','(?:charging )?duration','h|hours'],['voltage','nominal voltage','V'],['charge','charge','Ah'],['energy','(?:stored )?energy','Wh']]],
+ ['solar','steady-pv-operating-point',/\b(?:solar cell|PV panel)\b/i,/\bsteady\b/i,[['v','(?:output )?voltage','V'],['i','(?:output )?current','A'],['irradiance','irradiance','W/m²|W/m2'],['area','area','m²|m2'],['p','output power','W'],['eta','efficiency','%']]],
+ ['clock','constant-clock',/\b(?:processor|CPU)\b/i,/\bconstant clock\b/i,[['f','(?:clock )?frequency','MHz|kHz|Hz'],['cycles','(?:number of )?cycles',''],['time','(?:execution )?time','ms|us|µs|s'],['period','clock period','ms|us|µs|s']]]
+ ];
+ const matches=configs.filter(c=>c[2].test(stem)&&c[3].test(stem));if(matches.length!==1)return null;
+ const [model,assumption,,,fields]=matches[0],prefix=stem.slice(0,req.index),given={};
+ const targets=fields.filter(([k,label])=>new RegExp('\\b'+label+'\\b','i').test(req[1]));if(targets.length!==1)return null;
+ const [target,,units]=targets[0];
+ const factor=u=>({'mhz':1e6,'khz':1e3,'ms':.001,'us':.000001,'µs':.000001,'%':.01}[u.toLowerCase()]||1);
+ for(const [k,label,unit] of fields){
+ const hits=[...prefix.matchAll(new RegExp('\\b'+label+'\\s*(?:is|of|=|:)?\\s*(\\d+(?:\\.\\d+)?)\\s*('+unit+')(?=\\s|[.,;]|$)','gi'))];
+ if(hits.length>1)return null;if(hits.length)given[k]=+hits[0][1]*factor(hits[0][2]);
+ }
+ if(Object.hasOwn(given,target)||(prefix.match(/\d+(?:\.\d+)?/g)||[]).length!==Object.keys(given).length)return null;
+ const result=planOwnerEquations({model,assumption,given,target});if(result.status!=='solved'||!result.steps.length)return null;
+ const parsed=opts.map(m=>{const a=m[2].trim().match(new RegExp('^(\\d+(?:\\.\\d+)?)\\s*('+units+')$','i'));return a?{letter:m[1],text:m[2].trim(),value:+a[1]*factor(a[2]),tol:.5*10**(-(a[1].split('.')[1]||'').length)*factor(a[2])}:null;});
+ if(parsed.some(x=>!x))return null;
+ const hits=parsed.filter(x=>Math.abs(x.value-result.value)<=x.tol+1e-12);if(hits.length!==1)return null;
+ return {...problem,subject:model==='clock'?'ESAS':'EE',itemType:'FORMULA',scanStatus:'OK',answer:hits[0].letter+'. '+hits[0].text,calculationChecked:true,reviewRequired:false,reasoningTopic:model+' equation network',formula:result.steps.map(x=>x.equation).join(' → '),steps:'Given: '+JSON.stringify(given)+'\n'+result.steps.map(x=>x.output+' = '+x.value).join('\n'),calculator:'Use the equation chain.',shortcut:'N/A',keypoints:assumption,distractors:[]};
 }
