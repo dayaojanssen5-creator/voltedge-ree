@@ -2708,12 +2708,12 @@ function veProvisionalSymbolCandidate(primary,local,candidate,confidence,n,first
  // Map common glyph confusions into comparison markers. Preserve all digits, signs,
  // ordinary words, choice order, other prefixes and operating conditions.
  const glyphs=t=>t
- .replace(/(\d)\s*(?:k[ΩQ]|kΩ)\b/gu,'$1 [k-ohm]')
+ .replace(/(\d)\s*k[ΩQ](?=\s|[.,;)]|$)/gu,'$1 [k-ohm]')
  .replace(/(\d)\s*(?:Ω|Q)(?=\s|[.,;)]|$)/gu,'$1 [ohm]')
  .replace(/(\d)\s*(?:µF|uF|pF)(?=\s|[.,;)]|$)/g,'$1 [uncertain-farad]')
  .replace(/(\d)\s*VvV(?=\s|[.,;)]|$)/g,'$1 V')
  .replace(/(\d)\s*kw(?=\s|[.,;)]|$)/g,'$1 kW')
- .replace(/\bm[³?]?(?=\/s\b)/gu,'m[uncertain-power]')
+ .replace(/\bm[³?]?\/s[²?]?(?=\s|[.,;)]|$)/gu,'[uncertain-m-per-s]')
  .replace(/\bkg\/m[³?]?(?=\s|[.,;)]|$)/gu,'kg/m[uncertain-power]')
  .replace(/\bm\/s[²?]?(?=\s|[.,;)]|$)/gu,'m/s[uncertain-power]')
  .replace(/(?:ρ|p)\s*=\s*(?=\d)/gu,'[density] = ');
@@ -2808,7 +2808,7 @@ function veAnswersAgree(question,a,b) {
         if(context.owner!==currentAuthUser?.id)return;
         const item=data.problems?.find(x=>x.batchId==='recheck1'); if(!item)throw new Error('No answer returned. Retry.');
         context.question=q.question;context.image=q.needsImage!==false?context.originalImage:null;
-        const updated={...entry,...item,localSolver:false,cacheHit:false,question:q.question,quickOnly:true,previousQuickAnswer:'',veOpen:false};
+        const updated={...entry,...item,localSolver:false,cacheHit:false,question:q.question,quickOnly:true,previousQuickAnswer:'',veOpen:false,reviewRequired:!!entry.ocrProvisional||!!context.ocrProvisional||!!item.reviewRequired||veChoiceConflict(q.question,item.answer)};
         await renderAutoResultCards(veResults.map(x=>x.draftId===id?updated:x),{save:false,preserveReveal:true});
       }catch(e){showToast(e.message||'Re-read failed.');}finally{veDetailBusy=false;}
     }
@@ -3079,7 +3079,11 @@ function veAnswersAgree(question,a,b) {
               if(page.image?.base64){const img=document.createElement('img');img.alt='Source photo used for OCR';img.style.cssText='width:100%;height:auto;display:block;margin:6px 0';img.src='data:'+page.image.mimeType+';base64,'+page.image.base64;source.append(img);}review.append(source);
               for(const q of page.questions.filter(q=>q.ocrIntegrityHold&&(q.scanStatus!=='OK'||q.ocrProvisional))){
                 const item=document.createElement('details');const title=document.createElement('summary');const number=getScannedQuestionNumber(q);title.textContent='Q '+(number??'?')+' — '+q.ocrEvidence;item.append(title);
-                const input=document.createElement('textarea');input.value=q.question;input.rows=9;input.setAttribute('aria-label','Correct complete transcription of question '+number);input.style.cssText='width:100%;background:#0A192F;color:white;border:1px solid #475569;padding:8px;border-radius:6px';item.append(input);
+                const input=document.createElement('textarea');
+                // Present a recovered alternative for review, without accepting it automatically.
+                const alternative=typeof q.ocrRecovery==='string'&&getScannedQuestionNumber({question:q.ocrRecovery})===number&&veIntegrityParts(q.ocrRecovery)?.unique?q.ocrRecovery:null;
+                input.value=alternative||q.question;input.rows=9;input.setAttribute('aria-label','Correct complete transcription of question '+number);input.style.cssText='width:100%;background:#0A192F;color:white;border:1px solid #475569;padding:8px;border-radius:6px';item.append(input);
+                if(alternative&&alternative!==q.ocrOriginal){const note=document.createElement('p');note.textContent='Crop candidate shown above; verify every symbol and choice against the source before confirming.';item.append(note);}
                 if(q.localTranscription){const local=document.createElement('pre');local.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px';local.textContent='Independent OCR (may be wrong):\n'+q.localTranscription;item.append(local);}
                 const btn=document.createElement('button');btn.type='button';btn.textContent='Confirm against photo';btn.style.cssText='padding:8px;border:1px solid currentColor;border-radius:6px';item.append(btn);
                 btn.onclick=()=>{
@@ -3089,7 +3093,7 @@ function veAnswersAgree(question,a,b) {
                   if(!window.confirm('Have you compared the entire question, all values, operators, conditions and choices with the original image?'))return;
                   if(!veIntegrityLock(q,corrected,'manually confirmed against photo'))return;
                   q.ocrIntegrityHold=false;q.ocrProvisional=false;solved.delete(q.id);questionErrors.delete(q.id);page.unreadableCount=page.questions.filter(x=>x.scanStatus!=='OK').length;
-                  btn.disabled=true;input.readOnly=true;title.textContent='Q '+number+' — manually confirmed; retry to solve';
+                  btn.disabled=true;input.readOnly=true;title.textContent='Q '+number+' — manually confirmed; retry to solve';retryScanWork=runScan;retryButton.classList.remove('hidden');
                 };review.append(item);
               }
             }
@@ -3437,6 +3441,7 @@ function veAnswersAgree(question,a,b) {
           ...pages.filter(p => p.limitUncertain).map(p => `Photo ${p.photo}: reached the ${MAX_SCAN_QUESTIONS}-question limit; check the original for additional questions and upload those separately.`),
           ...pages.filter(p=>p.numberingWarning).map(p=>`Photo ${p.photo}: detected ${p.detectedRange}; some printed numbers may be inconsistent. Answers remain available; compare labels with the original photo.`),
           ...partialPages.map(p => p.unreadableCount > 0 ? `Photo ${p.photo}: ${p.unreadableCount} unreadable question(s). Retake those areas.` : `Photo ${p.photo}: ${p.questions.length} questions recognized. Compare the question count with the original photo; no unreadable question was flagged.`),
+          ...pages.filter(p=>p.questions.some(q=>q.ocrProvisional)).map(p=>`Photo ${p.photo}: ${p.questions.filter(q=>q.ocrProvisional).length} provisional symbol-conflict answer(s) — confirm in OCR source review; not verified.`),
           ...pages.flatMap(page => {
             const grouped = new Map();
             for (const q of missing.filter(q => q.photoIndex === page.photo)) {
