@@ -1,0 +1,5 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {planOwnerEquations} from '../api/_knowledge/equation-planner.mjs';
+for(const [model,assumption,given,target,expected] of [["battery","constant-current-nominal-voltage",{"current":3,"hours":4,"voltage":24},"energy",288],["battery","constant-current-nominal-voltage",{"energy":360,"voltage":12,"current":5},"hours",6],["solar","steady-pv-operating-point",{"v":30,"i":4,"irradiance":800,"area":1},"eta",0.15],["solar","steady-pv-operating-point",{"eta":0.2,"irradiance":1000,"area":2,"v":40},"i",10],["clock","constant-clock",{"f":2000000,"cycles":150},"time",0.000075],["clock","constant-clock",{"time":0.002,"cycles":8000},"f",4000000]])test(model+' '+target,()=>{const o=planOwnerEquations({model,assumption,given,target});assert.equal(o.status,'solved');assert.ok(Math.abs(o.value-expected)<1e-9*Math.max(1,expected));});
+test('reject impossible PV efficiency',()=>assert.equal(planOwnerEquations({model:'solar',assumption:'steady-pv-operating-point',given:{v:100,i:10,irradiance:100,area:1},target:'eta'}).status,'invalid-derived'));
