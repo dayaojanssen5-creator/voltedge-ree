@@ -2551,7 +2551,7 @@ function calculatorSymbols(value = '') {
     }
 
     // OWNER PLAN CHECK START
-function veApplyPythonPlanResult(item,result){
+function veApplyPythonPlanResult(item,result,requestStatus){
  const {calculationPlan,...out}=item;
  if(item.calculationChecked===true)return out;
  if(item.coordinatorKind==='unknown')return {...out,reviewRequired:true,coordinatorEvidence:'AI did not identify a reliable solution type; review required'};
@@ -2561,25 +2561,26 @@ function veApplyPythonPlanResult(item,result){
  const complexResult=result?.kind==='complex'&&Number.isFinite(result.valueReal)&&Number.isFinite(result.valueImag);
  const arithmetic=result?.arithmetic_checked===true&&(complexResult||Number.isFinite(result.value));
  const agrees=arithmetic&&result.unique===true&&!!a&&a===b;
+ const failure=result?.arithmetic_checked===false?'Plan rejected by Python':Number.isInteger(requestStatus)?'Python endpoint HTTP '+requestStatus:requestStatus==='timeout'?'Python request timed out':requestStatus==='network'?'Python request unavailable':!calculationPlan?'AI did not provide a calculation plan':'Python did not return a calculation result';
  return {...out,pythonArithmeticChecked:arithmetic,pythonAgrees:agrees,pythonResult:arithmetic?{...(complexResult?{kind:'complex',valueReal:result.valueReal,valueImag:result.valueImag}:{value:result.value}),unit:String(result.unit||''),answer:result.answer||null}:null,reviewRequired:true,
- coordinatorEvidence:agrees?'Python arithmetic agrees; formula applicability not independently verified':arithmetic?'Python calculation and AI answer do not uniquely agree':'Python plan unsupported or unavailable'};
+ coordinatorEvidence:agrees?'Python arithmetic agrees; formula applicability not independently verified':arithmetic?'Python calculation and AI answer do not uniquely agree':failure};
 }
     // OWNER PLAN CHECK END
     async function veCheckOwnerPlans(items,questions,ownerId){
       const allowed=items.filter(x=>x.calculationPlan&&x.coordinatorKind==='numerical'&&x.calculationChecked!==true);
       if(!allowed.length)return items.map(x=>veApplyPythonPlanResult(x,null));
       const records=allowed.flatMap(x=>{const q=questions.find(y=>y.id===x.batchId&&y.needsImage===false);return q?[{id:q.id,question:q.question,plan:x.calculationPlan}]:[];}).slice(0,10);
-      let results=[];
+      let results=[],requestStatus;
       if(records.length&&currentAuthUser?.id===ownerId&&veAccountRole==='owner'){
         const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
         try{
           const {data:{session}}=await supabaseClient.auth.getSession();
           if(session?.user?.id!==ownerId||!session.access_token)throw Error('Account changed');
           const response=await fetch('/api/owner-hybrid',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({action:'calculate-plans',items:records}),signal:controller.signal});
-          if(response.ok){const data=await response.json();if(Array.isArray(data.results))results=data.results;}
-        }catch{}finally{clearTimeout(timer);}
+          if(response.ok){const data=await response.json();if(Array.isArray(data.results))results=data.results;}else{requestStatus=response.status;}
+        }catch(e){requestStatus=e?.name==='AbortError'?'timeout':'network';}finally{clearTimeout(timer);}
       }
-      return items.map(x=>veApplyPythonPlanResult(x,results.find(r=>r.id===x.batchId)));
+      return items.map(x=>veApplyPythonPlanResult(x,results.find(r=>r.id===x.batchId),x.calculationPlan?requestStatus:undefined));
     }
     function orderSelectedFiles(fileList) {
       const arr = Array.from(fileList || []);
