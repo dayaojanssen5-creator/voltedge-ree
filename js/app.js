@@ -2745,7 +2745,7 @@ function veValidColumnPair(left,right){const a=veColumnNumbers(left),b=veColumnN
 function veOcrQuestionBlocks(texts){const blocks=new Map();for(const text of texts){const clean=String(text??'').replace(/\r/g,'').split('\n').filter(line=>!(/^\s*(?:ELECTRICAL ENGINEERING|MATHEMATICS|ENGINEERING SCIENCES(?:\s*\(ESAS\))?|ESAS)\s*$/i.test(line)||/^\s*Practice questions only\b.*Not an official PRC examination\s*$/i.test(line))).join('\n');const starts=[...clean.matchAll(/^[ \t]*(\d{1,4})[.)][ \t]*(?=\S)/gm)];for(let i=0;i<starts.length;i++){const m=starts[i],n=Number(m[1]),block=clean.slice(m.index,starts[i+1]?.index??clean.length).trim();blocks.set(n,blocks.has(n)?null:block);}}return blocks;}
 // OWNER OCR LAYOUT END
 // OWNER QUESTION REGION START
-function veQuestionRegions(blocks,text,height){
+function veQuestionRegions(blocks,text,height,requireComplete=true){
  const result={};
  if(!Array.isArray(blocks)||!Number.isInteger(height)||height<100)return result;
  const lines=blocks.flatMap(b=>Array.isArray(b.paragraphs)?b.paragraphs:[]).flatMap(p=>Array.isArray(p.lines)?p.lines:[]).filter(l=>String(l.text||'').trim()).map(l=>({text:String(l.text),top:l.bbox?.y0,bottom:l.bbox?.y1}));
@@ -2759,8 +2759,10 @@ function veQuestionRegions(blocks,text,height){
   if(end<=a.i)continue;
   const region=lines.slice(a.i,end+1);
   // Require four printed option anchors; missing or overlapping lines fall back to column OCR.
-  if(!veIntegrityParts(region.map(l=>l.text.trim()).join('\n')))continue;
-  const top=Math.max(0,Math.floor(region[0].top-5)),bottom=Math.min(height,Math.ceil(region[region.length-1].bottom+5));
+  if(requireComplete&&!veIntegrityParts(region.map(l=>l.text.trim()).join('\n')))continue;
+  if(!requireComplete&&region.length<3)continue;
+  const top=Math.max(0,Math.floor(region[0].top-5)),bottom=requireComplete?Math.min(height,Math.ceil(region[region.length-1].bottom+5)):Math.min(height,next?Math.floor(lines[next.i].top-6):Math.ceil(region[region.length-1].bottom+12));
+  if(!requireComplete&&bottom<region[region.length-1].bottom)continue;
   if(next&&bottom>=lines[next.i].top||bottom-top<25)continue;
   result[a.n]={top,bottom};
  }
@@ -3027,7 +3029,7 @@ function veAnswersAgree(question,a,b) {
       const ownerId = currentAuthUser?.id || null;
       // This experimental policy is staged on the isolated preview branch only.
       const strictIntegrity = veAccountRole==='owner';
-      let recoveryRemaining=2;
+      let recoveryRemaining=2,regionRecoveryRemaining=1;
       const pages = files.map((file, i) => ({file, photo: i + 1, image: null, questions: [], extracted: false, partial: false, overLimit: false, limitUncertain: false, duplicate: false, error: ''}));
       const solved = new Map();
       const questionErrors = new Map();
@@ -3063,7 +3065,7 @@ function veAnswersAgree(question,a,b) {
           const panel=document.createElement('details');panel.id='ve-scan-diagnostics';
           const summary=document.createElement('summary');summary.textContent='Owner · Scan diagnostics';panel.append(summary);
           const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font-size:12px';
-          pre.textContent=allQuestions().map(q=>{const x=solved.get(q.id);return JSON.stringify({number:getScannedQuestionNumber(q),ocr:q.scanStatus,ocrEvidence:q.ocrEvidence,ocrLayout:q.ocrLayout,ocrOriginal:q.ocrOriginal,ocrRecovery:q.ocrRecovery,ocrProvisional:q.ocrProvisional,ocrProviders:q.ocrProviders,localTranscription:q.localTranscription,needsImage:q.needsImage,choices:veScanChoices(q.question).length,question:q.question,answer:x?.answer,coordinatorMethod:x?.coordinatorMethod,pythonEvidence:x?.coordinatorEvidence,pythonResult:x?.pythonResult,source:x?.localSolver?'browser calculation':x?.calculationChecked?'server calculation':x?.scanProvider||'pending',review:x?.reviewRequired,choiceConflict:x?veChoiceConflict(q.question,x.answer):null,error:questionErrors.get(q.id)},null,2);}).join('\n\n');
+          pre.textContent=allQuestions().map(q=>{const x=solved.get(q.id);return JSON.stringify({number:getScannedQuestionNumber(q),ocr:q.scanStatus,ocrEvidence:q.ocrEvidence,ocrLayout:q.ocrLayout,ocrOriginal:q.ocrOriginal,ocrRecovery:q.ocrRecovery,ocrRecoveryProvider:q.ocrRecoveryProvider,ocrTargetRecovery:q.ocrTargetRecovery,ocrTargetProvider:q.ocrTargetProvider,ocrProvisional:q.ocrProvisional,ocrProviders:q.ocrProviders,localTranscription:q.localTranscription,needsImage:q.needsImage,choices:veScanChoices(q.question).length,question:q.question,answer:x?.answer,coordinatorMethod:x?.coordinatorMethod,pythonEvidence:x?.coordinatorEvidence,pythonResult:x?.pythonResult,source:x?.localSolver?'browser calculation':x?.calculationChecked?'server calculation':x?.scanProvider||'pending',review:x?.reviewRequired,choiceConflict:x?veChoiceConflict(q.question,x.answer):null,error:questionErrors.get(q.id)},null,2);}).join('\n\n');
           const copy=document.createElement('button');copy.type='button';copy.textContent='Copy diagnostics';copy.style.cssText='margin:8px 0;padding:8px 12px;border:1px solid currentColor;border-radius:8px;font-size:13px';copy.addEventListener('click',async()=>{if(currentAuthUser?.id!==ownerId||veAccountRole!=='owner')return;try{await navigator.clipboard.writeText(pre.textContent);copy.textContent='Copied!';}catch{const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Selected — copy manually';}});panel.append(copy,pre);document.getElementById('ocr-status-box')?.after(panel);
         }
 
@@ -3147,7 +3149,7 @@ function veAnswersAgree(question,a,b) {
                     const c=document.createElement('canvas');c.width=right-left;c.height=h;c.getContext('2d').drawImage(canvas,left,0,right-left,h,0,0,right-left,h);
                     const p=await worker.recognize(c,{}, {text:true,blocks:true});if(expired)break;
                     const text=String(p.data.text||'');
-                    parts.push({text,confidence:Number(p.data.confidence||0),base64:c.toDataURL('image/jpeg',0.94).split(',')[1],regions:veQuestionRegions(p.data.blocks,text,h)});
+                    parts.push({text,confidence:Number(p.data.confidence||0),base64:c.toDataURL('image/jpeg',0.94).split(',')[1],regions:veQuestionRegions(p.data.blocks,text,h),recoveryRegions:veQuestionRegions(p.data.blocks,text,h,false)});
                   }
                 }catch{}
                 finally{if(!expired){try{await worker.setParameters({tessedit_pageseg_mode:'3'});}catch{}}}
@@ -3343,7 +3345,7 @@ function veAnswersAgree(question,a,b) {
                 const items=Array.isArray(result.questions)?result.questions:[];
                 for(const q of held){
                   const n=getScannedQuestionNumber(q),matches=items.filter(x=>getScannedQuestionNumber(x)===n);
-                  q.ocrRecovery=matches.length===1?matches[0].question:'No unique crop result';
+                  q.ocrRecovery=matches.length===1?matches[0].question:'No unique crop result';q.ocrRecoveryProvider=veVisionProvider(result);
                   if(matches.length!==1||page.questions.filter(x=>getScannedQuestionNumber(x)===n).length!==1)continue;
                   const recovered=veRecoveryCandidate(q.question,q.localTranscription,matches[0],Number(col.confidence||0),n);
                   if(recovered&&veIntegrityLock(q,recovered,'recovered — crop and independent OCR agree')){
@@ -3362,10 +3364,62 @@ function veAnswersAgree(question,a,b) {
               }catch(e){
                 for(const q of held)q.ocrRecovery='Crop recovery unavailable; source review remains required';
                 // Do not retry an unavailable free provider, or switch to paid models.
-                if(e.status===429||e.status===401||e.status===403||e.status===503)recoveryRemaining=0;
+                if(e.status===429||e.status===401||e.status===403||e.status===503){recoveryRemaining=0;regionRecoveryRemaining=0;}
               }
             }
             page.unreadableCount=page.questions.filter(q=>q.scanStatus!=='OK').length;
+          }
+        }
+        // One additional quota-checked request per upload, only for still-held question regions.
+        if(strictIntegrity&&regionRecoveryRemaining>0&&!pausedReason){
+          for(const page of pages){
+            if(!regionRecoveryRemaining||pausedReason)break;
+            if(!page.extracted||page.overLimit||page.limitUncertain||page.numberingWarning||!page.image?.localColumns)continue;
+            const candidates=page.questions.flatMap(q=>{
+              const n=getScannedQuestionNumber(q);
+              if(q.scanStatus==='OK'||!q.ocrIntegrityHold||q.needsImage!==false||!['groq','gemini'].includes(q.ocrRecoveryProvider)||!veIntegrityParts(q.ocrRecovery)?.unique||getScannedQuestionNumber({question:q.ocrRecovery})!==n||page.questions.filter(x=>getScannedQuestionNumber(x)===n).length!==1)return [];
+              const col=page.image.localColumns.find(c=>c.recoveryRegions?.[n]);
+              return col?[{q,n,col,region:col.recoveryRegions[n]}]:[];
+            });
+            if(!candidates.length)continue;
+            const previous=candidates[0].q.ocrRecoveryProvider,provider=previous==='groq'?'gemini':'groq';
+            const selected=candidates.filter(x=>x.q.ocrRecoveryProvider===previous).slice(0,4);
+            regionRecoveryRemaining--;
+            try{
+              ensureOwner();statusText.textContent='Checking isolated mathematical symbols…';
+              const crops=[];
+              for(const x of selected){
+                const image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src='data:image/jpeg;base64,'+x.col.base64;});
+                const {top,bottom}=x.region;if(top<0||bottom>image.naturalHeight||bottom-top<25)continue;
+                crops.push({...x,image,w:image.naturalWidth,h:bottom-top});
+              }
+              if(!crops.length)continue;
+              const gap=20,maxWidth=Math.max(...crops.map(x=>x.w)),totalHeight=crops.reduce((sum,x)=>sum+x.h+gap,gap);
+              const scale=Math.min(1.4,1600/maxWidth,3400/totalHeight);
+              if(scale<0.8)continue;
+              const canvas=document.createElement('canvas');canvas.width=Math.ceil(maxWidth*scale);canvas.height=Math.ceil(totalHeight*scale);
+              const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+              let y=gap*scale;
+              for(const x of crops){ctx.drawImage(x.image,0,x.region.top,x.w,x.h,0,y,x.w*scale,x.h*scale);y+=(x.h+gap)*scale;}
+              const data=await callSolveApi({operation:'extract',ownerOcrRecovery:true,ownerOcrRegionSheet:true,ownerOcrProvider:provider,imageBase64:canvas.toDataURL('image/jpeg',0.96).split(',')[1],mimeType:'image/jpeg'});
+              ensureOwner();if(veVisionProvider(data)!==provider)continue;
+              for(const {q,n,col} of crops){
+                const matches=(Array.isArray(data.questions)?data.questions:[]).filter(x=>getScannedQuestionNumber(x)===n);
+                if(matches.length!==1)continue;
+                const m=matches[0];q.ocrTargetRecovery=m.question;q.ocrTargetProvider=provider;
+                if(m.needsImage!==false||m.scanStatus!=='OK')continue;
+                const exact=veRecoveryCandidate(q.ocrRecovery,q.localTranscription,m,Number(col.confidence||0),n);
+                if(exact&&veIntegrityLock(q,exact,'recovered — isolated question and local OCR agree')){q.ocrIntegrityHold=false;questionErrors.delete(q.id);continue;}
+                const provisional=veProvisionalSymbolCandidate(q.ocrRecovery,q.localTranscription,m,Number(col.confidence||0),n,previous,provider);
+                if(provisional){q.question=provisional;q.ocrProvisional=true;q.ocrProviders=[previous,provider];q.ocrEvidence='provisional — isolated vision providers agree; local symbol conflict';q.scanStatus='OK';questionErrors.delete(q.id);continue;}
+                if(veIntegrityDecision(m.question,q.ocrRecovery,100,false)==='compared — full text agrees'){
+                  q.ocrRecovery=m.question;
+                  q.ocrEvidence='two targeted vision readings agree — manual source confirmation required';
+                  questionErrors.set(q.id,q.ocrEvidence);
+                }
+              }
+              page.unreadableCount=page.questions.filter(q=>q.scanStatus!=='OK').length;
+            }catch(e){if([401,403,429,503].includes(e.status))regionRecoveryRemaining=0;}
           }
         }
         // Bounded automatic targeted re-read: preserve original IDs and printed numbers.
