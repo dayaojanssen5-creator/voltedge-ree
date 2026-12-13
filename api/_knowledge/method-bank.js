@@ -141,13 +141,29 @@ const specialMethods={
  'Material toughness':{title:'Material toughness',formula:'Concept: energy absorbed per unit volume to fracture',usage:'Distinguish toughness from elastic resilience, hardness and stiffness.',trap:'Do not confuse toughness with ductility or strength.',verification:'general-concept'},
  'Public safety and engineering responsibility':{title:'Public safety and engineering responsibility',formula:'Concept: prioritize protection of the public',usage:'Report material hazards through responsible channels and seek corrective action; escalate protective action if necessary.',trap:'Do not claim a specific legal duty without the applicable authority.',verification:'general-concept'}
 };
+
+// Keep legal/code material separate from ordinary physical or mathematical laws.
+// In particular, substring matching "PEC" must not discard "expected duration".
+export function isOwnerStudyReference(e){
+ const topic=String(e.topic||'').trim(),title=String(e.title||'');
+ return !/^(?:PEC formulas|engineering law|EE laws|Philippine EE laws|electrical safety|electrical wiring design)$/i.test(topic)
+   && !/\b(?:PEC|NEC|Philippine Electrical Code|National Electrical Code|RA\s*\d+|Republic Act\s*\d+)\b/i.test(title);
+}
+const TARGET_PRIORITY=[
+[/\b(?:op.amp|operational amplifier)\b/i,/\b(?:voltage gain|output voltage)\b/i,['Operational Amplifier Gain (Inverting & Non-Inverting)']],
+[/\b(?:fixed cost|variable cost|contribution margin)\b/i,/\b(?:operating profit|contribution margin)\b/i,['Contribution margin and operating profit']],
+[/\b(?:loan|capital recovery|repay|sinking fund|annual deposit)\b/i,/\b(?:annual payment|annual deposit|accumulate|capital recovery|sinking fund)\b/i,['Capital recovery and sinking fund factors']],
+[/\b(?:linear regression|least.squares|regression line)\b/i,/\b(?:slope|intercept|predict)\b/i,['Simple least-squares linear regression']],
+[/\b(?:deposit|deposits|payments|annuity)\b/i,/\b(?:beginning of|first deposit today|annuity due)\b/i,['Annuity due present and future worth']]
+];
+
 export function identifyOwnerMethodCandidates(question,references=[]){
  const stem=stemOf(question);
  if(/\b(?:PEC|Philippine Electrical Code|RA\s*7920)\b/i.test(stem))return {state:'reference-required',candidates:[],guidance:'Identify the official applicable code edition, article/table and installation conditions. Use no guessed code values.'};
  if(/\b(?:diagram|figure|shown below|shown above)\b/i.test(stem))return {state:'image-required',candidates:[],guidance:'Inspect the original figure before selecting a method.'};
  const byTitle=new Map(references.map(e=>[e.title,e]));for(const e of Object.values(specialMethods))if(!byTitle.has(e.title))byTitle.set(e.title,e);
  const found=new Map();
- for(const [domain,target,titles] of CANDIDATES)if(domain.test(stem)&&target.test(stem))for(const title of titles){const e=byTitle.get(title);if(e&&!found.has(title))found.set(title,e);}
+ for(const [domain,target,titles] of [...TARGET_PRIORITY,...CANDIDATES])if(domain.test(stem)&&target.test(stem))for(const title of titles){const e=byTitle.get(title);if(e&&!found.has(title))found.set(title,e);}
  if(found.size)return {state:'candidate',candidates:[...found.values()].slice(0,6),guidance:'Check the requested quantity, conditions and units; use only compatible candidates. Combine methods if required.'};
  const q=tokens(stem),rank=references.map(e=>{
   const title=new Set(tokens(e.title)),body=new Set(tokens([e.topic,e.usage,e.condition,e.trap].join(' ')));
@@ -158,12 +174,19 @@ export function identifyOwnerMethodCandidates(question,references=[]){
  return {state:'unmatched',candidates:[],guidance:'No reliable Vault match. Derive from first principles or request the specific missing data; never force a formula.'};
 }
 export function ownerMethodCandidateContext(records,references=[]){
- const rows=[];
- for(const [i,record] of records.slice(0,20).entries()){
+ const input=records.slice(0,20),rows=[];
+ // Allocate each question its own share, so the last ID cannot be truncated
+ // simply because earlier questions had several lengthy formula references.
+ const budget=Math.floor(14000/Math.max(1,input.length))-1;
+ const clean=(v,n)=>String(v||'').replace(/\s+/g,' ').trim().slice(0,n);
+ for(const [i,record] of input.entries()){
   const id=String(record.id??i+1).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,48)||String(i+1);
   const found=identifyOwnerMethodCandidates(record.question,references);
-  const methods=found.candidates.slice(0,4).map(e=>[e.title,e.formula||'Concept',e.usage?'Use: '+e.usage:'',e.trap?'Trap: '+e.trap:'',e.verification?'Review status: '+e.verification:''].filter(Boolean).join(' | ').replace(/\s+/g,' ').slice(0,850));
-  rows.push('Question '+id+' ['+found.state+']: '+found.guidance+(methods.length?'\n'+methods.join('\n'):''));
+  const head='Question '+id+' ['+found.state+']: '+clean(found.guidance,165);
+  const titles=found.candidates.slice(0,4).map(e=>e.title).join('; ');
+  const first=found.candidates[0];
+  const detail=first?'\nPrimary candidate: '+clean(first.formula||'Concept',300)+(first.usage?' | Use: '+clean(first.usage,180):'')+(first.trap?' | Trap: '+clean(first.trap,160):'')+(first.verification?' | Review: '+clean(first.verification,60):''):'';
+  rows.push((head+(titles?'\nCandidate titles: '+clean(titles,240):'')+detail).slice(0,budget));
  }
- return rows.join('\n').slice(0,14000);
+ return rows.join('\n');
 }
