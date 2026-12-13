@@ -909,6 +909,15 @@ function veRankProviders(models,vision){
   return models.map((m,i)=>{const h=veProviderHistory.get(veProviderKey(m.provider,m.model,vision));return {m,i,score:h&&now-h.at<600000?h.ms+h.fail*12000+(h.coolUntil>now?120000:0):12000+i*500};}).sort((a,b)=>a.score-b.score||a.i-b.i).map(x=>x.m);
 }
 
+// OWNER COORDINATOR METADATA START
+function ownerCoordinatorMetadata(raw){
+ const kind=raw?.solutionKind;
+ const plan=raw?.calculationPlan;
+ const out={coordinatorKind:kind==='theory'&&plan==null?'theory':kind==='numerical'?'numerical':'unknown',coordinatorMethod:typeof raw?.methodTitle==='string'?raw.methodTitle.slice(0,160):''};
+ if(out.coordinatorKind==='numerical'&&plan&&typeof plan==='object'&&!Array.isArray(plan)&&JSON.stringify(plan).length<=12000)out.calculationPlan=plan;
+ return out;
+}
+// OWNER COORDINATOR METADATA END
 // OWNER PROVIDER ROUTING START
 function ownerScanProviders(models,confirmed,assigned,needsVision,recovery){
  const allowed=models.filter(m=>(m.provider==='groq'&&confirmed.groq===true)||(m.provider==='gemini'&&confirmed.gemini===true));
@@ -1160,7 +1169,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     }
     if (photoQuick) effectiveInstruction += '\nSCAN ACCURACY PRIORITY: For each ID separately, identify exactly what is asked, the givens and units; solve from first principles before looking at options. For numerical items independently recompute or check by substitution and dimensional analysis. For theory evaluate each option against the governing principle, including NOT/EXCEPT and limiting conditions. Never carry data or an answer over from a neighboring question. If a unique printed choice is justified, output its letter followed by its exact printed option text, without paraphrasing. If a numerical option matches only at its displayed rounding precision, append (calculated VALUE UNIT). If none matches or the photo conflicts with the transcription, report No correct option or Review required with the actual result; never invent a choice. Keep the final output concise and do not treat a valid JSON record as proof of correctness.';
     if (!extracting) effectiveInstruction += '\nSOLVING BEFORE FLAGGING: Read the whole stem and all choices. Distinguish illegible transcription from insufficient mathematical data. Derive implicit values using applicable physical laws, cancellation, alternative equations or logical elimination. Do not invent givens or use options to reconstruct missing text. If a unique result is supported, answer; if essential ambiguity remains, state the specific missing datum or conditional result. For NOT/EXCEPT evaluate every option. Independently check by substitution or an alternative relation when possible; never claim a check was executed if it was not.';
-    if(ownerFreeScan&&batching)effectiveInstruction+='\nOWNER COORDINATOR: For each text-only numerical item, select an applicable Vault method or derive a valid equation. Include an additional field "calculationPlan": {"unit":"exact output unit as printed (empty string for dimensionless fractions)","tree": expression}. Expression nodes are {"given":"literal numeric value printed in the STEM, excluding choices and question number"}, {"constant":"pi|e|one|two|three|hundred|thousand|kelvin_offset"}, or {"op":"add|sub|mul|div|pow|sqrt|ln|exp|sin|cos|tan|acos|abs|neg|comb","args":[child nodes]}. Use radians for trig; comb(n,k) for integer combinations. Include conversions explicitly. No code, arbitrary constants, or answer choice values as givens. Limit to 80 nodes and depth 12. If no supported plan exists, return null; do not fake a plan. For conceptual questions return null and set "solutionKind":"theory"; for other questions set "solutionKind":"numerical". Include a concise "methodTitle" naming the relevant method. Return the existing answer fields too. The separate Python engine will evaluate the plan. Do not claim that it has already executed. A correct arithmetic result alone cannot certify formula applicability or OCR. Never infer source numbers from choices.';
+    if(ownerFreeScan&&batching)effectiveInstruction+='\nOWNER COORDINATOR: For each text-only numerical item, select an applicable Vault method or derive a valid equation. Include an additional field "calculationPlan": {"unit":"exact output unit as printed (empty string for dimensionless fractions)","tree": expression}. Expression nodes are {"given":"literal numeric value printed in the STEM, excluding choices and question number"}, {"constant":"pi|e|one|two|three|hundred|thousand|kelvin_offset"}, or {"op":"add|sub|mul|div|pow|sqrt|ln|exp|sin|cos|tan|acos|abs|neg|comb","args":[child nodes]}. Use radians for trig; comb(n,k) for integer combinations. Include conversions explicitly. No code, arbitrary constants, or answer choice values as givens. Limit to 80 nodes and depth 12. If no supported plan exists, return null; do not fake a plan. For conceptual questions return null and set "solutionKind":"theory"; for numerical questions set "solutionKind":"numerical"; if uncertain set "solutionKind":"unknown" and calculationPlan:null. Every item MUST contain solutionKind, methodTitle and calculationPlan, even in quick mode. This extends the earlier JSON example; those additional fields are required, not optional. A conceptual question must not be sent to Python simply because it has numbers in the stem. Include a concise "methodTitle" naming the relevant method. Return the existing answer fields too. The separate Python engine will evaluate the plan. Do not claim that it has already executed. A correct arithmetic result alone cannot certify formula applicability or OCR. Never infer source numbers from choices.';
     const parts = [{ text: effectiveInstruction }];
 
     if (imageBase64) {
@@ -1248,7 +1257,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
               {role: 'system', content: effectiveInstruction},
               {role: 'user', content: parts.slice(1).map(p => p.text || '').join('\n')}
             ],
-            response_format: quick && batching ? quickSchema : {type: 'json_object'}
+            response_format: quick && batching && !ownerFreeScan ? quickSchema : {type: 'json_object'}
           } : isNvidia ? {
             model, temperature: 0.1, stream:false, max_tokens: extracting ? 8192 : quick ? 2500 : compactDetail ? 3000 : 6144,
             messages:[{role:'user',content:[{type:'text',text:effectiveInstruction},...content]}]
@@ -1392,9 +1401,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         const raw=rawProblems.find(x=>x.batchId===p.batchId);
         const original=batch.find(q=>q.id===p.batchId);
         if(original?.needsImage===false&&raw){
-          p.coordinatorKind=raw.solutionKind==='theory'?'theory':'numerical';
-          p.coordinatorMethod=typeof raw.methodTitle==='string'?raw.methodTitle.slice(0,160):'';
-          if(p.coordinatorKind==='numerical'&&raw.calculationPlan&&typeof raw.calculationPlan==='object'&&JSON.stringify(raw.calculationPlan).length<=12000)p.calculationPlan=raw.calculationPlan;
+          Object.assign(p,ownerCoordinatorMetadata(raw));
         }
       }
       return res.status(200).json({problems:[...localChecked,...problems], model: activeModel, scanStatus: responsePartial ? 'PARTIAL' : 'OK', ...(batching?{missingIds:batch.filter(q=>!recoveredById.has(q.id)).map(q=>q.id)}:{}), attempts, retryAfterSeconds});
@@ -1432,9 +1439,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const raw=rawProblems.find(x=>x.batchId===p.batchId);
       const original=batch.find(q=>q.id===p.batchId);
       if(original?.needsImage===false&&raw){
-        p.coordinatorKind=raw.solutionKind==='theory'?'theory':'numerical';
-        p.coordinatorMethod=typeof raw.methodTitle==='string'?raw.methodTitle.slice(0,160):'';
-        if(p.coordinatorKind==='numerical'&&raw.calculationPlan&&typeof raw.calculationPlan==='object'&&JSON.stringify(raw.calculationPlan).length<=12000)p.calculationPlan=raw.calculationPlan;
+        Object.assign(p,ownerCoordinatorMetadata(raw));
       }
     }
 
