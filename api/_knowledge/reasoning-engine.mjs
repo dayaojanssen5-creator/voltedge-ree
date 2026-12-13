@@ -42,10 +42,15 @@ const rules=[
  if(!ct||!(+ct[1]>0&&+ct[2]>0&&pick>0&&tms>0&&fault>0)||!/primary fault/i.test(s)||!/0?\.14\s*(?:[×*]\s*)?\(?\s*TMS/i.test(s)||!/M\s*(?:\^|\*\*)\s*\{?0?\.02\}?\s*[-−]\s*1/i.test(s))return;
  const sec=fault*+ct[2]/+ct[1],m=sec/pick;if(!(m>1))return;
  return {value:.14*tms/(Math.pow(m,.02)-1),unit:'s',formula:'t=0.14 TMS/(M^0.02−1)',given:'CT = '+ct[1]+':'+ct[2]+'; pickup = '+pick+' A; TMS = '+tms+'; primary fault = '+fault+' A',steps:'Secondary fault current = '+sec+' A; M = '+m+'; substitute in the explicitly supplied curve.',check:'Pickup and fault current must be referred to the same CT secondary.'};}},
-{topic:'Lagging power factor correction',match:s=>/power factor|\bPF\b|\blagging\b/i.test(s)&&/capacitor bank|reactive power|compensation/i.test(s)&&!/leading|capacitance|current required/i.test(s),solve:s=>{
- const p=num(s,rx('MW\\b')),f=pf(s);if(!(p>0)||f.length!==2||!(f[0].v>0&&f[1].v>f[0].v&&f[1].v<=1))return;
- const t=c=>Math.sqrt(1-c*c)/c;
- return {value:p*(t(f[0].v)-t(f[1].v)),unit:'Mvar',formula:'Q_c=P(tan θ₁−tan θ₂)',given:'P = '+p+' MW; PF₁ = '+f[0].v+'; PF₂ = '+f[1].v,steps:'Compute tan θ = √(1−PF²)/PF for each condition; subtract the final reactive demand from the initial reactive demand.',check:'Fixed real power and lagging PF correction; voltage is not needed to find reactive power.'};}}
+{topic:'Lagging power factor correction',match:s=>/power factor|\bPF\b|\blagging\b/i.test(s)&&/capacitor[- ]bank|reactive power|compensation/i.test(s)&&!/leading|capacitance|current required/i.test(s),solve:s=>{
+ const m=s.match(/(\d+(?:\.\d+)?)\s*[- ]?\s*(MW|kW)\b/i),f=pf(s);if(!m||!(+m[1]>0)||f.length!==2||!(f[0].v>0&&f[1].v>f[0].v&&f[1].v<=1))return;
+ const p=+m[1],unit=m[2].toLowerCase()==='mw'?'Mvar':'kvar',t=c=>Math.sqrt(1-c*c)/c;
+ return {value:p*(t(f[0].v)-t(f[1].v)),unit,formula:'Q_c=P(tan θ₁−tan θ₂)',given:'P = '+p+' '+m[2]+'; PF₁ = '+f[0].v+'; PF₂ = '+f[1].v,steps:'Compute tan θ = √(1−PF²)/PF for each condition; subtract final reactive demand from initial reactive demand.',check:'Fixed real power and lagging PF correction; voltage is not needed for reactive power.'};}},
+{topic:'Ideal supply transformer terminal fault',match:s=>/three[- ]phase/i.test(s)&&/transformer/i.test(s)&&/fault current/i.test(s)&&/secondary terminal/i.test(s)&&/ideal primary supply/i.test(s)&&/symmetrical/i.test(s)&&!/ground|line.to.line fault|additional impedance/i.test(s),solve:s=>{
+ const kva=num(s,rx('[- ]?kVA\\b')),v=num(s,rx('[- ]?V\\b')),z=num(s,/(\d+(?:\.\d+)?)\s*%\s*impedance/i);
+ if(!(kva>0&&v>0&&z>0)||!/line.to.line/i.test(s)||!/RMS/i.test(s)||/asymmetrical|unsymmetrical/i.test(s))return;
+ const i=kva*1000/(Math.sqrt(3)*v);
+ return {value:i/(z/100)/1000,unit:'kA',formula:'I_fault=S/(√3 V_LL Z_pu)',given:'S = '+kva+' kVA; V_LL = '+v+' V; Z = '+z+'%',steps:'Rated current = '+i.toFixed(6)+' A; divide by per-unit transformer impedance and convert to kA.',check:'Balanced terminal fault with ideal primary supply; use RMS line quantities.'};}}
 ];
 export function solveOwnerReasoning(problem){
  const q=String(problem.question||''),choices=choicesOf(q);if(choices.length!==4)return null;
