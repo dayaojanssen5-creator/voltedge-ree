@@ -631,3 +631,19 @@
 }
 
 #vault-list .ve-vault-related-link{display:block;width:100%;text-align:left;color:#7dd3fc;font-size:inherit;line-height:1.5;padding:9px 10px;margin-top:5px;border:1px solid #294564;border-radius:7px;background:#0a192f;min-height:44px;overflow-wrap:anywhere}#vault-list .ve-vault-related-link:hover,#vault-list .ve-vault-related-link:focus-visible{border-color:#7dd3fc;color:#e0f2fe}
+
+/* Shared responsive reading rhythm; retain navigation and role-specific visibility. */
+:root{--ve-reading-size:clamp(14px,1.15vw,16px);--ve-panel-gap:clamp(10px,1.2vw,16px)}
+body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+#main-app-shell #screen-container{padding-inline:clamp(10px,2vw,24px)}
+#tab-home .ve-home-muted,#tab-home .ve-home-grid>.ve-home-tile .ve-home-muted{font-size:var(--ve-reading-size);line-height:1.45}
+#tab-home .ve-home-grid>.ve-home-tile h3{font-size:clamp(15px,1.3vw,18px)}
+#tab-home .ve-home-grid>.ve-home-tile .ve-home-action{font-size:13px}
+#tab-home .ve-home-card:not(.ve-home-about){padding:clamp(12px,1.3vw,16px)}
+#tab-home .ve-home-grid{gap:var(--ve-panel-gap)}
+#tab-home .ve-home-about>summary{font-size:14px}
+#vault-list .ve-handbook-entry,.ve-handbook-group>summary{font-size:var(--ve-reading-size);line-height:1.45}
+#auto-results-container .ve-scan-answer span,#auto-results-container .ve-scan-answer small{font-size:13px;line-height:1.45}
+#main-app-shell :is(#tab-guide,#tab-quiz,#tab-analytics,#tab-vault) :is(p,li).text-xs{font-size:var(--ve-reading-size);line-height:1.5}
+#main-app-shell :is(#tab-guide,#tab-quiz,#tab-analytics,#tab-vault) :is(p,li).text-sm{font-size:var(--ve-reading-size);line-height:1.5}
+@media(prefers-reduced-motion:reduce){#main-app-shell *,#main-app-shell *::before,#main-app-shell *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
