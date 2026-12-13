@@ -34,7 +34,7 @@ function solveOwnerQuantity(problem){
  const answer=hits.length===1?hits[0].letter+'. '+hits[0].text:'No matching unique option — calculated '+v.toPrecision(8)+' '+u;
  return {...problem,subject,itemType:'FORMULA',scanStatus:'OK',answer,calculationChecked:true,reviewRequired:hits.length!==1,reasoningTopic:topic,formula,steps:'Given: '+given+'\nRequired: '+topic+'\nFormula: '+formula+'\nCalculated: '+v.toPrecision(8)+' '+u,calculator:v.toPrecision(8)+' '+u,keypoints:'Independent calculation from transcribed text; image evidence is not certified.',shortcut:'N/A',distractors:[],calculationSource:'owner-quantity-guard'};
 }
-function normalizeOwnerQuantityText(q){return String(q||'').replace(/\$\\text\{\s*([^{}]+?)\s*\}\$/g,'$1').replace(/\\text\{\s*([^{}]+?)\s*\}/g,'$1').replace(/\\rho\b/g,'ρ').replace(/\^\{?\\circ\}?/g,'°').replace(/\\,/g,' ').replace(/\$/g,'').replace(/³/g,'^3').replace(/²/g,'^2').replace(/m\^\{3\}/g,'m^3').replace(/m\^\{2\}/g,'m^2').replace(/(?<=\d),(?=\d{3}\b)/g,'');}
+function normalizeOwnerQuantityText(q){return String(q||'').replace(/\$\\text\{\s*([^{}]+?)\s*\}\$/g,'$1').replace(/\\text\{\s*([^{}]+?)\s*\}/g,'$1').replace(/\\rho\b/g,'ρ').replace(/\^\{?\\circ\}?/g,'°').replace(/(?<=\d)\s*\^o\s*C\b/g,'°C').replace(/(?<=\d)\s*°\s*C\b/g,'°C').replace(/\\,/g,' ').replace(/\$/g,'').replace(/³/g,'^3').replace(/²/g,'^2').replace(/m\^\{3\}/g,'m^3').replace(/m\^\{2\}/g,'m^2').replace(/(?<=\d),(?=\d{3}\b)/g,'');}
 function solveOwnerMore(problem){
  const q=String(problem.question||'').replace(/[−–—]/g,'-');
  const a=[...q.matchAll(/(?:^|\n)[ \t]*([A-D])[.)][ \t]*/g)];
