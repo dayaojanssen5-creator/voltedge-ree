@@ -1,0 +1,1567 @@
+{
+  "description": "Recognition audit including shared Vault study cues; practice questions are not unseen.",
+  "rows": [
+    {
+      "cat": "EE",
+      "title": "Balanced Three-Phase Power (Line Values)",
+      "state": "candidate",
+      "first": "Balanced Three-Phase Power (Line Values)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Two-Wattmeter Method (Power & Angle)",
+      "state": "candidate",
+      "first": "Balanced Three-Phase Power (Line Values)",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Power Factor Correction Capacitor kVAR",
+      "state": "candidate",
+      "first": "Power Factor Correction Capacitor kVAR",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Series RLC Resonance & Quality Factor",
+      "state": "candidate",
+      "first": "Series RLC Resonance & Quality Factor",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Maximum Power Transfer Theorem (AC & DC)",
+      "state": "tentative",
+      "first": "Maximum Power Transfer Theorem (AC & DC)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Transformer EMF Equation & Turns Ratio",
+      "state": "candidate",
+      "first": "Transformer EMF Equation & Turns Ratio",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Transformer Voltage Regulation & Efficiency",
+      "state": "candidate",
+      "first": "Transformer Voltage Regulation & Efficiency",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Per-Unit Impedance Base Conversion",
+      "state": "candidate",
+      "first": "Per-Unit Impedance Base Conversion",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Symmetrical Three-Phase Fault Current",
+      "state": "candidate",
+      "first": "Per-Unit Impedance Base Conversion",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Single Line-to-Ground (SLG) Fault Current",
+      "state": "tentative",
+      "first": "Symmetrical Three-Phase Fault Current",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Synchronous Speed & Induction Motor Slip",
+      "state": "candidate",
+      "first": "Synchronous Speed & Induction Motor Slip",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Induction Motor Power Flow & Torque",
+      "state": "candidate",
+      "first": "Synchronous Speed & Induction Motor Slip",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "DC Generator EMF & Motor Back-EMF",
+      "state": "tentative",
+      "first": "DC Generator EMF & Motor Back-EMF",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Synchronous Generator Real & Reactive Power",
+      "state": "candidate",
+      "first": "Ohm's law and basic DC power",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Transmission Line ABCD Parameters",
+      "state": "tentative",
+      "first": "Single Line-to-Ground (SLG) Fault Current",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Geometric Mean Radius (GMR) & GMD",
+      "state": "candidate",
+      "first": "Geometric Mean Radius (GMR) & GMD",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Transmission Line Capacitance to Neutral",
+      "state": "candidate",
+      "first": "Geometric Mean Radius (GMR) & GMD",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Surge Impedance & SIL (Surge Impedance Loading)",
+      "state": "tentative",
+      "first": "Surge Impedance & SIL (Surge Impedance Loading)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Delta-Wye & Wye-Delta Impedance Transform",
+      "state": "tentative",
+      "first": "Delta-Wye & Wye-Delta Impedance Transform",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Symmetrical Components Operator \"a\"",
+      "state": "tentative",
+      "first": "Symmetrical Components Operator \"a\"",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Illumination: Inverse Square & Cosine Law",
+      "state": "tentative",
+      "first": "Vertical surface illuminance",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Lumen Method (Indoor Lighting Design)",
+      "state": "tentative",
+      "first": "Floodlighting lumen estimate",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "RC & RL First-Order Transient Response",
+      "state": "tentative",
+      "first": "RC & RL First-Order Transient Response",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Energy Stored in Inductor & Capacitor",
+      "state": "tentative",
+      "first": "Energy Stored in Inductor & Capacitor",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Magnetic Circuit Ohm's Law & Reluctance",
+      "state": "tentative",
+      "first": "Magnetic Circuit Ohm's Law & Reluctance",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Economic Dispatch (Equal Incremental Cost)",
+      "state": "tentative",
+      "first": "Economic Dispatch (Equal Incremental Cost)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Load Factor, Demand Factor & Diversity Factor",
+      "state": "tentative",
+      "first": "Load Factor, Demand Factor & Diversity Factor",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Skin Effect & DC-to-AC Resistance Ratio",
+      "state": "tentative",
+      "first": "Wave propagation and skin depth",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Autotransformer Rating Advantage",
+      "state": "tentative",
+      "first": "Autotransformer Rating Advantage",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Line-to-Line Fault Current (Symmetrical)",
+      "state": "tentative",
+      "first": "Symmetrical Three-Phase Fault Current",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "PEC Voltage Drop (Single-Phase & Three-Phase)",
+      "state": "tentative",
+      "first": "Transformer short-circuit test (single phase)",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "PEC Motor Branch Circuit Conductor & OCPD",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "PEC Continuous vs. Non-Continuous Load Sizing",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "Compound Interest & Future/Present Worth",
+      "state": "candidate",
+      "first": "Compound Interest & Future/Present Worth",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Uniform Series (Annuity) Present & Future Worth",
+      "state": "tentative",
+      "first": "Compound Interest & Future/Present Worth",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Straight-Line & Declining Balance Depreciation",
+      "state": "candidate",
+      "first": "Straight-Line & Declining Balance Depreciation",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Break-Even Point (Engineering Economy)",
+      "state": "tentative",
+      "first": "Break-Even Point (Engineering Economy)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Ideal Gas Law & First Law of Thermodynamics",
+      "state": "tentative",
+      "first": "Work, Kinetic Energy & Impulse-Momentum",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Polytropic, Isothermal & Adiabatic Processes",
+      "state": "candidate",
+      "first": "Polytropic, Isothermal & Adiabatic Processes",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Carnot Heat Engine & Refrigerator COP",
+      "state": "candidate",
+      "first": "Carnot Heat Engine & Refrigerator COP",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Fluid Mechanics: Continuity & Bernoulli Equation",
+      "state": "candidate",
+      "first": "Fluid Mechanics: Continuity & Bernoulli Equation",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Darcy-Weisbach Pipe Head Loss & Reynolds Number",
+      "state": "candidate",
+      "first": "Darcy-Weisbach Pipe Head Loss & Reynolds Number",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
+      "state": "candidate",
+      "first": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Torsion in Circular Shafts & Beam Bending Stress",
+      "state": "candidate",
+      "first": "Torsion in Circular Shafts & Beam Bending Stress",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Projectile Motion (Range & Max Height)",
+      "state": "candidate",
+      "first": "Projectile Motion (Range & Max Height)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Work, Kinetic Energy & Impulse-Momentum",
+      "state": "tentative",
+      "first": "Waveform RMS and average",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Chemistry: Molarity, Molality & Dilution",
+      "state": "candidate",
+      "first": "Chemistry: Molarity, Molality & Dilution",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "BJT Transistor Bias & Current Gain",
+      "state": "candidate",
+      "first": "BJT Transistor Bias & Current Gain",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Operational Amplifier Gain (Inverting & Non-Inverting)",
+      "state": "candidate",
+      "first": "Operational Amplifier Gain (Inverting & Non-Inverting)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Shannon-Hartley Channel Capacity & Decibels",
+      "state": "candidate",
+      "first": "Shannon-Hartley Channel Capacity & Decibels",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Complex Number Polar & Rectangular Conversion",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "De Moivre's Theorem & Euler's Formula",
+      "state": "tentative",
+      "first": "Complex Number Polar & Rectangular Conversion",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Quadratic Formula & Discriminant",
+      "state": "tentative",
+      "first": "Projectile Motion (Range & Max Height)",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Arithmetic & Geometric Progressions (AP & GP)",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Law of Sines, Law of Cosines & Triangle Area",
+      "state": "candidate",
+      "first": "Distance Between Two Points & Point-to-Line",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Trigonometric Double-Angle & Half-Angle Identities",
+      "state": "tentative",
+      "first": "Two-Wattmeter Method (Power & Angle)",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Conic Sections: Circle, Parabola, Ellipse & Hyperbola",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Distance Between Two Points & Point-to-Line",
+      "state": "tentative",
+      "first": "Straight-Line & Declining Balance Depreciation",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Derivatives of Common Functions & Chain Rule",
+      "state": "tentative",
+      "first": "Transformer Voltage Regulation & Efficiency",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "L'Hôpital's Rule for Indeterminate Limits",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Standard Integration Formulas & Integration by Parts",
+      "state": "tentative",
+      "first": "Work, Kinetic Energy & Impulse-Momentum",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "First-Order Linear Differential Equation",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Second-Order Homogeneous Linear ODE (Constant Coeff.)",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Laplace Transform Table (Board Exam Essentials)",
+      "state": "candidate",
+      "first": "Laplace Transform Table (Board Exam Essentials)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Vector Dot Product & Cross Product",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Matrices: 2×2 Determinant, Inverse & Cramer's Rule",
+      "state": "tentative",
+      "first": "Matrices: 2×2 Determinant, Inverse & Cramer's Rule",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Permutations, Combinations & Binomial Probability",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Normal Distribution Z-Score & Sample Variance",
+      "state": "candidate",
+      "first": "Normal Distribution Z-Score & Sample Variance",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Luminous flux and solid angle",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Luminous efficacy",
+      "state": "tentative",
+      "first": "Luminous efficacy",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Illuminance and unit conversion",
+      "state": "tentative",
+      "first": "Illuminance and unit conversion",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Vertical surface illuminance",
+      "state": "tentative",
+      "first": "Vertical surface illuminance",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Lamp displacement for changed illumination",
+      "state": "candidate",
+      "first": "Illumination: Inverse Square & Cosine Law",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Equal illuminance between two sources",
+      "state": "tentative",
+      "first": "Equal illuminance between two sources",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Floodlighting lumen estimate",
+      "state": "tentative",
+      "first": "Floodlighting lumen estimate",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Cavity ratio and mounting height",
+      "state": "tentative",
+      "first": "Cavity ratio and mounting height",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Spacing and maintenance factors",
+      "state": "candidate",
+      "first": "Illumination: Inverse Square & Cosine Law",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Grouped demand and current",
+      "state": "candidate",
+      "first": "Load Factor, Demand Factor & Diversity Factor",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "EE",
+      "title": "Corrected conductor ampacity",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "EE",
+      "title": "Bundled conductor equivalent GMR",
+      "state": "tentative",
+      "first": "Bundled conductor equivalent GMR",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Line inductance and reactance",
+      "state": "candidate",
+      "first": "Geometric Mean Radius (GMR) & GMD",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Travelling wave reflection",
+      "state": "tentative",
+      "first": "Surge Impedance & SIL (Surge Impedance Loading)",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Underground cable insulation and capacitance",
+      "state": "tentative",
+      "first": "Underground cable insulation and capacitance",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Level-support sag and tension",
+      "state": "tentative",
+      "first": "Level-support sag and tension",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Exact catenary sag and length",
+      "state": "tentative",
+      "first": "Level-support sag and tension",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Transmission voltage regulation and efficiency",
+      "state": "tentative",
+      "first": "Transmission voltage regulation and efficiency",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Capacity, utilization and plant use factors",
+      "state": "tentative",
+      "first": "Capacity, utilization and plant use factors",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Hydroelectric power",
+      "state": "candidate",
+      "first": "Hydroelectric power",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Thermal efficiency and heat rate",
+      "state": "tentative",
+      "first": "Thermal efficiency and heat rate",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Two-part and three-part tariffs",
+      "state": "tentative",
+      "first": "Battery charge and stored energy estimate",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Conductor resistance and temperature",
+      "state": "tentative",
+      "first": "Conductor resistance and temperature",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Series and parallel resistance",
+      "state": "tentative",
+      "first": "Series and parallel resistance",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Joule heating and electrolysis",
+      "state": "tentative",
+      "first": "Joule heating and electrolysis",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Coulomb force and electric potential",
+      "state": "tentative",
+      "first": "Coulomb force and electric potential",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Capacitance geometry",
+      "state": "tentative",
+      "first": "Capacitance geometry",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Layered dielectric capacitor",
+      "state": "tentative",
+      "first": "Layered dielectric capacitor",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Capacitor combinations and pressure",
+      "state": "tentative",
+      "first": "Capacitor combinations and pressure",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Series RLC transient damping",
+      "state": "tentative",
+      "first": "Series RLC transient damping",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Waveform RMS and average",
+      "state": "candidate",
+      "first": "Ohm's law and basic DC power",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Harmonic RMS and real power",
+      "state": "tentative",
+      "first": "Ideal full-wave bridge rectifier average voltage",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Parallel resonance quality factor",
+      "state": "candidate",
+      "first": "Parallel resonance quality factor",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Complex AC power",
+      "state": "tentative",
+      "first": "Harmonic RMS and real power",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Alternator winding factors and generated EMF",
+      "state": "tentative",
+      "first": "Alternator winding factors and generated EMF",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Synchronous impedance test",
+      "state": "candidate",
+      "first": "Ohm's law and basic DC power",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Wye-delta starting ratios",
+      "state": "candidate",
+      "first": "Balanced Three-Phase Power (Line Values)",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Blocked-rotor equivalent impedance",
+      "state": "candidate",
+      "first": "Ohm's law and basic DC power",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "DC motor speed and torque",
+      "state": "tentative",
+      "first": "Armature winding paths and current",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Armature winding paths and current",
+      "state": "tentative",
+      "first": "Simplex lap winding",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Hysteresis and eddy current loss scaling",
+      "state": "tentative",
+      "first": "Hysteresis and eddy current loss scaling",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Magnetic force and coil torque",
+      "state": "tentative",
+      "first": "Magnetic force and coil torque",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Magnetic field of wire, coil and solenoid",
+      "state": "tentative",
+      "first": "Magnetic field of wire, coil and solenoid",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Toroid and parallel conductor force",
+      "state": "tentative",
+      "first": "Toroid and parallel conductor force",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Faraday induction and motional EMF",
+      "state": "tentative",
+      "first": "Luminous flux and solid angle",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Mutual and coupled inductance",
+      "state": "tentative",
+      "first": "Mutual and coupled inductance",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Gauss law and electric field",
+      "state": "tentative",
+      "first": "Gauss law and electric field",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Potential gradient and Poisson equation",
+      "state": "tentative",
+      "first": "Field and potential distinctions",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Maxwell field equations",
+      "state": "tentative",
+      "first": "Magnetic flux and flux density",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Wave propagation and skin depth",
+      "state": "tentative",
+      "first": "Travelling wave reflection",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Hermetic motor-compressor disconnect",
+      "state": "tentative",
+      "first": "Three-phase distribution transformer rated current",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "Multiple motor feeder minimum ampacity",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "Multiple motor feeder non-time-delay fuse study method",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "Generator conductor minimum ampacity",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "Supervised transformer protection classroom case",
+      "state": "tentative",
+      "first": "Three-phase distribution transformer rated current",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "Capacitor circuit conductor minimum ampacity",
+      "state": "tentative",
+      "first": "Three-phase distribution transformer rated current",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "Solar photovoltaic conductor sizing study rule",
+      "state": "tentative",
+      "first": "Single Line-to-Ground (SLG) Fault Current",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "EE",
+      "title": "Boiler horsepower and evaporation equivalent",
+      "state": "tentative",
+      "first": "Boiler horsepower and evaporation equivalent",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Exponent, Radical and Logarithm Laws",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Factoring and Inequality Rules",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Straight Lines and Slope",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Right Triangle and Fundamental Trigonometric Identities",
+      "state": "candidate",
+      "first": "Right Triangle and Fundamental Trigonometric Identities",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Sum and Difference Identities",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Differentiation Product and Quotient Rules",
+      "state": "candidate",
+      "first": "Derivatives of Common Functions & Chain Rule",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Critical Points, Extrema and Inflection Points",
+      "state": "tentative",
+      "first": "Stationary points",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Basic Antiderivatives and U-Substitution",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Trigonometric Substitution and Partial Fractions",
+      "state": "tentative",
+      "first": "Trigonometric Substitution and Partial Fractions",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Area Between Curves and Average Function Value",
+      "state": "tentative",
+      "first": "Area Between Curves and Average Function Value",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Volumes of Revolution: Disk, Washer and Shell",
+      "state": "candidate",
+      "first": "Volumes of Revolution: Disk, Washer and Shell",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Improper Integrals",
+      "state": "candidate",
+      "first": "Basic Antiderivatives and U-Substitution",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Ohm's law and basic DC power",
+      "state": "candidate",
+      "first": "Ohm's law and basic DC power",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Voltage divider (unloaded)",
+      "state": "tentative",
+      "first": "Voltage divider (unloaded)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Current divider (two parallel resistors)",
+      "state": "tentative",
+      "first": "Current divider (two parallel resistors)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Kirchhoff's current and voltage laws",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Millman's theorem (parallel voltage-source branches)",
+      "state": "candidate",
+      "first": "Ohm's law and basic DC power",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Magnetic flux and flux density",
+      "state": "tentative",
+      "first": "Magnetic flux and flux density",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "DC motor starting resistance",
+      "state": "candidate",
+      "first": "Ohm's law and basic DC power",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Transformer short-circuit test (single phase)",
+      "state": "tentative",
+      "first": "Transformer short-circuit test (single phase)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Open-delta transformer bank capacity",
+      "state": "tentative",
+      "first": "Open-delta transformer bank capacity",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Circular motion and frictionless banking",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Linear spring energy",
+      "state": "candidate",
+      "first": "Linear spring energy",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Young's modulus in linear elasticity",
+      "state": "candidate",
+      "first": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Maximum transverse shear stress in solid beams",
+      "state": "candidate",
+      "first": "Critical Points, Extrema and Inflection Points",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Buoyant force and floating fraction",
+      "state": "candidate",
+      "first": "Buoyant force and floating fraction",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Perpetuity present worth",
+      "state": "candidate",
+      "first": "Compound Interest & Future/Present Worth",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Annuity due present and future worth",
+      "state": "candidate",
+      "first": "Compound Interest & Future/Present Worth",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Capital recovery and sinking fund factors",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Equal-distance average speed",
+      "state": "tentative",
+      "first": "Equal-distance average speed",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Quadratic mean (root mean square)",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Radius of curvature of a graph",
+      "state": "candidate",
+      "first": "Radius of curvature of a graph",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Newton's law of cooling",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Eigenvalues of a square matrix",
+      "state": "candidate",
+      "first": "Eigenvalues of a square matrix",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Gradient and directional derivative",
+      "state": "candidate",
+      "first": "Gradient and directional derivative",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Divergence and curl of a vector field",
+      "state": "candidate",
+      "first": "Divergence and curl of a vector field",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Conditional probability and multiplication rule",
+      "state": "candidate",
+      "first": "Conditional probability and multiplication rule",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Poisson distribution",
+      "state": "candidate",
+      "first": "Poisson distribution",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Multinomial distribution",
+      "state": "candidate",
+      "first": "Permutations, Combinations & Binomial Probability",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Thevenin and Norton source equivalence",
+      "state": "tentative",
+      "first": "Short-circuit test",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Ideal full-wave bridge rectifier average voltage",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "AM modulation index and sidebands",
+      "state": "tentative",
+      "first": "AM modulation index and sidebands",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Ideal buck converter duty ratio",
+      "state": "tentative",
+      "first": "Ideal buck converter duty ratio",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Circuit breaker three-phase apparent interrupting power",
+      "state": "tentative",
+      "first": "Symmetrical Three-Phase Fault Current",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Measurement error and percentage error",
+      "state": "tentative",
+      "first": "Measurement error and percentage error",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Current transformer ratio (ideal)",
+      "state": "tentative",
+      "first": "Current transformer ratio (ideal)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Negative-feedback closed-loop gain",
+      "state": "tentative",
+      "first": "Negative-feedback closed-loop gain",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Second-order damping ratio and natural frequency",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Relative experimental discrepancy",
+      "state": "tentative",
+      "first": "Relative experimental discrepancy",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Three-phase distribution transformer rated current",
+      "state": "candidate",
+      "first": "Balanced Three-Phase Power (Line Values)",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Battery charge and stored energy estimate",
+      "state": "candidate",
+      "first": "Battery charge and stored energy estimate",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Solar cell conversion efficiency",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Thin lens equation and signed magnification",
+      "state": "candidate",
+      "first": "Thin lens equation and signed magnification",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Unsigned binary positional value",
+      "state": "candidate",
+      "first": "Unsigned binary positional value",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Clock period and instruction execution time",
+      "state": "candidate",
+      "first": "Clock period and instruction execution time",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Boolean identities and De Morgan laws",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Ideal ADC quantization step",
+      "state": "candidate",
+      "first": "Ideal ADC quantization step",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Pollutant mass flow rate",
+      "state": "tentative",
+      "first": "Pollutant mass flow rate",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Thermal expansion and constrained stress",
+      "state": "candidate",
+      "first": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "PERT expected activity duration and variance",
+      "state": "tentative",
+      "first": "PERT expected activity duration and variance",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Critical path total float",
+      "state": "candidate",
+      "first": "Critical path total float",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Contribution margin and operating profit",
+      "state": "candidate",
+      "first": "Contribution margin and operating profit",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Pearson correlation coefficient",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Simple least-squares linear regression",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Confidence interval for population mean (unknown variance)",
+      "state": "tentative",
+      "first": "Confidence interval for population mean (unknown variance)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "One-sample t statistic",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "One-way ANOVA F statistic",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Bisection root iteration",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Newton-Raphson iteration",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Secant method iteration",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Composite trapezoidal quadrature",
+      "state": "candidate",
+      "first": "Basic Antiderivatives and U-Substitution",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Composite Simpson one-third quadrature",
+      "state": "candidate",
+      "first": "Basic Antiderivatives and U-Substitution",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Euler method for ordinary differential equations",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Linear interpolation",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    }
+  ]
+}
