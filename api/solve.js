@@ -984,7 +984,7 @@ export default async function handler(req, res) {
     // Do not bypass image-dependent or ambiguous reference-based questions.
     let ownerReasoning=null;
     if(ownerMethodBank&&!needsVision){
-      try{ownerReasoning=(await import('./_knowledge/reasoning-engine.mjs')).solveOwnerReasoning;}catch(e){console.warn('Owner reasoning unavailable',e?.message);}
+      try{const legacy=(await import('./_knowledge/reasoning-engine.mjs')).solveOwnerReasoning; const planner=(await import('./_knowledge/equation-planner.mjs')).solveOwnerEquationText; ownerReasoning=p=>planner(p)||legacy(p);}catch(e){console.warn('Owner reasoning unavailable',e?.message);}
     }
     if(ownerReasoning&&!batching&&!extracting&&typeof textPrompt==='string'){
       const p=ownerReasoning({question:textPrompt,answer:'',...(quick?{quickOnly:true}:{})});
