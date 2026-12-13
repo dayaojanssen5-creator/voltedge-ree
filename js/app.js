@@ -2702,17 +2702,27 @@ function veProvisionalSymbolCandidate(primary,local,candidate,confidence,n,first
  if(!candidate||candidate.needsImage!==false||candidate.scanStatus!=='OK'||!Number.isFinite(confidence)||confidence<75)return null;
  const number=t=>Number(String(t??'').match(/^\s*(\d{1,4})[.)]\s/)?.[1]??NaN);
  if(number(primary)!==n||number(local)!==n||number(candidate.question)!==n)return null;
- if(veIntegrityDecision(candidate.question,primary,100,false)!=='compared — full text agrees')return null;
- const p=veIntegrityParts(candidate.question);
+ const p=veIntegrityParts(candidate.question), firstReading=veIntegrityParts(primary);
+ if(!p?.unique||!firstReading?.unique)return null;
+ // Compare only equivalent notation between independent vision readings.
+ // Keep strict source confirmation unchanged; all results here remain provisional.
+ const notation=t=>t.replace(/\bat t\s*=\s*(?=\d+(?:\.\d+)?\s+s\b)/g,'at ')
+ .replace(/\bf(?:''|″|")(?=\([a-z]\))/gu,"f''")
+ .replace(/\bf′(?=\([a-z]\))/gu,"f'");
+ if(notation(p.stem)!==notation(firstReading.stem))return null;
  // Provisional evidence only: damaged option glyph before a numeric expression.
  const localEvidence=String(local??'').replace(/(^|\n)([ \t]*)([A-D])\3[.)]/gi,(m,line,space,letter)=>line+space+letter.toUpperCase()+'.')
  .replace(/(^|\n)([ \t]*)([A-D])[ \t]*(?=[lI1]\s*[+−-])/g,'$1$2$3. ');
  const l=veIntegrityParts(localEvidence);
- if(!p?.unique||!l?.unique)return null;
+ if(!l?.unique)return null;
+ const visionChoicesAgree=p.choices.every((v,i)=>notation(v)===notation(firstReading.choices[i]));
+ // If a whole-page distractor was misread, accept a provisional candidate only
+ // when every isolated-crop choice agrees literally with independent local OCR.
+ if(!visionChoicesAgree&&!p.choices.every((v,i)=>v===l.choices[i]))return null;
  // This equivalence is ONLY evidence for a provisional result, never source confirmation.
  // Map common glyph confusions into comparison markers. Preserve all digits, signs,
  // ordinary words, choice order, other prefixes and operating conditions.
- const glyphs=t=>t
+ const glyphs=t=>notation(t)
  .replace(/(\d)\s*k[ΩQ](?=\s|[.,;)]|$)/gu,'$1 [k-ohm]')
  .replace(/(\d)\s*(?:Ω|Q)(?=\s|[.,;)]|$)/gu,'$1 [ohm]')
  .replace(/(\d)\s*(?:µF|uF|pF)(?=\s|[.,;)]|$)/g,'$1 [uncertain-farad]')
