@@ -39,3 +39,131 @@ export function retrieveOwnerMethods(questions){
  }
  return output.join('');
 }
+
+
+// Independent per-question method recognition. Maps reusable domain/target cues to
+// canonical Vault entries. Do not read the answer options, stored worked answers,
+// or previous final numbers. A candidate is a hypothesis, not a verified answer.
+const CANDIDATES=[
+[/\b(?:power factor|pf)\b/i,/\b(?:capacitor|compensat|correct|improv)/i,['Power Factor Correction Capacitor kVAR']],
+[/\btransformer\b/i,/\b(?:fault|short.circuit current)\b/i,['Symmetrical Three-Phase Fault Current','Three-phase distribution transformer rated current']],
+[/\btransformer\b/i,/\b(?:turns|emf|voltage ratio)\b/i,['Transformer EMF Equation & Turns Ratio']],
+[/\btransformer\b/i,/\b(?:regulation|efficiency|copper loss|iron loss|core loss)\b/i,['Transformer Voltage Regulation & Efficiency']],
+[/\b(?:induction motor|rotor)\b/i,/\b(?:slip|synchronous speed|rotor frequency)\b/i,['Synchronous Speed & Induction Motor Slip']],
+[/\b(?:induction motor|rotor)\b/i,/\b(?:torque|air.gap power|rotor loss)\b/i,['Induction Motor Power Flow & Torque']],
+[/\b(?:delta|wye|star|three.phase|3.phase)\b/i,/\b(?:real power|reactive power|apparent power|line current|phase current|line voltage|branch current)\b/i,['Balanced Three-Phase Power (Line Values)','Complex AC power']],
+[/\b(?:series RLC|series resonan)/i,/\b(?:frequency|quality factor|bandwidth)\b/i,['Series RLC Resonance & Quality Factor']],
+[/\b(?:parallel RLC|parallel resonan)/i,/\b(?:frequency|quality factor|bandwidth)\b/i,['Parallel resonance quality factor']],
+[/\b(?:inductor|capacitor)\b/i,/\b(?:stored energy|energy stored|energy in)\b/i,['Energy Stored in Inductor & Capacitor']],
+[/\b(?:transmission|overhead|transposed|conductor|line)\b/i,/\b(?:GMR|GMD|inductance|inductive reactance)\b/i,['Geometric Mean Radius (GMR) & GMD','Line inductance and reactance']],
+[/\b(?:transmission|overhead|transposed|line)\b/i,/\b(?:capacitance|charging current)\b/i,['Transmission Line Capacitance to Neutral']],
+[/\b(?:per.unit|pu|p\.u\.)\b/i,/\b(?:base|impedance)\b/i,['Per-Unit Impedance Base Conversion']],
+[/\b(?:hydro|hydroelectric|hydropower|turbine)\b/i,/\b(?:net head|discharge|flow)\b/i,['Hydroelectric power']],
+[/\b(?:resistor|resistance|ohmic)\b/i,/\b(?:power|voltage|current)\b/i,["Ohm's law and basic DC power",'Series and parallel resistance']],
+[/\b(?:illumination|illuminance|lux|lamp|candela)\b/i,/\b(?:distance|angle|height|surface)\b/i,['Illumination: Inverse Square & Cosine Law']],
+[/\b(?:load factor|demand factor|diversity factor|coincident demand)\b/i,/./,['Load Factor, Demand Factor & Diversity Factor']],
+[/\b(?:first cost|salvage|book value|depreciation)\b/i,/\b(?:depreciation|useful life|book value)\b/i,['Straight-Line & Declining Balance Depreciation']],
+[/\b(?:fixed cost|variable cost|contribution margin|selling price)\b/i,/\b(?:break.even|profit|margin)\b/i,['Break-Even Point (Engineering Economy)','Contribution margin and operating profit']],
+[/\b(?:interest|investment|principal|lump.sum|compounded)\b/i,/\b(?:future value|future worth|present value|present worth|effective annual|nominal annual)\b/i,['Compound Interest & Future/Present Worth']],
+[/\b(?:deposit|deposits|payment|payments|annuity)\b/i,/\b(?:beginning of|first deposit today|annuity due)\b/i,['Annuity due present and future worth']],
+[/\b(?:annual deposit|annual payment|loan|sinking fund|capital recovery)\b/i,/\b(?:accumulate|repay|annual payment|capital recovery|sinking fund)\b/i,['Capital recovery and sinking fund factors','Uniform Series (Annuity) Present & Future Worth']],
+[/\b(?:perpetuity|forever|in perpetuity)\b/i,/\b(?:present worth|present value|payment|income)\b/i,['Perpetuity present worth']],
+[/\b(?:Carnot|reversible heat engine|refrigerator|heat pump)\b/i,/\b(?:COP|efficiency|coefficient of performance)\b/i,['Carnot Heat Engine & Refrigerator COP']],
+[/\b(?:ideal gas|gas constant)\b/i,/\b(?:isothermal|isothermally|adiabatic|polytropic|reversible compression|reversible expansion)\b/i,['Polytropic, Isothermal & Adiabatic Processes','Ideal Gas Law & First Law of Thermodynamics']],
+[/\b(?:ideal gas|gas constant)\b/i,/\b(?:pressure|volume|temperature|mass|internal energy)\b/i,['Ideal Gas Law & First Law of Thermodynamics']],
+[/\b(?:pipe|nozzle|fluid|flow)\b/i,/\b(?:Darcy|friction head|Reynolds|friction factor)\b/i,['Darcy-Weisbach Pipe Head Loss & Reynolds Number']],
+[/\b(?:pipe|nozzle|fluid|flow)\b/i,/\b(?:continuity|outlet velocity|inlet velocity|incompressible|Bernoulli|pressure difference)\b/i,['Fluid Mechanics: Continuity & Bernoulli Equation']],
+[/\b(?:bar|rod|steel|temperature)\b/i,/\b(?:thermal stress|expansion coefficient|thermal expansion|fully restrained|fully constrained)\b/i,['Thermal expansion and constrained stress']],
+[/\b(?:bar|rod|axial|Young.s modulus|strain)\b/i,/\b(?:tensile stress|axial stress|elongation|strain|modulus)\b/i,["Strength of Materials: Axial Stress, Strain & Hooke's Law","Young's modulus in linear elasticity"]],
+[/\b(?:shaft|beam|torsion|bending)\b/i,/\b(?:torque|torsional|bending stress|angle of twist|section modulus)\b/i,['Torsion in Circular Shafts & Beam Bending Stress']],
+[/\b(?:beam|support|pivot)\b/i,/\b(?:reaction|equilibrium|moment)\b/i,['Static equilibrium']],
+[/\b(?:projectile|launched|thrown)\b/i,/\b(?:range|height|flight time|time of flight)\b/i,['Projectile Motion (Range & Max Height)']],
+[/\b(?:spring|spring constant)\b/i,/\b(?:compression|extension|elastic energy|potential energy|energy stored|stored energy)\b/i,['Linear spring energy']],
+[/\b(?:spring|block|mass|particle|body|object)\b/i,/\b(?:kinetic energy|potential energy|vertical drop|maximum compression|momentum|impulse)\b/i,['Work, Kinetic Energy & Impulse-Momentum']],
+[/\b(?:floating|buoyancy|buoyant|displaced fluid)\b/i,/\b(?:density|submerged|displaced|force)\b/i,['Buoyant force and floating fraction']],
+[/\b(?:circular motion|centripetal|banking|banked curve)\b/i,/\b(?:speed|radius|acceleration|force|angle)\b/i,['Circular motion and frictionless banking']],
+[/\b(?:molarity|molality|diluted|dilution|solute|solution)\b/i,/\b(?:molarity|molality|concentration|pH|solute)\b/i,['Chemistry: Molarity, Molality & Dilution']],
+[/\b(?:op.amp|operational amplifier)\b/i,/\b(?:gain|output voltage|input resistance|feedback)\b/i,['Operational Amplifier Gain (Inverting & Non-Inverting)']],
+[/\b(?:BJT|transistor)\b/i,/\b(?:collector current|base current|emitter current|current gain|beta|alpha)\b/i,['BJT Transistor Bias & Current Gain']],
+[/\b(?:ADC|analog.to.digital)\b/i,/\b(?:quantization|codes|resolution|step size)\b/i,['Ideal ADC quantization step']],
+[/\b(?:binary|base.two)\b/i,/\b(?:decimal|unsigned|positional|maximum value)\b/i,['Unsigned binary positional value']],
+[/\b(?:clock|processor|CPU|instruction)\b/i,/\b(?:clock period|cycles|execution time|frequency)\b/i,['Clock period and instruction execution time']],
+[/\b(?:battery|cell)\b/i,/\b(?:ampere.hours|Ah|charge capacity|stored energy|Wh|capacity)\b/i,['Battery charge and stored energy estimate']],
+[/\b(?:solar cell|photovoltaic|PV module|solar panel)\b/i,/\b(?:irradiance|conversion efficiency|output power)\b/i,['Solar cell conversion efficiency']],
+[/\b(?:lens|thin lens|focal length)\b/i,/\b(?:image distance|object distance|magnification|focal length)\b/i,['Thin lens equation and signed magnification']],
+[/\b(?:Shannon|channel|bandwidth)\b/i,/\b(?:capacity|signal.to.noise|SNR|decibel)\b/i,['Shannon-Hartley Channel Capacity & Decibels']],
+[/\b(?:PERT|optimistic time|pessimistic time)\b/i,/\b(?:duration|variance|expected time|standard deviation)\b/i,['PERT expected activity duration and variance']],
+[/\b(?:critical path|activity|schedule)\b/i,/\b(?:total float|early start|late start|slack)\b/i,['Critical path total float']],
+[/\b(?:arithmetic progression|arithmetic sequence|geometric progression|geometric series|geometric sequence)\b/i,/\b(?:term|sum|ratio|difference)\b/i,['Arithmetic & Geometric Progressions (AP & GP)']],
+[/\b(?:complex number|rectangular form|polar form)\b/i,/\b(?:modulus|magnitude|argument|angle|convert)\b/i,['Complex Number Polar & Rectangular Conversion']],
+[/\b(?:complex number|polar form|De Moivre)\b/i,/\b(?:power|root|Euler)\b/i,["De Moivre's Theorem & Euler's Formula"]],
+[/\b(?:quadratic equation|quadratic polynomial)\b/i,/\b(?:roots?|discriminant)\b/i,['Quadratic Formula & Discriminant']],
+[/\b(?:right triangle|opposite side|adjacent side)\b/i,/\b(?:sin|cos|tan|hypotenuse|angle)\b/i,['Right Triangle and Fundamental Trigonometric Identities']],
+[/\b(?:slope|line through points)\b/i,/\b(?:point|line|slope)\b/i,['Straight Lines and Slope']],
+[/\b(?:distance)\b/i,/\b(?:points|point|line)\b/i,['Distance Between Two Points & Point-to-Line']],
+[/\b(?:derivative|differentiate)\b/i,/\b(?:at x|polynomial|function|chain rule|f\(x\))/i,['Derivatives of Common Functions & Chain Rule','Differentiation Product and Quotient Rules']],
+[/\b(?:maximum|minimum|extremum|extrema)\b/i,/\b(?:area|perimeter|volume|stationary|optimization|function)\b/i,['Critical Points, Extrema and Inflection Points']],
+[/\b(?:integral|integrate)\b/i,/\b(?:product|parts|e\^x|x\s+e\^x)/i,['Standard Integration Formulas & Integration by Parts']],
+[/\b(?:integral|integrate|antiderivative)\b/i,/\b(?:from|definite|substitution|polynomial)\b/i,['Basic Antiderivatives and U-Substitution']],
+[/\b(?:area)\b/i,/\b(?:between curves|average function value|bounded by)\b/i,['Area Between Curves and Average Function Value']],
+[/\b(?:rotate|rotating|revolution)\b/i,/\b(?:volume|disk|washer|shell)\b/i,['Volumes of Revolution: Disk, Washer and Shell']],
+[/\b(?:vector|vectors)\b/i,/\b(?:dot product|cross product|angle between)\b/i,['Vector Dot Product & Cross Product']],
+[/\b(?:gradient|directional derivative)\b/i,/./,['Gradient and directional derivative']],
+[/\b(?:divergence|curl)\b/i,/./,['Divergence and curl of a vector field']],
+[/\b(?:matrix|matrices)\b/i,/\b(?:determinant|inverse|Cramer|invertible|nonsingular)\b/i,["Matrices: 2×2 Determinant, Inverse & Cramer's Rule"]],
+[/\b(?:matrix|matrices)\b/i,/\b(?:eigenvalue|eigenvalues|eigenvector)\b/i,['Eigenvalues of a square matrix']],
+[/\b(?:choose|select|arrange|combinations|permutations|independent trials|success probability|fair coin|binomial)\b/i,/\b(?:probability|combinations|arrangements|selections|ways|successes|heads|tails)\b/i,['Permutations, Combinations & Binomial Probability']],
+[/\b(?:conditional probability|given that)\b|P\(A\|B\)/i,/\bprobability\b|P\(/i,['Conditional probability and multiplication rule']],
+[/\b(?:Poisson|mean count|events per)\b/i,/\b(?:probability|events|mean count)\b/i,['Poisson distribution']],
+[/\b(?:sample variance|z.score|normal distribution|population standard deviation)\b/i,/\b(?:variance|z.score|normal|observation)\b/i,['Normal Distribution Z-Score & Sample Variance']],
+[/\b(?:one.sample|sample mean|hypothesized mean)\b/i,/\b(?:t.statistic|t score|t test)\b/i,['One-sample t statistic']],
+[/\b(?:linear regression|least.squares|regression line)\b/i,/\b(?:slope|intercept|predict|regression)\b/i,['Simple least-squares linear regression']],
+[/\b(?:correlation coefficient|Pearson)\b/i,/./,['Pearson correlation coefficient']],
+[/\b(?:dy\/dx|differential equation|initial condition)\b/i,/\b(?:first.order|initial condition|solve|y at)\b/i,['First-Order Linear Differential Equation']],
+[/\b(?:second.order|y''|characteristic equation)\b/i,/\b(?:differential equation|homogeneous|roots|characteristic)\b/i,['Second-Order Homogeneous Linear ODE (Constant Coeff.)']],
+[/\b(?:Laplace)\b/i,/\b(?:transform|inverse)\b/i,['Laplace Transform Table (Board Exam Essentials)']],
+[/\b(?:Fourier)\b/i,/\b(?:odd|even|symmetry|sine|cosine|coefficients)\b/i,['Fourier symmetry']],
+[/\b(?:Newton.Raphson)\b/i,/\b(?:iterate|iteration|root|guess)\b/i,['Newton-Raphson iteration']],
+[/\b(?:Simpson)\b/i,/\b(?:rule|integral|quadrature)\b/i,['Composite Simpson one-third quadrature']],
+[/\b(?:trapezoidal)\b/i,/\b(?:rule|integral|quadrature)\b/i,['Composite trapezoidal quadrature']],
+[/\b(?:interpolation|interpolate)\b/i,/./,['Linear interpolation']],
+[/\b(?:curvature|radius of curvature)\b/i,/./,['Radius of curvature of a graph']],
+[/\b(?:cooling|ambient temperature)\b/i,/\b(?:temperature|minutes|cooling)\b/i,["Newton's law of cooling"]],
+[/\b(?:quadratic mean|root mean square|RMS)\b/i,/\b(?:values|data|numbers|sample|mean)\b/i,['Quadratic mean (root mean square)']],
+[/\b(?:material|material property|property)\b/i,/\b(?:absorb|absorption|absorbs|fracture|energy)\b/i,['Material toughness']],
+[/\b(?:cyclic|alternating|repeated)\b/i,/\b(?:stress|loading|failure|crack)\b/i,['Fatigue']],
+[/\b(?:engineer|engineering)\b/i,/\b(?:public safety|endanger|hazard|ethical|responsible action)\b/i,['Public safety and engineering responsibility']]
+];
+const stopWords=new Set('a an the of in to on at by with for from and or it is are be was were has have given find calculate determine compute what which how much many value using use required answer quantity total actual ideal method condition where when step units one two three item'.split(' '));
+const tokens=s=>[...new Set(String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w.length>=3&&!stopWords.has(w)&&!/^\d+$/.test(w)).map(w=>w.length>5&&w.endsWith('s')?w.slice(0,-1):w))];
+const stemOf=q=>String(q||'').split(/(?:^|\s)A[.)]\s+/)[0].slice(0,12000);
+const specialMethods={
+ 'Material toughness':{title:'Material toughness',formula:'Concept: energy absorbed per unit volume to fracture',usage:'Distinguish toughness from elastic resilience, hardness and stiffness.',trap:'Do not confuse toughness with ductility or strength.',verification:'general-concept'},
+ 'Public safety and engineering responsibility':{title:'Public safety and engineering responsibility',formula:'Concept: prioritize protection of the public',usage:'Report material hazards through responsible channels and seek corrective action; escalate protective action if necessary.',trap:'Do not claim a specific legal duty without the applicable authority.',verification:'general-concept'}
+};
+export function identifyOwnerMethodCandidates(question,references=[]){
+ const stem=stemOf(question);
+ if(/\b(?:PEC|Philippine Electrical Code|RA\s*7920)\b/i.test(stem))return {state:'reference-required',candidates:[],guidance:'Identify the official applicable code edition, article/table and installation conditions. Use no guessed code values.'};
+ if(/\b(?:diagram|figure|shown below|shown above)\b/i.test(stem))return {state:'image-required',candidates:[],guidance:'Inspect the original figure before selecting a method.'};
+ const byTitle=new Map(references.map(e=>[e.title,e]));for(const e of Object.values(specialMethods))if(!byTitle.has(e.title))byTitle.set(e.title,e);
+ const found=new Map();
+ for(const [domain,target,titles] of CANDIDATES)if(domain.test(stem)&&target.test(stem))for(const title of titles){const e=byTitle.get(title);if(e&&!found.has(title))found.set(title,e);}
+ if(found.size)return {state:'candidate',candidates:[...found.values()].slice(0,6),guidance:'Check the requested quantity, conditions and units; use only compatible candidates. Combine methods if required.'};
+ const q=tokens(stem),rank=references.map(e=>{
+  const title=new Set(tokens(e.title)),body=new Set(tokens([e.topic,e.usage,e.condition,e.trap].join(' ')));
+  const a=q.filter(w=>title.has(w)).length,b=q.filter(w=>body.has(w)).length;
+  return {e,a,b,score:5*a+Math.min(b,5)};
+ }).filter(x=>x.a>=2||(x.a>=1&&x.b>=3)).sort((a,b)=>b.score-a.score);
+ if(rank.length)return {state:'tentative',candidates:rank.slice(0,3).map(x=>x.e),guidance:'Vocabulary similarity only; independently establish applicability.'};
+ return {state:'unmatched',candidates:[],guidance:'No reliable Vault match. Derive from first principles or request the specific missing data; never force a formula.'};
+}
+export function ownerMethodCandidateContext(records,references=[]){
+ const rows=[];
+ for(const [i,record] of records.slice(0,20).entries()){
+  const id=String(record.id??i+1).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,48)||String(i+1);
+  const found=identifyOwnerMethodCandidates(record.question,references);
+  const methods=found.candidates.slice(0,4).map(e=>[e.title,e.formula||'Concept',e.usage?'Use: '+e.usage:'',e.trap?'Trap: '+e.trap:'',e.verification?'Review status: '+e.verification:''].filter(Boolean).join(' | ').replace(/\s+/g,' ').slice(0,850));
+  rows.push('Question '+id+' ['+found.state+']: '+found.guidance+(methods.length?'\n'+methods.join('\n'):''));
+ }
+ return rows.join('\n').slice(0,14000);
+}
