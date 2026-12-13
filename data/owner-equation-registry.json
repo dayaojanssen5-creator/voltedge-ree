@@ -52,7 +52,23 @@
         "status": "arithmetic-cross-check"
       },
       "status": "structured-review-required",
-      "executionEnabled": false
+      "executionEnabled": false,
+      "plannerValidation": {
+        "model": "threePhase",
+        "assumption": "balanced-rms-lagging-load",
+        "given": {
+          "v": 400,
+          "i": 20,
+          "pf": 0.8
+        },
+        "expected": {
+          "s": 13856.406460551018,
+          "p": 11085.125168440814,
+          "q": 8313.843876330611
+        },
+        "status": "subset-numerically-cross-checked",
+        "limitations": "Only listed targets checked; other equations and original examples not certified."
+      }
     },
     {
       "id": "vault-002",
@@ -330,7 +346,22 @@
         "status": "arithmetic-cross-check"
       },
       "status": "structured-review-required",
-      "executionEnabled": false
+      "executionEnabled": false,
+      "plannerValidation": {
+        "model": "induction",
+        "assumption": "steady-motoring",
+        "given": {
+          "f": 50,
+          "p": 4,
+          "nr": 1440
+        },
+        "expected": {
+          "ns": 1500,
+          "s": 0.04
+        },
+        "status": "subset-numerically-cross-checked",
+        "limitations": "Only listed targets checked; other equations and original examples not certified."
+      }
     },
     {
       "id": "vault-012",
@@ -384,7 +415,21 @@
         "status": "arithmetic-cross-check"
       },
       "status": "structured-review-required",
-      "executionEnabled": false
+      "executionEnabled": false,
+      "plannerValidation": {
+        "model": "induction",
+        "assumption": "steady-motoring",
+        "given": {
+          "s": 0.04,
+          "pc": 800
+        },
+        "expected": {
+          "pg": 20000,
+          "pm": 19200
+        },
+        "status": "subset-numerically-cross-checked",
+        "limitations": "Only listed targets checked; other equations and original examples not certified."
+      }
     },
     {
       "id": "vault-013",
@@ -3694,7 +3739,21 @@
         "status": "arithmetic-cross-check"
       },
       "status": "structured-review-required",
-      "executionEnabled": false
+      "executionEnabled": false,
+      "plannerValidation": {
+        "model": "dc",
+        "assumption": "single-ohmic-resistor",
+        "given": {
+          "v": 120,
+          "r": 24
+        },
+        "expected": {
+          "i": 5,
+          "p": 600
+        },
+        "status": "subset-numerically-cross-checked",
+        "limitations": "Only listed targets checked; other equations and original examples not certified."
+      }
     },
     {
       "id": "vault-140",
