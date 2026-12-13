@@ -779,6 +779,18 @@ function checkSupportedProblem(problem, detailed=false) {
 
 // A matching letter/text pair is an integrity check, not proof of engineering accuracy.
 // Do not rewrite an inconsistent AI answer to make it appear correct.
+// OWNER CHOICE EXPANSION START
+function ownerCanonicalChoice(problem,choices){
+ const raw=String(problem.answer||'').trim(),m=raw.match(/^([A-D])(?:[.)])?$/i);
+ const normalized=c=>String(c??'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim();
+ if(choices.length!==4||choices.map(c=>c.letter).join('')!=='ABCD'||choices.some(c=>!normalized(c.text))||new Set(choices.map(c=>normalized(c.text))).size!==4){
+  return {...problem,reviewRequired:true};
+ }
+ if(!m)return problem;
+ const choice=choices.find(c=>c.letter===m[1].toUpperCase());
+ return {...problem,answer:choice.letter+'. '+choice.text,choiceExpanded:true};
+}
+// OWNER CHOICE EXPANSION END
 function veScanQuickChoice(problem) {
   const q = String(problem.question || '');
   const a = String(problem.answer || '').trim();
@@ -1331,7 +1343,8 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         // Never let a text-only formula matcher override an answer that requires a diagram.
         const grounded = original ? {...item,question:original.question} : item;
         const checked = original?.needsImage === false ? checkSupportedProblem(grounded) : grounded;
-        return veScanQuickChoice(checked);
+        const candidate=ownerMethodBank && process.env.VERCEL_ENV==='preview' && process.env.VERCEL_GIT_COMMIT_REF==='owner-hybrid-phase11' ? ownerCanonicalChoice(checked,printedChoices(checked.question)) : checked;
+        return veScanQuickChoice(candidate);
       });
       return res.status(200).json({problems:[...localChecked,...problems], model: activeModel, scanStatus: responsePartial ? 'PARTIAL' : 'OK', ...(batching?{missingIds:batch.filter(q=>!recoveredById.has(q.id)).map(q=>q.id)}:{}), attempts, retryAfterSeconds});
     }
