@@ -68,6 +68,19 @@
         },
         "status": "subset-numerically-cross-checked",
         "limitations": "Only listed targets checked; other equations and original examples not certified."
+      },
+      "solverBinding": {
+        "model": "threePhase",
+        "variables": {
+          "v": "v",
+          "i": "i",
+          "s": "s",
+          "p": "p",
+          "q": "q",
+          "pf": "pf"
+        },
+        "status": "mapping-only",
+        "executionEnabled": false
       }
     },
     {
@@ -1076,7 +1089,18 @@
         "status": "hand-calculated-pending-independent-test"
       },
       "status": "structured-review-required",
-      "executionEnabled": false
+      "executionEnabled": false,
+      "solverBinding": {
+        "model": "breakEven",
+        "variables": {
+          "fixed": "fixed",
+          "price": "price",
+          "cost": "variable",
+          "quantity": "units"
+        },
+        "status": "mapping-only",
+        "executionEnabled": false
+      }
     },
     {
       "id": "vault-038",
@@ -2393,7 +2417,20 @@
         "status": "arithmetic-cross-check"
       },
       "status": "structured-review-required",
-      "executionEnabled": false
+      "executionEnabled": false,
+      "solverBinding": {
+        "model": "hydro",
+        "variables": {
+          "rho": "rho",
+          "g": "g",
+          "q": "flow",
+          "h": "head",
+          "eta": "eta",
+          "p": "power"
+        },
+        "status": "mapping-only",
+        "executionEnabled": false
+      }
     },
     {
       "id": "vault-089",
@@ -3753,6 +3790,17 @@
         },
         "status": "subset-numerically-cross-checked",
         "limitations": "Only listed targets checked; other equations and original examples not certified."
+      },
+      "solverBinding": {
+        "model": "dc",
+        "variables": {
+          "v": "v",
+          "i": "i",
+          "r": "r",
+          "p": "p"
+        },
+        "status": "mapping-only",
+        "executionEnabled": false
       }
     },
     {
@@ -4784,7 +4832,19 @@
         "status": "hand-calculated-pending-independent-test"
       },
       "status": "structured-review-required",
-      "executionEnabled": false
+      "executionEnabled": false,
+      "solverBinding": {
+        "model": "battery",
+        "variables": {
+          "current": "current",
+          "hours": "hours",
+          "charge": "charge",
+          "voltage": "voltage",
+          "energy": "energy"
+        },
+        "status": "mapping-only",
+        "executionEnabled": false
+      }
     },
     {
       "id": "vault-178",
@@ -4834,7 +4894,20 @@
         "status": "hand-calculated-pending-independent-test"
       },
       "status": "structured-review-required",
-      "executionEnabled": false
+      "executionEnabled": false,
+      "solverBinding": {
+        "model": "solar",
+        "variables": {
+          "v": "v",
+          "i": "i",
+          "p": "p",
+          "irradiance": "irradiance",
+          "area": "area",
+          "eta": "eta"
+        },
+        "status": "mapping-only",
+        "executionEnabled": false
+      }
     },
     {
       "id": "vault-179",
@@ -4931,7 +5004,18 @@
         "status": "hand-calculated-pending-independent-test"
       },
       "status": "structured-review-required",
-      "executionEnabled": false
+      "executionEnabled": false,
+      "solverBinding": {
+        "model": "clock",
+        "variables": {
+          "f": "f",
+          "period": "period",
+          "cycles": "cycles",
+          "time": "time"
+        },
+        "status": "mapping-only",
+        "executionEnabled": false
+      }
     },
     {
       "id": "vault-182",
