@@ -2550,6 +2550,34 @@ function calculatorSymbols(value = '') {
       } finally { clearTimeout(timer); clearTimeout(notice); }
     }
 
+    // OWNER PLAN CHECK START
+function veApplyPythonPlanResult(item,result){
+ const {calculationPlan,...out}=item;
+ if(item.calculationChecked===true||item.coordinatorKind!=='numerical')return out;
+ const a=String(item.answer||'').trim().match(/^([A-D])(?:[.)]|\s)/i)?.[1]?.toUpperCase();
+ const b=String(result?.answer||'').trim().match(/^([A-D])(?:[.)]|\s)/i)?.[1]?.toUpperCase();
+ const arithmetic=result?.arithmetic_checked===true&&Number.isFinite(result.value);
+ const agrees=arithmetic&&result.unique===true&&!!a&&a===b;
+ return {...out,pythonArithmeticChecked:arithmetic,pythonAgrees:agrees,pythonResult:arithmetic?{value:result.value,unit:String(result.unit||''),answer:result.answer||null}:null,reviewRequired:true,
+ coordinatorEvidence:agrees?'Python arithmetic agrees; formula applicability not independently verified':arithmetic?'Python calculation and AI answer do not uniquely agree':'Python plan unsupported or unavailable'};
+}
+    // OWNER PLAN CHECK END
+    async function veCheckOwnerPlans(items,questions,ownerId){
+      const allowed=items.filter(x=>x.calculationPlan&&x.coordinatorKind==='numerical'&&x.calculationChecked!==true);
+      if(!allowed.length)return items.map(x=>veApplyPythonPlanResult(x,null));
+      const records=allowed.flatMap(x=>{const q=questions.find(y=>y.id===x.batchId&&y.needsImage===false);return q?[{id:q.id,question:q.question,plan:x.calculationPlan}]:[];}).slice(0,10);
+      let results=[];
+      if(records.length&&currentAuthUser?.id===ownerId&&veAccountRole==='owner'){
+        const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+        try{
+          const {data:{session}}=await supabaseClient.auth.getSession();
+          if(session?.user?.id!==ownerId||!session.access_token)throw Error('Account changed');
+          const response=await fetch('/api/owner-hybrid',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({action:'calculate-plans',items:records}),signal:controller.signal});
+          if(response.ok){const data=await response.json();if(Array.isArray(data.results))results=data.results;}
+        }catch{}finally{clearTimeout(timer);}
+      }
+      return items.map(x=>veApplyPythonPlanResult(x,results.find(r=>r.id===x.batchId)));
+    }
     function orderSelectedFiles(fileList) {
       const arr = Array.from(fileList || []);
       if (arr.length <= 1) return arr;
@@ -3184,12 +3212,15 @@ function veAnswersAgree(question,a,b) {
             // Conservatively reserve room for the next request; server quota remains authoritative.
             providerBlockedUntil.set(provider, Date.now()+60000);
           }
-          for (const item of data.problems || []) {
+          const received=Array.isArray(data.problems)?data.problems:[];
+          const checkedItems=strictIntegrity?await veCheckOwnerPlans(received,pending,ownerId):received;
+          ensureOwner();
+          for (const item of checkedItems) {
             const q = pending.find(q => q.id === item.batchId);
             if (q && !solved.has(q.id)) {
               const draftId=`${uploadId}_${q.id}`;
               veQuickContext.set(draftId,{owner:ownerId, question:q.question, originalImage:page.image, image:q.needsImage !== false ? page.image : null});
-              solved.set(q.id, {...item, scanProvider:item.calculationSource==='owner-quantity-guard'?'server quantity calculation':data.model||provider, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
+              solved.set(q.id, {...item, scanProvider:item.calculationSource==='owner-quantity-guard'?'server quantity calculation':item.pythonArithmeticChecked?'AI + Python arithmetic check':data.model||provider, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
             }
           }
           for (const q of pending) if (!solved.has(q.id)) questionErrors.set(q.id, 'Incomplete AI response');
