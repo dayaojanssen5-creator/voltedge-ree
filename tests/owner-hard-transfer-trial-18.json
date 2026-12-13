@@ -1,0 +1,290 @@
+{
+  "description": "Original harder transfer trial, six per subject, self-authored; no OCR or provider calls",
+  "cases": [
+    [
+      "EE",
+      "Power Factor Correction Capacitor kVAR",
+      "A 100-kVA industrial installation draws current at 0.6 lagging PF. A shunt capacitor is installed so the supply kVA becomes 75 without changing useful power. Determine capacitor reactive rating.",
+      "35 kvar|45 kvar|60 kvar|80 kvar",
+      "A"
+    ],
+    [
+      "EE",
+      "Two-Wattmeter Method (Power & Angle)",
+      "In a balanced three-wire system one wattmeter indicates 18 kW while the other must be reversed to indicate 6 kW. Determine total active input.",
+      "24 kW|12 kW|18 kW|6 kW",
+      "B"
+    ],
+    [
+      "EE",
+      "Induction Motor Power Flow & Torque",
+      "A six-pole 60 Hz induction machine develops 18 kW mechanical power internally at 1140 rpm. Determine rotor I²R loss.",
+      "0.90 kW|0.9474 kW|1.8 kW|3 kW",
+      "B"
+    ],
+    [
+      "EE",
+      "Per-Unit Impedance Base Conversion",
+      "A machine reactance is 0.2 pu on 50 MVA and 10 kV bases. Express on 100 MVA and 20 kV bases.",
+      "0.4|0.2|0.1|0.8",
+      "C"
+    ],
+    [
+      "EE",
+      "Maximum Power Transfer Theorem (AC & DC)",
+      "A linear network seen at its output has open circuit RMS voltage 40 V and driving-point impedance 4+j3 ohms. Determine greatest average power deliverable to an adjustable complex load.",
+      "80 W|100 W|50 W|160 W",
+      "B"
+    ],
+    [
+      "EE",
+      "Transmission Line ABCD Parameters",
+      "A short feeder delivers 100 V at unity power factor to a 10 A load. Its series impedance is 2+j1 ohms. Determine magnitude of source voltage.",
+      "120.42 V|110 V|130 V|100 V",
+      "A"
+    ],
+    [
+      "ESAS",
+      "Uniform Series (Annuity) Present & Future Worth",
+      "A fund receives 2000 pesos at each year-end for four years. Interest is 10% effective annually. Determine the amount at the fourth year-end.",
+      "8000|9282|10210.2|8800",
+      "B"
+    ],
+    [
+      "ESAS",
+      "Ideal Gas Law & First Law of Thermodynamics",
+      "A sealed rigid vessel is heated electrically by 120 kJ while losing 30 kJ through its walls. Neglect kinetic and potential changes. Determine increase in internal energy.",
+      "150 kJ|90 kJ|120 kJ|30 kJ",
+      "B"
+    ],
+    [
+      "ESAS",
+      "Thermal expansion and constrained stress",
+      "A steel rod is held immovably at both ends. E=200 GPa and alpha=12e-6/K. Temperature rises 40 K. Determine magnitude of compressive stress.",
+      "48 MPa|96 MPa|120 MPa|192 MPa",
+      "B"
+    ],
+    [
+      "ESAS",
+      "Darcy-Weisbach Pipe Head Loss & Reynolds Number",
+      "A horizontal 100 m pipe of 0.2 m bore carries water at 3 m/s. Darcy friction factor is 0.02. Determine loss of total head, g=9.81 m/s².",
+      "4.587 m|9.174 m|2.294 m|45.87 m",
+      "A"
+    ],
+    [
+      "ESAS",
+      "Capital recovery and sinking fund factors",
+      "An equipment replacement costing 21000 pesos is due in two years. Equal deposits at each year-end earn 10% annually. Determine each deposit.",
+      "10500|10000|9500|11000",
+      "B"
+    ],
+    [
+      "ESAS",
+      "Torsion in Circular Shafts & Beam Bending Stress",
+      "A solid 40 mm diameter drive shaft transmits 10 kW at 1000 rpm. Determine maximum elastic torsional shear stress.",
+      "7.60 MPa|15.20 MPa|30.40 MPa|60.80 MPa",
+      "A"
+    ],
+    [
+      "MATH",
+      "Quadratic mean (root mean square)",
+      "Four equally weighted measurements are -2, 2, -4 and 4. Determine the square root of their mean squared magnitude.",
+      "0|3|3.1623|4",
+      "C"
+    ],
+    [
+      "MATH",
+      "Conditional probability and multiplication rule",
+      "Of all components, 8% fail a test and 2% both fail and have a visible defect. Among failed components, what fraction have a visible defect?",
+      "0.16|0.25|0.02|0.4",
+      "B"
+    ],
+    [
+      "MATH",
+      "Area Between Curves and Average Function Value",
+      "Find the total bounded area enclosed by the parabola y=x² and the straight line y=3x.",
+      "4.5|9|13.5|3",
+      "A"
+    ],
+    [
+      "MATH",
+      "Newton-Raphson iteration",
+      "Starting with approximation 2 to the positive zero of x³−10, take one tangent-line root correction.",
+      "2.1667|2.5|2.3333|1.8333",
+      "A"
+    ],
+    [
+      "MATH",
+      "Confidence interval for population mean (unknown variance)",
+      "A sample of 25 has mean 80 and sample SD 10. With Student critical value 2.064, determine the upper confidence endpoint.",
+      "82.064|84.128|90|88.256",
+      "B"
+    ],
+    [
+      "MATH",
+      "Second-Order Homogeneous Linear ODE (Constant Coeff.)",
+      "A system obeys y''+4y'+13y=0. Determine the magnitude of the imaginary part of its characteristic exponents.",
+      "2|3|4|13",
+      "B"
+    ]
+  ],
+  "rows": [
+    {
+      "n": 1,
+      "subject": "EE",
+      "title": "Power Factor Correction Capacitor kVAR",
+      "first": "Power Factor Correction Capacitor kVAR",
+      "hit": true,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 2,
+      "subject": "EE",
+      "title": "Two-Wattmeter Method (Power & Angle)",
+      "first": "Two-Wattmeter Method (Power & Angle)",
+      "hit": true,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 3,
+      "subject": "EE",
+      "title": "Induction Motor Power Flow & Torque",
+      "first": "Induction Motor Power Flow & Torque",
+      "hit": true,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 4,
+      "subject": "EE",
+      "title": "Per-Unit Impedance Base Conversion",
+      "hit": false,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 5,
+      "subject": "EE",
+      "title": "Maximum Power Transfer Theorem (AC & DC)",
+      "first": "Harmonic RMS and real power",
+      "hit": false,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 6,
+      "subject": "EE",
+      "title": "Transmission Line ABCD Parameters",
+      "first": "Power Factor Correction Capacitor kVAR",
+      "hit": false,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 7,
+      "subject": "ESAS",
+      "title": "Uniform Series (Annuity) Present & Future Worth",
+      "first": "Compound Interest & Future/Present Worth",
+      "hit": false,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 8,
+      "subject": "ESAS",
+      "title": "Ideal Gas Law & First Law of Thermodynamics",
+      "first": "Work, Kinetic Energy & Impulse-Momentum",
+      "hit": false,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 9,
+      "subject": "ESAS",
+      "title": "Thermal expansion and constrained stress",
+      "hit": false,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 10,
+      "subject": "ESAS",
+      "title": "Darcy-Weisbach Pipe Head Loss & Reynolds Number",
+      "first": "Darcy-Weisbach Pipe Head Loss & Reynolds Number",
+      "hit": true,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 11,
+      "subject": "ESAS",
+      "title": "Capital recovery and sinking fund factors",
+      "hit": false,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 12,
+      "subject": "ESAS",
+      "title": "Torsion in Circular Shafts & Beam Bending Stress",
+      "first": "Torsion in Circular Shafts & Beam Bending Stress",
+      "hit": true,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 13,
+      "subject": "MATH",
+      "title": "Quadratic mean (root mean square)",
+      "first": "Quadratic mean (root mean square)",
+      "hit": true,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 14,
+      "subject": "MATH",
+      "title": "Conditional probability and multiplication rule",
+      "hit": false,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 15,
+      "subject": "MATH",
+      "title": "Area Between Curves and Average Function Value",
+      "first": "Straight-Line & Declining Balance Depreciation",
+      "hit": false,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 16,
+      "subject": "MATH",
+      "title": "Newton-Raphson iteration",
+      "first": "Line-to-Line Fault Current (Symmetrical)",
+      "hit": false,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 17,
+      "subject": "MATH",
+      "title": "Confidence interval for population mean (unknown variance)",
+      "first": "Confidence interval for population mean (unknown variance)",
+      "hit": true,
+      "answer": null,
+      "correct": false
+    },
+    {
+      "n": 18,
+      "subject": "MATH",
+      "title": "Second-Order Homogeneous Linear ODE (Constant Coeff.)",
+      "hit": false,
+      "answer": null,
+      "correct": false
+    }
+  ]
+}
