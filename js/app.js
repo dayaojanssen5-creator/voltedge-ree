@@ -2702,7 +2702,11 @@ function veProvisionalSymbolCandidate(primary,local,candidate,confidence,n,first
  const number=t=>Number(String(t??'').match(/^\s*(\d{1,4})[.)]\s/)?.[1]??NaN);
  if(number(primary)!==n||number(local)!==n||number(candidate.question)!==n)return null;
  if(veIntegrityDecision(candidate.question,primary,100,false)!=='compared — full text agrees')return null;
- const p=veIntegrityParts(candidate.question),l=veIntegrityParts(local);
+ const p=veIntegrityParts(candidate.question);
+ // Provisional evidence only: damaged option glyph before a numeric expression.
+ const localEvidence=String(local??'').replace(/(^|\n)([ \t]*)([A-D])\3[.)]/gi,(m,line,space,letter)=>line+space+letter.toUpperCase()+'.')
+ .replace(/(^|\n)([ \t]*)([A-D])[ \t]*(?=[lI1]\s*[+−-])/g,'$1$2$3. ');
+ const l=veIntegrityParts(localEvidence);
  if(!p?.unique||!l?.unique)return null;
  // This equivalence is ONLY evidence for a provisional result, never source confirmation.
  // Map common glyph confusions into comparison markers. Preserve all digits, signs,
@@ -2716,7 +2720,16 @@ function veProvisionalSymbolCandidate(primary,local,candidate,confidence,n,first
  .replace(/\bm[³?]?\/s[²?]?(?=\s|[.,;)]|$)/gu,'[uncertain-m-per-s]')
  .replace(/\bkg\/m[³?]?(?=\s|[.,;)]|$)/gu,'kg/m[uncertain-power]')
  .replace(/\bm\/s[²?]?(?=\s|[.,;)]|$)/gu,'m/s[uncertain-power]')
- .replace(/(?:ρ|p)\s*=\s*(?=\d)/gu,'[density] = ');
+ .replace(/(?:ρ|p)\s*=\s*(?=\d)/gu,'[density] = ')
+ // Math glyph comparison does not certify the inferred operator or digit.
+ .replace(/(^|[ (+=-])(?:l|I)(?=\s*[+\-*/)=])/g,(_,prefix)=>prefix+'1')
+ .replace(/(\d)(?:j|\))(?=\))/g,'$1[uncertain-j]')
+ .replace(/\bj[²?>](?=\s*=)/gu,'j[uncertain-square]')
+ .replace(/(?<![A-Za-z])e(?:\^|~|\*|["”]|7|%)?(?=\(\s*[-+]?\s*(?:x|\d))/gu,'e[uncertain-exponent]')
+ .replace(/\bf(?:['′])?(?=\([a-z]\)\s*=)/gu,'f[uncertain-first-derivative]')
+ .replace(/\bf(?:''|″|")(?=\([a-z]\))/gu,'f[second-derivative]')
+ .replace(/\bais(?=\s+a\s+strict\b)/g,'a is')
+ .replace(/\s*([+\-*/=])\s*/g,'$1');
  const a=[p.stem,...p.choices],b=[l.stem,...l.choices];
  if(a.every((v,i)=>v===b[i]))return null;
  if(!a.every((v,i)=>glyphs(v)===glyphs(b[i])))return null;
