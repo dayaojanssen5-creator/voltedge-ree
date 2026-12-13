@@ -1071,7 +1071,8 @@ const vaultData = [
     "formulaEvidenceScope": "Three-phase context located; explicit P,Q,S equations not all accessible.",
     "practiceQ": "A balanced three-phase workshop load draws 20 A from a 400 V line-to-line supply at 0.8 lagging power factor. Find the real, reactive and apparent power.",
     "howToUse": "S=√3(400)(20)=13.856 kVA; P=S(0.8)=11.085 kW; Q=S(0.6)=8.314 kvar inductive.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use RMS line values, not phase values; true PF differs from displacement PF with harmonics."
   },
   {
     "type": "FORMULA",
@@ -1089,7 +1090,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "Two wattmeters measuring a balanced three-phase load read 12 kW and 4 kW. Find the total real power and magnitude of the power factor.",
     "howToUse": "P=12+4=16 kW; |tan θ|=√3(12−4)/16=0.8660; PF=1/√(1+0.8660²)=0.756.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Keep signed readings; swapping wattmeter labels reverses angle sign."
   },
   {
     "type": "FORMULA",
@@ -1107,7 +1109,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A factory draws 30 kW at 0.8 lagging power factor. Determine the capacitor-bank reactive rating needed to reach unity power factor, neglecting losses.",
     "howToUse": "tan θ₁=0.6/0.8=0.75; tan θ₂=0; Qc=30(0.75−0)=22.5 kvar.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use real kW and signed angles; divide bank kvar among capacitors before converting to capacitance."
   },
   {
     "type": "FORMULA",
@@ -1174,7 +1177,8 @@ const vaultData = [
     "formulaEvidenceScope": "Conjugate matching; power follows from matched-load current and real resistance.",
     "practiceQ": "A source has a Thévenin voltage of 24 V RMS and equivalent impedance 6+j8 Ω. What load impedance receives maximum average power, and how much power is transferred?",
     "howToUse": "ZL=6−j8 Ω; Pmax=24²/(4×6)=24 W.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Conjugate the whole impedance, not just resistance; use RMS voltage."
   },
   {
     "type": "FORMULA",
@@ -1241,7 +1245,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A 10 kVA transformer supplies full rated load at 0.8 power factor. Core loss is 100 W and full-load copper loss is 200 W. Find efficiency.",
     "howToUse": "Pout=10,000×0.8=8000 W; η=8000/(8000+100+200)=96.39%.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Leading PF reverses the reactance term; copper loss scales with load squared."
   },
   {
     "type": "FORMULA",
@@ -1258,7 +1263,8 @@ const vaultData = [
     "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/03%3A_Polyphase_Networks/3.07%3A_Introduction_To_Per-Unit_Systems",
     "formulaEvidenceScope": "Base impedance and base conversion, independently derived from Zpu=Z/Zbase; Kirtley section 3.7.",
     "practiceQ": "A transformer has impedance 0.08 pu on 10 MVA, 13.8 kV base. Convert to 25 MVA at the same voltage base.",
-    "howToUse": "0.08 × (13.8 ÷ 13.8)² × (25 ÷ 10) = 0.20 pu."
+    "howToUse": "0.08 × (13.8 ÷ 13.8)² × (25 ÷ 10) = 0.20 pu.",
+    "trap": "Voltage base ratio is squared and reversed relative to MVA ratio."
   },
   {
     "type": "FORMULA",
@@ -1276,7 +1282,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A 13.8 kV bus on a 100 MVA base has Thévenin reactance j0.2 pu and prefault voltage 1 pu. Find the RMS magnitude of the bolted balanced three-phase fault current.",
     "howToUse": "|If|=1/0.2=5 pu; Ibase=100,000/(√3×13.8)=4183.7 A; |If|≈20.92 kA.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use positive-sequence impedance and consistent bases; not a peak current."
   },
   {
     "type": "FORMULA",
@@ -1294,7 +1301,8 @@ const vaultData = [
     "formulaEvidenceScope": "Relevant fault chapter found; full page inaccessible during audit.",
     "practiceQ": "For a bolted phase-a-to-ground fault, the prefault phase voltage is 1 pu and sequence impedances are j0.1, j0.1 and j0.3 pu. Find the fault current magnitude.",
     "howToUse": "Ia=3/(j0.1+j0.1+j0.3)=−j6 pu; magnitude=6 pu.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Include three times fault impedance; use phase voltage, not line voltage."
   },
   {
     "type": "FORMULA",
@@ -1311,7 +1319,8 @@ const vaultData = [
     "formulaEvidence": "",
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A 4-pole, 60 Hz induction motor runs at 1746 rpm. Find its slip and rotor electrical frequency.",
-    "howToUse": "Ns = 120 × 60 ÷ 4 = 1800 rpm; s = (1800 − 1746) ÷ 1800 = 0.03 = 3%; fr = 0.03 × 60 = 1.8 Hz."
+    "howToUse": "Ns = 120 × 60 ÷ 4 = 1800 rpm; s = (1800 − 1746) ÷ 1800 = 0.03 = 3%; fr = 0.03 × 60 = 1.8 Hz.",
+    "trap": "Use pole count, not pole pairs; slip is a fraction, not percent."
   },
   {
     "type": "FORMULA",
@@ -1329,7 +1338,8 @@ const vaultData = [
     "formulaEvidenceScope": "Induction-machine air-gap power, slip and developed torque relations.",
     "practiceQ": "An induction motor transfers 20 kW across its air gap and operates at 4% slip. Find rotor copper loss and developed mechanical power.",
     "howToUse": "Rotor copper loss=0.04×20=0.8 kW; developed power=(1−0.04)×20=19.2 kW.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use air-gap power with synchronous speed in torque; shaft output subtracts mechanical losses."
   },
   {
     "type": "FORMULA",
@@ -1347,7 +1357,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A 4-pole simplex lap-wound DC generator has 600 armature conductors, 0.02 Wb per pole and runs at 1200 rpm. Find the generated EMF.",
     "howToUse": "A=P=4; Eg=4×0.02×600×1200/(60×4)=240 V.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Distinguish motor back EMF from generator terminal voltage; use conductors, not turns."
   },
   {
     "type": "FORMULA",
@@ -1365,7 +1376,8 @@ const vaultData = [
     "formulaEvidenceScope": "Relevant per-phase synchronous machine power expressions located; full source inaccessible.",
     "practiceQ": "A balanced synchronous generator has internal and terminal phase voltages of 120 V RMS, synchronous reactance 6 Ω per phase, and power angle 30°. Neglect armature resistance. Find total real output power.",
     "howToUse": "Pphase=120×120×sin30°/6=1200 W; total=3×1200=3.6 kW.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use phase voltages, multiply by three only for balanced total; neglect armature resistance."
   },
   {
     "type": "FORMULA",
@@ -1383,7 +1395,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A short single-phase line has series impedance 2+j3 Ω. Its receiving-end voltage is 100∠0° V and current is 10∠0° A. Find the sending-end voltage in rectangular form.",
     "howToUse": "A=1, B=2+j3 Ω; Vs=100+(2+j3)10=120+j30 V.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use phasors and consistent current direction; determinant unity assumes reciprocity."
   },
   {
     "type": "FORMULA",
@@ -1401,7 +1414,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A transposed three-phase line has equilateral conductor spacing 3 m and solid round conductors of radius 10 mm. Find the conductor GMR and phase GMD.",
     "howToUse": "Ds=0.7788×0.01=0.007788 m; Dm=(3×3×3)^(1/3)=3 m.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "GMR is not physical radius for capacitance; match distance units."
   },
   {
     "type": "FORMULA",
@@ -1419,7 +1433,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A transposed overhead three-phase line has phase GMD 4 m and conductor radius 0.01 m. Neglect earth effects. Find capacitance to neutral per kilometre.",
     "howToUse": "Cn=0.0556/ln(4/0.01)=0.00928 μF/km; use actual radius, not GMR.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use natural log and physical radius; keep F/m and μF/km separate."
   },
   {
     "type": "FORMULA",
@@ -1437,7 +1452,8 @@ const vaultData = [
     "formulaEvidenceScope": "Characteristic impedance topic located; SIL equation not directly checked.",
     "practiceQ": "A lossless 230 kV three-phase line has surge impedance 400 Ω. Find its natural loading.",
     "howToUse": "SIL=230²/400=132.25 MW.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use line-line kV for three-phase SIL; L and C need same length basis."
   },
   {
     "type": "FORMULA",
@@ -1455,7 +1471,8 @@ const vaultData = [
     "formulaEvidenceScope": "Delta-wye network equivalence; consistent opposite-arm labels.",
     "practiceQ": "A balanced delta-connected resistor bank has 18 Ω in each branch. Find the resistance of each equivalent wye branch.",
     "howToUse": "Each equivalent wye resistance=18/3=6 Ω.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Match each star arm to its adjacent delta branches and opposite denominator on reversal."
   },
   {
     "type": "FORMULA",
@@ -1473,7 +1490,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "In symmetrical-component analysis, a 10∠0° A phasor is multiplied by the operator a. Express the result in rectangular form.",
     "howToUse": "a=cos120°+j sin120°; 10a=−5+j8.660 A.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Rotation sequence depends on sign convention; use exact sin120° when precision matters."
   },
   {
     "type": "FORMULA",
@@ -1491,7 +1509,8 @@ const vaultData = [
     "formulaEvidenceScope": "Photometry laws identified; horizontal-plane expression derived from geometry.",
     "practiceQ": "A point luminaire has 500 cd intensity toward a point on a horizontal floor directly beneath it, 5 m away. Find illuminance, neglecting reflections.",
     "howToUse": "θ=0°; E=500/5²=20 lx.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Angle is measured to surface normal, not the surface; use slant distance."
   },
   {
     "type": "FORMULA",
@@ -1509,7 +1528,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A 40 m² room requires 300 lx average illuminance. Each luminaire contains two 1500 lm lamps; CU=0.6 and LLF=0.8. Estimate the required whole number of luminaires.",
     "howToUse": "N=300×40/(1500×2×0.6×0.8)=8.333; round up to 9 luminaires.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Divide by lamps per fixture only if using lumens per lamp; round up."
   },
   {
     "type": "FORMULA",
@@ -1526,7 +1546,8 @@ const vaultData = [
     "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits ; https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits",
     "formulaEvidenceScope": "RC and RL time constants; general response follows from the first-order linear differential equation.",
     "practiceQ": "A first-order RC circuit has equivalent resistance 2 kΩ and capacitance 50 μF. Find the time constant.",
-    "howToUse": "2000 × 50 × 10^−6 = 0.1 s."
+    "howToUse": "2000 × 50 × 10^−6 = 0.1 s.",
+    "trap": "Use post-switch equivalent resistance seen by storage element; initial state may not be zero."
   },
   {
     "type": "FORMULA",
@@ -1544,7 +1565,8 @@ const vaultData = [
     "formulaEvidenceScope": "Electric and magnetic stored-energy relations.",
     "practiceQ": "A 0.2 H inductor carries 5 A just before a switch opens. How much magnetic energy is stored?",
     "howToUse": "WL=0.5×0.2×5²=2.5 J.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Convert mH and μF; current or voltage is squared."
   },
   {
     "type": "FORMULA",
@@ -1562,7 +1584,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A uniform magnetic core has reluctance 200,000 A-turn/Wb. A 400-turn winding carries 1 A. Find the flux, assuming linear behavior.",
     "howToUse": "MMF=400×1=400 A-turn; Φ=400/200,000=0.002 Wb.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Air gaps can dominate reluctance; constant permeability assumes linear material."
   },
   {
     "type": "FORMULA",
@@ -1580,7 +1603,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "Two generators have incremental costs 10+0.02P₁ and 8+0.04P₂ in cost units/MWh, with P in MW. Share a 100 MW demand at minimum cost, neglecting losses and limits.",
     "howToUse": "P₂=100−P₁; 10+0.02P₁=8+0.04(100−P₁); 0.06P₁=2; P₁=33.33 MW, P₂=66.67 MW.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Equal incremental cost alone ignores losses and generator limits."
   },
   {
     "type": "FORMULA",
@@ -1598,7 +1622,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A facility consumes 720 kWh over 24 hours, reaches a peak demand of 50 kW and has 100 kW connected load. Find load and demand factors.",
     "howToUse": "Average load=720/24=30 kW; LF=30/50=60%; DF=50/100=50%.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Average, coincident peak and connected load are different denominators."
   },
   {
     "type": "FORMULA",
@@ -1616,7 +1641,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "For a conductor with constant permeability and conductivity, frequency increases from 50 Hz to 200 Hz. How does skin depth change?",
     "howToUse": "δ∝1/√f; δ₂/δ₁=√(50/200)=0.5. Skin depth is halved; this alone does not give exact AC resistance.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Skin depth alone does not give AC-to-DC resistance ratio."
   },
   {
     "type": "FORMULA",
@@ -1634,7 +1660,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A 10 kVA two-winding transformer is ideally reconnected as an additive 240/200 V autotransformer using windings rated 200 V and 40 V. Find its autotransformer kVA rating.",
     "howToUse": "Sauto=10×240/(240−200)=60 kVA, assuming winding voltage/current ratings and correct polarity are maintained.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use the actual shared and series winding ratings; equal terminal voltages make the ideal ratio singular."
   },
   {
     "type": "FORMULA",
@@ -1652,7 +1679,8 @@ const vaultData = [
     "formulaEvidenceScope": "Relevant chapter located; full source check of phasor sign and fault ratio pending.",
     "practiceQ": "A bolted line-to-line fault has prefault phase voltage 1 pu, Z₁=j0.2 pu and Z₂=j0.2 pu. Find the faulted-line current magnitude.",
     "howToUse": "|Ibf|=√3×1/|j0.2+j0.2|=4.330 pu.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Line fault uses positive and negative sequences, not zero sequence; check phasor signs."
   },
   {
     "type": "FORMULA",
@@ -1661,7 +1689,11 @@ const vaultData = [
     "title": "PEC Voltage Drop (Single-Phase & Three-Phase)",
     "formula": "$$\\text{VD}_{1\\phi} = \\frac{2 K I L}{\\text{CM}}, \\quad \\text{VD}_{3\\phi} = \\frac{\\sqrt{3} K I L}{\\text{CM}}$$",
     "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Use one-way length and matching K units; approximation neglects reactance.",
+    "practiceQ": "In a classroom resistive voltage-drop model, K=12 Ω-cmil/ft, L=50 ft one-way, I=20 A and CM=10,000. Find single-phase drop.",
+    "howToUse": "VD=2×12×20×50/10000=2.4 V. Verify actual conductor impedance and installation requirements separately.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -1670,7 +1702,11 @@ const vaultData = [
     "title": "PEC Motor Branch Circuit Conductor & OCPD",
     "formula": "$$I_{\\text{cond}} \\ge 1.25\\, I_{\\text{FLC}}, \\quad I_{\\text{breaker (inv-time)}} \\le 2.50\\, I_{\\text{FLC}}$$",
     "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Do not confuse conductor minimum with protective-device maximum; confirm official code.",
+    "practiceQ": "Assuming the stated classroom multipliers apply, motor FLC is 20 A. Find computed conductor minimum and inverse-time breaker upper bound.",
+    "howToUse": "Conductor: 1.25×20=25 A; breaker bound: 2.50×20=50 A. Not a code-approved equipment selection.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -1679,7 +1715,11 @@ const vaultData = [
     "title": "PEC Continuous vs. Non-Continuous Load Sizing",
     "formula": "$$I_{\\text{OCPD/cond}} \\ge 1.25\\, I_{\\text{continuous}} + 1.00\\, I_{\\text{non-continuous}}$$",
     "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Do not apply multiplier to all loads indiscriminately; verify code and exceptions.",
+    "practiceQ": "Under the stated classroom assumption, continuous load is 16 A and noncontinuous load 5 A. Find computed minimum.",
+    "howToUse": "1.25×16+5=25 A; check actual code and listed equipment exceptions.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -1697,7 +1737,8 @@ const vaultData = [
     "formulaEvidenceScope": "Periodic future worth checked; full effective-rate and continuous formulas still need matching reference.",
     "practiceQ": "A student deposits ₱10,000 in an account paying 5% effective annual interest. With no withdrawals or additional deposits, find the balance after three years.",
     "howToUse": "F=10,000(1.05)³=₱11,576.25.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Match interest rate to compounding periods; percent must be decimal."
   },
   {
     "type": "FORMULA",
@@ -1715,7 +1756,8 @@ const vaultData = [
     "formulaEvidenceScope": "Ordinary-annuity present and future value.",
     "practiceQ": "An engineer saves ₱5000 at the end of each year for three years at 10% annual interest. Find the accumulated value immediately after the final deposit.",
     "howToUse": "F=5000[(1.1³−1)/0.1]=₱16,550.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Ordinary annuity pays at period end; beginning payments need annuity-due factor."
   },
   {
     "type": "FORMULA",
@@ -1733,7 +1775,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A machine costing ₱120,000 has an estimated salvage value of ₱20,000 and useful life of five years. Find straight-line annual depreciation.",
     "howToUse": "d=(120,000−20,000)/5=₱20,000/year.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Depreciation cannot reduce book value below applicable salvage floor."
   },
   {
     "type": "FORMULA",
@@ -1751,7 +1794,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A small electronics shop has ₱60,000 annual fixed costs. Each unit sells for ₱500 and costs ₱300 in variable expenses. How many units must it sell to break even?",
     "howToUse": "Contribution=500−300=₱200/unit; Q=60,000/200=300 units.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Contribution margin must be positive; round units up if indivisible."
   },
   {
     "type": "FORMULA",
@@ -1769,7 +1813,8 @@ const vaultData = [
     "formulaEvidenceScope": "Ideal gas law and first law under specified assumptions.",
     "practiceQ": "A closed piston-cylinder receives 300 kJ of heat and does 120 kJ of work on the surroundings. Neglect changes in kinetic and potential energy. Find its internal-energy change.",
     "howToUse": "ΔU=Q−W=300−120=+180 kJ.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use absolute pressure and kelvin; first-law sign convention matters."
   },
   {
     "type": "FORMULA",
@@ -1787,7 +1832,8 @@ const vaultData = [
     "formulaEvidenceScope": "Boundary-work integral; specific polytropic work derived, further source check pending.",
     "practiceQ": "An ideal gas expands reversibly and isothermally from 0.1 to 0.2 m³, starting at 200 kPa absolute. Find boundary work done by the gas.",
     "howToUse": "W=P₁V₁ ln(V₂/V₁)=200×0.1×ln2=13.86 kJ.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "n=1 requires logarithmic work; adiabatic exponent equals gamma only under appropriate conditions."
   },
   {
     "type": "FORMULA",
@@ -1805,7 +1851,8 @@ const vaultData = [
     "formulaEvidenceScope": "Reversible cycle efficiency and performance coefficients.",
     "practiceQ": "An ideal reversible heat engine operates between a 600 K hot reservoir and 300 K cold reservoir. What is its maximum thermal efficiency?",
     "howToUse": "η=1−300/600=0.5=50%.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use kelvin, not Celsius; refrigerator and heat-pump COP differ."
   },
   {
     "type": "FORMULA",
@@ -1823,7 +1870,8 @@ const vaultData = [
     "formulaEvidenceScope": "Continuity and Bernoulli framework; loss-extended equation needs separate source.",
     "practiceQ": "Water enters a full pipe of cross-sectional area 0.04 m² at 2 m/s and exits a narrower section of area 0.01 m². Find the exit speed for steady incompressible flow.",
     "howToUse": "Q=0.04×2=0.08 m³/s; v₂=0.08/0.01=8 m/s.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Include pump/turbine head separately when present; Bernoulli assumptions matter."
   },
   {
     "type": "FORMULA",
@@ -1841,7 +1889,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "Water flows at 2 m/s through a 50 m long, 0.1 m diameter pipe. Given Darcy friction factor 0.02 and g=9.81 m/s², find friction head loss.",
     "howToUse": "hf=0.02(50/0.1)(2²/(2×9.81))=2.039 m.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use Darcy, not Fanning friction factor; dynamic and kinematic viscosity differ."
   },
   {
     "type": "FORMULA",
@@ -1859,7 +1908,8 @@ const vaultData = [
     "formulaEvidenceScope": "Equations 12.33–12.36: axial stress, strain, Young modulus; elongation follows by rearrangement.",
     "practiceQ": "A 2 m long uniform steel rod has area 400 mm², modulus 200 GPa and axial tensile load 40 kN. Assuming linear elastic behavior, find elongation.",
     "howToUse": "δ=40,000×2/(400×10⁻⁶×200×10⁹)=0.001 m=1 mm.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use consistent cross-sectional units and linear-elastic assumptions."
   },
   {
     "type": "FORMULA",
@@ -1877,7 +1927,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A solid circular shaft of diameter 40 mm transmits a torque of 100 N·m. Determine maximum torsional shear stress under elastic circular-shaft theory.",
     "howToUse": "J=π(0.04)⁴/32; τ=100(0.02)/J=7.96 MPa.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use polar J for torsion and area I for bending; twist in radians."
   },
   {
     "type": "FORMULA",
@@ -1895,7 +1946,8 @@ const vaultData = [
     "formulaEvidenceScope": "Projectile motion kinematics; range/height expressions follow algebraically.",
     "practiceQ": "A projectile is launched at 20 m/s at 30° above level ground and lands at its launch elevation. Ignore drag and use g=9.81 m/s². Find maximum height above launch point.",
     "howToUse": "H=20² sin²30°/(2×9.81)=5.097 m.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Equal launch/landing elevations required for range and total-time shortcut."
   },
   {
     "type": "FORMULA",
@@ -1913,7 +1965,8 @@ const vaultData = [
     "formulaEvidenceScope": "Kinetic/potential energy and impulse momentum.",
     "practiceQ": "A 2 kg trolley moving at 3 m/s is accelerated to 7 m/s in the same direction over 2 seconds. Find the average net force.",
     "howToUse": "Favg=2(7−3)/2=4 N.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Impulse uses net force averaged over time; energy and momentum are distinct."
   },
   {
     "type": "FORMULA",
@@ -1931,7 +1984,8 @@ const vaultData = [
     "formulaEvidenceScope": "Molarity, dilution, pH concentration approximation; molality and activity definition need additional source.",
     "practiceQ": "A laboratory needs 250 mL of a 0.2 mol/L solution from a 1.0 mol/L stock. What volume of stock is needed, assuming solute amount is conserved?",
     "howToUse": "M₁V₁=M₂V₂; V₁=0.2×250/1.0=50 mL. Dilute to a final volume of 250 mL.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Molarity uses solution volume; molality uses solvent mass; pH depends on activity."
   },
   {
     "type": "FORMULA",
@@ -1949,7 +2003,8 @@ const vaultData = [
     "formulaEvidenceScope": "Search extract confirms alpha-beta relation; full page unavailable.",
     "practiceQ": "A BJT operating in the forward-active region has current gain β=100 and base current 40 μA. Find collector and emitter currents.",
     "howToUse": "IC=100×40 μA=4 mA; IE=4+0.04=4.04 mA.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Gain relationships assume active region; saturation invalidates simple beta model."
   },
   {
     "type": "FORMULA",
@@ -1967,7 +2022,8 @@ const vaultData = [
     "formulaEvidenceScope": "Relevant amplifier chapter located; full source inaccessible.",
     "practiceQ": "An ideal inverting op-amp has input resistor 10 kΩ and feedback resistor 50 kΩ. A 0.4 V input is applied. Find output voltage, assuming sufficient supply rails and linear operation.",
     "howToUse": "Av=−50/10=−5; Vo=−5×0.4=−2 V.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Identify input terminal and output limits; ideal gain assumes negative feedback."
   },
   {
     "type": "FORMULA",
@@ -1985,7 +2041,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A channel has bandwidth 3000 Hz and linear signal-to-noise power ratio 15. Find its theoretical Shannon capacity.",
     "howToUse": "C=3000 log₂(1+15)=3000×4=12,000 bit/s.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Convert SNR dB to linear before capacity; voltage dB assumes equal impedances."
   },
   {
     "type": "FORMULA",
@@ -2003,7 +2060,8 @@ const vaultData = [
     "formulaEvidenceScope": "Polar/rectangular conversion; atan2 selects the appropriate quadrant.",
     "practiceQ": "An AC impedance is 3+j4 Ω. Express it in polar form.",
     "howToUse": "Magnitude=√(3²+4²)=5 Ω; angle=atan2(4,3)=53.13°; Z=5∠53.13° Ω.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use atan2 or quadrant correction; zero complex number has no defined angle."
   },
   {
     "type": "FORMULA",
@@ -2021,7 +2079,8 @@ const vaultData = [
     "formulaEvidenceScope": "Complex polar powers; complex logarithm and Euler identity need separate matching reference.",
     "practiceQ": "A complex number is 2∠30°. Determine its cube in rectangular form.",
     "howToUse": "z³=2³∠90°=8j.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Euler exponential uses radians; fractional complex powers require branch handling."
   },
   {
     "type": "FORMULA",
@@ -2039,7 +2098,8 @@ const vaultData = [
     "formulaEvidenceScope": "Quadratic formula directly checked; root sum and product follow by expanding a(x−x1)(x−x2).",
     "practiceQ": "The height of a test object above ground is h(t)=−5t²+15t+20 m, where t is seconds. At what positive time does it reach ground?",
     "howToUse": "Set h=0: t²−3t−4=0=(t−4)(t+1); positive root t=4 s.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Require a≠0; keep both roots unless domain excludes one."
   },
   {
     "type": "FORMULA",
@@ -2057,7 +2117,8 @@ const vaultData = [
     "formulaEvidenceScope": "Arithmetic/geometric terms and sums.",
     "practiceQ": "A review schedule assigns 10 problems on day one and increases by 3 problems each day. How many problems are assigned over the first seven days?",
     "howToUse": "a₇=10+6×3=28; S₇=7(10+28)/2=133 problems.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Infinite geometric sum requires |r|<1; r=1 needs separate finite sum."
   },
   {
     "type": "FORMULA",
@@ -2075,7 +2136,8 @@ const vaultData = [
     "formulaEvidenceScope": "Plane triangle laws and area.",
     "practiceQ": "Two survey distances of 5 m and 8 m extend from a common point at an included angle of 60°. Find the distance between their endpoints.",
     "howToUse": "c²=5²+8²−2(5)(8)cos60°=49; c=7 m.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "SSA sine-law case may have two solutions; check triangle inequalities."
   },
   {
     "type": "FORMULA",
@@ -2093,7 +2155,8 @@ const vaultData = [
     "formulaEvidenceScope": "Double-angle and half-angle/power reduction identities.",
     "practiceQ": "A sinusoidal signal has phase angle θ in the first quadrant and sin θ=3/5. Determine sin 2θ.",
     "howToUse": "cos θ=4/5; sin2θ=2(3/5)(4/5)=24/25=0.96.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Half-angle square root sign depends on quadrant."
   },
   {
     "type": "FORMULA",
@@ -2111,7 +2174,8 @@ const vaultData = [
     "formulaEvidenceScope": "Standard conic equations and axis orientation.",
     "practiceQ": "A circular equipment clearance zone has center (3,−2) and radius 5 m. Write its equation in Cartesian coordinates measured in metres.",
     "howToUse": "(x−3)²+(y+2)²=25.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Ellipse c²=a²−b² assumes a is semimajor; hyperbola uses sum."
   },
   {
     "type": "FORMULA",
@@ -2129,7 +2193,8 @@ const vaultData = [
     "formulaEvidenceScope": "Two-point distance directly checked; point-to-line formula requires separate source.",
     "practiceQ": "Two survey markers have coordinates (1,2) and (7,10) metres on a horizontal plane. Find their straight-line separation.",
     "howToUse": "d=√[(7−1)²+(10−2)²]=√100=10 m.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Point-line distance requires nonzero normal vector; absolute value matters."
   },
   {
     "type": "FORMULA",
@@ -2147,7 +2212,8 @@ const vaultData = [
     "formulaEvidenceScope": "Differentiation and chain rule.",
     "practiceQ": "A voltage varies as v(t)=(2t+1)³ volts. Determine its instantaneous rate of change at t=2 s.",
     "howToUse": "dv/dt=3(2t+1)²×2; at t=2, 6×25=150 V/s.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Include inner derivative; real log requires positive argument."
   },
   {
     "type": "FORMULA",
@@ -2165,7 +2231,8 @@ const vaultData = [
     "formulaEvidenceScope": "Indeterminate forms and theorem conditions.",
     "practiceQ": "The normalized response of a system is sin x/x, where x is in radians. Find its limiting value as x approaches zero.",
     "howToUse": "Both numerator and denominator tend to zero. L’Hôpital: limit cos x/1=1.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Apply only to valid indeterminate ratio and satisfy theorem hypotheses."
   },
   {
     "type": "FORMULA",
@@ -2183,7 +2250,8 @@ const vaultData = [
     "formulaEvidenceScope": "Integration by parts; arctangent antiderivative follows by differentiation.",
     "practiceQ": "A time-dependent power is p(t)=te^t in normalized units. Find the antiderivative used to calculate energy over an interval.",
     "howToUse": "Choose u=t, dv=e^t dt; ∫te^t dt=te^t−e^t+C=(t−1)e^t+C.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Choose u,dv to simplify; include integration constant."
   },
   {
     "type": "FORMULA",
@@ -2201,7 +2269,8 @@ const vaultData = [
     "formulaEvidenceScope": "Integrating-factor solution.",
     "practiceQ": "A normalized RC response satisfies dy/dt+2y=6 with y(0)=0. Determine y(t).",
     "howToUse": "Integrating factor e^(2t); y=3+Ce^(−2t). Initial condition C=−3; y=3(1−e^(−2t)).",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Write in standard linear form first and apply initial condition after integration."
   },
   {
     "type": "FORMULA",
@@ -2219,7 +2288,8 @@ const vaultData = [
     "formulaEvidenceScope": "Second-order linear solution framework; all root cases not independently confirmed.",
     "practiceQ": "A free system response satisfies y″+5y′+6y=0. Find the general solution.",
     "howToUse": "Characteristic r²+5r+6=(r+2)(r+3)=0. y=C₁e^(−2t)+C₂e^(−3t).",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Repeated roots need x multiplier; complex roots give sine/cosine pair."
   },
   {
     "type": "FORMULA",
@@ -2237,7 +2307,8 @@ const vaultData = [
     "formulaEvidenceScope": "Relevant transform table located; full page inaccessible.",
     "practiceQ": "A decaying normalized transient is f(t)=4e^(−3t) for t≥0. Find its unilateral Laplace transform.",
     "howToUse": "F(s)=4/(s+3), for Re(s)>−3.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Observe convergence region and nonnegative integer factorial restriction."
   },
   {
     "type": "FORMULA",
@@ -2255,7 +2326,8 @@ const vaultData = [
     "formulaEvidenceScope": "Scalar and vector product identities.",
     "practiceQ": "A constant force F=(3,4,0) N moves an object through displacement d=(2,−1,0) m. Find the work done.",
     "howToUse": "F·d=3×2+4×(−1)+0=2 J.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Dot gives scalar; cross product is ordered vector with right-hand orientation."
   },
   {
     "type": "FORMULA",
@@ -2273,7 +2345,8 @@ const vaultData = [
     "formulaEvidenceScope": "Cramer's rule checked; inverse formula also follows by direct multiplication.",
     "practiceQ": "Two mesh-current equations are 2I₁+I₂=5 and I₁+3I₂=10, with currents in amperes. Solve by Cramer's rule.",
     "howToUse": "D=2×3−1×1=5; D₁=5×3−10=5; D₂=2×10−5=15; I₁=1 A, I₂=3 A.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Inverse and Cramer require nonzero determinant."
   },
   {
     "type": "FORMULA",
@@ -2291,7 +2364,8 @@ const vaultData = [
     "formulaEvidenceScope": "Counting and binomial model.",
     "practiceQ": "A batch has eight distinct test units. How many different groups of three units can be selected when order does not matter?",
     "howToUse": "8C3=8!/(3!5!)=56 groups.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Order matters for permutations; binomial needs fixed independent trials."
   },
   {
     "type": "FORMULA",
@@ -2309,7 +2383,8 @@ const vaultData = [
     "formulaEvidenceScope": "Standardization and sample spread.",
     "practiceQ": "A normally distributed component lifetime has mean 1000 hours and standard deviation 100 hours. Find the z-score of an observed lifetime of 1150 hours.",
     "howToUse": "z=(1150−1000)/100=1.5.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use n−1 for sample variance; population Z uses population standard deviation."
   },
   {
     "type": "FORMULA",
@@ -2325,7 +2400,8 @@ const vaultData = [
     "formulaEvidenceScope": "Photometric quantities and solid-angle relation; MSCP/MHSCP definitions need additional source.",
     "practiceQ": "An isotropic point source emits 628 lm uniformly in all directions. Find its mean spherical candlepower.",
     "howToUse": "MSCP=628/(4π)=49.97 cd.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use steradians, not degrees; 2π and 4π represent different solid angles."
   },
   {
     "type": "FORMULA",
@@ -2341,7 +2417,8 @@ const vaultData = [
     "formulaEvidenceScope": "Lumens per watt definition; electrical input convention stated in entry.",
     "practiceQ": "A lamp consumes 20 W and produces 1600 lumens. Determine its luminous efficacy.",
     "howToUse": "K=1600/20=80 lm/W.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use input electrical watts, not lamp rating if system power differs."
   },
   {
     "type": "FORMULA",
@@ -2357,7 +2434,8 @@ const vaultData = [
     "formulaEvidenceScope": "Illuminance definition; unit conversions require separate check.",
     "practiceQ": "A workbench receives 1200 lm uniformly over an area of 4 m². Find illuminance in lux and foot-candles.",
     "howToUse": "E=1200/4=300 lx; 300/10.7639=27.87 fc.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use received lumens, not emitted lumens; distinguish lux and foot-candles."
   },
   {
     "type": "FORMULA",
@@ -2373,7 +2451,8 @@ const vaultData = [
     "formulaEvidenceScope": "Cosine and inverse-square laws; vertical-plane expression is geometric derivation.",
     "practiceQ": "A point light with intensity 100 cd toward a wall point is 3 m horizontally from the wall and 2 m above the point. Find illuminance on the wall.",
     "howToUse": "d=√(3²+2²)=√13 m; Ev=100×3/(√13)³=6.40 lx.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use perpendicular offset to wall and slant distance; not horizontal-plane formula."
   },
   {
     "type": "FORMULA",
@@ -2389,7 +2468,8 @@ const vaultData = [
     "formulaEvidenceScope": "Inverse-square law supports derivation; exact displacement expression derived.",
     "practiceQ": "A point lamp is 70 cm above a work surface directly beneath it. How far closer must it move to double illuminance if intensity stays constant?",
     "howToUse": "d₂=70/√2=49.50 cm; movement=70−49.50=20.50 cm.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Inverse-square scaling assumes unchanged incidence angle and intensity."
   },
   {
     "type": "FORMULA",
@@ -2405,7 +2485,8 @@ const vaultData = [
     "formulaEvidenceScope": "Inverse-square law supports equality derivation; source arrangement conditions retained.",
     "practiceQ": "Two point sources of 20 cd and 40 cd face each other across 10 m. Where along the line is their individual illuminance equal, measured from the 20 cd source?",
     "howToUse": "20/x²=40/(10−x)²; x=10√20/(√20+√40)=4.142 m.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use square roots of intensities and distance measured from source 1."
   },
   {
     "type": "FORMULA",
@@ -2421,7 +2502,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A 42 m by 16 m area needs 75 lx. Use waste factor 1.2, efficacy 20 lm/W, 1000 W per lamp, one lamp per luminaire, CU=0.4 and MF=0.77. Estimate whole luminaires.",
     "howToUse": "N=75×42×16×1.2/(20×1000×1×0.4×0.77)=9.818; use 10.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Do not count lamp efficacy or maintenance factor twice; round fixtures up."
   },
   {
     "type": "FORMULA",
@@ -2437,7 +2519,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "An 8 m by 6 m room has a room cavity height of 0.75 m between luminaire and work plane. Find room cavity ratio.",
     "howToUse": "RCR=5×0.75×(8+6)/(8×6)=1.094.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use cavity height, not room height automatically; keep all lengths consistent."
   },
   {
     "type": "FORMULA",
@@ -2453,7 +2536,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A lighting layout has lamp lumen depreciation 0.9, luminaire dirt depreciation 0.95, room surface dirt depreciation 0.95, and lamp survival factor 1. Find maintenance factor.",
     "howToUse": "MF=0.9×0.95×0.95×1=0.81225.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Multiply decimal loss factors; spacing ratio is not absolute spacing."
   },
   {
     "type": "FORMULA",
@@ -2469,7 +2553,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A 230 V single-phase unity-PF load group contains two 3 kW units at demand factor 0.75 and two 4 kW units at 0.65. Estimate total demand current.",
     "howToUse": "MD=2×3000×0.75+2×4000×0.65=9700 W; I=9700/230=42.17 A.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Current formula shown is single-phase; balanced three-phase needs √3 and line voltage."
   },
   {
     "type": "FORMULA",
@@ -2485,7 +2570,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A classroom conductor selection uses a 30 A base ampacity with derating factors 0.80 and 0.82. Find corrected ampacity.",
     "howToUse": "Iz=30×0.80×0.82=19.68 A. Check actual applicable code and conditions separately.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Correction factors reduce allowable ampacity; divide required current by their product."
   },
   {
     "type": "FORMULA",
@@ -2501,7 +2587,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A two-subconductor bundle has individual GMR 0.01 m and spacing 0.4 m. Find equivalent bundle GMR.",
     "howToUse": "Ds2=√(0.01×0.4)=0.06325 m.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use sub-conductor GMR and correct bundle geometry; not physical radius."
   },
   {
     "type": "FORMULA",
@@ -2517,7 +2604,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A transposed three-phase line has GMD 4 m and GMR 0.01 m. Find inductance per phase per kilometre.",
     "howToUse": "L=2×10⁻⁷ ln(4/0.01)=1.1983 μH/m=1.1983 mH/km.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Convert line length to meters for H/m; use natural log."
   },
   {
     "type": "FORMULA",
@@ -2533,7 +2621,8 @@ const vaultData = [
     "formulaEvidenceScope": "Search extract gives voltage reflection coefficient; current relation follows from opposite propagation direction.",
     "practiceQ": "A 100 kV incident voltage wave reaches a 100 Ω termination on a lossless line of surge impedance 400 Ω. Find the reflected voltage.",
     "howToUse": "Γ=(100−400)/(100+400)=−0.6; Vr=−0.6×100=−60 kV.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Voltage and current reflection have opposite coefficient signs."
   },
   {
     "type": "FORMULA",
@@ -2549,7 +2638,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A coaxial cable has relative permittivity 3, outer conductor inner radius 20 mm and inner conductor radius 10 mm. Find capacitance per metre, using ε₀=8.854×10⁻¹² F/m.",
     "howToUse": "C′=2π(8.854×10⁻¹²)(3)/ln(20/10)=2.408×10⁻¹⁰ F/m≈240.8 pF/m.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Insulation resistance is radial; capacitance per length differs from total."
   },
   {
     "type": "FORMULA",
@@ -2565,7 +2655,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "An overhead conductor spans 100 m between level supports, with uniform weight 10 N/m and horizontal tension 10 kN. Estimate parabolic midspan sag.",
     "howToUse": "y=10×100²/(8×10,000)=1.25 m; assumes small sag.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use horizontal tension, not support tension, in the parabolic sag formula."
   },
   {
     "type": "FORMULA",
@@ -2581,7 +2672,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A cable of weight 10 N/m per cable length spans 100 m between level supports with horizontal tension 10 kN. Determine exact catenary sag.",
     "howToUse": "y=(10,000/10)[cosh(10×100/(2×10,000))−1]=1.25026 m.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use cosh/sinh, not ordinary cosine/sine; valid for level supports."
   },
   {
     "type": "FORMULA",
@@ -2597,7 +2689,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "At unchanged sending conditions, a line's receiving-end voltage is 110 kV at no load and 100 kV at full load. Find voltage regulation.",
     "howToUse": "VR=(110−100)/100×100%=10%.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Compare voltage magnitudes and receiving/sending real power, not kVA."
   },
   {
     "type": "FORMULA",
@@ -2613,7 +2706,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A generating unit rated 100 MW delivers 1200 MWh over a 24-hour day. Find capacity factor.",
     "howToUse": "CF=1200/(100×24)=0.5=50%.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use hours consistent with energy units; operating time differs from total period."
   },
   {
     "type": "FORMULA",
@@ -2651,7 +2745,8 @@ const vaultData = [
         "label": "Final answer",
         "value": "P = 156.96 kW"
       }
-    ]
+    ],
+    "trap": "Use net head after losses; flow in m³/s, efficiency as decimal."
   },
   {
     "type": "FORMULA",
@@ -2667,7 +2762,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A thermal generating station converts 40% of its fuel heat input into net electric output. Find heat rate in kJ/kWh.",
     "howToUse": "HR=3600/0.40=9000 kJ/kWh.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Heat rate uses fractional efficiency, not percent; kJ/kWh differs from Btu/kWh."
   },
   {
     "type": "FORMULA",
@@ -2683,7 +2779,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A hypothetical utility bill contains a ₱100 fixed fee, ₱50/kW demand charge and ₱8/kWh energy charge. Find the charge for 20 kW maximum demand and 300 kWh consumption, excluding taxes.",
     "howToUse": "C=100+50×20+8×300=₱3500.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Demand charge uses maximum demand, energy charge uses kWh."
   },
   {
     "type": "FORMULA",
@@ -2795,7 +2892,8 @@ const vaultData = [
     "formulaEvidenceScope": "Resistive energy/power; electrolysis formula needs separate source.",
     "practiceQ": "A 5 Ω heating resistor carries a steady 2 A for one minute. Determine the electrical energy converted to heat.",
     "howToUse": "W=2²×5×60=1200 J.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use seconds and amperes; electrolysis needs correct electron count and current efficiency assumption."
   },
   {
     "type": "FORMULA",
@@ -2811,7 +2909,8 @@ const vaultData = [
     "formulaEvidenceScope": "Coulomb force and point-charge potential.",
     "practiceQ": "Two positive point charges of 1 μC and 2 μC are 0.1 m apart in vacuum. Approximate the electrostatic force using k=9×10⁹ N·m²/C².",
     "howToUse": "F=9×10⁹×10⁻⁶×2×10⁻⁶/0.1²=1.8 N, repulsive.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Force magnitude is unsigned; potential retains charge sign."
   },
   {
     "type": "FORMULA",
@@ -2827,7 +2926,8 @@ const vaultData = [
     "formulaEvidenceScope": "Parallel plate, cylindrical and isolated sphere limit.",
     "practiceQ": "An ideal air-filled parallel-plate capacitor has area 0.02 m² and spacing 1 mm. Neglect fringing and use ε₀=8.854×10⁻¹² F/m. Find capacitance.",
     "howToUse": "C=ε₀A/d=8.854×10⁻¹²×0.02/0.001=177.08 pF.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use absolute permittivity; isolated sphere formula is not spherical capacitor pair."
   },
   {
     "type": "FORMULA",
@@ -2843,7 +2943,8 @@ const vaultData = [
     "formulaEvidenceScope": "Series capacitor model; stacked dielectric formula is a derivation.",
     "practiceQ": "A capacitor of plate area 0.01 m² has two dielectric layers stacked along the field, each 1 mm thick, with relative permittivities 2 and 4. Neglect fringing. Find capacitance.",
     "howToUse": "C=8.854×10⁻¹²×0.01/(0.001/2+0.001/4)=118.05 pF.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Layers are in series along field; side-by-side dielectrics need parallel model."
   },
   {
     "type": "FORMULA",
@@ -2859,7 +2960,8 @@ const vaultData = [
     "formulaEvidenceScope": "Capacitor combinations checked; pressure formula needs separate source.",
     "practiceQ": "A 6 μF and a 3 μF ideal capacitor are connected in series. Find equivalent capacitance.",
     "howToUse": "Cs=(1/6+1/3)⁻¹=2 μF.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Capacitance series sum is reciprocal; pressure assumes applicable electrostatic geometry."
   },
   {
     "type": "FORMULA",
@@ -2875,7 +2977,8 @@ const vaultData = [
     "formulaEvidenceScope": "Damped series RLC model; characteristic roots derived from differential equation.",
     "practiceQ": "A source-free series RLC circuit contains 10 Ω, 1 H and 0.01 F. Classify the transient damping and find its characteristic roots.",
     "howToUse": "α=10/(2×1)=5 s⁻¹; ω₀=1/√(1×0.01)=10 rad/s. α<ω₀, underdamped; roots −5±j√75=−5±j8.660 s⁻¹.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Compare α with ω₀, not frequency in Hz."
   },
   {
     "type": "FORMULA",
@@ -2909,7 +3012,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A periodic voltage has 10 V DC, a 30 V RMS fundamental and a 40 V RMS third harmonic. Find total RMS voltage over a full period.",
     "howToUse": "Vrms=√(10²+30²+40²)=√2600=50.99 V.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use RMS harmonic components; real power pairs equal-frequency components."
   },
   {
     "type": "FORMULA",
@@ -2925,7 +3029,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "An ideal parallel RLC circuit has R=1000 Ω, L=0.01 H and C=1 μF. Find its quality factor.",
     "howToUse": "Q=R√(C/L)=1000√(10⁻⁶/0.01)=10.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "This Q assumes a resistor in parallel with ideal L and C, not coil series loss."
   },
   {
     "type": "FORMULA",
@@ -2959,7 +3064,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A 60 Hz alternator has 100 series turns per phase, 0.02 Wb sinusoidal flux per pole, pitch factor 0.95 and distribution factor 0.96. Find RMS generated phase voltage.",
     "howToUse": "Eφ=4.44×60×0.02×100×0.95×0.96=485.91 V (approximate).",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use electrical angles and turns per phase, not total conductors."
   },
   {
     "type": "FORMULA",
@@ -2975,7 +3081,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "An alternator's open-circuit phase voltage is 120 V and short-circuit phase current is 10 A at the same field current. Phase armature resistance is 2 Ω. Find synchronous reactance using the synchronous-impedance method.",
     "howToUse": "Zs=120/10=12 Ω; Xs=√(12²−2²)=11.83 Ω.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Open-circuit and short-circuit readings must correspond to same field current; convert phase values."
   },
   {
     "type": "FORMULA",
@@ -2991,7 +3098,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A delta-rated induction motor draws 90 A line current during direct-on-line starting. Estimate wye starting line current at the same supply voltage and standstill impedance.",
     "howToUse": "IY≈90/3=30 A; starting torque is approximately one-third of delta starting torque.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Only valid for delta-run motor starting in wye at same line voltage."
   },
   {
     "type": "FORMULA",
@@ -3007,7 +3115,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A balanced three-phase blocked-rotor test draws 10 A per phase with total input power 900 W. Find equivalent series resistance per phase, using the simplified test model.",
     "howToUse": "Re=900/(3×10²)=3 Ω.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use total three-phase power with phase current and phase voltage."
   },
   {
     "type": "FORMULA",
@@ -3023,7 +3132,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A 4-pole DC motor has 400 armature conductors, four parallel paths, flux 0.02 Wb per pole and 10 A armature current. Find developed torque.",
     "howToUse": "T=4×400×0.02×10/(2π×4)=12.73 N·m.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use back EMF and flux ratio, not terminal voltage alone."
   },
   {
     "type": "FORMULA",
@@ -3039,7 +3149,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A four-pole simplex lap-wound DC machine carries 40 A armature current. Assuming equal division, find current in each parallel path.",
     "howToUse": "a=P=4; Ic=40/4=10 A.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Multiplicity changes parallel paths; lap and wave formulas differ."
   },
   {
     "type": "FORMULA",
@@ -3055,7 +3166,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A magnetic core operates at unchanged peak flux density and lamination thickness. Frequency doubles from 50 Hz to 100 Hz. Estimate the change in hysteresis and classical eddy-current losses.",
     "howToUse": "Ph∝f, so Ph doubles; Pe∝f², so Pe quadruples, under the stated scaling assumptions.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Frequency and flux must be varied consistently; exponent is material dependent."
   },
   {
     "type": "FORMULA",
@@ -3071,7 +3183,8 @@ const vaultData = [
     "formulaEvidenceScope": "Lorentz force, wire force and torque on coil.",
     "practiceQ": "A straight 0.2 m conductor carries 4 A perpendicular to a uniform 0.5 T magnetic field. Find the magnetic force magnitude.",
     "howToUse": "F=BIl sin90°=0.5×4×0.2=0.4 N.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Angle for torque is between field and coil normal; force direction needs sign."
   },
   {
     "type": "FORMULA",
@@ -3087,7 +3200,8 @@ const vaultData = [
     "formulaEvidenceScope": "Ideal wire, coil and solenoid.",
     "practiceQ": "An ideal long air-core solenoid has 100 turns over 0.5 m and carries 2 A. Estimate magnetic flux density inside, using μ₀=4π×10⁻⁷ H/m.",
     "howToUse": "B=μ₀NI/l=4π×10⁻⁷×100×2/0.5=0.503 mT.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Coil-center and long-solenoid approximations apply to different geometry."
   },
   {
     "type": "FORMULA",
@@ -3103,7 +3217,8 @@ const vaultData = [
     "formulaEvidenceScope": "Toroid and force between parallel conductors.",
     "practiceQ": "Two long parallel wires in air carry 10 A and 20 A in the same direction, 0.1 m apart. Find force per unit length.",
     "howToUse": "F/l=μ₀I₁I₂/(2πd)=2×10⁻⁷×10×20/0.1=0.0004 N/m, attractive.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Ideal toroid field depends on radius; parallel conductor formula assumes long wires."
   },
   {
     "type": "FORMULA",
@@ -3119,7 +3234,8 @@ const vaultData = [
     "formulaEvidenceScope": "Faraday law and perpendicular motional EMF.",
     "practiceQ": "A 200-turn coil experiences a uniform flux decrease of 0.003 Wb per turn over 0.1 s. Find the average induced EMF magnitude.",
     "howToUse": "|e|=N|ΔΦ/Δt|=200×0.003/0.1=6 V.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Motional EMF shortcut assumes perpendicular orientations; Faraday sign follows Lenz law."
   },
   {
     "type": "FORMULA",
@@ -3135,7 +3251,8 @@ const vaultData = [
     "formulaEvidenceScope": "Mutual inductance concept; coupled series/parallel formulas need separate source.",
     "practiceQ": "Two coupled inductors have self-inductances of 4 mH and 9 mH and coupling coefficient 0.5. Find mutual inductance.",
     "howToUse": "M=0.5√(4×9)=3 mH.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Check dot convention and paired signs; parallel formula may be singular for perfect coupling."
   },
   {
     "type": "FORMULA",
@@ -3151,7 +3268,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "An ideal infinitely long line charge in vacuum has charge density 1 nC/m. Find electric-field magnitude 0.1 m from the line, using ε₀=8.854×10⁻¹² F/m.",
     "howToUse": "E=10⁻⁹/(2π×8.854×10⁻¹²×0.1)=179.75 V/m.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use symmetry before extracting E from flux; sheet formula assumes isolated infinite sheet."
   },
   {
     "type": "FORMULA",
@@ -3167,7 +3285,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "An electrostatic potential varies only with x according to V=3x² volts, with x in metres. Find the x component of electric field at x=2 m.",
     "howToUse": "Ex=−dV/dx=−6x; at x=2, Ex=−12 V/m.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Electric field is negative potential gradient; Poisson form assumes uniform permittivity."
   },
   {
     "type": "FORMULA",
@@ -3183,7 +3302,8 @@ const vaultData = [
     "formulaEvidenceScope": "Integral vacuum Maxwell equations support model; macroscopic differential form needs separate source.",
     "practiceQ": "In a region of a linear medium, the electric flux density is D=(4x,0,0) C/m² with x in metres. Determine the free volume charge density.",
     "howToUse": "ρf=∇·D=∂(4x)/∂x=4 C/m³.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Distinguish free charge/current from total and retain displacement current."
   },
   {
     "type": "FORMULA",
@@ -3199,7 +3319,8 @@ const vaultData = [
     "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
     "practiceQ": "A sinusoidal travelling wave has phase constant β=20 rad/m. Find its wavelength.",
     "howToUse": "λ=2π/20=0.31416 m.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "trap": "Use propagation constant with consistent convention; skin depth approximation differs in low-loss media."
   },
   {
     "type": "THEORY",
@@ -3609,7 +3730,11 @@ const vaultData = [
     "title": "Hermetic motor-compressor disconnect",
     "formula": "$$I_D\\geq1.15\\max(I_{\\mathrm{rated-load}},I_{\\mathrm{branch-selection}})$$",
     "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Use greater of stated currents only under applicable code case; not installation approval.",
+    "practiceQ": "Assuming the stated classroom rule, rated-load current is 20 A and branch-selection current is 24 A. Find computed disconnect current.",
+    "howToUse": "Use greater current 24 A; 1.15×24=27.6 A. Actual disconnect selection requires official code review.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3618,7 +3743,11 @@ const vaultData = [
     "title": "Multiple motor feeder minimum ampacity",
     "formula": "$$I_f\\geq1.25I_{max}+\\sum I_{other}$$",
     "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Apply 125% to largest applicable motor FLC only; official code review required.",
+    "practiceQ": "Under the stated classroom rule, three motors draw FLC of 20, 12 and 8 A. Find feeder minimum.",
+    "howToUse": "1.25×20+12+8=45 A; actual installation requires code and ampacity checks.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3627,7 +3756,11 @@ const vaultData = [
     "title": "Multiple motor feeder non-time-delay fuse study method",
     "formula": "$$I_{\\mathrm{feeder,OCPD}}\\leq I_{\\mathrm{largest,branch\\,SCPD}}+\\sum I_{\\mathrm{other,FLC}}$$\n$$I_{\\mathrm{classroom}}=3I_{\\max}+\\sum I_{\\mathrm{other}}$$",
     "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Largest permitted branch SCPD may not equal 3× largest FLC; verify code.",
+    "practiceQ": "Assume the applicable largest permitted branch protective device is 60 A, and other motor FLCs are 10 A and 5 A. Find the classroom feeder protection bound.",
+    "howToUse": "60+10+5=75 A. Do not assume a universal 3× multiplier or select a device without code checks.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3636,7 +3769,11 @@ const vaultData = [
     "title": "Generator conductor minimum ampacity",
     "formula": "$$I_{cond}\\geq1.15I_{nameplate}$$",
     "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Use nameplate current only under stated rule; verify code and installation.",
+    "practiceQ": "Assuming the stated classroom multiplier, generator nameplate current is 40 A. Find computed conductor minimum.",
+    "howToUse": "1.15×40=46 A; actual installation depends on applicable code and ratings.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3645,7 +3782,11 @@ const vaultData = [
     "title": "Supervised transformer protection classroom case",
     "formula": "$$I_P=\\frac{S}{\\sqrt3 V_P},\\quad I_S=\\frac{S}{\\sqrt3 V_S}$$\n$$I_{fuse,max}=3I_P,\\quad I_{CB,max}=2.5I_S$$",
     "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Do not treat classroom multipliers as universal transformer protection limits.",
+    "practiceQ": "A classroom three-phase transformer has rating 60 kVA and voltages 480/240 V. Find line currents only.",
+    "howToUse": "Ip=60000/(√3×480)≈72.17 A; Is=60000/(√3×240)≈144.34 A. Protection multipliers require official verification.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3654,7 +3795,11 @@ const vaultData = [
     "title": "Capacitor circuit conductor minimum ampacity",
     "formula": "$$I_{cond}\\geq1.35I_{rated}$$",
     "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Rated current differs from kVAR; check harmonic effects and official code.",
+    "practiceQ": "Under the stated classroom rule, rated capacitor current is 20 A. Find computed conductor minimum.",
+    "howToUse": "1.35×20=27 A. Do not use as installation approval.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3663,7 +3808,11 @@ const vaultData = [
     "title": "Solar photovoltaic conductor sizing study rule",
     "formula": "$$I_{cond}\\geq1.25I_{computed}$$",
     "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "A single 125% factor may not cover actual PV sizing; verify all code factors.",
+    "practiceQ": "Assuming the single 125% classroom factor applies to a computed current of 16 A, find the adjusted current.",
+    "howToUse": "1.25×16=20 A; actual PV design may require additional multipliers.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "cat": "ESAS",
@@ -3868,7 +4017,8 @@ const vaultData = [
     "practiceQ": "A boiler transfers 981 kW of heat to water and steam. Estimate its boiler horsepower.",
     "howToUse": "981 ÷ 9.81 = 100 boiler hp.",
     "formulaVerification": "external-check-pending",
-    "formulaEvidenceScope": "Conventional engineering conversion; external source verification pending."
+    "formulaEvidenceScope": "Conventional engineering conversion; external source verification pending.",
+    "trap": "Boiler horsepower is thermal, not mechanical horsepower."
   },
   {
     "type": "FORMULA",
@@ -3877,7 +4027,11 @@ const vaultData = [
     "title": "Exponent, Radical and Logarithm Laws",
     "formula": "$$a^ma^n=a^{m+n},\\quad \\frac{a^m}{a^n}=a^{m-n},\\quad (a^m)^n=a^{mn}$$\n$$a^{-n}=\\frac1{a^n},\\quad a^{m/n}=\\sqrt[n]{a^m}$$\n$$\\log_b(xy)=\\log_b x+\\log_b y$$\n$$\\log_b(x/y)=\\log_b x-\\log_b y,\\quad \\log_b(x^r)=r\\log_b x$$\n$$\\log_b x=\\frac{\\ln x}{\\ln b}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Log arguments positive and base positive not one; exponent roots require valid domain.",
+    "practiceQ": "Simplify 2³×2⁴ and evaluate log₁₀(1000/10).",
+    "howToUse": "2^(3+4)=128; log₁₀(100)=2.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3886,7 +4040,11 @@ const vaultData = [
     "title": "Factoring and Inequality Rules",
     "formula": "$$x^2-a^2=(x+a)(x-a)$$\n$$x^3\\pm a^3=(x\\pm a)(x^2\\mp ax+a^2)$$\n$$x^2\\pm2ax+a^2=(x\\pm a)^2$$\n$$a<b,\\ c<0\\ \\Rightarrow\\ ac>bc$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Reverse inequality for negative multiplier; do not reverse for addition.",
+    "practiceQ": "Factor x²−25 and solve −2x<8.",
+    "howToUse": "(x−5)(x+5); divide by −2 and reverse inequality: x>−4.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3895,7 +4053,11 @@ const vaultData = [
     "title": "Straight Lines and Slope",
     "formula": "$$m=\\frac{y_2-y_1}{x_2-x_1},\\quad y=mx+b$$\n$$y-y_1=m(x-x_1)$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Vertical line has undefined slope; use x=constant.",
+    "practiceQ": "Find the line through (1,3) and (3,7).",
+    "howToUse": "m=(7−3)/(3−1)=2; y−3=2(x−1); y=2x+1.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3904,7 +4066,11 @@ const vaultData = [
     "title": "Right Triangle and Fundamental Trigonometric Identities",
     "formula": "$$\\sin\\theta=\\frac{O}{H},\\quad\\cos\\theta=\\frac{A}{H},\\quad\\tan\\theta=\\frac{O}{A}$$\n$$\\csc\\theta=\\frac1{\\sin\\theta},\\quad\\sec\\theta=\\frac1{\\cos\\theta},\\quad\\cot\\theta=\\frac1{\\tan\\theta}$$\n$$\\sin^2\\theta+\\cos^2\\theta=1$$\n$$1+\\tan^2\\theta=\\sec^2\\theta,\\quad1+\\cot^2\\theta=\\csc^2\\theta$$\n$$\\sin(-\\theta)=-\\sin\\theta,\\quad\\cos(-\\theta)=\\cos\\theta,\\quad\\tan(-\\theta)=-\\tan\\theta$$\n$$\\theta_{\\rm rad}=\\frac{\\pi\\theta_{\\rm deg}}{180}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Identify sides relative to chosen angle; DEG/RAD mode matters.",
+    "practiceQ": "A right triangle has opposite side 5 and adjacent side 12. Find sin θ.",
+    "howToUse": "Hypotenuse=√(25+144)=13; sin θ=5/13.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3913,7 +4079,11 @@ const vaultData = [
     "title": "Sum and Difference Identities",
     "formula": "$$\\sin(A\\pm B)=\\sin A\\cos B\\pm\\cos A\\sin B$$\n$$\\cos(A\\pm B)=\\cos A\\cos B\\mp\\sin A\\sin B$$\n$$\\tan(A\\pm B)=\\frac{\\tan A\\pm\\tan B}{1\\mp\\tan A\\tan B}$$\n$$\\tan(2A)=\\frac{2\\tan A}{1-\\tan^2 A}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Cosine sum uses opposite sign; tangent denominator cannot vanish.",
+    "practiceQ": "Find sin 75° using an angle-sum identity.",
+    "howToUse": "sin(45°+30°)=√2/2×√3/2+√2/2×1/2=(√6+√2)/4≈0.9659.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3922,7 +4092,11 @@ const vaultData = [
     "title": "Differentiation Product and Quotient Rules",
     "formula": "$$(uv)'=u'v+uv',\\quad (u/v)'=\\frac{u'v-uv'}{v^2}$$\n$$(\\sin x)'=\\cos x,\\quad(\\cos x)'=-\\sin x$$\n$$(\\tan x)'=\\sec^2 x,\\quad(\\cot x)'=-\\csc^2 x$$\n$$(\\sec x)'=\\sec x\\tan x,\\quad(\\csc x)'=-\\csc x\\cot x$$\n$$(\\arcsin x)'=\\frac1{\\sqrt{1-x^2}},\\quad(\\arctan x)'=\\frac1{1+x^2}$$\n$$(a^x)'=a^x\\ln a$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Quotient rule numerator order matters; trig derivatives use radians.",
+    "practiceQ": "Differentiate f(x)=x²sin x.",
+    "howToUse": "Product rule: f′=2x sin x+x² cos x.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3931,7 +4105,11 @@ const vaultData = [
     "title": "Critical Points, Extrema and Inflection Points",
     "formula": "$$f'(c)=0\\quad\\text{or } f'(c)\\text{ does not exist}$$\n$$f'(c)=0,\\ f''(c)>0\\Rightarrow\\text{local minimum}$$\n$$f'(c)=0,\\ f''(c)<0\\Rightarrow\\text{local maximum}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Check endpoints for absolute extrema; inflection needs concavity change.",
+    "practiceQ": "Classify the stationary point of f(x)=x²−6x+4.",
+    "howToUse": "f′=2x−6=0 at x=3; f″=2>0; minimum f(3)=−5.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3940,7 +4118,11 @@ const vaultData = [
     "title": "Basic Antiderivatives and U-Substitution",
     "formula": "$$\\int x^n dx=\\frac{x^{n+1}}{n+1}+C,\\quad n\\ne-1$$\n$$\\int\\frac{dx}{x}=\\ln|x|+C,\\quad\\int e^x dx=e^x+C$$\n$$\\int\\sin x\\,dx=-\\cos x+C,\\quad\\int\\cos x\\,dx=\\sin x+C$$\n$$\\int\\sec^2 x\\,dx=\\tan x+C,\\quad\\int\\csc^2 x\\,dx=-\\cot x+C$$\n$$\\int\\frac{dx}{\\sqrt{a^2-x^2}}=\\arcsin(x/a)+C$$\n$$\\int f(g(x))g'(x)\\,dx=\\int f(u)\\,du,\\quad u=g(x)$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Power rule excludes n=−1; include C and correct substitution differential.",
+    "practiceQ": "Integrate 2x(x²+3)² dx.",
+    "howToUse": "u=x²+3, du=2x dx; integral=u³/3+C=(x²+3)³/3+C.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3949,7 +4131,11 @@ const vaultData = [
     "title": "Trigonometric Substitution and Partial Fractions",
     "formula": "$$\\sqrt{a^2-x^2}:\\ x=a\\sin\\theta$$\n$$\\sqrt{x^2-a^2}:\\ x=a\\sec\\theta$$\n$$\\sqrt{a^2+x^2}:\\ x=a\\tan\\theta$$\n$$\\frac{P(x)}{(x-r)(x-s)}=\\frac{A}{x-r}+\\frac{B}{x-s}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Partial fractions require proper rational function; repeated factors need extra terms.",
+    "practiceQ": "Decompose 1/[(x−1)(x−3)] into partial fractions.",
+    "howToUse": "1=A(x−3)+B(x−1); x=1 gives A=−1/2; x=3 gives B=1/2.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3958,7 +4144,11 @@ const vaultData = [
     "title": "Area Between Curves and Average Function Value",
     "formula": "$$A=\\int_a^b[f(x)-g(x)]\\,dx$$\n$$A=\\int_c^d[x_{\\rm right}(y)-x_{\\rm left}(y)]\\,dy$$\n$$f_{\\rm avg}=\\frac1{b-a}\\int_a^b f(x)\\,dx$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Split at crossings; geometric area cannot be negative.",
+    "practiceQ": "Find area between y=2x and y=x² over 0≤x≤2.",
+    "howToUse": "2x is upper; integral of 2x−x² from 0 to 2=[x²−x³/3]₀²=4/3.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3967,7 +4157,11 @@ const vaultData = [
     "title": "Volumes of Revolution: Disk, Washer and Shell",
     "formula": "$$V=\\pi\\int_a^b R(x)^2\\,dx$$\n$$V=\\pi\\int_a^b[R(x)^2-r(x)^2]\\,dx$$\n$$V=2\\pi\\int_a^b \\rho(x)h(x)\\,dx$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Radii are distances to rotation axis; washer subtracts inner squared radius.",
+    "practiceQ": "Rotate y=x, 0≤x≤2, around the x-axis. Find volume.",
+    "howToUse": "Disk radius=x; V=π∫₀²x²dx=8π/3.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3976,7 +4170,11 @@ const vaultData = [
     "title": "Improper Integrals",
     "formula": "$$\\int_a^\\infty f(x)\\,dx=\\lim_{b\\to\\infty}\\int_a^b f(x)\\,dx$$\n$$\\int_{-\\infty}^{\\infty}f(x)\\,dx=\\int_{-\\infty}^{c}f(x)\\,dx+\\int_c^\\infty f(x)\\,dx$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Each separate improper limit must converge; cancellation is not convergence.",
+    "practiceQ": "Evaluate integral of 1/x² from 1 to infinity.",
+    "howToUse": "Limit as b→∞ of [−1/x]₁ᵇ=lim(1−1/b)=1.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3985,7 +4183,11 @@ const vaultData = [
     "title": "Ohm's law and basic DC power",
     "formula": "$$V=IR,\\quad P=VI=I^2R=V^2/R$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Use voltage across the resistor; I²R and V²/R are equivalent only for that resistor.",
+    "practiceQ": "A 15 Ω DC resistor has 30 V across it. Find current and power.",
+    "howToUse": "I=30/15=2 A. P=30×2=60 W.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -3994,7 +4196,11 @@ const vaultData = [
     "title": "Voltage divider (unloaded)",
     "formula": "$$V_k=V_s\\frac{R_k}{\\sum_i R_i}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Loading changes the divider; combine load with output resistor first.",
+    "practiceQ": "A 24 V source supplies series resistors 3 Ω and 9 Ω. Find unloaded voltage across 9 Ω.",
+    "howToUse": "Total R=12 Ω; V=24×9/12=18 V.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4003,7 +4209,11 @@ const vaultData = [
     "title": "Current divider (two parallel resistors)",
     "formula": "$$I_1=I_T\\frac{R_2}{R_1+R_2},\\quad I_2=I_T\\frac{R_1}{R_1+R_2}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Other branch resistance is numerator; only two parallel branches for shortcut.",
+    "practiceQ": "A 12 A current divides between parallel 4 Ω and 8 Ω resistors. Find current in the 4 Ω branch.",
+    "howToUse": "I₁=12×8/(4+8)=8 A; other branch=4 A; sum=12 A.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4012,7 +4222,11 @@ const vaultData = [
     "title": "Kirchhoff's current and voltage laws",
     "formula": "$$\\sum I_{\\rm in}=\\sum I_{\\rm out},\\quad \\sum_{\\rm loop}\\Delta V=0$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Use consistent signs and closed loops; KCL applies at nodes.",
+    "practiceQ": "A node receives 7 A and 3 A; one outgoing branch carries 4 A. Find the other outgoing current.",
+    "howToUse": "KCL: 7+3=4+I; I=6 A.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4021,7 +4235,11 @@ const vaultData = [
     "title": "Millman's theorem (parallel voltage-source branches)",
     "formula": "$$V=\\frac{\\sum_i E_i/R_i}{\\sum_i 1/R_i}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Source polarities matter; include all branch conductances and only applicable topology.",
+    "practiceQ": "Two parallel branches have same-polarity 12 V and 6 V sources, each with 3 Ω series resistance. Find unloaded common-node voltage.",
+    "howToUse": "V=(12/3+6/3)/(1/3+1/3)=9 V.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4030,7 +4248,11 @@ const vaultData = [
     "title": "Magnetic flux and flux density",
     "formula": "$$\\Phi=\\int_A\\mathbf B\\cdot d\\mathbf A,\\quad \\Phi=BA\\cos\\theta$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Angle is to area normal; nonuniform field requires integration.",
+    "practiceQ": "A uniform 0.4 T field passes normally through an area of 0.03 m². Find flux.",
+    "howToUse": "Angle to area normal=0°; Φ=0.4×0.03=0.012 Wb.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4039,7 +4261,11 @@ const vaultData = [
     "title": "DC motor starting resistance",
     "formula": "$$I_{a,0}=\\frac{V_t}{R_a+R_s},\\quad R_s=\\frac{V_t}{I_{a,0}}-R_a$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "At startup back EMF is zero; neglect brush drop only if stated.",
+    "practiceQ": "For an ideal DC motor model with 120 V supply, 0.5 Ω armature resistance and maximum starting current 20 A, find series starting resistance.",
+    "howToUse": "At standstill Eb=0; Rs=120/20−0.5=5.5 Ω.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4048,7 +4274,11 @@ const vaultData = [
     "title": "Transformer short-circuit test (single phase)",
     "formula": "$$R_e=\\frac{P_{sc}}{I_{sc}^2},\\quad Z_e=\\frac{V_{sc}}{I_{sc}},\\quad X_e=\\sqrt{Z_e^2-R_e^2}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Refer all equivalent parameters to tested winding; three-phase test needs conversion.",
+    "practiceQ": "A single-phase transformer short-circuit test gives 10 V, 5 A and 30 W. Find referred R, Z and X.",
+    "howToUse": "R=30/25=1.2 Ω; Z=10/5=2 Ω; X=√(4−1.44)=1.6 Ω.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4057,7 +4287,11 @@ const vaultData = [
     "title": "Open-delta transformer bank capacity",
     "formula": "$$S_{VV}=\\sqrt3 S_{\\rm unit},\\quad S_{VV}/S_{\\Delta\\Delta}=1/\\sqrt3$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Open-delta bank is 57.7% of three-unit closed-delta capacity, not two-thirds.",
+    "practiceQ": "Two identical 25 kVA units form an ideal balanced open-delta bank. Find bank rating.",
+    "howToUse": "S=√3×25≈43.30 kVA; compare closed-delta 75 kVA.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4066,7 +4300,11 @@ const vaultData = [
     "title": "Circular motion and frictionless banking",
     "formula": "$$a_c=\\frac{v^2}{r}=\\omega^2r,\\quad F_c=ma_c,\\quad \\tan\\theta=\\frac{v^2}{rg}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Centripetal acceleration is inward; frictionless banking assumes no lateral friction.",
+    "practiceQ": "A 2 kg object travels at 6 m/s around a circle of radius 3 m. Find inward acceleration and net force.",
+    "howToUse": "a=36/3=12 m/s²; F=2×12=24 N inward.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4075,7 +4313,11 @@ const vaultData = [
     "title": "Linear spring energy",
     "formula": "$$F=kx,\\quad U=\\frac12kx^2$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Use displacement from natural length; force direction opposes displacement.",
+    "practiceQ": "A linear spring has k=200 N/m and compression 0.1 m. Find force magnitude and stored energy.",
+    "howToUse": "F=200×0.1=20 N; U=0.5×200×0.1²=1 J.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4084,7 +4326,11 @@ const vaultData = [
     "title": "Young's modulus in linear elasticity",
     "formula": "$$E=\\frac{\\Delta\\sigma}{\\Delta\\varepsilon},\\quad \\sigma=E\\varepsilon$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Use elastic-range stress and strain; convert MPa to Pa as needed.",
+    "practiceQ": "A linear elastic specimen has stress 100 MPa and strain 0.0005. Find Young modulus.",
+    "howToUse": "E=100×10⁶/0.0005=200 GPa.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4093,7 +4339,11 @@ const vaultData = [
     "title": "Maximum transverse shear stress in solid beams",
     "formula": "$$\\tau_{\\max,\\rm rectangular}=\\frac{3V}{2A},\\quad \\tau_{\\max,\\rm circular}=\\frac{4V}{3A}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Use correct shape factor and internal shear V, not applied load blindly.",
+    "practiceQ": "A solid rectangular beam carries transverse shear 4000 N across area 0.02 m². Find maximum shear stress.",
+    "howToUse": "τmax=3×4000/(2×0.02)=300000 Pa=0.30 MPa.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4102,7 +4352,11 @@ const vaultData = [
     "title": "Buoyant force and floating fraction",
     "formula": "$$F_b=\\rho_f gV_{\\rm displaced},\\quad \\frac{V_{\\rm sub}}{V_{\\rm body}}=\\frac{\\rho_b}{\\rho_f}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Floating fraction applies only to free static floating equilibrium.",
+    "practiceQ": "A freely floating block has density 600 kg/m³ in water of density 1000 kg/m³. Find submerged fraction.",
+    "howToUse": "Vsub/V=600/1000=0.60, or 60%.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4111,7 +4365,11 @@ const vaultData = [
     "title": "Perpetuity present worth",
     "formula": "$$P=\\frac{A}{i}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Use positive effective rate per payment period; first payment one period later.",
+    "practiceQ": "An end-of-year perpetuity pays ₱6000 each year at effective annual interest 5%. Find present worth.",
+    "howToUse": "P=6000/0.05=₱120000.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4120,7 +4378,11 @@ const vaultData = [
     "title": "Annuity due present and future worth",
     "formula": "$$P_{\\rm due}=A(1+i)\\frac{1-(1+i)^{-n}}{i},\\quad F_{\\rm due}=A(1+i)\\frac{(1+i)^n-1}{i}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Annuity due starts immediately; future worth time must be specified.",
+    "practiceQ": "Three beginning-of-year payments of ₱1000 occur at t=0,1,2, at 10% annual interest. Find present and future value at t=3.",
+    "howToUse": "P=1000(1+1/1.1+1/1.1²)≈₱2735.54; F=1000(1.1³+1.1²+1.1)=₱3641.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4129,7 +4391,11 @@ const vaultData = [
     "title": "Capital recovery and sinking fund factors",
     "formula": "$$A_{\\rm CR}=P\\frac{i(1+i)^n}{(1+i)^n-1},\\quad A_{\\rm SF}=F\\frac{i}{(1+i)^n-1}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Capital recovery repays present cost; sinking fund accumulates future amount.",
+    "practiceQ": "At 10% annually for two years, find equal end-year deposits to accumulate ₱2100.",
+    "howToUse": "A=2100×0.1/(1.1²−1)=₱1000 per year.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4138,7 +4404,11 @@ const vaultData = [
     "title": "Equal-distance average speed",
     "formula": "$$v_{\\rm avg}=\\frac{2v_1v_2}{v_1+v_2}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Harmonic mean shortcut requires equal distances, not equal times.",
+    "practiceQ": "Travel equal distances at 40 and 60 km/h. Find average speed.",
+    "howToUse": "2×40×60/(40+60)=48 km/h.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4147,7 +4417,11 @@ const vaultData = [
     "title": "Quadratic mean (root mean square)",
     "formula": "$$x_{\\rm rms}=\\sqrt{\\frac{1}{n}\\sum_{i=1}^n x_i^2}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Square first, average second, root last; RMS is nonnegative.",
+    "practiceQ": "Find RMS of 3 and 4.",
+    "howToUse": "√[(9+16)/2]=√12.5≈3.5355.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4156,7 +4430,11 @@ const vaultData = [
     "title": "Radius of curvature of a graph",
     "formula": "$$R=\\frac{(1+(y')^2)^{3/2}}{|y''|}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Use absolute second derivative; zero curvature corresponds to infinite radius locally.",
+    "practiceQ": "Find radius of curvature of y=x² at x=0.",
+    "howToUse": "y′=2x=0; y″=2; R=(1+0²)^(3/2)/2=0.5.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4165,7 +4443,11 @@ const vaultData = [
     "title": "Newton's law of cooling",
     "formula": "$$\\frac{dT}{dt}=-k(T-T_s),\\quad T=T_s+(T_0-T_s)e^{-kt}$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Temperature difference decays; use consistent time units and positive k.",
+    "practiceQ": "An object at 80°C cools in a 20°C room with k=0.1/min. Find temperature after 10 min.",
+    "howToUse": "T=20+60e^(−1)≈42.07°C.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4174,7 +4456,11 @@ const vaultData = [
     "title": "Eigenvalues of a square matrix",
     "formula": "$$\\det(A-\\lambda I)=0$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Eigenvalues solve determinant zero, not individual matrix entries except triangular matrices.",
+    "practiceQ": "Find eigenvalues of a diagonal 2×2 matrix with diagonal entries 2 and 5.",
+    "howToUse": "det(A−λI)=(2−λ)(5−λ)=0; λ=2,5.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4183,7 +4469,11 @@ const vaultData = [
     "title": "Gradient and directional derivative",
     "formula": "$$\\nabla f=(f_x,f_y,f_z),\\quad D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Normalize direction vector before dot product.",
+    "practiceQ": "Find directional derivative of f=x²+y² at (1,2) along unit vector (0,1).",
+    "howToUse": "∇f=(2x,2y)=(2,4); dot with (0,1) gives 4.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4192,7 +4482,11 @@ const vaultData = [
     "title": "Divergence and curl of a vector field",
     "formula": "$$\\nabla\\cdot\\mathbf F=P_x+Q_y+R_z,\\quad \\nabla\\times\\mathbf F=(R_y-Q_z,\\ P_z-R_x,\\ Q_x-P_y)$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Curl component signs matter; divergence is scalar and curl is vector.",
+    "practiceQ": "For F=(2x,3y,4z), find divergence and curl.",
+    "howToUse": "div F=2+3+4=9; all cross partials vanish so curl F=(0,0,0).",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4201,7 +4495,11 @@ const vaultData = [
     "title": "Conditional probability and multiplication rule",
     "formula": "$$P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)},\\quad P(A\\cap B)=P(A)P(B\\mid A)$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Conditioning event must have nonzero probability; P(A|B) differs from P(B|A).",
+    "practiceQ": "Given P(A∩B)=0.12 and P(B)=0.30, find P(A|B).",
+    "howToUse": "0.12/0.30=0.40.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4210,7 +4508,11 @@ const vaultData = [
     "title": "Poisson distribution",
     "formula": "$$P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!},\\quad \\lambda=rt,\\quad E[X]=\\operatorname{Var}(X)=\\lambda$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "λ is mean count over chosen interval; k is nonnegative integer.",
+    "practiceQ": "Independent events occur at mean 2 per hour under a Poisson model. Find probability of zero in one hour.",
+    "howToUse": "λ=2; P(0)=e^(−2)≈0.1353.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4219,7 +4521,11 @@ const vaultData = [
     "title": "Multinomial distribution",
     "formula": "$$P=\\frac{n!}{\\prod_i r_i!}\\prod_i p_i^{r_i},\\quad \\sum_i r_i=n,\\quad\\sum_i p_i=1$$",
     "note": "Study formula. Supplemental notes and examples are withheld pending source review.",
-    "formulaVerification": "external-check-pending"
+    "formulaVerification": "external-check-pending",
+    "trap": "Counts sum to n and probabilities sum to one; categories must be mutually exclusive.",
+    "practiceQ": "Three independent trials have category probabilities 0.2,0.3,0.5. Find probability of one result in each category.",
+    "howToUse": "3!/(1!1!1!)×0.2×0.3×0.5=0.18.",
+    "exampleStatus": "original-study-example-review-pending"
   },
   {
     "type": "FORMULA",
@@ -4234,7 +4540,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group B (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Deactivate independent sources only for Rth; dependent sources need a test source."
   },
   {
     "type": "FORMULA",
@@ -4249,7 +4556,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group D (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Use peak Vm, not RMS input; assumes ideal unfiltered rectification."
   },
   {
     "type": "FORMULA",
@@ -4264,7 +4572,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group D (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Envelope formula assumes conventional non-overmodulated AM; bandwidth uses highest modulating frequency."
   },
   {
     "type": "FORMULA",
@@ -4279,7 +4588,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group E (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Ideal buck ratio assumes steady continuous conduction; real losses alter output."
   },
   {
     "type": "FORMULA",
@@ -4294,7 +4604,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group E (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Use symmetrical RMS short-circuit current; not peak making current or equipment selection alone."
   },
   {
     "type": "FORMULA",
@@ -4309,7 +4620,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group H (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Reference value must be nonzero; signed and absolute errors differ."
   },
   {
     "type": "FORMULA",
@@ -4324,7 +4636,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group H (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Never open a live CT secondary; ideal ratio ignores burden and saturation."
   },
   {
     "type": "FORMULA",
@@ -4339,7 +4652,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group H (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Negative feedback has plus in denominator; verify stability separately."
   },
   {
     "type": "FORMULA",
@@ -4356,7 +4670,8 @@ const vaultData = [
     "formulaVerificationDate": "2026-12-11",
     "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_%28Iqbal%29/02%3A_Transfer_Function_Models/2.01%3A_System_Poles_and_Zeros",
     "formulaEvidenceScope": "Relevant textbook section identified; full independent equation audit pending.",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Match normalized denominator coefficients; natural frequency is rad/s."
   },
   {
     "type": "FORMULA",
@@ -4371,7 +4686,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group H (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Use absolute reference in denominator; zero reference makes percentage undefined."
   },
   {
     "type": "FORMULA",
@@ -4386,7 +4702,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group J (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Use three-phase VA and line-to-line voltage, not kW unless PF is known."
   },
   {
     "type": "FORMULA",
@@ -4401,7 +4718,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group A (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Use hours for Ah and nominal voltage only for estimated Wh."
   },
   {
     "type": "FORMULA",
@@ -4416,7 +4734,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group A (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Use incident irradiance times illuminated area; operating-point output matters."
   },
   {
     "type": "FORMULA",
@@ -4431,7 +4750,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group B (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Use consistent signed lens convention; magnification sign indicates orientation."
   },
   {
     "type": "FORMULA",
@@ -4446,7 +4766,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group C (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Unsigned formula is not two’s-complement signed conversion."
   },
   {
     "type": "FORMULA",
@@ -4461,7 +4782,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group C (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Use cycles, not instruction count unless cycles per instruction are known."
   },
   {
     "type": "FORMULA",
@@ -4476,7 +4798,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group C (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Boolean addition is OR, not ordinary arithmetic; complement entire expression."
   },
   {
     "type": "FORMULA",
@@ -4491,7 +4814,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group C (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "2^n codes; distinguish step size from endpoint calibration convention."
   },
   {
     "type": "FORMULA",
@@ -4506,7 +4830,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group D (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Match concentration and volumetric flow units before multiplying."
   },
   {
     "type": "FORMULA",
@@ -4521,7 +4846,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group D (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Stress expression assumes fully constrained uniaxial linear elastic expansion."
   },
   {
     "type": "FORMULA",
@@ -4536,7 +4862,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group J (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "PERT estimates are model assumptions; variance is squared time."
   },
   {
     "type": "FORMULA",
@@ -4551,7 +4878,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group J (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Float comes from consistent forward and backward passes, not task duration alone."
   },
   {
     "type": "FORMULA",
@@ -4566,7 +4894,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group J (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Contribution margin excludes fixed cost per unit; use same time period."
   },
   {
     "type": "FORMULA",
@@ -4581,7 +4910,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, MATH group G (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Zero variance makes r undefined; correlation is not causation."
   },
   {
     "type": "FORMULA",
@@ -4598,7 +4928,8 @@ const vaultData = [
     "formulaVerificationDate": "2026-12-11",
     "formulaEvidence": "https://openstax.org/books/introductory-statistics-2e/pages/12-3-the-regression-equation",
     "formulaEvidenceScope": "Relevant textbook section identified; full independent equation audit pending.",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Slope denominator uses x deviations; avoid extrapolation without justification."
   },
   {
     "type": "FORMULA",
@@ -4613,7 +4944,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, MATH group G (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Use t, not Z, when population variance unknown under stated assumptions."
   },
   {
     "type": "FORMULA",
@@ -4628,7 +4960,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, MATH group G (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Use sample standard error and n−1 df; check independence and assumptions."
   },
   {
     "type": "FORMULA",
@@ -4643,7 +4976,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, MATH group G (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Use between-group over within-group mean square; significance is not effect size."
   },
   {
     "type": "FORMULA",
@@ -4658,7 +4992,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, MATH group I (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Initial bracket requires sign change and continuity; error bound assumes root stays bracketed."
   },
   {
     "type": "FORMULA",
@@ -4673,7 +5008,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, MATH group I (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Zero or tiny derivative can cause failure; check residual and convergence."
   },
   {
     "type": "FORMULA",
@@ -4688,7 +5024,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, MATH group I (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Distinct function values needed; convergence not guaranteed."
   },
   {
     "type": "FORMULA",
@@ -4705,7 +5042,8 @@ const vaultData = [
     "formulaVerificationDate": "2026-12-11",
     "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Computer_Science/Applied_Programming/An_Introduction_to_Matlab_and_Mathcad_%28Siemers%29/08%3A_Matlab_Applications/8.01%3A_Numerical_Methods",
     "formulaEvidenceScope": "Relevant textbook section identified; full independent equation audit pending.",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Use half weights at endpoints and uniform spacing; approximation not exact generally."
   },
   {
     "type": "FORMULA",
@@ -4722,7 +5060,8 @@ const vaultData = [
     "formulaVerificationDate": "2026-12-11",
     "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Computer_Science/Applied_Programming/An_Introduction_to_Matlab_and_Mathcad_%28Siemers%29/08%3A_Matlab_Applications/8.01%3A_Numerical_Methods",
     "formulaEvidenceScope": "Relevant textbook section identified; full independent equation audit pending.",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Require even number of equal subintervals; endpoints not included in interior sums."
   },
   {
     "type": "FORMULA",
@@ -4737,7 +5076,8 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, MATH group I (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Evaluate derivative at current point, not next; step size affects error and stability."
   },
   {
     "type": "FORMULA",
@@ -4752,6 +5092,7 @@ const vaultData = [
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, MATH group I (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
     "formulaVerification": "external-check-pending",
     "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending."
+    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
+    "trap": "Do not use interpolation outside bracketing interval without labeling extrapolation."
   }
 ];
