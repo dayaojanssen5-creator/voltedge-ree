@@ -15,6 +15,12 @@ const models={
  product('real power','p','s','pf'),
  eq('power triangle',['s','p','q'],{s:v=>Math.hypot(v.p,v.q),p:v=>Math.sqrt(v.s**2-v.q**2),q:v=>Math.sqrt(v.s**2-v.p**2)},v=>v.s-Math.hypot(v.p,v.q))]}
 };
+
+// Reviewed scalar relationships; no evaluation of registry strings.
+models.battery={assumption:'constant-current-nominal-voltage',valid:{current:x=>x>0,hours:x=>x>0,charge:x=>x>0,voltage:x=>x>0,energy:x=>x>0},equations:[product('battery charge','charge','current','hours'),product('nominal battery energy','energy','voltage','charge')]};
+models.solar={assumption:'steady-pv-operating-point',valid:{v:x=>x>0,i:x=>x>0,p:x=>x>0,irradiance:x=>x>0,area:x=>x>0,incident:x=>x>0,eta:x=>x>0&&x<=1},equations:[product('PV output','p','v','i'),product('incident solar power','incident','irradiance','area'),product('PV efficiency','p','incident','eta')]};
+models.clock={assumption:'constant-clock',valid:{f:x=>x>0,period:x=>x>0,cycles:x=>Number.isInteger(x)&&x>0,time:x=>x>0},equations:[eq('clock period',['period','f'],{period:v=>1/v.f,f:v=>1/v.period},v=>v.period-1/v.f),product('instruction duration','time','cycles','period')]};
+
 export function planOwnerEquations({model,assumption,given,target}={}){
  const m=Object.hasOwn(models,model)?models[model]:null;
  if(!m||assumption!==m.assumption||!given||!Object.hasOwn(m.valid,target))return {status:'unsupported'};
