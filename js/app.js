@@ -2561,7 +2561,8 @@ function veApplyPythonPlanResult(item,result,requestStatus){
  const complexResult=result?.kind==='complex'&&Number.isFinite(result.valueReal)&&Number.isFinite(result.valueImag);
  const arithmetic=result?.arithmetic_checked===true&&(complexResult||Number.isFinite(result.value));
  const agrees=arithmetic&&result.unique===true&&!!a&&a===b;
- const failure=result?.arithmetic_checked===false?'Plan rejected by Python':Number.isInteger(requestStatus)?'Python endpoint HTTP '+requestStatus:requestStatus==='timeout'?'Python request timed out':requestStatus==='network'?'Python request unavailable':!calculationPlan?'AI did not provide a calculation plan':'Python did not return a calculation result';
+ const reason=typeof result?.reason==='string'&&/^[a-z-]{1,40}$/.test(result.reason)?result.reason:'';
+ const failure=result?.arithmetic_checked===false?'Plan rejected by Python'+(reason?' ('+reason+')':''):Number.isInteger(requestStatus)?'Python endpoint HTTP '+requestStatus:requestStatus==='timeout'?'Python request timed out':requestStatus==='network'?'Python request unavailable':!calculationPlan?'AI did not provide a calculation plan':'Python did not return a calculation result';
  return {...out,pythonArithmeticChecked:arithmetic,pythonAgrees:agrees,pythonResult:arithmetic?{...(complexResult?{kind:'complex',valueReal:result.valueReal,valueImag:result.valueImag}:{value:result.value}),unit:String(result.unit||''),answer:result.answer||null}:null,reviewRequired:true,
  coordinatorEvidence:agrees?'Python arithmetic agrees; formula applicability not independently verified':arithmetic?'Python calculation and AI answer do not uniquely agree':failure};
 }
