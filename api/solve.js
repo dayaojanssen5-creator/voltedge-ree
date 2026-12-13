@@ -576,11 +576,12 @@ async function loadCurrentVaultReferences(includeOwnerGuides=false){
     const entries=JSON.parse(tail.slice(0,end)+']');
     if(!Array.isArray(entries)||!entries.length)throw Error('Empty vault');
     const known=new Map(VAULT_REFERENCE_SNAPSHOT.map(e=>[e.title,e.topic]));
+    const allowOwnerReference=includeOwnerGuides?(await import('./_knowledge/method-bank.js')).isOwnerStudyReference:null;
     const guides={};
     if(includeOwnerGuides){for(const cat of ['EE','ESAS','MATH']){try{const raw=await readFile(join(process.cwd(),'data/formula-guides',cat.toLowerCase()+'.js'),'utf8');const start=raw.indexOf('{',raw.indexOf(' = '));const end=raw.lastIndexOf('}');guides[cat]=JSON.parse(raw.slice(start,end+1));}catch{guides[cat]={};}}}
     return entries.filter(e=>e&&typeof e.title==='string'&&['FORMULA','THEORY'].includes(e.type))
       .map(e=>({title:e.title,topic:e.topic||known.get(e.title)||e.cat||'General',formula:e.type==='FORMULA'?String(e.formula||''):'',note:String(e.type==='THEORY'?(e.answer||e.note||''):(e.note||'')),condition:e.type==='THEORY'?String(e.trap||''):String(e.condition||e.note||''),verification:e.formulaVerification||'',evidence:e.formulaEvidence||'',...(includeOwnerGuides&&e.type==='FORMULA'?{usage:String(guides[e.cat]?.[e.title]||''),trap:String(e.trap||'')}: {})}))
-      .filter(e=>!/PEC|RA\s*7920|code|law|electrical safety|electrical wiring design/i.test(e.topic+' '+e.title));
+      .filter(e=>allowOwnerReference?allowOwnerReference(e):!/PEC|RA\s*7920|code|law|electrical safety|electrical wiring design/i.test(e.topic+' '+e.title));
   }catch{return VAULT_REFERENCE_SNAPSHOT;}
 }
 
