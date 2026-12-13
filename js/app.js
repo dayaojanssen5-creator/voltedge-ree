@@ -2612,6 +2612,37 @@ function calculatorSymbols(value = '') {
 }
 function veScanNorm(v){return String(v||'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim().replace(/\.$/,'');}
 function veScanEqual(a,b){return veScanNorm(a)===veScanNorm(b);}
+// OWNER OCR INTEGRITY START
+function veIntegrityNormalize(text){
+ return String(text??'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim();
+}
+
+function veIntegrityParts(text){
+ const raw=String(text??'').trim();
+ const marks=[...raw.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];
+ if(marks.length!==4||marks.map(m=>m[1]).join('')!=='ABCD')return null;
+ const stem=veIntegrityNormalize(raw.slice(0,marks[0].index));
+ const choices=marks.map((m,i)=>veIntegrityNormalize(raw.slice(m.index+m[0].length,marks[i+1]?.index??raw.length)));
+ if(!stem||choices.some(x=>!x))return null;
+ return {stem,choices,unique:new Set(choices).size===4};
+}
+
+function veIntegrityDecision(primary,local,confidence,needsImage=false){
+ const p=veIntegrityParts(primary);
+ if(!p||!p.unique)return 'invalid or duplicate choices';
+ if(needsImage)return 'diagram requires source review';
+ const l=veIntegrityParts(local);
+ if(!Number.isFinite(confidence)||confidence<75||!l||!l.unique)return 'independent OCR unavailable';
+ if(p.stem!==l.stem||p.choices.some((v,i)=>v!==l.choices[i]))return 'independent OCR disagreement';
+ return 'compared — full text agrees';
+}
+
+function veIntegrityLock(question,text,evidence){
+ if(Object.getOwnPropertyDescriptor(question,'question')?.writable===false)return false;
+ Object.defineProperty(question,'question',{value:String(text),writable:false,configurable:false,enumerable:true});
+ question.ocrEvidence=evidence;question.scanStatus='OK';return true;
+}
+// OWNER OCR INTEGRITY END
 function veChoiceConflict(question,answer){
  const c=veScanChoices(question),raw=String(answer||'').trim();
  if(c.length!==4)return /(?:^|\s)[A-D][.)]/.test(question);
@@ -2870,6 +2901,8 @@ function veAnswersAgree(question,a,b) {
       document.getElementById('auto-results-container').innerHTML = '';
       document.getElementById('new-item-prompt').value = '';
       const ownerId = currentAuthUser?.id || null;
+      // This experimental policy is staged on the isolated preview branch only.
+      const strictIntegrity = veAccountRole==='owner';
       const pages = files.map((file, i) => ({file, photo: i + 1, image: null, questions: [], extracted: false, partial: false, overLimit: false, limitUncertain: false, duplicate: false, error: ''}));
       const solved = new Map();
       const questionErrors = new Map();
@@ -2899,6 +2932,7 @@ function veAnswersAgree(question,a,b) {
         const total = allQuestions().length;
         document.getElementById('ve-scan-diagnostics')?.remove();
         document.getElementById('ve-copy-scan-answers')?.remove();
+        document.getElementById('ve-ocr-integrity-review')?.remove();
         if(ordered.length){const b=document.createElement('button');b.id='ve-copy-scan-answers';b.type='button';b.textContent='Copy all answers';b.style.cssText='margin:8px 0;padding:8px 12px;border:1px solid currentColor;border-radius:8px';b.onclick=async()=>{if(currentAuthUser?.id!==ownerId)return;const value=promptItems.map(q=>{const x=solved.get(q.id);return (getScannedQuestionNumber(q)??'?')+'. '+(x?.answer||'Unresolved')+(x?.reviewRequired?' [Review required]':'');}).join('\n');try{await navigator.clipboard.writeText(value);b.textContent='Copied!';}catch{const t=document.createElement('textarea');t.value=value;b.after(t);t.select();b.textContent='Select and copy';}};document.getElementById('ocr-status-box')?.after(b);}
         if(currentAuthUser?.id===ownerId && veAccountRole==='owner'){
           const panel=document.createElement('details');panel.id='ve-scan-diagnostics';
@@ -2906,6 +2940,36 @@ function veAnswersAgree(question,a,b) {
           const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font-size:12px';
           pre.textContent=allQuestions().map(q=>{const x=solved.get(q.id);return JSON.stringify({number:getScannedQuestionNumber(q),ocr:q.scanStatus,ocrEvidence:q.ocrEvidence,localTranscription:q.localTranscription,needsImage:q.needsImage,choices:veScanChoices(q.question).length,question:q.question,answer:x?.answer,source:x?.localSolver?'browser calculation':x?.calculationChecked?'server calculation':x?.scanProvider||'pending',review:x?.reviewRequired,choiceConflict:x?veChoiceConflict(q.question,x.answer):null,error:questionErrors.get(q.id)},null,2);}).join('\n\n');
           const copy=document.createElement('button');copy.type='button';copy.textContent='Copy diagnostics';copy.style.cssText='margin:8px 0;padding:8px 12px;border:1px solid currentColor;border-radius:8px;font-size:13px';copy.addEventListener('click',async()=>{if(currentAuthUser?.id!==ownerId||veAccountRole!=='owner')return;try{await navigator.clipboard.writeText(pre.textContent);copy.textContent='Copied!';}catch{const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Selected — copy manually';}});panel.append(copy,pre);document.getElementById('ocr-status-box')?.after(panel);
+        }
+
+        if(final && strictIntegrity && currentAuthUser?.id===ownerId && veAccountRole==='owner'){
+          const held=pages.filter(p=>p.questions.some(q=>q.scanStatus!=='OK'&&q.ocrIntegrityHold));
+          if(held.length){
+            const review=document.createElement('details');review.id='ve-ocr-integrity-review';review.open=true;
+            review.style.cssText='border:1px solid #d97706;border-radius:10px;padding:10px;margin:8px 0';
+            const summary=document.createElement('summary');summary.textContent='OCR source review — '+held.reduce((n,p)=>n+p.questions.filter(q=>q.ocrIntegrityHold&&q.scanStatus!=='OK').length,0)+' held';review.append(summary);
+            const hint=document.createElement('p');hint.textContent='Compare with the photo, correct the complete transcription if necessary, then confirm each question. Tap Retry remaining questions to solve approved text. Matching OCR is not proof of correctness.';review.append(hint);
+            for(const page of held){
+              const source=document.createElement('details');const st=document.createElement('summary');st.textContent='Show scan image · photo '+page.photo;source.append(st);
+              if(page.image?.base64){const img=document.createElement('img');img.alt='Source photo used for OCR';img.style.cssText='width:100%;height:auto;display:block;margin:6px 0';img.src='data:'+page.image.mimeType+';base64,'+page.image.base64;source.append(img);}review.append(source);
+              for(const q of page.questions.filter(q=>q.ocrIntegrityHold&&q.scanStatus!=='OK')){
+                const item=document.createElement('details');const title=document.createElement('summary');const number=getScannedQuestionNumber(q);title.textContent='Q '+(number??'?')+' — '+q.ocrEvidence;item.append(title);
+                const input=document.createElement('textarea');input.value=q.question;input.rows=9;input.setAttribute('aria-label','Correct complete transcription of question '+number);input.style.cssText='width:100%;background:#0A192F;color:white;border:1px solid #475569;padding:8px;border-radius:6px';item.append(input);
+                if(q.localTranscription){const local=document.createElement('pre');local.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px';local.textContent='Independent OCR (may be wrong):\n'+q.localTranscription;item.append(local);}
+                const btn=document.createElement('button');btn.type='button';btn.textContent='Confirm against photo';btn.style.cssText='padding:8px;border:1px solid currentColor;border-radius:6px';item.append(btn);
+                btn.onclick=()=>{
+                  if(currentAuthUser?.id!==ownerId||veAccountRole!=='owner'||scanBatchInProgress)return;
+                  const corrected=input.value.trim(), parts=veIntegrityParts(corrected);
+                  if(number===null||getScannedQuestionNumber({question:corrected})!==number||page.questions.filter(x=>getScannedQuestionNumber(x)===number).length!==1||!parts?.unique){showToast('Keep the original question number and four distinct A–D choices. Rescan if numbering is ambiguous.');return;}
+                  if(!window.confirm('Have you compared the entire question, all values, operators, conditions and choices with the original image?'))return;
+                  if(!veIntegrityLock(q,corrected,'manually confirmed against photo'))return;
+                  q.ocrIntegrityHold=false;questionErrors.delete(q.id);page.unreadableCount=page.questions.filter(x=>x.scanStatus!=='OK').length;
+                  btn.disabled=true;input.readOnly=true;title.textContent='Q '+number+' — manually confirmed; retry to solve';
+                };review.append(item);
+              }
+            }
+            document.getElementById('ocr-status-box')?.after(review);
+          }
         }
         const percent = total ? Math.min(99, Math.round(solved.size / total * 100)) : 0;
         statusText.textContent = `Solved ${solved.size}/${total} recognized questions`;
@@ -3012,6 +3076,15 @@ function veAnswersAgree(question,a,b) {
             const local=localBlocks.get(getScannedQuestionNumber(q));
             const lc=veScanChoices(local),ac=veScanChoices(q.question);
             q.ocrEvidence='unavailable';
+            if(strictIntegrity){
+              q.ocrOriginal=q.question;
+              q.localTranscription=local||undefined;
+              const evidence=veIntegrityDecision(q.question,local,Number(page.image.localConfidence||0),q.needsImage!==false);
+              q.ocrEvidence=evidence;
+              q.ocrIntegrityHold=q.scanStatus!=='OK'||evidence!=='compared — full text agrees';
+              if(q.ocrIntegrityHold){q.scanStatus='UNREADABLE';questionErrors.set(q.id,evidence);}
+              continue;
+            }
             if(local&&page.image.localConfidence>=75&&lc.length===4&&ac.length===4){
               q.ocrEvidence='compared';
               const ls=signature(local.slice(0,local.indexOf('A.'))),as=signature(q.question.slice(0,q.question.indexOf('A.')));
@@ -3020,7 +3093,8 @@ function veAnswersAgree(question,a,b) {
             }
           }
           const numbers=page.questions.map(q=>getScannedQuestionNumber({question:q.question}));
-          page.questions.forEach((q,i)=>{if(numbers[i]!==null&&numbers.filter(n=>n===numbers[i]).length>1)q.scanStatus='UNREADABLE';});
+          page.questions.forEach((q,i)=>{if(numbers[i]!==null&&numbers.filter(n=>n===numbers[i]).length>1){q.scanStatus='UNREADABLE';if(strictIntegrity){q.ocrIntegrityHold=true;q.ocrEvidence='duplicate question number';}}});
+          if(strictIntegrity){for(const q of page.questions){if(q.scanStatus==='OK'&&!q.ocrIntegrityHold)veIntegrityLock(q,q.question,q.ocrEvidence);}}
           const distinctCount = page.questions.length;
           const contradictoryOverflow = data.moreQuestions === true && distinctCount < MAX_SCAN_QUESTIONS;
           page.overLimit = distinctCount > MAX_SCAN_QUESTIONS || (distinctCount === MAX_SCAN_QUESTIONS && data.moreQuestions === true);
@@ -3078,7 +3152,7 @@ function veAnswersAgree(question,a,b) {
         // Bounded automatic targeted re-read: preserve original IDs and printed numbers.
         for(const page of pages){
           if(pausedReason||!page.extracted||!page.image)continue;
-          const candidates=page.questions.filter(q=>q.scanStatus!=='OK'&&getScannedQuestionNumber(q)!==null);
+          const candidates=page.questions.filter(q=>q.scanStatus!=='OK'&&getScannedQuestionNumber(q)!==null&&!(strictIntegrity&&q.ocrIntegrityHold));
           for(const q of candidates.slice(0,2)){
             const number=getScannedQuestionNumber(q);
             if(page.questions.filter(x=>getScannedQuestionNumber(x)===number).length!==1)continue;
@@ -3151,7 +3225,7 @@ function veAnswersAgree(question,a,b) {
           ...pages.flatMap(page => {
             const grouped = new Map();
             for (const q of missing.filter(q => q.photoIndex === page.photo)) {
-              const reason = q.scanStatus !== 'OK' ? 'Unreadable text' : questionErrors.get(q.id) || 'Not solved';
+              const reason = q.scanStatus !== 'OK' ? (strictIntegrity&&q.ocrIntegrityHold?q.ocrEvidence:'Unreadable text') : questionErrors.get(q.id) || 'Not solved';
               if (!grouped.has(reason)) grouped.set(reason, []);
               grouped.get(reason).push(getScannedQuestionNumber(q) ?? q.id);
             }
@@ -3163,7 +3237,7 @@ function veAnswersAgree(question,a,b) {
         retryScanWork = retryable ? runScan : null;
         retryButton.classList.toggle('hidden', !retryable);
         retryButton.textContent = 'Retry remaining questions / photos';
-        if (retryable && rateLimited) veScheduleRetry();
+        if (retryable && rateLimited && !strictIntegrity) veScheduleRetry();
         else if (!retryable) scanCooldownUntil=0;
         if (!failedPages.length && !missing.length && allQuestions().length) {statusText.textContent=`Answers ready • ${solved.size}/${allQuestions().length} recognized answered${messages.length?" • review scan warnings":""}`;pctText.textContent="100%";bar.style.width="100%";}
         else if (messages.length) statusText.textContent = `Partial results • ${solved.size}/${allQuestions().length} recognized solved`;
