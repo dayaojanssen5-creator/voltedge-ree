@@ -48,7 +48,91 @@ def check_provider(data):
             raise ValueError('transcription differs from independently known synthetic fixture')
     return p['v_rms'] / math.hypot(p['r_ohm'], p['xl_ohm'] - p['xc_ohm'])
 
-def execute(bearer, action, env=None, send=request):
+
+# Bounded expression interpreter: no eval, imports, arbitrary code or network access.
+# A leaf is {"given":"literal number from stem"} or {"constant":"pi|e|one|two|three|hundred|thousand|kelvin_offset"}.
+# Operation nodes are {"op":"...","args":[...]}.
+def calculate_plan(question, plan):
+    if type(question) is not str or not 1 <= len(question) <= 12000 or type(plan) is not dict or set(plan) != {'unit','tree'}:
+        raise ValueError('Invalid plan')
+    unit = plan['unit']
+    if type(unit) is not str or len(unit) > 24 or not re.fullmatch(r'[A-Za-z0-9%Ωµμ°·/^²³ -]*', unit):
+        raise ValueError('Invalid unit')
+    marks = list(re.finditer(r'(?m)^[ \t]*([A-D])[.)][ \t]*', question))
+    if [m.group(1) for m in marks] != list('ABCD'):
+        raise ValueError('Four ordered options required')
+    stem = re.sub(r'^\s*\d+[.)]\s*', '', question[:marks[0].start()]).replace('−','-').replace('–','-')
+    def canon_num(s):
+        return float(s.replace(',','').replace('−','-'))
+    numeric = r'(?<![\w.])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![\d.])'
+    givens = {canon_num(m.group()) for m in re.finditer(numeric, stem)}
+    constants = {'pi':math.pi,'e':math.e,'one':1,'two':2,'three':3,'hundred':100,'thousand':1000,'kelvin_offset':273.15}
+    count = 0
+    used = 0
+    def bounded(v):
+        if not math.isfinite(v) or abs(v)>1e50:
+            raise ValueError('Numerical range exceeded')
+        return v
+    def visit(node, depth=0):
+        nonlocal count, used
+        count += 1
+        if count>80 or depth>12 or type(node) is not dict:
+            raise ValueError('Plan too complex')
+        if set(node)=={'given'}:
+            s=node['given']
+            if type(s) is not str or len(s)>32 or not re.fullmatch(numeric,s.replace('−','-')):
+                raise ValueError('Invalid given')
+            v=canon_num(s)
+            if v not in givens:
+                raise ValueError('Given not printed in stem')
+            used+=1
+            return bounded(v)
+        if set(node)=={'constant'} and type(node['constant']) is str and node['constant'] in constants:
+            return constants[node['constant']]
+        if set(node)!={'op','args'} or type(node['op']) is not str or type(node['args']) is not list:
+            raise ValueError('Invalid operation')
+        op=node['op']
+        arity={'add':2,'sub':2,'mul':2,'div':2,'pow':2,'sqrt':1,'ln':1,'exp':1,'sin':1,'cos':1,'tan':1,'acos':1,'abs':1,'neg':1,'comb':2}
+        if op not in arity or len(node['args'])!=arity[op]:
+            raise ValueError('Unsupported operation')
+        a=[visit(x,depth+1) for x in node['args']]
+        x=a[0]; y=a[1] if len(a)>1 else 0
+        if op=='add': v=x+y
+        elif op=='sub': v=x-y
+        elif op=='mul': v=x*y
+        elif op=='div': v=x/y
+        elif op=='pow':
+            if abs(y)>100: raise ValueError('Exponent too large')
+            v=math.pow(x,y)
+        elif op=='comb':
+            if not (0<=y<=x<=1000 and x==int(x) and y==int(y)): raise ValueError('Invalid combinations')
+            v=math.comb(int(x),int(y))
+        else:
+            v={'sqrt':math.sqrt,'ln':math.log,'exp':math.exp,'sin':math.sin,'cos':math.cos,'tan':math.tan,'acos':math.acos,'abs':abs,'neg':lambda n:-n}[op](x)
+        return bounded(v)
+    value=visit(plan['tree'])
+    if not used:
+        raise ValueError('No printed givens used')
+    # Match the literal options, not an AI-provided letter. No implicit unit conversion.
+    hits=[]
+    for i,m in enumerate(marks):
+        label=question[m.end():marks[i+1].start() if i+1<len(marks) else len(question)].strip()
+        clean=label.replace('−','-').replace('–','-')
+        fraction=re.fullmatch(r'([-+]?\d+)\s*/\s*(\d+)',clean)
+        if fraction and unit=='':
+            n,d=map(int,fraction.groups())
+            if not d: raise ValueError('Invalid fraction')
+            option=n/d; tol=1e-10
+        else:
+            mm=re.fullmatch(r'([-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(.*)',clean)
+            if not mm or mm[2].strip().replace('μ','µ')!=unit.strip().replace('μ','µ'):
+                raise ValueError('Option unit or format differs')
+            option=canon_num(mm[1]); tol=0.5*10**(-len(mm[1].partition('.')[2]))
+        if abs(value-option)<=tol+1e-10:
+            hits.append((m[1],label))
+    return {'value':value,'unit':unit,'answer':hits[0][0]+'. '+hits[0][1] if len(hits)==1 else None,'unique':len(hits)==1,'arithmetic_checked':True,'semantic_verified':False}
+
+def execute(bearer, action, env=None, send=request, payload=None):
     env = os.environ if env is None else env
     def result(code, status, **extra):
         return code, dict(status=status, production_allowed=False, **extra)
@@ -74,6 +158,20 @@ def execute(bearer, action, env=None, send=request):
         return result(401 if e.code==401 else 503,'Authorization failed')
     except Exception:
         return result(503,'Authorization failed')
+    if action == 'calculate-plans':
+        if type(payload) is not list or not 1<=len(payload)<=10:
+            return result(400,'Invalid calculation batch')
+        records=[]
+        seen=set()
+        for item in payload:
+            if type(item) is not dict or set(item)!={'id','question','plan'} or type(item['id']) is not str or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}',item['id']) or item['id'] in seen:
+                return result(400,'Invalid calculation record')
+            seen.add(item['id'])
+            try:
+                records.append(dict(id=item['id'], **calculate_plan(item['question'],item['plan'])))
+            except (ValueError, TypeError, OverflowError, ZeroDivisionError):
+                records.append(dict(id=item['id'],arithmetic_checked=False,semantic_verified=False,error='Plan rejected or unsupported'))
+        return result(200,'Calculation plans evaluated',results=records)
     enabled = env.get('VE_OWNER_HYBRID_ENABLED')=='true' and env.get('VE_OWNER_FREE_TIER_CONFIRMED')=='true' and bool(env.get('VE_OWNER_GEMINI_API_KEY'))
     if action == 'status':
         return result(200,'Ready for one synthetic test' if enabled else 'Disabled: separate free-tier credentials and flags required',enabled=enabled)
@@ -112,10 +210,13 @@ class handler(BaseHTTPRequestHandler):
     def do_POST(self):
         try:
             n=int(self.headers.get('Content-Length','0'))
-            if not 1<=n<=128 or self.headers.get('Content-Type','').split(';')[0].strip()!='application/json':
+            if not 1<=n<=180000 or self.headers.get('Content-Type','').split(';')[0].strip()!='application/json':
                 raise ValueError('invalid body')
-            if decode(self.rfile.read(n)) != {'action':'synthetic-smoke'}:
-                raise ValueError('unsupported body')
+            body=decode(self.rfile.read(n))
+            if body == {'action':'synthetic-smoke'}:
+                self.respond(*execute(self.headers.get('Authorization',''),'synthetic-smoke'));return
+            if type(body) is dict and set(body)=={'action','items'} and body['action']=='calculate-plans':
+                self.respond(*execute(self.headers.get('Authorization',''),'calculate-plans',payload=body['items']));return
+            raise ValueError('unsupported body')
         except Exception:
-            self.respond(400,{'status':'Only the original synthetic smoke test is allowed','production_allowed':False});return
-        self.respond(*execute(self.headers.get('Authorization',''),'synthetic-smoke'))
+            self.respond(400,{'status':'Invalid calculation or smoke-test request','production_allowed':False})
