@@ -1001,14 +1001,36 @@
         "solution": "Contribution=500−300=₱200/unit; Q=60,000/200=300 units.",
         "status": "original-study-example-review-pending"
       },
-      "model": null,
-      "variables": {},
-      "equations": [],
-      "constraints": [],
-      "rearrangementPolicy": "pending review",
-      "related": [],
-      "validationExample": null,
-      "status": "transcription-pending",
+      "model": "economics",
+      "variables": {
+        "fixed": "PHP",
+        "price": "PHP/item",
+        "cost": "PHP/item",
+        "quantity": "item"
+      },
+      "equations": [
+        "quantity=fixed/(price-cost)"
+      ],
+      "constraints": [
+        "price>cost",
+        "continuous break-even quantity"
+      ],
+      "rearrangementPolicy": "symbolic derivation pending; reject invalid domains",
+      "related": [
+        "Contribution margin and operating profit"
+      ],
+      "validationExample": {
+        "given": {
+          "fixed": 12000,
+          "price": 100,
+          "cost": 60
+        },
+        "expected": {
+          "quantity": 300
+        },
+        "status": "hand-calculated-pending-independent-test"
+      },
+      "status": "structured-review-required",
       "executionEnabled": false
     },
     {
@@ -1826,14 +1848,31 @@
         "solution": "K=1600/20=80 lm/W.",
         "status": "original-study-example-review-pending"
       },
-      "model": null,
-      "variables": {},
-      "equations": [],
-      "constraints": [],
-      "rearrangementPolicy": "pending review",
+      "model": "lighting",
+      "variables": {
+        "flux": "lm",
+        "power": "W",
+        "efficacy": "lm/W"
+      },
+      "equations": [
+        "efficacy=flux/power"
+      ],
+      "constraints": [
+        "power>0"
+      ],
+      "rearrangementPolicy": "symbolic derivation pending; reject invalid domains",
       "related": [],
-      "validationExample": null,
-      "status": "transcription-pending",
+      "validationExample": {
+        "given": {
+          "flux": 1800,
+          "power": 15
+        },
+        "expected": {
+          "efficacy": 120
+        },
+        "status": "hand-calculated-pending-independent-test"
+      },
+      "status": "structured-review-required",
       "executionEnabled": false
     },
     {
@@ -2326,14 +2365,35 @@
         "solution": "HR=3600/0.40=9000 kJ/kWh.",
         "status": "original-study-example-review-pending"
       },
-      "model": null,
-      "variables": {},
-      "equations": [],
-      "constraints": [],
-      "rearrangementPolicy": "pending review",
+      "model": "thermal",
+      "variables": {
+        "work": "J",
+        "heat": "J",
+        "eta": "1",
+        "hr": "kJ/kWh"
+      },
+      "equations": [
+        "eta=work/heat",
+        "hr=3600/eta"
+      ],
+      "constraints": [
+        "0<eta<=1",
+        "consistent energy basis"
+      ],
+      "rearrangementPolicy": "symbolic derivation pending; reject invalid domains",
       "related": [],
-      "validationExample": null,
-      "status": "transcription-pending",
+      "validationExample": {
+        "given": {
+          "work": 400,
+          "heat": 1000
+        },
+        "expected": {
+          "eta": 0.4,
+          "hr": 9000
+        },
+        "status": "hand-calculated-pending-independent-test"
+      },
+      "status": "structured-review-required",
       "executionEnabled": false
     },
     {
@@ -3326,14 +3386,39 @@
         "solution": "m=(7−3)/(3−1)=2; y−3=2(x−1); y=2x+1.",
         "status": "original-study-example-review-pending"
       },
-      "model": null,
-      "variables": {},
-      "equations": [],
-      "constraints": [],
-      "rearrangementPolicy": "pending review",
+      "model": "line",
+      "variables": {
+        "x1": "1",
+        "x2": "1",
+        "y1": "1",
+        "y2": "1",
+        "m": "1",
+        "b": "1"
+      },
+      "equations": [
+        "m=(y2-y1)/(x2-x1)",
+        "b=y1-m*x1"
+      ],
+      "constraints": [
+        "x1!=x2",
+        "dimensionless coordinates"
+      ],
+      "rearrangementPolicy": "symbolic derivation pending; reject invalid domains",
       "related": [],
-      "validationExample": null,
-      "status": "transcription-pending",
+      "validationExample": {
+        "given": {
+          "x1": 1,
+          "x2": 3,
+          "y1": 4,
+          "y2": 10
+        },
+        "expected": {
+          "m": 3,
+          "b": 1
+        },
+        "status": "hand-calculated-pending-independent-test"
+      },
+      "status": "structured-review-required",
       "executionEnabled": false
     },
     {
@@ -3851,14 +3936,35 @@
         "solution": "F=200×0.1=20 N; U=0.5×200×0.1²=1 J.",
         "status": "original-study-example-review-pending"
       },
-      "model": null,
-      "variables": {},
-      "equations": [],
-      "constraints": [],
-      "rearrangementPolicy": "pending review",
+      "model": "spring",
+      "variables": {
+        "k": "N/m",
+        "x": "m",
+        "force": "N",
+        "energy": "J"
+      },
+      "equations": [
+        "force=k*x",
+        "energy=k*x^2/2"
+      ],
+      "constraints": [
+        "k>0",
+        "linear elastic spring"
+      ],
+      "rearrangementPolicy": "symbolic derivation pending; reject invalid domains",
       "related": [],
-      "validationExample": null,
-      "status": "transcription-pending",
+      "validationExample": {
+        "given": {
+          "k": 200,
+          "x": 0.1
+        },
+        "expected": {
+          "force": 20,
+          "energy": 1
+        },
+        "status": "hand-calculated-pending-independent-test"
+      },
+      "status": "structured-review-required",
       "executionEnabled": false
     },
     {
@@ -3951,14 +4057,32 @@
         "solution": "P=6000/0.05=₱120000.",
         "status": "original-study-example-review-pending"
       },
-      "model": null,
-      "variables": {},
-      "equations": [],
-      "constraints": [],
-      "rearrangementPolicy": "pending review",
+      "model": "perpetuity",
+      "variables": {
+        "payment": "PHP",
+        "rate": "1",
+        "present": "PHP"
+      },
+      "equations": [
+        "present=payment/rate"
+      ],
+      "constraints": [
+        "rate>0",
+        "first payment one period later"
+      ],
+      "rearrangementPolicy": "symbolic derivation pending; reject invalid domains",
       "related": [],
-      "validationExample": null,
-      "status": "transcription-pending",
+      "validationExample": {
+        "given": {
+          "payment": 500,
+          "rate": 0.05
+        },
+        "expected": {
+          "present": 10000
+        },
+        "status": "hand-calculated-pending-independent-test"
+      },
+      "status": "structured-review-required",
       "executionEnabled": false
     },
     {
@@ -4570,14 +4694,37 @@
         "solution": "E≈12×20=240 Wh.",
         "status": "pending"
       },
-      "model": null,
-      "variables": {},
-      "equations": [],
-      "constraints": [],
-      "rearrangementPolicy": "pending review",
+      "model": "battery",
+      "variables": {
+        "current": "A",
+        "hours": "h",
+        "charge": "Ah",
+        "voltage": "V",
+        "energy": "Wh"
+      },
+      "equations": [
+        "charge=current*hours",
+        "energy=voltage*charge"
+      ],
+      "constraints": [
+        "constant current",
+        "nominal voltage approximation"
+      ],
+      "rearrangementPolicy": "symbolic derivation pending; reject invalid domains",
       "related": [],
-      "validationExample": null,
-      "status": "transcription-pending",
+      "validationExample": {
+        "given": {
+          "current": 2,
+          "hours": 3,
+          "voltage": 12
+        },
+        "expected": {
+          "charge": 6,
+          "energy": 72
+        },
+        "status": "hand-calculated-pending-independent-test"
+      },
+      "status": "structured-review-required",
       "executionEnabled": false
     },
     {
@@ -4595,14 +4742,39 @@
         "solution": "η=240/(800×2)=0.15=15%.",
         "status": "pending"
       },
-      "model": null,
-      "variables": {},
-      "equations": [],
-      "constraints": [],
-      "rearrangementPolicy": "pending review",
+      "model": "solar",
+      "variables": {
+        "v": "V",
+        "i": "A",
+        "p": "W",
+        "irradiance": "W/m^2",
+        "area": "m^2",
+        "eta": "1"
+      },
+      "equations": [
+        "p=v*i",
+        "eta=p/(irradiance*area)"
+      ],
+      "constraints": [
+        "positive irradiance and area",
+        "steady operating point"
+      ],
+      "rearrangementPolicy": "symbolic derivation pending; reject invalid domains",
       "related": [],
-      "validationExample": null,
-      "status": "transcription-pending",
+      "validationExample": {
+        "given": {
+          "v": 20,
+          "i": 5,
+          "irradiance": 1000,
+          "area": 0.5
+        },
+        "expected": {
+          "p": 100,
+          "eta": 0.2
+        },
+        "status": "hand-calculated-pending-independent-test"
+      },
+      "status": "structured-review-required",
       "executionEnabled": false
     },
     {
@@ -4670,14 +4842,36 @@
         "solution": "1000/20,000,000=50 μs.",
         "status": "pending"
       },
-      "model": null,
-      "variables": {},
-      "equations": [],
-      "constraints": [],
-      "rearrangementPolicy": "pending review",
+      "model": "clock",
+      "variables": {
+        "f": "Hz",
+        "period": "s",
+        "cycles": "1",
+        "time": "s"
+      },
+      "equations": [
+        "period=1/f",
+        "time=cycles/f"
+      ],
+      "constraints": [
+        "f>0",
+        "cycles>=0",
+        "constant clock"
+      ],
+      "rearrangementPolicy": "symbolic derivation pending; reject invalid domains",
       "related": [],
-      "validationExample": null,
-      "status": "transcription-pending",
+      "validationExample": {
+        "given": {
+          "f": 1000000,
+          "cycles": 50
+        },
+        "expected": {
+          "period": 0.000001,
+          "time": 0.00005
+        },
+        "status": "hand-calculated-pending-independent-test"
+      },
+      "status": "structured-review-required",
       "executionEnabled": false
     },
     {
@@ -4795,14 +4989,37 @@
         "solution": "te=(2+20+8)/6=5 days; variance=((8−2)/6)²=1 day².",
         "status": "pending"
       },
-      "model": null,
-      "variables": {},
-      "equations": [],
-      "constraints": [],
-      "rearrangementPolicy": "pending review",
+      "model": "pert",
+      "variables": {
+        "a": "day",
+        "m": "day",
+        "b": "day",
+        "te": "day",
+        "variance": "day^2"
+      },
+      "equations": [
+        "te=(a+4*m+b)/6",
+        "variance=((b-a)/6)^2"
+      ],
+      "constraints": [
+        "a<=m<=b",
+        "PERT approximation"
+      ],
+      "rearrangementPolicy": "symbolic derivation pending; reject invalid domains",
       "related": [],
-      "validationExample": null,
-      "status": "transcription-pending",
+      "validationExample": {
+        "given": {
+          "a": 2,
+          "m": 5,
+          "b": 8
+        },
+        "expected": {
+          "te": 5,
+          "variance": 1
+        },
+        "status": "hand-calculated-pending-independent-test"
+      },
+      "status": "structured-review-required",
       "executionEnabled": false
     },
     {
@@ -4863,7 +5080,9 @@
         "same accounting period"
       ],
       "rearrangementPolicy": "derive symbolically; reject ambiguous roots and invalid domains",
-      "related": [],
+      "related": [
+        "Break-Even Point (Engineering Economy)"
+      ],
       "validationExample": {
         "given": {
           "price": 100,
