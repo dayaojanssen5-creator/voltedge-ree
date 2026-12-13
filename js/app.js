@@ -2706,6 +2706,29 @@ function veValidColumnPair(left,right){const a=veColumnNumbers(left),b=veColumnN
 
 function veOcrQuestionBlocks(texts){const blocks=new Map();for(const text of texts){const clean=String(text??'').replace(/\r/g,'').split('\n').filter(line=>!(/^\s*(?:ELECTRICAL ENGINEERING|MATHEMATICS|ENGINEERING SCIENCES(?:\s*\(ESAS\))?|ESAS)\s*$/i.test(line)||/^\s*Practice questions only\b.*Not an official PRC examination\s*$/i.test(line))).join('\n');const starts=[...clean.matchAll(/^[ \t]*(\d{1,4})[.)][ \t]*(?=\S)/gm)];for(let i=0;i<starts.length;i++){const m=starts[i],n=Number(m[1]),block=clean.slice(m.index,starts[i+1]?.index??clean.length).trim();blocks.set(n,blocks.has(n)?null:block);}}return blocks;}
 // OWNER OCR LAYOUT END
+// OWNER QUESTION REGION START
+function veQuestionRegions(blocks,text,height){
+ const result={};
+ if(!Array.isArray(blocks)||!Number.isInteger(height)||height<100)return result;
+ const lines=blocks.flatMap(b=>Array.isArray(b.paragraphs)?b.paragraphs:[]).flatMap(p=>Array.isArray(p.lines)?p.lines:[]).filter(l=>String(l.text||'').trim()).map(l=>({text:String(l.text),top:l.bbox?.y0,bottom:l.bbox?.y1}));
+ if(!lines.length||lines.some((l,i)=>!Number.isFinite(l.top)||!Number.isFinite(l.bottom)||l.top<0||l.bottom>height||l.bottom<=l.top||i>0&&l.top<lines[i-1].top))return result;
+ const anchors=lines.flatMap((l,i)=>{const m=l.text.match(/^\s*(\d{1,4})[.)]\s*\S/);return m?[{i,n:+m[1]}]:[];});
+ const expected=veColumnNumbers(text);
+ if(anchors.length!==expected.length||anchors.some((a,i)=>a.n!==expected[i])||new Set(expected).size!==expected.length)return result;
+ for(let i=0;i<anchors.length;i++){
+  const a=anchors[i],next=anchors[i+1];
+  const end=next?next.i-1:lines.length-1;
+  if(end<=a.i)continue;
+  const region=lines.slice(a.i,end+1);
+  // Require four printed option anchors; missing or overlapping lines fall back to column OCR.
+  if(!veIntegrityParts(region.map(l=>l.text.trim()).join('\n')))continue;
+  const top=Math.max(0,Math.floor(region[0].top-5)),bottom=Math.min(height,Math.ceil(region[region.length-1].bottom+5));
+  if(next&&bottom>=lines[next.i].top||bottom-top<25)continue;
+  result[a.n]={top,bottom};
+ }
+ return result;
+}
+// OWNER QUESTION REGION END
 function veChoiceConflict(question,answer){
  const c=veScanChoices(question),raw=String(answer||'').trim();
  if(c.length!==4)return /(?:^|\s)[A-D][.)]/.test(question);
@@ -3080,8 +3103,9 @@ function veAnswersAgree(question,a,b) {
                   for(const [left,right] of [[0,cut],[cut,w]]){
                     if(expired)break;
                     const c=document.createElement('canvas');c.width=right-left;c.height=h;c.getContext('2d').drawImage(canvas,left,0,right-left,h,0,0,right-left,h);
-                    const p=await worker.recognize(c);if(expired)break;
-                    parts.push({text:String(p.data.text||''),confidence:Number(p.data.confidence||0),base64:c.toDataURL('image/jpeg',0.94).split(',')[1]});
+                    const p=await worker.recognize(c,{}, {text:true,blocks:true});if(expired)break;
+                    const text=String(p.data.text||'');
+                    parts.push({text,confidence:Number(p.data.confidence||0),base64:c.toDataURL('image/jpeg',0.94).split(',')[1],regions:veQuestionRegions(p.data.blocks,text,h)});
                   }
                 }catch{}
                 finally{if(!expired){try{await worker.setParameters({tessedit_pageseg_mode:'3'});}catch{}}}
@@ -3256,7 +3280,22 @@ function veAnswersAgree(question,a,b) {
               col.recoveryAttempted=true;recoveryRemaining--;
               try{
                 ensureOwner();statusText.textContent='Recovering OCR from an isolated column…';
-                const result=await callSolveApi({operation:'extract',ownerOcrRecovery:true,imageBase64:col.base64,mimeType:'image/jpeg'});
+                let imageBase64=col.base64;
+                // A single conflict can be isolated to its own question without another API request.
+                if(held.length===1){
+                  const region=col.regions?.[getScannedQuestionNumber(held[0])];
+                  if(region)try{
+                    const image=new Image();
+                    await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src='data:image/jpeg;base64,'+col.base64;});
+                    if(region.top>=0&&region.bottom<=image.naturalHeight&&region.bottom>region.top){
+                      const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=region.bottom-region.top;
+                      c.getContext('2d').drawImage(image,0,region.top,c.width,c.height,0,0,c.width,c.height);
+                      imageBase64=c.toDataURL('image/jpeg',0.96).split(',')[1];
+                      statusText.textContent='Recovering the isolated question…';
+                    }
+                  }catch{}
+                }
+                const result=await callSolveApi({operation:'extract',ownerOcrRecovery:true,imageBase64,mimeType:'image/jpeg'});
                 ensureOwner();
                 const items=Array.isArray(result.questions)?result.questions:[];
                 for(const q of held){
