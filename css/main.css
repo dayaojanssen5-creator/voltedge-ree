@@ -647,3 +647,9 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
 #main-app-shell :is(#tab-guide,#tab-quiz,#tab-analytics,#tab-vault) :is(p,li).text-xs{font-size:var(--ve-reading-size);line-height:1.5}
 #main-app-shell :is(#tab-guide,#tab-quiz,#tab-analytics,#tab-vault) :is(p,li).text-sm{font-size:var(--ve-reading-size);line-height:1.5}
 @media(prefers-reduced-motion:reduce){#main-app-shell *,#main-app-shell *::before,#main-app-shell *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Laptop content width matches Home; mobile and tablet retain existing layout. */
+@media(min-width:1024px){
+  #main-app-shell #screen-container>div:first-child{width:100%;max-width:1120px;margin-inline:auto;}
+  #main-app-shell #screen-container>div:first-child>:is(#tab-guide,#tab-quiz,#tab-vault,#tab-analytics,#tab-mock){width:100%;min-width:0;box-sizing:border-box;}
+}
