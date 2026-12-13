@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const s=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
+const a=s.indexOf('// OWNER OCR INTEGRITY START'),b=s.indexOf('// OWNER OCR LAYOUT END');assert.ok(a>=0&&b>a);
+const c=vm.createContext({});vm.runInContext(s.slice(a,b),c);
+const w=600,h=1000;
+function fake(k){const p=new Uint8ClampedArray(w*h*4).fill(255);for(let y=70;y<960;y+=4){if(y%12!==10)continue;for(let x=40;x<560;x++){if(k==='blank'||k==='left'&&x>=280||k==='two'&&x>=280&&x<=320)continue;const i=(y*w+x)*4;p[i]=p[i+1]=p[i+2]=0;}}return p;}
+assert.equal(c.veFindColumnGutter(fake('two'),w,h),300);
+for(const k of ['one','blank','left'])assert.equal(c.veFindColumnGutter(fake(k),w,h),null);
+assert.equal(c.veValidColumnPair('1. x\n2. y','3. z\n4. w'),true);
+for(const [l,r] of [['1. x\n3. y','2. z\n4. w'],['1. x\n2. y','2. z\n3. w'],['1. x\n2. y','4. z\n5. w']])assert.equal(c.veValidColumnPair(l,r),false);
+assert.equal(c.veOcrQuestionBlocks(['1. a\nD. w','2. b']).get(1),'1. a\nD. w');
+assert.equal(c.veOcrQuestionBlocks(['1. a','1. b']).get(1),null);
+assert.equal(c.veOcrQuestionBlocks(['1. a\nD. last\nMATHEMATICS\n2. b']).get(1),'1. a\nD. last');
+assert.equal(c.veOcrQuestionBlocks(['1. a\nD. last\nPractice questions only + Not an official PRC examination']).get(1),'1. a\nD. last');
+const q='1. A 72-kW load operates at 0.80 lagging.\nA. 21.00 kvar\nB. 33.00 kvar\nC. 54.00 kvar\nD. 75.00 kvar';
+const yes='compared — full text agrees',no='independent OCR disagreement';
+for(const [v,expected] of [[q,yes],[q.replace('72-kW','72 kW').replace('C. 54.00','C.54.00'),yes],[q.replace('72-kW','72 MW'),no],[q.replace('0.80','0.90'),no],[q.replace('lagging','leading'),no],[q.replace('D. 75.00 kvar','D. 54.00 kvar'),'independent OCR unavailable'],[q.replace('33.00 kvar','33.00 kVAR'),no],[q.replace('C. 54.00 kvar','C. 54.00 kvar 11. another question'),no]])assert.equal(c.veIntegrityDecision(q,v,90),expected);
+console.log('20/20 Owner OCR layout and typography checks passed');
