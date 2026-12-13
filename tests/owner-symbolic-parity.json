@@ -1,0 +1,109 @@
+[
+  [
+    "dc",
+    "single-ohmic-resistor",
+    {
+      "p": 225,
+      "r": 9
+    },
+    "i",
+    5
+  ],
+  [
+    "dc",
+    "single-ohmic-resistor",
+    {
+      "v": 48,
+      "p": 192
+    },
+    "r",
+    12
+  ],
+  [
+    "dc",
+    "single-ohmic-resistor",
+    {
+      "i": 3,
+      "r": 7
+    },
+    "p",
+    63
+  ],
+  [
+    "induction",
+    "steady-motoring",
+    {
+      "ns": 1500,
+      "nr": 1440,
+      "pc": 800
+    },
+    "pm",
+    19200
+  ],
+  [
+    "induction",
+    "steady-motoring",
+    {
+      "ns": 1800,
+      "pm": 29400,
+      "pc": 600
+    },
+    "nr",
+    1764
+  ],
+  [
+    "threePhase",
+    "balanced-rms-lagging-load",
+    {
+      "v": 400,
+      "i": 20,
+      "pf": 0.8
+    },
+    "q",
+    8313.843876330611
+  ],
+  [
+    "threePhase",
+    "balanced-rms-lagging-load",
+    {
+      "v": 500,
+      "p": 12000,
+      "q": 9000
+    },
+    "i",
+    17.32050807568877
+  ],
+  [
+    "battery",
+    "constant-current-nominal-voltage",
+    {
+      "current": 3,
+      "hours": 4,
+      "voltage": 24
+    },
+    "energy",
+    288
+  ],
+  [
+    "solar",
+    "steady-pv-operating-point",
+    {
+      "v": 30,
+      "i": 4,
+      "irradiance": 800,
+      "area": 1
+    },
+    "eta",
+    0.15
+  ],
+  [
+    "clock",
+    "constant-clock",
+    {
+      "f": 2000000,
+      "cycles": 150
+    },
+    "time",
+    0.000075
+  ]
+]
