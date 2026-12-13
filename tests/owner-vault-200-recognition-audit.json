@@ -1,0 +1,1757 @@
+{
+  "description": "Baseline recognition using existing Vault practice questions, without titles or answer options added; not an unseen benchmark. References omit study-guide text in this baseline.",
+  "rows": [
+    {
+      "cat": "EE",
+      "title": "Balanced Three-Phase Power (Line Values)",
+      "q": "A balanced three-phase workshop load draws 20 A from a 400 V line-to-line supply at 0.8 lagging power factor. Find the real, reactive and apparent power.",
+      "state": "candidate",
+      "first": "Balanced Three-Phase Power (Line Values)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Two-Wattmeter Method (Power & Angle)",
+      "q": "Two wattmeters measuring a balanced three-phase load read 12 kW and 4 kW. Find the total real power and magnitude of the power factor.",
+      "state": "candidate",
+      "first": "Balanced Three-Phase Power (Line Values)",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Power Factor Correction Capacitor kVAR",
+      "q": "A factory draws 30 kW at 0.8 lagging power factor. Determine the capacitor-bank reactive rating needed to reach unity power factor, neglecting losses.",
+      "state": "candidate",
+      "first": "Power Factor Correction Capacitor kVAR",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Series RLC Resonance & Quality Factor",
+      "q": "A series RLC circuit has L=0.1 H, C=100 μF and R=10 Ω. Calculate resonant frequency and Q.",
+      "state": "candidate",
+      "first": "Series RLC Resonance & Quality Factor",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Maximum Power Transfer Theorem (AC & DC)",
+      "q": "A source has a Thévenin voltage of 24 V RMS and equivalent impedance 6+j8 Ω. What load impedance receives maximum average power, and how much power is transferred?",
+      "state": "tentative",
+      "first": "Maximum Power Transfer Theorem (AC & DC)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Transformer EMF Equation & Turns Ratio",
+      "q": "An ideal transformer has 800 primary turns, 200 secondary turns and 240 V rms input. Find the unloaded secondary voltage.",
+      "state": "candidate",
+      "first": "Transformer EMF Equation & Turns Ratio",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Transformer Voltage Regulation & Efficiency",
+      "q": "A 10 kVA transformer supplies full rated load at 0.8 power factor. Core loss is 100 W and full-load copper loss is 200 W. Find efficiency.",
+      "state": "candidate",
+      "first": "Transformer Voltage Regulation & Efficiency",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Per-Unit Impedance Base Conversion",
+      "q": "A transformer has impedance 0.08 pu on 10 MVA, 13.8 kV base. Convert to 25 MVA at the same voltage base.",
+      "state": "candidate",
+      "first": "Per-Unit Impedance Base Conversion",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Symmetrical Three-Phase Fault Current",
+      "q": "A 13.8 kV bus on a 100 MVA base has Thévenin reactance j0.2 pu and prefault voltage 1 pu. Find the RMS magnitude of the bolted balanced three-phase fault current.",
+      "state": "candidate",
+      "first": "Per-Unit Impedance Base Conversion",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Single Line-to-Ground (SLG) Fault Current",
+      "q": "For a bolted phase-a-to-ground fault, the prefault phase voltage is 1 pu and sequence impedances are j0.1, j0.1 and j0.3 pu. Find the fault current magnitude.",
+      "state": "tentative",
+      "first": "Symmetrical Three-Phase Fault Current",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Synchronous Speed & Induction Motor Slip",
+      "q": "A 4-pole, 60 Hz induction motor runs at 1746 rpm. Find its slip and rotor electrical frequency.",
+      "state": "candidate",
+      "first": "Synchronous Speed & Induction Motor Slip",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Induction Motor Power Flow & Torque",
+      "q": "An induction motor transfers 20 kW across its air gap and operates at 4% slip. Find rotor copper loss and developed mechanical power.",
+      "state": "candidate",
+      "first": "Synchronous Speed & Induction Motor Slip",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "DC Generator EMF & Motor Back-EMF",
+      "q": "A 4-pole simplex lap-wound DC generator has 600 armature conductors, 0.02 Wb per pole and runs at 1200 rpm. Find the generated EMF.",
+      "state": "tentative",
+      "first": "DC Generator EMF & Motor Back-EMF",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Synchronous Generator Real & Reactive Power",
+      "q": "A balanced synchronous generator has internal and terminal phase voltages of 120 V RMS, synchronous reactance 6 Ω per phase, and power angle 30°. Neglect armature resistance. Find total real output power.",
+      "state": "candidate",
+      "first": "Ohm's law and basic DC power",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Transmission Line ABCD Parameters",
+      "q": "A short single-phase line has series impedance 2+j3 Ω. Its receiving-end voltage is 100∠0° V and current is 10∠0° A. Find the sending-end voltage in rectangular form.",
+      "state": "tentative",
+      "first": "Single Line-to-Ground (SLG) Fault Current",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Geometric Mean Radius (GMR) & GMD",
+      "q": "A transposed three-phase line has equilateral conductor spacing 3 m and solid round conductors of radius 10 mm. Find the conductor GMR and phase GMD.",
+      "state": "candidate",
+      "first": "Geometric Mean Radius (GMR) & GMD",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Transmission Line Capacitance to Neutral",
+      "q": "A transposed overhead three-phase line has phase GMD 4 m and conductor radius 0.01 m. Neglect earth effects. Find capacitance to neutral per kilometre.",
+      "state": "candidate",
+      "first": "Geometric Mean Radius (GMR) & GMD",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Surge Impedance & SIL (Surge Impedance Loading)",
+      "q": "A lossless 230 kV three-phase line has surge impedance 400 Ω. Find its natural loading.",
+      "state": "tentative",
+      "first": "Surge Impedance & SIL (Surge Impedance Loading)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Delta-Wye & Wye-Delta Impedance Transform",
+      "q": "A balanced delta-connected resistor bank has 18 Ω in each branch. Find the resistance of each equivalent wye branch.",
+      "state": "tentative",
+      "first": "Delta-Wye & Wye-Delta Impedance Transform",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Symmetrical Components Operator \"a\"",
+      "q": "In symmetrical-component analysis, a 10∠0° A phasor is multiplied by the operator a. Express the result in rectangular form.",
+      "state": "tentative",
+      "first": "Symmetrical Components Operator \"a\"",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Illumination: Inverse Square & Cosine Law",
+      "q": "A point luminaire has 500 cd intensity toward a point on a horizontal floor directly beneath it, 5 m away. Find illuminance, neglecting reflections.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Lumen Method (Indoor Lighting Design)",
+      "q": "A 40 m² room requires 300 lx average illuminance. Each luminaire contains two 1500 lm lamps; CU=0.6 and LLF=0.8. Estimate the required whole number of luminaires.",
+      "state": "tentative",
+      "first": "Floodlighting lumen estimate",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "RC & RL First-Order Transient Response",
+      "q": "A first-order RC circuit has equivalent resistance 2 kΩ and capacitance 50 μF. Find the time constant.",
+      "state": "tentative",
+      "first": "RC & RL First-Order Transient Response",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Energy Stored in Inductor & Capacitor",
+      "q": "A 0.2 H inductor carries 5 A just before a switch opens. How much magnetic energy is stored?",
+      "state": "tentative",
+      "first": "Energy Stored in Inductor & Capacitor",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Magnetic Circuit Ohm's Law & Reluctance",
+      "q": "A uniform magnetic core has reluctance 200,000 A-turn/Wb. A 400-turn winding carries 1 A. Find the flux, assuming linear behavior.",
+      "state": "tentative",
+      "first": "Magnetic Circuit Ohm's Law & Reluctance",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Economic Dispatch (Equal Incremental Cost)",
+      "q": "Two generators have incremental costs 10+0.02P₁ and 8+0.04P₂ in cost units/MWh, with P in MW. Share a 100 MW demand at minimum cost, neglecting losses and limits.",
+      "state": "tentative",
+      "first": "Economic Dispatch (Equal Incremental Cost)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Load Factor, Demand Factor & Diversity Factor",
+      "q": "A facility consumes 720 kWh over 24 hours, reaches a peak demand of 50 kW and has 100 kW connected load. Find load and demand factors.",
+      "state": "tentative",
+      "first": "Load Factor, Demand Factor & Diversity Factor",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Skin Effect & DC-to-AC Resistance Ratio",
+      "q": "For a conductor with constant permeability and conductivity, frequency increases from 50 Hz to 200 Hz. How does skin depth change?",
+      "state": "tentative",
+      "first": "Wave propagation and skin depth",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Autotransformer Rating Advantage",
+      "q": "A 10 kVA two-winding transformer is ideally reconnected as an additive 240/200 V autotransformer using windings rated 200 V and 40 V. Find its autotransformer kVA rating.",
+      "state": "tentative",
+      "first": "Autotransformer Rating Advantage",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Line-to-Line Fault Current (Symmetrical)",
+      "q": "A bolted line-to-line fault has prefault phase voltage 1 pu, Z₁=j0.2 pu and Z₂=j0.2 pu. Find the faulted-line current magnitude.",
+      "state": "tentative",
+      "first": "Symmetrical Three-Phase Fault Current",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "PEC Voltage Drop (Single-Phase & Three-Phase)",
+      "q": "In a classroom resistive voltage-drop model, K=12 Ω-cmil/ft, L=50 ft one-way, I=20 A and CM=10,000. Find single-phase drop.",
+      "state": "tentative",
+      "first": "Single-phase motor categories",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "PEC Motor Branch Circuit Conductor & OCPD",
+      "q": "Assuming the stated classroom multipliers apply, motor FLC is 20 A. Find computed conductor minimum and inverse-time breaker upper bound.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "PEC Continuous vs. Non-Continuous Load Sizing",
+      "q": "Under the stated classroom assumption, continuous load is 16 A and noncontinuous load 5 A. Find computed minimum.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "Compound Interest & Future/Present Worth",
+      "q": "A student deposits ₱10,000 in an account paying 5% effective annual interest. With no withdrawals or additional deposits, find the balance after three years.",
+      "state": "candidate",
+      "first": "Compound Interest & Future/Present Worth",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Uniform Series (Annuity) Present & Future Worth",
+      "q": "An engineer saves ₱5000 at the end of each year for three years at 10% annual interest. Find the accumulated value immediately after the final deposit.",
+      "state": "tentative",
+      "first": "Compound Interest & Future/Present Worth",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Straight-Line & Declining Balance Depreciation",
+      "q": "A machine costing ₱120,000 has an estimated salvage value of ₱20,000 and useful life of five years. Find straight-line annual depreciation.",
+      "state": "candidate",
+      "first": "Straight-Line & Declining Balance Depreciation",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Break-Even Point (Engineering Economy)",
+      "q": "A small electronics shop has ₱60,000 annual fixed costs. Each unit sells for ₱500 and costs ₱300 in variable expenses. How many units must it sell to break even?",
+      "state": "tentative",
+      "first": "Break-Even Point (Engineering Economy)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Ideal Gas Law & First Law of Thermodynamics",
+      "q": "A closed piston-cylinder receives 300 kJ of heat and does 120 kJ of work on the surroundings. Neglect changes in kinetic and potential energy. Find its internal-energy change.",
+      "state": "tentative",
+      "first": "Work, Kinetic Energy & Impulse-Momentum",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Polytropic, Isothermal & Adiabatic Processes",
+      "q": "An ideal gas expands reversibly and isothermally from 0.1 to 0.2 m³, starting at 200 kPa absolute. Find boundary work done by the gas.",
+      "state": "candidate",
+      "first": "Polytropic, Isothermal & Adiabatic Processes",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Carnot Heat Engine & Refrigerator COP",
+      "q": "An ideal reversible heat engine operates between a 600 K hot reservoir and 300 K cold reservoir. What is its maximum thermal efficiency?",
+      "state": "candidate",
+      "first": "Carnot Heat Engine & Refrigerator COP",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Fluid Mechanics: Continuity & Bernoulli Equation",
+      "q": "Water enters a full pipe of cross-sectional area 0.04 m² at 2 m/s and exits a narrower section of area 0.01 m². Find the exit speed for steady incompressible flow.",
+      "state": "candidate",
+      "first": "Fluid Mechanics: Continuity & Bernoulli Equation",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Darcy-Weisbach Pipe Head Loss & Reynolds Number",
+      "q": "Water flows at 2 m/s through a 50 m long, 0.1 m diameter pipe. Given Darcy friction factor 0.02 and g=9.81 m/s², find friction head loss.",
+      "state": "candidate",
+      "first": "Darcy-Weisbach Pipe Head Loss & Reynolds Number",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
+      "q": "A 2 m long uniform steel rod has area 400 mm², modulus 200 GPa and axial tensile load 40 kN. Assuming linear elastic behavior, find elongation.",
+      "state": "candidate",
+      "first": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Torsion in Circular Shafts & Beam Bending Stress",
+      "q": "A solid circular shaft of diameter 40 mm transmits a torque of 100 N·m. Determine maximum torsional shear stress under elastic circular-shaft theory.",
+      "state": "candidate",
+      "first": "Torsion in Circular Shafts & Beam Bending Stress",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Projectile Motion (Range & Max Height)",
+      "q": "A projectile is launched at 20 m/s at 30° above level ground and lands at its launch elevation. Ignore drag and use g=9.81 m/s². Find maximum height above launch point.",
+      "state": "candidate",
+      "first": "Projectile Motion (Range & Max Height)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Work, Kinetic Energy & Impulse-Momentum",
+      "q": "A 2 kg trolley moving at 3 m/s is accelerated to 7 m/s in the same direction over 2 seconds. Find the average net force.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Chemistry: Molarity, Molality & Dilution",
+      "q": "A laboratory needs 250 mL of a 0.2 mol/L solution from a 1.0 mol/L stock. What volume of stock is needed, assuming solute amount is conserved?",
+      "state": "candidate",
+      "first": "Chemistry: Molarity, Molality & Dilution",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "BJT Transistor Bias & Current Gain",
+      "q": "A BJT operating in the forward-active region has current gain β=100 and base current 40 μA. Find collector and emitter currents.",
+      "state": "candidate",
+      "first": "BJT Transistor Bias & Current Gain",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Operational Amplifier Gain (Inverting & Non-Inverting)",
+      "q": "An ideal inverting op-amp has input resistor 10 kΩ and feedback resistor 50 kΩ. A 0.4 V input is applied. Find output voltage, assuming sufficient supply rails and linear operation.",
+      "state": "candidate",
+      "first": "Operational Amplifier Gain (Inverting & Non-Inverting)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Shannon-Hartley Channel Capacity & Decibels",
+      "q": "A channel has bandwidth 3000 Hz and linear signal-to-noise power ratio 15. Find its theoretical Shannon capacity.",
+      "state": "candidate",
+      "first": "Shannon-Hartley Channel Capacity & Decibels",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Complex Number Polar & Rectangular Conversion",
+      "q": "An AC impedance is 3+j4 Ω. Express it in polar form.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "De Moivre's Theorem & Euler's Formula",
+      "q": "A complex number is 2∠30°. Determine its cube in rectangular form.",
+      "state": "tentative",
+      "first": "Complex Number Polar & Rectangular Conversion",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Quadratic Formula & Discriminant",
+      "q": "The height of a test object above ground is h(t)=−5t²+15t+20 m, where t is seconds. At what positive time does it reach ground?",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Arithmetic & Geometric Progressions (AP & GP)",
+      "q": "A review schedule assigns 10 problems on day one and increases by 3 problems each day. How many problems are assigned over the first seven days?",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Law of Sines, Law of Cosines & Triangle Area",
+      "q": "Two survey distances of 5 m and 8 m extend from a common point at an included angle of 60°. Find the distance between their endpoints.",
+      "state": "candidate",
+      "first": "Distance Between Two Points & Point-to-Line",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Trigonometric Double-Angle & Half-Angle Identities",
+      "q": "A sinusoidal signal has phase angle θ in the first quadrant and sin θ=3/5. Determine sin 2θ.",
+      "state": "tentative",
+      "first": "Two-Wattmeter Method (Power & Angle)",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Conic Sections: Circle, Parabola, Ellipse & Hyperbola",
+      "q": "A circular equipment clearance zone has center (3,−2) and radius 5 m. Write its equation in Cartesian coordinates measured in metres.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Distance Between Two Points & Point-to-Line",
+      "q": "Two survey markers have coordinates (1,2) and (7,10) metres on a horizontal plane. Find their straight-line separation.",
+      "state": "tentative",
+      "first": "Straight-Line & Declining Balance Depreciation",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Derivatives of Common Functions & Chain Rule",
+      "q": "A voltage varies as v(t)=(2t+1)³ volts. Determine its instantaneous rate of change at t=2 s.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "L'Hôpital's Rule for Indeterminate Limits",
+      "q": "The normalized response of a system is sin x/x, where x is in radians. Find its limiting value as x approaches zero.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Standard Integration Formulas & Integration by Parts",
+      "q": "A time-dependent power is p(t)=te^t in normalized units. Find the antiderivative used to calculate energy over an interval.",
+      "state": "tentative",
+      "first": "Work, Kinetic Energy & Impulse-Momentum",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "First-Order Linear Differential Equation",
+      "q": "A normalized RC response satisfies dy/dt+2y=6 with y(0)=0. Determine y(t).",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Second-Order Homogeneous Linear ODE (Constant Coeff.)",
+      "q": "A free system response satisfies y″+5y′+6y=0. Find the general solution.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Laplace Transform Table (Board Exam Essentials)",
+      "q": "A decaying normalized transient is f(t)=4e^(−3t) for t≥0. Find its unilateral Laplace transform.",
+      "state": "candidate",
+      "first": "Laplace Transform Table (Board Exam Essentials)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Vector Dot Product & Cross Product",
+      "q": "A constant force F=(3,4,0) N moves an object through displacement d=(2,−1,0) m. Find the work done.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Matrices: 2×2 Determinant, Inverse & Cramer's Rule",
+      "q": "Two mesh-current equations are 2I₁+I₂=5 and I₁+3I₂=10, with currents in amperes. Solve by Cramer's rule.",
+      "state": "tentative",
+      "first": "Matrices: 2×2 Determinant, Inverse & Cramer's Rule",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Permutations, Combinations & Binomial Probability",
+      "q": "A batch has eight distinct test units. How many different groups of three units can be selected when order does not matter?",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Normal Distribution Z-Score & Sample Variance",
+      "q": "A normally distributed component lifetime has mean 1000 hours and standard deviation 100 hours. Find the z-score of an observed lifetime of 1150 hours.",
+      "state": "candidate",
+      "first": "Normal Distribution Z-Score & Sample Variance",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Luminous flux and solid angle",
+      "q": "An isotropic point source emits 628 lm uniformly in all directions. Find its mean spherical candlepower.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Luminous efficacy",
+      "q": "A lamp consumes 20 W and produces 1600 lumens. Determine its luminous efficacy.",
+      "state": "tentative",
+      "first": "Luminous efficacy",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Illuminance and unit conversion",
+      "q": "A workbench receives 1200 lm uniformly over an area of 4 m². Find illuminance in lux and foot-candles.",
+      "state": "tentative",
+      "first": "Illuminance and unit conversion",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Vertical surface illuminance",
+      "q": "A point light with intensity 100 cd toward a wall point is 3 m horizontally from the wall and 2 m above the point. Find illuminance on the wall.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Lamp displacement for changed illumination",
+      "q": "A point lamp is 70 cm above a work surface directly beneath it. How far closer must it move to double illuminance if intensity stays constant?",
+      "state": "candidate",
+      "first": "Illumination: Inverse Square & Cosine Law",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Equal illuminance between two sources",
+      "q": "Two point sources of 20 cd and 40 cd face each other across 10 m. Where along the line is their individual illuminance equal, measured from the 20 cd source?",
+      "state": "tentative",
+      "first": "Equal illuminance between two sources",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Floodlighting lumen estimate",
+      "q": "A 42 m by 16 m area needs 75 lx. Use waste factor 1.2, efficacy 20 lm/W, 1000 W per lamp, one lamp per luminaire, CU=0.4 and MF=0.77. Estimate whole luminaires.",
+      "state": "tentative",
+      "first": "Floodlighting lumen estimate",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Cavity ratio and mounting height",
+      "q": "An 8 m by 6 m room has a room cavity height of 0.75 m between luminaire and work plane. Find room cavity ratio.",
+      "state": "tentative",
+      "first": "Cavity ratio and mounting height",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Spacing and maintenance factors",
+      "q": "A lighting layout has lamp lumen depreciation 0.9, luminaire dirt depreciation 0.95, room surface dirt depreciation 0.95, and lamp survival factor 1. Find maintenance factor.",
+      "state": "candidate",
+      "first": "Illumination: Inverse Square & Cosine Law",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Grouped demand and current",
+      "q": "A 230 V single-phase unity-PF load group contains two 3 kW units at demand factor 0.75 and two 4 kW units at 0.65. Estimate total demand current.",
+      "state": "candidate",
+      "first": "Load Factor, Demand Factor & Diversity Factor",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "EE",
+      "title": "Corrected conductor ampacity",
+      "q": "A classroom conductor selection uses a 30 A base ampacity with derating factors 0.80 and 0.82. Find corrected ampacity.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "EE",
+      "title": "Bundled conductor equivalent GMR",
+      "q": "A two-subconductor bundle has individual GMR 0.01 m and spacing 0.4 m. Find equivalent bundle GMR.",
+      "state": "tentative",
+      "first": "Bundled conductor equivalent GMR",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Line inductance and reactance",
+      "q": "A transposed three-phase line has GMD 4 m and GMR 0.01 m. Find inductance per phase per kilometre.",
+      "state": "candidate",
+      "first": "Geometric Mean Radius (GMR) & GMD",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Travelling wave reflection",
+      "q": "A 100 kV incident voltage wave reaches a 100 Ω termination on a lossless line of surge impedance 400 Ω. Find the reflected voltage.",
+      "state": "tentative",
+      "first": "Surge Impedance & SIL (Surge Impedance Loading)",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Underground cable insulation and capacitance",
+      "q": "A coaxial cable has relative permittivity 3, outer conductor inner radius 20 mm and inner conductor radius 10 mm. Find capacitance per metre, using ε₀=8.854×10⁻¹² F/m.",
+      "state": "tentative",
+      "first": "Underground cable insulation and capacitance",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Level-support sag and tension",
+      "q": "An overhead conductor spans 100 m between level supports, with uniform weight 10 N/m and horizontal tension 10 kN. Estimate parabolic midspan sag.",
+      "state": "tentative",
+      "first": "Level-support sag and tension",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Exact catenary sag and length",
+      "q": "A cable of weight 10 N/m per cable length spans 100 m between level supports with horizontal tension 10 kN. Determine exact catenary sag.",
+      "state": "tentative",
+      "first": "Level-support sag and tension",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Transmission voltage regulation and efficiency",
+      "q": "At unchanged sending conditions, a line's receiving-end voltage is 110 kV at no load and 100 kV at full load. Find voltage regulation.",
+      "state": "tentative",
+      "first": "Transformer Voltage Regulation & Efficiency",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Capacity, utilization and plant use factors",
+      "q": "A generating unit rated 100 MW delivers 1200 MWh over a 24-hour day. Find capacity factor.",
+      "state": "tentative",
+      "first": "Capacity, utilization and plant use factors",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Hydroelectric power",
+      "q": "A small hydro station has net head 10 m, flow 2 m³/s and overall efficiency 80%. Using water density 1000 kg/m³ and g=9.81 m/s², find electrical output.",
+      "state": "candidate",
+      "first": "Hydroelectric power",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Thermal efficiency and heat rate",
+      "q": "A thermal generating station converts 40% of its fuel heat input into net electric output. Find heat rate in kJ/kWh.",
+      "state": "tentative",
+      "first": "Thermal efficiency and heat rate",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Two-part and three-part tariffs",
+      "q": "A hypothetical utility bill contains a ₱100 fixed fee, ₱50/kW demand charge and ₱8/kWh energy charge. Find the charge for 20 kW maximum demand and 300 kWh consumption, excluding taxes.",
+      "state": "tentative",
+      "first": "Battery charge and stored energy estimate",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Conductor resistance and temperature",
+      "q": "A 10 Ω wire at the reference temperature has α=0.004/°C. Find its resistance after a 30°C rise.",
+      "state": "tentative",
+      "first": "Conductor resistance and temperature",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Series and parallel resistance",
+      "q": "Find the equivalent resistance of 6 Ω and 3 Ω in parallel.",
+      "state": "tentative",
+      "first": "Series and parallel resistance",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Joule heating and electrolysis",
+      "q": "A 5 Ω heating resistor carries a steady 2 A for one minute. Determine the electrical energy converted to heat.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Coulomb force and electric potential",
+      "q": "Two positive point charges of 1 μC and 2 μC are 0.1 m apart in vacuum. Approximate the electrostatic force using k=9×10⁹ N·m²/C².",
+      "state": "tentative",
+      "first": "Coulomb force and electric potential",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Capacitance geometry",
+      "q": "An ideal air-filled parallel-plate capacitor has area 0.02 m² and spacing 1 mm. Neglect fringing and use ε₀=8.854×10⁻¹² F/m. Find capacitance.",
+      "state": "tentative",
+      "first": "Capacitor combinations and pressure",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Layered dielectric capacitor",
+      "q": "A capacitor of plate area 0.01 m² has two dielectric layers stacked along the field, each 1 mm thick, with relative permittivities 2 and 4. Neglect fringing. Find capacitance.",
+      "state": "tentative",
+      "first": "Layered dielectric capacitor",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Capacitor combinations and pressure",
+      "q": "A 6 μF and a 3 μF ideal capacitor are connected in series. Find equivalent capacitance.",
+      "state": "tentative",
+      "first": "Capacitor combinations and pressure",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Series RLC transient damping",
+      "q": "A source-free series RLC circuit contains 10 Ω, 1 H and 0.01 F. Classify the transient damping and find its characteristic roots.",
+      "state": "tentative",
+      "first": "Series RLC transient damping",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Waveform RMS and average",
+      "q": "A 100 V peak sinusoid is applied to a resistor. Find RMS voltage and signed full-cycle average.",
+      "state": "candidate",
+      "first": "Ohm's law and basic DC power",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Harmonic RMS and real power",
+      "q": "A periodic voltage has 10 V DC, a 30 V RMS fundamental and a 40 V RMS third harmonic. Find total RMS voltage over a full period.",
+      "state": "tentative",
+      "first": "Harmonic RMS and real power",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Parallel resonance quality factor",
+      "q": "An ideal parallel RLC circuit has R=1000 Ω, L=0.01 H and C=1 μF. Find its quality factor.",
+      "state": "candidate",
+      "first": "Parallel resonance quality factor",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Complex AC power",
+      "q": "A load has V=120∠0° V rms, I=5∠−30° A rms. Find complex power.",
+      "state": "tentative",
+      "first": "Harmonic RMS and real power",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Alternator winding factors and generated EMF",
+      "q": "A 60 Hz alternator has 100 series turns per phase, 0.02 Wb sinusoidal flux per pole, pitch factor 0.95 and distribution factor 0.96. Find RMS generated phase voltage.",
+      "state": "tentative",
+      "first": "Alternator winding factors and generated EMF",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Synchronous impedance test",
+      "q": "An alternator's open-circuit phase voltage is 120 V and short-circuit phase current is 10 A at the same field current. Phase armature resistance is 2 Ω. Find synchronous reactance using the synchronous-impedance method.",
+      "state": "candidate",
+      "first": "Ohm's law and basic DC power",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Wye-delta starting ratios",
+      "q": "A delta-rated induction motor draws 90 A line current during direct-on-line starting. Estimate wye starting line current at the same supply voltage and standstill impedance.",
+      "state": "candidate",
+      "first": "Balanced Three-Phase Power (Line Values)",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Blocked-rotor equivalent impedance",
+      "q": "A balanced three-phase blocked-rotor test draws 10 A per phase with total input power 900 W. Find equivalent series resistance per phase, using the simplified test model.",
+      "state": "candidate",
+      "first": "Ohm's law and basic DC power",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "DC motor speed and torque",
+      "q": "A 4-pole DC motor has 400 armature conductors, four parallel paths, flux 0.02 Wb per pole and 10 A armature current. Find developed torque.",
+      "state": "tentative",
+      "first": "Armature winding paths and current",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Armature winding paths and current",
+      "q": "A four-pole simplex lap-wound DC machine carries 40 A armature current. Assuming equal division, find current in each parallel path.",
+      "state": "tentative",
+      "first": "Simplex lap winding",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Hysteresis and eddy current loss scaling",
+      "q": "A magnetic core operates at unchanged peak flux density and lamination thickness. Frequency doubles from 50 Hz to 100 Hz. Estimate the change in hysteresis and classical eddy-current losses.",
+      "state": "tentative",
+      "first": "Hysteresis and eddy current loss scaling",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Magnetic force and coil torque",
+      "q": "A straight 0.2 m conductor carries 4 A perpendicular to a uniform 0.5 T magnetic field. Find the magnetic force magnitude.",
+      "state": "tentative",
+      "first": "Magnetic force and coil torque",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Magnetic field of wire, coil and solenoid",
+      "q": "An ideal long air-core solenoid has 100 turns over 0.5 m and carries 2 A. Estimate magnetic flux density inside, using μ₀=4π×10⁻⁷ H/m.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Toroid and parallel conductor force",
+      "q": "Two long parallel wires in air carry 10 A and 20 A in the same direction, 0.1 m apart. Find force per unit length.",
+      "state": "tentative",
+      "first": "Toroid and parallel conductor force",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Faraday induction and motional EMF",
+      "q": "A 200-turn coil experiences a uniform flux decrease of 0.003 Wb per turn over 0.1 s. Find the average induced EMF magnitude.",
+      "state": "tentative",
+      "first": "Faraday induction and motional EMF",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Mutual and coupled inductance",
+      "q": "Two coupled inductors have self-inductances of 4 mH and 9 mH and coupling coefficient 0.5. Find mutual inductance.",
+      "state": "tentative",
+      "first": "Mutual and coupled inductance",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Gauss law and electric field",
+      "q": "An ideal infinitely long line charge in vacuum has charge density 1 nC/m. Find electric-field magnitude 0.1 m from the line, using ε₀=8.854×10⁻¹² F/m.",
+      "state": "tentative",
+      "first": "Gauss law and electric field",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Potential gradient and Poisson equation",
+      "q": "An electrostatic potential varies only with x according to V=3x² volts, with x in metres. Find the x component of electric field at x=2 m.",
+      "state": "tentative",
+      "first": "Field and potential distinctions",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Maxwell field equations",
+      "q": "In a region of a linear medium, the electric flux density is D=(4x,0,0) C/m² with x in metres. Determine the free volume charge density.",
+      "state": "tentative",
+      "first": "Magnetic flux and flux density",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Wave propagation and skin depth",
+      "q": "A sinusoidal travelling wave has phase constant β=20 rad/m. Find its wavelength.",
+      "state": "tentative",
+      "first": "Travelling wave reflection",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Hermetic motor-compressor disconnect",
+      "q": "Assuming the stated classroom rule, rated-load current is 20 A and branch-selection current is 24 A. Find computed disconnect current.",
+      "state": "tentative",
+      "first": "Three-phase distribution transformer rated current",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "Multiple motor feeder minimum ampacity",
+      "q": "Under the stated classroom rule, three motors draw FLC of 20, 12 and 8 A. Find feeder minimum.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "Multiple motor feeder non-time-delay fuse study method",
+      "q": "Assume the applicable largest permitted branch protective device is 60 A, and other motor FLCs are 10 A and 5 A. Find the classroom feeder protection bound.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "Generator conductor minimum ampacity",
+      "q": "Assuming the stated classroom multiplier, generator nameplate current is 40 A. Find computed conductor minimum.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "Supervised transformer protection classroom case",
+      "q": "A classroom three-phase transformer has rating 60 kVA and voltages 480/240 V. Find line currents only.",
+      "state": "tentative",
+      "first": "Three-phase distribution transformer rated current",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "Capacitor circuit conductor minimum ampacity",
+      "q": "Under the stated classroom rule, rated capacitor current is 20 A. Find computed conductor minimum.",
+      "state": "tentative",
+      "first": "Three-phase distribution transformer rated current",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "ESAS",
+      "title": "Solar photovoltaic conductor sizing study rule",
+      "q": "Assuming the single 125% classroom factor applies to a computed current of 16 A, find the adjusted current.",
+      "state": "tentative",
+      "first": "Single Line-to-Ground (SLG) Fault Current",
+      "hit": false,
+      "eligible": false
+    },
+    {
+      "cat": "EE",
+      "title": "Boiler horsepower and evaporation equivalent",
+      "q": "A boiler transfers 981 kW of heat to water and steam. Estimate its boiler horsepower.",
+      "state": "tentative",
+      "first": "Boiler horsepower and evaporation equivalent",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Exponent, Radical and Logarithm Laws",
+      "q": "Simplify 2³×2⁴ and evaluate log₁₀(1000/10).",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Factoring and Inequality Rules",
+      "q": "Factor x²−25 and solve −2x<8.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Straight Lines and Slope",
+      "q": "Find the line through (1,3) and (3,7).",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Right Triangle and Fundamental Trigonometric Identities",
+      "q": "A right triangle has opposite side 5 and adjacent side 12. Find sin θ.",
+      "state": "candidate",
+      "first": "Right Triangle and Fundamental Trigonometric Identities",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Sum and Difference Identities",
+      "q": "Find sin 75° using an angle-sum identity.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Differentiation Product and Quotient Rules",
+      "q": "Differentiate f(x)=x²sin x.",
+      "state": "candidate",
+      "first": "Derivatives of Common Functions & Chain Rule",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Critical Points, Extrema and Inflection Points",
+      "q": "Classify the stationary point of f(x)=x²−6x+4.",
+      "state": "tentative",
+      "first": "Stationary points",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Basic Antiderivatives and U-Substitution",
+      "q": "Integrate 2x(x²+3)² dx.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Trigonometric Substitution and Partial Fractions",
+      "q": "Decompose 1/[(x−1)(x−3)] into partial fractions.",
+      "state": "tentative",
+      "first": "Trigonometric Substitution and Partial Fractions",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Area Between Curves and Average Function Value",
+      "q": "Find area between y=2x and y=x² over 0≤x≤2.",
+      "state": "tentative",
+      "first": "Area Between Curves and Average Function Value",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Volumes of Revolution: Disk, Washer and Shell",
+      "q": "Rotate y=x, 0≤x≤2, around the x-axis. Find volume.",
+      "state": "candidate",
+      "first": "Volumes of Revolution: Disk, Washer and Shell",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Improper Integrals",
+      "q": "Evaluate integral of 1/x² from 1 to infinity.",
+      "state": "candidate",
+      "first": "Basic Antiderivatives and U-Substitution",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Ohm's law and basic DC power",
+      "q": "A 15 Ω DC resistor has 30 V across it. Find current and power.",
+      "state": "candidate",
+      "first": "Ohm's law and basic DC power",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Voltage divider (unloaded)",
+      "q": "A 24 V source supplies series resistors 3 Ω and 9 Ω. Find unloaded voltage across 9 Ω.",
+      "state": "tentative",
+      "first": "Voltage divider (unloaded)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Current divider (two parallel resistors)",
+      "q": "A 12 A current divides between parallel 4 Ω and 8 Ω resistors. Find current in the 4 Ω branch.",
+      "state": "tentative",
+      "first": "Current divider (two parallel resistors)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Kirchhoff's current and voltage laws",
+      "q": "A node receives 7 A and 3 A; one outgoing branch carries 4 A. Find the other outgoing current.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Millman's theorem (parallel voltage-source branches)",
+      "q": "Two parallel branches have same-polarity 12 V and 6 V sources, each with 3 Ω series resistance. Find unloaded common-node voltage.",
+      "state": "candidate",
+      "first": "Ohm's law and basic DC power",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Magnetic flux and flux density",
+      "q": "A uniform 0.4 T field passes normally through an area of 0.03 m². Find flux.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "DC motor starting resistance",
+      "q": "For an ideal DC motor model with 120 V supply, 0.5 Ω armature resistance and maximum starting current 20 A, find series starting resistance.",
+      "state": "candidate",
+      "first": "Ohm's law and basic DC power",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Transformer short-circuit test (single phase)",
+      "q": "A single-phase transformer short-circuit test gives 10 V, 5 A and 30 W. Find referred R, Z and X.",
+      "state": "tentative",
+      "first": "Transformer short-circuit test (single phase)",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Open-delta transformer bank capacity",
+      "q": "Two identical 25 kVA units form an ideal balanced open-delta bank. Find bank rating.",
+      "state": "tentative",
+      "first": "Open-delta transformer bank capacity",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Circular motion and frictionless banking",
+      "q": "A 2 kg object travels at 6 m/s around a circle of radius 3 m. Find inward acceleration and net force.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Linear spring energy",
+      "q": "A linear spring has k=200 N/m and compression 0.1 m. Find force magnitude and stored energy.",
+      "state": "candidate",
+      "first": "Linear spring energy",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Young's modulus in linear elasticity",
+      "q": "A linear elastic specimen has stress 100 MPa and strain 0.0005. Find Young modulus.",
+      "state": "candidate",
+      "first": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Maximum transverse shear stress in solid beams",
+      "q": "A solid rectangular beam carries transverse shear 4000 N across area 0.02 m². Find maximum shear stress.",
+      "state": "candidate",
+      "first": "Critical Points, Extrema and Inflection Points",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Buoyant force and floating fraction",
+      "q": "A freely floating block has density 600 kg/m³ in water of density 1000 kg/m³. Find submerged fraction.",
+      "state": "candidate",
+      "first": "Buoyant force and floating fraction",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Perpetuity present worth",
+      "q": "An end-of-year perpetuity pays ₱6000 each year at effective annual interest 5%. Find present worth.",
+      "state": "candidate",
+      "first": "Compound Interest & Future/Present Worth",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Annuity due present and future worth",
+      "q": "Three beginning-of-year payments of ₱1000 occur at t=0,1,2, at 10% annual interest. Find present and future value at t=3.",
+      "state": "candidate",
+      "first": "Compound Interest & Future/Present Worth",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Capital recovery and sinking fund factors",
+      "q": "At 10% annually for two years, find equal end-year deposits to accumulate ₱2100.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Equal-distance average speed",
+      "q": "Travel equal distances at 40 and 60 km/h. Find average speed.",
+      "state": "tentative",
+      "first": "Equal-distance average speed",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Quadratic mean (root mean square)",
+      "q": "Find RMS of 3 and 4.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Radius of curvature of a graph",
+      "q": "Find radius of curvature of y=x² at x=0.",
+      "state": "candidate",
+      "first": "Radius of curvature of a graph",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Newton's law of cooling",
+      "q": "An object at 80°C cools in a 20°C room with k=0.1/min. Find temperature after 10 min.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Eigenvalues of a square matrix",
+      "q": "Find eigenvalues of a diagonal 2×2 matrix with diagonal entries 2 and 5.",
+      "state": "candidate",
+      "first": "Eigenvalues of a square matrix",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Gradient and directional derivative",
+      "q": "Find directional derivative of f=x²+y² at (1,2) along unit vector (0,1).",
+      "state": "candidate",
+      "first": "Gradient and directional derivative",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Divergence and curl of a vector field",
+      "q": "For F=(2x,3y,4z), find divergence and curl.",
+      "state": "candidate",
+      "first": "Divergence and curl of a vector field",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Conditional probability and multiplication rule",
+      "q": "Given P(A∩B)=0.12 and P(B)=0.30, find P(A|B).",
+      "state": "candidate",
+      "first": "Conditional probability and multiplication rule",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Poisson distribution",
+      "q": "Independent events occur at mean 2 per hour under a Poisson model. Find probability of zero in one hour.",
+      "state": "candidate",
+      "first": "Poisson distribution",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Multinomial distribution",
+      "q": "Three independent trials have category probabilities 0.2,0.3,0.5. Find probability of one result in each category.",
+      "state": "candidate",
+      "first": "Permutations, Combinations & Binomial Probability",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Thevenin and Norton source equivalence",
+      "q": "A linear network has open-circuit voltage 18 V and short-circuit current 3 A. Find equivalent resistance.",
+      "state": "tentative",
+      "first": "Short-circuit test",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Ideal full-wave bridge rectifier average voltage",
+      "q": "An ideal bridge receives a sinusoid with peak 20 V. Find mean output.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "AM modulation index and sidebands",
+      "q": "Envelope maximum and minimum are 8 V and 2 V. Find modulation index.",
+      "state": "tentative",
+      "first": "AM modulation index and sidebands",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Ideal buck converter duty ratio",
+      "q": "An ideal buck converts 48 V to 12 V. Find duty ratio.",
+      "state": "tentative",
+      "first": "Ideal buck converter duty ratio",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Circuit breaker three-phase apparent interrupting power",
+      "q": "A symmetrical fault is 10 kA at 13.8 kV. Find fault MVA.",
+      "state": "tentative",
+      "first": "Symmetrical Three-Phase Fault Current",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Measurement error and percentage error",
+      "q": "An instrument reads 102 V when reference is 100 V. Find signed percentage error.",
+      "state": "tentative",
+      "first": "Measurement error and percentage error",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Current transformer ratio (ideal)",
+      "q": "A 200:5 A CT carries 120 A primary. Find ideal secondary current.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Negative-feedback closed-loop gain",
+      "q": "Forward gain 12 and feedback gain 0.25. Find closed-loop gain.",
+      "state": "tentative",
+      "first": "Negative-feedback closed-loop gain",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Second-order damping ratio and natural frequency",
+      "q": "For denominator s²+6s+25 find ωn and ζ.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Relative experimental discrepancy",
+      "q": "Measured efficiency is 0.72 and reference is 0.80. Find relative discrepancy.",
+      "state": "tentative",
+      "first": "Relative experimental discrepancy",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "EE",
+      "title": "Three-phase distribution transformer rated current",
+      "q": "A 500 kVA three-phase transformer has 400 V secondary. Find rated line current.",
+      "state": "candidate",
+      "first": "Balanced Three-Phase Power (Line Values)",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Battery charge and stored energy estimate",
+      "q": "A battery rated 12 V, 20 Ah has what nominal energy?",
+      "state": "candidate",
+      "first": "Battery charge and stored energy estimate",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Solar cell conversion efficiency",
+      "q": "Irradiance 800 W/m² on 2 m² yields 240 W. Find efficiency.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Thin lens equation and signed magnification",
+      "q": "A converging lens f=10 cm has object 30 cm away. Find image distance.",
+      "state": "candidate",
+      "first": "Thin lens equation and signed magnification",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Unsigned binary positional value",
+      "q": "Convert binary 10110 to decimal.",
+      "state": "candidate",
+      "first": "Unsigned binary positional value",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Clock period and instruction execution time",
+      "q": "A 20 MHz processor executes a task in 1000 clock cycles. Find execution time.",
+      "state": "candidate",
+      "first": "Clock period and instruction execution time",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Boolean identities and De Morgan laws",
+      "q": "For A=1 and B=0 find NOT(A AND B).",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Ideal ADC quantization step",
+      "q": "A 10-bit ADC has a 5 V input span. Find quantization step.",
+      "state": "candidate",
+      "first": "Ideal ADC quantization step",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Pollutant mass flow rate",
+      "q": "Water flows at 2 L/s with concentration 15 mg/L. Find pollutant mass flow.",
+      "state": "tentative",
+      "first": "Pollutant mass flow rate",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Thermal expansion and constrained stress",
+      "q": "A free 2 m steel bar with α=12×10⁻⁶/K is heated 50 K. Find elongation.",
+      "state": "candidate",
+      "first": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "PERT expected activity duration and variance",
+      "q": "Activity estimates are 2, 5, 8 days. Find expected duration and variance.",
+      "state": "tentative",
+      "first": "PERT expected activity duration and variance",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Critical path total float",
+      "q": "An activity begins at earliest day 4 and latest day 7. Find total float.",
+      "state": "candidate",
+      "first": "Critical path total float",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "ESAS",
+      "title": "Contribution margin and operating profit",
+      "q": "Sell 100 units at ₱80, variable cost ₱50 each and fixed costs ₱1,000. Find operating profit.",
+      "state": "candidate",
+      "first": "Contribution margin and operating profit",
+      "hit": true,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Pearson correlation coefficient",
+      "q": "For x=(1,2,3) and y=(2,4,6), find r.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Simple least-squares linear regression",
+      "q": "Data (1,3),(2,5),(3,7). Find fitted line.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Confidence interval for population mean (unknown variance)",
+      "q": "n=25, mean 40, s=5, and t critical 2.064. Find margin of error.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "One-sample t statistic",
+      "q": "n=16, sample mean 52, SD 8, null mean 48. Find t.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "One-way ANOVA F statistic",
+      "q": "Three groups, 15 observations, SSB=40, SSW=24. Find F.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Bisection root iteration",
+      "q": "For f(x)=x²−2 on [1,2], find first midpoint and next bracket.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Newton-Raphson iteration",
+      "q": "For f(x)=x²−10, start at x0=3. Find next estimate.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Secant method iteration",
+      "q": "For f(x)=x²−4 use x0=1, x1=3. Find x2.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Composite trapezoidal quadrature",
+      "q": "Approximate integral of x² from 0 to 2 using n=2.",
+      "state": "candidate",
+      "first": "Basic Antiderivatives and U-Substitution",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Composite Simpson one-third quadrature",
+      "q": "Integrate x² from 0 to 2 with n=2.",
+      "state": "candidate",
+      "first": "Basic Antiderivatives and U-Substitution",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Euler method for ordinary differential equations",
+      "q": "For y′=x+y, y(0)=1, use h=0.1 to estimate y(0.1).",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    },
+    {
+      "cat": "MATH",
+      "title": "Linear interpolation",
+      "q": "Values at x=2 and 6 are 10 and 30. Estimate at x=3.",
+      "state": "unmatched",
+      "hit": false,
+      "eligible": true
+    }
+  ]
+}
