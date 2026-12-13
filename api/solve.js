@@ -1170,8 +1170,11 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
 
     // Switch models on timeout, transient HTTP failure, or unreadable output.
     // Timeout covers both response headers and body. No parallel duplicate requests.
-    const timeoutMs = extracting ? 20000 : 25000;
-    const deadline = Date.now() + 52000;
+    // Owner free vision has no paid fallback. Allow longer complete-page reads,
+    // with one quota-checked retry only for early transient failures.
+    const ownerVisionRetry=ownerFreeScan&&extracting&&!ownerOcrRecovery&&targetNumber===null;
+    const timeoutMs = ownerVisionRetry ? 40000 : ownerFreeScan&&extracting ? 34000 : extracting ? 20000 : ownerFreeScan ? 35000 : 25000;
+    const deadline = Date.now() + 49000;
     let rawProblems = null;
     let bestNumberingExtraction = null;
     let partialProblems = null;
@@ -1185,8 +1188,10 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     const recoveredById = new Map();
     const unreadable = item => item?.scanStatus === 'UNREADABLE' ||
       /^(?:cannot determine|unreadable|unable to read|illegible|insufficient data|see solution|n\/a)\b/i.test(String(item?.answer || '').trim());
-    for (const { provider, model } of models) {
+    const attemptModels=ownerVisionRetry&&models.length===1?[models[0],models[0]]:models;
+    for (const { provider, model } of attemptModels) {
       const remaining = deadline - Date.now();
+      if(ownerVisionRetry&&attempts.length&&(![500,502,503,504].includes(lastStatus)||remaining<15000))break;
       const attempt = {provider, model, status: 0};
       attempts.push(attempt);
       const started = Date.now();
