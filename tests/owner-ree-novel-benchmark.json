@@ -1,0 +1,377 @@
+{
+  "description": "Additional original practice questions frozen before expanding new numerical methods. Text-only, difficulty estimates, not actual PRC questions. Answers and method titles for tests only.",
+  "baseline": {
+    "ESAS": {
+      "total": 20,
+      "answers": 6,
+      "methods": 20
+    },
+    "MATH": {
+      "total": 20,
+      "answers": 6,
+      "methods": 20
+    }
+  },
+  "cases": [
+    [
+      "ESAS",
+      "easy",
+      "battery",
+      "Battery charge and stored energy estimate",
+      "A battery supplies a constant current of 3.2 A for 2.5 hours. Find the charge capacity in Ah.",
+      "5.7 Ah|8.0 Ah|1.28 Ah|12.8 Ah",
+      "B"
+    ],
+    [
+      "ESAS",
+      "easy",
+      "solar",
+      "Solar cell conversion efficiency",
+      "A solar panel has illuminated area 1.5 m², irradiance 800 W/m² and measured electrical output power 180 W. Find conversion efficiency in percent.",
+      "12%|20%|18%|15%",
+      "D"
+    ],
+    [
+      "ESAS",
+      "easy",
+      "binary",
+      "Unsigned binary positional value",
+      "Convert the unsigned binary integer 111010 to decimal.",
+      "58|56|42|62",
+      "A"
+    ],
+    [
+      "ESAS",
+      "easy",
+      "fatigue",
+      "Fatigue",
+      "Which failure mode can arise under repeated cyclic stress below the static tensile strength?",
+      "Creep|Yielding|Fatigue|Annealing",
+      "C"
+    ],
+    [
+      "ESAS",
+      "easy",
+      "inverting",
+      "Operational Amplifier Gain (Inverting & Non-Inverting)",
+      "An ideal inverting op-amp with negative feedback has input resistance 4 kΩ and feedback resistance 15 kΩ. Calculate voltage gain.",
+      "-3.75|3.75|4.75|-4.75",
+      "A"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "ideal gas",
+      "Ideal Gas Law & First Law of Thermodynamics",
+      "An ideal gas has absolute pressure 250 kPa, volume 0.6 m³, specific gas constant 0.287 kJ/(kg K) and absolute temperature 300 K. Find gas mass.",
+      "0.574 kg|1.500 kg|1.742 kg|2.870 kg",
+      "C"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "PERT variance",
+      "PERT expected activity duration and variance",
+      "A PERT activity has optimistic time 3 days, most likely time 6 days and pessimistic time 15 days. Find variance in days².",
+      "2 days²|4 days²|6 days²|12 days²",
+      "B"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "profit",
+      "Contribution margin and operating profit",
+      "Fixed cost is ₱8000, selling price is ₱90 per unit and variable cost is ₱55 per unit. Sales quantity is 400 units. Calculate operating profit.",
+      "14000 PHP|8000 PHP|22000 PHP|6000 PHP",
+      "D"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "heat pump",
+      "Carnot Heat Engine & Refrigerator COP",
+      "A reversible Carnot heat pump operates between hot reservoir 320 K and cold reservoir 280 K. Find heat pump COP.",
+      "8|7|0.125|1.143",
+      "A"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "lens",
+      "Thin lens equation and signed magnification",
+      "A thin converging lens has focal length 12 cm and real object distance 18 cm. Calculate real image distance.",
+      "7.2 cm|30 cm|36 cm|6 cm",
+      "C"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "BJT",
+      "BJT Transistor Bias & Current Gain",
+      "A BJT in the forward active region has current gain beta 120 and base current 40 µA. Calculate collector current in mA.",
+      "0.333 mA|4.8 mA|4.84 mA|48 mA",
+      "B"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "thermal expansion",
+      "Thermal expansion and constrained stress",
+      "A freely expanding rod has initial length 2.4 m and linear expansion coefficient 0.000012 per K. Temperature rises by 50 K. Find thermal expansion in mm.",
+      "0.144 mm|14.4 mm|2.88 mm|1.44 mm",
+      "D"
+    ],
+    [
+      "ESAS",
+      "medium",
+      "beam",
+      "Static equilibrium",
+      "A simply supported beam of span 8 m carries one downward point load of 20 kN at 6 m from the left support. Neglect beam weight. Find left support reaction.",
+      "5 kN|15 kN|10 kN|20 kN",
+      "A"
+    ],
+    [
+      "ESAS",
+      "hard",
+      "adiabatic",
+      "Polytropic, Isothermal & Adiabatic Processes",
+      "An ideal gas undergoes reversible adiabatic compression from initial volume 0.8 m³ to final volume 0.4 m³. Initial temperature is 300 K and gamma is 1.4. Find final temperature.",
+      "420.00 K|348.22 K|395.85 K|600.00 K",
+      "C"
+    ],
+    [
+      "ESAS",
+      "hard",
+      "Bernoulli",
+      "Fluid Mechanics: Continuity & Bernoulli Equation",
+      "Steady incompressible water flows along a horizontal pipe without pump or turbine and with negligible losses. Inlet pressure is 250 kPa, inlet velocity 2 m/s, outlet velocity 8 m/s and fluid density 1000 kg/m³. Calculate outlet pressure in kPa.",
+      "280 kPa|220 kPa|250 kPa|190 kPa",
+      "B"
+    ],
+    [
+      "ESAS",
+      "hard",
+      "capital recovery",
+      "Capital recovery and sinking fund factors",
+      "A loan of ₱120000 is repaid by equal annual payments at the end of each year for 5 years at effective annual interest 8%. Find annual payment.",
+      "24000.00 PHP|25920.00 PHP|32000.00 PHP|30054.77 PHP",
+      "D"
+    ],
+    [
+      "ESAS",
+      "hard",
+      "Shannon",
+      "Shannon-Hartley Channel Capacity & Decibels",
+      "An ideal Shannon channel has bandwidth 2 MHz and SNR 15 dB. Calculate channel capacity in Mbps.",
+      "10.0556 Mbps|8.0000 Mbps|30.0000 Mbps|4.0000 Mbps",
+      "A"
+    ],
+    [
+      "ESAS",
+      "hard",
+      "torsion",
+      "Torsion in Circular Shafts & Beam Bending Stress",
+      "A solid circular shaft of diameter 60 mm carries torque 1.2 kN m. Find maximum torsional shear stress in MPa.",
+      "14.15 MPa|56.59 MPa|28.29 MPa|7.07 MPa",
+      "C"
+    ],
+    [
+      "ESAS",
+      "hard",
+      "energy",
+      "Linear spring energy",
+      "A 3 kg block initially at rest slides without friction down a vertical drop of 4 m, then compresses an initially uncompressed linear spring of spring constant 600 N/m on a horizontal surface. g=10 m/s². Find maximum compression.",
+      "0.4000 m|0.6325 m|0.8000 m|0.2000 m",
+      "B"
+    ],
+    [
+      "ESAS",
+      "hard",
+      "PEC",
+      "reference-required",
+      "For a conductor ampacity calculation under PEC, the installation conditions and insulation type are unspecified. Which step is appropriate?",
+      "Assume insulation is identical|Ignore installation conditions|Use any available table|Verify the missing conditions before selecting the applicable table",
+      "D"
+    ],
+    [
+      "MATH",
+      "easy",
+      "RMS",
+      "Quadratic mean (root mean square)",
+      "Find the root mean square of the values 2, 4, 4.",
+      "3.4641|3.3333|4.0000|12.0000",
+      "A"
+    ],
+    [
+      "MATH",
+      "easy",
+      "combinations",
+      "Permutations, Combinations & Binomial Probability",
+      "From 10 distinct objects choose 4 without replacement; order does not matter. Calculate the number of combinations.",
+      "5040|40|210|120",
+      "C"
+    ],
+    [
+      "MATH",
+      "easy",
+      "complex argument",
+      "Complex Number Polar & Rectangular Conversion",
+      "Find the principal argument in degrees of the complex number -3 + j4.",
+      "53.1301|-53.1301|-126.8699|126.8699",
+      "D"
+    ],
+    [
+      "MATH",
+      "easy",
+      "AP sum",
+      "Arithmetic & Geometric Progressions (AP & GP)",
+      "An arithmetic progression has first term 4, common difference 3 and 12 terms. Find the finite sum.",
+      "37|246|222|492",
+      "B"
+    ],
+    [
+      "MATH",
+      "easy",
+      "matrix condition",
+      "Matrices: 2×2 Determinant, Inverse & Cramer's Rule",
+      "Which condition guarantees a square matrix is invertible?",
+      "Its determinant is nonzero|Its trace is zero|It has only positive entries|Its diagonal entries are equal",
+      "A"
+    ],
+    [
+      "MATH",
+      "medium",
+      "derivative",
+      "Derivatives of Common Functions & Chain Rule",
+      "For f(x)=2x^5-4x+1, calculate the derivative at x=-1.",
+      "-6|14|6|-14",
+      "C"
+    ],
+    [
+      "MATH",
+      "medium",
+      "by parts",
+      "Standard Integration Formulas & Integration by Parts",
+      "Evaluate the definite integral of x e^x from x=0 to x=2.",
+      "7.3891|8.3891|14.7781|6.3891",
+      "B"
+    ],
+    [
+      "MATH",
+      "medium",
+      "sample variance",
+      "Normal Distribution Z-Score & Sample Variance",
+      "A sample consists of values 1, 2, 7. Calculate sample variance.",
+      "6.8889|3.3333|20.6667|10.3333",
+      "D"
+    ],
+    [
+      "MATH",
+      "medium",
+      "interpolation",
+      "Linear interpolation",
+      "Using linear interpolation between points (1, 5) and (5, 17), calculate y at x=3.",
+      "11|10|9|12",
+      "A"
+    ],
+    [
+      "MATH",
+      "medium",
+      "t",
+      "One-sample t statistic",
+      "For a one-sample t test, sample mean 52, hypothesized mean 50, sample standard deviation 4 and sample size 16. Calculate the t statistic.",
+      "0.5|8|2|4",
+      "C"
+    ],
+    [
+      "MATH",
+      "medium",
+      "Poisson rate",
+      "Poisson distribution",
+      "A Poisson process has a constant mean rate of 3 events per hour. Over an interval of 2 hours, find probability of exactly 4 events.",
+      "0.2240|0.1339|0.0446|0.1606",
+      "B"
+    ],
+    [
+      "MATH",
+      "medium",
+      "regression",
+      "Simple least-squares linear regression",
+      "For simple least-squares linear regression, x values are 1, 2, 3, 4 and y values are 2, 3, 5, 8. Calculate slope of the regression line.",
+      "1.5|2.5|4|2",
+      "D"
+    ],
+    [
+      "MATH",
+      "medium",
+      "point line",
+      "Distance Between Two Points & Point-to-Line",
+      "Find the distance from point (-1,4) to the line 2x-3y+6=0.",
+      "2.2188|0.5547|8|3.3282",
+      "A"
+    ],
+    [
+      "MATH",
+      "hard",
+      "Simpson",
+      "Composite Simpson one-third quadrature",
+      "Using composite Simpson's one-third rule with equally spaced x values 0, 1, 2, 3, 4 and corresponding y values 1, 2, 5, 10, 17, approximate the integral.",
+      "24.0000|26.0000|25.3333|76.0000",
+      "C"
+    ],
+    [
+      "MATH",
+      "hard",
+      "second order ODE",
+      "Second-Order Homogeneous Linear ODE (Constant Coeff.)",
+      "For the second-order homogeneous differential equation y''-5y'+6y=0, find the larger real characteristic root.",
+      "5|3|-3|2",
+      "B"
+    ],
+    [
+      "MATH",
+      "hard",
+      "Fourier",
+      "Fourier symmetry",
+      "For f(x)=3x on -π<x<π, periodically extended with period 2π, find the first Fourier sine coefficient b1.",
+      "0|3|-6|6",
+      "D"
+    ],
+    [
+      "MATH",
+      "hard",
+      "curvature",
+      "Radius of curvature of a graph",
+      "For the graph y=x^2, find the radius of curvature at x=1.",
+      "5.5902|2.7951|0.1789|2.5000",
+      "A"
+    ],
+    [
+      "MATH",
+      "hard",
+      "cooling",
+      "Newton's law of cooling",
+      "An object follows Newton's law of cooling. Initial temperature is 90 °C, ambient temperature 20 °C and cooling constant 0.1 per minute. Find temperature after 10 minutes.",
+      "25.7516 °C|70.0000 °C|45.7516 °C|53.1091 °C",
+      "C"
+    ],
+    [
+      "MATH",
+      "hard",
+      "eigenvalue",
+      "Eigenvalues of a square matrix",
+      "For the matrix [[6, 1], [2, 5]], calculate the larger real eigenvalue.",
+      "5|7|6|4",
+      "B"
+    ],
+    [
+      "MATH",
+      "hard",
+      "area",
+      "Area Between Curves and Average Function Value",
+      "Find area between curves y=3x and y=x^2 over 0≤x≤3.",
+      "9|13.5|3|4.5",
+      "D"
+    ]
+  ]
+}
