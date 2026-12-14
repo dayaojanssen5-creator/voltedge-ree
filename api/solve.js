@@ -1371,12 +1371,12 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
           attempt.status=422; attempt.reason='provider-content-block';
           return res.status(422).json({error:'The AI provider declined this input. No alternate was tried.',attempts});
         }
-        if (incomplete && !['MAX_TOKENS','length'].includes(finish)) { attempt.status = lastStatus = 502; continue; }
+        if (incomplete && !['MAX_TOKENS','length'].includes(finish)) { if(requestedV3)attempt.reason='unexpected-finish';attempt.status = lastStatus = 502; continue; }
         const raw = isGemini ? (candidate?.content?.parts?.filter(p => !p.thought)
           .map(p => p.text || '').join('').trim() || '') : String(candidate?.message?.content || '').trim();
         const servedModel = isGemini ? model : (data?.model || model);
         let parsed;
-        try { parsed = parseJsonLoose(raw); } catch {
+        try { parsed = useV3&&quick&&raw.startsWith('[')?JSON.parse(raw):parseJsonLoose(raw); } catch {
           if(requestedV3)attempt.jsonRecovery=true;
           const field = extracting ? 'questions' : 'problems';
           parsed = {scanStatus: 'PARTIAL', [field]: recoverCompleteItems(raw, field)};
@@ -1428,7 +1428,9 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
           if(requestedV3)attempt.reason='no-readable-extraction';
           attempt.status = lastStatus = 422; continue;
         }
-        const items = parsed?.problems;
+        const normalized=useV3&&quick?v3.normalizeV3QuickRecords(parsed,requestedIds):null;
+        if(normalized){attempt.responseEnvelope=normalized.envelope;attempt.recordCounts=normalized.counts;attempt.responseChars=raw.length;}
+        const items = normalized?normalized.items:parsed?.problems;
         if (batching) {
           for (const item of Array.isArray(items) ? items : []) {
             if (!item || !requestedIds.has(item.batchId) || ((!useV3||!quick||item.itemType==='THEORY'||(!item.pythonPlan&&!item.interpretation))&&(typeof item.answer !== 'string' || !item.answer.trim())) ||
@@ -1466,7 +1468,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             }
             break;
           }
-          if(requestedV3)attempt.reason='no-usable-records';
+          if(requestedV3){attempt.reason='no-usable-records';console.warn('[solve] V3 response rejected',provider,JSON.stringify({envelope:attempt.responseEnvelope,records:attempt.recordCounts,finish:attempt.finishReason,responseChars:attempt.responseChars,jsonRecovery:!!attempt.jsonRecovery}));}
           attempt.status = lastStatus = 502; continue;
         }
         if (!Array.isArray(items) || !items.length || items.some(item =>
@@ -1486,7 +1488,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       } catch (err) {
         lastStatus = err?.name === 'AbortError' ? 504 : 502;
         attempt.status = lastStatus;
-        if(requestedV3)attempt.reason=err?.name==='AbortError'?'timeout':'request-or-response-error';
+        if(requestedV3){attempt.reason=err?.name==='AbortError'?'timeout':'request-or-response-error';attempt.errorType=['SyntaxError','TypeError','RangeError','AbortError'].includes(err?.name)?err.name:'Error';console.warn('[solve] V3 response failure',provider,attempt.reason,attempt.errorType);}
         console.warn('[solve]', provider, 'request failed', lastStatus);
       } finally { clearTimeout(timer); if([401,403,429,500,502,503,504].includes(attempt.status)) await logNotice('provider',provider); attempt.durationMs = Date.now() - started; if(compactDetail && assignedProvider===undefined)veRecordProvider(provider,model,needsVision,attempt.status,attempt.durationMs); console.info('[solve]', operation || 'solve', provider, model, attempt.status, attempt.durationMs + 'ms'); }
     }

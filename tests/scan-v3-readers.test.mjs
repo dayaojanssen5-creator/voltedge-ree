@@ -302,3 +302,26 @@ test('V3 catalog uses actual linked formulas and applicability, not worked examp
  const bad=await loadV3VaultCatalog('/nonexistent-v3-vault');
  assert.equal(bad.status,'unavailable');
 });
+
+test('quick plan-only provider standalone record is recovered and real Python computes',async()=>{
+ const item={id:'typed1',subject:'EE',interpretation:{target:'secondary_voltage',givens:plan.givens,output_unit:'V'},required:'secondary voltage',givens:'Source values'};
+ const r=await run([{provider:'groq',payload:item}],{typed:true,realPython:true,body:{quickAnswer:true}});
+ assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.pythonComputed,1);
+ assert.equal(r.reply.attempts[0].responseEnvelope,'single');assert.equal(r.reply.attempts[0].recordCounts.accepted,1);
+ assert.equal(r.reply.problems[0].answer,'C. 24 V');
+});
+test('bare array and alternate items envelope preserve exact input IDs',async()=>{
+ const {normalizeV3QuickRecords}=await import('../api/_knowledge/scan-v3.mjs');
+ const item={batchId:'a',interpretation:{target:'voltage',givens:{resistance:{value:2,unit:'Ω'}},output_unit:'V'}};
+ for(const payload of [[item],{items:[item]}]){
+  const r=normalizeV3QuickRecords(payload,new Set(['a']));
+  assert.equal(r.items[0].batchId,'a');assert.equal(r.items[0].itemType,'FORMULA');
+ }
+ const dup=normalizeV3QuickRecords({problems:[item,item,{...item,batchId:'wrong'},{...item,batchId:'b',scanStatus:'UNREADABLE'}]},new Set(['a','b']));
+ assert.equal(dup.items.length,0);assert.equal(dup.counts.duplicateId,2);assert.equal(dup.counts.unknownId,1);assert.equal(dup.counts.invalidStatus,1);
+});
+test('invalid provider envelopes are reported without exposing response contents',async()=>{
+ const r=await run([{provider:'groq',payload:{result:'PRIVATE_RAW_RESPONSE'}},{provider:'gemini',payload:{problems:[{batchId:'wrong',scanStatus:'OK',answer:'A. 12 V',itemType:'FORMULA'}]}}],{typed:true,env:{...verified,OPENROUTER_API_KEY:''},body:{quickAnswer:true}});
+ assert.equal(r.status,502);assert.equal(r.reply.attempts[0].responseEnvelope,'invalid');assert.equal(r.reply.attempts[1].recordCounts.unknownId,1);
+ assert.ok(!JSON.stringify(r.reply).includes('PRIVATE_RAW_RESPONSE'));
+});
