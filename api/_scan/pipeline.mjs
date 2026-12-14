@@ -1,5 +1,13 @@
 import {planItem} from "./planner.mjs";
 import {independentEvidence} from "./evidence.mjs";
+// Narrow source-driven conditional route, not a guess based on answer choices.
+function conditionalPlan(item){
+ if(item.type!=="numeric"||item.target!=="real_power"||!["W","kW","MW"].includes(item.targetUnit))return null;
+ const m=item.stem.match(/^\s*(?:\d+\.\s*)?A balanced three[- ]phase load has ([0-9]+(?:\.[0-9]+)?) V,\s*([0-9]+(?:\.[0-9]+)?) A,\s*and ([0-9]+(?:\.[0-9]+)?) power factor\.\s*Determine (?:the )?total real power\.\s*$/i);
+ if(!m)return null;
+ const [v,i,p]=m.slice(1).map(Number);
+ return {method:"three_phase_conditional",target:"real_power",targetUnit:item.targetUnit,givens:{voltage:{value:v,unit:"V"},current:{value:i,unit:"A"},power_factor:{value:p,unit:"1"}},choices:[]};
+}
 export async function solveItems(items,{calculate,sourceConfirmed=false}={}){
  if(!Array.isArray(items)||items.length>20)throw new Error("invalid-batch");
  const counts=new Map();for(const item of items)counts.set(item?.id,(counts.get(item?.id)||0)+1);
@@ -8,6 +16,17 @@ export async function solveItems(items,{calculate,sourceConfirmed=false}={}){
  const review=(reason)=>({id,status:"review",reason,letter:null,pythonVerified:false});
  try{
  if(!id||counts.get(id)!==1)return review("invalid-or-duplicate-id");
+ const conditional=conditionalPlan(item);
+ if(conditional){
+   const base={...review("line-or-phase-values"),reviewPrompt:"Review: Are these line or phase values?"};
+   if(!sourceConfirmed||typeof calculate!=="function")return base;
+   try{
+    const result=await calculate(conditional);
+    const b=result?.branches;
+    if(result?.conditional!==true||!Array.isArray(b)||b.length!==2||b[0].assumption!=="both-line"||b[1].assumption!=="both-phase"||b.some(x=>!Number.isFinite(x.value)||x.unit!==conditional.targetUnit))return base;
+    return {...base,conditionalBranches:b};
+   }catch{return base;}
+ }
  const route=planItem(item);
  if(route.route==="study")return {id,status:"study",reason:route.reason,letter:null,pythonVerified:false};
  if(route.route!=="candidate-plan")return review(route.reason);
