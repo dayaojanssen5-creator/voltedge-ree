@@ -180,3 +180,20 @@ eq('initial absolute pressure',['p1','g1','atm'],{p1:v=>v.g1+v.atm,g1:v=>v.p1-v.
 eq('final absolute pressure',['p2','g2','atm'],{p2:v=>v.g2+v.atm,g2:v=>v.p2-v.atm,atm:v=>v.p2-v.g2},v=>v.p2-v.g2-v.atm),
 product('initial pressure temperature relation','p1','ratio','t1'),product('final pressure temperature relation','p2','ratio','t2')]};
 semanticModels.rigidGas={assumption:'sealed-rigid-ideal-gas',roles:{initial_gauge_pressure:['g1',{Pa:1,kPa:1000}],final_gauge_pressure:['g2',{Pa:1,kPa:1000}],initial_absolute_pressure:['p1',{Pa:1,kPa:1000}],final_absolute_pressure:['p2',{Pa:1,kPa:1000}],atmospheric_pressure:['atm',{Pa:1,kPa:1000}],initial_temperature:['t1',{K:1}],final_temperature:['t2',{K:1}]}};
+
+export function ownerSemanticCatalog(){
+ return Object.entries(semanticModels).map(([model,m])=>({model,assumption:m.assumption,roles:Object.fromEntries(Object.entries(m.roles).map(([role,entry])=>[role,Object.keys(entry[1])]))}));
+}
+export function validateOwnerSemanticEvidence(input,question){
+ if(!input||!Array.isArray(input.givens)||typeof question!=='string')return {status:'invalid-evidence'};
+ const stem=question.split(/\n\s*A[.)]\s/)[0];
+ const seen=new Set();
+ for(const g of input.givens){
+  if(typeof g.evidence!=='string'||!g.evidence.trim()||!stem.includes(g.evidence)||seen.has(g.evidence)||typeof g.value!=='number'||!Number.isFinite(g.value)||typeof g.unit!=='string')return {status:'invalid-evidence'};
+  const normalized=g.evidence.trim();
+  const m=normalized.match(/^([+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)\s*(.+)$/);
+  if(!m||Number(m[1])!==g.value||m[2].trim()!==g.unit)return {status:'invalid-evidence'};
+  seen.add(g.evidence);
+ }
+ return {status:'evidence-present',candidate:solveOwnerSemantic(input)};
+}
