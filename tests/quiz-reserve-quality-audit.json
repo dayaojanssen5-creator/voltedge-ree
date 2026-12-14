@@ -1,0 +1,33 @@
+{
+  "retiredSolving": {
+    "checked": 250,
+    "passed": 250,
+    "added": 250,
+    "duplicateOmissions": 0,
+    "counts": {
+      "ESAS": {
+        "total": 122,
+        "easy": 99,
+        "medium": 23,
+        "solving": 116,
+        "theory": 6
+      },
+      "MATH": {
+        "total": 72,
+        "easy": 25,
+        "medium": 47,
+        "solving": 66,
+        "theory": 6
+      },
+      "EE": {
+        "total": 122,
+        "easy": 41,
+        "medium": 81,
+        "solving": 116,
+        "theory": 6
+      }
+    }
+  },
+  "previous66": "Difficulty labels reviewed; no advanced board-level hard labels assigned merely for scaling.",
+  "remaining": "Full theory and Vault technical review, adaptive regular quiz topic coverage, and browser testing pending. Guided mastery remains a separate mode."
+}

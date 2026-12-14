@@ -130,7 +130,7 @@
       "id": "ve-study-esas-0002",
       "subject": "ESAS",
       "topic": "Engineering Mechanics",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "A 4 kg object initially at rest falls through 5 m without air resistance. Use g=9.81 m/s². Find kinetic energy immediately before impact.",
@@ -146,7 +146,7 @@
       "id": "ve-study-esas-0003",
       "subject": "ESAS",
       "topic": "Fluid Mechanics",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "Water flows steadily through a full pipe at 2 m/s. The diameter is reduced from 100 mm to 50 mm. Find the speed in the smaller pipe, assuming incompressible flow.",
@@ -178,7 +178,7 @@
       "id": "ve-study-esas-0005",
       "subject": "ESAS",
       "topic": "Engineering Economics",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "A deposit earns 12% nominal annual interest compounded monthly. Find the effective annual rate to two decimal places.",
@@ -306,7 +306,7 @@
       "id": "ve-retired-quiz-10873",
       "subject": "ESAS",
       "topic": "Engineering Economics",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "Deposit ₱2300 at each year-end for 6 years at 7.3% annual interest. Find future worth immediately after last deposit. (Choose the closest value.)",
@@ -354,7 +354,7 @@
       "id": "ve-retired-quiz-10888",
       "subject": "ESAS",
       "topic": "Engineering Economics",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "Deposit ₱2400 at each year-end for 7 years at 7.4% annual interest. Find future worth immediately after last deposit. (Choose the closest value.)",
@@ -370,7 +370,7 @@
       "id": "ve-retired-quiz-10889",
       "subject": "ESAS",
       "topic": "Basic Thermodynamics",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "A mass 16 kg of ideal air at 370 K occupies 2.4 m³. With R=287 J/(kg·K), find absolute pressure. (Choose the closest value.)",
@@ -461,6 +461,1706 @@
         "Joule"
       ],
       "solution": "One pascal equals one newton per square meter."
+    },
+    {
+      "id": "ve-retired-solving-10714",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 11000 N acts on cross-sectional area 220 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "0.02 MPa",
+        "0.05 MPa",
+        "50000 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 11000/220 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10729",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 11500 N acts on cross-sectional area 230 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "50000 MPa",
+        "0.05 MPa",
+        "0.02 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 11500/230 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10744",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 12000 N acts on cross-sectional area 240 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "0.05 MPa",
+        "50000 MPa",
+        "0.02 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 12000/240 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10759",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 12500 N acts on cross-sectional area 250 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "0.05 MPa",
+        "50000 MPa",
+        "0.02 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 12500/250 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10774",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 13000 N acts on cross-sectional area 260 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "0.02 MPa",
+        "0.05 MPa",
+        "50000 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 13000/260 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10789",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 13500 N acts on cross-sectional area 270 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "50000 MPa",
+        "0.05 MPa",
+        "0.02 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 13500/270 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10804",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 14000 N acts on cross-sectional area 280 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "0.05 MPa",
+        "50000 MPa",
+        "0.02 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 14000/280 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10819",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 14500 N acts on cross-sectional area 290 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "0.05 MPa",
+        "50000 MPa",
+        "0.02 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 14500/290 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10834",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 15000 N acts on cross-sectional area 300 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "0.02 MPa",
+        "0.05 MPa",
+        "50000 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 15000/300 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10849",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 15500 N acts on cross-sectional area 310 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "50000 MPa",
+        "0.05 MPa",
+        "0.02 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 15500/310 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10864",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 16000 N acts on cross-sectional area 320 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "0.05 MPa",
+        "50000 MPa",
+        "0.02 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 16000/320 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10879",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 16500 N acts on cross-sectional area 330 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "0.05 MPa",
+        "50000 MPa",
+        "0.02 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 16500/330 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10894",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 17000 N acts on cross-sectional area 340 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "0.02 MPa",
+        "0.05 MPa",
+        "50000 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 17000/340 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10896",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "kinetic-energy",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 24 kg cart moves at 5.8 m/s. Find kinetic energy. (Choose the closest value.)",
+      "answer": "403.68 J",
+      "distractors": [
+        "807.36 J",
+        "139.2 J",
+        "69.6 J"
+      ],
+      "solution": "Kinetic energy KE = mv²/2 = 24 × 5.8²/2 J. Closest answer: 403.68 J."
+    },
+    {
+      "id": "ve-retired-solving-10897",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "difficulty": "easy",
+      "methodFamily": "molarity",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A solution contains 3.4 mol solute in final volume 1.2 L. Find molarity. (Choose the closest value.)",
+      "answer": "2.833333 mol/L",
+      "distractors": [
+        "0.3529412 mol/L",
+        "4.08 mol/L",
+        "0.002833333 mol/L"
+      ],
+      "solution": "Molarity = solute moles/final solution volume = 3.4/1.2 mol/L. Closest answer: 2.833333 mol/L."
+    },
+    {
+      "id": "ve-retired-solving-10901",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "methodFamily": "compound-interest",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An investment of ₱25000 earns 8% effective annual interest for 6 years. Find future value. (Choose the closest value.)",
+      "answer": "39671.86 PHP",
+      "distractors": [
+        "15754.24 PHP",
+        "37000 PHP",
+        "36733.2 PHP"
+      ],
+      "solution": "F = P(1+i)ⁿ = 25000(1 + 8/100)^6 PHP. Closest answer: 39671.86 PHP."
+    },
+    {
+      "id": "ve-retired-solving-10902",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "methodFamily": "depreciation",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Equipment costs ₱125000, salvage ₱12500, life 12 years. Find annual straight-line depreciation. (Choose the closest value.)",
+      "answer": "9375 PHP/year",
+      "distractors": [
+        "10227.27 PHP/year",
+        "10416.67 PHP/year",
+        "11458.33 PHP/year"
+      ],
+      "solution": "Annual straight-line depreciation = (cost − salvage)/life = (125000 − 12500)/12 PHP/year. Closest answer: 9375 PHP/year."
+    },
+    {
+      "id": "ve-retired-solving-10903",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "medium",
+      "methodFamily": "annuity",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Deposit ₱2500 at each year-end for 8 years at 7.5% annual interest. Find future worth immediately after last deposit. (Choose the closest value.)",
+      "answer": "26115.93 PHP",
+      "distractors": [
+        "20000 PHP",
+        "14643.26 PHP",
+        "4458.695 PHP"
+      ],
+      "solution": "Ordinary annuity future value F = A[(1+i)ⁿ−1]/i, i = 7.5/100; F = 2500[(1+i)^8−1]/i PHP. Closest answer: 26115.93 PHP."
+    },
+    {
+      "id": "ve-retired-solving-10904",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "ideal-gas",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A mass 17 kg of ideal air at 375 K occupies 2.5 m³. With R=287 J/(kg·K), find absolute pressure. (Choose the closest value.)",
+      "answer": "731.85 kPa",
+      "distractors": [
+        "731850 kPa",
+        "4574.063 kPa",
+        "43.05 kPa"
+      ],
+      "solution": "Ideal gas law P = mRT/V = 17 × 287 × 375/2.5 Pa; divide by 1000 to obtain kPa. Closest answer: 731.85 kPa."
+    },
+    {
+      "id": "ve-retired-solving-10905",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "carnot",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A reversible heat engine operates between 650 K and 295 K. Determine maximum thermal efficiency. (Choose the closest value.)",
+      "answer": "54.61538 %",
+      "distractors": [
+        "120.339 %",
+        "45.38462 %",
+        "220.339 %"
+      ],
+      "solution": "Carnot efficiency = 100(1 − Tc/Th) = 100(1 − 295/650) percent; both temperatures are absolute. Closest answer: 54.61538 %."
+    },
+    {
+      "id": "ve-retired-solving-10906",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "first-law",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A closed system receives 125 kJ heat and does 25 kJ work. Neglect kinetic/potential changes. Find internal energy increase. (Choose the closest value.)",
+      "answer": "100 kJ",
+      "distractors": [
+        "125 kJ",
+        "150 kJ",
+        "-100 kJ"
+      ],
+      "solution": "First law for the closed system: ΔU = Q − W = 125 − 25 kJ (work done by the system is positive). Closest answer: 100 kJ."
+    },
+    {
+      "id": "ve-retired-solving-10907",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "flow",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Water flows through a circular pipe of diameter 0.25 m at mean speed 3.5 m/s. Find volumetric flow rate. (Choose the closest value.)",
+      "answer": "0.1718058 m³/s",
+      "distractors": [
+        "0.6872234 m³/s",
+        "0.01402497 m³/s",
+        "0.2010128 m³/s"
+      ],
+      "solution": "Q = Av = πD²v/4 = π × 0.25² × 3.5/4 m³/s. Closest answer: 0.1718058 m³/s."
+    },
+    {
+      "id": "ve-retired-solving-10908",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "fall-speed",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An object of mass 20 kg falls from rest through 6 m without air resistance. With g=9.81 m/s² find speed. (Choose the closest value.)",
+      "answer": "10.84988 m/s",
+      "distractors": [
+        "7.672027 m/s",
+        "117.72 m/s",
+        "2.426108 m/s"
+      ],
+      "solution": "Starting from rest with no air resistance, v² = 2gh; v = √(2 × 9.81 × 6) m/s. Mass cancels. Closest answer: 10.84988 m/s."
+    },
+    {
+      "id": "ve-retired-solving-10909",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 17500 N acts on cross-sectional area 350 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "50000 MPa",
+        "0.05 MPa",
+        "0.02 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 17500/350 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10910",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "medium",
+      "methodFamily": "axial-elongation",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A steel bar length 1300 mm, area 350 mm², E=200,000 MPa carries axial tension 17500 N. Find elastic elongation. (Choose the closest value.)",
+      "answer": "0.325 mm",
+      "distractors": [
+        "3.25 mm",
+        "0.00025 mm",
+        "65000 mm"
+      ],
+      "solution": "Elastic elongation δ = FL/(AE) = 17500 × 1300/(350 × 200000) mm, using E in N/mm². Closest answer: 0.325 mm."
+    },
+    {
+      "id": "ve-retired-solving-10911",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "kinetic-energy",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 25 kg cart moves at 6 m/s. Find kinetic energy. (Choose the closest value.)",
+      "answer": "450 J",
+      "distractors": [
+        "900 J",
+        "150 J",
+        "75 J"
+      ],
+      "solution": "Kinetic energy KE = mv²/2 = 25 × 6²/2 J. Closest answer: 450 J."
+    },
+    {
+      "id": "ve-retired-solving-10912",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "difficulty": "easy",
+      "methodFamily": "molarity",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A solution contains 3.5 mol solute in final volume 1.25 L. Find molarity. (Choose the closest value.)",
+      "answer": "2.8 mol/L",
+      "distractors": [
+        "4.375 mol/L",
+        "0.3571429 mol/L",
+        "0.0028 mol/L"
+      ],
+      "solution": "Molarity = solute moles/final solution volume = 3.5/1.25 mol/L. Closest answer: 2.8 mol/L."
+    },
+    {
+      "id": "ve-retired-solving-10913",
+      "subject": "ESAS",
+      "topic": "Electronics",
+      "difficulty": "easy",
+      "methodFamily": "op-amp",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A noninverting ideal op amp uses Rg=2 kΩ and Rf=20 kΩ. Input 3.5 V; assume sufficient supply rails. Find output voltage. (Choose the closest value.)",
+      "answer": "38.5 V",
+      "distractors": [
+        "-35 V",
+        "35 V",
+        "3.85 V"
+      ],
+      "solution": "Noninverting voltage gain = 1 + Rf/Rg. Vo = 3.5(1 + 20/2) V, assuming linear operation. Closest answer: 38.5 V."
+    },
+    {
+      "id": "ve-retired-solving-10914",
+      "subject": "ESAS",
+      "topic": "Electronics",
+      "difficulty": "medium",
+      "methodFamily": "shannon",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A channel has bandwidth 2500 Hz and linear SNR 20. Find Shannon capacity. (Choose the closest value.)",
+      "answer": "10980.79 bit/s",
+      "distractors": [
+        "50000 bit/s",
+        "10804.82 bit/s",
+        "7611.306 bit/s"
+      ],
+      "solution": "Shannon capacity C = B log₂(1+SNR) = 2500 log₂(1 + 20) bit/s; SNR is linear. Closest answer: 10980.79 bit/s."
+    },
+    {
+      "id": "ve-retired-solving-10915",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "energy",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 250 W appliance operates continuously for 11 hours. Find electrical energy consumed. (Choose the closest value.)",
+      "answer": "2.75 kWh",
+      "distractors": [
+        "2750 kWh",
+        "0.02272727 kWh",
+        "0.7638889 kWh"
+      ],
+      "solution": "E = P × t = 250 × 11 Wh; divide by 1000 to obtain kWh. Closest answer: 2.75 kWh."
+    },
+    {
+      "id": "ve-retired-solving-10916",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "methodFamily": "compound-interest",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An investment of ₱26000 earns 8.2% effective annual interest for 7 years. Find future value. (Choose the closest value.)",
+      "answer": "45140.27 PHP",
+      "distractors": [
+        "40924 PHP",
+        "14975.54 PHP",
+        "41719.29 PHP"
+      ],
+      "solution": "F = P(1+i)ⁿ = 26000(1 + 8.2/100)^7 PHP. Closest answer: 45140.27 PHP."
+    },
+    {
+      "id": "ve-retired-solving-10917",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "methodFamily": "depreciation",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Equipment costs ₱130000, salvage ₱13000, life 5 years. Find annual straight-line depreciation. (Choose the closest value.)",
+      "answer": "23400 PHP/year",
+      "distractors": [
+        "28600 PHP/year",
+        "26000 PHP/year",
+        "29250 PHP/year"
+      ],
+      "solution": "Annual straight-line depreciation = (cost − salvage)/life = (130000 − 13000)/5 PHP/year. Closest answer: 23400 PHP/year."
+    },
+    {
+      "id": "ve-retired-solving-10918",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "medium",
+      "methodFamily": "annuity",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Deposit ₱2600 at each year-end for 9 years at 7.6% annual interest. Find future worth immediately after last deposit. (Choose the closest value.)",
+      "answer": "31930.39 PHP",
+      "distractors": [
+        "5026.71 PHP",
+        "23400 PHP",
+        "16515.58 PHP"
+      ],
+      "solution": "Ordinary annuity future value F = A[(1+i)ⁿ−1]/i, i = 7.6/100; F = 2600[(1+i)^9−1]/i PHP. Closest answer: 31930.39 PHP."
+    },
+    {
+      "id": "ve-retired-solving-10919",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "ideal-gas",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A mass 18 kg of ideal air at 380 K occupies 2.6 m³. With R=287 J/(kg·K), find absolute pressure. (Choose the closest value.)",
+      "answer": "755.0308 kPa",
+      "distractors": [
+        "755030.8 kPa",
+        "5104.008 kPa",
+        "41.94615 kPa"
+      ],
+      "solution": "Ideal gas law P = mRT/V = 18 × 287 × 380/2.6 Pa; divide by 1000 to obtain kPa. Closest answer: 755.0308 kPa."
+    },
+    {
+      "id": "ve-retired-solving-10920",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "carnot",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A reversible heat engine operates between 660 K and 296 K. Determine maximum thermal efficiency. (Choose the closest value.)",
+      "answer": "55.15152 %",
+      "distractors": [
+        "44.84848 %",
+        "122.973 %",
+        "222.973 %"
+      ],
+      "solution": "Carnot efficiency = 100(1 − Tc/Th) = 100(1 − 296/660) percent; both temperatures are absolute. Closest answer: 55.15152 %."
+    },
+    {
+      "id": "ve-retired-solving-10921",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "first-law",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A closed system receives 130 kJ heat and does 26 kJ work. Neglect kinetic/potential changes. Find internal energy increase. (Choose the closest value.)",
+      "answer": "104 kJ",
+      "distractors": [
+        "-104 kJ",
+        "156 kJ",
+        "130 kJ"
+      ],
+      "solution": "First law for the closed system: ΔU = Q − W = 130 − 26 kJ (work done by the system is positive). Closest answer: 104 kJ."
+    },
+    {
+      "id": "ve-retired-solving-10922",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "flow",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Water flows through a circular pipe of diameter 0.26 m at mean speed 3.6 m/s. Find volumetric flow rate. (Choose the closest value.)",
+      "answer": "0.1911345 m³/s",
+      "distractors": [
+        "0.01474803 m³/s",
+        "0.764538 m³/s",
+        "0.7351327 m³/s"
+      ],
+      "solution": "Q = Av = πD²v/4 = π × 0.26² × 3.6/4 m³/s. Closest answer: 0.1911345 m³/s."
+    },
+    {
+      "id": "ve-retired-solving-10923",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "fall-speed",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An object of mass 21 kg falls from rest through 6.2 m without air resistance. With g=9.81 m/s² find speed. (Choose the closest value.)",
+      "answer": "11.02923 m/s",
+      "distractors": [
+        "7.798846 m/s",
+        "121.644 m/s",
+        "2.406776 m/s"
+      ],
+      "solution": "Starting from rest with no air resistance, v² = 2gh; v = √(2 × 9.81 × 6.2) m/s. Mass cancels. Closest answer: 11.02923 m/s."
+    },
+    {
+      "id": "ve-retired-solving-10924",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 18000 N acts on cross-sectional area 360 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "0.05 MPa",
+        "50000 MPa",
+        "0.02 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 18000/360 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10925",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "medium",
+      "methodFamily": "axial-elongation",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A steel bar length 1320 mm, area 360 mm², E=200,000 MPa carries axial tension 18000 N. Find elastic elongation. (Choose the closest value.)",
+      "answer": "0.33 mm",
+      "distractors": [
+        "66000 mm",
+        "0.00025 mm",
+        "3.3 mm"
+      ],
+      "solution": "Elastic elongation δ = FL/(AE) = 18000 × 1320/(360 × 200000) mm, using E in N/mm². Closest answer: 0.33 mm."
+    },
+    {
+      "id": "ve-retired-solving-10926",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "kinetic-energy",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 26 kg cart moves at 6.2 m/s. Find kinetic energy. (Choose the closest value.)",
+      "answer": "499.72 J",
+      "distractors": [
+        "80.6 J",
+        "999.44 J",
+        "161.2 J"
+      ],
+      "solution": "Kinetic energy KE = mv²/2 = 26 × 6.2²/2 J. Closest answer: 499.72 J."
+    },
+    {
+      "id": "ve-retired-solving-10927",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "difficulty": "easy",
+      "methodFamily": "molarity",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A solution contains 3.6 mol solute in final volume 1.3 L. Find molarity. (Choose the closest value.)",
+      "answer": "2.769231 mol/L",
+      "distractors": [
+        "4.68 mol/L",
+        "0.3611111 mol/L",
+        "0.002769231 mol/L"
+      ],
+      "solution": "Molarity = solute moles/final solution volume = 3.6/1.3 mol/L. Closest answer: 2.769231 mol/L."
+    },
+    {
+      "id": "ve-retired-solving-10928",
+      "subject": "ESAS",
+      "topic": "Electronics",
+      "difficulty": "easy",
+      "methodFamily": "op-amp",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A noninverting ideal op amp uses Rg=2 kΩ and Rf=21 kΩ. Input 3.6 V; assume sufficient supply rails. Find output voltage. (Choose the closest value.)",
+      "answer": "41.4 V",
+      "distractors": [
+        "37.8 V",
+        "-37.8 V",
+        "3.942857 V"
+      ],
+      "solution": "Noninverting voltage gain = 1 + Rf/Rg. Vo = 3.6(1 + 21/2) V, assuming linear operation. Closest answer: 41.4 V."
+    },
+    {
+      "id": "ve-retired-solving-10929",
+      "subject": "ESAS",
+      "topic": "Electronics",
+      "difficulty": "medium",
+      "methodFamily": "shannon",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A channel has bandwidth 2600 Hz and linear SNR 21. Find Shannon capacity. (Choose the closest value.)",
+      "answer": "11594.52 bit/s",
+      "distractors": [
+        "8036.71 bit/s",
+        "11420.03 bit/s",
+        "54600 bit/s"
+      ],
+      "solution": "Shannon capacity C = B log₂(1+SNR) = 2600 log₂(1 + 21) bit/s; SNR is linear. Closest answer: 11594.52 bit/s."
+    },
+    {
+      "id": "ve-retired-solving-10930",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "energy",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 260 W appliance operates continuously for 4 hours. Find electrical energy consumed. (Choose the closest value.)",
+      "answer": "1.04 kWh",
+      "distractors": [
+        "0.2888889 kWh",
+        "1040 kWh",
+        "0.065 kWh"
+      ],
+      "solution": "E = P × t = 260 × 4 Wh; divide by 1000 to obtain kWh. Closest answer: 1.04 kWh."
+    },
+    {
+      "id": "ve-retired-solving-10931",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "methodFamily": "compound-interest",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An investment of ₱27000 earns 8.4% effective annual interest for 8 years. Find future value. (Choose the closest value.)",
+      "answer": "51475.2 PHP",
+      "distractors": [
+        "45144 PHP",
+        "14162.16 PHP",
+        "47486.34 PHP"
+      ],
+      "solution": "F = P(1+i)ⁿ = 27000(1 + 8.4/100)^8 PHP. Closest answer: 51475.2 PHP."
+    },
+    {
+      "id": "ve-retired-solving-10932",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "methodFamily": "depreciation",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Equipment costs ₱135000, salvage ₱13500, life 6 years. Find annual straight-line depreciation. (Choose the closest value.)",
+      "answer": "20250 PHP/year",
+      "distractors": [
+        "22500 PHP/year",
+        "24750 PHP/year",
+        "24300 PHP/year"
+      ],
+      "solution": "Annual straight-line depreciation = (cost − salvage)/life = (135000 − 13500)/6 PHP/year. Closest answer: 20250 PHP/year."
+    },
+    {
+      "id": "ve-retired-solving-10933",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "medium",
+      "methodFamily": "annuity",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Deposit ₱2700 at each year-end for 10 years at 7.7% annual interest. Find future worth immediately after last deposit. (Choose the closest value.)",
+      "answer": "38560.87 PHP",
+      "distractors": [
+        "18364.95 PHP",
+        "27000 PHP",
+        "5669.187 PHP"
+      ],
+      "solution": "Ordinary annuity future value F = A[(1+i)ⁿ−1]/i, i = 7.7/100; F = 2700[(1+i)^10−1]/i PHP. Closest answer: 38560.87 PHP."
+    },
+    {
+      "id": "ve-retired-solving-10934",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "ideal-gas",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A mass 19 kg of ideal air at 385 K occupies 2.7 m³. With R=287 J/(kg·K), find absolute pressure. (Choose the closest value.)",
+      "answer": "777.5574 kPa",
+      "distractors": [
+        "40.92407 kPa",
+        "777557.4 kPa",
+        "5668.394 kPa"
+      ],
+      "solution": "Ideal gas law P = mRT/V = 19 × 287 × 385/2.7 Pa; divide by 1000 to obtain kPa. Closest answer: 777.5574 kPa."
+    },
+    {
+      "id": "ve-retired-solving-10935",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "carnot",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A reversible heat engine operates between 670 K and 297 K. Determine maximum thermal efficiency. (Choose the closest value.)",
+      "answer": "55.67164 %",
+      "distractors": [
+        "44.32836 %",
+        "125.5892 %",
+        "225.5892 %"
+      ],
+      "solution": "Carnot efficiency = 100(1 − Tc/Th) = 100(1 − 297/670) percent; both temperatures are absolute. Closest answer: 55.67164 %."
+    },
+    {
+      "id": "ve-retired-solving-10936",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "first-law",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A closed system receives 135 kJ heat and does 27 kJ work. Neglect kinetic/potential changes. Find internal energy increase. (Choose the closest value.)",
+      "answer": "108 kJ",
+      "distractors": [
+        "162 kJ",
+        "-108 kJ",
+        "135 kJ"
+      ],
+      "solution": "First law for the closed system: ΔU = Q − W = 135 − 27 kJ (work done by the system is positive). Closest answer: 108 kJ."
+    },
+    {
+      "id": "ve-retired-solving-10937",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "flow",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Water flows through a circular pipe of diameter 0.27 m at mean speed 3.7 m/s. Find volumetric flow rate. (Choose the closest value.)",
+      "answer": "0.2118454 m³/s",
+      "distractors": [
+        "0.7846128 m³/s",
+        "0.8473818 m³/s",
+        "0.01547447 m³/s"
+      ],
+      "solution": "Q = Av = πD²v/4 = π × 0.27² × 3.7/4 m³/s. Closest answer: 0.2118454 m³/s."
+    },
+    {
+      "id": "ve-retired-solving-10938",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "fall-speed",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An object of mass 22 kg falls from rest through 6.4 m without air resistance. With g=9.81 m/s² find speed. (Choose the closest value.)",
+      "answer": "11.20571 m/s",
+      "distractors": [
+        "2.389066 m/s",
+        "7.923636 m/s",
+        "125.568 m/s"
+      ],
+      "solution": "Starting from rest with no air resistance, v² = 2gh; v = √(2 × 9.81 × 6.4) m/s. Mass cancels. Closest answer: 11.20571 m/s."
+    },
+    {
+      "id": "ve-retired-solving-10939",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 18500 N acts on cross-sectional area 370 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "0.05 MPa",
+        "50000 MPa",
+        "0.02 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 18500/370 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10940",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "medium",
+      "methodFamily": "axial-elongation",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A steel bar length 1340 mm, area 370 mm², E=200,000 MPa carries axial tension 18500 N. Find elastic elongation. (Choose the closest value.)",
+      "answer": "0.335 mm",
+      "distractors": [
+        "0.00025 mm",
+        "67000 mm",
+        "3.35 mm"
+      ],
+      "solution": "Elastic elongation δ = FL/(AE) = 18500 × 1340/(370 × 200000) mm, using E in N/mm². Closest answer: 0.335 mm."
+    },
+    {
+      "id": "ve-retired-solving-10941",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "kinetic-energy",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 27 kg cart moves at 6.4 m/s. Find kinetic energy. (Choose the closest value.)",
+      "answer": "552.96 J",
+      "distractors": [
+        "172.8 J",
+        "1105.92 J",
+        "86.4 J"
+      ],
+      "solution": "Kinetic energy KE = mv²/2 = 27 × 6.4²/2 J. Closest answer: 552.96 J."
+    },
+    {
+      "id": "ve-retired-solving-10942",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "difficulty": "easy",
+      "methodFamily": "molarity",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A solution contains 3.7 mol solute in final volume 1.35 L. Find molarity. (Choose the closest value.)",
+      "answer": "2.740741 mol/L",
+      "distractors": [
+        "0.002740741 mol/L",
+        "4.995 mol/L",
+        "0.3648649 mol/L"
+      ],
+      "solution": "Molarity = solute moles/final solution volume = 3.7/1.35 mol/L. Closest answer: 2.740741 mol/L."
+    },
+    {
+      "id": "ve-retired-solving-10943",
+      "subject": "ESAS",
+      "topic": "Electronics",
+      "difficulty": "easy",
+      "methodFamily": "op-amp",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A noninverting ideal op amp uses Rg=2 kΩ and Rf=22 kΩ. Input 3.7 V; assume sufficient supply rails. Find output voltage. (Choose the closest value.)",
+      "answer": "44.4 V",
+      "distractors": [
+        "40.7 V",
+        "-40.7 V",
+        "4.036364 V"
+      ],
+      "solution": "Noninverting voltage gain = 1 + Rf/Rg. Vo = 3.7(1 + 22/2) V, assuming linear operation. Closest answer: 44.4 V."
+    },
+    {
+      "id": "ve-retired-solving-10944",
+      "subject": "ESAS",
+      "topic": "Electronics",
+      "difficulty": "medium",
+      "methodFamily": "shannon",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A channel has bandwidth 2700 Hz and linear SNR 22. Find Shannon capacity. (Choose the closest value.)",
+      "answer": "12213.62 bit/s",
+      "distractors": [
+        "12040.47 bit/s",
+        "8465.834 bit/s",
+        "59400 bit/s"
+      ],
+      "solution": "Shannon capacity C = B log₂(1+SNR) = 2700 log₂(1 + 22) bit/s; SNR is linear. Closest answer: 12213.62 bit/s."
+    },
+    {
+      "id": "ve-retired-solving-10945",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "energy",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 270 W appliance operates continuously for 5 hours. Find electrical energy consumed. (Choose the closest value.)",
+      "answer": "1.35 kWh",
+      "distractors": [
+        "0.054 kWh",
+        "1350 kWh",
+        "0.375 kWh"
+      ],
+      "solution": "E = P × t = 270 × 5 Wh; divide by 1000 to obtain kWh. Closest answer: 1.35 kWh."
+    },
+    {
+      "id": "ve-retired-solving-10946",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "methodFamily": "compound-interest",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An investment of ₱28000 earns 8.6% effective annual interest for 3 years. Find future value. (Choose the closest value.)",
+      "answer": "35863.07 PHP",
+      "distractors": [
+        "33023.09 PHP",
+        "35224 PHP",
+        "21860.93 PHP"
+      ],
+      "solution": "F = P(1+i)ⁿ = 28000(1 + 8.6/100)^3 PHP. Closest answer: 35863.07 PHP."
+    },
+    {
+      "id": "ve-retired-solving-10947",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "methodFamily": "depreciation",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Equipment costs ₱140000, salvage ₱14000, life 7 years. Find annual straight-line depreciation. (Choose the closest value.)",
+      "answer": "18000 PHP/year",
+      "distractors": [
+        "20000 PHP/year",
+        "22000 PHP/year",
+        "21000 PHP/year"
+      ],
+      "solution": "Annual straight-line depreciation = (cost − salvage)/life = (140000 − 14000)/7 PHP/year. Closest answer: 18000 PHP/year."
+    },
+    {
+      "id": "ve-retired-solving-10948",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "medium",
+      "methodFamily": "annuity",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Deposit ₱2800 at each year-end for 5 years at 7.8% annual interest. Find future worth immediately after last deposit. (Choose the closest value.)",
+      "answer": "16361.1 PHP",
+      "distractors": [
+        "14000 PHP",
+        "11238.77 PHP",
+        "4076.166 PHP"
+      ],
+      "solution": "Ordinary annuity future value F = A[(1+i)ⁿ−1]/i, i = 7.8/100; F = 2800[(1+i)^5−1]/i PHP. Closest answer: 16361.1 PHP."
+    },
+    {
+      "id": "ve-retired-solving-10949",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "ideal-gas",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A mass 20 kg of ideal air at 390 K occupies 2.8 m³. With R=287 J/(kg·K), find absolute pressure. (Choose the closest value.)",
+      "answer": "799.5 kPa",
+      "distractors": [
+        "6268.08 kPa",
+        "799500 kPa",
+        "39.975 kPa"
+      ],
+      "solution": "Ideal gas law P = mRT/V = 20 × 287 × 390/2.8 Pa; divide by 1000 to obtain kPa. Closest answer: 799.5 kPa."
+    },
+    {
+      "id": "ve-retired-solving-10950",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "carnot",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A reversible heat engine operates between 680 K and 298 K. Determine maximum thermal efficiency. (Choose the closest value.)",
+      "answer": "56.17647 %",
+      "distractors": [
+        "228.1879 %",
+        "43.82353 %",
+        "128.1879 %"
+      ],
+      "solution": "Carnot efficiency = 100(1 − Tc/Th) = 100(1 − 298/680) percent; both temperatures are absolute. Closest answer: 56.17647 %."
+    },
+    {
+      "id": "ve-retired-solving-10951",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "first-law",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A closed system receives 140 kJ heat and does 28 kJ work. Neglect kinetic/potential changes. Find internal energy increase. (Choose the closest value.)",
+      "answer": "112 kJ",
+      "distractors": [
+        "168 kJ",
+        "-112 kJ",
+        "140 kJ"
+      ],
+      "solution": "First law for the closed system: ΔU = Q − W = 140 − 28 kJ (work done by the system is positive). Closest answer: 112 kJ."
+    },
+    {
+      "id": "ve-retired-solving-10952",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "flow",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Water flows through a circular pipe of diameter 0.28 m at mean speed 3.8 m/s. Find volumetric flow rate. (Choose the closest value.)",
+      "answer": "0.2339858 m³/s",
+      "distractors": [
+        "0.9359433 m³/s",
+        "0.8356636 m³/s",
+        "0.016204 m³/s"
+      ],
+      "solution": "Q = Av = πD²v/4 = π × 0.28² × 3.8/4 m³/s. Closest answer: 0.2339858 m³/s."
+    },
+    {
+      "id": "ve-retired-solving-10953",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "fall-speed",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An object of mass 23 kg falls from rest through 6.6 m without air resistance. With g=9.81 m/s² find speed. (Choose the closest value.)",
+      "answer": "11.37946 m/s",
+      "distractors": [
+        "129.492 m/s",
+        "8.04649 m/s",
+        "2.37278 m/s"
+      ],
+      "solution": "Starting from rest with no air resistance, v² = 2gh; v = √(2 × 9.81 × 6.6) m/s. Mass cancels. Closest answer: 11.37946 m/s."
+    },
+    {
+      "id": "ve-retired-solving-10954",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 19000 N acts on cross-sectional area 380 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "0.02 MPa",
+        "0.05 MPa",
+        "50000 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 19000/380 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10955",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "medium",
+      "methodFamily": "axial-elongation",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A steel bar length 1360 mm, area 380 mm², E=200,000 MPa carries axial tension 19000 N. Find elastic elongation. (Choose the closest value.)",
+      "answer": "0.34 mm",
+      "distractors": [
+        "0.00025 mm",
+        "68000 mm",
+        "3.4 mm"
+      ],
+      "solution": "Elastic elongation δ = FL/(AE) = 19000 × 1360/(380 × 200000) mm, using E in N/mm². Closest answer: 0.34 mm."
+    },
+    {
+      "id": "ve-retired-solving-10956",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "kinetic-energy",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 28 kg cart moves at 6.6 m/s. Find kinetic energy. (Choose the closest value.)",
+      "answer": "609.84 J",
+      "distractors": [
+        "1219.68 J",
+        "184.8 J",
+        "92.4 J"
+      ],
+      "solution": "Kinetic energy KE = mv²/2 = 28 × 6.6²/2 J. Closest answer: 609.84 J."
+    },
+    {
+      "id": "ve-retired-solving-10957",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "difficulty": "easy",
+      "methodFamily": "molarity",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A solution contains 3.8 mol solute in final volume 1.4 L. Find molarity. (Choose the closest value.)",
+      "answer": "2.714286 mol/L",
+      "distractors": [
+        "0.3684211 mol/L",
+        "5.32 mol/L",
+        "0.002714286 mol/L"
+      ],
+      "solution": "Molarity = solute moles/final solution volume = 3.8/1.4 mol/L. Closest answer: 2.714286 mol/L."
+    },
+    {
+      "id": "ve-retired-solving-10958",
+      "subject": "ESAS",
+      "topic": "Electronics",
+      "difficulty": "easy",
+      "methodFamily": "op-amp",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A noninverting ideal op amp uses Rg=2 kΩ and Rf=23 kΩ. Input 3.8 V; assume sufficient supply rails. Find output voltage. (Choose the closest value.)",
+      "answer": "47.5 V",
+      "distractors": [
+        "4.130435 V",
+        "43.7 V",
+        "-43.7 V"
+      ],
+      "solution": "Noninverting voltage gain = 1 + Rf/Rg. Vo = 3.8(1 + 23/2) V, assuming linear operation. Closest answer: 47.5 V."
+    },
+    {
+      "id": "ve-retired-solving-10959",
+      "subject": "ESAS",
+      "topic": "Electronics",
+      "difficulty": "medium",
+      "methodFamily": "shannon",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A channel has bandwidth 2800 Hz and linear SNR 23. Find Shannon capacity. (Choose the closest value.)",
+      "answer": "12837.9 bit/s",
+      "distractors": [
+        "12665.97 bit/s",
+        "8898.551 bit/s",
+        "64400 bit/s"
+      ],
+      "solution": "Shannon capacity C = B log₂(1+SNR) = 2800 log₂(1 + 23) bit/s; SNR is linear. Closest answer: 12837.9 bit/s."
+    },
+    {
+      "id": "ve-retired-solving-10960",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "energy",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 280 W appliance operates continuously for 6 hours. Find electrical energy consumed. (Choose the closest value.)",
+      "answer": "1.68 kWh",
+      "distractors": [
+        "1680 kWh",
+        "0.04666667 kWh",
+        "0.4666667 kWh"
+      ],
+      "solution": "E = P × t = 280 × 6 Wh; divide by 1000 to obtain kWh. Closest answer: 1.68 kWh."
+    },
+    {
+      "id": "ve-retired-solving-10961",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "methodFamily": "compound-interest",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An investment of ₱29000 earns 8.8% effective annual interest for 4 years. Find future value. (Choose the closest value.)",
+      "answer": "40636.25 PHP",
+      "distractors": [
+        "20695.81 PHP",
+        "39208 PHP",
+        "37349.49 PHP"
+      ],
+      "solution": "F = P(1+i)ⁿ = 29000(1 + 8.8/100)^4 PHP. Closest answer: 40636.25 PHP."
+    },
+    {
+      "id": "ve-retired-solving-10962",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "methodFamily": "depreciation",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Equipment costs ₱145000, salvage ₱14500, life 8 years. Find annual straight-line depreciation. (Choose the closest value.)",
+      "answer": "16312.5 PHP/year",
+      "distractors": [
+        "18642.86 PHP/year",
+        "18125 PHP/year",
+        "19937.5 PHP/year"
+      ],
+      "solution": "Annual straight-line depreciation = (cost − salvage)/life = (145000 − 14500)/8 PHP/year. Closest answer: 16312.5 PHP/year."
+    },
+    {
+      "id": "ve-retired-solving-10963",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "medium",
+      "methodFamily": "annuity",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Deposit ₱2900 at each year-end for 6 years at 7.9% annual interest. Find future worth immediately after last deposit. (Choose the closest value.)",
+      "answer": "21220.61 PHP",
+      "distractors": [
+        "17400 PHP",
+        "13447.12 PHP",
+        "4576.428 PHP"
+      ],
+      "solution": "Ordinary annuity future value F = A[(1+i)ⁿ−1]/i, i = 7.9/100; F = 2900[(1+i)^6−1]/i PHP. Closest answer: 21220.61 PHP."
+    },
+    {
+      "id": "ve-retired-solving-10964",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "ideal-gas",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A mass 21 kg of ideal air at 395 K occupies 2.9 m³. With R=287 J/(kg·K), find absolute pressure. (Choose the closest value.)",
+      "answer": "820.919 kPa",
+      "distractors": [
+        "820919 kPa",
+        "6903.929 kPa",
+        "39.09138 kPa"
+      ],
+      "solution": "Ideal gas law P = mRT/V = 21 × 287 × 395/2.9 Pa; divide by 1000 to obtain kPa. Closest answer: 820.919 kPa."
+    },
+    {
+      "id": "ve-retired-solving-10965",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "carnot",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A reversible heat engine operates between 690 K and 299 K. Determine maximum thermal efficiency. (Choose the closest value.)",
+      "answer": "56.66667 %",
+      "distractors": [
+        "130.7692 %",
+        "43.33333 %",
+        "230.7692 %"
+      ],
+      "solution": "Carnot efficiency = 100(1 − Tc/Th) = 100(1 − 299/690) percent; both temperatures are absolute. Closest answer: 56.66667 %."
+    },
+    {
+      "id": "ve-retired-solving-10966",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "first-law",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A closed system receives 145 kJ heat and does 29 kJ work. Neglect kinetic/potential changes. Find internal energy increase. (Choose the closest value.)",
+      "answer": "116 kJ",
+      "distractors": [
+        "145 kJ",
+        "174 kJ",
+        "-116 kJ"
+      ],
+      "solution": "First law for the closed system: ΔU = Q − W = 145 − 29 kJ (work done by the system is positive). Closest answer: 116 kJ."
+    },
+    {
+      "id": "ve-retired-solving-10967",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "flow",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Water flows through a circular pipe of diameter 0.29 m at mean speed 3.9 m/s. Find volumetric flow rate. (Choose the closest value.)",
+      "answer": "0.2576027 m³/s",
+      "distractors": [
+        "1.030411 m³/s",
+        "0.8882853 m³/s",
+        "0.01693641 m³/s"
+      ],
+      "solution": "Q = Av = πD²v/4 = π × 0.29² × 3.9/4 m³/s. Closest answer: 0.2576027 m³/s."
+    },
+    {
+      "id": "ve-retired-solving-10968",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "fall-speed",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An object of mass 24 kg falls from rest through 6.8 m without air resistance. With g=9.81 m/s² find speed. (Choose the closest value.)",
+      "answer": "11.55058 m/s",
+      "distractors": [
+        "8.167497 m/s",
+        "133.416 m/s",
+        "2.357753 m/s"
+      ],
+      "solution": "Starting from rest with no air resistance, v² = 2gh; v = √(2 × 9.81 × 6.8) m/s. Mass cancels. Closest answer: 11.55058 m/s."
+    },
+    {
+      "id": "ve-retired-solving-10969",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 19500 N acts on cross-sectional area 390 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "50000 MPa",
+        "0.05 MPa",
+        "0.02 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 19500/390 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10970",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "medium",
+      "methodFamily": "axial-elongation",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A steel bar length 1380 mm, area 390 mm², E=200,000 MPa carries axial tension 19500 N. Find elastic elongation. (Choose the closest value.)",
+      "answer": "0.345 mm",
+      "distractors": [
+        "3.45 mm",
+        "0.00025 mm",
+        "69000 mm"
+      ],
+      "solution": "Elastic elongation δ = FL/(AE) = 19500 × 1380/(390 × 200000) mm, using E in N/mm². Closest answer: 0.345 mm."
+    },
+    {
+      "id": "ve-retired-solving-10971",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "kinetic-energy",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 29 kg cart moves at 6.8 m/s. Find kinetic energy. (Choose the closest value.)",
+      "answer": "670.48 J",
+      "distractors": [
+        "1340.96 J",
+        "197.2 J",
+        "98.6 J"
+      ],
+      "solution": "Kinetic energy KE = mv²/2 = 29 × 6.8²/2 J. Closest answer: 670.48 J."
+    },
+    {
+      "id": "ve-retired-solving-10972",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "difficulty": "easy",
+      "methodFamily": "molarity",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A solution contains 3.9 mol solute in final volume 1.45 L. Find molarity. (Choose the closest value.)",
+      "answer": "2.689655 mol/L",
+      "distractors": [
+        "5.655 mol/L",
+        "0.3717949 mol/L",
+        "0.002689655 mol/L"
+      ],
+      "solution": "Molarity = solute moles/final solution volume = 3.9/1.45 mol/L. Closest answer: 2.689655 mol/L."
+    },
+    {
+      "id": "ve-retired-solving-10973",
+      "subject": "ESAS",
+      "topic": "Electronics",
+      "difficulty": "easy",
+      "methodFamily": "op-amp",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A noninverting ideal op amp uses Rg=2 kΩ and Rf=24 kΩ. Input 3.9 V; assume sufficient supply rails. Find output voltage. (Choose the closest value.)",
+      "answer": "50.7 V",
+      "distractors": [
+        "-46.8 V",
+        "46.8 V",
+        "4.225 V"
+      ],
+      "solution": "Noninverting voltage gain = 1 + Rf/Rg. Vo = 3.9(1 + 24/2) V, assuming linear operation. Closest answer: 50.7 V."
+    },
+    {
+      "id": "ve-retired-solving-10974",
+      "subject": "ESAS",
+      "topic": "Electronics",
+      "difficulty": "medium",
+      "methodFamily": "shannon",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A channel has bandwidth 2900 Hz and linear SNR 24. Find Shannon capacity. (Choose the closest value.)",
+      "answer": "13467.18 bit/s",
+      "distractors": [
+        "69600 bit/s",
+        "13296.39 bit/s",
+        "9334.74 bit/s"
+      ],
+      "solution": "Shannon capacity C = B log₂(1+SNR) = 2900 log₂(1 + 24) bit/s; SNR is linear. Closest answer: 13467.18 bit/s."
+    },
+    {
+      "id": "ve-retired-solving-10975",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "energy",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 290 W appliance operates continuously for 7 hours. Find electrical energy consumed. (Choose the closest value.)",
+      "answer": "2.03 kWh",
+      "distractors": [
+        "2030 kWh",
+        "0.04142857 kWh",
+        "0.5638889 kWh"
+      ],
+      "solution": "E = P × t = 290 × 7 Wh; divide by 1000 to obtain kWh. Closest answer: 2.03 kWh."
+    },
+    {
+      "id": "ve-retired-solving-10976",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "methodFamily": "compound-interest",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An investment of ₱30000 earns 9% effective annual interest for 5 years. Find future value. (Choose the closest value.)",
+      "answer": "46158.72 PHP",
+      "distractors": [
+        "43500 PHP",
+        "19497.94 PHP",
+        "42347.45 PHP"
+      ],
+      "solution": "F = P(1+i)ⁿ = 30000(1 + 9/100)^5 PHP. Closest answer: 46158.72 PHP."
+    },
+    {
+      "id": "ve-retired-solving-10977",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "methodFamily": "depreciation",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Equipment costs ₱150000, salvage ₱15000, life 9 years. Find annual straight-line depreciation. (Choose the closest value.)",
+      "answer": "15000 PHP/year",
+      "distractors": [
+        "18333.33 PHP/year",
+        "16666.67 PHP/year",
+        "16875 PHP/year"
+      ],
+      "solution": "Annual straight-line depreciation = (cost − salvage)/life = (150000 − 15000)/9 PHP/year. Closest answer: 15000 PHP/year."
+    },
+    {
+      "id": "ve-retired-solving-10978",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "medium",
+      "methodFamily": "annuity",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Deposit ₱3000 at each year-end for 7 years at 8% annual interest. Find future worth immediately after last deposit. (Choose the closest value.)",
+      "answer": "26768.41 PHP",
+      "distractors": [
+        "5141.473 PHP",
+        "21000 PHP",
+        "15619.11 PHP"
+      ],
+      "solution": "Ordinary annuity future value F = A[(1+i)ⁿ−1]/i, i = 8/100; F = 3000[(1+i)^7−1]/i PHP. Closest answer: 26768.41 PHP."
+    },
+    {
+      "id": "ve-retired-solving-10979",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "ideal-gas",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A mass 22 kg of ideal air at 400 K occupies 3 m³. With R=287 J/(kg·K), find absolute pressure. (Choose the closest value.)",
+      "answer": "841.8667 kPa",
+      "distractors": [
+        "841866.7 kPa",
+        "7576.8 kPa",
+        "38.26667 kPa"
+      ],
+      "solution": "Ideal gas law P = mRT/V = 22 × 287 × 400/3 Pa; divide by 1000 to obtain kPa. Closest answer: 841.8667 kPa."
+    },
+    {
+      "id": "ve-retired-solving-10980",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "carnot",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A reversible heat engine operates between 700 K and 300 K. Determine maximum thermal efficiency. (Choose the closest value.)",
+      "answer": "57.14286 %",
+      "distractors": [
+        "42.85714 %",
+        "133.3333 %",
+        "233.3333 %"
+      ],
+      "solution": "Carnot efficiency = 100(1 − Tc/Th) = 100(1 − 300/700) percent; both temperatures are absolute. Closest answer: 57.14286 %."
+    },
+    {
+      "id": "ve-retired-solving-10981",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "methodFamily": "first-law",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A closed system receives 150 kJ heat and does 30 kJ work. Neglect kinetic/potential changes. Find internal energy increase. (Choose the closest value.)",
+      "answer": "120 kJ",
+      "distractors": [
+        "-120 kJ",
+        "180 kJ",
+        "150 kJ"
+      ],
+      "solution": "First law for the closed system: ΔU = Q − W = 150 − 30 kJ (work done by the system is positive). Closest answer: 120 kJ."
+    },
+    {
+      "id": "ve-retired-solving-10982",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "flow",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Water flows through a circular pipe of diameter 0.3 m at mean speed 4 m/s. Find volumetric flow rate. (Choose the closest value.)",
+      "answer": "0.2827433 m³/s",
+      "distractors": [
+        "0.01767146 m³/s",
+        "1.130973 m³/s",
+        "0.9424778 m³/s"
+      ],
+      "solution": "Q = Av = πD²v/4 = π × 0.3² × 4/4 m³/s. Closest answer: 0.2827433 m³/s."
+    },
+    {
+      "id": "ve-retired-solving-10983",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "methodFamily": "fall-speed",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An object of mass 25 kg falls from rest through 7 m without air resistance. With g=9.81 m/s² find speed. (Choose the closest value.)",
+      "answer": "11.71921 m/s",
+      "distractors": [
+        "8.286736 m/s",
+        "137.34 m/s",
+        "2.343843 m/s"
+      ],
+      "solution": "Starting from rest with no air resistance, v² = 2gh; v = √(2 × 9.81 × 7) m/s. Mass cancels. Closest answer: 11.71921 m/s."
+    },
+    {
+      "id": "ve-retired-solving-10984",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "methodFamily": "stress",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An axial tensile force 20000 N acts on cross-sectional area 400 mm². Find normal stress. (Choose the closest value.)",
+      "answer": "50 MPa",
+      "distractors": [
+        "0.05 MPa",
+        "50000 MPa",
+        "0.02 MPa"
+      ],
+      "solution": "Average normal stress σ = F/A = 20000/400 N/mm²; 1 N/mm² = 1 MPa. Closest answer: 50 MPa."
+    },
+    {
+      "id": "ve-retired-solving-10985",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "medium",
+      "methodFamily": "axial-elongation",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A steel bar length 1400 mm, area 400 mm², E=200,000 MPa carries axial tension 20000 N. Find elastic elongation. (Choose the closest value.)",
+      "answer": "0.35 mm",
+      "distractors": [
+        "70000 mm",
+        "0.00025 mm",
+        "3.5 mm"
+      ],
+      "solution": "Elastic elongation δ = FL/(AE) = 20000 × 1400/(400 × 200000) mm, using E in N/mm². Closest answer: 0.35 mm."
     }
   ],
   "MATH": [
@@ -484,7 +2184,7 @@
       "id": "ve-study-math-0002",
       "subject": "MATH",
       "topic": "Algebra and Complex Numbers",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "A vehicle travels 60 km at 40 km/h and another 60 km at 60 km/h. Find the average speed.",
@@ -500,7 +2200,7 @@
       "id": "ve-study-math-0003",
       "subject": "MATH",
       "topic": "Trigonometry",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "Two sides of a triangle measure 5 and 8 units, with an included angle of 60°. Find the third side.",
@@ -516,7 +2216,7 @@
       "id": "ve-study-math-0004",
       "subject": "MATH",
       "topic": "Calculus 1 — Differential",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "Find the derivative of f(x)=x²eˣ at x=1.",
@@ -532,7 +2232,7 @@
       "id": "ve-study-math-0005",
       "subject": "MATH",
       "topic": "Calculus 2 — Integral",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "Evaluate the definite integral of f(x)=x over the interval −2 to 2.",
@@ -564,7 +2264,7 @@
       "id": "ve-study-math-0007",
       "subject": "MATH",
       "topic": "Probability, Statistics and Data Analysis",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "Three independent devices each have probability 0.1 of failure during a test. Find the probability exactly one fails.",
@@ -644,7 +2344,7 @@
       "id": "ve-retired-quiz-10628",
       "subject": "MATH",
       "topic": "Algebra and Complex Numbers",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "Find the real part of (18+j19)/(2+j3). (Choose the closest value.)",
@@ -660,7 +2360,7 @@
       "id": "ve-retired-quiz-10629",
       "subject": "MATH",
       "topic": "Trigonometry",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "Find the magnitude of the cross product of (18, 19, 0) and (0, 1, 2). (Choose the closest value.)",
@@ -676,7 +2376,7 @@
       "id": "ve-retired-quiz-10630",
       "subject": "MATH",
       "topic": "Trigonometry",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "Two triangle sides are 31 and 36; included angle 51°. Find opposite side. (Choose the closest value.)",
@@ -692,7 +2392,7 @@
       "id": "ve-retired-quiz-10633",
       "subject": "MATH",
       "topic": "Algebra and Complex Numbers",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "A geometric progression begins at 19, ratio 1.42, 5 terms. Find sum. (Choose the closest value.)",
@@ -724,7 +2424,7 @@
       "id": "ve-retired-quiz-10643",
       "subject": "MATH",
       "topic": "Algebra and Complex Numbers",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "Find the real part of (19+j20)/(3+j4). (Choose the closest value.)",
@@ -740,7 +2440,7 @@
       "id": "ve-retired-quiz-10644",
       "subject": "MATH",
       "topic": "Trigonometry",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "Find the magnitude of the cross product of (19, 20, 0) and (0, 2, 3). (Choose the closest value.)",
@@ -756,7 +2456,7 @@
       "id": "ve-retired-quiz-10645",
       "subject": "MATH",
       "topic": "Trigonometry",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "Two triangle sides are 32 and 37; included angle 52°. Find opposite side. (Choose the closest value.)",
@@ -804,7 +2504,7 @@
       "id": "ve-retired-quiz-20150",
       "subject": "MATH",
       "topic": "Probability, Statistics and Data Analysis",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "THEORY",
       "quizType": "THEORY",
       "question": "What does a correlation coefficient of zero imply in general?",
@@ -815,6 +2515,856 @@
         "The variables are perfectly negatively correlated"
       ],
       "solution": "Zero covariance does not rule out nonlinear dependence."
+    },
+    {
+      "id": "ve-retired-solving-10636",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "medium",
+      "methodFamily": "linear-system",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Solve 3x+2y=101 and x−y=-3. Find x. (Choose the closest value.)",
+      "answer": "19",
+      "distractors": [
+        "22",
+        "33.66667",
+        "41"
+      ],
+      "solution": "Let c be the signed right side of x − y = c. Then y = x − c; 3x + 2(x − c) = 101. Therefore x = (101 + 2 × c)/(3 + 2), with c = -3. Closest answer: 19."
+    },
+    {
+      "id": "ve-retired-solving-10637",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "difficulty": "easy",
+      "methodFamily": "determinant",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Calculate the determinant of matrix [20, 19; 3, 21]. (Choose the closest value.)",
+      "answer": "363",
+      "distractors": [
+        "477",
+        "-363",
+        "420"
+      ],
+      "solution": "det = ad − bc = 20 × 21 − 19 × 3. Closest answer: 363."
+    },
+    {
+      "id": "ve-retired-solving-10638",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "difficulty": "medium",
+      "methodFamily": "eigenvalue",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find the larger eigenvalue of the symmetric matrix [21, 2; 2, 25]. (Choose the closest value.)",
+      "answer": "25.82843",
+      "distractors": [
+        "46",
+        "20.17157",
+        "25"
+      ],
+      "solution": "For a symmetric matrix [a,b;b,d], λmax = (a+d)/2 + √(((a−d)/2)²+b²) = (21 + 25)/2 + √(((21 − 25)/2)² + 2²). Closest answer: 25.82843."
+    },
+    {
+      "id": "ve-retired-solving-10639",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "difficulty": "medium",
+      "methodFamily": "derivative",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "For f(x)=19x³−20x²+5x evaluate f′(3). (Choose the closest value.)",
+      "answer": "398",
+      "distractors": [
+        "302",
+        "116",
+        "638"
+      ],
+      "solution": "Differentiate: f′(x) = 3 × 19 × x² − 2 × 20 × x + 5. At x = 3, f′ = 3 × 19 × 3² − 2 × 20 × 3 + 5. Closest answer: 398."
+    },
+    {
+      "id": "ve-retired-solving-10640",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "difficulty": "medium",
+      "methodFamily": "definite-integral",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Evaluate the integral of 19x²+20x from x=0 to x=4. (Choose the closest value.)",
+      "answer": "565.3333",
+      "distractors": [
+        "232",
+        "1536",
+        "245.3333"
+      ],
+      "solution": "Antiderivative = 19 x³/3 + 20 x²/2; evaluate from 0 to 4: 19(4³ − 0³)/3 + 20(4² − 0²)/2. Closest answer: 565.3333."
+    },
+    {
+      "id": "ve-retired-solving-10646",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "difficulty": "medium",
+      "methodFamily": "binomial",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Each of 5 independent components fails with probability 0.27. Find probability exactly two fail. (Choose the closest value.)",
+      "answer": "0.2835934",
+      "distractors": [
+        "0.2073072",
+        "0.0729",
+        "0.3833763"
+      ],
+      "solution": "Binomial probability: P(X=2) = n(n−1)p²(1−p)^(n−2)/2 = 5(5−1) × 0.27² × (1−0.27)^(5−2)/2. Closest answer: 0.2835934."
+    },
+    {
+      "id": "ve-retired-solving-10647",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "difficulty": "medium",
+      "methodFamily": "sample-variance",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Sample observations are 22, 27, 32, 37. Find sample variance. (Choose the closest value.)",
+      "answer": "41.66667",
+      "distractors": [
+        "6.454972",
+        "31.25",
+        "25"
+      ],
+      "solution": "Sample mean m = (22 + 27 + 32 + 37)/4. Sample variance s² = [(22−m)² + (27−m)² + (32−m)² + (37−m)²]/(4−1). Use n−1, not n. Closest answer: 41.66667."
+    },
+    {
+      "id": "ve-retired-solving-10648",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "easy",
+      "methodFamily": "geometric-sum",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A geometric progression begins at 20, ratio 1.44, 6 terms. Find sum. (Choose the closest value.)",
+      "answer": "359.8227",
+      "distractors": [
+        "123.8347",
+        "120",
+        "158.322"
+      ],
+      "solution": "Geometric sum Sn = a(rⁿ−1)/(r−1) = 20(1.44^6−1)/(1.44−1). Closest answer: 359.8227."
+    },
+    {
+      "id": "ve-retired-solving-10649",
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "difficulty": "easy",
+      "methodFamily": "point-line-distance",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find perpendicular distance from (19, 20) to line 3x+4y−21=0. (Choose the closest value.)",
+      "answer": "23.2",
+      "distractors": [
+        "31.6",
+        "16.57143",
+        "3.6"
+      ],
+      "solution": "For Ax+By+C=0, d = |Ax₀+By₀+C|/√(A²+B²) = |3 × 19 + 4 × 20 − 21|/√(3² + 4²). Closest answer: 23.2."
+    },
+    {
+      "id": "ve-retired-solving-10650",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "easy",
+      "methodFamily": "cone-volume",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find volume of a right circular cone with radius 19 and height 22. (Choose the closest value.)",
+      "answer": "8316.843 cubic units",
+      "distractors": [
+        "437.7286 cubic units",
+        "24950.53 cubic units",
+        "12475.26 cubic units"
+      ],
+      "solution": "Cone volume = πr²h/3 = π × 19² × 22/3 cubic units. Closest answer: 8316.843 cubic units."
+    },
+    {
+      "id": "ve-retired-solving-10651",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "medium",
+      "methodFamily": "linear-system",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Solve 3x+2y=106 and x−y=-3. Find x. (Choose the closest value.)",
+      "answer": "20",
+      "distractors": [
+        "43",
+        "23",
+        "35.33333"
+      ],
+      "solution": "Let c be the signed right side of x − y = c. Then y = x − c; 3x + 2(x − c) = 106. Therefore x = (106 + 2 × c)/(3 + 2), with c = -3. Closest answer: 20."
+    },
+    {
+      "id": "ve-retired-solving-10652",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "difficulty": "easy",
+      "methodFamily": "determinant",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Calculate the determinant of matrix [21, 20; 4, 22]. (Choose the closest value.)",
+      "answer": "382",
+      "distractors": [
+        "542",
+        "-382",
+        "462"
+      ],
+      "solution": "det = ad − bc = 21 × 22 − 20 × 4. Closest answer: 382."
+    },
+    {
+      "id": "ve-retired-solving-10653",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "difficulty": "medium",
+      "methodFamily": "eigenvalue",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find the larger eigenvalue of the symmetric matrix [22, 3; 3, 28]. (Choose the closest value.)",
+      "answer": "29.24264",
+      "distractors": [
+        "20.75736",
+        "50",
+        "28"
+      ],
+      "solution": "For a symmetric matrix [a,b;b,d], λmax = (a+d)/2 + √(((a−d)/2)²+b²) = (22 + 28)/2 + √(((22 − 28)/2)² + 3²). Closest answer: 29.24264."
+    },
+    {
+      "id": "ve-retired-solving-10654",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "difficulty": "medium",
+      "methodFamily": "derivative",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "For f(x)=20x³−21x²+5x evaluate f′(4). (Choose the closest value.)",
+      "answer": "797",
+      "distractors": [
+        "1133",
+        "241",
+        "438"
+      ],
+      "solution": "Differentiate: f′(x) = 3 × 20 × x² − 2 × 21 × x + 5. At x = 4, f′ = 3 × 20 × 4² − 2 × 21 × 4 + 5. Closest answer: 797."
+    },
+    {
+      "id": "ve-retired-solving-10655",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "difficulty": "medium",
+      "methodFamily": "definite-integral",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Evaluate the integral of 20x²+21x from x=0 to x=2. (Choose the closest value.)",
+      "answer": "95.33333",
+      "distractors": [
+        "11.33333",
+        "82",
+        "244"
+      ],
+      "solution": "Antiderivative = 20 x³/3 + 21 x²/2; evaluate from 0 to 2: 20(2³ − 0³)/3 + 21(2² − 0²)/2. Closest answer: 95.33333."
+    },
+    {
+      "id": "ve-retired-solving-10656",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "difficulty": "medium",
+      "methodFamily": "ode-exponential",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Given dy/dt=−0.46y and y(0)=38, find y(2). (Choose the closest value.)",
+      "answer": "15.14372",
+      "distractors": [
+        "95.35303",
+        "19.79167",
+        "23.98878"
+      ],
+      "solution": "Separate variables: y(t) = y(0) exp(−at). With y(0) = 38 and a = 0.46, y(2) = 38 exp(−0.46 × 2). Closest answer: 15.14372."
+    },
+    {
+      "id": "ve-retired-solving-10657",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "difficulty": "easy",
+      "methodFamily": "laplace",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "For f(t)=20e^(−21t), evaluate its Laplace transform at s=4. (Choose the closest value.)",
+      "answer": "0.8",
+      "distractors": [
+        "-1.176471",
+        "0.2380952",
+        "0.032"
+      ],
+      "solution": "L{a exp(−bt)} = a/(s+b), valid for s > −b; at the given s, 20/(4 + 21). Closest answer: 0.8."
+    },
+    {
+      "id": "ve-retired-solving-10658",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "medium",
+      "methodFamily": "complex-division",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find the real part of (20+j21)/(4+j2). (Choose the closest value.)",
+      "answer": "6.1",
+      "distractors": [
+        "1.9",
+        "2.2",
+        "5"
+      ],
+      "solution": "Multiply numerator and denominator by the conjugate of the denominator. Real part = (ac + bd)/(c²+d²) = (20 × 4 + 21 × 2)/(4² + 2²). Closest answer: 6.1."
+    },
+    {
+      "id": "ve-retired-solving-10659",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "medium",
+      "methodFamily": "cross-product",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find the magnitude of the cross product of (20, 21, 0) and (0, 3, 4). (Choose the closest value.)",
+      "answer": "130.5986",
+      "distractors": [
+        "145",
+        "144",
+        "60"
+      ],
+      "solution": "A×B = (Ay Bz − Az By, Az Bx − Ax Bz, Ax By − Ay Bx). Here |A×B| = √[(21 × 4 − 0 × 3)² + (0 × 0 − 20 × 4)² + (20 × 3 − 21 × 0)²]. Closest answer: 130.5986."
+    },
+    {
+      "id": "ve-retired-solving-10660",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "medium",
+      "methodFamily": "cosine-law",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Two triangle sides are 33 and 38; included angle 53°. Find opposite side. (Choose the closest value.)",
+      "answer": "31.9945",
+      "distractors": [
+        "50.32892",
+        "63.57949",
+        "71"
+      ],
+      "solution": "Law of cosines: c = √(a²+b²−2ab cos θ) = √(33² + 38² − 2 × 33 × 38 × cos(53°)). Closest answer: 31.9945."
+    },
+    {
+      "id": "ve-retired-solving-10661",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "difficulty": "medium",
+      "methodFamily": "binomial",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Each of 6 independent components fails with probability 0.28. Find probability exactly two fail. (Choose the closest value.)",
+      "answer": "0.3160365",
+      "distractors": [
+        "0.0784",
+        "0.1393141",
+        "0.3250662"
+      ],
+      "solution": "Binomial probability: P(X=2) = n(n−1)p²(1−p)^(n−2)/2 = 6(6−1) × 0.28² × (1−0.28)^(6−2)/2. Closest answer: 0.3160365."
+    },
+    {
+      "id": "ve-retired-solving-10662",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "difficulty": "medium",
+      "methodFamily": "sample-variance",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Sample observations are 22, 28, 34, 40. Find sample variance. (Choose the closest value.)",
+      "answer": "60",
+      "distractors": [
+        "36",
+        "45",
+        "7.745967"
+      ],
+      "solution": "Sample mean m = (22 + 28 + 34 + 40)/4. Sample variance s² = [(22−m)² + (28−m)² + (34−m)² + (40−m)²]/(4−1). Use n−1, not n. Closest answer: 60."
+    },
+    {
+      "id": "ve-retired-solving-10663",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "easy",
+      "methodFamily": "geometric-sum",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A geometric progression begins at 21, ratio 1.46, 7 terms. Find sum. (Choose the closest value.)",
+      "answer": "599.9002",
+      "distractors": [
+        "275.9541",
+        "203.3932",
+        "147"
+      ],
+      "solution": "Geometric sum Sn = a(rⁿ−1)/(r−1) = 21(1.46^7−1)/(1.46−1). Closest answer: 599.9002."
+    },
+    {
+      "id": "ve-retired-solving-10664",
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "difficulty": "easy",
+      "methodFamily": "point-line-distance",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find perpendicular distance from (20, 21) to line 3x+4y−22=0. (Choose the closest value.)",
+      "answer": "24.4",
+      "distractors": [
+        "33.2",
+        "17.42857",
+        "3.8"
+      ],
+      "solution": "For Ax+By+C=0, d = |Ax₀+By₀+C|/√(A²+B²) = |3 × 20 + 4 × 21 − 22|/√(3² + 4²). Closest answer: 24.4."
+    },
+    {
+      "id": "ve-retired-solving-10665",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "easy",
+      "methodFamily": "cone-volume",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find volume of a right circular cone with radius 20 and height 23. (Choose the closest value.)",
+      "answer": "9634.217 cubic units",
+      "distractors": [
+        "28902.65 cubic units",
+        "481.7109 cubic units",
+        "14451.33 cubic units"
+      ],
+      "solution": "Cone volume = πr²h/3 = π × 20² × 23/3 cubic units. Closest answer: 9634.217 cubic units."
+    },
+    {
+      "id": "ve-retired-solving-10666",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "medium",
+      "methodFamily": "linear-system",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Solve 3x+2y=111 and x−y=-3. Find x. (Choose the closest value.)",
+      "answer": "21",
+      "distractors": [
+        "37",
+        "24",
+        "45"
+      ],
+      "solution": "Let c be the signed right side of x − y = c. Then y = x − c; 3x + 2(x − c) = 111. Therefore x = (111 + 2 × c)/(3 + 2), with c = -3. Closest answer: 21."
+    },
+    {
+      "id": "ve-retired-solving-10667",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "difficulty": "easy",
+      "methodFamily": "determinant",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Calculate the determinant of matrix [22, 21; 5, 23]. (Choose the closest value.)",
+      "answer": "401",
+      "distractors": [
+        "506",
+        "611",
+        "-401"
+      ],
+      "solution": "det = ad − bc = 22 × 23 − 21 × 5. Closest answer: 401."
+    },
+    {
+      "id": "ve-retired-solving-10668",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "difficulty": "medium",
+      "methodFamily": "eigenvalue",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find the larger eigenvalue of the symmetric matrix [23, 4; 4, 31]. (Choose the closest value.)",
+      "answer": "32.65685",
+      "distractors": [
+        "21.34315",
+        "54",
+        "31"
+      ],
+      "solution": "For a symmetric matrix [a,b;b,d], λmax = (a+d)/2 + √(((a−d)/2)²+b²) = (23 + 31)/2 + √(((23 − 31)/2)² + 4²). Closest answer: 32.65685."
+    },
+    {
+      "id": "ve-retired-solving-10669",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "difficulty": "medium",
+      "methodFamily": "derivative",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "For f(x)=21x³−22x²+5x evaluate f′(5). (Choose the closest value.)",
+      "answer": "1360",
+      "distractors": [
+        "420",
+        "1800",
+        "586"
+      ],
+      "solution": "Differentiate: f′(x) = 3 × 21 × x² − 2 × 22 × x + 5. At x = 5, f′ = 3 × 21 × 5² − 2 × 22 × 5 + 5. Closest answer: 1360."
+    },
+    {
+      "id": "ve-retired-solving-10670",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "difficulty": "medium",
+      "methodFamily": "definite-integral",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Evaluate the integral of 21x²+22x from x=0 to x=3. (Choose the closest value.)",
+      "answer": "288",
+      "distractors": [
+        "765",
+        "160.5",
+        "90"
+      ],
+      "solution": "Antiderivative = 21 x³/3 + 22 x²/2; evaluate from 0 to 3: 21(3³ − 0³)/3 + 22(3² − 0²)/2. Closest answer: 288."
+    },
+    {
+      "id": "ve-retired-solving-10671",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "difficulty": "medium",
+      "methodFamily": "ode-exponential",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Given dy/dt=−0.48y and y(0)=39, find y(3). (Choose the closest value.)",
+      "answer": "9.240183",
+      "distractors": [
+        "24.13255",
+        "164.6071",
+        "15.98361"
+      ],
+      "solution": "Separate variables: y(t) = y(0) exp(−at). With y(0) = 39 and a = 0.48, y(3) = 39 exp(−0.48 × 3). Closest answer: 9.240183."
+    },
+    {
+      "id": "ve-retired-solving-10672",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "difficulty": "easy",
+      "methodFamily": "laplace",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "For f(t)=21e^(−22t), evaluate its Laplace transform at s=5. (Choose the closest value.)",
+      "answer": "0.7777778",
+      "distractors": [
+        "-1.235294",
+        "0.1909091",
+        "0.02880658"
+      ],
+      "solution": "L{a exp(−bt)} = a/(s+b), valid for s > −b; at the given s, 21/(5 + 22). Closest answer: 0.7777778."
+    },
+    {
+      "id": "ve-retired-solving-10673",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "medium",
+      "methodFamily": "complex-division",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find the real part of (21+j22)/(5+j3). (Choose the closest value.)",
+      "answer": "5.029412",
+      "distractors": [
+        "1.382353",
+        "1.147059",
+        "4.2"
+      ],
+      "solution": "Multiply numerator and denominator by the conjugate of the denominator. Real part = (ac + bd)/(c²+d²) = (21 × 5 + 22 × 3)/(5² + 3²). Closest answer: 5.029412."
+    },
+    {
+      "id": "ve-retired-solving-10674",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "medium",
+      "methodFamily": "cross-product",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find the magnitude of the cross product of (21, 22, 0) and (0, 4, 5). (Choose the closest value.)",
+      "answer": "173.7268",
+      "distractors": [
+        "84",
+        "194",
+        "194.7434"
+      ],
+      "solution": "A×B = (Ay Bz − Az By, Az Bx − Ax Bz, Ax By − Ay Bx). Here |A×B| = √[(22 × 5 − 0 × 4)² + (0 × 0 − 21 × 5)² + (21 × 4 − 22 × 0)²]. Closest answer: 173.7268."
+    },
+    {
+      "id": "ve-retired-solving-10675",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "medium",
+      "methodFamily": "cosine-law",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Two triangle sides are 34 and 39; included angle 54°. Find opposite side. (Choose the closest value.)",
+      "answer": "33.4394",
+      "distractors": [
+        "73",
+        "51.73973",
+        "65.08307"
+      ],
+      "solution": "Law of cosines: c = √(a²+b²−2ab cos θ) = √(34² + 39² − 2 × 34 × 39 × cos(54°)). Closest answer: 33.4394."
+    },
+    {
+      "id": "ve-retired-solving-10676",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "difficulty": "medium",
+      "methodFamily": "binomial",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Each of 7 independent components fails with probability 0.29. Find probability exactly two fail. (Choose the closest value.)",
+      "answer": "0.3186449",
+      "distractors": [
+        "0.0841",
+        "0.0909512",
+        "0.2600436"
+      ],
+      "solution": "Binomial probability: P(X=2) = n(n−1)p²(1−p)^(n−2)/2 = 7(7−1) × 0.29² × (1−0.29)^(7−2)/2. Closest answer: 0.3186449."
+    },
+    {
+      "id": "ve-retired-solving-10677",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "difficulty": "medium",
+      "methodFamily": "sample-variance",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Sample observations are 22, 29, 36, 43. Find sample variance. (Choose the closest value.)",
+      "answer": "81.66667",
+      "distractors": [
+        "61.25",
+        "49",
+        "9.036961"
+      ],
+      "solution": "Sample mean m = (22 + 29 + 36 + 43)/4. Sample variance s² = [(22−m)² + (29−m)² + (36−m)² + (43−m)²]/(4−1). Use n−1, not n. Closest answer: 81.66667."
+    },
+    {
+      "id": "ve-retired-solving-10678",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "easy",
+      "methodFamily": "geometric-sum",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A geometric progression begins at 22, ratio 1.48, 8 terms. Find sum. (Choose the closest value.)",
+      "answer": "1009.222",
+      "distractors": [
+        "176",
+        "342.1801",
+        "484.4265"
+      ],
+      "solution": "Geometric sum Sn = a(rⁿ−1)/(r−1) = 22(1.48^8−1)/(1.48−1). Closest answer: 1009.222."
+    },
+    {
+      "id": "ve-retired-solving-10679",
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "difficulty": "easy",
+      "methodFamily": "point-line-distance",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find perpendicular distance from (21, 22) to line 3x+4y−23=0. (Choose the closest value.)",
+      "answer": "25.6",
+      "distractors": [
+        "4",
+        "34.8",
+        "18.28571"
+      ],
+      "solution": "For Ax+By+C=0, d = |Ax₀+By₀+C|/√(A²+B²) = |3 × 21 + 4 × 22 − 23|/√(3² + 4²). Closest answer: 25.6."
+    },
+    {
+      "id": "ve-retired-solving-10680",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "easy",
+      "methodFamily": "cone-volume",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find volume of a right circular cone with radius 21 and height 24. (Choose the closest value.)",
+      "answer": "11083.54 cubic units",
+      "distractors": [
+        "33250.62 cubic units",
+        "527.7876 cubic units",
+        "16625.31 cubic units"
+      ],
+      "solution": "Cone volume = πr²h/3 = π × 21² × 24/3 cubic units. Closest answer: 11083.54 cubic units."
+    },
+    {
+      "id": "ve-retired-solving-10681",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "medium",
+      "methodFamily": "linear-system",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Solve 3x+2y=116 and x−y=-3. Find x. (Choose the closest value.)",
+      "answer": "22",
+      "distractors": [
+        "25",
+        "38.66667",
+        "47"
+      ],
+      "solution": "Let c be the signed right side of x − y = c. Then y = x − c; 3x + 2(x − c) = 116. Therefore x = (116 + 2 × c)/(3 + 2), with c = -3. Closest answer: 22."
+    },
+    {
+      "id": "ve-retired-solving-10682",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "difficulty": "easy",
+      "methodFamily": "determinant",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Calculate the determinant of matrix [23, 22; 1, 24]. (Choose the closest value.)",
+      "answer": "530",
+      "distractors": [
+        "-530",
+        "574",
+        "552"
+      ],
+      "solution": "det = ad − bc = 23 × 24 − 22 × 1. Closest answer: 530."
+    },
+    {
+      "id": "ve-retired-solving-10683",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "difficulty": "medium",
+      "methodFamily": "eigenvalue",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find the larger eigenvalue of the symmetric matrix [24, 1; 1, 26]. (Choose the closest value.)",
+      "answer": "26.41421",
+      "distractors": [
+        "26",
+        "23.58579",
+        "50"
+      ],
+      "solution": "For a symmetric matrix [a,b;b,d], λmax = (a+d)/2 + √(((a−d)/2)²+b²) = (24 + 26)/2 + √(((24 − 26)/2)² + 1²). Closest answer: 26.41421."
+    },
+    {
+      "id": "ve-retired-solving-10684",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "difficulty": "medium",
+      "methodFamily": "derivative",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "For f(x)=22x³−23x²+5x evaluate f′(2). (Choose the closest value.)",
+      "answer": "177",
+      "distractors": [
+        "47",
+        "361",
+        "218"
+      ],
+      "solution": "Differentiate: f′(x) = 3 × 22 × x² − 2 × 23 × x + 5. At x = 2, f′ = 3 × 22 × 2² − 2 × 23 × 2 + 5. Closest answer: 177."
+    },
+    {
+      "id": "ve-retired-solving-10685",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "difficulty": "medium",
+      "methodFamily": "definite-integral",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Evaluate the integral of 22x²+23x from x=0 to x=4. (Choose the closest value.)",
+      "answer": "653.3333",
+      "distractors": [
+        "268",
+        "1776",
+        "285.3333"
+      ],
+      "solution": "Antiderivative = 22 x³/3 + 23 x²/2; evaluate from 0 to 4: 22(4³ − 0³)/3 + 23(4² − 0²)/2. Closest answer: 653.3333."
+    },
+    {
+      "id": "ve-retired-solving-10686",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "difficulty": "medium",
+      "methodFamily": "ode-exponential",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Given dy/dt=−0.5y and y(0)=40, find y(4). (Choose the closest value.)",
+      "answer": "5.413411",
+      "distractors": [
+        "13.33333",
+        "295.5622",
+        "24.26123"
+      ],
+      "solution": "Separate variables: y(t) = y(0) exp(−at). With y(0) = 40 and a = 0.5, y(4) = 40 exp(−0.5 × 4). Closest answer: 5.413411."
+    },
+    {
+      "id": "ve-retired-solving-10687",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "difficulty": "easy",
+      "methodFamily": "laplace",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "For f(t)=22e^(−23t), evaluate its Laplace transform at s=1. (Choose the closest value.)",
+      "answer": "0.9166667",
+      "distractors": [
+        "0.03819444",
+        "-1",
+        "0.9565217"
+      ],
+      "solution": "L{a exp(−bt)} = a/(s+b), valid for s > −b; at the given s, 22/(1 + 23). Closest answer: 0.9166667."
+    },
+    {
+      "id": "ve-retired-solving-10688",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "medium",
+      "methodFamily": "complex-division",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find the real part of (22+j23)/(1+j4). (Choose the closest value.)",
+      "answer": "6.705882",
+      "distractors": [
+        "-3.823529",
+        "-4.117647",
+        "22"
+      ],
+      "solution": "Multiply numerator and denominator by the conjugate of the denominator. Real part = (ac + bd)/(c²+d²) = (22 × 1 + 23 × 4)/(1² + 4²). Closest answer: 6.705882."
+    },
+    {
+      "id": "ve-retired-solving-10689",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "medium",
+      "methodFamily": "cross-product",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Find the magnitude of the cross product of (22, 23, 0) and (0, 1, 2). (Choose the closest value.)",
+      "answer": "67.34983",
+      "distractors": [
+        "68",
+        "22",
+        "71.16881"
+      ],
+      "solution": "A×B = (Ay Bz − Az By, Az Bx − Ax Bz, Ax By − Ay Bx). Here |A×B| = √[(23 × 2 − 0 × 1)² + (0 × 0 − 22 × 2)² + (22 × 1 − 23 × 0)²]. Closest answer: 67.34983."
+    },
+    {
+      "id": "ve-retired-solving-10690",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "medium",
+      "methodFamily": "cosine-law",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "Two triangle sides are 35 and 40; included angle 55°. Find opposite side. (Choose the closest value.)",
+      "answer": "34.91398",
+      "distractors": [
+        "66.56586",
+        "53.15073",
+        "75"
+      ],
+      "solution": "Law of cosines: c = √(a²+b²−2ab cos θ) = √(35² + 40² − 2 × 35 × 40 × cos(55°)). Closest answer: 34.91398."
     }
   ],
   "EE": [
@@ -838,7 +3388,7 @@
       "id": "ve-study-ee-0002",
       "subject": "EE",
       "topic": "Electric Circuits 1",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "A 9 Ω and an 18 Ω resistor are connected in parallel, then in series with 4 Ω. Find the equivalent resistance.",
@@ -886,7 +3436,7 @@
       "id": "ve-study-ee-0005",
       "subject": "EE",
       "topic": "Electric Circuits 2",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "A sinusoidal voltage of peak value 170 V is applied to a 50 Ω pure resistor. Find average real power.",
@@ -902,7 +3452,7 @@
       "id": "ve-study-ee-0006",
       "subject": "EE",
       "topic": "Electric Circuits 2",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "A series RL circuit has R=12 Ω, XL=16 Ω, and 100 V rms supply. Determine real power.",
@@ -918,7 +3468,7 @@
       "id": "ve-study-ee-0007",
       "subject": "EE",
       "topic": "Electrical Machines 1",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "An ideal single-phase transformer has 800 primary and 200 secondary turns. The primary is supplied at 240 V rms. Find secondary current for an 8 Ω resistive load.",
@@ -982,7 +3532,7 @@
       "id": "ve-retired-quiz-10271",
       "subject": "EE",
       "topic": "Electric Circuits 2",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "A series RL load has R=24 Ω, X_L=27 Ω and supply 215 V RMS. Find real power. (Choose the closest value.)",
@@ -998,7 +3548,7 @@
       "id": "ve-retired-quiz-10272",
       "subject": "EE",
       "topic": "Electric Circuits 2",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "A balanced three-phase 475 V line-to-line load draws 48 A at 0.89 lagging PF. Find real input power. (Choose the closest value.)",
@@ -1014,7 +3564,7 @@
       "id": "ve-retired-quiz-10282",
       "subject": "EE",
       "topic": "Electric Circuits 2",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "A series RLC circuit has 58 mH, 29 μF and 7.8 Ω. Find the quality factor at resonance. (Choose the closest value.)",
@@ -1030,7 +3580,7 @@
       "id": "ve-retired-quiz-10285",
       "subject": "EE",
       "topic": "Electric Circuits 2",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "An initially uncharged 290 μF capacitor charges through 5.8 kΩ from 58 V DC. Find capacitor voltage after 4 time constants. (Choose the closest value.)",
@@ -1046,7 +3596,7 @@
       "id": "ve-retired-quiz-10286",
       "subject": "EE",
       "topic": "Electric Circuits 2",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "A series RL load has R=25 Ω, X_L=28 Ω and supply 220 V RMS. Find real power. (Choose the closest value.)",
@@ -1062,7 +3612,7 @@
       "id": "ve-retired-quiz-10287",
       "subject": "EE",
       "topic": "Electric Circuits 2",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "A balanced three-phase 480 V line-to-line load draws 50 A at 0.9 lagging PF. Find real input power. (Choose the closest value.)",
@@ -1078,7 +3628,7 @@
       "id": "ve-retired-quiz-10288",
       "subject": "EE",
       "topic": "Electric Circuits 2",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "A 150 kW inductive load at 0.8 PF is corrected to 0.95 lagging. Find the capacitor rating. (Choose the closest value.)",
@@ -1094,7 +3644,7 @@
       "id": "ve-retired-quiz-10297",
       "subject": "EE",
       "topic": "Electric Circuits 2",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "A series RLC circuit has 60 mH, 30 μF and 8 Ω. Find the quality factor at resonance. (Choose the closest value.)",
@@ -1110,7 +3660,7 @@
       "id": "ve-retired-quiz-10300",
       "subject": "EE",
       "topic": "Electric Circuits 2",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "question": "An initially uncharged 300 μF capacitor charges through 6 kΩ from 60 V DC. Find capacitor voltage after 1 time constant. (Choose the closest value.)",
@@ -1142,7 +3692,7 @@
       "id": "ve-retired-quiz-20098",
       "subject": "EE",
       "topic": "Electronics",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "itemType": "THEORY",
       "quizType": "THEORY",
       "question": "What characterizes a stable continuous-time finite-dimensional LTI system's poles for asymptotic stability?",
@@ -1169,6 +3719,1706 @@
         "Measure rotor slip"
       ],
       "solution": "Rectification allows current of one output polarity."
+    },
+    {
+      "id": "ve-retired-solving-10291",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "methodFamily": "dc-back-emf",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A DC motor operates at 320 V with armature current 40 A and resistance 0.4 Ω. Neglect brush drop. Determine back EMF. (Choose the closest value.)",
+      "answer": "304 V",
+      "distractors": [
+        "16 V",
+        "336 V",
+        "8 V"
+      ],
+      "solution": "Eb = V − IaRa = 320 − 40 × 0.4 V. Closest answer: 304 V."
+    },
+    {
+      "id": "ve-retired-solving-10292",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "difficulty": "medium",
+      "methodFamily": "synchronous-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A cylindrical-rotor synchronous generator has per-phase E=3200 V, V=2500 V, Xs=12 Ω and load angle 35°. Neglect resistance. Determine total three-phase real output. (Choose the closest value.)",
+      "answer": "1147.153 kW",
+      "distractors": [
+        "2000 kW",
+        "382.3843 kW",
+        "1638.304 kW"
+      ],
+      "solution": "P = 3EV sin δ/Xs = 3 × 3200 × 2500 × sin(35°)/(12 × 1000) kW. Closest answer: 1147.153 kW."
+    },
+    {
+      "id": "ve-retired-solving-10293",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "methodFamily": "per-unit",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A transformer has 0.12 pu reactance on a 40 MVA base. Convert to 90 MVA at the same voltage base. (Choose the closest value.)",
+      "answer": "0.27 pu",
+      "distractors": [
+        "0.05333333 pu",
+        "0.12 pu",
+        "2.25 pu"
+      ],
+      "solution": "At unchanged voltage base, Znew = Zold × Snew/Sold = 0.12 × 90/40 pu. Closest answer: 0.27 pu."
+    },
+    {
+      "id": "ve-retired-solving-10294",
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "difficulty": "medium",
+      "methodFamily": "fault-current",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 13.8 kV bus has base 125 MVA and Thevenin reactance 0.2 pu. Prefault voltage is 1 pu. Determine three-phase bolted fault current. (Choose the closest value.)",
+      "answer": "26.14811 kA",
+      "distractors": [
+        "45.28986 kA",
+        "1.045924 kA",
+        "5.229622 kA"
+      ],
+      "solution": "Ibase = Sbase/(√3 VLL) in kA using MVA and kV; If = Ibase × 1/Xpu = 125 × 1/(√3 × 13.8 × 0.2) kA. Closest answer: 26.14811 kA."
+    },
+    {
+      "id": "ve-retired-solving-10295",
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "difficulty": "medium",
+      "methodFamily": "sil",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A lossless three-phase line has 1.2 mH/km inductance, 10 nF/km capacitance and 215 kV line voltage. Determine SIL. (Choose the closest value.)",
+      "answer": "133.4401 MW",
+      "distractors": [
+        "16.01281 MW",
+        "400.3202 MW",
+        "4219.746 MW"
+      ],
+      "solution": "Zc = √(L/C) = √(1.2 × 10⁻³/(10 × 10⁻⁹)) Ω; SIL = VLL²/Zc = 215²/Zc MW (line voltage in kV). Closest answer: 133.4401 MW."
+    },
+    {
+      "id": "ve-retired-solving-10301",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "rl-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A series RL load has R=26 Ω, X_L=29 Ω and supply 225 V RMS. Find real power. (Choose the closest value.)",
+      "answer": "867.6664 W",
+      "distractors": [
+        "1947.115 W",
+        "967.7818 W",
+        "1299.787 W"
+      ],
+      "solution": "P = V²R/(R² + XL²) = 225² × 26/(26² + 29²) W. Closest answer: 867.6664 W."
+    },
+    {
+      "id": "ve-retired-solving-10302",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "methodFamily": "three-phase-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A balanced three-phase 485 V line-to-line load draws 52 A at 0.91 lagging PF. Find real input power. (Choose the closest value.)",
+      "answer": "39.75091 kW",
+      "distractors": [
+        "22.9502 kW",
+        "68.8506 kW",
+        "43.68232 kW"
+      ],
+      "solution": "P = √3 VL IL PF/1000 = √3 × 485 × 52 × 0.91/1000 kW. Closest answer: 39.75091 kW."
+    },
+    {
+      "id": "ve-retired-solving-10303",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "pf-correction",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 155 kW inductive load at 0.81 PF is corrected to 0.95 lagging. Find the capacitor rating. (Choose the closest value.)",
+      "answer": "61.27203 kvar",
+      "distractors": [
+        "21.7 kvar",
+        "112.2181 kvar",
+        "50.94604 kvar"
+      ],
+      "solution": "Qc = P[tan(arccos PF1) − tan(arccos PF2)] = 155[tan(arccos 0.81) − tan(arccos 0.95)] kvar. Closest answer: 61.27203 kvar."
+    },
+    {
+      "id": "ve-retired-solving-10304",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "medium",
+      "methodFamily": "transformer-efficiency",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 130 kVA transformer has 360 W core loss and 770 W full-load copper loss. At 70% load and 0.8 PF find efficiency. (Choose the closest value.)",
+      "answer": "98.99738 %",
+      "distractors": [
+        "99.4844 %",
+        "98.47153 %",
+        "98.78017 %"
+      ],
+      "solution": "Pout = (70/100) × 130 × 1000 × 0.8 W; Pcu = (70/100)² × 770 W; η = 100Pout/(Pout + 360 + Pcu) percent. Closest answer: 98.99738 %."
+    },
+    {
+      "id": "ve-retired-solving-10305",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "difficulty": "medium",
+      "methodFamily": "induction-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An induction motor has 41 kW air-gap power, 4.1% slip and 820 W rotational loss. Find shaft output. (Choose the closest value.)",
+      "answer": "38.499 kW",
+      "distractors": [
+        "40.18 kW",
+        "0.861 kW",
+        "39.319 kW"
+      ],
+      "solution": "Pshaft = (1 − slip)Pag − Prot = (1 − 4.1/100) × 41 − 820/1000 kW. Closest answer: 38.499 kW."
+    },
+    {
+      "id": "ve-retired-solving-10306",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "methodFamily": "dc-back-emf",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A DC motor operates at 325 V with armature current 41 A and resistance 0.41 Ω. Neglect brush drop. Determine back EMF. (Choose the closest value.)",
+      "answer": "308.19 V",
+      "distractors": [
+        "341.81 V",
+        "16.81 V",
+        "7.926829 V"
+      ],
+      "solution": "Eb = V − IaRa = 325 − 41 × 0.41 V. Closest answer: 308.19 V."
+    },
+    {
+      "id": "ve-retired-solving-10307",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "difficulty": "medium",
+      "methodFamily": "synchronous-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A cylindrical-rotor synchronous generator has per-phase E=3250 V, V=2525 V, Xs=12.2 Ω and load angle 36°. Neglect resistance. Determine total three-phase real output. (Choose the closest value.)",
+      "answer": "1186.11 kW",
+      "distractors": [
+        "1632.54 kW",
+        "395.3699 kW",
+        "2017.93 kW"
+      ],
+      "solution": "P = 3EV sin δ/Xs = 3 × 3250 × 2525 × sin(36°)/(12.2 × 1000) kW. Closest answer: 1186.11 kW."
+    },
+    {
+      "id": "ve-retired-solving-10308",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "methodFamily": "per-unit",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A transformer has 0.122 pu reactance on a 41 MVA base. Convert to 92 MVA at the same voltage base. (Choose the closest value.)",
+      "answer": "0.2737561 pu",
+      "distractors": [
+        "2.243902 pu",
+        "0.05436957 pu",
+        "0.122 pu"
+      ],
+      "solution": "At unchanged voltage base, Znew = Zold × Snew/Sold = 0.122 × 92/41 pu. Closest answer: 0.2737561 pu."
+    },
+    {
+      "id": "ve-retired-solving-10309",
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "difficulty": "medium",
+      "methodFamily": "fault-current",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 13.8 kV bus has base 130 MVA and Thevenin reactance 0.205 pu. Prefault voltage is 1 pu. Determine three-phase bolted fault current. (Choose the closest value.)",
+      "answer": "26.53077 kA",
+      "distractors": [
+        "45.95263 kA",
+        "1.114955 kA",
+        "5.438807 kA"
+      ],
+      "solution": "Ibase = Sbase/(√3 VLL) in kA using MVA and kV; If = Ibase × 1/Xpu = 130 × 1/(√3 × 13.8 × 0.205) kA. Closest answer: 26.53077 kA."
+    },
+    {
+      "id": "ve-retired-solving-10310",
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "difficulty": "medium",
+      "methodFamily": "sil",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A lossless three-phase line has 1.22 mH/km inductance, 10.1 nF/km capacitance and 220 kV line voltage. Determine SIL. (Choose the closest value.)",
+      "answer": "139.2599 MW",
+      "distractors": [
+        "417.7798 MW",
+        "16.82149 MW",
+        "4403.785 MW"
+      ],
+      "solution": "Zc = √(L/C) = √(1.22 × 10⁻³/(10.1 × 10⁻⁹)) Ω; SIL = VLL²/Zc = 220²/Zc MW (line voltage in kV). Closest answer: 139.2599 MW."
+    },
+    {
+      "id": "ve-retired-solving-10311",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "difficulty": "easy",
+      "methodFamily": "maximum-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A linear DC network has Thevenin voltage 66 V and resistance 25 Ω. Determine maximum power to a resistive load. (Choose the closest value.)",
+      "answer": "43.56 W",
+      "distractors": [
+        "87.12 W",
+        "174.24 W",
+        "21.78 W"
+      ],
+      "solution": "Maximum power occurs at RL = Rth; Pmax = Vth²/(4Rth) = 66²/(4 × 25) W. Closest answer: 43.56 W."
+    },
+    {
+      "id": "ve-retired-solving-10312",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "resonance-q",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A series RLC circuit has 62 mH, 31 μF and 8.2 Ω. Find the quality factor at resonance. (Choose the closest value.)",
+      "answer": "5.453824",
+      "distractors": [
+        "0.1724651",
+        "366.7151",
+        "0.1833576"
+      ],
+      "solution": "Q = √(L/C)/R = √(62 × 10⁻³/(31 × 10⁻⁶))/8.2. Closest answer: 5.453824."
+    },
+    {
+      "id": "ve-retired-solving-10313",
+      "subject": "EE",
+      "topic": "Power System Protection",
+      "difficulty": "easy",
+      "methodFamily": "ct-ratio",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 620:5 A current transformer feeds a relay set to 2.05 A secondary pickup. Determine primary pickup. (Choose the closest value.)",
+      "answer": "254.2 A",
+      "distractors": [
+        "0.01653226 A",
+        "620 A",
+        "1271 A"
+      ],
+      "solution": "Iprimary = Isecondary × CT ratio = 2.05 × 620/5 A. Closest answer: 254.2 A."
+    },
+    {
+      "id": "ve-retired-solving-10314",
+      "subject": "EE",
+      "topic": "Industrial Electronics",
+      "difficulty": "medium",
+      "methodFamily": "buck-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An ideal continuous-conduction buck converter has 205 V input, duty ratio 0.62 and 26 Ω load. Find load power. (Choose the closest value.)",
+      "answer": "621.3235 W",
+      "distractors": [
+        "1002.135 W",
+        "1616.346 W",
+        "233.4004 W"
+      ],
+      "solution": "Vo = DVin = 0.62 × 205 V; P = Vo²/R = (0.62 × 205)²/26 W. Closest answer: 621.3235 W."
+    },
+    {
+      "id": "ve-retired-solving-10315",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "rc-charge",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An initially uncharged 310 μF capacitor charges through 6.2 kΩ from 62 V DC. Find capacitor voltage after 2 time constants. (Choose the closest value.)",
+      "answer": "53.60921 V",
+      "distractors": [
+        "24.3951 V",
+        "8.390788 V",
+        "62 V"
+      ],
+      "solution": "At t = 2 RC, Vc = V(1 − exp(−t/RC)) = 62[1 − exp(−2)] V. Closest answer: 53.60921 V."
+    },
+    {
+      "id": "ve-retired-solving-10316",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "rl-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A series RL load has R=27 Ω, X_L=30 Ω and supply 230 V RMS. Find real power. (Choose the closest value.)",
+      "answer": "876.7956 W",
+      "distractors": [
+        "1310.675 W",
+        "1959.259 W",
+        "974.2173 W"
+      ],
+      "solution": "P = V²R/(R² + XL²) = 230² × 27/(27² + 30²) W. Closest answer: 876.7956 W."
+    },
+    {
+      "id": "ve-retired-solving-10317",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "methodFamily": "three-phase-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A balanced three-phase 490 V line-to-line load draws 54 A at 0.92 lagging PF. Find real input power. (Choose the closest value.)",
+      "answer": "42.16366 kW",
+      "distractors": [
+        "24.3432 kW",
+        "73.0296 kW",
+        "45.83006 kW"
+      ],
+      "solution": "P = √3 VL IL PF/1000 = √3 × 490 × 54 × 0.92/1000 kW. Closest answer: 42.16366 kW."
+    },
+    {
+      "id": "ve-retired-solving-10318",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "pf-correction",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 160 kW inductive load at 0.82 PF is corrected to 0.95 lagging. Find the capacitor rating. (Choose the closest value.)",
+      "answer": "59.09123 kvar",
+      "distractors": [
+        "111.6807 kvar",
+        "20.8 kvar",
+        "52.58946 kvar"
+      ],
+      "solution": "Qc = P[tan(arccos PF1) − tan(arccos PF2)] = 160[tan(arccos 0.82) − tan(arccos 0.95)] kvar. Closest answer: 59.09123 kvar."
+    },
+    {
+      "id": "ve-retired-solving-10319",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "medium",
+      "methodFamily": "transformer-efficiency",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 135 kVA transformer has 370 W core loss and 790 W full-load copper loss. At 70% load and 0.8 PF find efficiency. (Choose the closest value.)",
+      "answer": "99.00847 %",
+      "distractors": [
+        "98.79383 %",
+        "98.4888 %",
+        "99.49057 %"
+      ],
+      "solution": "Pout = (70/100) × 135 × 1000 × 0.8 W; Pcu = (70/100)² × 790 W; η = 100Pout/(Pout + 370 + Pcu) percent. Closest answer: 99.00847 %."
+    },
+    {
+      "id": "ve-retired-solving-10320",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "difficulty": "medium",
+      "methodFamily": "induction-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An induction motor has 42 kW air-gap power, 4.2% slip and 840 W rotational loss. Find shaft output. (Choose the closest value.)",
+      "answer": "39.396 kW",
+      "distractors": [
+        "40.236 kW",
+        "41.16 kW",
+        "0.924 kW"
+      ],
+      "solution": "Pshaft = (1 − slip)Pag − Prot = (1 − 4.2/100) × 42 − 840/1000 kW. Closest answer: 39.396 kW."
+    },
+    {
+      "id": "ve-retired-solving-10321",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "methodFamily": "dc-back-emf",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A DC motor operates at 330 V with armature current 42 A and resistance 0.42 Ω. Neglect brush drop. Determine back EMF. (Choose the closest value.)",
+      "answer": "312.36 V",
+      "distractors": [
+        "347.64 V",
+        "17.64 V",
+        "7.857143 V"
+      ],
+      "solution": "Eb = V − IaRa = 330 − 42 × 0.42 V. Closest answer: 312.36 V."
+    },
+    {
+      "id": "ve-retired-solving-10322",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "difficulty": "medium",
+      "methodFamily": "synchronous-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A cylindrical-rotor synchronous generator has per-phase E=3300 V, V=2550 V, Xs=12.4 Ω and load angle 37°. Neglect resistance. Determine total three-phase real output. (Choose the closest value.)",
+      "answer": "1225.227 kW",
+      "distractors": [
+        "408.4091 kW",
+        "1625.932 kW",
+        "2035.887 kW"
+      ],
+      "solution": "P = 3EV sin δ/Xs = 3 × 3300 × 2550 × sin(37°)/(12.4 × 1000) kW. Closest answer: 1225.227 kW."
+    },
+    {
+      "id": "ve-retired-solving-10323",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "methodFamily": "per-unit",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A transformer has 0.124 pu reactance on a 42 MVA base. Convert to 94 MVA at the same voltage base. (Choose the closest value.)",
+      "answer": "0.2775238 pu",
+      "distractors": [
+        "0.124 pu",
+        "0.05540426 pu",
+        "2.238095 pu"
+      ],
+      "solution": "At unchanged voltage base, Znew = Zold × Snew/Sold = 0.124 × 94/42 pu. Closest answer: 0.2775238 pu."
+    },
+    {
+      "id": "ve-retired-solving-10324",
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "difficulty": "medium",
+      "methodFamily": "fault-current",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 13.8 kV bus has base 135 MVA and Thevenin reactance 0.21 pu. Prefault voltage is 1 pu. Determine three-phase bolted fault current. (Choose the closest value.)",
+      "answer": "26.8952 kA",
+      "distractors": [
+        "5.647992 kA",
+        "46.58385 kA",
+        "1.186078 kA"
+      ],
+      "solution": "Ibase = Sbase/(√3 VLL) in kA using MVA and kV; If = Ibase × 1/Xpu = 135 × 1/(√3 × 13.8 × 0.21) kA. Closest answer: 26.8952 kA."
+    },
+    {
+      "id": "ve-retired-solving-10325",
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "difficulty": "medium",
+      "methodFamily": "sil",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A lossless three-phase line has 1.24 mH/km inductance, 10.2 nF/km capacitance and 225 kV line voltage. Determine SIL. (Choose the closest value.)",
+      "answer": "145.1959 MW",
+      "distractors": [
+        "435.5876 MW",
+        "17.65126 MW",
+        "4591.497 MW"
+      ],
+      "solution": "Zc = √(L/C) = √(1.24 × 10⁻³/(10.2 × 10⁻⁹)) Ω; SIL = VLL²/Zc = 225²/Zc MW (line voltage in kV). Closest answer: 145.1959 MW."
+    },
+    {
+      "id": "ve-retired-solving-10326",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "difficulty": "easy",
+      "methodFamily": "maximum-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A linear DC network has Thevenin voltage 68 V and resistance 26 Ω. Determine maximum power to a resistive load. (Choose the closest value.)",
+      "answer": "44.46154 W",
+      "distractors": [
+        "177.8462 W",
+        "88.92308 W",
+        "22.23077 W"
+      ],
+      "solution": "Maximum power occurs at RL = Rth; Pmax = Vth²/(4Rth) = 68²/(4 × 26) W. Closest answer: 44.46154 W."
+    },
+    {
+      "id": "ve-retired-solving-10327",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "resonance-q",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A series RLC circuit has 64 mH, 32 μF and 8.4 Ω. Find the quality factor at resonance. (Choose the closest value.)",
+      "answer": "5.323971",
+      "distractors": [
+        "0.1878297",
+        "375.6594",
+        "0.1683588"
+      ],
+      "solution": "Q = √(L/C)/R = √(64 × 10⁻³/(32 × 10⁻⁶))/8.4. Closest answer: 5.323971."
+    },
+    {
+      "id": "ve-retired-solving-10328",
+      "subject": "EE",
+      "topic": "Power System Protection",
+      "difficulty": "easy",
+      "methodFamily": "ct-ratio",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 640:5 A current transformer feeds a relay set to 2.1 A secondary pickup. Determine primary pickup. (Choose the closest value.)",
+      "answer": "268.8 A",
+      "distractors": [
+        "1344 A",
+        "0.01640625 A",
+        "640 A"
+      ],
+      "solution": "Iprimary = Isecondary × CT ratio = 2.1 × 640/5 A. Closest answer: 268.8 A."
+    },
+    {
+      "id": "ve-retired-solving-10329",
+      "subject": "EE",
+      "topic": "Industrial Electronics",
+      "difficulty": "medium",
+      "methodFamily": "buck-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An ideal continuous-conduction buck converter has 210 V input, duty ratio 0.64 and 27 Ω load. Find load power. (Choose the closest value.)",
+      "answer": "669.0133 W",
+      "distractors": [
+        "1045.333 W",
+        "1633.333 W",
+        "211.68 W"
+      ],
+      "solution": "Vo = DVin = 0.64 × 210 V; P = Vo²/R = (0.64 × 210)²/27 W. Closest answer: 669.0133 W."
+    },
+    {
+      "id": "ve-retired-solving-10330",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "rc-charge",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An initially uncharged 320 μF capacitor charges through 6.4 kΩ from 64 V DC. Find capacitor voltage after 3 time constants. (Choose the closest value.)",
+      "answer": "60.81363 V",
+      "distractors": [
+        "3.186372 V",
+        "18.142 V",
+        "64 V"
+      ],
+      "solution": "At t = 3 RC, Vc = V(1 − exp(−t/RC)) = 64[1 − exp(−3)] V. Closest answer: 60.81363 V."
+    },
+    {
+      "id": "ve-retired-solving-10331",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "rl-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A series RL load has R=28 Ω, X_L=31 Ω and supply 235 V RMS. Find real power. (Choose the closest value.)",
+      "answer": "886.1318 W",
+      "distractors": [
+        "981.0745 W",
+        "1972.321 W",
+        "1322.02 W"
+      ],
+      "solution": "P = V²R/(R² + XL²) = 235² × 28/(28² + 31²) W. Closest answer: 886.1318 W."
+    },
+    {
+      "id": "ve-retired-solving-10332",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "methodFamily": "three-phase-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A balanced three-phase 495 V line-to-line load draws 56 A at 0.93 lagging PF. Find real input power. (Choose the closest value.)",
+      "answer": "44.65158 kW",
+      "distractors": [
+        "48.01245 kW",
+        "25.7796 kW",
+        "77.3388 kW"
+      ],
+      "solution": "P = √3 VL IL PF/1000 = √3 × 495 × 56 × 0.93/1000 kW. Closest answer: 44.65158 kW."
+    },
+    {
+      "id": "ve-retired-solving-10333",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "pf-correction",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 165 kW inductive load at 0.83 PF is corrected to 0.95 lagging. Find the capacitor rating. (Choose the closest value.)",
+      "answer": "56.6478 kvar",
+      "distractors": [
+        "110.8807 kvar",
+        "19.8 kvar",
+        "54.23288 kvar"
+      ],
+      "solution": "Qc = P[tan(arccos PF1) − tan(arccos PF2)] = 165[tan(arccos 0.83) − tan(arccos 0.95)] kvar. Closest answer: 56.6478 kvar."
+    },
+    {
+      "id": "ve-retired-solving-10334",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "medium",
+      "methodFamily": "transformer-efficiency",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 140 kVA transformer has 380 W core loss and 810 W full-load copper loss. At 70% load and 0.8 PF find efficiency. (Choose the closest value.)",
+      "answer": "99.01878 %",
+      "distractors": [
+        "98.50484 %",
+        "98.80651 %",
+        "99.4963 %"
+      ],
+      "solution": "Pout = (70/100) × 140 × 1000 × 0.8 W; Pcu = (70/100)² × 810 W; η = 100Pout/(Pout + 380 + Pcu) percent. Closest answer: 99.01878 %."
+    },
+    {
+      "id": "ve-retired-solving-10335",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "difficulty": "medium",
+      "methodFamily": "induction-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An induction motor has 43 kW air-gap power, 4.3% slip and 860 W rotational loss. Find shaft output. (Choose the closest value.)",
+      "answer": "40.291 kW",
+      "distractors": [
+        "0.989 kW",
+        "42.14 kW",
+        "41.151 kW"
+      ],
+      "solution": "Pshaft = (1 − slip)Pag − Prot = (1 − 4.3/100) × 43 − 860/1000 kW. Closest answer: 40.291 kW."
+    },
+    {
+      "id": "ve-retired-solving-10336",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "methodFamily": "dc-back-emf",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A DC motor operates at 335 V with armature current 43 A and resistance 0.43 Ω. Neglect brush drop. Determine back EMF. (Choose the closest value.)",
+      "answer": "316.51 V",
+      "distractors": [
+        "7.790698 V",
+        "353.49 V",
+        "18.49 V"
+      ],
+      "solution": "Eb = V − IaRa = 335 − 43 × 0.43 V. Closest answer: 316.51 V."
+    },
+    {
+      "id": "ve-retired-solving-10337",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "difficulty": "medium",
+      "methodFamily": "synchronous-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A cylindrical-rotor synchronous generator has per-phase E=3350 V, V=2575 V, Xs=12.6 Ω and load angle 38°. Neglect resistance. Determine total three-phase real output. (Choose the closest value.)",
+      "answer": "1264.488 kW",
+      "distractors": [
+        "421.496 kW",
+        "1618.471 kW",
+        "2053.869 kW"
+      ],
+      "solution": "P = 3EV sin δ/Xs = 3 × 3350 × 2575 × sin(38°)/(12.6 × 1000) kW. Closest answer: 1264.488 kW."
+    },
+    {
+      "id": "ve-retired-solving-10338",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "methodFamily": "per-unit",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A transformer has 0.126 pu reactance on a 43 MVA base. Convert to 96 MVA at the same voltage base. (Choose the closest value.)",
+      "answer": "0.2813023 pu",
+      "distractors": [
+        "0.0564375 pu",
+        "0.126 pu",
+        "2.232558 pu"
+      ],
+      "solution": "At unchanged voltage base, Znew = Zold × Snew/Sold = 0.126 × 96/43 pu. Closest answer: 0.2813023 pu."
+    },
+    {
+      "id": "ve-retired-solving-10339",
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "difficulty": "medium",
+      "methodFamily": "fault-current",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 13.8 kV bus has base 140 MVA and Thevenin reactance 0.215 pu. Prefault voltage is 1 pu. Determine three-phase bolted fault current. (Choose the closest value.)",
+      "answer": "27.24268 kA",
+      "distractors": [
+        "1.259293 kA",
+        "47.18571 kA",
+        "5.857177 kA"
+      ],
+      "solution": "Ibase = Sbase/(√3 VLL) in kA using MVA and kV; If = Ibase × 1/Xpu = 140 × 1/(√3 × 13.8 × 0.215) kA. Closest answer: 27.24268 kA."
+    },
+    {
+      "id": "ve-retired-solving-10340",
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "difficulty": "medium",
+      "methodFamily": "sil",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A lossless three-phase line has 1.26 mH/km inductance, 10.3 nF/km capacitance and 230 kV line voltage. Determine SIL. (Choose the closest value.)",
+      "answer": "151.2478 MW",
+      "distractors": [
+        "4782.875 MW",
+        "453.7433 MW",
+        "18.50216 MW"
+      ],
+      "solution": "Zc = √(L/C) = √(1.26 × 10⁻³/(10.3 × 10⁻⁹)) Ω; SIL = VLL²/Zc = 230²/Zc MW (line voltage in kV). Closest answer: 151.2478 MW."
+    },
+    {
+      "id": "ve-retired-solving-10341",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "difficulty": "easy",
+      "methodFamily": "maximum-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A linear DC network has Thevenin voltage 70 V and resistance 27 Ω. Determine maximum power to a resistive load. (Choose the closest value.)",
+      "answer": "45.37037 W",
+      "distractors": [
+        "181.4815 W",
+        "90.74074 W",
+        "22.68519 W"
+      ],
+      "solution": "Maximum power occurs at RL = Rth; Pmax = Vth²/(4Rth) = 70²/(4 × 27) W. Closest answer: 45.37037 W."
+    },
+    {
+      "id": "ve-retired-solving-10342",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "resonance-q",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A series RLC circuit has 66 mH, 33 μF and 8.6 Ω. Find the quality factor at resonance. (Choose the closest value.)",
+      "answer": "5.200158",
+      "distractors": [
+        "384.6037",
+        "0.1923018",
+        "0.1644434"
+      ],
+      "solution": "Q = √(L/C)/R = √(66 × 10⁻³/(33 × 10⁻⁶))/8.6. Closest answer: 5.200158."
+    },
+    {
+      "id": "ve-retired-solving-10343",
+      "subject": "EE",
+      "topic": "Power System Protection",
+      "difficulty": "easy",
+      "methodFamily": "ct-ratio",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 660:5 A current transformer feeds a relay set to 2.15 A secondary pickup. Determine primary pickup. (Choose the closest value.)",
+      "answer": "283.8 A",
+      "distractors": [
+        "660 A",
+        "0.01628788 A",
+        "1419 A"
+      ],
+      "solution": "Iprimary = Isecondary × CT ratio = 2.15 × 660/5 A. Closest answer: 283.8 A."
+    },
+    {
+      "id": "ve-retired-solving-10344",
+      "subject": "EE",
+      "topic": "Industrial Electronics",
+      "difficulty": "medium",
+      "methodFamily": "buck-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An ideal continuous-conduction buck converter has 215 V input, duty ratio 0.66 and 28 Ω load. Find load power. (Choose the closest value.)",
+      "answer": "719.1289 W",
+      "distractors": [
+        "190.8432 W",
+        "1089.589 W",
+        "1650.893 W"
+      ],
+      "solution": "Vo = DVin = 0.66 × 215 V; P = Vo²/R = (0.66 × 215)²/28 W. Closest answer: 719.1289 W."
+    },
+    {
+      "id": "ve-retired-solving-10345",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "rc-charge",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An initially uncharged 330 μF capacitor charges through 6.6 kΩ from 66 V DC. Find capacitor voltage after 4 time constants. (Choose the closest value.)",
+      "answer": "64.79117 V",
+      "distractors": [
+        "1.208832 V",
+        "14.59915 V",
+        "66 V"
+      ],
+      "solution": "At t = 4 RC, Vc = V(1 − exp(−t/RC)) = 66[1 − exp(−4)] V. Closest answer: 64.79117 V."
+    },
+    {
+      "id": "ve-retired-solving-10346",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "rl-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A series RL load has R=29 Ω, X_L=32 Ω and supply 240 V RMS. Find real power. (Choose the closest value.)",
+      "answer": "895.6568 W",
+      "distractors": [
+        "1986.207 W",
+        "988.311 W",
+        "1333.777 W"
+      ],
+      "solution": "P = V²R/(R² + XL²) = 240² × 29/(29² + 32²) W. Closest answer: 895.6568 W."
+    },
+    {
+      "id": "ve-retired-solving-10347",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "methodFamily": "three-phase-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A balanced three-phase 500 V line-to-line load draws 58 A at 0.94 lagging PF. Find real input power. (Choose the closest value.)",
+      "answer": "47.21571 kW",
+      "distractors": [
+        "81.78 kW",
+        "27.26 kW",
+        "50.22947 kW"
+      ],
+      "solution": "P = √3 VL IL PF/1000 = √3 × 500 × 58 × 0.94/1000 kW. Closest answer: 47.21571 kW."
+    },
+    {
+      "id": "ve-retired-solving-10348",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "pf-correction",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 170 kW inductive load at 0.84 PF is corrected to 0.95 lagging. Find the capacitor rating. (Choose the closest value.)",
+      "answer": "53.93285 kvar",
+      "distractors": [
+        "55.8763 kvar",
+        "109.8092 kvar",
+        "18.7 kvar"
+      ],
+      "solution": "Qc = P[tan(arccos PF1) − tan(arccos PF2)] = 170[tan(arccos 0.84) − tan(arccos 0.95)] kvar. Closest answer: 53.93285 kvar."
+    },
+    {
+      "id": "ve-retired-solving-10349",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "medium",
+      "methodFamily": "transformer-efficiency",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 145 kVA transformer has 390 W core loss and 830 W full-load copper loss. At 70% load and 0.8 PF find efficiency. (Choose the closest value.)",
+      "answer": "99.02838 %",
+      "distractors": [
+        "98.51978 %",
+        "98.81832 %",
+        "99.50163 %"
+      ],
+      "solution": "Pout = (70/100) × 145 × 1000 × 0.8 W; Pcu = (70/100)² × 830 W; η = 100Pout/(Pout + 390 + Pcu) percent. Closest answer: 99.02838 %."
+    },
+    {
+      "id": "ve-retired-solving-10350",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "difficulty": "medium",
+      "methodFamily": "induction-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An induction motor has 44 kW air-gap power, 4.4% slip and 880 W rotational loss. Find shaft output. (Choose the closest value.)",
+      "answer": "41.184 kW",
+      "distractors": [
+        "43.12 kW",
+        "1.056 kW",
+        "42.064 kW"
+      ],
+      "solution": "Pshaft = (1 − slip)Pag − Prot = (1 − 4.4/100) × 44 − 880/1000 kW. Closest answer: 41.184 kW."
+    },
+    {
+      "id": "ve-retired-solving-10351",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "methodFamily": "dc-back-emf",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A DC motor operates at 340 V with armature current 44 A and resistance 0.44 Ω. Neglect brush drop. Determine back EMF. (Choose the closest value.)",
+      "answer": "320.64 V",
+      "distractors": [
+        "19.36 V",
+        "359.36 V",
+        "7.727273 V"
+      ],
+      "solution": "Eb = V − IaRa = 340 − 44 × 0.44 V. Closest answer: 320.64 V."
+    },
+    {
+      "id": "ve-retired-solving-10352",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "difficulty": "medium",
+      "methodFamily": "synchronous-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A cylindrical-rotor synchronous generator has per-phase E=3400 V, V=2600 V, Xs=12.8 Ω and load angle 39°. Neglect resistance. Determine total three-phase real output. (Choose the closest value.)",
+      "answer": "1303.873 kW",
+      "distractors": [
+        "2071.875 kW",
+        "434.6244 kW",
+        "1610.149 kW"
+      ],
+      "solution": "P = 3EV sin δ/Xs = 3 × 3400 × 2600 × sin(39°)/(12.8 × 1000) kW. Closest answer: 1303.873 kW."
+    },
+    {
+      "id": "ve-retired-solving-10353",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "methodFamily": "per-unit",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A transformer has 0.128 pu reactance on a 44 MVA base. Convert to 98 MVA at the same voltage base. (Choose the closest value.)",
+      "answer": "0.2850909 pu",
+      "distractors": [
+        "0.05746939 pu",
+        "0.128 pu",
+        "2.227273 pu"
+      ],
+      "solution": "At unchanged voltage base, Znew = Zold × Snew/Sold = 0.128 × 98/44 pu. Closest answer: 0.2850909 pu."
+    },
+    {
+      "id": "ve-retired-solving-10354",
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "difficulty": "medium",
+      "methodFamily": "fault-current",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 13.8 kV bus has base 145 MVA and Thevenin reactance 0.22 pu. Prefault voltage is 1 pu. Determine three-phase bolted fault current. (Choose the closest value.)",
+      "answer": "27.57437 kA",
+      "distractors": [
+        "47.76021 kA",
+        "1.3346 kA",
+        "6.066362 kA"
+      ],
+      "solution": "Ibase = Sbase/(√3 VLL) in kA using MVA and kV; If = Ibase × 1/Xpu = 145 × 1/(√3 × 13.8 × 0.22) kA. Closest answer: 27.57437 kA."
+    },
+    {
+      "id": "ve-retired-solving-10355",
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "difficulty": "medium",
+      "methodFamily": "sil",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A lossless three-phase line has 1.28 mH/km inductance, 10.4 nF/km capacitance and 235 kV line voltage. Determine SIL. (Choose the closest value.)",
+      "answer": "157.4155 MW",
+      "distractors": [
+        "19.37421 MW",
+        "472.2464 MW",
+        "4977.914 MW"
+      ],
+      "solution": "Zc = √(L/C) = √(1.28 × 10⁻³/(10.4 × 10⁻⁹)) Ω; SIL = VLL²/Zc = 235²/Zc MW (line voltage in kV). Closest answer: 157.4155 MW."
+    },
+    {
+      "id": "ve-retired-solving-10356",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "difficulty": "easy",
+      "methodFamily": "maximum-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A linear DC network has Thevenin voltage 72 V and resistance 28 Ω. Determine maximum power to a resistive load. (Choose the closest value.)",
+      "answer": "46.28571 W",
+      "distractors": [
+        "23.14286 W",
+        "185.1429 W",
+        "92.57143 W"
+      ],
+      "solution": "Maximum power occurs at RL = Rth; Pmax = Vth²/(4Rth) = 72²/(4 × 28) W. Closest answer: 46.28571 W."
+    },
+    {
+      "id": "ve-retired-solving-10357",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "resonance-q",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A series RLC circuit has 68 mH, 34 μF and 8.8 Ω. Find the quality factor at resonance. (Choose the closest value.)",
+      "answer": "5.081973",
+      "distractors": [
+        "393.548",
+        "0.196774",
+        "0.1607061"
+      ],
+      "solution": "Q = √(L/C)/R = √(68 × 10⁻³/(34 × 10⁻⁶))/8.8. Closest answer: 5.081973."
+    },
+    {
+      "id": "ve-retired-solving-10358",
+      "subject": "EE",
+      "topic": "Power System Protection",
+      "difficulty": "easy",
+      "methodFamily": "ct-ratio",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 680:5 A current transformer feeds a relay set to 2.2 A secondary pickup. Determine primary pickup. (Choose the closest value.)",
+      "answer": "299.2 A",
+      "distractors": [
+        "0.01617647 A",
+        "680 A",
+        "1496 A"
+      ],
+      "solution": "Iprimary = Isecondary × CT ratio = 2.2 × 680/5 A. Closest answer: 299.2 A."
+    },
+    {
+      "id": "ve-retired-solving-10359",
+      "subject": "EE",
+      "topic": "Industrial Electronics",
+      "difficulty": "medium",
+      "methodFamily": "buck-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An ideal continuous-conduction buck converter has 220 V input, duty ratio 0.68 and 29 Ω load. Find load power. (Choose the closest value.)",
+      "answer": "771.7297 W",
+      "distractors": [
+        "1668.966 W",
+        "1134.897 W",
+        "170.9021 W"
+      ],
+      "solution": "Vo = DVin = 0.68 × 220 V; P = Vo²/R = (0.68 × 220)²/29 W. Closest answer: 771.7297 W."
+    },
+    {
+      "id": "ve-retired-solving-10360",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "rc-charge",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An initially uncharged 340 μF capacitor charges through 6.8 kΩ from 68 V DC. Find capacitor voltage after 1 time constants. (Choose the closest value.)",
+      "answer": "42.9842 V",
+      "distractors": [
+        "50.29151 V",
+        "25.0158 V",
+        "68 V"
+      ],
+      "solution": "At t = 1 RC, Vc = V(1 − exp(−t/RC)) = 68[1 − exp(−1)] V. Closest answer: 42.9842 V."
+    },
+    {
+      "id": "ve-retired-solving-10361",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "rl-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A series RL load has R=30 Ω, X_L=33 Ω and supply 245 V RMS. Find real power. (Choose the closest value.)",
+      "answer": "905.3544 W",
+      "distractors": [
+        "2000.833 W",
+        "995.8899 W",
+        "1345.906 W"
+      ],
+      "solution": "P = V²R/(R² + XL²) = 245² × 30/(30² + 33²) W. Closest answer: 905.3544 W."
+    },
+    {
+      "id": "ve-retired-solving-10362",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "methodFamily": "three-phase-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A balanced three-phase 505 V line-to-line load draws 60 A at 0.7 lagging PF. Find real input power. (Choose the closest value.)",
+      "answer": "36.7368 kW",
+      "distractors": [
+        "21.21 kW",
+        "63.63 kW",
+        "52.48114 kW"
+      ],
+      "solution": "P = √3 VL IL PF/1000 = √3 × 505 × 60 × 0.7/1000 kW. Closest answer: 36.7368 kW."
+    },
+    {
+      "id": "ve-retired-solving-10363",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "pf-correction",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 175 kW inductive load at 0.85 PF is corrected to 0.95 lagging. Find the capacitor rating. (Choose the closest value.)",
+      "answer": "50.93554 kvar",
+      "distractors": [
+        "17.5 kvar",
+        "108.4553 kvar",
+        "57.51972 kvar"
+      ],
+      "solution": "Qc = P[tan(arccos PF1) − tan(arccos PF2)] = 175[tan(arccos 0.85) − tan(arccos 0.95)] kvar. Closest answer: 50.93554 kvar."
+    },
+    {
+      "id": "ve-retired-solving-10364",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "medium",
+      "methodFamily": "transformer-efficiency",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 150 kVA transformer has 400 W core loss and 850 W full-load copper loss. At 70% load and 0.8 PF find efficiency. (Choose the closest value.)",
+      "answer": "99.03733 %",
+      "distractors": [
+        "99.50661 %",
+        "98.53372 %",
+        "98.82934 %"
+      ],
+      "solution": "Pout = (70/100) × 150 × 1000 × 0.8 W; Pcu = (70/100)² × 850 W; η = 100Pout/(Pout + 400 + Pcu) percent. Closest answer: 99.03733 %."
+    },
+    {
+      "id": "ve-retired-solving-10365",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "difficulty": "medium",
+      "methodFamily": "induction-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An induction motor has 45 kW air-gap power, 4.5% slip and 900 W rotational loss. Find shaft output. (Choose the closest value.)",
+      "answer": "42.075 kW",
+      "distractors": [
+        "44.1 kW",
+        "1.125 kW",
+        "42.975 kW"
+      ],
+      "solution": "Pshaft = (1 − slip)Pag − Prot = (1 − 4.5/100) × 45 − 900/1000 kW. Closest answer: 42.075 kW."
+    },
+    {
+      "id": "ve-retired-solving-10366",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "methodFamily": "dc-back-emf",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A DC motor operates at 345 V with armature current 45 A and resistance 0.45 Ω. Neglect brush drop. Determine back EMF. (Choose the closest value.)",
+      "answer": "324.75 V",
+      "distractors": [
+        "365.25 V",
+        "20.25 V",
+        "7.666667 V"
+      ],
+      "solution": "Eb = V − IaRa = 345 − 45 × 0.45 V. Closest answer: 324.75 V."
+    },
+    {
+      "id": "ve-retired-solving-10367",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "difficulty": "medium",
+      "methodFamily": "synchronous-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A cylindrical-rotor synchronous generator has per-phase E=3450 V, V=2625 V, Xs=13 Ω and load angle 15°. Neglect resistance. Determine total three-phase real output. (Choose the closest value.)",
+      "answer": "540.9069 kW",
+      "distractors": [
+        "2018.692 kW",
+        "180.3023 kW",
+        "2089.904 kW"
+      ],
+      "solution": "P = 3EV sin δ/Xs = 3 × 3450 × 2625 × sin(15°)/(13 × 1000) kW. Closest answer: 540.9069 kW."
+    },
+    {
+      "id": "ve-retired-solving-10368",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "methodFamily": "per-unit",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A transformer has 0.13 pu reactance on a 45 MVA base. Convert to 100 MVA at the same voltage base. (Choose the closest value.)",
+      "answer": "0.2888889 pu",
+      "distractors": [
+        "2.222222 pu",
+        "0.0585 pu",
+        "0.13 pu"
+      ],
+      "solution": "At unchanged voltage base, Znew = Zold × Snew/Sold = 0.13 × 100/45 pu. Closest answer: 0.2888889 pu."
+    },
+    {
+      "id": "ve-retired-solving-10369",
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "difficulty": "medium",
+      "methodFamily": "fault-current",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 13.8 kV bus has base 150 MVA and Thevenin reactance 0.225 pu. Prefault voltage is 1 pu. Determine three-phase bolted fault current. (Choose the closest value.)",
+      "answer": "27.89132 kA",
+      "distractors": [
+        "48.30918 kA",
+        "1.411998 kA",
+        "6.275546 kA"
+      ],
+      "solution": "Ibase = Sbase/(√3 VLL) in kA using MVA and kV; If = Ibase × 1/Xpu = 150 × 1/(√3 × 13.8 × 0.225) kA. Closest answer: 27.89132 kA."
+    },
+    {
+      "id": "ve-retired-solving-10370",
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "difficulty": "medium",
+      "methodFamily": "sil",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A lossless three-phase line has 1.3 mH/km inductance, 10.5 nF/km capacitance and 240 kV line voltage. Determine SIL. (Choose the closest value.)",
+      "answer": "163.6988 MW",
+      "distractors": [
+        "491.0964 MW",
+        "20.26747 MW",
+        "5176.61 MW"
+      ],
+      "solution": "Zc = √(L/C) = √(1.3 × 10⁻³/(10.5 × 10⁻⁹)) Ω; SIL = VLL²/Zc = 240²/Zc MW (line voltage in kV). Closest answer: 163.6988 MW."
+    },
+    {
+      "id": "ve-retired-solving-10371",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "difficulty": "easy",
+      "methodFamily": "maximum-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A linear DC network has Thevenin voltage 74 V and resistance 29 Ω. Determine maximum power to a resistive load. (Choose the closest value.)",
+      "answer": "47.2069 W",
+      "distractors": [
+        "94.41379 W",
+        "188.8276 W",
+        "23.60345 W"
+      ],
+      "solution": "Maximum power occurs at RL = Rth; Pmax = Vth²/(4Rth) = 74²/(4 × 29) W. Closest answer: 47.2069 W."
+    },
+    {
+      "id": "ve-retired-solving-10372",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "resonance-q",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A series RLC circuit has 70 mH, 35 μF and 9 Ω. Find the quality factor at resonance. (Choose the closest value.)",
+      "answer": "4.96904",
+      "distractors": [
+        "0.1571348",
+        "402.4922",
+        "0.2012461"
+      ],
+      "solution": "Q = √(L/C)/R = √(70 × 10⁻³/(35 × 10⁻⁶))/9. Closest answer: 4.96904."
+    },
+    {
+      "id": "ve-retired-solving-10373",
+      "subject": "EE",
+      "topic": "Power System Protection",
+      "difficulty": "easy",
+      "methodFamily": "ct-ratio",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 700:5 A current transformer feeds a relay set to 2.25 A secondary pickup. Determine primary pickup. (Choose the closest value.)",
+      "answer": "315 A",
+      "distractors": [
+        "0.01607143 A",
+        "700 A",
+        "1575 A"
+      ],
+      "solution": "Iprimary = Isecondary × CT ratio = 2.25 × 700/5 A. Closest answer: 315 A."
+    },
+    {
+      "id": "ve-retired-solving-10374",
+      "subject": "EE",
+      "topic": "Industrial Electronics",
+      "difficulty": "medium",
+      "methodFamily": "buck-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An ideal continuous-conduction buck converter has 225 V input, duty ratio 0.2 and 30 Ω load. Find load power. (Choose the closest value.)",
+      "answer": "67.5 W",
+      "distractors": [
+        "337.5 W",
+        "1687.5 W",
+        "1080 W"
+      ],
+      "solution": "Vo = DVin = 0.2 × 225 V; P = Vo²/R = (0.2 × 225)²/30 W. Closest answer: 67.5 W."
+    },
+    {
+      "id": "ve-retired-solving-10375",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "rc-charge",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An initially uncharged 350 μF capacitor charges through 7 kΩ from 70 V DC. Find capacitor voltage after 2 time constants. (Choose the closest value.)",
+      "answer": "60.52653 V",
+      "distractors": [
+        "27.54285 V",
+        "9.47347 V",
+        "70 V"
+      ],
+      "solution": "At t = 2 RC, Vc = V(1 − exp(−t/RC)) = 70[1 − exp(−2)] V. Closest answer: 60.52653 V."
+    },
+    {
+      "id": "ve-retired-solving-10376",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "rl-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A series RL load has R=31 Ω, X_L=34 Ω and supply 250 V RMS. Find real power. (Choose the closest value.)",
+      "answer": "915.2102 W",
+      "distractors": [
+        "1358.375 W",
+        "2016.129 W",
+        "1003.779 W"
+      ],
+      "solution": "P = V²R/(R² + XL²) = 250² × 31/(31² + 34²) W. Closest answer: 915.2102 W."
+    },
+    {
+      "id": "ve-retired-solving-10377",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "methodFamily": "three-phase-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A balanced three-phase 510 V line-to-line load draws 62 A at 0.71 lagging PF. Find real input power. (Choose the closest value.)",
+      "answer": "38.88489 kW",
+      "distractors": [
+        "22.4502 kW",
+        "67.3506 kW",
+        "54.76745 kW"
+      ],
+      "solution": "P = √3 VL IL PF/1000 = √3 × 510 × 62 × 0.71/1000 kW. Closest answer: 38.88489 kW."
+    },
+    {
+      "id": "ve-retired-solving-10378",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "pf-correction",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 180 kW inductive load at 0.86 PF is corrected to 0.95 lagging. Find the capacitor rating. (Choose the closest value.)",
+      "answer": "47.64259 kvar",
+      "distractors": [
+        "106.8057 kvar",
+        "16.2 kvar",
+        "59.16314 kvar"
+      ],
+      "solution": "Qc = P[tan(arccos PF1) − tan(arccos PF2)] = 180[tan(arccos 0.86) − tan(arccos 0.95)] kvar. Closest answer: 47.64259 kvar."
+    },
+    {
+      "id": "ve-retired-solving-10379",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "medium",
+      "methodFamily": "transformer-efficiency",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 155 kVA transformer has 410 W core loss and 870 W full-load copper loss. At 70% load and 0.8 PF find efficiency. (Choose the closest value.)",
+      "answer": "99.04572 %",
+      "distractors": [
+        "98.83966 %",
+        "98.54678 %",
+        "99.51127 %"
+      ],
+      "solution": "Pout = (70/100) × 155 × 1000 × 0.8 W; Pcu = (70/100)² × 870 W; η = 100Pout/(Pout + 410 + Pcu) percent. Closest answer: 99.04572 %."
+    },
+    {
+      "id": "ve-retired-solving-10380",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "difficulty": "medium",
+      "methodFamily": "induction-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An induction motor has 46 kW air-gap power, 4.6% slip and 920 W rotational loss. Find shaft output. (Choose the closest value.)",
+      "answer": "42.964 kW",
+      "distractors": [
+        "43.884 kW",
+        "45.08 kW",
+        "1.196 kW"
+      ],
+      "solution": "Pshaft = (1 − slip)Pag − Prot = (1 − 4.6/100) × 46 − 920/1000 kW. Closest answer: 42.964 kW."
+    },
+    {
+      "id": "ve-retired-solving-10381",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "methodFamily": "dc-back-emf",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A DC motor operates at 350 V with armature current 46 A and resistance 0.46 Ω. Neglect brush drop. Determine back EMF. (Choose the closest value.)",
+      "answer": "328.84 V",
+      "distractors": [
+        "371.16 V",
+        "21.16 V",
+        "7.608696 V"
+      ],
+      "solution": "Eb = V − IaRa = 350 − 46 × 0.46 V. Closest answer: 328.84 V."
+    },
+    {
+      "id": "ve-retired-solving-10382",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "difficulty": "medium",
+      "methodFamily": "synchronous-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A cylindrical-rotor synchronous generator has per-phase E=3500 V, V=2650 V, Xs=13.2 Ω and load angle 16°. Neglect resistance. Determine total three-phase real output. (Choose the closest value.)",
+      "answer": "581.031 kW",
+      "distractors": [
+        "193.677 kW",
+        "2026.296 kW",
+        "2107.955 kW"
+      ],
+      "solution": "P = 3EV sin δ/Xs = 3 × 3500 × 2650 × sin(16°)/(13.2 × 1000) kW. Closest answer: 581.031 kW."
+    },
+    {
+      "id": "ve-retired-solving-10383",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "methodFamily": "per-unit",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A transformer has 0.132 pu reactance on a 46 MVA base. Convert to 102 MVA at the same voltage base. (Choose the closest value.)",
+      "answer": "0.2926957 pu",
+      "distractors": [
+        "0.132 pu",
+        "0.05952941 pu",
+        "2.217391 pu"
+      ],
+      "solution": "At unchanged voltage base, Znew = Zold × Snew/Sold = 0.132 × 102/46 pu. Closest answer: 0.2926957 pu."
+    },
+    {
+      "id": "ve-retired-solving-10384",
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "difficulty": "medium",
+      "methodFamily": "fault-current",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 13.8 kV bus has base 155 MVA and Thevenin reactance 0.23 pu. Prefault voltage is 1 pu. Determine three-phase bolted fault current. (Choose the closest value.)",
+      "answer": "28.19448 kA",
+      "distractors": [
+        "6.484731 kA",
+        "48.83428 kA",
+        "1.491488 kA"
+      ],
+      "solution": "Ibase = Sbase/(√3 VLL) in kA using MVA and kV; If = Ibase × 1/Xpu = 155 × 1/(√3 × 13.8 × 0.23) kA. Closest answer: 28.19448 kA."
+    },
+    {
+      "id": "ve-retired-solving-10385",
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "difficulty": "medium",
+      "methodFamily": "sil",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A lossless three-phase line has 1.32 mH/km inductance, 10.6 nF/km capacitance and 245 kV line voltage. Determine SIL. (Choose the closest value.)",
+      "answer": "170.0976 MW",
+      "distractors": [
+        "510.2927 MW",
+        "21.18196 MW",
+        "5378.958 MW"
+      ],
+      "solution": "Zc = √(L/C) = √(1.32 × 10⁻³/(10.6 × 10⁻⁹)) Ω; SIL = VLL²/Zc = 245²/Zc MW (line voltage in kV). Closest answer: 170.0976 MW."
+    },
+    {
+      "id": "ve-retired-solving-10386",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "difficulty": "easy",
+      "methodFamily": "maximum-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A linear DC network has Thevenin voltage 76 V and resistance 30 Ω. Determine maximum power to a resistive load. (Choose the closest value.)",
+      "answer": "48.13333 W",
+      "distractors": [
+        "192.5333 W",
+        "96.26667 W",
+        "24.06667 W"
+      ],
+      "solution": "Maximum power occurs at RL = Rth; Pmax = Vth²/(4Rth) = 76²/(4 × 30) W. Closest answer: 48.13333 W."
+    },
+    {
+      "id": "ve-retired-solving-10387",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "resonance-q",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A series RLC circuit has 72 mH, 36 μF and 9.2 Ω. Find the quality factor at resonance. (Choose the closest value.)",
+      "answer": "4.861017",
+      "distractors": [
+        "0.2057183",
+        "411.4365",
+        "0.1537189"
+      ],
+      "solution": "Q = √(L/C)/R = √(72 × 10⁻³/(36 × 10⁻⁶))/9.2. Closest answer: 4.861017."
+    },
+    {
+      "id": "ve-retired-solving-10388",
+      "subject": "EE",
+      "topic": "Power System Protection",
+      "difficulty": "easy",
+      "methodFamily": "ct-ratio",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 720:5 A current transformer feeds a relay set to 2.3 A secondary pickup. Determine primary pickup. (Choose the closest value.)",
+      "answer": "331.2 A",
+      "distractors": [
+        "1656 A",
+        "0.01597222 A",
+        "720 A"
+      ],
+      "solution": "Iprimary = Isecondary × CT ratio = 2.3 × 720/5 A. Closest answer: 331.2 A."
+    },
+    {
+      "id": "ve-retired-solving-10389",
+      "subject": "EE",
+      "topic": "Industrial Electronics",
+      "difficulty": "medium",
+      "methodFamily": "buck-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An ideal continuous-conduction buck converter has 230 V input, duty ratio 0.22 and 31 Ω load. Find load power. (Choose the closest value.)",
+      "answer": "82.59226 W",
+      "distractors": [
+        "375.4194 W",
+        "1706.452 W",
+        "1038.205 W"
+      ],
+      "solution": "Vo = DVin = 0.22 × 230 V; P = Vo²/R = (0.22 × 230)²/31 W. Closest answer: 82.59226 W."
+    },
+    {
+      "id": "ve-retired-solving-10390",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "rc-charge",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An initially uncharged 360 μF capacitor charges through 7.2 kΩ from 72 V DC. Find capacitor voltage after 3 time constants. (Choose the closest value.)",
+      "answer": "68.41533 V",
+      "distractors": [
+        "3.584669 V",
+        "20.40975 V",
+        "72 V"
+      ],
+      "solution": "At t = 3 RC, Vc = V(1 − exp(−t/RC)) = 72[1 − exp(−3)] V. Closest answer: 68.41533 V."
+    },
+    {
+      "id": "ve-retired-solving-10391",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "rl-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A series RL load has R=32 Ω, X_L=35 Ω and supply 255 V RMS. Find real power. (Choose the closest value.)",
+      "answer": "925.2112 W",
+      "distractors": [
+        "1011.95 W",
+        "2032.031 W",
+        "1371.152 W"
+      ],
+      "solution": "P = V²R/(R² + XL²) = 255² × 32/(32² + 35²) W. Closest answer: 925.2112 W."
+    },
+    {
+      "id": "ve-retired-solving-10392",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "methodFamily": "three-phase-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A balanced three-phase 515 V line-to-line load draws 64 A at 0.72 lagging PF. Find real input power. (Choose the closest value.)",
+      "answer": "41.10364 kW",
+      "distractors": [
+        "57.08839 kW",
+        "23.7312 kW",
+        "71.1936 kW"
+      ],
+      "solution": "P = √3 VL IL PF/1000 = √3 × 515 × 64 × 0.72/1000 kW. Closest answer: 41.10364 kW."
+    },
+    {
+      "id": "ve-retired-solving-10393",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "medium",
+      "methodFamily": "pf-correction",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 185 kW inductive load at 0.87 PF is corrected to 0.95 lagging. Find the capacitor rating. (Choose the closest value.)",
+      "answer": "44.03777 kvar",
+      "distractors": [
+        "104.8443 kvar",
+        "14.8 kvar",
+        "60.80656 kvar"
+      ],
+      "solution": "Qc = P[tan(arccos PF1) − tan(arccos PF2)] = 185[tan(arccos 0.87) − tan(arccos 0.95)] kvar. Closest answer: 44.03777 kvar."
+    },
+    {
+      "id": "ve-retired-solving-10394",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "medium",
+      "methodFamily": "transformer-efficiency",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "A 160 kVA transformer has 420 W core loss and 890 W full-load copper loss. At 70% load and 0.8 PF find efficiency. (Choose the closest value.)",
+      "answer": "99.05357 %",
+      "distractors": [
+        "98.55901 %",
+        "98.84933 %",
+        "99.51564 %"
+      ],
+      "solution": "Pout = (70/100) × 160 × 1000 × 0.8 W; Pcu = (70/100)² × 890 W; η = 100Pout/(Pout + 420 + Pcu) percent. Closest answer: 99.05357 %."
+    },
+    {
+      "id": "ve-retired-solving-10395",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "difficulty": "medium",
+      "methodFamily": "induction-power",
+      "quizType": "SOLVING",
+      "itemType": "FORMULA",
+      "question": "An induction motor has 47 kW air-gap power, 4.7% slip and 940 W rotational loss. Find shaft output. (Choose the closest value.)",
+      "answer": "43.851 kW",
+      "distractors": [
+        "1.269 kW",
+        "46.06 kW",
+        "44.791 kW"
+      ],
+      "solution": "Pshaft = (1 − slip)Pag − Prot = (1 − 4.7/100) × 47 − 940/1000 kW. Closest answer: 43.851 kW."
     }
   ]
 };
@@ -2638,7 +6888,7 @@ function veRenderGuided(){
   const record={guidedVersion:1,guidedAttemptId:id,originalItemId:q.id,methodFamily:track.id,learningStage:q.learningStage,pickedCorrect:ok,chosenText:choice,correctAnswer:q.answer,question:q.question,subject:q.subject,topic:q.topic,itemType:'FORMULA',answeredAt:new Date().toISOString()};
   active.dailyAnswers=active.dailyAnswers||{};active.dailyAnswers[id]=record;
   el('p',ok?'Correct.':'Not quite. Correct answer: '+q.answer,ok?'text-emerald-300 font-bold text-xs':'text-rose-300 font-bold text-xs');el('p',q.solution,'text-slate-300 text-xs');const status=el('p','Saving progress…','text-slate-400 text-xs');
-  try{saveLocalExerciseQuizState(active);await persistUserProfile(active);if(currentAuthUser?.id!==u.id||veGuidedOwner!==u.id||veGuidedTrack!==track.id)return;if(!ok)await veSaveVaultRecord('mistake',{...record,id:crypto.randomUUID(),itemId:id,at:record.answeredAt}).catch(()=>{});status.textContent='Progress recorded.';}catch{status.textContent='Cloud sync unavailable.';}
+  try{saveLocalExerciseQuizState(active);await persistUserProfile(active);if(currentAuthUser?.id!==u.id||veGuidedOwner!==u.id||veGuidedTrack!==track.id)return;if(!ok)await veSaveVaultRecord('mistake',{...record,id:crypto.randomUUID(),itemId:id,at:record.answeredAt}).catch(()=>{});status.textContent='Progress recorded on this device; cloud sync may be pending.';}catch{status.textContent='Cloud sync unavailable.';}
   if(currentAuthUser?.id===u.id&&veGuidedOwner===u.id&&veGuidedTrack===track.id)btn('Continue',()=>veRenderGuided());
  }));
 }
@@ -3047,10 +7297,10 @@ function veRenderGuided(){
         newlyReviewed = true;
 
         const targetCount = validIds.length;
-        if (targetCount === 50 && validIds.every(id=>typeof stored.dailyAnswers?.[id]?.pickedCorrect==='boolean')) {
-          for(const id of validIds)stored.dailyAnswers[id].evaluatedSet=true;
+        if (targetCount > 0 && validIds.every(id=>typeof stored.dailyAnswers?.[id]?.pickedCorrect==='boolean')) {
+          for(const id of validIds){stored.dailyAnswers[id].evaluatedSet=true;stored.dailyAnswers[id].practiceSetSize=targetCount;stored.dailyAnswers[id].fullPracticeSet=targetCount===50;}
           syncRatingDisplay(stored);
-          showToast('50-Item Set Complete! Check Analytics for your Theoretical vs. Solving breakdown.');
+          showToast(targetCount+'-item practice set complete. Check Analytics for your results.');
         }
       }
 
@@ -3075,7 +7325,7 @@ function veRenderGuided(){
       if (countEl) countEl.textContent = `${done} / ${total} Answered`;
       if (barEl) barEl.style.width = `${pct}%`;
       if (homeEl) homeEl.textContent = `${done} / ${total}`;
-      const note=document.getElementById('ve-quiz-eval-note');if(note)note.textContent=done===50?'Evaluation saved.':'Results after 50 answers · 24-hour limit';
+      const note=document.getElementById('ve-quiz-eval-note');if(note)note.textContent=validIds.length&&done===total?'Practice results saved · '+total+' items'+(total<50?' (short set)':''):'Results after completing the available set · 24-hour limit';
       const setHome=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
       setHome('ve-home-review-pct',`${pct}%`);setHome('ve-home-goal-count',`${Math.min(done,10)} / 10`);setHome('ve-review-subject',`${normalizeSubject(user.dailySubject || activeExerciseSubject) || 'Choose a subject'} · Exercise Quiz`);
       const reviewBar=document.getElementById('ve-home-review-bar');if(reviewBar)reviewBar.style.width=`${pct}%`;
