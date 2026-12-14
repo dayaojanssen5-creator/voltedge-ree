@@ -3,6 +3,9 @@
     "api/solve.js": {
       "maxDuration": 60,
       "includeFiles": "{index.html,data/vault.js,data/formula-guides/*.js}"
+    },
+    "api/python-v3.py": {
+      "excludeFiles": "{api/_knowledge/method-bank.js,api/_knowledge/method-proposals.mjs,tests/**,__tests__/**,**/*.test.py,**/test_*.py}"
     }
   },
   "crons": [
