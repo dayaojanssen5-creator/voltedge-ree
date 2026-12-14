@@ -138,3 +138,7 @@ function solveAdditionalEquationText(problem){
  const result=planOwnerEquations({model:input.model,assumption:m.assumption,given,target});
  return result.status==='solved'?{...result,normalizedValue:result.value,value:result.value/units[input.target.unit],unit:input.target.unit}:result;
  }
+
+ // ESAS thermodynamics: reversible heat engine, absolute temperatures in kelvin.
+ models.carnot={assumption:'reversible-heat-engine',valid:{hot:x=>x>0,cold:x=>x>0,eta:x=>x>0&&x<1},equations:[eq('Carnot efficiency',['eta','cold','hot'],{eta:v=>1-v.cold/v.hot,cold:v=>v.hot*(1-v.eta),hot:v=>v.cold/(1-v.eta)},v=>v.eta-(1-v.cold/v.hot))]};
+ semanticModels.carnot={assumption:'reversible-heat-engine',roles:{hot_temperature:['hot',{K:1}],cold_temperature:['cold',{K:1}],efficiency:['eta',{'%':.01,'1':1}]}};
