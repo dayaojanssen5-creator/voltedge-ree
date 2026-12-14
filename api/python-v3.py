@@ -1,6 +1,10 @@
 """V3 structured calculator. AI supplies a registered model and quantities, never code."""
 import math, json, os, hmac, hashlib, re, time
 from http.server import BaseHTTPRequestHandler
+try:
+    from api._knowledge.v3_extra import EXTRA_UNITS, EXTRA_RELATIONS, EXTRA_MODELS, extra_domain
+except ModuleNotFoundError:
+    from _knowledge.v3_extra import EXTRA_UNITS, EXTRA_RELATIONS, EXTRA_MODELS, extra_domain
 
 UNITS = {'J':('energy',1),'eV':('energy',1.602176634e-19),
  'm/s':('speed',1),'cm/s':('speed',.01),'km/h':('speed',1/3.6),
@@ -69,8 +73,17 @@ RELATIONS={
  'rotor_developed_power':('motor',{'developed_power':'power','airgap_power':'power','slip':'fraction'},lambda x:x['developed_power']-x['airgap_power']*(1-x['slip'])),
 }
 
+UNITS.update(EXTRA_UNITS)
+MODELS.update(EXTRA_MODELS)
+RELATIONS.update(EXTRA_RELATIONS)
+
+class MissingData(ValueError):
+    def __init__(self, missing):
+        self.missing=sorted(missing)
+        super().__init__('missing quantities')
+
 def valid_symbolic_value(name,value):
-    return math.isfinite(value) and value>0 and (name!='slip' or value<1) and (name not in {'efficiency','power_factor','load_fraction'} or value<=1) and (name!='poles' or value.is_integer() and int(value)%2==0) and (not name.endswith('_turns') or value.is_integer())
+    return math.isfinite(value) and value>0 and extra_domain(name,value) and (name!='slip' or value<1) and (name not in {'efficiency','power_factor','load_fraction'} or value<=1) and (name!='poles' or value.is_integer() and int(value)%2==0) and (not name.endswith('_turns') or value.is_integer())
 
 def calculate_symbolic(plan):
     if set(plan)!={'model','relations','target','givens','output_unit'}: raise ValueError('symbolic schema')
@@ -83,6 +96,8 @@ def calculate_symbolic(plan):
     if target not in dims or target in givens or not givens or not set(givens)<=set(dims) or len(dims)>10: raise ValueError('incompatible givens or target')
     dim,scale=unit(plan['output_unit'])
     if dim!=dims[target]: raise ValueError('target dimension mismatch')
+    if any(k in {'first_term','nth_term','series_sum','common_difference','beta_gain','voltage_gain'} and v.get('unit')!='1' for k,v in givens.items() if isinstance(v,dict)): raise ValueError('dimensionless number required')
+    if target in {'first_term','nth_term','series_sum','common_difference','beta_gain','voltage_gain'} and plan['output_unit']!='1': raise ValueError('dimensionless number required')
     values={k:float(quantity(v,dims[k])) for k,v in givens.items()}
     if any(not valid_symbolic_value(k,v) for k,v in values.items()): raise ValueError('invalid operating condition')
     try:
@@ -100,7 +115,12 @@ def calculate_symbolic(plan):
             name=next(iter(missing)); sym=symbols[name]
             reduced=expr.subs({symbols[k]:sp.Rational(str(values[k])) for k in fields if k in values})
             if reduced==0: continue
-            roots=sp.solve(reduced,sym)
+            # Fast exact linear route; nonlinear cases retain the symbolic solver.
+            try:
+                poly=sp.Poly(reduced,sym)
+                roots=[-poly.nth(0)/poly.nth(1)] if poly.degree()==1 else sp.solve(reduced,sym)
+            except sp.PolynomialError:
+                roots=sp.solve(reduced,sym)
             candidates=[]
             for root in roots:
                 if root.is_real is not True or root.free_symbols: continue
@@ -110,7 +130,7 @@ def calculate_symbolic(plan):
             if len(candidates)!=1: raise ValueError('no unique admissible root')
             values[name]=candidates[0]; derived.append({'quantity':name,'value_si':candidates[0],'relation':rid}); progress=True
         if not progress: break
-    if target not in values or set(dims)-set(values): raise ValueError('underdetermined equation chain')
+    if target not in values or set(dims)-set(values): raise MissingData(set(dims)-set(values))
     # Validate every selected equation, including redundant constraints, against its term scale.
     for expr in expressions:
         terms=[float(t.subs({symbols[k]:values[k] for k in dims})) for t in sp.Add.make_args(expr)]
@@ -125,7 +145,8 @@ def calculate(plan):
     if plan['model'] not in MODELS: raise ValueError('unsupported model')
     fields,dim,fn=MODELS[plan['model']]
     givens=plan['givens']
-    if not isinstance(givens,dict) or set(givens)!=set(fields): raise ValueError('missing or unexpected quantity')
+    if not isinstance(givens,dict) or set(givens)-set(fields): raise ValueError('unexpected quantity')
+    if set(fields)-set(givens): raise MissingData(set(fields)-set(givens))
     g={k:quantity(givens[k],d) for k,d in fields.items()}
     d,scale=unit(plan['output_unit'])
     if d!=dim: raise ValueError('target dimension mismatch')
@@ -185,6 +206,7 @@ class handler(BaseHTTPRequestHandler):
                 seen.add(item['id'])
                 try:
                     r=calculate(item['plan']); r.update(match_choices(r,item.get('choices'))); r['vault']=calculation_vault_metadata(item['plan']); results.append({'id':item['id'],**r})
+                except MissingData as exc: results.append({'id':item['id'],'status':'missing-information','missing':exc.missing})
                 except (ValueError,KeyError,TypeError,OverflowError,ZeroDivisionError): results.append({'id':item['id'],'status':'unsupported-or-invalid'})
             body=json.dumps({'results':results},allow_nan=False).encode()
         except (ValueError,TypeError,OverflowError): self.send_error(400); return
