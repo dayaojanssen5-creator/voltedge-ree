@@ -928,6 +928,7 @@ export default async function handler(req, res) {
     const v3=useV3?await import('./_knowledge/scan-v3.mjs'):null;
     const proposals=useV3?await import('./_knowledge/method-proposals.mjs'):null;
     const pythonV3=useV3?await import('./_knowledge/python-v3-bridge.mjs'):null;
+    const inputEvidenceV3=useV3?await import('./_knowledge/python-v3-evidence.mjs'):null;
     async function logNotice(kind,source){
       try{await fetch(quotaUrl+'/rest/v1/rpc/ve_log_notice',{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_kind:kind,p_source:source}),signal:AbortSignal.timeout(1500)});}catch{}
     }
@@ -1336,7 +1337,9 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
 
     if(useV3){
       const pendingMethods=[];
-      const plans=pythonV3.pythonRequests(rawProblems,batch,printedChoices);
+      const proposedPlans=pythonV3.pythonRequests(rawProblems,batch,printedChoices);
+      const screened=inputEvidenceV3.screenPythonPlans(proposedPlans,batch);
+      const plans=screened.accepted;
       const pythonUrl=process.env.V3_PYTHON_URL||(process.env.VERCEL_URL?'https://'+process.env.VERCEL_URL+'/api/python-v3':'');
       const pythonResult=deadline-Date.now()>300?await pythonV3.pythonBatch(plans,{url:pythonUrl,secret:process.env.V3_PYTHON_SECRET,timeoutMs:Math.min(2500,deadline-Date.now())}):{status:'deadline-exhausted',results:new Map()};
       const problems=rawProblems.map(item=>{
@@ -1351,11 +1354,12 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         const result=v3.finishV3Candidate(candidate,original,{choices:printedChoices,check:checkSupportedProblem});
         const proposal=proposals.stageMethodProposal(item,{subject,references:v3References,existing:pendingMethods});
         if(proposal)pendingMethods.push(proposal);
-        return pythonV3.applyPythonCheck(result,pythonResult.results.get(item.batchId));
+        const evidenced=inputEvidenceV3.applyInputEvidence(result,screened.evidence.get(item.batchId));
+        return pythonV3.applyPythonCheck(evidenced,pythonResult.results.get(item.batchId));
       });
       return res.status(200).json({problems,model:activeModel,scanVersion:'v3',scanStatus:responsePartial?'PARTIAL':'OK',
         missingIds:batch.filter(q=>!recoveredById.has(q.id)).map(q=>q.id),attempts,retryAfterSeconds,
-        pendingMethods,methodPersistence:'not-configured',pythonStatus:pythonResult.status,pythonPlanned:plans.length,pythonComputed:pythonResult.results.size});
+        pendingMethods,methodPersistence:'not-configured',pythonStatus:pythonResult.status,pythonProposed:proposedPlans.length,pythonEvidenceRejected:proposedPlans.length-plans.length,pythonPlanned:plans.length,pythonComputed:pythonResult.results.size});
     }
     if (quick) {
       const problems = rawProblems.map(item => ({
