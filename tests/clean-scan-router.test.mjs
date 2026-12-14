@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {groqPayload,canFallback,gate} from "../api/_scan/contract.mjs";
+import {extract,requestFor,normalizeBatch} from "../api/_scan/providers.mjs";
+import {planItem} from "../api/_scan/planner.mjs";
+const item={id:"q1",stem:"A balanced three-phase load has line voltage 400 V, line current 25 A and power factor 0.8.",choices:[],type:"numeric",givens:[{name:"line_voltage",value:400,unit:"V"},{name:"line_current",value:25,unit:"A"},{name:"power_factor",value:0.8,unit:"1"}],target:"real_power",targetUnit:"kW",roles:[{quantity:"line_voltage",role:"line",evidence:"line voltage 400 V"},{quantity:"line_current",role:"line",evidence:"line current 25 A"},{quantity:"power_factor",role:"ratio",evidence:"power factor 0.8"}],missingCritical:[]};
+test("Groq strict parameters isolated",()=>{const p=groqPayload("question");assert.equal(p.reasoning_effort,"low");assert.equal(p.response_format.json_schema.strict,true);assert.equal("reasoning_format" in p,false);assert.equal("reasoning_effort" in requestFor("gemini",{text:"x"},"test").body,false);assert.equal(requestFor("openrouter",{text:"x"},"test").body.model,"openrouter/free");});
+test("400 stops, 429 and 503 allow fallback",()=>{assert.equal(canFallback(400),false);assert.equal(canFallback(429),true);assert.equal(canFallback(503),true);});
+test("400 diagnostic without fallback",async()=>{let n=0;const r=await extract({text:"x"},{freeKeys:{groq:"fake",gemini:"fake"},fetcher:async()=>{n++;return {status:400,json:async()=>({error:{code:"invalid_request_error",param:"reasoning_effort"}})};}});assert.equal(n,1);assert.equal(r.attempts[0].errorParam,"reasoning_effort");});
+test("only Groq never switches",async()=>{let n=0;const r=await extract({text:"x"},{only:"groq",freeKeys:{groq:"fake",gemini:"fake"},fetcher:async()=>{n++;return {status:429,json:async()=>({})};}});assert.equal(n,1);assert.equal(r.attempts[0].provider,"groq");});
+test("duplicate IDs rejected",()=>assert.equal(normalizeBatch({items:[item,item]}).items.length,0));
+test("explicit line values produce candidate, not verified",()=>assert.equal(planItem(item).route,"candidate-plan"));
+test("ambiguous voltage and current do not select a choice",()=>assert.equal(planItem({...item,stem:"A balanced three-phase load has 400 V and 25 A."}).route,"review"));
+test("missing target and theory routes",()=>{assert.equal(gate({...item,target:""}).route,"review");assert.equal(gate({...item,type:"theory"}).route,"study");});
