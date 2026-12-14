@@ -98,7 +98,8 @@ export async function pythonBatch(records,{url,secret,fetcher=globalThis.fetch,t
       if(r.status==='unsupported-or-invalid'){results.set(r.id,{status:r.status});continue;}
       if(r.model!==expected.plan.model||r.unit!==expected.plan.output_unit||!Number.isFinite(r.value)||!['unique-match','no-matching-choice','ambiguous-choices','unparseable-choices'].includes(r.status)||r.status==='unique-match'&&!/^[ABCD]$/.test(r.letter))continue;
       if(r.model==='symbolic'&&(r.target!==expected.plan.target||JSON.stringify(r.relations)!==JSON.stringify(expected.plan.relations)))continue;
-      results.set(r.id,{model:r.model,value:r.value,unit:r.unit,status:r.status,letter:r.status==='unique-match'?r.letter:null,...(r.model==='symbolic'?{target:r.target,relations:r.relations}:{})});
+      const vault=r.vault?.status==='available'&&r.vault.referenceOnly===true?{status:'available',referenceOnly:true,linkedFormulaCount:Number.isInteger(r.vault.linkedFormulaCount)?Math.max(0,Math.min(3,r.vault.linkedFormulaCount)):0,linkedModelCount:Number.isInteger(r.vault.linkedModelCount)?Math.max(0,Math.min(3,r.vault.linkedModelCount)):0}: {status:'unavailable',referenceOnly:true};
+      results.set(r.id,{model:r.model,value:r.value,unit:r.unit,status:r.status,letter:r.status==='unique-match'?r.letter:null,vault,...(r.model==='symbolic'?{target:r.target,relations:r.relations}:{})});
    }
    return {status:'completed',results};
  }catch{return {status:'unavailable',results:new Map()};}
@@ -109,4 +110,13 @@ export function applyPythonCheck(candidate,computed){
  const letter=String(candidate.answer||'').match(/^([A-D])[.)]\s+/)?.[1];
  const verificationStatus=computed.status==='unique-match'?(letter===computed.letter?'python-agreement-conditional':'python-disagreement'):('python-'+computed.status);
  return {...candidate,pythonCheck:computed,verificationStatus,calculationChecked:false,reviewRequired:true};
+}
+
+// Compact guidance for batches without electronics/mechanics/math expansion cues.
+// Core models remain available; unfamiliar language can still be solved by AI.
+export function pythonGuidanceForBatch(batch){
+ const text=batch.map(q=>String(q.question||'').slice(0,12000)).join(' ');
+ const extra=/\b(?:bjt|transistor|beta|buck|boost|converter|op[- ]?amp|operational amplifier|rectifier|capacitor|capacitance|rc\b|kinetic|stress|strain|young|modulus|axial|tensile|elongation|triangle|arithmetic|progression|sequence|series sum|hypotenuse|common difference|rotary)\b|β|µF|μF|MPa|GPa/i.test(text);
+ const cut=PYTHON_GUIDANCE.indexOf(' Additional registered symbolic IDs');
+ return extra||cut<0?PYTHON_GUIDANCE:PYTHON_GUIDANCE.slice(0,cut);
 }
