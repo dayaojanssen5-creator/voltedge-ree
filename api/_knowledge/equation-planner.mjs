@@ -114,3 +114,27 @@ function solveAdditionalEquationText(problem){
  const hits=parsed.filter(x=>Math.abs(x.value-result.value)<=x.tol+1e-12);if(hits.length!==1)return null;
  return {...problem,subject:model==='clock'?'ESAS':'EE',itemType:'FORMULA',scanStatus:'OK',answer:hits[0].letter+'. '+hits[0].text,calculationChecked:true,reviewRequired:false,reasoningTopic:model+' equation network',formula:result.steps.map(x=>x.equation).join(' → '),steps:'Given: '+JSON.stringify(given)+'\n'+result.steps.map(x=>x.output+' = '+x.value).join('\n'),calculator:'Use the equation chain.',shortcut:'N/A',keypoints:assumption,distractors:[]};
 }
+
+
+ // Semantic input contract: explicit roles and units, never executable expressions.
+ const semanticModels={
+ dc:{assumption:'single-ohmic-resistor',roles:{voltage:['v',{V:1,kV:1000,mV:.001}],current:['i',{A:1,mA:.001}],resistance:['r',{ohm:1,'Ω':1,kohm:1000}],power:['p',{W:1,kW:1000}]}},
+ clock:{assumption:'constant-clock',roles:{frequency:['f',{Hz:1,kHz:1000,MHz:1e6}],execution_time:['time',{s:1,ms:.001,us:1e-6}],clock_period:['period',{s:1,ms:.001,us:1e-6}],cycle_count:['cycles',{'1':1}]}},
+ solar:{assumption:'steady-pv-operating-point',roles:{output_voltage:['v',{V:1}],output_current:['i',{A:1}],irradiance:['irradiance',{'W/m2':1}],area:['area',{'m2':1,cm2:.0001}],output_power:['p',{W:1,kW:1000}],efficiency:['eta',{'%':.01,'1':1}]}}
+ };
+ export function solveOwnerSemantic(input){
+ if(!input||!Object.hasOwn(semanticModels,input.model))return {status:'unsupported'};
+ const m=semanticModels[input.model];
+ if(input.assumption!==m.assumption||!Array.isArray(input.givens)||!Object.hasOwn(m.roles,input.target?.role))return {status:'unsupported'};
+ const given=Object.create(null);
+ for(const g of input.givens){
+ if(!g||!Object.hasOwn(m.roles,g.role))return {status:'invalid-role'};
+ const [k,units]=m.roles[g.role];
+ if(Object.hasOwn(given,k)||!Object.hasOwn(units,g.unit)||typeof g.value!=='number'||!Number.isFinite(g.value))return {status:'invalid-input'};
+ given[k]=g.value*units[g.unit];
+ }
+ const [target,units]=m.roles[input.target.role];
+ if(Object.hasOwn(given,target)||!Object.hasOwn(units,input.target.unit))return {status:'invalid-target'};
+ const result=planOwnerEquations({model:input.model,assumption:m.assumption,given,target});
+ return result.status==='solved'?{...result,normalizedValue:result.value,value:result.value/units[input.target.unit],unit:input.target.unit}:result;
+ }
