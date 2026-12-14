@@ -353,9 +353,21 @@ const basicPopulationVariance=mkRule('Population variance',s=>/^\s*(?:\d+[.)]\s*
 const basicDeterminant=mkRule('Two by two determinant',s=>requested(s,/\bdeterminant\b/i)&&!/inverse|eigenvalue|minor|cofactor/i.test(s),s=>{
  const m=s.match(/(?:matrix\s*\[\[\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\]\s*,\s*\[\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\]\s*\]|matrix with rows\s*\(\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\)\s*and\s*\(\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\))/i);if(!m)return;const [a,b,c,d]=(m[1]===undefined?m.slice(5,9):m.slice(1,5)).map(Number);return ma(a*d-b*c,'','det(A)=ad−bc',JSON.stringify([[a,b],[c,d]]),'Subtract the off-diagonal product from the diagonal product.','Determinant may be negative or zero.');});
 
+export function analyzeOwnerTarget(stem){
+ const text=String(stem||'').trim();
+ const requests=[...text.matchAll(/\b(?:find|calculate|determine|compute|evaluate|obtain|what\s+(?:is|are|gauge|pressure)|which\s+statement|how\s+(?:much|many))\b/gi)];
+ const last=requests[requests.length-1];
+ if(!last)return null;
+ const request=text.slice(last.index).trim();
+ const context=text.slice(0,last.index).trim();
+ const qualifiers=[...text.matchAll(/\b(?:at least|at most|exactly|without replacement|necessarily|maximum|minimum|gauge|absolute|shaft|input|output|effective|nominal|reversible|rigid|sealed|monthly|annual|definite)\b/gi)].map(m=>m[0].toLowerCase());
+ return {request,context,qualifiers:[...new Set(qualifiers)]};
+}
+
 export function solveOwnerReasoning(problem){
  const q=String(problem.question||''),choices=choicesOf(q);if(choices.length!==4)return null;
  const stem=q.slice(0,choices[0].start);
+ const targetAnalysis=analyzeOwnerTarget(stem);
  if(/figure|diagram|shown below|shown above|unreadable|\[unclear\]|\b(?:NOT|EXCEPT|incorrect|false statement)\b/i.test(stem.replace(/\border does not matter\b/gi,'order irrelevant')))return null;
  const matches=[...rules,...extraRules,...subjectRules,...mixedRules,...novelRules,balancedLinePower,basicPopulationVariance,basicDeterminant].filter(r=>r.match(stem)).map(rule=>({rule,r:rule.solve(stem)})).filter(x=>x.r);if(matches.length===0)return solveOwnerConcept(problem,stem,choices);if(matches.length!==1)return null;
  const {rule,r}=matches[0];if(!r||!Number.isFinite(r.value)||(!r.signed&&r.value<=0))return null;
@@ -373,5 +385,5 @@ export function solveOwnerReasoning(problem){
  }
  if(hits.length>1)return null;
  const answer=hits.length?hits[0].letter+'. '+hits[0].text:'No matching option; calculated '+r.value.toPrecision(7)+' '+r.unit;
- return {...problem,subject:r.subject||'EE',itemType:'FORMULA',scanStatus:'OK',answer,calculationChecked:true,reviewRequired:!hits.length,reasoningTopic:rule.topic,formula:r.formula,steps:'Given:\n'+r.given+'\nRequired:\n'+rule.topic+'\nCalculation:\n'+r.steps+'\nResult: '+r.value.toPrecision(7)+' '+r.unit+'\nVerification: '+r.check,calculator:'Use direct arithmetic or complex mode as applicable; result '+r.value.toPrecision(7)+' '+r.unit,shortcut:'N/A',keypoints:r.check,distractors:[]};
+ return {...problem,subject:r.subject||'EE',itemType:'FORMULA',scanStatus:'OK',answer,calculationChecked:true,reviewRequired:!hits.length,reasoningTopic:rule.topic,targetAnalysis,formula:r.formula,steps:'Given:\n'+r.given+'\nRequired:\n'+rule.topic+'\nCalculation:\n'+r.steps+'\nResult: '+r.value.toPrecision(7)+' '+r.unit+'\nVerification: '+r.check,calculator:'Use direct arithmetic or complex mode as applicable; result '+r.value.toPrecision(7)+' '+r.unit,shortcut:'N/A',keypoints:r.check,distractors:[]};
 }
