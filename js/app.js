@@ -109,10 +109,493 @@
     let exerciseDeckOpened = false;
 
     const EXERCISE_QUESTION_BANK = {
-      ESAS: [],
-      MATH: [],
-      EE: []
-    };
+  "ESAS": [
+    {
+      "id": "ve-study-esas-0001",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A 12 kg body accelerates at 2.5 m/s² on a horizontal surface. Find the net horizontal force.",
+      "answer": "30 N",
+      "distractors": [
+        "4.8 N",
+        "14.5 N",
+        "120 N"
+      ],
+      "solution": "F=ma=12×2.5=30 N."
+    },
+    {
+      "id": "ve-study-esas-0002",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A 4 kg object initially at rest falls through 5 m without air resistance. Use g=9.81 m/s². Find kinetic energy immediately before impact.",
+      "answer": "196.2 J",
+      "distractors": [
+        "98.1 J",
+        "39.24 J",
+        "784.8 J"
+      ],
+      "solution": "Energy conservation: KE=mgh=4×9.81×5=196.2 J."
+    },
+    {
+      "id": "ve-study-esas-0003",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Water flows steadily through a full pipe at 2 m/s. The diameter is reduced from 100 mm to 50 mm. Find the speed in the smaller pipe, assuming incompressible flow.",
+      "answer": "8 m/s",
+      "distractors": [
+        "4 m/s",
+        "1 m/s",
+        "0.5 m/s"
+      ],
+      "solution": "A1v1=A2v2; A1/A2=(100/50)²=4, so v2=8 m/s. Common mistake: using diameter ratio instead of area ratio."
+    },
+    {
+      "id": "ve-study-esas-0004",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A closed system absorbs 600 kJ of heat and performs 230 kJ of work on its surroundings. Neglect kinetic and potential energy changes. Find the internal energy change.",
+      "answer": "+370 kJ",
+      "distractors": [
+        "+830 kJ",
+        "−370 kJ",
+        "−830 kJ"
+      ],
+      "solution": "With work by the system positive, ΔU=Q−W=600−230=370 kJ."
+    },
+    {
+      "id": "ve-study-esas-0005",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A deposit earns 12% nominal annual interest compounded monthly. Find the effective annual rate to two decimal places.",
+      "answer": "12.68%",
+      "distractors": [
+        "12.00%",
+        "1.00%",
+        "13.44%"
+      ],
+      "solution": "i=(1+0.12/12)^12−1=0.126825. Common mistake: using nominal annual rate directly."
+    },
+    {
+      "id": "ve-study-esas-0006",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "An equipment purchase costs ₱80,000 with a ₱10,000 salvage value after 7 years. Determine straight-line annual depreciation.",
+      "answer": "₱10,000",
+      "distractors": [
+        "₱11,428.57",
+        "₱12,857.14",
+        "₱70,000"
+      ],
+      "solution": "Annual depreciation=(80,000−10,000)/7=₱10,000."
+    },
+    {
+      "id": "ve-study-esas-0007",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A uniform steel rod of cross-sectional area 200 mm² carries 30 kN axial tension. Find the average normal tensile stress.",
+      "answer": "150 MPa",
+      "distractors": [
+        "15 MPa",
+        "6 MPa",
+        "600 MPa"
+      ],
+      "solution": "σ=30,000 N/200 mm²=150 N/mm²=150 MPa."
+    },
+    {
+      "id": "ve-study-esas-0008",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "For a body floating at rest in a liquid, neglect surface tension. What equals its weight?",
+      "answer": "Buoyant force",
+      "distractors": [
+        "Mass of displaced liquid",
+        "Pressure at the bottom surface",
+        "Volume of the body"
+      ],
+      "solution": "Net vertical force is zero, so upward buoyancy equals weight."
+    },
+    {
+      "id": "ve-study-esas-0009",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "Which property of a closed system is a state function?",
+      "answer": "Internal energy",
+      "distractors": [
+        "Heat transfer",
+        "Boundary work",
+        "Shaft work"
+      ],
+      "solution": "Internal energy depends on state; heat and work depend on the path."
+    },
+    {
+      "id": "ve-study-esas-0010",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "Which condition is sufficient for the center of mass of a rigid body to have zero translational acceleration?",
+      "answer": "Zero resultant external force",
+      "distractors": [
+        "Zero resultant moment only",
+        "Constant nonzero net force",
+        "Zero velocity at one instant"
+      ],
+      "solution": "Newton's second law for the center of mass: ΣF=ma."
+    }
+  ],
+  "MATH": [
+    {
+      "id": "ve-study-math-0001",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Find the larger real root of 2x²−7x+3=0.",
+      "answer": "3",
+      "distractors": [
+        "0.5",
+        "1.5",
+        "7"
+      ],
+      "solution": "Factor as (2x−1)(x−3)=0; roots 0.5 and 3."
+    },
+    {
+      "id": "ve-study-math-0002",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A vehicle travels 60 km at 40 km/h and another 60 km at 60 km/h. Find the average speed.",
+      "answer": "48 km/h",
+      "distractors": [
+        "50 km/h",
+        "40 km/h",
+        "52 km/h"
+      ],
+      "solution": "Total time=1.5+1=2.5 h. Average=120/2.5=48 km/h. Common mistake: arithmetic mean of speeds."
+    },
+    {
+      "id": "ve-study-math-0003",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Two sides of a triangle measure 5 and 8 units, with an included angle of 60°. Find the third side.",
+      "answer": "7 units",
+      "distractors": [
+        "√89 units",
+        "13 units",
+        "3 units"
+      ],
+      "solution": "Cosine law: c²=25+64−2×5×8×cos60°=49."
+    },
+    {
+      "id": "ve-study-math-0004",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Find the derivative of f(x)=x²eˣ at x=1.",
+      "answer": "3e",
+      "distractors": [
+        "e",
+        "2e",
+        "4e"
+      ],
+      "solution": "Product rule gives f′=eˣ(2x+x²); at 1, f′=3e."
+    },
+    {
+      "id": "ve-study-math-0005",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Evaluate the definite integral of f(x)=x over the interval −2 to 2.",
+      "answer": "0",
+      "distractors": [
+        "4",
+        "−4",
+        "8"
+      ],
+      "solution": "The function is odd over symmetric limits; positive and negative contributions cancel. Common mistake: confusing signed integral with geometric area."
+    },
+    {
+      "id": "ve-study-math-0006",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Determine the determinant of the matrix with first row (4, 3) and second row (2, 5).",
+      "answer": "14",
+      "distractors": [
+        "26",
+        "20",
+        "6"
+      ],
+      "solution": "det=4×5−3×2=14."
+    },
+    {
+      "id": "ve-study-math-0007",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Three independent devices each have probability 0.1 of failure during a test. Find the probability exactly one fails.",
+      "answer": "0.243",
+      "distractors": [
+        "0.081",
+        "0.027",
+        "0.271"
+      ],
+      "solution": "Binomial probability=3×0.1×0.9²=0.243."
+    },
+    {
+      "id": "ve-study-math-0008",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "What does the derivative of a differentiable real function at a point represent geometrically?",
+      "answer": "Slope of its tangent line",
+      "distractors": [
+        "Area under the entire curve",
+        "Always the y-intercept",
+        "Always the curve's maximum"
+      ],
+      "solution": "The derivative is the instantaneous slope, when finite."
+    },
+    {
+      "id": "ve-study-math-0009",
+      "subject": "MATH",
+      "topic": "Numerical Methods and Analysis",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "For a continuous function on [a,b], which condition guarantees at least one root strictly between the endpoints?",
+      "answer": "f(a)f(b)<0",
+      "distractors": [
+        "f(a)f(b)>0",
+        "f(a)=f(b)>0",
+        "The interval length equals one"
+      ],
+      "solution": "Opposite endpoint signs and continuity imply a zero in the interval."
+    },
+    {
+      "id": "ve-study-math-0010",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "For two events with nonzero probabilities, what equation characterizes independence?",
+      "answer": "P(A∩B)=P(A)P(B)",
+      "distractors": [
+        "P(A∩B)=0",
+        "P(A∪B)=P(A)+P(B)",
+        "P(A)=P(B)"
+      ],
+      "solution": "Independence means the joint probability equals the product of the marginal probabilities."
+    }
+  ],
+  "EE": [
+    {
+      "id": "ve-study-ee-0001",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A 48 V ideal source supplies a 12 Ω resistor. Determine the resistor's power dissipation.",
+      "answer": "192 W",
+      "distractors": [
+        "4 W",
+        "48 W",
+        "576 W"
+      ],
+      "solution": "I=48/12=4 A. P=VI=192 W."
+    },
+    {
+      "id": "ve-study-ee-0002",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A 9 Ω and an 18 Ω resistor are connected in parallel, then in series with 4 Ω. Find the equivalent resistance.",
+      "answer": "10 Ω",
+      "distractors": [
+        "13 Ω",
+        "22 Ω",
+        "31 Ω"
+      ],
+      "solution": "Rp=9×18/(9+18)=6 Ω. Add 4 Ω. Common mistake: adding the parallel resistances directly."
+    },
+    {
+      "id": "ve-study-ee-0003",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "An unloaded voltage divider has 3 kΩ and 7 kΩ resistors in series across 20 V. What is the voltage across the 7 kΩ resistor?",
+      "answer": "14 V",
+      "distractors": [
+        "6 V",
+        "8.57 V",
+        "20 V"
+      ],
+      "solution": "V=20×7/(3+7)=14 V."
+    },
+    {
+      "id": "ve-study-ee-0004",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "At a node, 8 A and 5 A enter, while 4 A and an unknown current leave. Find the unknown outgoing current.",
+      "answer": "9 A",
+      "distractors": [
+        "1 A",
+        "13 A",
+        "17 A"
+      ],
+      "solution": "KCL: 8+5=4+I; I=9 A."
+    },
+    {
+      "id": "ve-study-ee-0005",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A sinusoidal voltage of peak value 170 V is applied to a 50 Ω pure resistor. Find average real power.",
+      "answer": "289 W",
+      "distractors": [
+        "578 W",
+        "144.5 W",
+        "3.4 W"
+      ],
+      "solution": "Vrms=170/√2 V; P=170²/(2×50)=289 W. Common mistake: treating peak voltage as RMS."
+    },
+    {
+      "id": "ve-study-ee-0006",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A series RL circuit has R=12 Ω, XL=16 Ω, and 100 V rms supply. Determine real power.",
+      "answer": "300 W",
+      "distractors": [
+        "500 W",
+        "400 W",
+        "833.3 W"
+      ],
+      "solution": "|Z|=√(12²+16²)=20 Ω; I=5 A; P=I²R=300 W."
+    },
+    {
+      "id": "ve-study-ee-0007",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "An ideal single-phase transformer has 800 primary and 200 secondary turns. The primary is supplied at 240 V rms. Find secondary current for an 8 Ω resistive load.",
+      "answer": "7.5 A",
+      "distractors": [
+        "1.875 A",
+        "30 A",
+        "3.75 A"
+      ],
+      "solution": "Vs=240×200/800=60 V; Is=60/8=7.5 A."
+    },
+    {
+      "id": "ve-study-ee-0008",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "Which quantity is identical in each element of a single unbranched series circuit?",
+      "answer": "Current",
+      "distractors": [
+        "Voltage drop",
+        "Power dissipation",
+        "Resistance"
+      ],
+      "solution": "The same charge flow passes through all series elements."
+    },
+    {
+      "id": "ve-study-ee-0009",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "For a pure ideal inductor under sinusoidal steady state, how does current relate to voltage?",
+      "answer": "Current lags voltage by 90°",
+      "distractors": [
+        "Current leads voltage by 90°",
+        "Current and voltage are in phase",
+        "Current lags voltage by 180°"
+      ],
+      "solution": "From v=L di/dt, voltage leads current by 90°."
+    },
+    {
+      "id": "ve-study-ee-0010",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "Why does a transformer not sustain secondary EMF when its core magnetic flux is constant?",
+      "answer": "The time derivative of flux is zero",
+      "distractors": [
+        "The turns ratio becomes zero",
+        "The secondary resistance becomes infinite",
+        "The core permeability becomes zero"
+      ],
+      "solution": "Induced EMF depends on the rate of change of magnetic flux."
+    }
+  ]
+};
 
     const FORMULA_ENHANCEMENTS = [
       {
@@ -1982,7 +2465,7 @@ function calculatorSymbols(value = '') {
                            item.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
                            'text-amber-400 bg-amber-400/15';
         const isDone = reviewedSet.has(item.id) || Boolean(savedAnswers[item.id]);
-        const isConceptual = item.itemType === 'THEORY' || (!isApplicableField(item.formula) && !isApplicableField(item.calculator));
+        const isConceptual = classifyExerciseItem(item)==='THEORY';
         const options = buildChoicesForItem(item, distractorPool);
         const savedPick = savedAnswers[item.id];
 
@@ -4095,7 +4578,7 @@ function veAnswersAgree(question,a,b) {
       if(!veSolveClockAllowed())veSolveClockClear();else if(veSolveClock)veSolveClockPaint();
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner · Development',beta:'Beta · Experimental',regular:'Regular · Stable'}[veAccountRole]);
       document.getElementById('ve-owner-center').hidden=veAccountRole!=='owner';
-      if(veAccountRole==='owner'){const ownerMockSwitch=document.getElementById('ve-owner-mock-switch');if(ownerMockSwitch)ownerMockSwitch.hidden=false;document.getElementById('ve-board-pilot').hidden=false;document.getElementById('ve-mock-access').hidden=true;window.veShowBoardPilot?.();}
+      if(['owner','beta','regular'].includes(veAccountRole)){const ownerMockSwitch=document.getElementById('ve-owner-mock-switch');if(ownerMockSwitch)ownerMockSwitch.hidden=false;window.veShowBoardPilot?.();}
       if(veAccountRole==='owner'){veShowOwnerStats();veLoadNotifications();veLoadBetaRequests();}else if(veAccountRole==='regular'){veLoadBetaStatus();}
       await veLoadLabsFormulas();
       }catch{if(currentAuthUser?.id===uid){veClockRoleRefresh=null;veSolveClockClear();document.getElementById('ve-account-role').textContent='Account: role unavailable';}}
