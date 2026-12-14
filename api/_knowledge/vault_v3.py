@@ -87,6 +87,10 @@ def vault_lookup(question, root=ROOT):
 
 # Exact audited registry-to-title links; unmatched models remain explicitly unlinked.
 MODEL_VAULT_TITLES = {
+  "lossless_impedance": "Surge Impedance & SIL (Surge Impedance Loading)",
+  "shunt_back_emf": "DC Generator EMF & Motor Back-EMF",
+  "two_wire_loop": "Conductor resistance and temperature",
+  "gp_sum": "Arithmetic & Geometric Progressions (AP & GP)",
   "dc_ohm": "Ohm's law and basic DC power",
   "dc_power": "Ohm's law and basic DC power",
   "ohm_voltage": "Ohm's law and basic DC power",

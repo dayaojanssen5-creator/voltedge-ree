@@ -1253,20 +1253,29 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     }
     const unreadable = item => item?.scanStatus === 'UNREADABLE' ||
       /^(?:cannot determine|unreadable|unable to read|illegible|insufficient data|see solution|n\/a)\b/i.test(String(item?.answer || '').trim());
-    for (const { provider, model } of models) {
+    const routeQueue=[...models];
+    for(let routeIndex=0;routeIndex<routeQueue.length+2;routeIndex++){
+      const adaptive=routeIndex>=routeQueue.length;
+      if(adaptive&&(!useV3||!quick||batch.length<4||Date.now()+5000>=deadline))break;
+      const eligible=adaptive?attempts.filter(a=>a.status===200&&!attempts.some(b=>b.provider===a.provider&&b.status===429)).at(-1):routeQueue[routeIndex];
+      if(!eligible)break;
+      const {provider,model}=eligible;
       const remaining = deadline - Date.now();
       const providerBudget=requestedV3 ? Math.min(remaining-3000,models.length>1?Math.floor(48000/models.length):timeoutMs) : remaining;
       if(providerBudget<=0)break;
-      const pendingV3=useV3?v3Batch.filter(q=>!planState(recoveredById.get(q.id)).done):[];
+      const pendingAll=useV3?v3Batch.filter(q=>!planState(recoveredById.get(q.id)).done):[];
+      const pendingV3=adaptive?pendingAll.slice(0,2):pendingAll;
+      if(adaptive&&!pendingV3.some(q=>!recoveredById.has(q.id)||!planState(recoveredById.get(q.id)).done))break;
       if(useV3&&!pendingV3.length)break;
       const requestedIds=useV3?new Set(pendingV3.map(q=>q.id)):expectedIds;
       let requestParts=parts;
-      if(useV3&&recoveredById.size){
+      if(useV3&&(recoveredById.size||adaptive)){
         const repair=pendingV3.map(q=>{const state=planState(recoveredById.get(q.id));return {...q,planRetry:state.reason,sourceIssues:state.issues||[]};});
         requestParts=[...parts.slice(0,-1),{text:JSON.stringify(repair)}];
       }
       const attempt = {provider, model, status: 0};
       if(useV3)attempt.requestedItems=pendingV3.length;
+      if(adaptive)attempt.adaptiveRecovery=true;
       attempts.push(attempt);
       const started = Date.now();
       if (remaining <= 0) break;
@@ -1346,6 +1355,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         const finish = isGemini ? candidate?.finishReason : candidate?.finish_reason;
         const incomplete = !!finish && finish !== (isGemini ? 'STOP' : 'stop');
         if (incomplete) console.warn('[solve]', provider, 'incomplete response', finish);
+        if(requestedV3&&finish)attempt.finishReason=String(finish).slice(0,40);
         // Only recover truncated output for normal token-limit endings, not safety blocks.
         if(requestedV3&&(/^(SAFETY|BLOCKLIST|PROHIBITED_CONTENT|SPII|content_filter|refusal)$/i.test(finish||'')||data?.promptFeedback?.blockReason||candidate?.message?.refusal)){
           attempt.status=422; attempt.reason='provider-content-block';
@@ -1357,6 +1367,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         const servedModel = isGemini ? model : (data?.model || model);
         let parsed;
         try { parsed = parseJsonLoose(raw); } catch {
+          if(requestedV3)attempt.jsonRecovery=true;
           const field = extracting ? 'questions' : 'problems';
           parsed = {scanStatus: 'PARTIAL', [field]: recoverCompleteItems(raw, field)};
         }
@@ -1445,6 +1456,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             }
             break;
           }
+          if(requestedV3)attempt.reason='no-usable-records';
           attempt.status = lastStatus = 502; continue;
         }
         if (!Array.isArray(items) || !items.length || items.some(item =>
@@ -1464,6 +1476,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       } catch (err) {
         lastStatus = err?.name === 'AbortError' ? 504 : 502;
         attempt.status = lastStatus;
+        if(requestedV3)attempt.reason=err?.name==='AbortError'?'timeout':'request-or-response-error';
         console.warn('[solve]', provider, 'request failed', lastStatus);
       } finally { clearTimeout(timer); if([401,403,429,500,502,503,504].includes(attempt.status)) await logNotice('provider',provider); attempt.durationMs = Date.now() - started; if(compactDetail && assignedProvider===undefined)veRecordProvider(provider,model,needsVision,attempt.status,attempt.durationMs); console.info('[solve]', operation || 'solve', provider, model, attempt.status, attempt.durationMs + 'ms'); }
     }

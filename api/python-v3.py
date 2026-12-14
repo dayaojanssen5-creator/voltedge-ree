@@ -100,10 +100,11 @@ def calculate_symbolic(plan):
     if target not in dims or target in givens or not givens or not set(givens)<=set(dims) or len(dims)>10: raise ValueError('incompatible givens or target')
     dim,scale=unit(plan['output_unit'])
     if dim!=dims[target]: raise ValueError('target dimension mismatch')
-    if any(k in {'first_term','nth_term','series_sum','common_difference','beta_gain','voltage_gain'} and v.get('unit')!='1' for k,v in givens.items() if isinstance(v,dict)): raise ValueError('dimensionless number required')
+    if any(k in {'first_term','nth_term','series_sum','common_difference','common_ratio','beta_gain','voltage_gain'} and v.get('unit')!='1' for k,v in givens.items() if isinstance(v,dict)): raise ValueError('dimensionless number required')
     if target in {'first_term','nth_term','series_sum','common_difference','beta_gain','voltage_gain'} and plan['output_unit']!='1': raise ValueError('dimensionless number required')
     values={k:float(quantity(v,dims[k])) for k,v in givens.items()}
     if any(not valid_symbolic_value(k,v) for k,v in values.items()): raise ValueError('invalid operating condition')
+    if 'gp_sum' in ids and (target!='series_sum' or not 2<=values.get('term_count',0)<=100 or values.get('common_ratio',1)==1 or not {'first_term','common_ratio','term_count'}<=set(values)): raise ValueError('unsupported finite GP domain')
     try:
         import sympy as sp
     except ImportError as exc:

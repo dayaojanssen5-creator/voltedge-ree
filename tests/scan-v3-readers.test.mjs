@@ -188,3 +188,23 @@ test('full ten-item V3 handler regression with actual Python, simulated provider
  }
  console.log('V3_HANDLER_REAL_PYTHON 10/10; one simulated provider; Vault accessible 10/10');
 });
+
+
+test('trial 2 registered relationships: real Python with source-grounded plans',async()=>{
+ const q=(value,unit)=>({value,unit});
+ const rows=[
+ ['A series RLC circuit has a resistance of 12 Ω, inductive reactance of 25 Ω and capacitive reactance of 16 Ω. Determine the magnitude of its impedance.',15,'Ω',['series_rlc_magnitude'],'impedance_magnitude',{resistance:q(12,'Ω'),inductive_reactance:q(25,'Ω'),capacitive_reactance:q(16,'Ω')}],
+ ['A transformer has a full-load copper loss of 900 W. Determine its copper loss when operating at two-thirds of its rated current.',400,'W',['transformer_copper_loss'],'copper_loss',{full_load_copper_loss:q(900,'W'),load_fraction:q(2/3,'1')}],
+ ['A capacitor stores 0.18 J of energy when charged to 300 V. Determine its capacitance.',4,'µF',['capacitor_energy'],'capacitance',{energy:q(.18,'J'),voltage:q(300,'V')}],
+ ['A synchronous generator operates at 750 rpm and generates a frequency of 50 Hz. Determine the number of magnetic poles.',8,'poles',['synchronous_speed'],'poles',{synchronous_rpm:q(750,'rpm'),frequency:q(50,'Hz')}],
+ ['A water pump delivers 0.025 m³/s against a total head of 18 m. Its efficiency is 75%. Assuming water density of 1000 kg/m³ and gravitational acceleration of 9.81 m/s², determine the required shaft input power.',5.886,'kW',['pump_input'],'shaft_input_power',{flow:q(.025,'m³/s'),head:q(18,'m'),efficiency:q(75,'%'),density:q(1000,'kg/m³'),gravity:q(9.81,'m/s²')}]
+ ];
+ const batch=[],problems=[];
+ for(const [i,[stem,value,unit,relations,target,givens]] of rows.entries()){
+  const id='trial2-'+i,answer='B. '+value+' '+(unit==='poles'?'':unit);batch.push({id,question:stem+'\nA. '+value/2+' '+(unit==='poles'?'':unit)+'\n'+answer+'\nC. '+value*2+' '+(unit==='poles'?'':unit)+'\nD. '+value*3+' '+(unit==='poles'?'':unit),needsImage:false});
+  problems.push({batchId:id,subject:'EE',itemType:'FORMULA',answer:answer.trim(),scanStatus:'OK',required:target,givens:'Source quantities',pythonPlan:{model:'symbolic',relations,target,givens,output_unit:unit}});
+ }
+ const r=await run([{provider:'groq',payload:{problems}}],{typed:true,realPython:true,body:{batchQuestions:batch,quickAnswer:true}});
+ assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.pythonComputed,5,JSON.stringify(r.reply.pythonPlanDiagnostics));
+ for(const [i,row] of r.reply.problems.entries())assert.ok(Math.abs(row.pythonCheck.value-rows[i][1])<1e-6,JSON.stringify(row));
+});
