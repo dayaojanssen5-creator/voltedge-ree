@@ -90,13 +90,15 @@ export async function pythonBatch(records,{url,secret,fetcher=globalThis.fetch,t
    const resp=await fetcher(dest.toString(),{method:'POST',redirect:'error',headers:{'Content-Type':'application/json','X-V3-Time':stamp,'X-V3-Signature':sign(secret,stamp+'.'+body)},body,signal:AbortSignal.timeout(Math.max(100,Math.min(timeoutMs,3000)))});
    if(!resp.ok)return {status:'unavailable',results:new Map()};
    const payload=await resp.json(),results=new Map();
-   if(!Array.isArray(payload.results))return {status:'invalid-response',results};
+   if(!Array.isArray(payload?.results))return {status:'invalid-response',results};
+   const counts=new Map();
+   for(const r of payload.results){if(r&&typeof r.id==='string')counts.set(r.id,(counts.get(r.id)||0)+1);}
    for(const r of payload.results){
       const expected=records.find(x=>x.id===r?.id);
-      if(!expected||results.has(r.id))continue;
+      if(!expected||counts.get(r.id)!==1||results.has(r.id))continue;
       if(r.status==='missing-information'&&Array.isArray(r.missing)&&r.missing.length<=10&&r.missing.every(x=>typeof x==='string'&&/^[a-z][a-z_]{0,49}$/.test(x))){results.set(r.id,{status:r.status,missing:r.missing});continue;}
       if(r.status==='unsupported-or-invalid'){results.set(r.id,{status:r.status});continue;}
-      if(r.model!==expected.plan.model||r.unit!==expected.plan.output_unit||!Number.isFinite(r.value)||!['unique-match','no-matching-choice','ambiguous-choices','unparseable-choices'].includes(r.status)||r.status==='unique-match'&&!/^[ABCD]$/.test(r.letter))continue;
+      if(r.model!==expected.plan.model||r.unit!==expected.plan.output_unit||!Number.isFinite(r.value)||!['unique-match','no-matching-choice','ambiguous-choices','unparseable-choices'].includes(r.status)||r.status==='unique-match'&&(typeof r.letter!=='string'||!/^[ABCD]$/.test(r.letter)))continue;
       if(r.model==='symbolic'&&(r.target!==expected.plan.target||JSON.stringify(r.relations)!==JSON.stringify(expected.plan.relations)))continue;
       const vault=r.vault?.status==='available'&&r.vault.referenceOnly===true?{status:'available',referenceOnly:true,linkedFormulaCount:Number.isInteger(r.vault.linkedFormulaCount)?Math.max(0,Math.min(3,r.vault.linkedFormulaCount)):0,linkedModelCount:Number.isInteger(r.vault.linkedModelCount)?Math.max(0,Math.min(3,r.vault.linkedModelCount)):0}: {status:'unavailable',referenceOnly:true};
       results.set(r.id,{model:r.model,value:r.value,unit:r.unit,status:r.status,letter:r.status==='unique-match'?r.letter:null,vault,...(r.model==='symbolic'?{target:r.target,relations:r.relations}:{})});
@@ -106,6 +108,7 @@ export async function pythonBatch(records,{url,secret,fetcher=globalThis.fetch,t
 }
 export function applyPythonCheck(candidate,computed){
  if(!computed)return candidate;
+ if(['choice-unconfirmed','interpretation-incomplete','python-input-unconfirmed'].includes(candidate.verificationStatus))return {...candidate,pythonCheck:computed,calculationChecked:false,reviewRequired:true};
  if(['missing-information','unsupported-or-invalid'].includes(computed.status))return {...candidate,pythonCheck:computed,verificationStatus:'python-'+computed.status,calculationChecked:false,reviewRequired:true};
  const letter=String(candidate.answer||'').match(/^([A-D])[.)]\s+/)?.[1];
  const verificationStatus=computed.status==='unique-match'?(letter===computed.letter?'python-agreement-conditional':'python-disagreement'):('python-'+computed.status);
