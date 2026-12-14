@@ -20,7 +20,7 @@
 <section id="caltech" hidden><h1>Calculator Lab</h1><p class="muted">Only Canon F-789SGA (transparent casing) and Casio fx-570MS. Confirm applicable PRC exam rules.</p><div class="grid"><div class="panel"><strong style="color:var(--gold)">Canon F-789SGA</strong><p class="muted">Document mode, input, expected result and manual verification.</p></div><div class="panel"><strong style="color:var(--gold)">Casio fx-570MS</strong><p class="muted">Keep exact model-specific techniques separate.</p></div></div><div id="caltech-editor"></div><div class="panel"><h2>Calculator techniques</h2><div id="caltech-list"></div></div></section>
 <section id="research" hidden><h1>Research Notes</h1><p class="muted">Independent explanations, topic references and worked approaches.</p><div id="research-editor"></div><div class="panel"><h2>Research entries</h2><div id="research-list"></div></div></section>
 <section id="review" hidden><h1>Content Review</h1><p class="muted">Review the technical accuracy and originality of your own content. Marking an entry ready does not publish it.</p><div class="panel"><h2>Review queue</h2><div id="review-list"></div></div><div class="panel"><h2>Local backup</h2><p class="muted">Export your reference metadata and notes as JSON. Local file contents are not included; keep the original files separately. Import merges entries into this browser.</p><div class="row"><button class="btn" id="export">Export metadata &amp; notes</button><label class="btn" style="cursor:pointer">Import backup<input id="import" type="file" accept=".json,application/json" hidden style="display:none"></label></div></div></section>
-<section id="quiz" hidden><h1>Quiz Lab</h1><p class="muted">Experimental sample questions. No production scores or AI calls.</p><div class="panel"><div class="row"><button class="btn" id="lab-confidence">Confidence practice</button><button class="btn" id="lab-recall">Formula recall</button><button class="btn" id="lab-timed">Timed practice</button></div><div id="lab-quiz-body" style="margin-top:14px"></div></div><div class="panel"><h2>Reference-guided EE pilot</h2><p class="muted">Original questions based on standard DC circuits, AC circuits and transformer concepts. No copied review items or source images. Local browser trial only.</p><div class="row"><button class="btn" id="rg-theory">Theoretical · 10</button><button class="btn" id="rg-solving">Solving · 50</button><button class="btn primary" id="rg-mixed">Mixed · 40 + 10</button></div><div id="rg-body" style="margin-top:14px"></div><p id="rg-history" class="muted"></p></div></section>
+<section id="quiz" hidden><h1>Quiz Lab</h1><p class="muted">Experimental sample questions. No production scores or AI calls.</p><div class="panel"><div class="row"><button class="btn" id="lab-confidence">Confidence practice</button><button class="btn" id="lab-recall">Formula recall</button><button class="btn" id="lab-timed">Timed practice</button></div><div id="lab-quiz-body" style="margin-top:14px"></div></div><div class="panel"><h2>Reference-guided EE pilot</h2><p class="muted">Original practice on circuits, transformers, and selected V1–V3 trial topics. No copied review items or source images. Local browser trial only.</p><div class="row"><button class="btn" id="rg-theory">Theoretical · 10</button><button class="btn" id="rg-solving">Solving · 50</button><button class="btn primary" id="rg-mixed">Mixed · 40 + 10</button><button class="btn" id="rg-trials">Verified Scan trials · 8</button></div><div id="rg-body" style="margin-top:14px"></div><p id="rg-history" class="muted"></p></div></section>
 <section id="solver" hidden><h1>Solver Lab</h1><p class="muted">Local Ohm's law prototype for a resistive DC circuit.</p><div class="panel"><form id="lab-ohm"><div class="fields"><label>Voltage (V)<input id="lab-v" type="number" step="any" value="120" required></label><label>Resistance (Ω)<input id="lab-r" type="number" step="any" min="0.000001" value="24" required></label></div><button class="btn primary" style="margin-top:12px">Calculate current</button></form><p id="lab-ohm-result" role="status" style="margin-top:12px"></p></div></section>
 <section id="ui" hidden><h1>UI Lab</h1><p class="muted">Preview a sample quiz card.</p><div class="row"><button id="lab-desktop" class="btn">Desktop width</button><button id="lab-mobile" class="btn">Mobile width</button></div><div class="panel" id="lab-preview" style="margin-top:12px;max-width:100%"><div class="kicker">Independent practice</div><h2>Sample quiz</h2><p>What is the unit of resistance?</p><div class="fields"><div class="item">A. Volt</div><div class="item">B. Ampere</div><div class="item">C. Ohm</div><div class="item">D. Watt</div></div></div></section>
 <section id="release" hidden><h1>Release Checklist</h1><p class="muted">Local checklist only. Checking items does not deploy or grant access.</p><div class="panel" id="lab-checks"></div></section>
@@ -104,14 +104,129 @@ const theory=[
 ['Impedance reflection','How does reflected load resistance scale with primary-to-secondary turns ratio?','With its square','With its reciprocal','With its square root','Independently of the ratio','Rin = n² Rload.'],
 ['Impedance reflection','Why can a transformer help couple a source to a mismatched resistive load?','It changes the apparent load resistance','It changes DC into AC','It removes all source resistance','It generates extra real power','Turns ratio transforms impedance.']
 ];theory.forEach(([topic,q,a,b,c,d,formula],i)=>bank.push({topic,id:'t'+i,q,a,o:[a,b,c,d],formula,type:'Theory'}));
+const verifiedTrials=[
+  {
+    "id": "trial-bjt-emitter",
+    "topic": "BJTs",
+    "q": "A forward-active BJT has a base current of 35 µA and a current gain β of 120. Find the emitter current.",
+    "a": "4.235 mA",
+    "o": [
+      "4.235 mA",
+      "4.200 mA",
+      "0.420 mA",
+      "4.350 mA"
+    ],
+    "formula": "Iₑ = (β + 1)Iᵦ = 121 × 35 µA = 4.235 mA. Using β alone gives collector current.",
+    "type": "Solving"
+  },
+  {
+    "id": "trial-boost-duty",
+    "topic": "DC–DC converters",
+    "q": "An ideal boost converter in continuous conduction raises 18 V to 45 V. Find the duty cycle.",
+    "a": "60%",
+    "o": [
+      "60%",
+      "40%",
+      "50%",
+      "75%"
+    ],
+    "formula": "D = 1 − Vᵢₙ/Vₒᵤₜ = 1 − 18/45 = 0.60. The ratio 18/45 is the off-time fraction.",
+    "type": "Solving"
+  },
+  {
+    "id": "trial-complex-division",
+    "topic": "Complex numbers",
+    "q": "Evaluate (4 + 3j)/(2 − j), where j² = −1.",
+    "a": "1 + 2j",
+    "o": [
+      "1 + 2j",
+      "2 + j",
+      "1 − 2j",
+      "−1 + 2j"
+    ],
+    "formula": "Multiply both numerator and denominator by 2 + j. The numerator becomes 5 + 10j and the denominator is 5.",
+    "type": "Solving"
+  },
+  {
+    "id": "trial-sample-without-replacement",
+    "topic": "Probability",
+    "q": "Three of ten components are defective. Two are drawn without replacement. Find the probability that at least one is defective.",
+    "a": "8/15",
+    "o": [
+      "8/15",
+      "7/15",
+      "1/15",
+      "3/10"
+    ],
+    "formula": "Use the complement: 1 − (7/10)(6/9) = 8/15. The second draw uses 9 remaining components.",
+    "type": "Solving"
+  },
+  {
+    "id": "trial-per-unit-fault",
+    "topic": "Power systems",
+    "q": "A 13.8 kV bus has a Thévenin reactance of 0.20 pu on a 100 MVA three-phase base. For a bolted three-phase fault and 1.0 pu prefault voltage, find the symmetrical RMS fault current.",
+    "a": "20.92 kA",
+    "o": [
+      "20.92 kA",
+      "4.18 kA",
+      "12.08 kA",
+      "36.23 kA"
+    ],
+    "formula": "The fault current is 1/0.20 = 5 pu. Base current is 100 MVA/(√3 × 13.8 kV) = 4.184 kA. Multiply by 5.",
+    "type": "Solving"
+  },
+  {
+    "id": "trial-pump-electrical",
+    "topic": "Fluid mechanics",
+    "q": "A pump moves 0.040 m³/s through a 30 m head. Pump efficiency is 72% and motor efficiency is 90%. Take water density as 1,000 kg/m³ and g = 9.81 m/s². Find the electrical input power.",
+    "a": "18.17 kW",
+    "o": [
+      "18.17 kW",
+      "11.77 kW",
+      "16.35 kW",
+      "20.44 kW"
+    ],
+    "formula": "Hydraulic power is ρgQH = 11.772 kW. Divide by both efficiencies: 11.772/(0.72 × 0.90) = 18.17 kW. Dividing only by pump efficiency gives shaft input.",
+    "type": "Solving"
+  },
+  {
+    "id": "trial-leading-power-factor",
+    "topic": "Power factor correction",
+    "q": "A 30 kW load is compensated from 0.80 lagging to 0.95 leading at unchanged real power. Find the capacitor-bank rating.",
+    "a": "32.36 kvar",
+    "o": [
+      "32.36 kvar",
+      "12.64 kvar",
+      "22.50 kvar",
+      "9.86 kvar"
+    ],
+    "formula": "Initial reactive power is +22.50 kvar; the target is −9.86 kvar. The capacitor provides 32.36 kvar in magnitude. Treating the target as lagging gives 12.64 kvar.",
+    "type": "Solving"
+  },
+  {
+    "id": "trial-gauge-pressure",
+    "topic": "Thermodynamics",
+    "q": "An ideal gas in a sealed rigid vessel cools from 127°C to 47°C. Initially its gauge pressure is 180 kPa; atmospheric pressure stays at 95 kPa absolute. Find the final gauge pressure.",
+    "a": "125.02 kPa",
+    "o": [
+      "125.02 kPa",
+      "220.02 kPa",
+      "144.01 kPa",
+      "95.00 kPa"
+    ],
+    "formula": "Convert to absolute pressure and kelvins before applying P₂/P₁ = T₂/T₁: (180 + 95) × 320.15/400.15 − 95 = 125.02 kPa gauge.",
+    "type": "Solving"
+  }
+];
+bank.push(...verifiedTrials);
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function pick(type,n){const groups=new Map();for(const q of shuffle(bank.filter(x=>x.type===type))){if(!groups.has(q.topic))groups.set(q.topic,[]);groups.get(q.topic).push(q);}const out=[];while(out.length<n){const active=shuffle([...groups.values()].filter(g=>g.length));if(!active.length)break;for(const g of active){if(out.length<n)out.push(g.pop());}}return out;}
 let run;const key='voltlabs-rg-v1';const host=$('rg-body');function get(){try{return JSON.parse(localStorage.getItem(key))||{history:[],mistakes:[]}}catch{return {history:[],mistakes:[]}}}let state=get();function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{tell('Quiz state could not be saved locally.',true)}}function hist(){$('rg-history').textContent='Completed trials: '+state.history.length+' · Retained mistakes: '+state.mistakes.length+' · Browser only';}
-function start(mode){if(run&&run.index<run.items.length&&Date.now()-run.start<86400000&&!confirm('Replace your active trial? Mistakes are retained.'))return;const items=shuffle(mode==='Mixed'?[...pick('Solving',40),...pick('Theory',10)]:pick(mode,mode==='Theory'?10:50)).map(q=>({...q,o:shuffle(q.o)}));run={mode,items,index:0,score:0,start:Date.now()};state.active=run;save();render();}
+function start(mode){if(run&&run.index<run.items.length&&Date.now()-run.start<86400000&&!confirm('Replace your active trial? Mistakes are retained.'))return;const items=shuffle(mode==='Verified Scan trials'?verifiedTrials:mode==='Mixed'?[...pick('Solving',40),...pick('Theory',10)]:pick(mode,mode==='Theory'?10:50)).map(q=>({...q,o:shuffle(q.o)}));run={mode,items,index:0,score:0,start:Date.now()};state.active=run;save();render();}
 function draw(d){const n=document.createElement('div');n.style.cssText='background:#fff;border-radius:8px;padding:8px;max-width:420px';n.innerHTML='<svg viewBox="0 0 320 150" role="img" aria-label="Series circuit with two resistors" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#172b44" stroke-width="2"><path d="M40 58V30H95L100 22L110 38L120 22L130 38L140 22L145 30H260V55L252 60L268 70L252 80L268 90L260 95V125H40V82"/><path d="M22 58H58M30 82H50"/></g><g fill="#172b44" font-size="12"><text x="97" y="15">'+d.r+' Ω</text><text x="274" y="78">'+d.b+' Ω</text><text x="5" y="73">'+d.v+' V</text></g></svg>';return n;}
 function render(){if(!run)return; if(Date.now()-run.start>=86400000){run=null;delete state.active;save();host.replaceChildren(el('p','muted','Trial expired. Mistakes retained.'));return;}if(run.index===run.items.length){state.history.push({mode:run.mode,score:run.score,total:run.items.length,date:Date.now()});host.replaceChildren(el('h2','','Completed: '+run.score+' / '+run.items.length),el('p','muted','Lab result only. No production readiness score.'));run=null;delete state.active;save();hist();return;}
 const q=run.items[run.index];host.replaceChildren(el('p','kicker',q.topic+' · '+q.type+' · '+(run.index+1)+' / '+run.items.length),el('h2','',q.q));if(q.diagram)host.append(draw(q.diagram));const row=el('div','row');host.append(row);let choice='';const submit=button('Submit answer',()=>{if(!choice||!run)return;const ok=choice===q.a;if(ok)run.score++;else state.mistakes.push({id:q.id,topic:q.topic,choice,answer:q.a,date:Date.now()});run.index++;state.active=run;save();hist();row.querySelectorAll('button').forEach(b=>b.disabled=true);host.append(el('p','muted',(ok?'Correct. ':'Correct answer: '+q.a+'. ')+q.formula),button('Next',render,'btn primary'));},'btn primary');submit.disabled=true;for(const v of q.o){const b=button(v,()=>{choice=v;row.querySelectorAll('[data-rg]').forEach(x=>x.classList.toggle('primary',x===b));submit.disabled=false;});b.dataset.rg='1';row.append(b);}row.append(submit);}
-$('rg-theory').onclick=()=>start('Theory');$('rg-solving').onclick=()=>start('Solving');$('rg-mixed').onclick=()=>start('Mixed');if(state.active){run=state.active;render();}hist();
+$('rg-theory').onclick=()=>start('Theory');$('rg-solving').onclick=()=>start('Solving');$('rg-mixed').onclick=()=>start('Mixed');$('rg-trials').onclick=()=>start('Verified Scan trials');if(state.active){run=state.active;render();}hist();
 })();
 
 </script></body></html>
