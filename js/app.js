@@ -2943,7 +2943,10 @@ function veAnswersAgree(question,a,b) {
           const summary=document.createElement('summary');summary.textContent='Owner · Scan diagnostics · '+(veV3PreviewRequested()?'V3 requested':'Legacy mode');panel.append(summary);
           const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font-size:12px';
           pre.textContent=allQuestions().map(q=>{const x=solved.get(q.id);return JSON.stringify({number:getScannedQuestionNumber(q),ocr:q.scanStatus,ocrEvidence:q.ocrEvidence,localTranscription:q.localTranscription,needsImage:q.needsImage,choices:veScanChoices(q.question).length,question:q.question,answer:x?.answer,source:x?.localSolver?'browser calculation':x?.calculationChecked?'server calculation':x?.scanProvider||'pending',review:x?.reviewRequired,choiceConflict:x?veChoiceConflict(q.question,x.answer):null,requestedVersion:veV3PreviewRequested()?'v3':'legacy',actualVersion:x?.actualScanVersion||null,verificationStatus:x?.verificationStatus||null,pythonCheck:x?.pythonCheck||null,pythonInputEvidence:x?.pythonInputEvidence||null,pythonBatch:x?.pythonBatchInfo||null,error:questionErrors.get(q.id)},null,2);}).join('\n\n');
-          if(veV3PreviewRequested())pre.textContent=[JSON.stringify({photoReaders:pages.map(p=>({photo:p.photo,status:p.error?'failed':p.extracted?'read':'pending',model:p.readerModel||null,attempts:p.readerAttempts||[]}))},null,2),pre.textContent].filter(Boolean).join('\n\n');
+          if(veV3PreviewRequested()){
+            const checks=allQuestions().map(q=>{const x=solved.get(q.id);return {number:getScannedQuestionNumber(q),...veV3DiagnosticChecks(q.question,x,'photo',x?.actualScanVersion,q.ocrEvidence)};});
+            pre.textContent=[JSON.stringify({diagnosticSummary:veV3DiagnosticSummary(checks),questionChecks:checks,photoReaders:pages.map(p=>({photo:p.photo,status:p.error?'failed':p.extracted?'read':'pending',model:p.readerModel||null,attempts:p.readerAttempts||[]}))},null,2),pre.textContent].filter(Boolean).join('\n\n');
+          }
           const copy=document.createElement('button');copy.type='button';copy.textContent='Copy diagnostics';copy.style.cssText='margin:8px 0;padding:8px 12px;border:1px solid currentColor;border-radius:8px;font-size:13px';copy.addEventListener('click',async()=>{if(currentAuthUser?.id!==ownerId||veAccountRole!=='owner')return;try{await navigator.clipboard.writeText(pre.textContent);copy.textContent='Copied!';}catch{const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Selected — copy manually';}});panel.append(copy,pre);document.getElementById('ocr-status-box')?.after(panel);
         }
         const percent = total ? Math.min(99, Math.round(solved.size / total * 100)) : 0;
@@ -3375,14 +3378,52 @@ function veAnswersAgree(question,a,b) {
       veHybridStat(source==='photo'?'localPhoto':'localTyped');return result;
     }
 
-    function veShowV3TextDiagnostics(data) {
+
+    // Owner V3 diagnostics: report evidence, not presumed correctness.
+    function veV3DiagnosticChecks(question,item,input='photo',actualVersion=null,ocrEvidence=null){
+      const answer=typeof item?.answer==='string'&&item.answer.trim()!=='';
+      const choices=veScanChoices(question||'');
+      const hasChoices=choices.length===4;
+      const conflict=answer&&(hasChoices||/(?:^|\s)[A-D][.)]/.test(question||''))?veChoiceConflict(question,item.answer):null;
+      const v=actualVersion||null;
+      const evidence=String(ocrEvidence||'').toLowerCase();
+      const independentOcr=input==='text'?'not-applicable-text':
+        /disagree|conflict/.test(evidence)?'disagreement':
+        evidence==='compared'?'limited-numeric-comparison':
+        evidence==='recovered — crop and independent ocr agree'?'independent-recovery-agreement':'unavailable';
+      const check=item?.pythonCheck,status=item?.verificationStatus||null;
+      const computed=Number.isFinite(check?.value);
+      const sourceMatched=item?.pythonInputEvidence?.status==='source-matched';
+      let python='not-performed';
+      if(check){
+        if(!computed)python='unresolved';
+        else if(status==='python-disagreement')python='disagreement';
+        else if(!sourceMatched||v!=='v3')python='input-or-routing-unconfirmed';
+        else if(conflict===true||['choice-unconfirmed','interpretation-incomplete','python-input-unconfirmed'].includes(status))python='answer-or-input-unconfirmed';
+        else if(status==='python-direct-source-conditional'&&item.pythonDirect===true&&(!hasChoices||check.status==='unique-match'))python='direct-calculation-source-conditional';
+        else if(status==='python-agreement-conditional'&&check.status==='unique-match')python='agreement-source-conditional';
+        else python='computed-not-verified';
+      }
+      return {choiceConflicts:conflict===null?'not-checked':conflict?'detected':'none-detected',
+        reviewFlags:item?.reviewRequired===true?'required':item?.reviewRequired===false&&answer?'none':'unconfirmed',
+        independentOcrVerification:independentOcr,
+        actualV3Routing:v==='v3'?'confirmed':v?'unexpected-version':'unconfirmed',
+        pythonCalculationVerification:python};
+    }
+    function veV3DiagnosticSummary(rows){
+      const fields=['choiceConflicts','reviewFlags','independentOcrVerification','actualV3Routing','pythonCalculationVerification'];
+      return {total:rows.length,...Object.fromEntries(fields.map(k=>[k,rows.reduce((out,row)=>{const label=row[k];out[label]=(out[label]||0)+1;return out;},{})]))};
+    }
+
+    function veShowV3TextDiagnostics(data,question) {
       const host=document.getElementById('auto-result-wrapper');
       if(!host)return;
       const panel=document.createElement('details');
       panel.id='ve-v3-text-diagnostics';
       const title=document.createElement('summary');
       title.textContent='Owner · V3 Text Solver diagnostics';
-      const fields={input:'text',ocrTested:false,scanVersion:data.scanVersion,
+      const checks=(data.problems||[]).map(item=>({number:getScannedQuestionNumber({question}),answer:item.answer,...veV3DiagnosticChecks(question,item,'text',data.scanVersion,null),verificationStatus:item.verificationStatus??null,pythonCheck:item.pythonCheck??null,pythonInputEvidence:item.pythonInputEvidence??null}));
+      const fields={input:'text',ocrTested:false,scanVersion:data.scanVersion,diagnosticSummary:veV3DiagnosticSummary(checks),questions:checks,
         pythonStatus:data.pythonStatus??null,pythonComputed:data.pythonComputed??null,
         pythonPlanned:data.pythonPlanned??null,pythonProposed:data.pythonProposed??null,
         pythonEvidenceRejected:data.pythonEvidenceRejected??null,
@@ -3450,7 +3491,7 @@ function veAnswersAgree(question,a,b) {
           draftId:`w_${Date.now()}_text${i}`,quickOnly:quickText}));
         for(const item of withIds) veQuickContext.set(item.draftId,{owner,question:item.question,image:null});
         const savedCount = await renderAutoResultCards(withIds,{save:false});
-        if(textV3&&owner===currentAuthUser?.id)veShowV3TextDiagnostics(data);
+        if(textV3&&owner===currentAuthUser?.id)veShowV3TextDiagnostics(data,textPrompt);
         veSolveClockFinish(data.scanStatus==='PARTIAL'?'Partial':'Completed',withIds.filter(x=>x.answer).length);
         if (savedCount > 0) {
           showToast(`Solved & saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}`);
