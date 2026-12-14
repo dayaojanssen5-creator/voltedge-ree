@@ -1135,7 +1135,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       v3Batch=batch.map(q=>({id:q.id,question:q.question,needsImage:q.needsImage===true,
         vaultGuidance:retrieveVaultReferences([q.question],true,v3References,true).slice(0,700),
         methodGuidance:retrieveOwnerMethods([q.question]).slice(0,1100)}));
-      effectiveInstruction=v3.buildV3Prompt(quick,calculatorModel)+'\n'+pythonV3.PYTHON_GUIDANCE;
+      effectiveInstruction=v3.buildV3Prompt(quick,calculatorModel)+'\n'+pythonV3.pythonGuidanceForBatch(batch);
       effectiveInstruction+=' For each item include gap: existing, missing, or uncertain. Only for a genuinely missing reusable mathematical method, optionally provide method: {title, formula, variables, conditions, procedure}, using symbolic relationships and original general instructions only. Never include question wording, choices, final answers, personal data or approval status in method. Use gap uncertain if unsure. Method proposals are not verified. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
     }
     const parts = [{ text: effectiveInstruction }];
@@ -1352,7 +1352,9 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const screened=inputEvidenceV3.screenPythonPlans(proposedPlans,batch);
       const plans=screened.accepted;
       const pythonUrl=process.env.V3_PYTHON_URL||(process.env.VERCEL_URL?'https://'+process.env.VERCEL_URL+'/api/python-v3':'');
+      const pythonStarted=Date.now();
       const pythonResult=deadline-Date.now()>300?await pythonV3.pythonBatch(plans,{url:pythonUrl,secret:process.env.V3_PYTHON_SECRET,timeoutMs:Math.min(2500,deadline-Date.now())}):{status:'deadline-exhausted',results:new Map()};
+      const pythonDurationMs=Date.now()-pythonStarted;
       const problems=rawProblems.map(item=>{
         const original=batch.find(q=>q.id===item.batchId);
         const subject=['EE','ESAS','MATH'].includes(item.subject)?item.subject:'EE';
@@ -1363,14 +1365,13 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             keypoints:sanitizeMathProse(item.keypoints||'N/A'),shortcut:sanitizeShortcutField(item.shortcut||'N/A',itemType),
             calculator:itemType==='THEORY'?'N/A':sanitizePlainField(calculatorSymbols(item.calculator||'N/A')),distractors:[]})};
         const result=v3.finishV3Candidate(candidate,original,{choices:printedChoices,check:checkSupportedProblem});
-        const proposal=proposals.stageMethodProposal(item,{subject,references:v3References,existing:pendingMethods});
-        if(proposal)pendingMethods.push(proposal);
+        // Solve-only consent: do not generate or retain shared learning proposals from user submissions.
         const evidenced=inputEvidenceV3.applyInputEvidence(result,screened.evidence.get(item.batchId));
         return pythonV3.applyPythonCheck(evidenced,pythonResult.results.get(item.batchId));
       });
       return res.status(200).json({problems,model:activeModel,scanVersion:'v3',scanStatus:responsePartial?'PARTIAL':'OK',
         missingIds:batch.filter(q=>!recoveredById.has(q.id)).map(q=>q.id),attempts,retryAfterSeconds,
-        pendingMethods,methodPersistence:'not-configured',pythonStatus:pythonResult.status,pythonProposed:proposedPlans.length,pythonEvidenceRejected:proposedPlans.length-plans.length,pythonPlanned:plans.length,pythonComputed:pythonResult.results.size});
+        pendingMethods,methodPersistence:'disabled-solve-only',pythonStatus:pythonResult.status,pythonDurationMs,pythonProposed:proposedPlans.length,pythonEvidenceRejected:proposedPlans.length-plans.length,pythonPlanned:plans.length,pythonComputed:[...pythonResult.results.values()].filter(r=>Number.isFinite(r.value)).length,pythonUnresolved:[...pythonResult.results.values()].filter(r=>!Number.isFinite(r.value)).length});
     }
     if (quick) {
       const problems = rawProblems.map(item => ({
