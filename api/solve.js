@@ -931,6 +931,8 @@ export default async function handler(req, res) {
       if(!allowed)return res.status(403).json({error:'Scan is temporarily under maintenance for regular accounts.'});
     }
     const requestedV3=req.body?.scanVersion==='v3';
+    // The dedicated V3 preview must never silently run legacy provider routes.
+    if(process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='scan-v3'&&!requestedV3)return res.status(403).json({error:'This preview requires Scan V3 mode. Reopen the preview link with ?scan=v3.'});
     if(requestedV3&&!v3PreviewEnabled(process.env))return res.status(403).json({error:'Scan V3 preview is disabled or not configured.'});
     let ownerMethodBank=false;
     if(requestedV3||(req.body?.ownerMethodBank===true && operation!=='extract')){
