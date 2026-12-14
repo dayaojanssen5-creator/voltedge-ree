@@ -156,6 +156,16 @@ def match_choices(result,choices):
         if abs(value-displayed)<=.5*resolution+1e-12*max(abs(value),abs(displayed),resolution): hits.append(c['letter'])
     return {'status':'unique-match','letter':hits[0]} if len(hits)==1 else {'status':'no-matching-choice' if not hits else 'ambiguous-choices'}
 
+def calculation_vault_metadata(plan):
+    try:
+        try:
+            from api._knowledge.vault_v3 import lookup_for_plan
+        except ModuleNotFoundError:
+            from _knowledge.vault_v3 import lookup_for_plan
+        return lookup_for_plan(plan)
+    except (ImportError, OSError, ValueError, TypeError, KeyError):
+        return {'status':'unavailable','referenceOnly':True}
+
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
         secret=os.environ.get('V3_PYTHON_SECRET','')
@@ -174,7 +184,7 @@ class handler(BaseHTTPRequestHandler):
                 if not isinstance(item,dict) or not isinstance(item.get('id'),str) or not 1<=len(item['id'])<=100 or item['id'] in seen: raise ValueError('id')
                 seen.add(item['id'])
                 try:
-                    r=calculate(item['plan']); r.update(match_choices(r,item.get('choices'))); results.append({'id':item['id'],**r})
+                    r=calculate(item['plan']); r.update(match_choices(r,item.get('choices'))); r['vault']=calculation_vault_metadata(item['plan']); results.append({'id':item['id'],**r})
                 except (ValueError,KeyError,TypeError,OverflowError,ZeroDivisionError): results.append({'id':item['id'],'status':'unsupported-or-invalid'})
             body=json.dumps({'results':results},allow_nan=False).encode()
         except (ValueError,TypeError,OverflowError): self.send_error(400); return
