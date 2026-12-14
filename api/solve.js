@@ -937,6 +937,29 @@ export default async function handler(req, res) {
       }catch{}
       if(!allowed)return res.status(403).json({error:'Scan is temporarily under maintenance for regular accounts.'});
     }
+    const cleanBranch=process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='scan-clean-rebuild';
+    const requestedClean=req.body?.scanVersion==='clean';
+    if(cleanBranch||requestedClean){
+      if(!cleanBranch||!requestedClean||process.env.CLEAN_SCAN_ENABLED!=='true')return res.status(403).json({error:'Clean Scan preview disabled or version missing.'});
+      let owner=false;
+      try{
+        const rr=await fetch(quotaUrl+'/rest/v1/ve_account_roles?select=role&user_id=eq.'+encodeURIComponent(account.id),{headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey},signal:AbortSignal.timeout(1500)});
+        if(rr.ok){const rows=await rr.json();owner=Array.isArray(rows)&&rows.length===1&&rows[0].role==='owner';}
+      }catch{}
+      if(!owner)return res.status(403).json({error:'Owner preview only.'});
+      if(!v3AccountConsentAllowed(account))return res.status(403).json({error:'Account scan permission required.'});
+      if(imageBase64||operation==='extract'||req.body?.image||req.body?.hasPhotoInput||batchQuestions?.some?.(q=>q.needsImage!==false))return res.status(409).json({error:'Photo verification held pending independent OCR.'});
+      if(operation!=='clean-text'||typeof textPrompt!=='string'||!textPrompt.trim()||textPrompt.length>12000)return res.status(400).json({error:'Provide one text question with printed choices.'});
+      const {orchestrate}=await import('./_scan/orchestrator.mjs');
+      const result=await orchestrate({text:textPrompt},{reserve:async()=>{
+        try{
+          const rr=await fetch(quotaUrl+'/rest/v1/rpc/ve_reserve_ai',{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_user:account.id,p_scan:true}),signal:AbortSignal.timeout(2500)});
+          if(!rr.ok)return false;
+          return (await rr.json())?.ok===true;
+        }catch{return false;}
+      }});
+      return res.status(result.error?503:200).json(result);
+    }
     const requestedV3=req.body?.scanVersion==='v3';
     // The dedicated V3 preview must never silently run legacy provider routes.
     if(process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='scan-v3'&&!requestedV3)return res.status(403).json({error:'This preview requires Scan V3 mode. Reopen the preview link with ?scan=v3.'});
