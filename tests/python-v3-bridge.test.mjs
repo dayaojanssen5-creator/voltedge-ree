@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {pythonRequests,pythonBatch,applyPythonCheck} from '../api/_knowledge/python-v3-bridge.mjs';
+import {pythonRequests,pythonBatch,applyPythonCheck,pythonGuidanceForBatch,PYTHON_GUIDANCE} from '../api/_knowledge/python-v3-bridge.mjs';
 const p={model:'center_tap_rectifier_piv',givens:{half_secondary_rms:{value:80,unit:'V'}},output_unit:'V'};
 const item={batchId:'q1',itemType:'FORMULA',pythonPlan:p};
 const question={id:'q1',needsImage:false,question:'A center-tapped rectifier has 80 V RMS per half. Find PIV.'};
@@ -67,3 +67,34 @@ test('expanded motor power only accepts supported operating context',()=>{
  assert.equal(eeRequest('An induction machine is generating.',relations,'developed_power',givens,'kW'),0);
 });
 test('original DC model remains available',()=>assert.equal(eeRequest('A resistor.',['dc_ohm'],'voltage',{current:eeUnit(2,'A'),resistance:eeUnit(3,'Ω')},'V'),1));
+
+const exU=(value,unit)=>({value,unit});
+const exPlan=(relations,target,givens,question,output_unit='1')=>pythonRequests([{batchId:'ex1',itemType:'FORMULA',pythonPlan:{model:'symbolic',relations,target,givens,output_unit}}],[{id:'ex1',needsImage:false,question}],()=>[]);
+test('automatic DC chain fills intermediate current, not new givens',()=>{
+ const r=exPlan(['dc_power'],'power',{voltage:exU(48,'V'),resistance:exU(12,'Ω')},'A resistor receives 48 V and has 12 Ω. Find power.','W');
+ assert.deepEqual(r[0].plan.relations,['dc_ohm','dc_power']);
+ assert.equal(Object.keys(r[0].plan.givens).length,2);
+});
+test('automatic BJT chain solves emitter current',()=>{
+ const r=exPlan(['bjt_kcl'],'emitter_current',{base_current:exU(40,'µA'),beta_gain:exU(125,'1')},'A forward-active BJT has base current 40 µA and beta 125. Find emitter current.','mA');
+ assert.deepEqual(r[0].plan.relations,['bjt_gain','bjt_kcl']);
+});
+test('BJT saturation is not accepted',()=>assert.equal(exPlan(['bjt_gain'],'collector_current',{base_current:exU(40,'µA'),beta_gain:exU(125,'1')},'A saturated BJT has base current 40 µA and beta 125. Find collector current.','mA').length,0));
+test('buck requires ideal continuous conduction',()=>{
+ const g={input_voltage:exU(48,'V'),duty_cycle:exU(25,'%')};
+ assert.equal(exPlan(['buck_ideal'],'output_voltage',g,'An ideal buck converter in CCM has input voltage 48 V and duty cycle 25%. Find output voltage.','V').length,1);
+ assert.equal(exPlan(['buck_ideal'],'output_voltage',g,'A buck converter has input voltage 48 V and duty cycle 25%. Find output voltage.','V').length,0);
+});
+test('unresolved quantities are not a verified result',()=>{
+ const x=applyPythonCheck({answer:'A. 12 W'},{status:'missing-information',missing:['current']});
+ assert.equal(x.verificationStatus,'python-missing-information');assert.equal(x.calculationChecked,false);assert.equal(x.reviewRequired,true);
+});
+test('typed missing-data response survives bridge',async()=>{
+ const records=exPlan(['dc_ohm'],'voltage',{current:exU(2,'A')},'A resistor carries 2 A. Find voltage.','V');
+ const x=await pythonBatch(records,{url:'https://test.invalid/api/python-v3',secret:'s'.repeat(32),sign:()=> 'mock',fetcher:async()=>({ok:true,json:async()=>({results:[{id:'ex1',status:'missing-information',missing:['resistance','voltage']}]})})});
+ assert.equal(x.results.get('ex1').status,'missing-information');
+});
+test('compact prompts avoid irrelevant expanded guidance',()=>{
+ assert.equal(pythonGuidanceForBatch([{question:'Find the current of an ideal boost converter.'}]),PYTHON_GUIDANCE);
+ assert.ok(pythonGuidanceForBatch([{question:'Find synchronous speed of a motor.'}]).length<PYTHON_GUIDANCE.length);
+});
