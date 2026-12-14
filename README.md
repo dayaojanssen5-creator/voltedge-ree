@@ -29,3 +29,21 @@ Production: https://voltedge-ree.vercel.app/ . Main branch is the deployment sou
 Test account login, scans (including unclear photos and diagram-dependent questions), quick/detailed consistency, original answer choices, supported calculations, rate-limit fallback, save/reload, mobile layout, and quiz progress. Regression examples: 100 cd lamp 2 m above center of a 3 m square horizontal table gives corner illuminance 0.749776 fc; 100 kVA transformer at 75% load, 98% maximum efficiency and unity PF gives iron loss 765.306 W. Verify inputs and assumptions before applying these examples. Test all changes on representative variants and cases with no matching option. Do not claim guaranteed AI correctness.
 
 This document records maintenance policy and planned work; it does not certify that pending features or live deployment tests are complete.
+
+### Owner Scan V3 reader fallback
+
+The V3 Owner preview orders photo readers as Gemini → Groq → OpenRouter, skipping
+providers without a key. For text-only requests it starts with Groq. Requests are
+sequential and remain subject to the existing AI request budget. If available
+readers disagree on a number or unit in a re-read, the item is held for review.
+
+Set optional sensitive Preview variables only on the `scan-v3` branch:
+- `V3_GEMINI_FREE_API_KEY`: key from a confirmed unbilled Gemini API project.
+- `V3_GROQ_FREE_API_KEY`: key from a confirmed Groq Free organization.
+
+The legacy Gemini/Groq keys are intentionally not reused. OpenRouter uses
+`openrouter/free` only. The optional keys must stay unset until their account
+billing tier is verified; their names do not enforce a provider's billing plan.
+Use an authorized test image, and inspect Copy diagnostics for reader attempts
+and whether the original question produced a Python plan. A successful reader
+or solve response is not proof of Python execution or answer accuracy.

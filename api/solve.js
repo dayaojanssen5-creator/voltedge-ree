@@ -957,20 +957,21 @@ export default async function handler(req, res) {
       return await rr.json();
     }
     const calculatorModel = new Set(["auto","Canon F-789SGA","Casio fx-570MS"]).has(requestedCalculator) ? requestedCalculator : 'auto';
-    const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+    // V3 must never borrow a legacy credential whose billing tier is unknown.
+    const apiKey = (process.env[requestedV3?'V3_GEMINI_FREE_API_KEY':'GEMINI_API_KEY'] || '').trim();
 
     const routerKey = (process.env.OPENROUTER_API_KEY || '').trim();
-    const groqKey = (process.env.GROQ_API_KEY || '').trim();
+    const groqKey = (process.env[requestedV3?'V3_GROQ_FREE_API_KEY':'GROQ_API_KEY'] || '').trim();
     const nvidiaKey = process.env.ENABLE_NVIDIA === 'true' ? (process.env.NVIDIA_API_KEY || '').trim() : '';
     const nvidiaVisionModel = (process.env.NVIDIA_VISION_MODEL || '').trim();
     const nvidiaTextModel = (process.env.NVIDIA_TEXT_MODEL || nvidiaVisionModel).trim();
     const openaiKey = process.env.ENABLE_OPENAI === 'true' ? (process.env.OPENAI_API_KEY || '').trim() : '';
     const openaiModel = (process.env.OPENAI_MODEL || 'gpt-4.1-mini').trim();
     if (!apiKey && !routerKey && !groqKey && !openaiKey && !(nvidiaKey && (nvidiaVisionModel || nvidiaTextModel))) {
-      return res.status(500).json({ error: 'No AI API key configured on the server.' });
+      return requestedV3 ? res.status(503).json({error:'No compatible AI provider configured.'}) : res.status(500).json({ error: 'No AI API key configured on the server.' });
     }
     const visionModels = [
-      ...(apiKey ? [{ provider: 'gemini', model: (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim().replace(/^models\//i, '') }] : []),
+      ...(apiKey ? [{ provider: 'gemini', model: (requestedV3 ? 'gemini-3.5-flash-lite' : process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim().replace(/^models\//i, '') }] : []),
       ...(routerKey ? [{ provider: 'openrouter', model: 'openrouter/free' }] : [])
     ];
 
@@ -1035,16 +1036,20 @@ export default async function handler(req, res) {
       ...(openaiKey && !extracting && !needsVision && !quick ? [{provider:'openai',model:openaiModel}] : []),
       ...visionModels
     ];
-    if(requestedV3)models=models.filter(m=>m.provider==='openrouter'&&m.model==='openrouter/free');
-    if (targetNumber !== null) models.sort((a,b)=>(a.provider==='nvidia'?0:a.provider==='groq'?2:1)-(b.provider==='nvidia'?0:b.provider==='groq'?2:1));
+    if(requestedV3){
+      const priority=needsVision ? (preferFallback ? ['groq','gemini','openrouter'] : ['gemini','groq','openrouter']) : ['groq','gemini','openrouter'];
+      models=models.filter(m=>priority.includes(m.provider)&&(m.provider!=='openrouter'||m.model==='openrouter/free'))
+        .sort((a,b)=>priority.indexOf(a.provider)-priority.indexOf(b.provider));
+    }
+    if (!requestedV3 && targetNumber !== null) models.sort((a,b)=>(a.provider==='nvidia'?0:a.provider==='groq'?2:1)-(b.provider==='nvidia'?0:b.provider==='groq'?2:1));
     // A scheduled batch uses exactly one provider; client redistributes only missing IDs.
-    if (batching && assignedProvider !== undefined) {
+    if (!requestedV3 && batching && assignedProvider !== undefined) {
       if (!['groq','gemini','openrouter'].includes(assignedProvider)) return res.status(400).json({error:'Invalid provider assignment.'});
       // Preserve scheduled routing. On a detailed Groq text batch, try the optional
       // OpenAI fallback only if the assigned Groq attempt fails.
       models = models.filter(m => m.provider === assignedProvider || (assignedProvider === 'groq' && ['nvidia','openai'].includes(m.provider)));
     }
-    if(compactDetail && assignedProvider===undefined)models=veRankProviders(models,needsVision);
+    if(!requestedV3&&compactDetail&&assignedProvider===undefined)models=veRankProviders(models,needsVision);
     if (!models.length) return localChecked.length ? res.status(200).json({problems:localChecked,model:'local-calculation',scanStatus:'PARTIAL',missingIds:batch.map(q=>q.id),attempts:[]}) : res.status(503).json({error: 'No compatible AI provider configured.'});
     if (!imageBase64 && !batching && (!textPrompt || !String(textPrompt).trim())) {
       return res.status(400).json({ error: 'Provide an image or text prompt to solve.' });
@@ -1181,10 +1186,14 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     let retryAfterSeconds = 0;
     const expectedIds = new Set(batch.map(q => q.id));
     const recoveredById = new Map();
+    const conflictingReads = new Set();
+    let firstUnverified = null;
     const unreadable = item => item?.scanStatus === 'UNREADABLE' ||
       /^(?:cannot determine|unreadable|unable to read|illegible|insufficient data|see solution|n\/a)\b/i.test(String(item?.answer || '').trim());
     for (const { provider, model } of models) {
       const remaining = deadline - Date.now();
+      const providerBudget=requestedV3 ? Math.min(remaining-3000,models.length>1?Math.floor(48000/models.length):timeoutMs) : remaining;
+      if(providerBudget<=0)break;
       const attempt = {provider, model, status: 0};
       attempts.push(attempt);
       const started = Date.now();
@@ -1194,7 +1203,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       if(!reservation?.ok){lastStatus=429;attempt.status=429;break;}
       if(extracting && targetNumber===null)scanReserved=true;
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), Math.min(timeoutMs, remaining, models.length >= 3 ? Math.floor(48000 / models.length) : timeoutMs));
+      const timer = setTimeout(() => controller.abort(), Math.min(timeoutMs, providerBudget, models.length >= 3 ? Math.floor(48000 / models.length) : timeoutMs));
       try {
         const isGemini = provider === 'gemini';
         const isGroq = provider === 'groq';
@@ -1250,6 +1259,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         if (!response.ok) {
           lastStatus = response.status;
           attempt.status = lastStatus;
+          if(requestedV3)attempt.reason='provider-http';
           if (lastStatus === 429) {
             const header = response.headers.get('retry-after');
             const seconds = header && /^\d+(?:\.\d+)?$/.test(header) ? Number(header) : header ? (Date.parse(header)-Date.now())/1000 : 60;
@@ -1265,6 +1275,10 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         const incomplete = !!finish && finish !== (isGemini ? 'STOP' : 'stop');
         if (incomplete) console.warn('[solve]', provider, 'incomplete response', finish);
         // Only recover truncated output for normal token-limit endings, not safety blocks.
+        if(requestedV3&&(/^(SAFETY|BLOCKLIST|PROHIBITED_CONTENT|SPII|content_filter|refusal)$/i.test(finish||'')||data?.promptFeedback?.blockReason||candidate?.message?.refusal)){
+          attempt.status=422; attempt.reason='provider-content-block';
+          return res.status(422).json({error:'The AI provider declined this input. No alternate was tried.',attempts});
+        }
         if (incomplete && !['MAX_TOKENS','length'].includes(finish)) { attempt.status = lastStatus = 502; continue; }
         const raw = isGemini ? (candidate?.content?.parts?.filter(p => !p.thought)
           .map(p => p.text || '').join('').trim() || '') : String(candidate?.message?.content || '').trim();
@@ -1280,6 +1294,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
           if (targetNumber !== null) {
             const match = extracted.find(q => printedNumber(q.question) === targetNumber && q.scanStatus === 'OK');
             if (match && !incomplete) {attempt.status=200;attempt.durationMs=Date.now()-started;return res.status(200).json({questions:[match],moreQuestions:false,scanStatus:'OK',model:servedModel,attempts});}
+            if(requestedV3)attempt.reason='target-not-read';
             attempt.status = lastStatus = 422; continue;
           }
           const numbers = extracted.map(q => q.questionNumber);
@@ -1294,10 +1309,32 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             attempt.status = 200; attempt.durationMs = Date.now() - started;
             const result = {questions: extracted, moreQuestions, scanStatus: partial || numberingConflict || (expectedFirst !== null && numbers[0] !== expectedFirst) ? 'PARTIAL' : 'OK', firstPrintedNumber, lastIncludedPrintedNumber, numberingConflict: numberingConflict || (expectedFirst !== null && numbers[0] !== expectedFirst), model: servedModel, attempts};
             const score=extracted.filter(q=>q.scanStatus==='OK'&&q.questionNumber!==null&&!q.numberConflict).length*20+extracted.filter(q=>q.scanStatus==='OK').length+(numberingConflict?0:10)+(independent&&!numberingConflict?2:0);
+            const prior=bestNumberingExtraction?.result;
+            if(requestedV3&&prior){
+              const signature=q=>[...q.replace(/^\s*(?:Q(?:uestion)?\s*)?\d+\s*[.):\-]/i,'').normalize('NFKC').replace(/[−–]/g,'-')
+                .matchAll(/[-+]?\d[\d,]*(?:\.\d+)?(?:[eE][-+]?\d+)?(?:\s*(?:[kMmunµ]?(?:V|A|W|VA|var|Hz|F|H|Ω)|rpm|%|turns)\b|\s*%)?/g)]
+                .map(m=>m[0].replace(/\s/g,'').replace(/μ/g,'µ').replace(/,(?=\d{3}\b)/g,'')).join('|');
+              for(const q of extracted){
+                const priorOnly=prior.questions.length===1?prior.questions[0]:null;
+                const single=extracted.length===1&&priorOnly&&(q.questionNumber===null||priorOnly.questionNumber===null);
+                const id=single?'single':q.questionNumber;
+                if(id===null||q.scanStatus!=='OK')continue;
+                const options=prior.questions.filter(p=>(single||p.questionNumber===id)&&p.scanStatus==='OK');
+                if(options.length===1&&signature(options[0].question)!==signature(q.question))conflictingReads.add(id);
+              }
+            }
             if(!bestNumberingExtraction||score>bestNumberingExtraction.score)bestNumberingExtraction={score,result};
-            if(numberingConflict && Date.now()+5000<deadline)continue;
+            if(requestedV3&&conflictingReads.size){
+              const best=bestNumberingExtraction.result;
+              best.questions=best.questions.map(q=>(conflictingReads.has(q.questionNumber)||(best.questions.length===1&&conflictingReads.has('single')))?{...q,scanStatus:'UNREADABLE',ocrEvidence:'reader disagreement'}:q);
+              best.scanStatus='PARTIAL';
+              return res.status(200).json(best);
+            }
+            const needsReread=requestedV3 ? partial||numberingConflict&&extracted.length>1||(expectedFirst!==null&&numbers[0]!==expectedFirst) : numberingConflict;
+            if(needsReread && Date.now()+5000<deadline)continue;
             return res.status(200).json(bestNumberingExtraction.result);
           }
+          if(requestedV3)attempt.reason='no-readable-extraction';
           attempt.status = lastStatus = 422; continue;
         }
         const items = parsed?.problems;
@@ -1311,6 +1348,26 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             recoveredById.set(item.batchId, {...item, question: original.question});
           }
           if (recoveredById.size) {
+            // On a single numerical item, try the next provider if the first plan cannot
+            // reach Python. Keep the first candidate as unverified if none can.
+            if(useV3&&batch.length===1&&batch[0].needsImage===false&&models.length>1){
+              const only=[...recoveredById.values()][0];
+              if(firstUnverified&&only.itemType==='THEORY'){
+                attempt.status=200; attempt.reason='conflicting-item-type';
+                recoveredById.clear();
+                continue;
+              }
+              if(only.itemType!=='THEORY'){
+                const proposed=pythonV3.pythonRequests([only],batch,printedChoices);
+                const accepted=inputEvidenceV3.screenPythonPlans(proposed,batch).accepted;
+                if(!accepted.length){
+                  if(!firstUnverified)firstUnverified={item:only,model:servedModel};
+                  attempt.status=200; attempt.reason=proposed.length?'plan-evidence-rejected':'no-supported-plan';
+                  recoveredById.clear();
+                  continue;
+                }
+              }
+            }
             // Return completed items now; client retries only missing IDs, not solved ones.
             rawProblems = [...recoveredById.values()]; activeModel = servedModel;
             responsePartial = recoveredById.size !== batch.length;
@@ -1339,6 +1396,11 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       } finally { clearTimeout(timer); if([401,403,429,500,502,503,504].includes(attempt.status)) await logNotice('provider',provider); attempt.durationMs = Date.now() - started; if(compactDetail && assignedProvider===undefined)veRecordProvider(provider,model,needsVision,attempt.status,attempt.durationMs); console.info('[solve]', operation || 'solve', provider, model, attempt.status, attempt.durationMs + 'ms'); }
     }
     if (extracting && bestNumberingExtraction) return res.status(200).json(bestNumberingExtraction.result);
+    if(useV3&&!rawProblems&&firstUnverified){
+      const {item,model}=firstUnverified;
+      recoveredById.set(item.batchId,item);
+      rawProblems=[item]; activeModel=model;
+    }
     if (!rawProblems && partialProblems) {
       rawProblems = partialProblems.map(item => ({ ...item,
         keypoints: `${item.keypoints || ''}\nScan may be incomplete. Check the original photo and rescan unclear questions.` }));
@@ -1346,7 +1408,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     }
     if (!rawProblems && localChecked.length) return res.status(200).json({problems:localChecked,model:'local-calculation',scanStatus:'PARTIAL',missingIds:batch.map(q=>q.id),attempts,retryAfterSeconds});
     if (!rawProblems) {
-      const error = lastStatus === 422 ? 'Unable to read the photo reliably. Crop or retake it, or paste the question text.' :
+      const error = lastStatus === 422 ? (requestedV3 ? 'No configured reader returned a usable photo transcription. Use Text Solver or review the reader diagnostics.' : 'Unable to read the photo reliably. Crop or retake it, or paste the question text.') :
         lastStatus === 429 ? 'AI quota or rate limit reached. Try again later.' :
         [401, 403].includes(lastStatus) ? 'AI server credentials or permissions need checking.' :
         lastStatus === 504 ? 'AI provider timed out.' : lastStatus === 503 ? 'AI provider unavailable.' : 'AI returned an invalid or incomplete response.';

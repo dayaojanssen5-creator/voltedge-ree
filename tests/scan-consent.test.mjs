@@ -26,7 +26,7 @@ test('cancel creates no grant; permission is not stored in browser',()=>{
  const i=client.indexOf('const VE_SCAN_CONSENT_VERSION='),j=client.indexOf('// Backend owns model fallback',i);
  const code=client.slice(i,j);
  assert.ok(!/localStorage|sessionStorage/.test(code));
- const build=accepted=>new Function('currentAuthUser','window','showToast',code+';return veAskScanPermission;')({id:'user1'},{confirm:()=>accepted},()=>{});
+ const build=accepted=>new Function('currentAuthUser','window','showToast',code+';return veAskScanPermission;')({id:'user1'},{location:{search:""},confirm:()=>accepted},()=>{});
  assert.equal(build(false)('photo'),null);
  const c=build(true)('photo');
  assert.equal(c.accountId,'user1');assert.equal(c.purpose,'solve-only');assert.equal(c.accepted,true);

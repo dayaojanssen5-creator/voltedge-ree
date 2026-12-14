@@ -2527,9 +2527,10 @@ function calculatorSymbols(value = '') {
     function veAskScanPermission(scope){
       const owner=currentAuthUser?.id;
       if(!owner){showToast('Sign in before using Scan.');return null;}
+      const v3Providers=veV3PreviewRequested()?' In Scan V3, providers may include Gemini, Groq, and OpenRouter when configured.':'';
       const accepted=window.confirm(
         'Permission to process this study question\n\n'+
-        'I confirm I may use the selected material. I allow VoltEdge to process this question for my requested answer, OCR, calculations and related retries. Photos or extracted text may be sent to configured AI providers, including outside the Philippines. Provider retention and data-use terms may differ; retention periods are not fully verified.\n\n'+
+        'I confirm I may use the selected material. I allow VoltEdge to process this question for my requested answer, OCR, calculations and related retries. Photos or extracted text may be sent to configured AI providers, including outside the Philippines. Provider retention and data-use terms may differ; retention periods are not fully verified.'+v3Providers+'\n\n'+
         'I will remove personal data, confidential exams and material I am not authorized to use. This permission does not authorize VoltEdge to train a shared model or add my upload to its shared Vault. Saving a worked guide requires a separate action.\n\n'+
         'Choose OK to continue or Cancel to stop. Read Privacy Notice for details.'
       );
@@ -2559,8 +2560,10 @@ function calculatorSymbols(value = '') {
       const notice = payload.operation ? null : setTimeout(() => showToast('Still processing. The server may switch to an alternate AI model.'), 18000);
       try {
         veHybridStat('apiRequests');if(payload.operation==='extract')veHybridStat('apiExtract');
+        const requestPayload={...payload};
+        if(v3Preview)delete requestPayload.assignedProvider;
         const response = await fetch('/api/solve', {
-          method: 'POST', headers, body: JSON.stringify({ ...payload, ...(v3Preview?{scanVersion:'v3',...(payload.operation==='batch'?{assignedProvider:'openrouter'}:{})}:{}), ownerMethodBank: !!currentAuthUser?.id && veAccountRole==='owner', calculatorModel, ...(payload.operation==='extract'?{}:{methodHints:vePriorMethodHints(Array.isArray(payload.batchQuestions)?payload.batchQuestions.map(q=>q.question):[payload.textPrompt||''],getActiveUser())}) }), signal: controller.signal
+          method: 'POST', headers, body: JSON.stringify({ ...requestPayload, ...(v3Preview?{scanVersion:'v3'}:{}), ownerMethodBank: !!currentAuthUser?.id && veAccountRole==='owner', calculatorModel, ...(payload.operation==='extract'?{}:{methodHints:vePriorMethodHints(Array.isArray(payload.batchQuestions)?payload.batchQuestions.map(q=>q.question):[payload.textPrompt||''],getActiveUser())}) }), signal: controller.signal
         });
         const raw = await response.text();
         let data;
@@ -2920,7 +2923,7 @@ function veAnswersAgree(question,a,b) {
       };
       const call = async payload => {
         ensureOwner();
-        try { const data = await callSolveApi({...payload, scanConsent, preferFallback, verifyAccuracy: true}); recordProvider(data); return data; }
+        try { const data = await callSolveApi({...payload, scanConsent, preferFallback:veV3PreviewRequested()?(payload.preferFallback===true):preferFallback, verifyAccuracy: true}); recordProvider(data); return data; }
         catch (e) { recordProvider(e); if (scanShouldPause(e)) { pausedReason = e.message || 'AI unavailable'; rateLimited = e.status === 429; scanCooldownUntil = Date.now() + veCooldown(e); } throw e; }
       };
       const allQuestions = () => pages.flatMap(page => page.questions);
@@ -2940,6 +2943,7 @@ function veAnswersAgree(question,a,b) {
           const summary=document.createElement('summary');summary.textContent='Owner · Scan diagnostics · '+(veV3PreviewRequested()?'V3 requested':'Legacy mode');panel.append(summary);
           const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font-size:12px';
           pre.textContent=allQuestions().map(q=>{const x=solved.get(q.id);return JSON.stringify({number:getScannedQuestionNumber(q),ocr:q.scanStatus,ocrEvidence:q.ocrEvidence,localTranscription:q.localTranscription,needsImage:q.needsImage,choices:veScanChoices(q.question).length,question:q.question,answer:x?.answer,source:x?.localSolver?'browser calculation':x?.calculationChecked?'server calculation':x?.scanProvider||'pending',review:x?.reviewRequired,choiceConflict:x?veChoiceConflict(q.question,x.answer):null,requestedVersion:veV3PreviewRequested()?'v3':'legacy',actualVersion:x?.actualScanVersion||null,verificationStatus:x?.verificationStatus||null,pythonCheck:x?.pythonCheck||null,pythonInputEvidence:x?.pythonInputEvidence||null,pythonBatch:x?.pythonBatchInfo||null,error:questionErrors.get(q.id)},null,2);}).join('\n\n');
+          if(veV3PreviewRequested())pre.textContent=[JSON.stringify({photoReaders:pages.map(p=>({photo:p.photo,status:p.error?'failed':p.extracted?'read':'pending',model:p.readerModel||null,attempts:p.readerAttempts||[]}))},null,2),pre.textContent].filter(Boolean).join('\n\n');
           const copy=document.createElement('button');copy.type='button';copy.textContent='Copy diagnostics';copy.style.cssText='margin:8px 0;padding:8px 12px;border:1px solid currentColor;border-radius:8px;font-size:13px';copy.addEventListener('click',async()=>{if(currentAuthUser?.id!==ownerId||veAccountRole!=='owner')return;try{await navigator.clipboard.writeText(pre.textContent);copy.textContent='Copied!';}catch{const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Selected — copy manually';}});panel.append(copy,pre);document.getElementById('ocr-status-box')?.after(panel);
         }
         const percent = total ? Math.min(99, Math.round(solved.size / total * 100)) : 0;
@@ -3020,6 +3024,8 @@ function veAnswersAgree(question,a,b) {
           const {base64: imageBase64, mimeType} = page.image;
           const localNumbers=page.image.localNumbers||[];
           const data = await call({operation: 'extract', imageBase64, mimeType});
+          page.readerModel=data.model;
+          page.readerAttempts=(data.attempts||[]).map(({provider,status,reason})=>({provider,status,reason}));
           const aiNumbers=(data.questions||[]).map(q=>getScannedQuestionNumber(q)).filter(n=>n!==null);
           // OCR must agree on a meaningful consecutive run before it is used as a warning.
           const reliableLocal=localNumbers.length>=4&&localNumbers.every((n,i)=>i===0||n===localNumbers[i-1]+1);
@@ -3046,6 +3052,7 @@ function veAnswersAgree(question,a,b) {
           for(const q of page.questions){
             const local=localBlocks.get(getScannedQuestionNumber(q));
             const lc=veScanChoices(local),ac=veScanChoices(q.question);
+            if(q.ocrEvidence==='reader disagreement')continue;
             q.ocrEvidence='unavailable';
             if(local&&page.image.localConfidence>=75&&lc.length===4&&ac.length===4){
               q.ocrEvidence='compared';
@@ -3065,7 +3072,10 @@ function veAnswersAgree(question,a,b) {
           page.unreadableCount = page.questions.filter(q => q.scanStatus !== 'OK').length;
           page.partial = contradictoryOverflow || data.scanStatus !== 'OK' || page.unreadableCount > 0;
           page.coverageUnconfirmed = page.partial && page.unreadableCount === 0;
-        } catch (e) { page.error = e.message || 'Photo extraction failed.'; }
+        } catch (e) {
+          page.error = e.message || 'Photo extraction failed.';
+          if(Array.isArray(e.attempts))page.readerAttempts=e.attempts.map(({provider,status,reason})=>({provider,status,reason}));
+        }
       }
       let renderChain = Promise.resolve();
       function progressive() { renderChain = renderChain.then(() => display(false)); return renderChain; }
@@ -3114,7 +3124,7 @@ function veAnswersAgree(question,a,b) {
         // Bounded automatic targeted re-read: preserve original IDs and printed numbers.
         for(const page of pages){
           if(pausedReason||!page.extracted||!page.image)continue;
-          const candidates=page.questions.filter(q=>q.scanStatus!=='OK'&&getScannedQuestionNumber(q)!==null);
+          const candidates=page.questions.filter(q=>q.scanStatus!=='OK'&&q.ocrEvidence!=='reader disagreement'&&getScannedQuestionNumber(q)!==null);
           for(const q of candidates.slice(0,2)){
             const number=getScannedQuestionNumber(q);
             if(page.questions.filter(x=>getScannedQuestionNumber(x)===number).length!==1)continue;
@@ -3187,7 +3197,7 @@ function veAnswersAgree(question,a,b) {
           ...pages.flatMap(page => {
             const grouped = new Map();
             for (const q of missing.filter(q => q.photoIndex === page.photo)) {
-              const reason = q.scanStatus !== 'OK' ? 'Unreadable text' : questionErrors.get(q.id) || 'Not solved';
+              const reason = q.scanStatus !== 'OK' ? (q.ocrEvidence==='reader disagreement'?'Readers disagree on a number or unit. Compare with the original photo.':'Unreadable text') : questionErrors.get(q.id) || 'Not solved';
               if (!grouped.has(reason)) grouped.set(reason, []);
               grouped.get(reason).push(getScannedQuestionNumber(q) ?? q.id);
             }
@@ -3374,7 +3384,11 @@ function veAnswersAgree(question,a,b) {
       title.textContent='Owner · V3 Text Solver diagnostics';
       const fields={input:'text',ocrTested:false,scanVersion:data.scanVersion,
         pythonStatus:data.pythonStatus??null,pythonComputed:data.pythonComputed??null,
-        pythonPlanned:data.pythonPlanned??null,scanStatus:data.scanStatus??null};
+        pythonPlanned:data.pythonPlanned??null,pythonProposed:data.pythonProposed??null,
+        pythonEvidenceRejected:data.pythonEvidenceRejected??null,
+        providerAttempts:(data.attempts||[]).map(({provider,status,reason})=>({provider,status,reason})),
+        verificationStatus:data.problems?.[0]?.verificationStatus??null,
+        pythonInputEvidence:data.problems?.[0]?.pythonInputEvidence??null,scanStatus:data.scanStatus??null};
       const json=JSON.stringify(fields,null,2);
       const pre=document.createElement('pre');
       pre.textContent=json;

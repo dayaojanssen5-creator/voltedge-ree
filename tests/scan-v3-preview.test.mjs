@@ -52,6 +52,6 @@ test('photo preview explicitly sends v3 and bypasses legacy local preemption',()
  assert.ok(client.includes("scanVersion:'v3'"));
  assert.ok(client.includes("if(!veV3PreviewRequested())for(const page of pages)"));
  assert.ok(client.includes("veV3PreviewRequested()?['openrouter']"));
- assert.ok(api.includes("m.provider==='openrouter'&&m.model==='openrouter/free'"));
+ assert.ok(api.includes("m.provider!=='openrouter'||m.model==='openrouter/free'"));
  assert.ok(api.includes("const pythonUrl='https://'+process.env.VERCEL_URL+'/api/python-v3'"));
 });
