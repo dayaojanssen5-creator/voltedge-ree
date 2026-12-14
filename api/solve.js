@@ -1254,6 +1254,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     const unreadable = item => item?.scanStatus === 'UNREADABLE' ||
       /^(?:cannot determine|unreadable|unable to read|illegible|insufficient data|see solution|n\/a)\b/i.test(String(item?.answer || '').trim());
     const routeQueue=[...models];
+    const adaptiveSeen=new Set();
     for(let routeIndex=0;routeIndex<routeQueue.length+2;routeIndex++){
       const adaptive=routeIndex>=routeQueue.length;
       if(adaptive&&(!useV3||!quick||batch.length<4||Date.now()+5000>=deadline))break;
@@ -1264,7 +1265,8 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const providerBudget=requestedV3 ? Math.min(remaining-3000,models.length>1?Math.floor(48000/models.length):timeoutMs) : remaining;
       if(providerBudget<=0)break;
       const pendingAll=useV3?v3Batch.filter(q=>!planState(recoveredById.get(q.id)).done):[];
-      const pendingV3=adaptive?pendingAll.slice(0,2):pendingAll;
+      const pendingV3=adaptive?pendingAll.filter(q=>!adaptiveSeen.has(q.id)).sort((a,b)=>Number(recoveredById.has(a.id))-Number(recoveredById.has(b.id))).slice(0,2):pendingAll;
+      if(adaptive)for(const q of pendingV3)adaptiveSeen.add(q.id);
       if(adaptive&&!pendingV3.some(q=>!recoveredById.has(q.id)||!planState(recoveredById.get(q.id)).done))break;
       if(useV3&&!pendingV3.length)break;
       const requestedIds=useV3?new Set(pendingV3.map(q=>q.id)):expectedIds;

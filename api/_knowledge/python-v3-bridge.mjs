@@ -20,7 +20,10 @@ function expandedApplicability(plan,stem){
  const ids=plan.relations;
  if(ids.includes('series_rlc_magnitude')&&(!/\bseries\b/i.test(stem)||!/\bRLC\b/i.test(stem)||/\bparallel\b/i.test(stem)))return false;
  if(ids.some(x=>x.startsWith('shunt_'))&&(!/\b(?:dc|direct.current)\b/i.test(stem)||!/\bshunt motor\b/i.test(stem)||/\b(?:brush drop|compound|generator|field weakening)\b/i.test(stem)))return false;
- if(ids.includes('loaded_divider')&&(!/\bseries\b/i.test(stem)||!/\bparallel\b/i.test(stem)||!/\bload\b/i.test(stem)||/\b(?:multiple sources|current source|dependent source)\b/i.test(stem)))return false;
+ if(ids.includes('loaded_divider')){
+  const topology=stem.match(/\b(?:supplies|feeds)\s+(?:an?\s+)?(\d+(?:\.\d+)?)\s*Ω\s+resistor in series with\s+(?:an?\s+)?(\d+(?:\.\d+)?)\s*Ω\s+resistor\.\s+Another\s+(\d+(?:\.\d+)?)\s*Ω\s+load resistor is connected in parallel with the original\s+(\d+(?:\.\d+)?)\s*Ω\s+resistor\b/i);
+  if(!topology||Number(topology[2])!==Number(topology[4])||/\b(?:multiple sources|current source|dependent source)\b/i.test(stem))return false;
+ }
  if(ids.includes('delta_resistive_current')&&(!/\bbalanced\b/i.test(stem)||!/\bdelta[- ]connected\b/i.test(stem)||!/\bresistors?\b/i.test(stem)||/\b(?:unbalanced|reactance|inductive|capacitive|wye|star)\b/i.test(stem)))return false;
  if(ids.includes('two_wire_loop')&&(!/\btwo[- ]wire\b/i.test(stem)||!/\bdc\b/i.test(stem)||!/\beach conductor\b/i.test(stem)||/\b(?:total length|combined length|different conductors)\b/i.test(stem)))return false;
  if(ids.includes('pump_input')&&(!/\bpump\b/i.test(stem)||/\b(?:turbine|generator|electrical input|motor efficiency)\b/i.test(stem)))return false;

@@ -28,7 +28,7 @@ async function run(sequence,{env=verified,typed=false,body={},denyBudget=false,r
      pythonRows=JSON.parse(opts.body);
      if(realPython){
        const code="import json,sys,importlib.util,pathlib\np=pathlib.Path('api/python-v3.py');s=importlib.util.spec_from_file_location('solver',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nout=[]\nfor r in json.load(sys.stdin):\n try:\n  a=m.calculate(r['plan']);a.update(m.match_choices(a,r['choices']));a['vault']=m.calculation_vault_metadata(r['plan']);out.append(dict(id=r['id'],**a))\n except m.MissingData as e:out.append(dict(id=r['id'],status='missing-information',missing=e.missing))\n except (ValueError,KeyError):out.append(dict(id=r['id'],status='unsupported-or-invalid'))\nprint(json.dumps(out))";
-       const result=spawnSync('python',['-c',code],{input:JSON.stringify(pythonRows),encoding:'utf8',timeout:12000});
+       const result=spawnSync('python',['-c',code],{env:{...process.env,PYTHONUTF8:'1'},input:JSON.stringify(pythonRows),encoding:'utf8',timeout:12000});
        assert.equal(result.status,0,result.stderr);
        return response({results:JSON.parse(result.stdout)});
      }
@@ -196,15 +196,31 @@ test('trial 2 registered relationships: real Python with source-grounded plans',
  ['A series RLC circuit has a resistance of 12 Ω, inductive reactance of 25 Ω and capacitive reactance of 16 Ω. Determine the magnitude of its impedance.',15,'Ω',['series_rlc_magnitude'],'impedance_magnitude',{resistance:q(12,'Ω'),inductive_reactance:q(25,'Ω'),capacitive_reactance:q(16,'Ω')}],
  ['A transformer has a full-load copper loss of 900 W. Determine its copper loss when operating at two-thirds of its rated current.',400,'W',['transformer_copper_loss'],'copper_loss',{full_load_copper_loss:q(900,'W'),load_fraction:q(2/3,'1')}],
  ['A capacitor stores 0.18 J of energy when charged to 300 V. Determine its capacitance.',4,'µF',['capacitor_energy'],'capacitance',{energy:q(.18,'J'),voltage:q(300,'V')}],
+ ['A 240 V DC shunt motor draws a line current of 32 A. Its field current is 2 A and armature resistance is 0.4 Ω. Determine its back EMF.',228,'V',['shunt_armature_current','shunt_back_emf'],'back_emf',{terminal_voltage:q(240,'V'),line_current:q(32,'A'),field_current:q(2,'A'),armature_resistance:q(.4,'Ω')}],
+ ['A 24 V ideal DC source supplies a 4 Ω resistor in series with an 8 Ω resistor. Another 8 Ω load resistor is connected in parallel with the original 8 Ω resistor. Determine the voltage across the load.',12,'V',['loaded_divider'],'load_voltage',{source_voltage:q(24,'V'),upper_resistance:q(4,'Ω'),lower_resistance:q(8,'Ω'),load_resistance:q(8,'Ω')}],
+ ['A balanced delta-connected load consists of three 20 Ω resistors connected to a 400 V three-phase supply. Determine the line current.',20*Math.sqrt(3),'A',['delta_resistive_current'],'line_current',{phase_resistance:q(20,'Ω'),line_voltage:q(400,'V')}],
+ ['A two-wire copper DC distribution circuit supplies a load located 250 m from the source. Each conductor has a cross-sectional area of 4 mm². Copper resistivity is 1.72 × 10⁻⁸ Ω·m. Determine the total loop resistance.',2.15,'Ω',['two_wire_loop'],'loop_resistance',{one_way_length:q(250,'m'),conductor_area:q(4,'mm²'),resistivity:q(1.72e-8,'Ω·m')}],
+ ['The first term of a geometric progression is 3 and its common ratio is 2. Determine the sum of its first five terms.',93,'1',['gp_sum'],'series_sum',{first_term:q(3,'1'),common_ratio:q(2,'1'),term_count:q(5,'terms')}],
  ['A synchronous generator operates at 750 rpm and generates a frequency of 50 Hz. Determine the number of magnetic poles.',8,'poles',['synchronous_speed'],'poles',{synchronous_rpm:q(750,'rpm'),frequency:q(50,'Hz')}],
  ['A water pump delivers 0.025 m³/s against a total head of 18 m. Its efficiency is 75%. Assuming water density of 1000 kg/m³ and gravitational acceleration of 9.81 m/s², determine the required shaft input power.',5.886,'kW',['pump_input'],'shaft_input_power',{flow:q(.025,'m³/s'),head:q(18,'m'),efficiency:q(75,'%'),density:q(1000,'kg/m³'),gravity:q(9.81,'m/s²')}]
  ];
  const batch=[],problems=[];
  for(const [i,[stem,value,unit,relations,target,givens]] of rows.entries()){
-  const id='trial2-'+i,answer='B. '+value+' '+(unit==='poles'?'':unit);batch.push({id,question:stem+'\nA. '+value/2+' '+(unit==='poles'?'':unit)+'\n'+answer+'\nC. '+value*2+' '+(unit==='poles'?'':unit)+'\nD. '+value*3+' '+(unit==='poles'?'':unit),needsImage:false});
+  const id='trial2-'+i,answer='B. '+value+' '+(['poles','1'].includes(unit)?'':unit);batch.push({id,question:stem+'\nA. '+value/2+' '+(['poles','1'].includes(unit)?'':unit)+'\n'+answer+'\nC. '+value*2+' '+(['poles','1'].includes(unit)?'':unit)+'\nD. '+value*3+' '+(['poles','1'].includes(unit)?'':unit),needsImage:false});
   problems.push({batchId:id,subject:'EE',itemType:'FORMULA',answer:answer.trim(),scanStatus:'OK',required:target,givens:'Source quantities',pythonPlan:{model:'symbolic',relations,target,givens,output_unit:unit}});
  }
  const r=await run([{provider:'groq',payload:{problems}}],{typed:true,realPython:true,body:{batchQuestions:batch,quickAnswer:true}});
- assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.pythonComputed,5,JSON.stringify(r.reply.pythonPlanDiagnostics));
+ assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.pythonComputed,10,JSON.stringify(r.reply.pythonPlanDiagnostics));
  for(const [i,row] of r.reply.problems.entries())assert.ok(Math.abs(row.pythonCheck.value-rows[i][1])<1e-6,JSON.stringify(row));
+});
+
+test('adaptive recovery uses smaller unresolved groups and skips rate-limited provider',async()=>{
+ const batch=Array.from({length:5},(_,i)=>({id:'part'+i,question:providerOnlyQuestion,needsImage:false}));
+ const good=i=>({...answer(plan).problems[0],batchId:'part'+i,givens:'Source quantities'});
+ const r=await run([{provider:'groq',error:429},{provider:'gemini',payload:{problems:[good(0)]}},{provider:'gemini',payload:{problems:[good(1),good(2)]}},{provider:'gemini',payload:{problems:[good(3),good(4)]}}],{typed:true,env:{...verified,OPENROUTER_API_KEY:''},body:{batchQuestions:batch,quickAnswer:true}});
+ assert.equal(r.reply.pythonComputed,5,JSON.stringify(r.reply));
+ assert.deepEqual(r.reply.attempts.map(a=>a.requestedItems),[5,5,2,2]);
+ assert.deepEqual(r.seen.map(x=>x.provider),['groq','gemini','gemini','gemini']);
+ assert.equal(r.reply.missingIds.length,0);
+ assert.ok(!r.seen[2].body.includes('"id":"part0"'));
 });

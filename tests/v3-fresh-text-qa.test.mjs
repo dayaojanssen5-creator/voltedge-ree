@@ -57,7 +57,7 @@ test('fresh EE/ESAS/MATH gold-plan pipeline, with stage and Vault retrieval diag
  // this isolates arithmetic from front-end or plan-routing defects.
  const input=cases.map(c=>({id:c.id,plan:c.plan,choices:readChoices(c.question)}));
  const code="import json,sys,importlib.util,pathlib\np=pathlib.Path('api/python-v3.py');s=importlib.util.spec_from_file_location('solver',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nout=[]\nfor r in json.load(sys.stdin):\n try:\n  a=m.calculate(r['plan']);a.update(m.match_choices(a,r['choices']));a['vault']=m.calculation_vault_metadata(r['plan']);out.append(dict(id=r['id'],**a))\n except Exception as e:out.append(dict(id=r['id'],error=type(e).__name__))\nprint(json.dumps(out))";
- const result=spawnSync('python',['-c',code],{input:JSON.stringify(input),encoding:'utf8',maxBuffer:1000000});
+ const result=spawnSync('python',['-c',code],{env:{...process.env,PYTHONUTF8:'1'},input:JSON.stringify(input),encoding:'utf8',maxBuffer:1000000});
  assert.equal(result.status,0,result.stderr);
  const solved=new Map(JSON.parse(result.stdout).map(x=>[x.id,x]));
  const stats={};
