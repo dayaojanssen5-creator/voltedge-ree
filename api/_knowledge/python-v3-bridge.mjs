@@ -46,7 +46,7 @@ function selectChain(ids,family,givens,target){
  const valid=rs=>{const vars=new Set(rs.flatMap(id=>family[id]));const known=closure(rs,family,givens);return keys.every(k=>vars.has(k))&&vars.has(target)&&[...vars].every(k=>known.has(k));};
  if(valid(ids))return ids;
  // Expand only narrowly scoped, internally consistent families. Preserve other families.
- if(!['dc_ohm','bjt_gain','ap_nth','axial_stress'].some(id=>Object.hasOwn(family,id)))return ids;
+ if(!['dc_ohm','bjt_gain','ap_nth','axial_stress','synchronous_speed','transformer_output','three_phase_va'].some(id=>Object.hasOwn(family,id)))return ids;
  const all=Object.keys(family);const found=[];
  for(let mask=1;mask<(1<<all.length);mask++){const rs=all.filter((_,i)=>mask&(1<<i));if(rs.length<=3&&valid(rs))found.push(rs);}
  const size=Math.min(...found.map(x=>x.length)),minimal=found.filter(x=>x.length===size);
@@ -74,7 +74,7 @@ export function pythonRequests(items,batch,choices){
    if(p.model==='bridge_rectifier_piv'&&(!/\bbridge\b/i.test(stem)||/cent(?:er|re)[ -]?tap/i.test(stem)))return [];
    if(p.model==='electron_escape_speed'&&(!/\belectron/i.test(stem)||!/work function/i.test(stem)))return [];
    if(p.model.includes('rectifier')&&/\b(?:filtered|capacitor filter|forward drop|forward resistance|nonideal|non-ideal)\b/i.test(stem))return [];
-   const givens=Object.fromEntries(Object.entries(p.givens).map(([k,v])=>[k,{value:v?.value,unit:v?.unit}]));
+   const givens=Object.fromEntries(Object.entries(p.givens).map(([k,v])=>[k,{value:v?.value,unit:v?.unit==='1'&&['term_count','poles','primary_turns','secondary_turns'].includes(k)?({term_count:'terms',poles:'poles',primary_turns:'turns',secondary_turns:'turns'})[k]:v?.unit}]));
    if(Object.keys(givens).length>8||Object.values(givens).some(v=>typeof v.value!=='number'||!Number.isFinite(v.value)||typeof v.unit!=='string'||v.unit.length>24)||p.output_unit.length>24)return [];
    const plan=p.model==='symbolic'?symbolicPlan(p,givens):{model:p.model,givens,output_unit:p.output_unit};
    return plan&&expandedApplicability(plan,stem)?[{id:q.id,plan,choices:choices(q.question)}]:[];

@@ -1236,14 +1236,32 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     const expectedIds = new Set(batch.map(q => q.id));
     const recoveredById = new Map();
     const conflictingReads = new Set();
-    let firstUnverified = null;
+    // V3 retries only unresolved IDs and retains the first usable answer when no better plan arrives.
+    function planState(item){
+      if(!item)return {done:false,reason:'missing-answer'};
+      const q=batch.find(q=>q.id===item.batchId);
+      if(item.itemType==='THEORY'||q?.needsImage!==false)return {done:true};
+      const proposed=pythonV3.pythonRequests([item],batch,printedChoices);
+      if(!proposed.length)return {done:false,reason:'no-supported-plan'};
+      const evidence=inputEvidenceV3.checkPlanEvidence(proposed[0].plan,q.question);
+      return {done:evidence.status==='source-matched',reason:'plan-evidence-rejected',issues:evidence.issues};
+    }
     const unreadable = item => item?.scanStatus === 'UNREADABLE' ||
       /^(?:cannot determine|unreadable|unable to read|illegible|insufficient data|see solution|n\/a)\b/i.test(String(item?.answer || '').trim());
     for (const { provider, model } of models) {
       const remaining = deadline - Date.now();
       const providerBudget=requestedV3 ? Math.min(remaining-3000,models.length>1?Math.floor(48000/models.length):timeoutMs) : remaining;
       if(providerBudget<=0)break;
+      const pendingV3=useV3?v3Batch.filter(q=>!planState(recoveredById.get(q.id)).done):[];
+      if(useV3&&!pendingV3.length)break;
+      const requestedIds=useV3?new Set(pendingV3.map(q=>q.id)):expectedIds;
+      let requestParts=parts;
+      if(useV3&&recoveredById.size){
+        const repair=pendingV3.map(q=>{const state=planState(recoveredById.get(q.id));return {...q,planRetry:state.reason,sourceIssues:state.issues||[]};});
+        requestParts=[...parts.slice(0,-1),{text:JSON.stringify(repair)}];
+      }
       const attempt = {provider, model, status: 0};
+      if(useV3)attempt.requestedItems=pendingV3.length;
       attempts.push(attempt);
       const started = Date.now();
       if (remaining <= 0) break;
@@ -1262,7 +1280,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         const endpoint = isGemini
           ? `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`
           : isGroq ? 'https://api.groq.com/openai/v1/chat/completions' : isOpenAI ? 'https://api.openai.com/v1/chat/completions' : isNvidia ? 'https://integrate.api.nvidia.com/v1/chat/completions' : 'https://openrouter.ai/api/v1/chat/completions';
-        const content = parts.slice(1).map(p => p.inlineData
+        const content = requestParts.slice(1).map(p => p.inlineData
           ? { type: 'image_url', image_url: { url: `data:${p.inlineData.mimeType};base64,${p.inlineData.data}` } }
           : { type: 'text', text: p.text });
         const response = await fetch(endpoint, {
@@ -1271,8 +1289,8 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             ? { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }
             : { 'Content-Type': 'application/json', Authorization: `Bearer ${isGroq ? groqKey : isOpenAI ? openaiKey : isNvidia ? nvidiaKey : routerKey}` },
           body: JSON.stringify(isGemini ? {
-            contents: [{ role: 'user', parts }],
-            generationConfig: { temperature: 0, responseMimeType: 'application/json', ...(extracting || batching ? {maxOutputTokens: extracting ? 8192 : quick ? (useV3?Math.min(8192,1400+batch.length*560):2500) : compactDetail ? 3000 : 6144} : {}) }
+            contents: [{ role: 'user', parts:requestParts }],
+            generationConfig: { temperature: 0, responseMimeType: 'application/json', ...(extracting || batching ? {maxOutputTokens: extracting ? 8192 : quick ? (useV3?Math.min(8192,1400+pendingV3.length*560):2500) : compactDetail ? 3000 : 6144} : {}) }
           } : isGroqVision ? {
             model, temperature: extracting ? 0.1 : 0.3,
             reasoning_effort: extracting ? 'none' : 'low',
@@ -1281,23 +1299,23 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             response_format: {type: 'json_object'}
           } : isGroq ? {
             model, temperature: 0, reasoning_effort: photoQuick ? 'medium' : quick || compactDetail ? 'low' : 'medium', include_reasoning: false,
-            max_completion_tokens: useV3&&quick ? Math.min(8192,1400+batch.length*560) : photoQuick ? 3500 : quick ? 2500 : 3500,
+            max_completion_tokens: useV3&&quick ? Math.min(8192,1400+pendingV3.length*560) : photoQuick ? 3500 : quick ? 2500 : 3500,
             messages: [
               {role: 'system', content: effectiveInstruction},
-              {role: 'user', content: parts.slice(1).map(p => p.text || '').join('\n')}
+              {role: 'user', content: requestParts.slice(1).map(p => p.text || '').join('\n')}
             ],
             response_format: quick && batching && !useV3 ? quickSchema : {type: 'json_object'}
           } : isNvidia ? {
-            model, temperature: 0.1, stream:false, max_tokens: extracting ? 8192 : quick ? (useV3?Math.min(8192,1400+batch.length*560):2500) : compactDetail ? 3000 : 6144,
+            model, temperature: 0.1, stream:false, max_tokens: extracting ? 8192 : quick ? (useV3?Math.min(8192,1400+pendingV3.length*560):2500) : compactDetail ? 3000 : 6144,
             messages:[{role:'user',content:[{type:'text',text:effectiveInstruction},...content]}]
           } : isOpenAI ? {
             model, max_completion_tokens: compactDetail ? 3000 : 6144,
-            messages: [{role:'system',content:effectiveInstruction},{role:'user',content:parts.slice(1).map(p=>p.text||'').join('\n')}],
+            messages: [{role:'system',content:effectiveInstruction},{role:'user',content:requestParts.slice(1).map(p=>p.text||'').join('\n')}],
             response_format:{type:'json_object'}
           } : {
             model, temperature: 0,
             messages: [{ role: 'user', content: [{ type: 'text', text: effectiveInstruction }, ...content] }],
-            ...(extracting || batching ? {max_tokens: extracting ? 8192 : quick ? 2500 : compactDetail ? 3000 : 6144} : {}),
+            ...(extracting || batching ? {max_tokens: extracting ? 8192 : quick ? (useV3?Math.min(8192,1400+pendingV3.length*560):2500) : compactDetail ? 3000 : 6144} : {}),
             response_format: { type: 'json_object' }
           })
         });
@@ -1387,39 +1405,40 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         const items = parsed?.problems;
         if (batching) {
           for (const item of Array.isArray(items) ? items : []) {
-            if (!item || !expectedIds.has(item.batchId) || typeof item.answer !== 'string' || !item.answer.trim() ||
+            if (!item || !requestedIds.has(item.batchId) || typeof item.answer !== 'string' || !item.answer.trim() ||
               (!quick && (typeof item.steps !== 'string' || !item.steps.trim())) || item.scanStatus !== 'OK' ||
-              /^(?:unreadable|unable to read|illegible|see solution|n\/a)\b/i.test(item.answer.trim()) ||
-              recoveredById.has(item.batchId)) continue;
+              /^(?:unreadable|unable to read|illegible|see solution|n\/a)\b/i.test(item.answer.trim())) continue;
+            const prior=recoveredById.get(item.batchId);
+            if(prior&&(!useV3||planState(prior).done))continue;
             const original = batch.find(q => q.id === item.batchId);
             const grounded={...item, question: original.question};
-            recoveredById.set(item.batchId,useV3?v3PlanCandidate(grounded,original):grounded);
+            if(!useV3){recoveredById.set(item.batchId,grounded);continue;}
+            const next=v3PlanCandidate(grounded,original);
+            if(!prior){recoveredById.set(item.batchId,next);continue;}
+            // Do not erase an existing numeric candidate by relabeling it theory.
+            if(next.itemType==='THEORY')continue;
+            if(planState(next).done){
+              // Keep the original answer for independent comparison against Python;
+              // use only the repaired plan, not a fallback provider's answer.
+              recoveredById.set(item.batchId,{...prior,pythonPlan:next.pythonPlan});
+            }else if(prior.pythonPlan==null&&next.pythonPlan!=null){
+              recoveredById.set(item.batchId,{...prior,pythonPlan:next.pythonPlan});
+            }
           }
           if (recoveredById.size) {
-            // On a single numerical item, try the next provider if the first plan cannot
-            // reach Python. Keep the first candidate as unverified if none can.
-            if(useV3&&batch.length===1&&batch[0].needsImage===false&&models.length>1){
-              const only=[...recoveredById.values()][0];
-              if(firstUnverified&&only.itemType==='THEORY'){
-                attempt.status=200; attempt.reason='conflicting-item-type';
-                recoveredById.clear();
+            rawProblems = [...recoveredById.values()]; activeModel ||= servedModel;
+            if(!useV3)activeModel=servedModel;
+            responsePartial = recoveredById.size !== batch.length;
+            attempt.status = 200;
+            if(useV3){
+              const unresolved=batch.map(q=>planState(recoveredById.get(q.id))).filter(x=>!x.done);
+              attempt.unresolvedItems=unresolved.length;
+              if(unresolved.length){
+                attempt.reason=unresolved.some(x=>x.reason==='plan-evidence-rejected')?'plan-evidence-rejected':unresolved.some(x=>x.reason==='no-supported-plan')?'no-supported-plan':'missing-answer';
                 continue;
               }
-              if(only.itemType!=='THEORY'){
-                const proposed=pythonV3.pythonRequests([only],batch,printedChoices);
-                const accepted=inputEvidenceV3.screenPythonPlans(proposed,batch).accepted;
-                if(!accepted.length){
-                  if(!firstUnverified)firstUnverified={item:only,model:servedModel};
-                  attempt.status=200; attempt.reason=proposed.length?'plan-evidence-rejected':'no-supported-plan';
-                  recoveredById.clear();
-                  continue;
-                }
-              }
             }
-            // Return completed items now; client retries only missing IDs, not solved ones.
-            rawProblems = [...recoveredById.values()]; activeModel = servedModel;
-            responsePartial = recoveredById.size !== batch.length;
-            attempt.status = 200; break;
+            break;
           }
           attempt.status = lastStatus = 502; continue;
         }
@@ -1444,11 +1463,6 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       } finally { clearTimeout(timer); if([401,403,429,500,502,503,504].includes(attempt.status)) await logNotice('provider',provider); attempt.durationMs = Date.now() - started; if(compactDetail && assignedProvider===undefined)veRecordProvider(provider,model,needsVision,attempt.status,attempt.durationMs); console.info('[solve]', operation || 'solve', provider, model, attempt.status, attempt.durationMs + 'ms'); }
     }
     if (extracting && bestNumberingExtraction) return res.status(200).json(bestNumberingExtraction.result);
-    if(useV3&&!rawProblems&&firstUnverified){
-      const {item,model}=firstUnverified;
-      recoveredById.set(item.batchId,item);
-      rawProblems=[item]; activeModel=model;
-    }
     if (!rawProblems && partialProblems) {
       rawProblems = partialProblems.map(item => ({ ...item,
         keypoints: `${item.keypoints || ''}\nScan may be incomplete. Check the original photo and rescan unclear questions.` }));
@@ -1466,8 +1480,8 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     if(useV3){
       const pendingMethods=[];
       const proposedPlans=pythonV3.pythonRequests(rawProblems,batch,printedChoices);
-      const pythonPlanDiagnostics=rawProblems.map(item=>({id:item.batchId,status:item.itemType==='THEORY'?'theory':item.pythonPlan==null?'missing-plan':proposedPlans.some(p=>p.id===item.batchId)?'proposed':'unsupported-plan'}));
       const screened=inputEvidenceV3.screenPythonPlans(proposedPlans,batch);
+      const pythonPlanDiagnostics=rawProblems.map(item=>({id:item.batchId,status:item.itemType==='THEORY'?'theory':item.pythonPlan==null?'missing-plan':screened.accepted.some(p=>p.id===item.batchId)?'source-matched':screened.evidence.has(item.batchId)?'source-rejected':'unsupported-plan',issues:screened.evidence.get(item.batchId)?.issues||[]}));
       const plans=screened.accepted;
       const pythonUrl='https://'+process.env.VERCEL_URL+'/api/python-v3';
       const pythonStarted=Date.now();

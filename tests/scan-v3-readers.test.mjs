@@ -128,3 +128,18 @@ test('all fallback reasoners receive per-question Vault and method guidance plus
   assert.ok(seen.body.includes('pythonPlan'));
  }
 });
+
+test('batch retries only unresolved numerical IDs and keeps original answer for comparison',async()=>{
+ const good={...answer(plan).problems[0],batchId:'ready'};
+ const missing={...answer().problems[0],batchId:'retry',answer:'B. 20 V'};
+ const theory={...answer().problems[0],batchId:'theory',itemType:'THEORY',answer:'A. induction'};
+ const retry={...answer(plan).problems[0],batchId:'retry'};
+ const r=await run([{provider:'groq',payload:{problems:[good,missing,theory]}},{provider:'gemini',payload:{problems:[retry]}}],{typed:true,body:{batchQuestions:[{id:'ready',question:providerOnlyQuestion,needsImage:false},{id:'retry',question:providerOnlyQuestion,needsImage:false},{id:'theory',question:'Which principle governs transformers?\nA. induction\nB. friction\nC. evaporation\nD. gravity',needsImage:false}]}});
+ assert.equal(r.status,200);
+ assert.equal(r.reply.pythonComputed,2);
+ assert.equal(r.reply.attempts[1].requestedItems,1);
+ assert.deepEqual(r.pythonRows.map(x=>x.id).sort(),['ready','retry']);
+ assert.equal(r.reply.problems.find(x=>x.batchId==='retry').answer,'B. 20 V');
+ assert.equal(r.seen.length,2);
+ assert.equal(r.seen[1].body.includes('planRetry'),true);
+});

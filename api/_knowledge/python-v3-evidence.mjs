@@ -115,7 +115,16 @@ export function checkPlanEvidence(plan,question){
    if(unity.test(stem)){matched.push(key);continue;}
   }
   if(key==='rotor_rpm'&&u==='rpm'&&/\binduction\s+motor\b/i.test(stem)&&! /\b(?:synchronous speed|not|rather than|instead of)\b/i.test(stem)&&ts.filter(t=>t.unit==='rpm').length===1){const t=ts.find(t=>t.unit==='rpm');if(near(t.value,g.value)&&/\b(?:operates|runs|running)\s+at\s*$/i.test(stem.slice(Math.max(0,t.start-35),t.start))){matched.push(key);continue;}}
-  if(key==='term_count'&&u==='terms'&&Number.isInteger(g.value)&&new RegExp('\\b'+g.value+'(?:st|nd|rd|th)\\s+term\\b','i').test(stem)){matched.push(key);continue;}
+  if(key==='term_count'&&u==='terms'&&Number.isSafeInteger(g.value)&&g.value>0&&!/\b(?:not|instead of|rather than)\b/i.test(stem)){
+   const counts=[...stem.matchAll(/\b(?:first\s+(\d+)\s+terms|(\d+)(?:st|nd|rd|th)\s+term)\b/gi)].map(m=>Number(m[1]||m[2]));
+   if(counts.length&&new Set(counts).size===1&&counts[0]===g.value){matched.push(key);continue;}
+   if(counts.length){issues.push('given-unconfirmed:'+key);continue;}
+  }
+  if(key==='load_fraction'&&['%','1','pu'].includes(u)&&!/\b(?:not|instead of|rather than|overload)\b/i.test(stem)){
+   const values=[...stem.matchAll(/\b(?:at|operates at|operating at)\s+(\d+(?:\.\d+)?)\s*%\s+(?:(?:of\s+)?(?:full|rated)\s+)?load\b/gi)].map(m=>Number(m[1]));
+   if(values.length&&new Set(values).size===1&&near(values[0],u==='%'?g.value:g.value*100)){matched.push(key);continue;}
+   if(values.length){issues.push('given-unconfirmed:'+key);continue;}
+  }
   const c=ts.filter(t=>t.unit===u&&near(t.value,g.value));
   if(c.some(t=>roleMatch(givenText,t,key))){
    // Generic names cannot distinguish multiple unequal quantities of the same stated unit.

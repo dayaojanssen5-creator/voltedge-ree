@@ -64,3 +64,16 @@ for(const [name,plan,stem] of [
 ]){
  test('transformer still rejects '+name,()=>assert.equal(checkPlanEvidence(plan,stem).status,'source-unconfirmed'));
 }
+
+test('first N terms and percent load are grounded, not invented',()=>{
+ const ap={model:'symbolic',target:'series_sum',givens:{first_term:{value:12,unit:'1'},common_difference:{value:5,unit:'1'},term_count:{value:20,unit:'terms'}},output_unit:'1'};
+ const stem='An arithmetic progression has a first term of 12 and a common difference of 5. Determine the sum of its first 20 terms.';
+ assert.equal(checkPlanEvidence(ap,stem).status,'source-matched');
+ assert.equal(checkPlanEvidence({...ap,givens:{...ap.givens,term_count:{value:21,unit:'terms'}}},stem).status,'source-unconfirmed');
+ const tf={model:'symbolic',target:'efficiency',givens:{rated_va:{value:200,unit:'kVA'},core_loss:{value:1200,unit:'W'},full_load_copper_loss:{value:2400,unit:'W'},load_fraction:{value:75,unit:'%'},power_factor:{value:.8,unit:'1'}},output_unit:'%'};
+ const q='A 200 kVA transformer has a core loss of 1,200 W and a full-load copper loss of 2,400 W. Determine its efficiency at 75% load and 0.8 power factor.';
+ assert.equal(checkPlanEvidence(tf,q).status,'source-matched');
+ const wrong={...tf,givens:{...tf.givens,copper_loss:tf.givens.full_load_copper_loss}};delete wrong.givens.full_load_copper_loss;
+ assert.equal(checkPlanEvidence(wrong,q).status,'source-unconfirmed');
+ assert.equal(checkPlanEvidence({...tf,givens:{...tf.givens,load_fraction:{value:70,unit:'%'}}},q).status,'source-unconfirmed');
+});
