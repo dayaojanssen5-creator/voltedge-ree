@@ -1,0 +1,261 @@
+[
+  {
+    "id": "rlc",
+    "stem": "A series RLC circuit has R = 9 Ω, XL = 20 Ω, and XC = 8 Ω. Determine the impedance magnitude.",
+    "type": "numeric",
+    "target": "impedance",
+    "targetUnit": "Ω",
+    "givens": [
+      {
+        "name": "resistance",
+        "value": 9,
+        "unit": "Ω"
+      },
+      {
+        "name": "inductive_reactance",
+        "value": 20,
+        "unit": "Ω"
+      },
+      {
+        "name": "capacitive_reactance",
+        "value": 8,
+        "unit": "Ω"
+      }
+    ],
+    "choices": [
+      {
+        "letter": "A",
+        "text": "12 Ω"
+      },
+      {
+        "letter": "B",
+        "text": "15 Ω"
+      },
+      {
+        "letter": "C",
+        "text": "21 Ω"
+      },
+      {
+        "letter": "D",
+        "text": "37 Ω"
+      }
+    ],
+    "missingCritical": [],
+    "method": "series_rlc",
+    "expected": {
+      "status": "verified",
+      "value": 15,
+      "letter": "B"
+    },
+    "roles": [
+      {
+        "quantity": "resistance",
+        "role": "resistance",
+        "evidence": "R = 9 Ω"
+      },
+      {
+        "quantity": "inductive_reactance",
+        "role": "inductive_reactance",
+        "evidence": "XL = 20 Ω"
+      },
+      {
+        "quantity": "capacitive_reactance",
+        "role": "capacitive_reactance",
+        "evidence": "XC = 8 Ω"
+      }
+    ]
+  },
+  {
+    "id": "ambiguous",
+    "stem": "A balanced three-phase load has 400 V, 25 A, and 0.8 power factor. Determine total real power.",
+    "type": "numeric",
+    "target": "real_power",
+    "targetUnit": "kW",
+    "givens": [
+      {
+        "name": "voltage",
+        "value": 400,
+        "unit": "V"
+      },
+      {
+        "name": "current",
+        "value": 25,
+        "unit": "A"
+      },
+      {
+        "name": "power_factor",
+        "value": 0.8,
+        "unit": "1"
+      }
+    ],
+    "choices": [
+      {
+        "letter": "A",
+        "text": "8 kW"
+      },
+      {
+        "letter": "B",
+        "text": "13.86 kW"
+      },
+      {
+        "letter": "C",
+        "text": "17.32 kW"
+      },
+      {
+        "letter": "D",
+        "text": "24 kW"
+      }
+    ],
+    "missingCritical": [
+      "line_or_phase_unclear"
+    ],
+    "expected": {
+      "status": "review",
+      "letter": null,
+      "branches": [
+        13.856406460551,
+        24
+      ]
+    },
+    "roles": [
+      {
+        "quantity": "voltage",
+        "role": "voltage",
+        "evidence": "400 V"
+      },
+      {
+        "quantity": "current",
+        "role": "current",
+        "evidence": "25 A"
+      },
+      {
+        "quantity": "power_factor",
+        "role": "power_factor",
+        "evidence": "0.8 power factor"
+      }
+    ]
+  },
+  {
+    "id": "near",
+    "stem": "Compare a computed value of 89.1 with printed options.",
+    "type": "numeric",
+    "target": "rounded_value",
+    "targetUnit": "1",
+    "givens": [],
+    "choices": [
+      {
+        "letter": "A",
+        "text": "70"
+      },
+      {
+        "letter": "B",
+        "text": "80"
+      },
+      {
+        "letter": "C",
+        "text": "90"
+      },
+      {
+        "letter": "D",
+        "text": "100"
+      }
+    ],
+    "missingCritical": [],
+    "expected": {
+      "status": "near-match",
+      "value": 89.1,
+      "nearest": "C",
+      "letter": null
+    },
+    "roles": []
+  },
+  {
+    "id": "missing",
+    "stem": "A 120 V DC source supplies a 30 Ω resistor. Find the current in amperes.",
+    "type": "numeric",
+    "target": "current",
+    "targetUnit": "A",
+    "givens": [
+      {
+        "name": "voltage",
+        "value": 120,
+        "unit": "V"
+      },
+      {
+        "name": "resistance",
+        "value": 30,
+        "unit": "Ω"
+      }
+    ],
+    "choices": [
+      {
+        "letter": "A",
+        "text": "2 A"
+      },
+      {
+        "letter": "B",
+        "text": "3 A"
+      },
+      {
+        "letter": "C",
+        "text": "5 A"
+      },
+      {
+        "letter": "D",
+        "text": "6 A"
+      }
+    ],
+    "missingCritical": [],
+    "method": "ohms_law_current",
+    "expected": {
+      "status": "no-match",
+      "value": 4,
+      "letter": null
+    },
+    "roles": [
+      {
+        "quantity": "voltage",
+        "role": "voltage",
+        "evidence": "120 V DC source"
+      },
+      {
+        "quantity": "resistance",
+        "role": "resistance",
+        "evidence": "30 Ω resistor"
+      }
+    ]
+  },
+  {
+    "id": "theory",
+    "stem": "Which law states that the algebraic sum of currents at a node is zero?",
+    "type": "theory",
+    "target": "",
+    "targetUnit": "",
+    "givens": [],
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Ohm's Law"
+      },
+      {
+        "letter": "B",
+        "text": "Faraday's Law"
+      },
+      {
+        "letter": "C",
+        "text": "Kirchhoff's Current Law"
+      },
+      {
+        "letter": "D",
+        "text": "Lenz's Law"
+      }
+    ],
+    "missingCritical": [],
+    "expected": {
+      "status": "study",
+      "pythonVerified": false,
+      "letter": null
+    },
+    "roles": []
+  }
+]
