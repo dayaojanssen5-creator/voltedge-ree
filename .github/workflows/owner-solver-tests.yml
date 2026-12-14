@@ -38,3 +38,4 @@ jobs:
           python -m unittest discover -s tests -p 'test_v3_stress.py' -v
           python -m unittest discover -s tests -p 'test_symbolic*.py' -v
           python -m unittest discover -s tests -p 'test_v3_extended_integration.py' -v
+          node --test tests/v3-fresh-text-qa.test.mjs
