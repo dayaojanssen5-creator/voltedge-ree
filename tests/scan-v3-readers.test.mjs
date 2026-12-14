@@ -28,7 +28,7 @@ async function run(sequence,{env=verified,typed=false,body={},denyBudget=false}=
      return response({results:pythonRows.map(r=>({id:r.id,model:r.plan.model,target:r.plan.target,relations:r.plan.relations,unit:r.plan.output_unit,value:24,letter:'C',status:'unique-match'}))});
    }
    const provider=url.includes('generativelanguage')?'gemini':url.includes('api.groq')?'groq':url.includes('openrouter.ai')?'openrouter':'UNEXPECTED';
-   const payload=JSON.parse(opts.body);seen.push({provider,model:payload.model,key:opts.headers['x-goog-api-key']??opts.headers.Authorization?.slice(7)});
+   const payload=JSON.parse(opts.body);seen.push({provider,model:payload.model,key:opts.headers['x-goog-api-key']??opts.headers.Authorization?.slice(7),body:JSON.stringify(payload)});
    const entry=sequence[seen.length-1];assert.equal(provider,entry?.provider);
    if(entry.error)return response({},entry.error);
    if(entry.block)return response(provider==='gemini'?{promptFeedback:{blockReason:'SAFETY'}}:{choices:[{finish_reason:'content_filter'}]});
@@ -113,4 +113,18 @@ test('recognized transformer reaches Python with all provider keys absent',async
  assert.deepEqual(r.seen,[]);
  assert.deepEqual(r.reservations,[]);
  assert.equal(r.pythonRows[0].plan.givens.secondary_turns.value,160);
+});
+
+test('all fallback reasoners receive per-question Vault and method guidance plus registered plan schema',async()=>{
+ const r=await run([{provider:'groq',payload:answer()},{provider:'gemini',payload:answer()},{provider:'openrouter',payload:answer(plan)}],{typed:true});
+ assert.equal(r.status,200);
+ assert.equal(r.reply.pythonComputed,1);
+ assert.deepEqual(r.seen.map(x=>x.provider),['groq','gemini','openrouter']);
+ for(const seen of r.seen){
+  assert.ok(seen.body.includes('vaultGuidance'));
+  assert.ok(seen.body.includes('methodGuidance'));
+  assert.ok(seen.body.includes('Transformer EMF Equation & Turns Ratio'));
+  assert.ok(seen.body.includes('ideal_transformer_voltage'));
+  assert.ok(seen.body.includes('pythonPlan'));
+ }
 });

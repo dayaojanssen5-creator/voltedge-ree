@@ -56,7 +56,7 @@ test('fresh EE/ESAS/MATH gold-plan pipeline, with stage and Vault retrieval diag
  // Compute all independently specified plans even if source screening declines;
  // this isolates arithmetic from front-end or plan-routing defects.
  const input=cases.map(c=>({id:c.id,plan:c.plan,choices:readChoices(c.question)}));
- const code="import json,sys,importlib.util,pathlib\np=pathlib.Path('api/python-v3.py');s=importlib.util.spec_from_file_location('solver',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nout=[]\nfor r in json.load(sys.stdin):\n try:\n  a=m.calculate(r['plan']);a.update(m.match_choices(a,r['choices']));out.append(dict(id=r['id'],**a))\n except Exception as e:out.append(dict(id=r['id'],error=type(e).__name__))\nprint(json.dumps(out))";
+ const code="import json,sys,importlib.util,pathlib\np=pathlib.Path('api/python-v3.py');s=importlib.util.spec_from_file_location('solver',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nout=[]\nfor r in json.load(sys.stdin):\n try:\n  a=m.calculate(r['plan']);a.update(m.match_choices(a,r['choices']));a['vault']=m.calculation_vault_metadata(r['plan']);out.append(dict(id=r['id'],**a))\n except Exception as e:out.append(dict(id=r['id'],error=type(e).__name__))\nprint(json.dumps(out))";
  const result=spawnSync('python',['-c',code],{input:JSON.stringify(input),encoding:'utf8',maxBuffer:1000000});
  assert.equal(result.status,0,result.stderr);
  const solved=new Map(JSON.parse(result.stdout).map(x=>[x.id,x]));
@@ -73,5 +73,8 @@ test('fresh EE/ESAS/MATH gold-plan pipeline, with stage and Vault retrieval diag
  console.log('V3_FRESH_QA '+JSON.stringify(stats));
  assert.equal(Object.values(stats).reduce((n,s)=>n+s.computedCorrect,0),60,'Python arithmetic regression');
  assert.equal(Object.values(stats).reduce((n,s)=>n+s.choiceMatched,0),60,'choice matching regression');
+ assert.equal([...solved.values()].filter(r=>r.vault?.status==='available').length,60,'Python can read the deployed-style Vault and guides');
+ assert.equal([...solved.values()].filter(r=>r.vault?.linkedFormulaCount>0).length,56,'known registered models link to study formulas; rectangle remains unlinked');
+ assert.equal(Object.values(stats).reduce((n,s)=>n+s.endToEndGold,0),60,'gold plan routing, calculation and choice matching');
  // Source rejection and retrieval misses are explicitly measured, not bypassed.
 });

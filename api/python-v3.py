@@ -169,7 +169,9 @@ def match_choices(result,choices):
         if not isinstance(c,dict) or set(c)!={'letter','text'} or c['letter'] not in 'ABCD' or len(c['letter'])!=1 or c['letter'] in seen or not isinstance(c['text'],str): return {'status':'unparseable-choices'}
         seen.add(c['letter'])
         choice_text=re.sub(r'(?<![\d.,])([+-]?\d{1,3}(?:,\d{3})+)(?![\d,])',lambda m:m.group(1).replace(',',''),c['text'])
-        m=NUM.fullmatch(choice_text.replace('−','-').translate(SUPER))
+        # Normalize superscript scientific exponents only; preserve physical units cm²/mm²/m³/s.
+        choice_text=re.sub(r'((?:[eE]|[x×*]\s*10\s*\^?)\s*)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)',lambda m:m[1]+m[2].translate(SUPER),choice_text.replace('−','-'))
+        m=NUM.fullmatch(choice_text)
         if not m: return {'status':'unparseable-choices'}
         n,e,u=m.groups()
         try:
