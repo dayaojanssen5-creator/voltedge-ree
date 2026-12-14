@@ -1,4 +1,3 @@
-import {veV3OcrSignature} from './_knowledge/v3-ocr-symbols.mjs';
 function extractJsonObject(raw = '') {
   const withoutFences = String(raw)
     .replace(/^[\s\S]*?```(?:json)?\s*/i, '')
@@ -1346,7 +1345,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             const score=extracted.filter(q=>q.scanStatus==='OK'&&q.questionNumber!==null&&!q.numberConflict).length*20+extracted.filter(q=>q.scanStatus==='OK').length+(numberingConflict?0:10)+(independent&&!numberingConflict?2:0);
             const prior=bestNumberingExtraction?.result;
             if(requestedV3&&prior){
-              const signature=veV3OcrSignature;
+              const {veV3OcrSignature: signature}=await import('./_knowledge/v3-ocr-symbols.mjs');
               for(const q of extracted){
                 const priorOnly=prior.questions.length===1?prior.questions[0]:null;
                 const single=extracted.length===1&&priorOnly&&(q.questionNumber===null||priorOnly.questionNumber===null);
