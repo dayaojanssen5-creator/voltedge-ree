@@ -7,11 +7,13 @@ const norm=s=>String(s??'').normalize('NFC').replace(/μ/g,'µ').replace(/[−�
 const limited=s=>typeof s==='string'?s.trim().slice(0,600):'';
 export function finishV3Candidate(candidate,original,{choices,check}={}){
  const output={...candidate,question:original.question,scanVersion:'v3',required:limited(candidate.required),givens:limited(candidate.givens),calculationChecked:false,reviewRequired:true,verificationStatus:'unverified'};
- const opts=typeof choices==='function'?choices(original.question):[];
+ let opts=[];
+ try{const parsed=typeof choices==='function'?choices(original.question):[];if(Array.isArray(parsed))opts=parsed;}catch{}
+ const validChoices=opts.length===4&&opts.every(o=>o&&typeof o.letter==='string'&&/^[A-D]$/.test(o.letter)&&typeof o.text==='string'&&o.text.trim())&&new Set(opts.map(o=>o.letter)).size===4;
  const answer=String(candidate.answer||'').trim();
  const m=answer.match(/^([A-D])[.)]\s*(.+)$/s);
  if(!output.required||!output.givens){output.verificationStatus='interpretation-incomplete';return output;}
- if(!m||opts.length!==4||!opts.some(o=>o.letter===m[1]&&norm(o.text)===norm(m[2]))){output.verificationStatus='choice-unconfirmed';return output;}
+ if(!m||!validChoices||!opts.some(o=>o.letter===m[1]&&norm(o.text)===norm(m[2]))){output.verificationStatus='choice-unconfirmed';return output;}
  if(original.needsImage!==false||typeof check!=='function'){output.verificationStatus='choice-consistent';return output;}
  try{
   const checked=check({...output},true);
