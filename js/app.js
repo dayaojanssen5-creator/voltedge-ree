@@ -3365,8 +3365,36 @@ function veAnswersAgree(question,a,b) {
       veHybridStat(source==='photo'?'localPhoto':'localTyped');return result;
     }
 
+    function veShowV3TextDiagnostics(data) {
+      const host=document.getElementById('auto-result-wrapper');
+      if(!host)return;
+      const panel=document.createElement('details');
+      panel.id='ve-v3-text-diagnostics';
+      const title=document.createElement('summary');
+      title.textContent='Owner · V3 Text Solver diagnostics';
+      const fields={input:'text',ocrTested:false,scanVersion:data.scanVersion,
+        pythonStatus:data.pythonStatus??null,pythonComputed:data.pythonComputed??null,
+        pythonPlanned:data.pythonPlanned??null,scanStatus:data.scanStatus??null};
+      const json=JSON.stringify(fields,null,2);
+      const pre=document.createElement('pre');
+      pre.textContent=json;
+      const copy=document.createElement('button');
+      copy.type='button';
+      copy.textContent='Copy diagnostics';
+      copy.onclick=async()=>{
+        try {await navigator.clipboard.writeText(json);showToast('Diagnostics copied.');}
+        catch {showToast('Copy the diagnostic text shown below.');}
+      };
+      panel.open=true;
+      panel.append(title,copy,pre);
+      host.append(panel);
+    }
+
     async function solveCurrentText() {
-      if(veV3PreviewRequested()){showToast('V3 preview currently supports photo Scan only. Use the normal site for typed solving.');return;}
+      const textV3=veV3PreviewRequested();
+      if(textV3&&(!currentAuthUser?.id||veAccountRole!=='owner')){
+        showToast('Scan V3 Text Solver is restricted to Owner accounts.');return;
+      }
       if (textSolveInProgress || scanBatchInProgress || veDetailBusy) {
         showToast('A solve request is already running. Please wait.');
         return;
@@ -3377,7 +3405,9 @@ function veAnswersAgree(question,a,b) {
         showToast('Enter or upload a question first');
         return;
       }
+      if(textV3&&textPrompt.length>12000){showToast('Paste one question, up to 12,000 characters.');return;}
       const scanConsent=veAskScanPermission('text');if(!scanConsent)return;
+      document.getElementById('ve-v3-text-diagnostics')?.remove();
       retryScanWork = null;
       document.getElementById('scan-retry-btn')?.classList.add('hidden');
       document.getElementById('scan-error-detail')?.classList.add('hidden');
@@ -3388,16 +3418,25 @@ function veAnswersAgree(question,a,b) {
       showToast('Solving problem(s)...');
       try {
         veClearRetry(); veQuickContext.clear(); veResults = [];
-        const quickText=veMode==='quick';
+        const quickText=!textV3&&veMode==='quick';
         const owner=currentAuthUser?.id;
-        const local = veHybridTry(textPrompt,'typed');
-        const data = local ? {problems:[local]} : await callSolveApi({ textPrompt, scanConsent, verifyAccuracy: true, quickAnswer:quickText });
+        const local = textV3 ? null : veHybridTry(textPrompt,'typed');
+        const data = textV3
+          ? await callSolveApi({operation:'batch',batchQuestions:[{id:'typed1',question:textPrompt,needsImage:false}],
+              scanConsent,verifyAccuracy:true,quickAnswer:false})
+          : local ? {problems:[local]} : await callSolveApi({textPrompt,scanConsent,verifyAccuracy:true,quickAnswer:quickText});
         if (owner !== currentAuthUser?.id) return;
+        if(textV3&&data.scanVersion!=='v3')throw new Error('V3 response missing version marker. Legacy results rejected.');
+        if(textV3&&(!Array.isArray(data.problems)||data.problems.length!==1)){
+          throw new Error('V3 did not return exactly one text result.');
+        }
 
         const problems = Array.isArray(data.problems) && data.problems.length ? data.problems : [data];
-        const withIds=problems.map((item,i)=>({...item,draftId:`w_${Date.now()}_text${i}`,quickOnly:quickText}));
+        const withIds=problems.map((item,i)=>({...item,...(textV3?{question:textPrompt,actualScanVersion:'v3'}:{}),
+          draftId:`w_${Date.now()}_text${i}`,quickOnly:quickText}));
         for(const item of withIds) veQuickContext.set(item.draftId,{owner,question:item.question,image:null});
         const savedCount = await renderAutoResultCards(withIds,{save:false});
+        if(textV3&&owner===currentAuthUser?.id)veShowV3TextDiagnostics(data);
         veSolveClockFinish(data.scanStatus==='PARTIAL'?'Partial':'Completed',withIds.filter(x=>x.answer).length);
         if (savedCount > 0) {
           showToast(`Solved & saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}`);

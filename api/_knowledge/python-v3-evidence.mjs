@@ -12,7 +12,7 @@ function tokens(stem){
  return [...stem.matchAll(re)].map(m=>({value:number(m[1]),unit:canon(m[2]),start:m.index,end:m.index+m[0].length}));
 }
 const fixed={halfwave_nonideal_avg:'dc_voltage',rotary_adjacent_voltage_ratio:'rotary_voltage_ratio',rotary_line_current_ratio:'rotary_current_ratio',electron_escape_speed:'speed',center_tap_rectifier_dc_current:'dc_current',center_tap_rectifier_piv:'piv',bridge_rectifier_piv:'piv',ohm_voltage:'voltage',ohm_current:'current',resistor_power_voltage:'power',resistor_power_current:'power'};
-const targets={speed:/\b(?:speed|velocity)\b/i,dc_current:/\b(?:dc|direct|average|mean)\s+(?:(?:load|output)\s+)?current\b/i,piv:/\b(?:peak inverse voltage|piv)\b/i,voltage:/\bvoltage\b/i,current:/\bcurrent\b/i,resistance:/\bresistance\b/i,power:/\b(?:power|wattage)\b/i,energy:/\benergy\b/i,time:/\b(?:time|duration)\b/i,primary_voltage:/\bprimary\s+voltage\b/i,secondary_voltage:/\bsecondary\s+voltage\b/i,primary_current:/\bprimary\s+current\b/i,secondary_current:/\bsecondary\s+current\b/i,primary_turns:/\bprimary\s+(?:winding\s+)?turns\b/i,secondary_turns:/\bsecondary\s+(?:winding\s+)?turns\b/i,secondary_va:/\bsecondary\s+(?:apparent power|va|kva)\b/i,synchronous_rpm:/\bsynchronous\s+speed\b/i,rotor_rpm:/\b(?:rotor|running|mechanical)\s+speed\b/i,frequency:/\bfrequency\b/i,poles:/\bpoles\b/i,slip:/\bslip\b/i,rotor_frequency:/\brotor\s+frequency\b/i,flow:/\b(?:flow rate|volumetric flow|discharge)\b/i,area:/\barea\b/i,length:/\blength\b/i,width:/\bwidth\b/i,apparent_power:/\b(?:apparent power|kva|mva)\b/i,real_power:/\b(?:real|active|true)\s+power\b/i,reactive_magnitude:/\b(?:reactive power|kvar|var)\b/i,line_voltage:/\bline(?:[- ]to[- ]line)?\s+voltage\b/i,line_current:/\bline\s+current\b/i,power_factor:/\bpower\s+factor\b/i,output_power:/\boutput\s+power\b/i,rated_va:/\b(?:rated\s+(?:apparent power|va|kva)|kva rating)\b/i,load_fraction:/\b(?:load fraction|fraction of (?:full|rated) load|percentage of (?:full|rated) load)\b/i,copper_loss:/\bcopper\s+loss(?:es)?\b/i,full_load_copper_loss:/\bfull[- ]load\s+copper\s+loss(?:es)?\b/i,efficiency:/\befficiency\b/i,core_loss:/\b(?:core|iron)\s+loss(?:es)?\b/i,airgap_power:/\bair[- ]gap\s+power\b/i,rotor_copper_loss:/\brotor\s+copper\s+loss(?:es)?\b/i,developed_power:/\b(?:developed\s+(?:mechanical\s+)?power|power\s+developed)\b/i};
+const targets={speed:/\b(?:speed|velocity)\b/i,dc_current:/\b(?:dc|direct|average|mean)\s+(?:(?:load|output)\s+)?current\b/i,piv:/\b(?:peak inverse voltage|piv)\b/i,voltage:/\bvoltage\b/i,current:/\bcurrent\b/i,resistance:/\bresistance\b/i,power:/\b(?:power|wattage)\b/i,energy:/\benergy\b/i,time:/\b(?:time|duration)\b/i,primary_voltage:/\bprimary\s+(?:rms\s+)?voltage\b/i,secondary_voltage:/\bsecondary\s+(?:rms\s+)?voltage\b/i,primary_current:/\bprimary\s+current\b/i,secondary_current:/\bsecondary\s+current\b/i,primary_turns:/\bprimary\s+(?:winding\s+)?turns\b/i,secondary_turns:/\bsecondary\s+(?:winding\s+)?turns\b/i,secondary_va:/\bsecondary\s+(?:apparent power|va|kva)\b/i,synchronous_rpm:/\bsynchronous\s+speed\b/i,rotor_rpm:/\b(?:rotor|running|mechanical)\s+speed\b/i,frequency:/\bfrequency\b/i,poles:/\bpoles\b/i,slip:/\bslip\b/i,rotor_frequency:/\brotor\s+frequency\b/i,flow:/\b(?:flow rate|volumetric flow|discharge)\b/i,area:/\barea\b/i,length:/\blength\b/i,width:/\bwidth\b/i,apparent_power:/\b(?:apparent power|kva|mva)\b/i,real_power:/\b(?:real|active|true)\s+power\b/i,reactive_magnitude:/\b(?:reactive power|kvar|var)\b/i,line_voltage:/\bline(?:[- ]to[- ]line)?\s+voltage\b/i,line_current:/\bline\s+current\b/i,power_factor:/\bpower\s+factor\b/i,output_power:/\boutput\s+power\b/i,rated_va:/\b(?:rated\s+(?:apparent power|va|kva)|kva rating)\b/i,load_fraction:/\b(?:load fraction|fraction of (?:full|rated) load|percentage of (?:full|rated) load)\b/i,copper_loss:/\bcopper\s+loss(?:es)?\b/i,full_load_copper_loss:/\bfull[- ]load\s+copper\s+loss(?:es)?\b/i,efficiency:/\befficiency\b/i,core_loss:/\b(?:core|iron)\s+loss(?:es)?\b/i,airgap_power:/\bair[- ]gap\s+power\b/i,rotor_copper_loss:/\brotor\s+copper\s+loss(?:es)?\b/i,developed_power:/\b(?:developed\s+(?:mechanical\s+)?power|power\s+developed)\b/i};
 Object.assign(targets,Object.fromEntries(Object.entries({"collector_current":"collector\\s+current","base_current":"base\\s+current","emitter_current":"emitter\\s+current","beta_gain":"beta|current gain|hfe","output_voltage":"output\\s+voltage","input_voltage":"input\\s+voltage","duty_cycle":"duty\\s+(?:cycle|ratio)","voltage_gain":"voltage gain|closed[- ]loop gain|gain","feedback_resistance":"feedback\\s+resist(?:ance|or)","ground_resistance":"(?:ground|grounded)\\s+resist(?:ance|or)","capacitance":"capacitance","time_constant":"time\\s+constant","dc_voltage":"(?:dc|direct|average|mean)\\s+(?:(?:load|output)\\s+)?voltage","secondary_rms":"secondary\\s+(?:rms\\s+)?voltage","stress":"stress","strain":"strain","force":"force","extension":"extension|elongation","original_length":"original\\s+length","young_modulus":"young.s\\s+modulus|modulus of elasticity","mass":"mass","hypotenuse":"hypotenuse","leg_a":"leg a|first leg","leg_b":"leg b|second leg|other leg","base":"base","height":"height","nth_term":"(?:nth|\\d+(?:st|nd|rd|th)|last)\\s+term","first_term":"first\\s+term","term_count":"(?:number of|how many)\\s+terms","common_difference":"common\\s+difference","series_sum":"sum|total","rotary_voltage_ratio":"(?:ratio|times)\\b.*\\b(?:ac|alternating)\\b.*\\bvoltage\\b.*\\b(?:dc|direct)\\b.*\\bvoltage","rotary_current_ratio":"(?:ratio|times)\\b.*\\b(?:ac|alternating)\\b.*\\b(?:line\\s+)?current\\b.*\\b(?:dc|direct)\\b.*\\bcurrent"}).map(([k,p])=>[k,new RegExp('\\b(?:'+p+')\\b','i')])));
 const incompatible={voltage:/\b(?:peak inverse|primary|secondary|line|phase|induced)\s+voltage\b/i,current:/\b(?:primary|secondary|line|phase|rotor|dc|direct|average|mean)\s+current\b/i,power:/\b(?:apparent|reactive|input|output|developed|air[- ]gap|shaft|rated)\s+power\b/i,speed:/\b(?:synchronous|rotor|motor)\s+speed\b/i,frequency:/\brotor\s+frequency\b/i,copper_loss:/\b(?:full[- ]load|rotor)\s+copper\s+loss/i,reactive_magnitude:/\b(?:signed|leading|capacitive)\b/i};
 const roles={primary_voltage:/\bprimary\b/i,secondary_voltage:/\bsecondary\b/i,primary_current:/\bprimary\b/i,secondary_current:/\bsecondary\b/i,primary_turns:/\bprimary\b/i,secondary_turns:/\bsecondary\b/i,core_loss:/\b(?:core|iron)\s+loss/i,copper_loss:/\bcopper\s+loss/i,full_load_copper_loss:/\bfull[- ]load\s+copper\s+loss/i,airgap_power:/\bair[- ]gap\s+power/i,developed_power:/\b(?:developed\s+(?:mechanical\s+)?power|power\s+developed)\b/i,rotor_copper_loss:/\brotor\s+copper\s+loss/i,half_secondary_rms:/\b(?:each|per)\s+(?:side|half)|\bhalf[- ]secondary\b/i,line_voltage:/\bline(?:[- ]to[- ]line)?\s+voltage\b/i,line_current:/\bline\s+current\b/i,real_power:/\b(?:real|active|true)\s+power\b/i,rated_va:/\b(?:rated|rating)\b/i,rotor_rpm:/\b(?:rotor|runs?|running)\b/i,synchronous_rpm:/\bsynchronous\b/i,rotor_frequency:/\brotor\s+frequency\b/i,output_power:/\boutput\s+power\b/i,work_function:/\bwork function\b/i,power_factor:/\b(?:power factor|pf)\b/i,slip:/\bslip\b/i,efficiency:/\befficiency\b/i,load_fraction:/\b(?:load fraction|(?:full|rated) load)\b/i};
@@ -25,6 +25,23 @@ function roleMatch(stem,t,key){
  const after=stem.slice(t.end,t.end+45).split(/[;,\n]|\.(?=\s|$)|\band\b|\b(?:find|calculate|determine|compute|what is)\b/i)[0];
  const local=before+' '+after;
  return role.test(local)&&!opposite[key]?.test(local);
+}
+// Bind a written turn count to its winding before comparing the proposed inputs.
+function namedTurns(stem,side){
+ const patterns=[
+  '(^|[^\\p{L}\\d.,])('+num+')\\s+'+side+'\\s+(?:winding\\s+)?turns?\\b',
+  '\\b'+side+'(?:\\s+winding)?\\s+(?:has|contains|of)\\s+('+num+')\\s+turns?\\b',
+  '\\b'+side+'\\s+(?:winding\\s+)?turns?\\s*(?::|=|\\bare\\b|\\bis\\b)\\s*('+num+')(?![\\p{L}\\d]|[.,]\\d)'
+ ];
+ const values=[], invalid=[];
+ for(const [i,pattern] of patterns.entries())for(const match of stem.matchAll(new RegExp(pattern,'giu'))){
+  const value=number(match[i===0?2:1]);
+  const start=match.index+(i===0?match[1].length:0);
+  const lead=stem.slice(Math.max(0,start-24),start);
+  if(!Number.isSafeInteger(value)||value<=0||/\b(?:not|rather than|instead of)\s*$/i.test(lead))invalid.push(value);
+  else values.push(value);
+ }
+ return {values:[...new Set(values)],invalid:invalid.length>0};
 }
 function scalar(stem,key,value){
  if(!['power_factor','slip','efficiency','load_fraction','beta_gain','duty_cycle','voltage_gain','strain','first_term','nth_term','common_difference','series_sum'].includes(key))return false;
@@ -63,6 +80,14 @@ export function checkPlanEvidence(plan,question){
  const ts=tokens(givenText);
  for(const [key,g] of Object.entries(plan.givens||{})){
   const u=canon(g.unit);
+  if((key==='primary_turns'||key==='secondary_turns')&&(u==='turns'||u==='1')){
+   const datum=namedTurns(givenText,key.split('_')[0]);
+   if(datum.invalid||datum.values.length>1){issues.push('role-unconfirmed:'+key);continue;}
+   if(datum.values.length===1){
+    if(near(datum.values[0],g.value)){matched.push(key);continue;}
+    issues.push('given-unconfirmed:'+key);continue;
+   }
+  }
   if(key==='phase_count'&&u==='phases'&&[3,6,12].includes(g.value)){
    const label={3:'three',6:'six',12:'twelve'}[g.value];
    const phases=new RegExp('\\b(?:'+g.value+'|'+label+')[ -]?phase\\b','i');
