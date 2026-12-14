@@ -48,10 +48,12 @@
   "shunt_armature_current": "DC Generator EMF & Motor Back-EMF",
   "shunt_back_emf": "DC Generator EMF & Motor Back-EMF",
   "synchronous_speed": "Synchronous Speed & Induction Motor Slip",
+  "thermal_free_expansion": "Thermal expansion and constrained stress",
   "three_phase_va": "Balanced Three-Phase Power (Line Values)",
   "transformer_copper_loss": "Transformer Voltage Regulation & Efficiency",
   "transformer_efficiency": "Transformer Voltage Regulation & Efficiency",
   "transformer_output": "Transformer Voltage Regulation & Efficiency",
   "triangle_area": "Law of Sines, Law of Cosines & Triangle Area",
+  "turbine_output": "Hydroelectric power",
   "two_wire_loop": "Conductor resistance and temperature"
 }

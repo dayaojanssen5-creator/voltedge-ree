@@ -277,8 +277,8 @@ test('V3 catalog uses actual linked formulas and applicability, not worked examp
  const {loadV3VaultCatalog,v3VaultCandidates,v3VaultGuidance}=await import('../api/_knowledge/v3-vault.mjs');
  const catalog=await loadV3VaultCatalog();
  assert.equal(catalog.status,'available');
- assert.equal(catalog.linkedModelCount,55);
- assert.equal(Object.keys(catalog.links).length,55);
+ assert.equal(catalog.linkedModelCount,57);
+ assert.equal(Object.keys(catalog.links).length,57);
  const rows=[
   ['A series RLC circuit. Determine impedance magnitude.','series_rlc_magnitude'],
   ['A DC shunt motor draws current. Determine back EMF.','shunt_back_emf'],
@@ -346,7 +346,7 @@ test('AI failure returns completed direct Python results and missing IDs',async(
 test('all 223 authorized formulas are discoverable; unsupported entries remain reference-only',async()=>{
  const {loadV3VaultCatalog,v3VaultCandidates,v3VaultGuidance}=await import('../api/_knowledge/v3-vault.mjs');
  const c=await loadV3VaultCatalog();
- assert.equal(c.formulaCount,223);assert.equal(c.theoryCount,156);assert.equal(c.linkedFormulaCount,32);
+ assert.equal(c.formulaCount,223);assert.equal(c.theoryCount,156);assert.equal(c.linkedFormulaCount,34);
  const formulas=c.references.filter(e=>e.type==='FORMULA');
  for(const e of formulas){
   const matches=v3VaultCandidates(e.title,c);
@@ -361,5 +361,22 @@ test('all 223 authorized formulas are discoverable; unsupported entries remain r
   }
  }
  assert.equal(formulas.filter(e=>e.referenceRequired).length,12);
- console.log('V3_COMPLETE_VAULT_ACCESS 223/223; 32 linked titles; 12 reference-required');
+ console.log('V3_COMPLETE_VAULT_ACCESS 223/223; 34 linked titles; 12 reference-required');
+});
+
+test('quick AI answers with optional null plans do not trigger another provider',async()=>{
+ const q={id:'econ',needsImage:false,question:'A machine costs ₱120,000, has a salvage value of ₱20,000 and a useful life of 8 years. Determine its annual straight-line depreciation.\nA. ₱15,000\nB. ₱10,000\nC. ₱17,500\nD. ₱12,500'};
+ const item={batchId:'econ',subject:'ESAS',itemType:'FORMULA',scanStatus:'OK',answer:'D ₱12,500',required:'annual depreciation',givens:'cost, salvage, life',pythonPlan:null};
+ const r=await run([{provider:'groq',payload:{problems:[item]}}],{typed:true,body:{batchQuestions:[q],quickAnswer:true}});
+ assert.equal(r.status,200);assert.equal(r.reply.problems[0].answer,'D. ₱12,500');assert.equal(r.reply.problems[0].answerSource,'ai');assert.equal(r.reply.problems[0].reviewRequired,true);assert.equal(r.seen.length,1);
+});
+test('fresh variants: copper loss, turbine output, free thermal expansion use actual Python without AI',async()=>{
+ const batch=[
+ {id:'copper',needsImage:false,question:'A 75 kVA transformer has a full-load copper loss of 1000 W. Determine the copper loss at 60% of rated current.\nA. 360 W\nB. 600 W\nC. 1000 W\nD. 400 W'},
+ {id:'turbine',needsImage:false,question:'A water turbine receives a flow rate of 0.05 m³/s under a net head of 20 m. If its efficiency is 70%, determine its mechanical output power. Use water density of 1000 kg/m³ and gravity of 9.81 m/s².\nA. 9.81 kW\nB. 6.867 kW\nC. 14.014 kW\nD. 4.905 kW'},
+ {id:'thermal',needsImage:false,question:'A steel rod with a length of 3 m experiences a temperature increase of 40°C. Its coefficient of linear thermal expansion is 11 × 10⁻⁶/°C. Determine its free expansion.\nA. 0.66 mm\nB. 1.1 mm\nC. 1.32 mm\nD. 13.2 mm'}
+ ];
+ const r=await run([],{typed:true,realPython:true,env:{OPENROUTER_API_KEY:'',GEMINI_API_KEY:'',GROQ_API_KEY:'',ENABLE_OPENAI:'false'},body:{batchQuestions:batch,quickAnswer:true}});
+ assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.pythonComputed,3,JSON.stringify(r.reply));assert.deepEqual(r.reply.problems.map(x=>x.answer),['A. 360 W','B. 6.867 kW','C. 1.32 mm']);assert.deepEqual(r.seen,[]);
+ for(const p of r.reply.problems)assert.equal(p.pythonCheck.vault.linkStatus,'complete');
 });

@@ -1095,6 +1095,7 @@ export default async function handler(req, res) {
       return {...reply,scanVersion:'v3',model:reply.model==='python-v3-direct'?reply.model:'python-v3-direct + '+(reply.model||'AI unavailable'),problems:originalBatch.flatMap(q=>byId.has(q.id)?[byId.get(q.id)]:[]),missingIds,
         scanStatus:missingIds.length||reply.scanStatus==='PARTIAL'?'PARTIAL':'OK',
         pythonDirectComputed:directMeta.pythonComputed,
+        pythonStatus:directMeta.pythonComputed&&['no-supported-plans','available'].includes(reply.pythonStatus)?'completed':reply.pythonStatus,
         ...Object.fromEntries(['pythonProposed','pythonEvidenceRejected','pythonPlanned','pythonComputed','pythonUnresolved','pythonDurationMs'].map(k=>[k,(reply[k]||0)+directMeta[k]])),
         pythonPlanDiagnostics:[...directMeta.pythonPlanDiagnostics,...(reply.pythonPlanDiagnostics||[])],methodPersistence:'disabled-solve-only'};
     }
@@ -1252,7 +1253,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         vaultGuidance:v3VaultGuidance(q,catalog),
         methodGuidance:retrieveV3MethodGuidance(q.question)}));
       effectiveInstruction=v3.buildV3Prompt(quick,calculatorModel)+'\n'+pythonV3.pythonGuidanceForBatch(batch);
-      effectiveInstruction+=quick?' Provide the interpretation object first; leave answer absent for supported numerical items. Do not emit method proposals or solve the arithmetic yourself. Preserve original stated quantities.':' Prioritize the registered pythonPlan over optional explanation. Do not emit method proposals during solve-only scanning. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
+      effectiveInstruction+=quick?' Always attempt a concise answer; the registered plan or interpretation is optional. Preserve original stated quantities.':' Prioritize the registered pythonPlan over optional explanation. Do not emit method proposals during solve-only scanning. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
     }
     const parts = [{ text: effectiveInstruction }];
 
@@ -1297,9 +1298,12 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const q=batch.find(q=>q.id===item.batchId);
       if(item.itemType==='THEORY'||q?.needsImage!==false)return {done:true};
       const proposed=pythonV3.pythonRequests([item],batch,printedChoices);
-      if(!proposed.length)return {done:false,reason:'no-supported-plan',issues:item.planIssues||[]};
+      // A usable quick answer is not a reason to spend another AI request just to get a plan.
+      const answer=String(item.answer||'').trim();
+      const hasCandidate=quick&&answer&&!/^(?:review required|cannot determine|unable|unreadable|illegible|insufficient|unknown|not enough|n\/a)\b/i.test(answer);
+      if(!proposed.length)return {done:!!hasCandidate,reason:'no-supported-plan',issues:item.planIssues||[]};
       const evidence=inputEvidenceV3.checkPlanEvidence(proposed[0].plan,q.question);
-      return {done:evidence.status==='source-matched',reason:'plan-evidence-rejected',issues:evidence.issues};
+      return {done:evidence.status==='source-matched'||!!hasCandidate,reason:'plan-evidence-rejected',issues:evidence.issues};
     }
     const unreadable = item => item?.scanStatus === 'UNREADABLE' ||
       /^(?:cannot determine|unreadable|unable to read|illegible|insufficient data|see solution|n\/a)\b/i.test(String(item?.answer || '').trim());
@@ -1489,7 +1493,8 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             const next=v3PlanCandidate(grounded,original);
             if(!prior){recoveredById.set(item.batchId,next);continue;}
             // Do not erase an existing numeric candidate by relabeling it theory.
-            if(next.itemType==='THEORY')continue;
+            if(next.itemType==='THEORY'&&prior.itemType!=='THEORY')continue;
+            if(quick&&!String(prior.answer||'').trim()&&String(next.answer||'').trim()){recoveredById.set(item.batchId,{...next,pythonPlan:next.pythonPlan||prior.pythonPlan,pythonPlanSource:next.pythonPlanSource||prior.pythonPlanSource});continue;}
             if(planState(next).done){
               // Keep the original answer for independent comparison against Python;
               // use only the repaired plan, not a fallback provider's answer.
@@ -1579,11 +1584,11 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         if(quick&&itemType==='FORMULA'){
           const primary=pythonV3.applyPythonPrimary(evidenced,computed,original,printedChoices);
           if(!primary.answer)return {...primary,answer:'Review required — calculation plan unavailable',reviewRequired:true};
-          return primary;
+          return primary.answerSource==='python'?primary:{...primary,answerSource:'ai',reviewRequired:true};
         }
-        return pythonV3.applyPythonCheck(evidenced,computed);
+        return {...pythonV3.applyPythonCheck(evidenced,computed),answerSource:'ai'};
       });
-      return res.status(200).json(withDirect({problems,model:activeModel,scanVersion:'v3',scanStatus:responsePartial||problems.some(p=>/^Review required — calculation plan unavailable/.test(p.answer))?'PARTIAL':'OK',
+      return res.status(200).json(withDirect({problems,model:activeModel,scanVersion:'v3',scanStatus:responsePartial||problems.some(p=>/^(?:Review required|cannot determine|insufficient|unknown|not enough)/i.test(p.answer))?'PARTIAL':'OK',
         missingIds:batch.filter(q=>!recoveredById.has(q.id)).map(q=>q.id),attempts,retryAfterSeconds,
         pendingMethods,methodPersistence:'disabled-solve-only',pythonPlanDiagnostics,pythonStatus:pythonResult.status,pythonDurationMs,pythonProposed:proposedPlans.length,pythonEvidenceRejected:proposedPlans.length-plans.length,pythonPlanned:plans.length,pythonComputed:[...pythonResult.results.values()].filter(r=>Number.isFinite(r.value)).length,pythonUnresolved:[...pythonResult.results.values()].filter(r=>!Number.isFinite(r.value)).length}));
     }

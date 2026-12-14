@@ -4,7 +4,10 @@ import math
 EXTRA_UNITS = {'F':('capacitance',1),'µF':('capacitance',1e-6),'nF':('capacitance',1e-9),'pF':('capacitance',1e-12),'Pa':('stress',1),'kPa':('stress',1e3),'MPa':('stress',1e6),'GPa':('stress',1e9),'N':('force',1),'kN':('force',1e3),'kg':('mass',1),'g':('mass',.001),'phases':('count',1),'terms':('count',1),'mm²':('area',1e-6),'mm':('length',.001)}
 EXTRA_UNITS.update({'H/km':('inductance_per_length',1e-3),'mH/km':('inductance_per_length',1e-6),'H/m':('inductance_per_length',1),'µH/m':('inductance_per_length',1e-6),'F/km':('capacitance_per_length',1e-3),'nF/km':('capacitance_per_length',1e-12),'F/m':('capacitance_per_length',1),'pF/m':('capacitance_per_length',1e-12)})
 EXTRA_UNITS.update({'Ω·m':('resistivity',1),'kg/m³':('density',1),'m/s²':('acceleration',1)})
+EXTRA_UNITS.update({'°C':('temperature_difference',1),'/°C':('thermal_coefficient',1)})
 EXTRA_RELATIONS = {
+ 'turbine_output':('turbine',{'turbine_output_power':'power','density':'density','gravity':'acceleration','flow':'flow','head':'length','efficiency':'fraction'},lambda x:x['turbine_output_power']-x['density']*x['gravity']*x['flow']*x['head']*x['efficiency']),
+ 'thermal_free_expansion':('thermal_expansion',{'thermal_extension':'length','original_length':'length','temperature_change':'temperature_difference','thermal_coefficient':'thermal_coefficient'},lambda x:x['thermal_extension']-x['thermal_coefficient']*x['original_length']*x['temperature_change']),
  'series_rlc_magnitude':('series_rlc',{'impedance_magnitude':'resistance','resistance':'resistance','inductive_reactance':'resistance','capacitive_reactance':'resistance'},lambda x:x['impedance_magnitude']**2-x['resistance']**2-(x['inductive_reactance']-x['capacitive_reactance'])**2),
  'shunt_armature_current':('shunt_motor',{'armature_current':'current','line_current':'current','field_current':'current'},lambda x:x['armature_current']+x['field_current']-x['line_current']),
  'shunt_back_emf':('shunt_motor',{'back_emf':'voltage','terminal_voltage':'voltage','armature_current':'current','armature_resistance':'resistance'},lambda x:x['back_emf']+x['armature_current']*x['armature_resistance']-x['terminal_voltage']),
