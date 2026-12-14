@@ -39,7 +39,79 @@ MODELS={
  'resistor_power_current':({'current':'current','resistance':'resistance'},'power',lambda g:g['current']**2*g['resistance']),
 }
 
+# Trusted relation registry: no parsing or execution of AI-supplied expressions.
+UNITS.update({'s':('time',1),'ms':('time',.001),'min':('time',60),'h':('time',3600),
+ 'Wh':('energy',3600),'kWh':('energy',3600000),'turns':('count',1),'poles':('count',1),
+ 'VA':('apparent_power',1),'kVA':('apparent_power',1000),'MVA':('apparent_power',1e6),
+ 'm':('length',1),'cm':('length',.01),'m²':('area',1),'cm²':('area',.0001),
+ 'm^2':('area',1),'cm^2':('area',.0001),'m³/s':('flow',1),'m^3/s':('flow',1),'L/s':('flow',.001)})
+# name -> (family, quantities, residual constructed only with trusted operators)
+RELATIONS={
+ 'dc_ohm':('dc',{'voltage':'voltage','current':'current','resistance':'resistance'},lambda x:x['voltage']-x['current']*x['resistance']),
+ 'dc_power':('dc',{'power':'power','voltage':'voltage','current':'current'},lambda x:x['power']-x['voltage']*x['current']),
+ 'constant_power_energy':('dc',{'energy':'energy','power':'power','time':'time'},lambda x:x['energy']-x['power']*x['time']),
+ 'ideal_transformer_voltage':('transformer',{'primary_voltage':'voltage','secondary_voltage':'voltage','primary_turns':'count','secondary_turns':'count'},lambda x:x['primary_voltage']*x['secondary_turns']-x['secondary_voltage']*x['primary_turns']),
+ 'ideal_transformer_current':('transformer',{'primary_current':'current','secondary_current':'current','primary_turns':'count','secondary_turns':'count'},lambda x:x['primary_current']*x['primary_turns']-x['secondary_current']*x['secondary_turns']),
+ 'ideal_transformer_secondary_va':('transformer',{'secondary_va':'apparent_power','secondary_voltage':'voltage','secondary_current':'current'},lambda x:x['secondary_va']-x['secondary_voltage']*x['secondary_current']),
+ 'synchronous_speed':('motor',{'synchronous_rpm':'rpm','frequency':'frequency','poles':'count'},lambda x:x['synchronous_rpm']*x['poles']-120*x['frequency']),
+ 'motor_slip':('motor',{'synchronous_rpm':'rpm','rotor_rpm':'rpm','slip':'fraction'},lambda x:x['rotor_rpm']-x['synchronous_rpm']*(1-x['slip'])),
+ 'rotor_frequency':('motor',{'rotor_frequency':'frequency','frequency':'frequency','slip':'fraction'},lambda x:x['rotor_frequency']-x['frequency']*x['slip']),
+ 'incompressible_flow':('flow',{'flow':'flow','area':'area','speed':'speed'},lambda x:x['flow']-x['area']*x['speed']),
+ 'rectangle_area':('geometry',{'area':'area','length':'length','width':'length'},lambda x:x['area']-x['length']*x['width']),
+}
+
+def valid_symbolic_value(name,value):
+    return math.isfinite(value) and value>0 and (name!='slip' or value<1) and (name!='poles' or value.is_integer() and int(value)%2==0) and (not name.endswith('_turns') or value.is_integer())
+
+def calculate_symbolic(plan):
+    if set(plan)!={'model','relations','target','givens','output_unit'}: raise ValueError('symbolic schema')
+    ids=plan['relations']; target=plan['target']; givens=plan['givens']
+    if not isinstance(ids,list) or not 1<=len(ids)<=3 or any(not isinstance(i,str) or i not in RELATIONS for i in ids) or len(set(ids))!=len(ids): raise ValueError('invalid relations')
+    if not isinstance(target,str) or not isinstance(givens,dict): raise ValueError('invalid target or givens')
+    relations=[RELATIONS[i] for i in ids]
+    if len({r[0] for r in relations})!=1: raise ValueError('unrelated models')
+    dims={k:d for _,fields,_ in relations for k,d in fields.items()}
+    if target not in dims or target in givens or not givens or not set(givens)<=set(dims) or len(dims)>10: raise ValueError('incompatible givens or target')
+    dim,scale=unit(plan['output_unit'])
+    if dim!=dims[target]: raise ValueError('target dimension mismatch')
+    values={k:float(quantity(v,dims[k])) for k,v in givens.items()}
+    if any(not valid_symbolic_value(k,v) for k,v in values.items()): raise ValueError('invalid operating condition')
+    try:
+        import sympy as sp
+    except ImportError as exc:
+        raise ValueError('symbolic runtime unavailable') from exc
+    symbols={k:sp.Symbol(k,real=True) for k in dims}
+    expressions=[fn(symbols) for _,_,fn in relations]
+    derived=[]
+    for _ in range(len(relations)):
+        progress=False
+        for rid,(_,fields,_),expr in zip(ids,relations,expressions):
+            missing=set(fields)-set(values)
+            if len(missing)!=1: continue
+            name=next(iter(missing)); sym=symbols[name]
+            reduced=expr.subs({symbols[k]:sp.Rational(str(values[k])) for k in fields if k in values})
+            if reduced==0: continue
+            roots=sp.solve(reduced,sym)
+            candidates=[]
+            for root in roots:
+                if root.is_real is not True or root.free_symbols: continue
+                try: val=float(root)
+                except (TypeError,ValueError,OverflowError): continue
+                if valid_symbolic_value(name,val): candidates.append(val)
+            if len(candidates)!=1: raise ValueError('no unique admissible root')
+            values[name]=candidates[0]; derived.append({'quantity':name,'value_si':candidates[0],'relation':rid}); progress=True
+        if not progress: break
+    if target not in values or set(dims)-set(values): raise ValueError('underdetermined equation chain')
+    # Validate every selected equation, including redundant constraints, against its term scale.
+    for expr in expressions:
+        terms=[float(t.subs({symbols[k]:values[k] for k in dims})) for t in sp.Add.make_args(expr)]
+        if not all(math.isfinite(t) for t in terms) or abs(math.fsum(terms))>1e-9*max(sum(abs(t) for t in terms),1e-300): raise ValueError('inconsistent equation chain')
+    result=values[target]/scale
+    if not math.isfinite(result): raise ValueError('nonfinite result')
+    return {'model':'symbolic','target':target,'value':result,'unit':plan['output_unit'],'relations':ids,'derived':derived}
+
 def calculate(plan):
+    if isinstance(plan,dict) and plan.get('model')=='symbolic': return calculate_symbolic(plan)
     if not isinstance(plan,dict) or set(plan)!={'model','givens','output_unit'}: raise ValueError('plan schema')
     if plan['model'] not in MODELS: raise ValueError('unsupported model')
     fields,dim,fn=MODELS[plan['model']]
