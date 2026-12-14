@@ -26,3 +26,25 @@ test('disagreement retains candidate and flags review',()=>{
  assert.equal(x.answer,'A. 12 V');assert.equal(x.verificationStatus,'python-disagreement');
 });
 test('no choice result surfaced separately',()=>assert.equal(applyPythonCheck({answer:'A. 12 V'},{status:'no-matching-choice',value:15,unit:'V'}).verificationStatus,'python-no-matching-choice'));
+
+const symbolic={model:'symbolic',relations:['dc_ohm','dc_power'],target:'power',givens:{voltage:{value:48,unit:'V'},resistance:{value:12,unit:'Ω'}},output_unit:'W'};
+const symQ={id:'s1',needsImage:false,question:'A 48 V resistor has resistance 12 Ω. Find power.'};
+const symRequests=p=>pythonRequests([{batchId:'s1',itemType:'FORMULA',pythonPlan:p}],[symQ],()=>[]);
+test('symbolic plan retained',()=>assert.deepEqual(symRequests(symbolic)[0].plan,symbolic));
+test('symbolic invalid relations rejected',()=>{
+ for(const relations of [['dc_ohm','rectangle_area'],['__proto__'],['dc_ohm','dc_ohm']]) assert.equal(symRequests({...symbolic,relations}).length,0);
+});
+test('symbolic incompatible givens and target rejected',()=>{
+ assert.equal(symRequests({...symbolic,target:'voltage'}).length,0);
+ assert.equal(symRequests({...symbolic,givens:{...symbolic.givens,noise:{value:3,unit:'V'}}}).length,0);
+});
+const symResponse=async patch=>pythonBatch(symRequests(symbolic),{url:'https://test.invalid/api/python-v3',secret:'s'.repeat(32),sign:()=> 'mock',fetcher:async()=>({ok:true,json:async()=>({results:[{id:'s1',model:'symbolic',target:'power',relations:symbolic.relations,value:192,unit:'W',status:'unique-match',letter:'B',...patch}]})})});
+test('symbolic response bound to selected target and relations',async()=>{
+ assert.equal((await symResponse({})).results.get('s1').value,192);
+ assert.equal((await symResponse({target:'current'})).results.size,0);
+ assert.equal((await symResponse({relations:['dc_ohm']})).results.size,0);
+});
+test('symbolic disagreement does not certify or overwrite AI answer',async()=>{
+ const x=applyPythonCheck({answer:'A. 96 W'},(await symResponse({})).results.get('s1'));
+ assert.equal(x.answer,'A. 96 W');assert.equal(x.verificationStatus,'python-disagreement');assert.equal(x.reviewRequired,true);
+});
