@@ -1,0 +1,74 @@
+{
+  "base": "28d32ead2a2c53b9ab6ff37641f1a08fb0ef30bc",
+  "questions": 240,
+  "tracks": [
+    {
+      "id": "dc",
+      "subject": "EE",
+      "stages": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "id": "transformer",
+      "subject": "EE",
+      "stages": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "id": "algebra",
+      "subject": "MATH",
+      "stages": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "id": "probability",
+      "subject": "MATH",
+      "stages": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "id": "economy",
+      "subject": "ESAS",
+      "stages": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "id": "mechanics",
+      "subject": "ESAS",
+      "stages": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    }
+  ],
+  "checks": 54,
+  "limitations": "Guided practice, separate from fixed regular sets. Full Vault/mock technical review and browser testing pending."
+}
