@@ -75,3 +75,10 @@ test('written pole count alias and scaled power factor',()=>{
  assert.equal(route(question,ac).length,1);
  assert.equal(route(question,{...ac,givens:{...ac.givens,power_factor:q(80,'%')}}).length,0);
 });
+
+
+test('work function is not sufficient to solve photon-driven photoelectron velocity',()=>{
+ const p={model:'electron_escape_speed',givens:{work_function:q(4,'eV')},output_unit:'m/s'};
+ assert.equal(route('An electron has a work function of 4 eV. Determine its escape speed.',p).length,1);
+ assert.equal(route('A photoelectron is emitted when a photon strikes a metal. The electron has a work function of 4 eV. Find the speed of the electron.',p).length,0);
+});

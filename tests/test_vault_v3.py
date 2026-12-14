@@ -105,4 +105,69 @@ class RegistryLinkTests(unittest.TestCase):
                 self.assertEqual(result['linkStatus'],'complete')
         print('V3_VAULT_LINKS',len(ids),'/',len(ids),'formulas and guides')
 
+
+class SourceReviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        p=m.ROOT/'api/python-v3.py'
+        spec=importlib.util.spec_from_file_location('source_review_solver',p)
+        cls.solver=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.solver)
+
+    def test_scoped_review_metadata(self):
+        entries=[e for e in m.load_vault()['entries'] if 'v3SourceReview' in e]
+        self.assertEqual(len(entries),19)
+        for e in entries:
+            a=e['v3SourceReview']
+            self.assertEqual(a['title'],e['title'])
+            self.assertTrue(a['sources'] and all(s.startswith('https://') for s in a['sources']))
+            for key in ('scope','unitsAndConditions','reverseAndSpecialCases'):
+                self.assertTrue(a[key].strip())
+        print('V3_SOURCE_REVIEW_RECORDS 19/19')
+
+    def check_plan(self,relations,target,givens,unit,expected):
+        p={'model':'symbolic','relations':relations,'target':target,'givens':{k:{'value':v,'unit':u} for k,(v,u) in givens.items()},'output_unit':unit}
+        result=self.solver.calculate(p)
+        self.assertAlmostEqual(result['value'],expected,places=7)
+
+    def test_reverse_and_unit_conversions(self):
+        cases=[
+          (['series_rlc_magnitude'],'resistance',{'impedance_magnitude':(13,'Ω'),'inductive_reactance':(17,'Ω'),'capacitive_reactance':(5,'Ω')},'Ω',5),
+          (['loaded_divider'],'source_voltage',{'load_voltage':(6,'V'),'upper_resistance':(3,'Ω'),'lower_resistance':(6,'Ω'),'load_resistance':(6,'Ω')},'V',12),
+          (['pump_input'],'flow',{'shaft_input_power':(4.905,'kW'),'efficiency':(80,'%'),'density':(1000,'kg/m³'),'gravity':(9.81,'m/s²'),'head':(20,'m')},'m³/s',.02),
+          (['pump_input'],'shaft_input_power',{'flow':(.02,'m³/s'),'efficiency':(100,'%'),'density':(1000,'kg/m³'),'gravity':(9.81,'m/s²'),'head':(20,'m')},'kW',3.924),
+          (['rectangle_area'],'width',{'area':(2400,'cm²'),'length':(.6,'m')},'cm',40),
+          (['two_wire_loop'],'conductor_area',{'loop_resistance':(.86,'Ω'),'resistivity':(1.72e-8,'Ω·m'),'one_way_length':(100,'m')},'mm²',4),
+          (['delta_resistive_current'],'phase_resistance',{'line_voltage':(120,'V'),'line_current':(12*3**.5,'A')},'Ω',10),
+          (['shunt_armature_current','shunt_back_emf'],'back_emf',{'terminal_voltage':(180,'V'),'line_current':(22,'A'),'field_current':(2,'A'),'armature_resistance':(.5,'Ω')},'V',170),
+          (['transformer_copper_loss'],'load_fraction',{'copper_loss':(225,'W'),'full_load_copper_loss':(900,'W')},'%',50),
+          (['ideal_transformer_secondary_va'],'secondary_current',{'secondary_va':(2.4,'kVA'),'secondary_voltage':(120,'V')},'A',20),
+          (['constant_power_energy'],'time',{'energy':(1.5,'kWh'),'power':(.5,'kW')},'h',3),
+          (['lossless_impedance'],'capacitance_per_length',{'characteristic_impedance':(300,'Ω'),'inductance_per_length':(.9,'mH/km')},'nF/km',10),
+          (['hooke_axial'],'young_modulus',{'stress':(160,'MPa'),'strain':(.0008,'1')},'GPa',200),
+          (['right_triangle'],'leg_a',{'hypotenuse':(17,'m'),'leg_b':(8,'m')},'m',15),
+          (['triangle_area'],'height',{'area':(45,'m²'),'base':(10,'m')},'m',9),
+          (['gp_sum'],'series_sum',{'first_term':(16,'1'),'common_ratio':(.5,'1'),'term_count':(4,'terms')},'1',30)
+        ]
+        for row in cases:
+            with self.subTest(relations=row[0],target=row[1]):
+                self.check_plan(*row)
+        print('V3_SOURCE_REVIEW_NUMERIC 16/16')
+
+    def test_unsupported_special_cases_stay_reviewable(self):
+        def plan(r,t,g,u):
+            return {'model':'symbolic','relations':[r],'target':t,'givens':{k:{'value':v,'unit':unit} for k,(v,unit) in g.items()},'output_unit':u}
+        cases=[
+          plan('series_rlc_magnitude','inductive_reactance',{'resistance':(3,'Ω'),'impedance_magnitude':(5,'Ω'),'capacitive_reactance':(10,'Ω')},'Ω'),
+          plan('pump_input','shaft_input_power',{'flow':(.02,'m³/s'),'efficiency':(0,'%'),'density':(1000,'kg/m³'),'gravity':(9.81,'m/s²'),'head':(20,'m')},'W'),
+          plan('pump_input','shaft_input_power',{'flow':(.02,'m³/s'),'efficiency':(120,'%'),'density':(1000,'kg/m³'),'gravity':(9.81,'m/s²'),'head':(20,'m')},'W'),
+          plan('gp_sum','series_sum',{'first_term':(3,'1'),'common_ratio':(1,'1'),'term_count':(5,'terms')},'1'),
+          plan('rectangle_area','area',{'length':(6,'m'),'width':(4,'s')},'m²')
+        ]
+        for p in cases:
+            with self.subTest(p=p):
+                with self.assertRaises((ValueError,KeyError)):
+                    self.solver.calculate(p)
+        print('V3_SOURCE_REVIEW_GUARDS 5/5')
+
 if __name__=='__main__': unittest.main()

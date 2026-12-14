@@ -1062,18 +1062,32 @@ const vaultData = [
     "title": "Balanced Three-Phase Power (Line Values)",
     "formula": "$$P_{3\\phi} = \\sqrt{3}\\, V_L I_L \\cos\\theta, \\quad Q_{3\\phi} = \\sqrt{3}\\, V_L I_L \\sin\\theta, \\quad S_{3\\phi} = \\sqrt{3}\\, V_L I_L$$\n$$\\Delta:\\ V_\\phi=V_L,\\ I_L=\\sqrt3I_\\phi;\\quad Y:\\ V_\\phi=V_L/\\sqrt3,\\ I_L=I_\\phi;\\quad I_{L,\\Delta}=\\sqrt3V_L/R_\\phi\\quad\\text{(resistive)}$$",
     "calc": "DEG mode: √(3) × V_L × I_L × cos(θ)",
-    "note": "Applies to both Wye and Delta balanced loads when V_L and I_L are line-to-line voltage and line current. Use balanced sinusoidal steady-state RMS values. Define θ as voltage-current phase displacement; signed Q is positive for inductive loads. Distorted waveforms require true power-factor treatment. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits. Balanced delta current relation requires three equal phase impedances; for purely resistive delta, phase current is V_L/R_phase. General complex impedance needs magnitude and phase.",
+    "note": "Applies to both Wye and Delta balanced loads when V_L and I_L are line-to-line voltage and line current. Use balanced sinusoidal steady-state RMS values. Define θ as voltage-current phase displacement; signed Q is positive for inductive loads. Distorted waveforms require true power-factor treatment. Reference: Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits. Balanced delta current relation requires three equal phase impedances; for purely resistive delta, phase current is V_L/R_phase. General complex impedance needs magnitude and phase. Balanced sinusoidal RMS V, A; S VA, P W, Q var; displacement angle, equal phase impedances. Pure resistance for direct delta current model.",
     "topic": "Circuits",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification. V3 clarification/additional relationship: local derivation review; independent source confirmation of the added text pending.",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Older portions not completely re-verified. Study-level review, not professional certification. See scoped source review.",
     "reviewReference": "Suggested textbook for further verification: Alexander & Sadiku, Fundamentals of Electric Circuits",
     "formulaVerification": "partial-source-check",
     "formulaVerificationDate": "2026-12-10",
     "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/03%3A_Polyphase_Networks/3.02%3A_Three_Phase_Systems",
-    "formulaEvidenceScope": "Three-phase context located; explicit P,Q,S equations not all accessible.",
+    "formulaEvidenceScope": "Three-phase context located; explicit P,Q,S equations not all accessible. V3 source review: Fiore §9.3 explicitly gives delta line/phase magnitude relation in indexed text; Louisville gives real power. Derive resistive delta equation using Ohm law. LibreTexts full page unavailable in tool.",
     "practiceQ": "A balanced three-phase workshop load draws 20 A from a 400 V line-to-line supply at 0.8 lagging power factor. Find the real, reactive and apparent power.",
     "howToUse": "S=√3(400)(20)=13.856 kVA; P=S(0.8)=11.085 kW; Q=S(0.6)=8.314 kvar inductive.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use RMS line values, not phase values; true PF differs from displacement PF with harmonics."
+    "trap": "Use RMS line values, not phase values; true PF differs from displacement PF with harmonics. Rφ=√3VL/IL; VL=IL Rφ/√3. Wye uses Vφ=VL/√3 and IL=Iφ. Unbalanced or reactive cases require other methods.",
+    "formulaEvidenceDate": "2026-12-15",
+    "v3SourceReview": {
+      "title": "Balanced Three-Phase Power (Line Values)",
+      "method": "direct-and-derived",
+      "sources": [
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_%28Fiore%29/09%3A_Polyphase_Power/9.3%3A_Three-Phase_Connections",
+        "https://engineering.louisville.edu/raise/ECE252/L19.htm",
+        "https://engineering.louisville.edu/raise/ECE252/L13B.htm"
+      ],
+      "scope": "Fiore §9.3 explicitly gives delta line/phase magnitude relation in indexed text; Louisville gives real power. Derive resistive delta equation using Ohm law. LibreTexts full page unavailable in tool.",
+      "unitsAndConditions": "Balanced sinusoidal RMS V, A; S VA, P W, Q var; displacement angle, equal phase impedances. Pure resistance for direct delta current model.",
+      "reverseAndSpecialCases": "Rφ=√3VL/IL; VL=IL Rφ/√3. Wye uses Vφ=VL/√3 and IL=Iφ. Unbalanced or reactive cases require other methods.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -1187,17 +1201,17 @@ const vaultData = [
     "title": "Transformer EMF Equation & Turns Ratio",
     "formula": "$$E = 4.44\\, f\\, N\\, \\Phi_{\\max}, \\quad a = \\frac{N_1}{N_2} = \\frac{E_1}{E_2} = \\frac{I_2}{I_1}$$\n$$S_2=V_{2,\\rm rms} I_{2,\\rm rms}\\quad\\text{(single phase)},\\quad V_1I_1=V_2I_2\\quad\\text{(ideal single phase)}$$",
     "calc": "4.44 × f × N × Φ_max (Φ_max in Webers)",
-    "note": "EMF equation assumes sinusoidal flux; E is RMS. Current ratio is ideal, neglecting excitation current. Impedance referred from secondary to primary is a²Z₂. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals. Secondary apparent power S₂ in VA uses winding RMS voltage and current; the simple product is single-phase. For balanced three-phase use √3 times line values.",
+    "note": "EMF equation assumes sinusoidal flux; E is RMS. Current ratio is ideal, neglecting excitation current. Impedance referred from secondary to primary is a²Z₂. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals. Secondary apparent power S₂ in VA uses winding RMS voltage and current; the simple product is single-phase. For balanced three-phase use √3 times line values. RMS winding V and A; S in VA, turns integer. Ideal transformer, negligible excitation; three-phase total uses appropriate phase/line relationship.",
     "topic": "Transformers",
-    "technicalReview": "2026-12-11: equation/reference and original numerical example reviewed; independent technical review remains pending. V3 clarification/additional relationship: local derivation review; independent source confirmation of the added text pending.",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Older portions not completely re-verified. Study-level review, not professional certification. See scoped source review.",
     "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals",
     "formulaVerification": "partial-source-check",
     "formulaVerificationDate": "2026-12-11",
     "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/15-key-equations",
-    "formulaEvidenceScope": "Ideal turns and current ratios cross-checked; EMF constant derived from sinusoidal flux",
+    "formulaEvidenceScope": "Ideal turns and current ratios cross-checked; EMF constant derived from sinusoidal flux V3 source review: Ideal winding voltage/current ratios; single-phase apparent power from RMS product. Existing 4.44 constant follows from sinusoidal flux derivative; full legacy entry not re-certified.",
     "practiceQ": "An ideal transformer has 800 primary turns, 200 secondary turns and 240 V rms input. Find the unloaded secondary voltage.",
     "howToUse": "Vs=240×200/800=60 V rms.",
-    "trap": "The inverse current ratio assumes ideal power transfer; do not confuse turns ratio direction.",
+    "trap": "The inverse current ratio assumes ideal power transfer; do not confuse turns ratio direction. I2=S2/V2; V2=S2/I2; V1I1=V2I2 ideal. Actual rated secondary real power additionally needs PF.",
     "solveGuide": {
       "expression": "240 × X ÷ 800 − 60",
       "guess": 150,
@@ -1228,7 +1242,20 @@ const vaultData = [
         "label": "Final answer",
         "value": "Vₛ = 60 V RMS"
       }
-    ]
+    ],
+    "formulaEvidenceDate": "2026-12-15",
+    "v3SourceReview": {
+      "title": "Transformer EMF Equation & Turns Ratio",
+      "method": "direct-and-derived",
+      "sources": [
+        "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers",
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/02%3A_AC_power_flow_in_linear_networks/2.07%3A_Energy_and_Power"
+      ],
+      "scope": "Ideal winding voltage/current ratios; single-phase apparent power from RMS product. Existing 4.44 constant follows from sinusoidal flux derivative; full legacy entry not re-certified.",
+      "unitsAndConditions": "RMS winding V and A; S in VA, turns integer. Ideal transformer, negligible excitation; three-phase total uses appropriate phase/line relationship.",
+      "reverseAndSpecialCases": "I2=S2/V2; V2=S2/I2; V1I1=V2I2 ideal. Actual rated secondary real power additionally needs PF.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -1236,18 +1263,31 @@ const vaultData = [
     "title": "Transformer Voltage Regulation & Efficiency",
     "formula": "$$\\%\\text{VR} = \\frac{I_2(R_{e2}\\cos\\theta \\pm X_{e2}\\sin\\theta)}{V_{2,\\text{FL}}} \\times 100\\%, \\quad \\eta = \\frac{x S\\cos\\theta}{x S\\cos\\theta + P_c + x^2 P_{\\text{cu,FL}}}$$\n$$P_{\\rm cu}=x^2P_{\\rm cu,FL},\\quad P_{\\rm out}=xS_{\\rm rated}PF,\\quad \\eta=\\frac{P_{\\rm out}}{P_{\\rm out}+P_c+P_{\\rm cu}}$$",
     "calc": "Use (+) for lagging pf, (-) for leading pf; max η at x = √(P_c / P_cu,FL)",
-    "note": "Maximum efficiency occurs when variable copper loss equals constant core loss (x² P_cu,FL = P_c). Voltage-regulation expression is approximate. Exact regulation is (|V_NL|−|V_FL|)/|V_FL| × 100% at fixed primary voltage and frequency. Efficiency assumes rated apparent power S, load fraction x and consistent power units. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals. The load fraction x is actual/rated current (or rated VA fraction at fixed rated voltage). Full-load copper loss is not the actual loss. For example, two-thirds current means x=2/3; square the fraction before multiplying rated copper loss.",
+    "note": "Maximum efficiency occurs when variable copper loss equals constant core loss (x² P_cu,FL = P_c). Voltage-regulation expression is approximate. Exact regulation is (|V_NL|−|V_FL|)/|V_FL| × 100% at fixed primary voltage and frequency. Efficiency assumes rated apparent power S, load fraction x and consistent power units. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals. The load fraction x is actual/rated current (or rated VA fraction at fixed rated voltage). Full-load copper loss is not the actual loss. For example, two-thirds current means x=2/3; square the fraction before multiplying rated copper loss. x load current fraction at rated voltage; S VA, PF dimensionless, power/loss W; fixed core loss and winding resistance, fixed power factor for optimum.",
     "topic": "Transformers",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification. V3 clarification/additional relationship: local derivation review; independent source confirmation of the added text pending.",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Older portions not completely re-verified. Study-level review, not professional certification. See scoped source review.",
     "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "partial-source-check",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidence": "https://coefs.charlotte.edu/mnoras/files/2013/03/Transformer-and-Inductor-Design-Handbook_Chapter_6.pdf#page=3",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained. V3 source review: Handbook ch.6 pp.3–4: current-squared copper loss, efficiency and equal-loss maximum, confirmed from page image; output x S PF follows from rated voltage and load current. Earlier AC voltage-regulation expression not independently re-verified here.",
     "practiceQ": "A 10 kVA transformer supplies full rated load at 0.8 power factor. Core loss is 100 W and full-load copper loss is 200 W. Find efficiency.",
     "howToUse": "Pout=10,000×0.8=8000 W; η=8000/(8000+100+200)=96.39%.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Leading PF reverses the reactance term; copper loss scales with load squared."
+    "trap": "Leading PF reverses the reactance term; copper loss scales with load squared. x=√(Pcu/Pcu,FL); xopt=√(Pc/Pcu,FL), within permissible load range. Reverse efficiency requires consistent powers. Do not confuse full-load loss with actual copper loss.",
+    "formulaEvidenceDate": "2026-12-15",
+    "v3SourceReview": {
+      "title": "Transformer Voltage Regulation & Efficiency",
+      "method": "direct-and-derived",
+      "sources": [
+        "https://coefs.charlotte.edu/mnoras/files/2013/03/Transformer-and-Inductor-Design-Handbook_Chapter_6.pdf#page=3",
+        "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers"
+      ],
+      "scope": "Handbook ch.6 pp.3–4: current-squared copper loss, efficiency and equal-loss maximum, confirmed from page image; output x S PF follows from rated voltage and load current. Earlier AC voltage-regulation expression not independently re-verified here.",
+      "unitsAndConditions": "x load current fraction at rated voltage; S VA, PF dimensionless, power/loss W; fixed core loss and winding resistance, fixed power factor for optimum.",
+      "reverseAndSpecialCases": "x=√(Pcu/Pcu,FL); xopt=√(Pc/Pcu,FL), within permissible load range. Reverse efficiency requires consistent powers. Do not confuse full-load loss with actual copper loss.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -1348,18 +1388,31 @@ const vaultData = [
     "title": "DC Generator EMF & Motor Back-EMF",
     "formula": "$$E_g = \\frac{P \\Phi Z N}{60 A}, \\quad V_t = E_g - I_a R_a\\text{ (Gen)}, \\quad V_t = E_b + I_a R_a\\text{ (Motor)}$$\n$$I_a=I_L-I_f,\\quad I_f=\\frac{V_t}{R_f},\\quad E_b=V_t-I_aR_a\\quad\\text{(DC shunt motor)}$$",
     "calc": "Simplex lap: A = P; simplex wave: A = 2. For multiplex winding multiply by winding multiplicity. Terminal equations neglect brush drop.",
-    "note": "Developed electromagnetic torque T_d = (P Φ Z I_a) / (2π A) = (E_b I_a) / ω_m. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals. In a DC shunt motor the line current divides into armature and field currents. The back-EMF equation neglects brush drop unless separately stated. Do not apply the motor sign or shunt current relation to a series/compound generator.",
+    "note": "Developed electromagnetic torque T_d = (P Φ Z I_a) / (2π A) = (E_b I_a) / ω_m. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals. In a DC shunt motor the line current divides into armature and field currents. The back-EMF equation neglects brush drop unless separately stated. Do not apply the motor sign or shunt current relation to a series/compound generator. DC steady shunt motor, terminal/back EMF V, current A, armature/field resistance Ω. Neglect brush drop and separate series resistances.",
     "topic": "DC machines",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification. V3 clarification/additional relationship: local derivation review; independent source confirmation of the added text pending.",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Older portions not completely re-verified. Study-level review, not professional certification. See scoped source review.",
     "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "partial-source-check",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidence": "https://engineering.louisville.edu/raise/ECE252/L19.htm",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained. V3 source review: Louisville ECE252 L19 equation (1) and shunt parallel branches; KCL gives Ia=IL−If, field Ohm relation. Legacy generated EMF and torque formula not independently re-certified here.",
     "practiceQ": "A 4-pole simplex lap-wound DC generator has 600 armature conductors, 0.02 Wb per pole and runs at 1200 rpm. Find the generated EMF.",
     "howToUse": "A=P=4; Eg=4×0.02×600×1200/(60×4)=240 V.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Distinguish motor back EMF from generator terminal voltage; use conductors, not turns."
+    "trap": "Distinguish motor back EMF from generator terminal voltage; use conductors, not turns. IL=Ia+If; Ia=(Vt−Eb)/Ra; Ra=(Vt−Eb)/Ia. At standstill Eb=0 in ideal model; registered positive-domain solver does not handle zero.",
+    "formulaEvidenceDate": "2026-12-15",
+    "v3SourceReview": {
+      "title": "DC Generator EMF & Motor Back-EMF",
+      "method": "direct-and-derived",
+      "sources": [
+        "https://engineering.louisville.edu/raise/ECE252/L19.htm",
+        "https://openstax.org/books/university-physics-volume-2/pages/10-key-equations"
+      ],
+      "scope": "Louisville ECE252 L19 equation (1) and shunt parallel branches; KCL gives Ia=IL−If, field Ohm relation. Legacy generated EMF and torque formula not independently re-certified here.",
+      "unitsAndConditions": "DC steady shunt motor, terminal/back EMF V, current A, armature/field resistance Ω. Neglect brush drop and separate series resistances.",
+      "reverseAndSpecialCases": "IL=Ia+If; Ia=(Vt−Eb)/Ra; Ra=(Vt−Eb)/Ia. At standstill Eb=0 in ideal model; registered positive-domain solver does not handle zero.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -1443,18 +1496,31 @@ const vaultData = [
     "title": "Surge Impedance & SIL (Surge Impedance Loading)",
     "formula": "$$Z_c = \\sqrt{\\frac{L}{C}}, \\quad \\text{SIL} = \\frac{V_{L,\\text{kV}}^2}{Z_c}\\text{ (MW)}$$",
     "calc": "√(L ÷ C); SIL = kV_LL² ÷ Z_c",
-    "note": "At SIL, reactive power generated by line capacitance equals reactive power absorbed by line inductance. SIL expression uses lossless-line approximation with L and C per equal length units; line voltage in kV and surge impedance in ohms. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design. Use inductance and capacitance per the SAME unit length; their ratio is in Ω². The square-root impedance formula assumes a lossless line (or a stated negligible R,G approximation); SIL is a distinct power quantity.",
+    "note": "At SIL, reactive power generated by line capacitance equals reactive power absorbed by line inductance. SIL expression uses lossless-line approximation with L and C per equal length units; line voltage in kV and surge impedance in ohms. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design. Use inductance and capacitance per the SAME unit length; their ratio is in Ω². The square-root impedance formula assumes a lossless line (or a stated negligible R,G approximation); SIL is a distinct power quantity. L′ H/m and C′ F/m, or common per-length units; Z0 Ω; SIL MW if VLL in kV. Lossless or explicitly low-loss approximation.",
     "topic": "Power systems",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification. V3 clarification/additional relationship: local derivation review; independent source confirmation of the added text pending.",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Older portions not completely re-verified. Study-level review, not professional certification. See scoped source review.",
     "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
     "formulaVerification": "partial-source-check",
     "formulaVerificationDate": "2026-12-10",
     "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/02%3A_AC_power_flow_in_linear_networks/2.01%3A_Transmission_Lines",
-    "formulaEvidenceScope": "Characteristic impedance topic located; SIL equation not directly checked.",
+    "formulaEvidenceScope": "Characteristic impedance topic located; SIL equation not directly checked. V3 source review: Steer eq.45 indexed text explicitly states Z0=√(L/C) for R=G=0; SIL derived from balanced resistive matched-load power. Legacy SIL source remains partial.",
     "practiceQ": "A lossless 230 kV three-phase line has surge impedance 400 Ω. Find its natural loading.",
     "howToUse": "SIL=230²/400=132.25 MW.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use line-line kV for three-phase SIL; L and C need same length basis."
+    "trap": "Use line-line kV for three-phase SIL; L and C need same length basis. C′=L′/Z0²; L′=Z0² C′. If losses matter use complex √[(R+jωL)/(G+jωC)]; do not apply lossless result blindly.",
+    "formulaEvidenceDate": "2026-12-15",
+    "v3SourceReview": {
+      "title": "Surge Impedance & SIL (Surge Impedance Loading)",
+      "method": "direct-and-derived",
+      "sources": [
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_II_-_Transmission_Lines_%28Steer%29/02%253A_Transmission_Lines/2.02%253A_Transmission_Line_Theory",
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/02%3A_AC_power_flow_in_linear_networks/2.01%3A_Transmission_Lines"
+      ],
+      "scope": "Steer eq.45 indexed text explicitly states Z0=√(L/C) for R=G=0; SIL derived from balanced resistive matched-load power. Legacy SIL source remains partial.",
+      "unitsAndConditions": "L′ H/m and C′ F/m, or common per-length units; Z0 Ω; SIL MW if VLL in kV. Lossless or explicitly low-loss approximation.",
+      "reverseAndSpecialCases": "C′=L′/Z0²; L′=Z0² C′. If losses matter use complex √[(R+jωL)/(G+jωC)]; do not apply lossless result blindly.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -1899,18 +1965,31 @@ const vaultData = [
     "title": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
     "formula": "$$\\sigma = \\frac{P}{A}, \\quad \\varepsilon = \\frac{\\delta}{L}, \\quad \\delta = \\frac{P L}{A E}$$\n$$\\sigma=E\\varepsilon\\quad\\text{(uniaxial linear elasticity)}$$",
     "calc": "Elongation δ = (Force × Length) ÷ (Area × Modulus E)",
-    "note": "Factor of Safety FS = Ultimate (or Yield) Strength / Allowable Stress. Axial stress is average normal stress for centric loading. PL/AE assumes constant P,A,E and linear elastic response. Reference: Suggested textbook for further verification: Hibbeler, Mechanics of Materials. Hooke's law applies within the linear elastic regime; the registered solver currently uses positive stress and strain magnitudes.",
+    "note": "Factor of Safety FS = Ultimate (or Yield) Strength / Allowable Stress. Axial stress is average normal stress for centric loading. PL/AE assumes constant P,A,E and linear elastic response. Reference: Suggested textbook for further verification: Hibbeler, Mechanics of Materials. Hooke's law applies within the linear elastic regime; the registered solver currently uses positive stress and strain magnitudes. σ,E Pa, strain dimensionless, axial force N, area m², length m; uniform uniaxial linear elastic material.",
     "topic": "Materials",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification. V3 clarification/additional relationship: local derivation review; independent source confirmation of the added text pending.",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Study-level review, not professional certification. See scoped source review.",
     "reviewReference": "Suggested textbook for further verification: Hibbeler, Mechanics of Materials",
     "formulaVerification": "equation-crosschecked",
     "formulaVerificationDate": "2026-12-10",
     "formulaEvidence": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus",
-    "formulaEvidenceScope": "Equations 12.33–12.36: axial stress, strain, Young modulus; elongation follows by rearrangement.",
+    "formulaEvidenceScope": "Equations 12.33–12.36: axial stress, strain, Young modulus; elongation follows by rearrangement. V3 source review: OpenStax stress, strain and elastic modulus equations; elongation by substitution.",
     "practiceQ": "A 2 m long uniform steel rod has area 400 mm², modulus 200 GPa and axial tensile load 40 kN. Assuming linear elastic behavior, find elongation.",
     "howToUse": "δ=40,000×2/(400×10⁻⁶×200×10⁹)=0.001 m=1 mm.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use consistent cross-sectional units and linear-elastic assumptions."
+    "trap": "Use consistent cross-sectional units and linear-elastic assumptions. E=σ/ε; ε=σ/E; δ=PL/(AE) for constant properties. Tension/compression signs matter outside current magnitude-only model.",
+    "formulaEvidenceDate": "2026-12-15",
+    "v3SourceReview": {
+      "title": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
+      "method": "direct-and-derived",
+      "sources": [
+        "https://openstax.org/books/university-physics-volume-1/pages/12-key-equations",
+        "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"
+      ],
+      "scope": "OpenStax stress, strain and elastic modulus equations; elongation by substitution.",
+      "unitsAndConditions": "σ,E Pa, strain dimensionless, axial force N, area m², length m; uniform uniaxial linear elastic material.",
+      "reverseAndSpecialCases": "E=σ/ε; ε=σ/E; δ=PL/(AE) for constant properties. Tension/compression signs matter outside current magnitude-only model.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -2111,18 +2190,31 @@ const vaultData = [
     "title": "Arithmetic & Geometric Progressions (AP & GP)",
     "formula": "$$a_n = a_1 + (n-1)d, \\quad S_n = \\frac{n}{2}(a_1 + a_n); \\quad g_n = g_1 r^{n-1}, \\quad S_\\infty = \\frac{g_1}{1 - r}$$\n$$S_n=g_1\\frac{1-r^n}{1-r}\\quad(r\\ne1),\\qquad S_n=ng_1\\quad(r=1)$$",
     "calc": "Infinite GP sum converges only when |r| < 1.",
-    "note": "Infinite GP sum requires |r|<1. Harmonic progression terms are reciprocals of an arithmetic progression. Finite geometric sum uses r≠1; for r=1 it equals ng1. Infinite sum requires |r|<1. Reference: OpenStax Precalculus 2e ch. 11: https://openstax.org/books/precalculus-2e/pages/11-key-concepts. For finite GP, n is an integer count, a is the first term and r the common ratio; distinguish finite sums from infinite convergence. For r=1 use na. Current registered V3 finite GP solver is restricted to positive a,r, r≠1 and 2–100 terms.",
+    "note": "Infinite GP sum requires |r|<1. Harmonic progression terms are reciprocals of an arithmetic progression. Finite geometric sum uses r≠1; for r=1 it equals ng1. Infinite sum requires |r|<1. Reference: OpenStax Precalculus 2e ch. 11: https://openstax.org/books/precalculus-2e/pages/11-key-concepts. For finite GP, n is an integer count, a is the first term and r the common ratio; distinguish finite sums from infinite convergence. For r=1 use na. Current registered V3 finite GP solver is restricted to positive a,r, r≠1 and 2–100 terms. n positive integer, first term and sum same quantity unit, ratio dimensionless; finite sum r≠1 formula, infinite requires |r|<1 (nonzero first term).",
     "topic": "Series",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification. V3 clarification/additional relationship: local derivation review; independent source confirmation of the added text pending.",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Study-level review, not professional certification. See scoped source review.",
     "reviewReference": "OpenStax Precalculus 2e ch. 11: https://openstax.org/books/precalculus-2e/pages/11-key-concepts",
     "formulaVerification": "equation-crosschecked",
     "formulaVerificationDate": "2026-12-10",
     "formulaEvidence": "https://openstax.org/books/precalculus-2e/pages/11-key-equations",
-    "formulaEvidenceScope": "Arithmetic/geometric terms and sums.",
+    "formulaEvidenceScope": "Arithmetic/geometric terms and sums. V3 source review: OpenStax derives finite and infinite GP sums and AP sum; r=1 follows by direct summation.",
     "practiceQ": "A review schedule assigns 10 problems on day one and increases by 3 problems each day. How many problems are assigned over the first seven days?",
     "howToUse": "a₇=10+6×3=28; S₇=7(10+28)/2=133 problems.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Infinite geometric sum requires |r|<1; r=1 needs separate finite sum."
+    "trap": "Infinite geometric sum requires |r|<1; r=1 needs separate finite sum. For r=1, Sn=na; r=0, n≥1 gives a; negative r valid mathematically. Current V3 GP solver only positive first term/ratio, r≠1, 2–100 terms, target sum.",
+    "formulaEvidenceDate": "2026-12-15",
+    "v3SourceReview": {
+      "title": "Arithmetic & Geometric Progressions (AP & GP)",
+      "method": "direct-and-derived",
+      "sources": [
+        "https://openstax.org/books/precalculus-2e/pages/11-4-series-and-their-notations",
+        "https://openstax.org/books/precalculus-2e/pages/11-3-geometric-sequences"
+      ],
+      "scope": "OpenStax derives finite and infinite GP sums and AP sum; r=1 follows by direct summation.",
+      "unitsAndConditions": "n positive integer, first term and sum same quantity unit, ratio dimensionless; finite sum r≠1 formula, infinite requires |r|<1 (nonzero first term).",
+      "reverseAndSpecialCases": "For r=1, Sn=na; r=0, n≥1 gives a; negative r valid mathematically. Current V3 GP solver only positive first term/ratio, r≠1, 2–100 terms, target sum.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -2130,18 +2222,31 @@ const vaultData = [
     "title": "Law of Sines, Law of Cosines & Triangle Area",
     "formula": "$$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}, \\quad c^2 = a^2 + b^2 - 2ab\\cos C, \\quad K = \\frac{1}{2}ab\\sin C$$\n$$K=\\frac12 bh_\\perp$$",
     "calc": "Heron's Formula: K = √[s(s-a)(s-b)(s-c)] where s = (a+b+c)/2.",
-    "note": "Inradius r = K / s; Circumradius R = (abc) / (4K). Nondegenerate plane triangle. Law of sines can have two valid solutions in SSA cases. Reference: Suggested textbook for further verification: OpenStax Precalculus 2e. The base and perpendicular height formula does not require an included-angle value; the height must be perpendicular to the chosen base.",
+    "note": "Inradius r = K / s; Circumradius R = (abc) / (4K). Nondegenerate plane triangle. Law of sines can have two valid solutions in SSA cases. Reference: Suggested textbook for further verification: OpenStax Precalculus 2e. The base and perpendicular height formula does not require an included-angle value; the height must be perpendicular to the chosen base. Base and height in same length units, area squared units; nondegenerate triangle.",
     "topic": "Trigonometry",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification. V3 clarification/additional relationship: local derivation review; independent source confirmation of the added text pending.",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Study-level review, not professional certification. See scoped source review.",
     "reviewReference": "Suggested textbook for further verification: OpenStax Precalculus 2e",
     "formulaVerification": "equation-crosschecked",
     "formulaVerificationDate": "2026-12-10",
     "formulaEvidence": "https://openstax.org/books/precalculus-2e/pages/8-key-equations",
-    "formulaEvidenceScope": "Plane triangle laws and area.",
+    "formulaEvidenceScope": "Plane triangle laws and area. V3 source review: OpenStax plane triangle area with perpendicular height; previously checked sine and cosine laws retained.",
     "practiceQ": "Two survey distances of 5 m and 8 m extend from a common point at an included angle of 60°. Find the distance between their endpoints.",
     "howToUse": "c²=5²+8²−2(5)(8)cos60°=49; c=7 m.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "SSA sine-law case may have two solutions; check triangle inequalities."
+    "trap": "SSA sine-law case may have two solutions; check triangle inequalities. h=2K/b, b=2K/h; use perpendicular height. SSA may yield two solutions.",
+    "formulaEvidenceDate": "2026-12-15",
+    "v3SourceReview": {
+      "title": "Law of Sines, Law of Cosines & Triangle Area",
+      "method": "direct-and-derived",
+      "sources": [
+        "https://openstax.org/books/elementary-algebra-2e/pages/3-4-solve-geometry-applications-triangles-rectangles-and-the-pythagorean-theorem",
+        "https://openstax.org/books/precalculus-2e/pages/8-key-equations"
+      ],
+      "scope": "OpenStax plane triangle area with perpendicular height; previously checked sine and cosine laws retained.",
+      "unitsAndConditions": "Base and height in same length units, area squared units; nondegenerate triangle.",
+      "reverseAndSpecialCases": "h=2K/b, b=2K/h; use perpendicular height. SSA may yield two solutions.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -2719,12 +2824,12 @@ const vaultData = [
     "topic": "Power plant engineering",
     "title": "Hydroelectric power",
     "formula": "$$P=\\rho gQH_{\\rm net}\\eta$$",
-    "note": "Water density kg/m³, flow m³/s, net head m, output W. This is turbine/generator OUTPUT power. For pump SHAFT INPUT use the separate Hydraulic pump shaft input power entry; do not multiply pump fluid power by efficiency.",
+    "note": "Water density kg/m³, flow m³/s, net head m, output W. This is turbine/generator OUTPUT power. For pump SHAFT INPUT use the separate Hydraulic pump shaft input power entry; do not multiply pump fluid power by efficiency. ρ kg/m³, g m/s², Q m³/s, net head m, η appropriate water-to-shaft or water-to-electric efficiency; W output.",
     "calc": "1000 × 9.81 × 2 × 10 × 0.8 = 156960 W",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "equation-crosschecked",
     "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidence": "https://personalpages.manchester.ac.uk/staff/david.d.apsley/lectures/hydraulics2/t4.pdf#page=2",
+    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained. V3 source review: Manchester T4-2 turbine efficiency relation; DOE Microhydropower Handbook §2.5 confirms output efficiency direction (US customary form; converted to SI by derivation). DOE page inspected visually.",
     "practiceQ": "A small hydro station has net head 10 m, flow 2 m³/s and overall efficiency 80%. Using water density 1000 kg/m³ and g=9.81 m/s², find electrical output.",
     "howToUse": "P=1000×9.81×2×10×0.8=156,960 W=156.96 kW.",
     "exampleStatus": "original-study-example-review-pending",
@@ -2750,8 +2855,21 @@ const vaultData = [
         "value": "P = 156.96 kW"
       }
     ],
-    "trap": "Use net head after losses; flow in m³/s, efficiency as decimal.",
-    "technicalReview": "V3 clarification/additional relationship: local derivation review; independent source confirmation of the added text pending."
+    "trap": "Use net head after losses; flow in m³/s, efficiency as decimal. Q=Pout/(ρgHη); η=Pout/(ρgQH). At η=1 output equals hydraulic power. Do not double count head loss in net head and efficiency.",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Study-level review, not professional certification. See scoped source review.",
+    "formulaEvidenceDate": "2026-12-15",
+    "v3SourceReview": {
+      "title": "Hydroelectric power",
+      "method": "direct-and-derived",
+      "sources": [
+        "https://personalpages.manchester.ac.uk/staff/david.d.apsley/lectures/hydraulics2/t4.pdf#page=2",
+        "https://www1.eere.energy.gov/water/pdfs/doewater-10107-vol.1-pt1.pdf#page=47"
+      ],
+      "scope": "Manchester T4-2 turbine efficiency relation; DOE Microhydropower Handbook §2.5 confirms output efficiency direction (US customary form; converted to SI by derivation). DOE page inspected visually.",
+      "unitsAndConditions": "ρ kg/m³, g m/s², Q m³/s, net head m, η appropriate water-to-shaft or water-to-electric efficiency; W output.",
+      "reverseAndSpecialCases": "Q=Pout/(ρgHη); η=Pout/(ρgQH). At η=1 output equals hydraulic power. Do not double count head loss in net head and efficiency.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -2793,15 +2911,15 @@ const vaultData = [
     "topic": "Circuits",
     "title": "Conductor resistance and temperature",
     "formula": "$$R=\\rho\\ell/A,\\quad R_2=R_1[1+\\alpha_1(t_2-t_1)]$$\n$$R_{\\rm loop}=2\\rho\\ell_{\\rm one-way}/A\\quad\\text{(equal two-wire DC conductors)}$$",
-    "note": "Uniform conductor, SI units; coefficient referenced to initial temperature. A two-wire circuit has outgoing and return resistance. Multiply one-way length by two only for equal conductors; if total conductor length is supplied, do not double it. Different wires require summing each resistance.",
+    "note": "Uniform conductor, SI units; coefficient referenced to initial temperature. A two-wire circuit has outgoing and return resistance. Multiply one-way length by two only for equal conductors; if total conductor length is supplied, do not double it. Different wires require summing each resistance. ρ Ω·m, one-way length m, cross section m², loop Ω. Equal homogeneous conductors, DC and stated temperature.",
     "calc": "10 × (1+0.004×30) = 11.2 Ω",
     "formulaVerification": "equation-crosschecked",
     "formulaVerificationDate": "2026-12-11",
     "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/9-key-equations",
-    "formulaEvidenceScope": "Uniform cylindrical conductor and linear temperature correction",
+    "formulaEvidenceScope": "Uniform cylindrical conductor and linear temperature correction V3 source review: Uniform wire resistance equation; two equal series conductor resistances give the loop factor two.",
     "practiceQ": "A 10 Ω wire at the reference temperature has α=0.004/°C. Find its resistance after a 30°C rise.",
     "howToUse": "10(1+0.004×30)=11.2 Ω.",
-    "trap": "Use the temperature coefficient at the stated reference temperature, and convert area units to m² when using resistivity.",
+    "trap": "Use the temperature coefficient at the stated reference temperature, and convert area units to m² when using resistivity. A=2ρl/Rloop; l=Rloop A/(2ρ); if total length given use ρLtotal/A, unequal wires sum individual R. 1 mm²=10⁻⁶ m².",
     "solveGuide": {
       "expression": "10 × (1 + 0.004 × X) − 11.2",
       "guess": 25,
@@ -2810,7 +2928,7 @@ const vaultData = [
       "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
       "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
     },
-    "technicalReview": "2026-12-11: equation/reference and original numerical example reviewed; independent technical review remains pending. V3 clarification/additional relationship: local derivation review; independent source confirmation of the added text pending.",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Study-level review, not professional certification. See scoped source review.",
     "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)",
     "workedSteps": [
       {
@@ -2833,7 +2951,19 @@ const vaultData = [
         "label": "Final answer",
         "value": "$$R_2=11.2\\ \\Omega$$"
       }
-    ]
+    ],
+    "formulaEvidenceDate": "2026-12-15",
+    "v3SourceReview": {
+      "title": "Conductor resistance and temperature",
+      "method": "derived",
+      "sources": [
+        "https://openstax.org/books/university-physics-volume-2/pages/9-key-equations"
+      ],
+      "scope": "Uniform wire resistance equation; two equal series conductor resistances give the loop factor two.",
+      "unitsAndConditions": "ρ Ω·m, one-way length m, cross section m², loop Ω. Equal homogeneous conductors, DC and stated temperature.",
+      "reverseAndSpecialCases": "A=2ρl/Rloop; l=Rloop A/(2ρ); if total length given use ρLtotal/A, unequal wires sum individual R. 1 mm²=10⁻⁶ m².",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -3043,17 +3173,30 @@ const vaultData = [
     "topic": "Circuits",
     "title": "Complex AC power",
     "formula": "$$S=VI^*=P+jQ,\\quad PF=P/|S|$$\n$$|S|=\\sqrt{P^2+Q^2},\\quad |Q|=\\sqrt{|S|^2-P^2}$$",
-    "note": "RMS phasors, passive convention inductive Q positive and capacitive Q negative. Power triangle relates magnitudes in consistent VA, W and var units. The square root alone does not determine the sign of reactive power.",
+    "note": "RMS phasors, passive convention inductive Q positive and capacitive Q negative. Power triangle relates magnitudes in consistent VA, W and var units. The square root alone does not determine the sign of reactive power. RMS sinusoidal phasors, |S| VA, P W, Q var; PF dimensionless. Q sign requires reference convention and phase.",
     "calc": "120 × 5 × cos(30°) = 519.62 W",
     "formulaVerification": "partial-source-check",
     "formulaVerificationDate": "2026-12-11",
     "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/15-key-equations",
-    "formulaEvidenceScope": "Real average power cross-checked; complex power definition not independently confirmed in cited equation list",
+    "formulaEvidenceScope": "Real average power cross-checked; complex power definition not independently confirmed in cited equation list V3 source review: Kirtley complex/apparent power context indexed; derive triangle by complex modulus. Full Kirtley page unavailable; older complex-conjugate definition retains partial-source status.",
     "practiceQ": "A load has V=120∠0° V rms, I=5∠−30° A rms. Find complex power.",
     "howToUse": "S=120×5∠30°=519.62+j300 VA; PF=cos30°=0.866 lagging.",
-    "trap": "Conjugate current in S=VI*. Use RMS phasors; use DEG for degree angles.",
-    "technicalReview": "2026-12-11: equation/reference and original numerical example reviewed; independent technical review remains pending. V3 clarification/additional relationship: local derivation review; independent source confirmation of the added text pending.",
-    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
+    "trap": "Conjugate current in S=VI*. Use RMS phasors; use DEG for degree angles. |Q|=√(|S|²−P²); require |S|≥|P|. At unity PF Q=0; current positive-domain solver does not cover zero reactive magnitude.",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Older portions not completely re-verified. Study-level review, not professional certification. See scoped source review.",
+    "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)",
+    "formulaEvidenceDate": "2026-12-15",
+    "v3SourceReview": {
+      "title": "Complex AC power",
+      "method": "derived",
+      "sources": [
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/02%3A_AC_power_flow_in_linear_networks/2.07%3A_Energy_and_Power",
+        "https://openstax.org/books/university-physics-volume-2/pages/15-key-equations"
+      ],
+      "scope": "Kirtley complex/apparent power context indexed; derive triangle by complex modulus. Full Kirtley page unavailable; older complex-conjugate definition retains partial-source status.",
+      "unitsAndConditions": "RMS sinusoidal phasors, |S| VA, P W, Q var; PF dimensionless. Q sign requires reference convention and phase.",
+      "reverseAndSpecialCases": "|Q|=√(|S|²−P²); require |S|≥|P|. At unity PF Q=0; current positive-domain solver does not cover zero reactive magnitude.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -4070,13 +4213,29 @@ const vaultData = [
     "topic": "Trigonometry",
     "title": "Right Triangle and Fundamental Trigonometric Identities",
     "formula": "$$\\sin\\theta=\\frac{O}{H},\\quad\\cos\\theta=\\frac{A}{H},\\quad\\tan\\theta=\\frac{O}{A}$$\n$$\\csc\\theta=\\frac1{\\sin\\theta},\\quad\\sec\\theta=\\frac1{\\cos\\theta},\\quad\\cot\\theta=\\frac1{\\tan\\theta}$$\n$$\\sin^2\\theta+\\cos^2\\theta=1$$\n$$1+\\tan^2\\theta=\\sec^2\\theta,\\quad1+\\cot^2\\theta=\\csc^2\\theta$$\n$$\\sin(-\\theta)=-\\sin\\theta,\\quad\\cos(-\\theta)=\\cos\\theta,\\quad\\tan(-\\theta)=-\\tan\\theta$$\n$$\\theta_{\\rm rad}=\\frac{\\pi\\theta_{\\rm deg}}{180}$$\n$$H^2=O^2+A^2$$",
-    "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification. Pythagorean relation requires a right angle and positive side lengths; use the positive physical root.",
-    "formulaVerification": "external-check-pending",
-    "trap": "Identify sides relative to chosen angle; DEG/RAD mode matters.",
+    "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification. Pythagorean relation requires a right angle and positive side lengths; use the positive physical root. Same length unit for perpendicular legs and hypotenuse; dimensionless trig ratios; denominator nonzero.",
+    "formulaVerification": "equation-crosschecked",
+    "trap": "Identify sides relative to chosen angle; DEG/RAD mode matters. Leg=√(H²−other_leg²); H must be greater than either positive leg. Use correct degree/radian mode.",
     "practiceQ": "A right triangle has opposite side 5 and adjacent side 12. Find sin θ.",
     "howToUse": "Hypotenuse=√(25+144)=13; sin θ=5/13.",
     "exampleStatus": "original-study-example-review-pending",
-    "technicalReview": "V3 clarification/additional relationship: local derivation review; independent source confirmation of the added text pending."
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Study-level review, not professional certification. See scoped source review.",
+    "formulaEvidence": "https://openstax.org/books/elementary-algebra-2e/pages/3-4-solve-geometry-applications-triangles-rectangles-and-the-pythagorean-theorem",
+    "formulaEvidenceDate": "2026-12-15",
+    "formulaEvidenceScope": "OpenStax right-triangle Pythagorean relation and standard trigonometric identities.",
+    "v3SourceReview": {
+      "title": "Right Triangle and Fundamental Trigonometric Identities",
+      "method": "direct-and-derived",
+      "sources": [
+        "https://openstax.org/books/elementary-algebra-2e/pages/3-4-solve-geometry-applications-triangles-rectangles-and-the-pythagorean-theorem",
+        "https://openstax.org/books/precalculus-2e/pages/7-key-equations",
+        "https://openstax.org/books/precalculus-2e/pages/5-key-equations"
+      ],
+      "scope": "OpenStax right-triangle Pythagorean relation and standard trigonometric identities.",
+      "unitsAndConditions": "Same length unit for perpendicular legs and hypotenuse; dimensionless trig ratios; denominator nonzero.",
+      "reverseAndSpecialCases": "Leg=√(H²−other_leg²); H must be greater than either positive leg. Use correct degree/radian mode.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -4209,16 +4368,29 @@ const vaultData = [
     "topic": "Circuits",
     "title": "Ohm's law and basic DC power",
     "formula": "$$V=IR,\\quad P=VI=I^2R=V^2/R$$\n$$E=Pt=VIt\\quad\\text{(constant power)}$$",
-    "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification. Energy E is in joules for W and seconds; Wh for W and hours. Constant power is required for E=Pt; otherwise integrate power over time.",
+    "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification. Energy E is in joules for W and seconds; Wh for W and hours. Constant power is required for E=Pt; otherwise integrate power over time. P W, V V, I A, R Ω, E J with time s; W·h gives Wh, multiply by 3600 for J.",
     "formulaVerification": "equation-crosschecked",
-    "trap": "Use voltage across the resistor; I²R and V²/R are equivalent only for that resistor.",
+    "trap": "Use voltage across the resistor; I²R and V²/R are equivalent only for that resistor. t=E/P; P=E/t; variable power requires integration. Zero denominator is invalid.",
     "practiceQ": "A 15 Ω DC resistor has 30 V across it. Find current and power.",
     "howToUse": "I=30/15=2 A. P=30×2=60 W.",
     "exampleStatus": "original-study-example-review-pending",
     "formulaVerificationDate": "2026-12-13",
     "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power",
-    "formulaEvidenceScope": "Ohm substitution and all three resistor power expressions match. Study-level source check, not professional certification.",
-    "technicalReview": "V3 clarification/additional relationship: local derivation review; independent source confirmation of the added text pending."
+    "formulaEvidenceScope": "Ohm substitution and all three resistor power expressions match. Study-level source check, not professional certification. V3 source review: Electrical power and energy, constant power integration, resistor substitutions.",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Study-level review, not professional certification. See scoped source review.",
+    "formulaEvidenceDate": "2026-12-15",
+    "v3SourceReview": {
+      "title": "Ohm's law and basic DC power",
+      "method": "direct-and-derived",
+      "sources": [
+        "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power",
+        "https://openstax.org/books/university-physics-volume-2/pages/9-key-equations"
+      ],
+      "scope": "Electrical power and energy, constant power integration, resistor substitutions.",
+      "unitsAndConditions": "P W, V V, I A, R Ω, E J with time s; W·h gives Wh, multiply by 3600 for J.",
+      "reverseAndSpecialCases": "t=E/P; P=E/t; variable power requires integration. Zero denominator is invalid.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -5526,11 +5698,25 @@ const vaultData = [
     "topic": "Circuits",
     "title": "Series RLC impedance magnitude",
     "formula": "$$Z=R+j(X_L-X_C),\\quad |Z|=\\sqrt{R^2+(X_L-X_C)^2},\\quad X_L=\\omega L,\\quad X_C=\\frac{1}{\\omega C}$$",
-    "note": "Sinusoidal steady-state series RLC circuit with ideal reactive elements and total series resistance R. XL and XC are positive reactance magnitudes in ohms. Use signed net reactance XL−XC; impedance magnitude is nonnegative.",
-    "trap": "Do not add R, XL and XC as scalar magnitudes; parallel networks require admittance. At resonance XL=XC and |Z|=R.",
+    "note": "Sinusoidal steady-state series RLC circuit with ideal reactive elements and total series resistance R. XL and XC are positive reactance magnitudes in ohms. Use signed net reactance XL−XC; impedance magnitude is nonnegative. R, XL, XC, |Z| in ohms; L in H, C in F, ω in rad/s; sinusoidal steady state with series topology.",
+    "trap": "Do not add R, XL and XC as scalar magnitudes; parallel networks require admittance. At resonance XL=XC and |Z|=R. R=√(|Z|²−(XL−XC)²); reverse reactance may have two positive roots; require phase information; resonance gives |Z|=R. Current V3 positive domain excludes zero resistance.",
     "calc": "√(R²+(XL−XC)²)",
-    "formulaVerification": "local-derivation-review",
-    "technicalReview": "Original study relationship; local equation/registry review only. Independent source verification pending."
+    "formulaVerification": "equation-crosschecked",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Study-level review, not professional certification. See scoped source review.",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/15-3-rlc-series-circuits-with-ac",
+    "formulaEvidenceDate": "2026-12-15",
+    "formulaEvidenceScope": "OpenStax §15.3 equations 15.3, 15.8 and 15.11; complex form follows from orthogonal phasors.",
+    "v3SourceReview": {
+      "title": "Series RLC impedance magnitude",
+      "method": "direct-and-derived",
+      "sources": [
+        "https://openstax.org/books/university-physics-volume-2/pages/15-3-rlc-series-circuits-with-ac"
+      ],
+      "scope": "OpenStax §15.3 equations 15.3, 15.8 and 15.11; complex form follows from orthogonal phasors.",
+      "unitsAndConditions": "R, XL, XC, |Z| in ohms; L in H, C in F, ω in rad/s; sinusoidal steady state with series topology.",
+      "reverseAndSpecialCases": "R=√(|Z|²−(XL−XC)²); reverse reactance may have two positive roots; require phase information; resonance gives |Z|=R. Current V3 positive domain excludes zero resistance.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -5538,11 +5724,26 @@ const vaultData = [
     "topic": "Circuits",
     "title": "Loaded resistive voltage divider",
     "formula": "$$R_p=\\frac{R_2R_L}{R_2+R_L},\\quad V_L=V_s\\frac{R_p}{R_1+R_p}=\\frac{V_sR_2R_L}{R_1(R_2+R_L)+R_2R_L}$$",
-    "note": "Single ideal DC voltage source; R1 connects source to output node, R2 connects output node to return, and positive load RL is in parallel with R2. Use consistent resistance units.",
-    "trap": "Do not apply the unloaded divider formula directly to R2 after connecting the load. This closed form does not apply to other topologies or multiple sources.",
+    "note": "Single ideal DC voltage source; R1 connects source to output node, R2 connects output node to return, and positive load RL is in parallel with R2. Use consistent resistance units. All resistances positive and in a common unit, source/output V; ideal DC source, load across lower branch only.",
+    "trap": "Do not apply the unloaded divider formula directly to R2 after connecting the load. This closed form does not apply to other topologies or multiple sources. Vs=VL(1+R1/Rp); as RL→∞ recover unloaded divider; RL→0 gives zero output. Limits are not executable positive-domain test inputs.",
     "calc": "Vs×(R2∥RL)/(R1+R2∥RL)",
-    "formulaVerification": "local-derivation-review",
-    "technicalReview": "Original study relationship; local equation/registry review only. Independent source verification pending."
+    "formulaVerification": "equation-crosschecked",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Study-level review, not professional certification. See scoped source review.",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel",
+    "formulaEvidenceDate": "2026-12-15",
+    "formulaEvidenceScope": "Derive the exact loaded-divider relationship from parallel conductance and series voltage division; not presented as a verbatim source equation.",
+    "v3SourceReview": {
+      "title": "Loaded resistive voltage divider",
+      "method": "derived",
+      "sources": [
+        "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel",
+        "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_%28Fiore%29/03%3A_Series_Resistive_Circuits/3.06%3A_Kirchhoff%27s_Voltage_Law"
+      ],
+      "scope": "Derive the exact loaded-divider relationship from parallel conductance and series voltage division; not presented as a verbatim source equation.",
+      "unitsAndConditions": "All resistances positive and in a common unit, source/output V; ideal DC source, load across lower branch only.",
+      "reverseAndSpecialCases": "Vs=VL(1+R1/Rp); as RL→∞ recover unloaded divider; RL→0 gives zero output. Limits are not executable positive-domain test inputs.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -5550,11 +5751,26 @@ const vaultData = [
     "topic": "Fluid mechanics",
     "title": "Hydraulic pump shaft input power",
     "formula": "$$P_{\\rm hydraulic}=\\rho gQH,\\quad \\eta_p=\\frac{P_{\\rm hydraulic}}{P_{\\rm shaft}},\\quad P_{\\rm shaft}=\\frac{\\rho gQH}{\\eta_p}$$",
-    "note": "Steady incompressible flow; density kg/m³, gravitational acceleration m/s², volumetric flow m³/s and total pump head m. Shaft power in W, efficiency 0<ηp≤1. Electrical input additionally divides by motor efficiency if specified.",
-    "trap": "Pump shaft input divides by efficiency; turbine output multiplies by efficiency. Do not confuse total pump head with static elevation or shaft input with electrical input.",
+    "note": "Steady incompressible flow; density kg/m³, gravitational acceleration m/s², volumetric flow m³/s and total pump head m. Shaft power in W, efficiency 0<ηp≤1. Electrical input additionally divides by motor efficiency if specified. ρ kg/m³, g m/s², Q m³/s, H actual total head rise m, η dimensionless overall pump efficiency, shaft power W. Steady incompressible flow.",
+    "trap": "Pump shaft input divides by efficiency; turbine output multiplies by efficiency. Do not confuse total pump head with static elevation or shaft input with electrical input. Q=ηPshaft/(ρgH); H=ηPshaft/(ρgQ); η=ρgQH/Pshaft. At η=1 shaft and hydraulic power coincide; η=0 cannot be inverted.",
     "calc": "ρ×g×Q×H÷ηp",
-    "formulaVerification": "local-derivation-review",
-    "technicalReview": "Original study relationship; local equation/registry review only. Independent source verification pending."
+    "formulaVerification": "equation-crosschecked",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Study-level review, not professional certification. See scoped source review.",
+    "formulaEvidence": "https://personalpages.manchester.ac.uk/staff/david.d.apsley/lectures/hydraulics2/t4.pdf#page=2",
+    "formulaEvidenceDate": "2026-12-15",
+    "formulaEvidenceScope": "Manchester Hydraulics 2 T4-2 gives hydraulic power and both efficiency conventions; Purdue pump_05 p.2 separates shaft and motor electrical input. PDF text inspected; screenshot retrieval unavailable.",
+    "v3SourceReview": {
+      "title": "Hydraulic pump shaft input power",
+      "method": "direct-and-derived",
+      "sources": [
+        "https://personalpages.manchester.ac.uk/staff/david.d.apsley/lectures/hydraulics2/t4.pdf#page=2",
+        "https://engineering.purdue.edu/~wassgren/teaching/ME30800/Examples/pump_05.pdf#page=2"
+      ],
+      "scope": "Manchester Hydraulics 2 T4-2 gives hydraulic power and both efficiency conventions; Purdue pump_05 p.2 separates shaft and motor electrical input. PDF text inspected; screenshot retrieval unavailable.",
+      "unitsAndConditions": "ρ kg/m³, g m/s², Q m³/s, H actual total head rise m, η dimensionless overall pump efficiency, shaft power W. Steady incompressible flow.",
+      "reverseAndSpecialCases": "Q=ηPshaft/(ρgH); H=ηPshaft/(ρgQ); η=ρgQH/Pshaft. At η=1 shaft and hydraulic power coincide; η=0 cannot be inverted.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -5562,11 +5778,28 @@ const vaultData = [
     "topic": "Physics",
     "title": "Electron work function and equivalent escape speed",
     "formula": "$$\\frac12m_ev^2=\\Phi,\\quad v=\\sqrt{\\frac{2\\Phi}{m_e}},\\quad m_e\\approx9.1093837\\times10^{-31}\\ {\\rm kg},\\quad1\\ {\\rm eV}=1.602176634\\times10^{-19}\\ {\\rm J}$$",
-    "note": "Classical kinetic-energy equivalent of a specified work function Φ. Valid for nonrelativistic electron speeds and the idealized question asking kinetic energy equal to work function. Actual photoelectron maximum kinetic energy is hf−Φ, not Φ.",
-    "trap": "Convert eV to joules before using electron mass in kilograms. Do not use the work function alone for a photon-driven emission speed unless the question explicitly establishes the energy relation.",
+    "note": "Classical kinetic-energy equivalent of a specified work function Φ. Valid for nonrelativistic electron speeds and the idealized question asking kinetic energy equal to work function. Actual photoelectron maximum kinetic energy is hf−Φ, not Φ. Φ in J (convert eV first), electron mass kg, speed m/s; nonrelativistic regime; not photon-driven escape velocity unless energy equality is specified.",
+    "trap": "Convert eV to joules before using electron mass in kilograms. Do not use the work function alone for a photon-driven emission speed unless the question explicitly establishes the energy relation. Φ=mv²/2 under the same assumption; actual photoelectron maximum KE=hf−Φ and threshold speed is zero. Direct V3 model currently solves speed only.",
     "calc": "√(2Φ/me)",
-    "formulaVerification": "local-derivation-review",
-    "technicalReview": "Original study relationship; local equation/registry review only. Independent source verification pending."
+    "formulaVerification": "equation-crosschecked",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Study-level review, not professional certification. See scoped source review.",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy",
+    "formulaEvidenceDate": "2026-12-15",
+    "formulaEvidenceScope": "Classical kinetic energy relation and photoelectric energy balance; CODATA mass and eV conversion. Equating kinetic energy to work function is an explicitly idealized assumption, not a general photoemission law.",
+    "v3SourceReview": {
+      "title": "Electron work function and equivalent escape speed",
+      "method": "derived",
+      "sources": [
+        "https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy",
+        "https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect",
+        "https://physics.nist.gov/cgi-bin/cuu/Value?me%7Csearch_for=mass+of+electron",
+        "https://physics.nist.gov/cgi-bin/cuu/Value?Revj%7Csearch_for=electron-neutron"
+      ],
+      "scope": "Classical kinetic energy relation and photoelectric energy balance; CODATA mass and eV conversion. Equating kinetic energy to work function is an explicitly idealized assumption, not a general photoemission law.",
+      "unitsAndConditions": "Φ in J (convert eV first), electron mass kg, speed m/s; nonrelativistic regime; not photon-driven escape velocity unless energy equality is specified.",
+      "reverseAndSpecialCases": "Φ=mv²/2 under the same assumption; actual photoelectron maximum KE=hf−Φ and threshold speed is zero. Direct V3 model currently solves speed only.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -5574,11 +5807,26 @@ const vaultData = [
     "topic": "Industrial electronics",
     "title": "Ideal full-wave rectifier current and peak inverse voltage",
     "formula": "$$V_{m,h}=\\sqrt2V_{h,\\rm rms},\\quad I_{\\rm dc,CT}=\\frac{2V_{m,h}}{\\pi R_L},\\quad {\\rm PIV}_{CT}=2V_{m,h},\\quad {\\rm PIV}_{bridge}=\\sqrt2V_{s,\\rm rms}$$",
-    "note": "Unfiltered ideal single-phase full-wave rectifier with resistive load, sinusoidal secondary, negligible diode drop and winding impedance. Vh,rms refers to ONE half of a center-tapped winding; Vs,rms is the full secondary feeding a bridge. PIV is per diode.",
-    "trap": "A center-tapped full-secondary rating must be halved to obtain half-winding RMS voltage; a bridge uses its whole secondary RMS voltage. Capacitor filters, leakage and nonideal drops may require different analysis.",
+    "note": "Unfiltered ideal single-phase full-wave rectifier with resistive load, sinusoidal secondary, negligible diode drop and winding impedance. Vh,rms refers to ONE half of a center-tapped winding; Vs,rms is the full secondary feeding a bridge. PIV is per diode. Half-winding RMS voltage for CT, entire winding RMS for bridge; load Ω, current A, PIV V. Ideal unfiltered sinusoid and resistive load.",
+    "trap": "A center-tapped full-secondary rating must be halved to obtain half-winding RMS voltage; a bridge uses its whole secondary RMS voltage. Capacitor filters, leakage and nonideal drops may require different analysis. Vh,rms=πRL Idc/(2√2), or PIVCT/(2√2); Vs,rms=PIVbridge/√2. Reverse equations are study notes; direct V3 rectifier methods are forward only.",
     "calc": "CT: 2√2Vh/(πRL), PIV=2√2Vh; bridge PIV=√2Vs",
-    "formulaVerification": "local-derivation-review",
-    "technicalReview": "Original study relationship; local equation/registry review only. Independent source verification pending."
+    "formulaVerification": "equation-crosschecked",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Study-level review, not professional certification. See scoped source review.",
+    "formulaEvidence": "https://be-iitkgp.vlabs.ac.in/exp/full-wave-rectification/theory.html",
+    "formulaEvidenceDate": "2026-12-15",
+    "formulaEvidenceScope": "IIT Kharagpur Virtual Labs gives average load current 2Vm/(πR), center-tap PIV 2Vm, bridge PIV Vm and sinusoidal RMS conversion. Its subsequent I_m line is dimensionally inconsistent; use the preceding correct expression, not that typo.",
+    "v3SourceReview": {
+      "title": "Ideal full-wave rectifier current and peak inverse voltage",
+      "method": "direct-and-derived",
+      "sources": [
+        "https://be-iitkgp.vlabs.ac.in/exp/full-wave-rectification/theory.html",
+        "https://openstax.org/books/university-physics-volume-2/pages/15-key-equations"
+      ],
+      "scope": "IIT Kharagpur Virtual Labs gives average load current 2Vm/(πR), center-tap PIV 2Vm, bridge PIV Vm and sinusoidal RMS conversion. Its subsequent I_m line is dimensionally inconsistent; use the preceding correct expression, not that typo.",
+      "unitsAndConditions": "Half-winding RMS voltage for CT, entire winding RMS for bridge; load Ω, current A, PIV V. Ideal unfiltered sinusoid and resistive load.",
+      "reverseAndSpecialCases": "Vh,rms=πRL Idc/(2√2), or PIVCT/(2√2); Vs,rms=PIVbridge/√2. Reverse equations are study notes; direct V3 rectifier methods are forward only.",
+      "reviewDate": "2026-12-15"
+    }
   },
   {
     "type": "FORMULA",
@@ -5586,10 +5834,24 @@ const vaultData = [
     "topic": "Geometry",
     "title": "Rectangle area and reverse dimensions",
     "formula": "$$A=\\ell w,\\quad \\ell=\\frac{A}{w},\\quad w=\\frac{A}{\\ell}$$",
-    "note": "Planar rectangle, positive perpendicular length and width. Use identical length units before multiplication; resulting area is in the corresponding squared unit.",
-    "trap": "Area is not perimeter; convert square units by the square of the length conversion.",
+    "note": "Planar rectangle, positive perpendicular length and width. Use identical length units before multiplication; resulting area is in the corresponding squared unit. Positive perpendicular length and width; area in squared length unit.",
+    "trap": "Area is not perimeter; convert square units by the square of the length conversion. l=A/w, w=A/l; neither denominator may be zero. Equal sides form a square.",
     "calc": "length×width",
-    "formulaVerification": "local-derivation-review",
-    "technicalReview": "Original study relationship; local equation/registry review only. Independent source verification pending."
+    "formulaVerification": "equation-crosschecked",
+    "technicalReview": "V3 additions reviewed 2026-12-15 against published governing equations and explicit algebraic derivations. Study-level review, not professional certification. See scoped source review.",
+    "formulaEvidence": "https://openstax.org/books/elementary-algebra-2e/pages/3-4-solve-geometry-applications-triangles-rectangles-and-the-pythagorean-theorem",
+    "formulaEvidenceDate": "2026-12-15",
+    "formulaEvidenceScope": "OpenStax §3.4 area and reverse side calculations.",
+    "v3SourceReview": {
+      "title": "Rectangle area and reverse dimensions",
+      "method": "direct-and-derived",
+      "sources": [
+        "https://openstax.org/books/elementary-algebra-2e/pages/3-4-solve-geometry-applications-triangles-rectangles-and-the-pythagorean-theorem"
+      ],
+      "scope": "OpenStax §3.4 area and reverse side calculations.",
+      "unitsAndConditions": "Positive perpendicular length and width; area in squared length unit.",
+      "reverseAndSpecialCases": "l=A/w, w=A/l; neither denominator may be zero. Equal sides form a square.",
+      "reviewDate": "2026-12-15"
+    }
   }
 ];
