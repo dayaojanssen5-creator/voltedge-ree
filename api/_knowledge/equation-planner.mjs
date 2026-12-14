@@ -107,7 +107,7 @@ function solveAdditionalEquationText(problem){
  const hits=[...prefix.matchAll(new RegExp('\\b'+label+'\\s*(?:is|of|=|:)?\\s*(\\d+(?:\\.\\d+)?)\\s*('+unit+')(?=\\s|[.,;]|$)','gi'))];
  if(hits.length>1)return null;if(hits.length)given[k]=+hits[0][1]*factor(hits[0][2]);
  }
- if(Object.hasOwn(given,target)||(prefix.match(/\d+(?:\.\d+)?/g)||[]).length!==Object.keys(given).length)return null;
+ if(Object.hasOwn(given,target)||(prefix.replace(/\b(?:W\/m2|m2)\b/gi,'unit').match(/\d+(?:\.\d+)?/g)||[]).length!==Object.keys(given).length)return null;
  const result=planOwnerEquations({model,assumption,given,target});if(result.status!=='solved'||!result.steps.length)return null;
  const parsed=opts.map(m=>{const a=m[2].trim().match(new RegExp('^(\\d+(?:\\.\\d+)?)\\s*('+units+')$','i'));return a?{letter:m[1],text:m[2].trim(),value:+a[1]*factor(a[2]),tol:.5*10**(-(a[1].split('.')[1]||'').length)*factor(a[2])}:null;});
  if(parsed.some(x=>!x))return null;
