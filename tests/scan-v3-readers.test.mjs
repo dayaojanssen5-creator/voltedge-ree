@@ -216,7 +216,7 @@ test('trial 2 registered relationships: real Python with source-grounded plans',
  const planOnly=await run([{provider:'groq',payload:{problems:interpretations}}],{typed:true,realPython:true,body:{batchQuestions:batch,quickAnswer:true}});
  assert.equal(planOnly.reply.pythonComputed,10,JSON.stringify(planOnly.reply.pythonPlanDiagnostics));
  assert.equal(planOnly.seen.length,1);
- for(const [i,row] of planOnly.reply.problems.entries()){assert.equal(row.answerSource,'python');assert.equal(row.pythonCheck.letter,'B');assert.ok(Math.abs(row.pythonCheck.value-rows[i][1])<1e-6,JSON.stringify(row));}
+ for(const [i,row] of planOnly.reply.problems.entries()){assert.equal(row.answerSource,'python');assert.equal(row.pythonCheck.letter,'B');assert.equal(row.pythonCheck.vault.linkStatus,'complete');assert.equal(row.pythonCheck.vault.linkedModelCount,row.pythonCheck.relations.length);assert.ok(row.pythonCheck.vault.linkedTitles.length>0);assert.ok(Math.abs(row.pythonCheck.value-rows[i][1])<1e-6,JSON.stringify(row));}
  console.log('V3_PLAN_FIRST_TRIAL2 10/10; real Python; simulated interpretation only; zero AI answers');
 });
 
@@ -270,4 +270,35 @@ test('quick V3 replaces a wrong AI numeric answer only with source-matched Pytho
  assert.equal(r.reply.problems[0].aiCandidateAnswer,'B. 20 V');
  assert.equal(r.reply.problems[0].verificationStatus,'python-primary-disagreement');
  assert.equal(r.reply.problems[0].reviewRequired,true);
+});
+
+
+test('V3 catalog uses actual linked formulas and applicability, not worked examples',async()=>{
+ const {loadV3VaultCatalog,v3VaultCandidates,v3VaultGuidance}=await import('../api/_knowledge/v3-vault.mjs');
+ const catalog=await loadV3VaultCatalog();
+ assert.equal(catalog.status,'available');
+ assert.equal(catalog.linkedModelCount,55);
+ assert.equal(Object.keys(catalog.links).length,55);
+ const rows=[
+  ['A series RLC circuit. Determine impedance magnitude.','series_rlc_magnitude'],
+  ['A DC shunt motor draws current. Determine back EMF.','shunt_back_emf'],
+  ['A voltage divider supplies a load connected in parallel. Determine load voltage.','loaded_divider'],
+  ['A balanced delta-connected load uses resistors. Determine line current.','delta_resistive_current'],
+  ['A two-wire DC conductor. Determine loop resistance.','two_wire_loop'],
+  ['A water pump delivers water. Determine shaft input power.','pump_input'],
+  ['A geometric progression. Determine sum of terms.','gp_sum'],
+  ['An ideal center tap rectifier. Determine peak inverse voltage.','center_tap_rectifier_piv'],
+  ['A rectangle has length and width. Determine area.','rectangle_area'],
+  ['A lossless line. Determine characteristic impedance.','lossless_impedance']
+ ];
+ for(const [question,id] of rows){
+  const found=v3VaultCandidates(question,catalog);
+  assert.ok(found.some(x=>x.title===catalog.links[id]),question);
+  const text=v3VaultGuidance({id:'q',question},catalog);
+  assert.ok(text.includes(catalog.links[id]),text);
+  assert.ok(!text.includes('practiceQ'));
+ }
+ assert.equal(v3VaultCandidates('A diagram shown below: calculate pump input.',catalog).length,0);
+ const bad=await loadV3VaultCatalog('/nonexistent-v3-vault');
+ assert.equal(bad.status,'unavailable');
 });

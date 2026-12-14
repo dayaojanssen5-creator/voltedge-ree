@@ -83,4 +83,26 @@ class VaultTests(unittest.TestCase):
         self.assertEqual(len(m.retrieve_vault('Transformer voltage ratio',self.root,1)),1)
         self.assertEqual(m.retrieve_vault('Transformer voltage ratio',self.root,0),[])
 
+class RegistryLinkTests(unittest.TestCase):
+    def test_all_registered_models_have_exact_formula_and_guide(self):
+        solver_path=m.ROOT/'api/python-v3.py'
+        solver_spec=importlib.util.spec_from_file_location('v3_registry_link_solver',solver_path)
+        solver=importlib.util.module_from_spec(solver_spec)
+        solver_spec.loader.exec_module(solver)
+        ids=set(solver.MODELS)|set(solver.RELATIONS)
+        catalog=m.load_vault()
+        entries={e['title']:e for e in catalog['entries'] if e['type']=='FORMULA'}
+        self.assertEqual(set(m.MODEL_VAULT_TITLES),ids)
+        for model,title in m.MODEL_VAULT_TITLES.items():
+            with self.subTest(model=model):
+                self.assertIn(title,entries)
+                self.assertTrue(entries[title].get('formula','').strip())
+                self.assertTrue(catalog['guides'][entries[title]['cat']].get(title,'').strip())
+                result=m.lookup_for_plan({'model':'symbolic','relations':[model]} if model in solver.RELATIONS else {'model':model})
+                self.assertEqual(result['linkedModelCount'],1)
+                self.assertEqual(result['linkedFormulaCount'],1)
+                self.assertEqual(result['linkedTitles'],[title])
+                self.assertEqual(result['linkStatus'],'complete')
+        print('V3_VAULT_LINKS',len(ids),'/',len(ids),'formulas and guides')
+
 if __name__=='__main__': unittest.main()

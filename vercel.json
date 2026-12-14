@@ -2,10 +2,11 @@
   "functions": {
     "api/solve.js": {
       "maxDuration": 60,
-      "includeFiles": "{index.html,data/vault.js,data/formula-guides/*.js}"
+      "includeFiles": "{index.html,data/vault.js,data/formula-guides/*.js,api/_knowledge/v3-vault-links.json}"
     },
     "api/python-v3.py": {
-      "excludeFiles": "{api/_knowledge/method-bank.js,api/_knowledge/method-proposals.mjs,tests/**,__tests__/**,**/*.test.py,**/test_*.py}"
+      "excludeFiles": "{api/_knowledge/method-bank.js,api/_knowledge/method-proposals.mjs,tests/**,__tests__/**,**/*.test.py,**/test_*.py}",
+      "includeFiles": "{data/vault.js,data/formula-guides/*.js,api/_knowledge/v3-vault-links.json}"
     }
   },
   "crons": [

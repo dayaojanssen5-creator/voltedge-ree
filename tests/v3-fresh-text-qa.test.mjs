@@ -74,7 +74,7 @@ test('fresh EE/ESAS/MATH gold-plan pipeline, with stage and Vault retrieval diag
  assert.equal(Object.values(stats).reduce((n,s)=>n+s.computedCorrect,0),60,'Python arithmetic regression');
  assert.equal(Object.values(stats).reduce((n,s)=>n+s.choiceMatched,0),60,'choice matching regression');
  assert.equal([...solved.values()].filter(r=>r.vault?.status==='available').length,60,'Python can read the deployed-style Vault and guides');
- assert.equal([...solved.values()].filter(r=>r.vault?.linkedFormulaCount>0).length,56,'known registered models link to study formulas; rectangle remains unlinked');
+ assert.equal([...solved.values()].filter(r=>r.vault?.linkedFormulaCount>0).length,60,'all registered models link to study formulas');
  assert.equal(Object.values(stats).reduce((n,s)=>n+s.endToEndGold,0),60,'gold plan routing, calculation and choice matching');
  // Source rejection and retrieval misses are explicitly measured, not bypassed.
 });

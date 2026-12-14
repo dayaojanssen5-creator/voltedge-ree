@@ -12,7 +12,7 @@
   "Carnot Heat Engine & Refrigerator COP": "Use absolute temperatures K; efficiency for reversible engine, COP_R for cooling, COP_HP for heating; all dimensionless.",
   "Fluid Mechanics: Continuity & Bernoulli Equation": "Continuity gives volume flow m³/s from area and speed; Bernoulli balances pressure, velocity and elevation heads in m, including loss hL for stated flow.",
   "Darcy-Weisbach Pipe Head Loss & Reynolds Number": "Darcy f dimensionless, L/D lengths, v m/s; head loss m. Reynolds number uses density and dynamic viscosity or kinematic viscosity; identify flow regime.",
-  "Strength of Materials: Axial Stress, Strain & Hooke's Law": "Axial force P N and area m² give stress Pa; elongation δ over length L gives strain; PL/AE gives elongation with Young modulus Pa under linear axial assumptions.",
+  "Strength of Materials: Axial Stress, Strain & Hooke's Law": "Axial force P N and area m² give stress Pa; elongation δ over length L gives strain; PL/AE gives elongation with Young modulus Pa under linear axial assumptions. Use σ=Eε after ensuring stress and Young's modulus share units; strain is dimensionless.",
   "Torsion in Circular Shafts & Beam Bending Stress": "Use torque T N·m and polar moment J m⁴ for shaft shear/twist; r outer radius, G shear modulus Pa, L length; bending moment M and area moment I for bending stress.",
   "Projectile Motion (Range & Max Height)": "Use Hmax for height above launch, R for range, t for flight time; v0 m/s, θ launch angle, g m/s²; range/time require equal elevations.",
   "Work, Kinetic Energy & Impulse-Momentum": "KE for motion, PE for elevation relative to datum (m kg, v m/s, g m/s², h m); impulse equals change in momentum using constant net force or average force.",
@@ -43,5 +43,7 @@
   "Thermal expansion and constrained stress": "Free expansion αL0ΔT in length units; fully constrained linear elastic stress −EαΔT in Pa; sign compressive for heating.",
   "PERT expected activity duration and variance": "PERT optimistic a, most likely m, pessimistic b in time units; weighted mean and approximate variance in squared time units.",
   "Critical path total float": "Use latest minus earliest start or finish for total float; earliest finish equals earliest start plus duration; compute network times first.",
-  "Contribution margin and operating profit": "Unit selling price p minus variable cost v gives contribution; multiply by units Q and subtract fixed cost F for profit."
+  "Contribution margin and operating profit": "Unit selling price p minus variable cost v gives contribution; multiply by units Q and subtract fixed cost F for profit.",
+  "Hydraulic pump shaft input power": "Determine whether the equipment consumes or produces hydraulic power. For a pump, compute fluid power ρgQH and divide by pump efficiency; divide again by motor efficiency only for electrical input. Convert W to kW at the end.",
+  "Electron work function and equivalent escape speed": "Identify whether the question explicitly asks the classical escape-speed equivalent of work function or the photoelectric effect. For the former convert Φ to joules, use electron mass and square root. For photoelectrons use the stated photon energy minus the work function."
 };

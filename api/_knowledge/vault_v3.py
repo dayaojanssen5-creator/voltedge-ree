@@ -85,52 +85,15 @@ def vault_lookup(question, root=ROOT):
         return {'status': 'unavailable', 'referenceOnly': True}
 
 
-# Exact audited registry-to-title links; unmatched models remain explicitly unlinked.
-MODEL_VAULT_TITLES = {
-  "lossless_impedance": "Surge Impedance & SIL (Surge Impedance Loading)",
-  "shunt_back_emf": "DC Generator EMF & Motor Back-EMF",
-  "two_wire_loop": "Conductor resistance and temperature",
-  "gp_sum": "Arithmetic & Geometric Progressions (AP & GP)",
-  "dc_ohm": "Ohm's law and basic DC power",
-  "dc_power": "Ohm's law and basic DC power",
-  "ohm_voltage": "Ohm's law and basic DC power",
-  "ohm_current": "Ohm's law and basic DC power",
-  "resistor_power_voltage": "Ohm's law and basic DC power",
-  "resistor_power_current": "Ohm's law and basic DC power",
-  "ideal_transformer_voltage": "Transformer EMF Equation & Turns Ratio",
-  "ideal_transformer_current": "Transformer EMF Equation & Turns Ratio",
-  "synchronous_speed": "Synchronous Speed & Induction Motor Slip",
-  "motor_slip": "Synchronous Speed & Induction Motor Slip",
-  "rotor_frequency": "Synchronous Speed & Induction Motor Slip",
-  "incompressible_flow": "Fluid Mechanics: Continuity & Bernoulli Equation",
-  "three_phase_va": "Balanced Three-Phase Power (Line Values)",
-  "ac_real_power": "Balanced Three-Phase Power (Line Values)",
-  "ac_power_triangle": "Complex AC power",
-  "transformer_output": "Transformer Voltage Regulation & Efficiency",
-  "transformer_copper_loss": "Transformer Voltage Regulation & Efficiency",
-  "transformer_efficiency": "Transformer Voltage Regulation & Efficiency",
-  "rotor_copper_loss": "Induction Motor Power Flow & Torque",
-  "rotor_developed_power": "Induction Motor Power Flow & Torque",
-  "bjt_gain": "BJT Transistor Bias & Current Gain",
-  "bjt_kcl": "BJT Transistor Bias & Current Gain",
-  "buck_ideal": "Ideal buck converter duty ratio",
-  "boost_ideal": "Ideal boost converter",
-  "noninverting_gain": "Operational Amplifier Gain (Inverting & Non-Inverting)",
-  "capacitor_energy": "Energy Stored in Inductor & Capacitor",
-  "rc_time_constant": "RC & RL First-Order Transient Response",
-  "bridge_average_ideal": "Ideal full-wave bridge rectifier average voltage",
-  "axial_stress": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
-  "axial_strain": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
-  "hooke_axial": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
-  "kinetic_energy": "Work, Kinetic Energy & Impulse-Momentum",
-  "right_triangle": "Right Triangle and Fundamental Trigonometric Identities",
-  "triangle_area": "Law of Sines, Law of Cosines & Triangle Area",
-  "ap_nth": "Arithmetic & Geometric Progressions (AP & GP)",
-  "ap_sum": "Arithmetic & Geometric Progressions (AP & GP)",
-  "halfwave_nonideal_avg": "Nonideal half-wave rectifier average output",
-  "rotary_adjacent_voltage_ratio": "Rotary converter adjacent-ring voltage ratio",
-  "rotary_line_current_ratio": "Rotary converter AC line current ratio"
-}
+
+
+# Canonical cross-runtime link map. Only static registry IDs can select references.
+try:
+    MODEL_VAULT_TITLES = json.loads((Path(__file__).with_name('v3-vault-links.json')).read_text(encoding='utf-8'))
+    if not isinstance(MODEL_VAULT_TITLES, dict) or not all(isinstance(k,str) and isinstance(v,str) for k,v in MODEL_VAULT_TITLES.items()):
+        raise ValueError('invalid link registry')
+except (OSError, ValueError, UnicodeError):
+    MODEL_VAULT_TITLES = {}
 
 @lru_cache(maxsize=128)
 def _lookup_registered(ids):
@@ -140,8 +103,9 @@ def _lookup_registered(ids):
         return metadata
     catalog = load_vault()
     titles = {e['title'] for e in catalog['entries'] if e['type'] == 'FORMULA'}
-    linked = {MODEL_VAULT_TITLES[i] for i in ids if i in MODEL_VAULT_TITLES and MODEL_VAULT_TITLES[i] in titles}
-    return dict(metadata, linkedFormulaCount=len(linked), linkedModelCount=sum(i in MODEL_VAULT_TITLES and MODEL_VAULT_TITLES[i] in titles for i in ids))
+    linked = sorted({MODEL_VAULT_TITLES[i] for i in ids if i in MODEL_VAULT_TITLES and MODEL_VAULT_TITLES[i] in titles})
+    unlinked = [i for i in ids if MODEL_VAULT_TITLES.get(i) not in titles]
+    return dict(metadata, linkedFormulaCount=len(linked), linkedModelCount=len(ids)-len(unlinked), linkedTitles=linked, linkStatus='complete' if not unlinked else 'partial')
 
 def lookup_for_plan(plan):
     # Use only validated registered identifiers, not original question text or values.

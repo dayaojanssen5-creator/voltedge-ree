@@ -1199,10 +1199,12 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     let v3References=[];
     let v3Batch=batch;
     if(useV3){
-      v3References=await loadCurrentVaultReferences(true);
-      const {retrieveV3MethodGuidance,ownerMethodCandidateContext}=await import('./_knowledge/method-bank.js');
+      const {loadV3VaultCatalog,v3VaultGuidance}=await import('./_knowledge/v3-vault.mjs');
+      const catalog=await loadV3VaultCatalog(process.cwd());
+      v3References=catalog.references;
+      const {retrieveV3MethodGuidance}=await import('./_knowledge/method-bank.js');
       v3Batch=batch.map(q=>({id:q.id,question:q.question,needsImage:q.needsImage===true,
-        vaultGuidance:ownerMethodCandidateContext([q],v3References).slice(0,850),
+        vaultGuidance:v3VaultGuidance(q,catalog),
         methodGuidance:retrieveV3MethodGuidance(q.question)}));
       effectiveInstruction=v3.buildV3Prompt(quick,calculatorModel)+'\n'+pythonV3.pythonGuidanceForBatch(batch);
       effectiveInstruction+=quick?' Provide the interpretation object first; leave answer absent for supported numerical items. Do not emit method proposals or solve the arithmetic yourself. Preserve original stated quantities.':' Prioritize the registered pythonPlan over optional explanation. Do not emit method proposals during solve-only scanning. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
