@@ -2526,7 +2526,7 @@ function calculatorSymbols(value = '') {
     const VE_V3_ACCOUNT_CONSENT_KEY='ve_v3_scan_consent';
     const veV3InitialOptIn=window.__veV3InitialOptIn===true||new URLSearchParams(window.location.search).get('scan')==='v3';
     function veV3PreviewRequested(){
-      return veV3InitialOptIn||new URLSearchParams(window.location.search).get('scan')==='v3';
+      return veV3InitialOptIn||['v3','clean'].includes(new URLSearchParams(window.location.search).get('scan'));
     }
     // Remove obsolete session cache; durable consent is never cleared just by signing out.
     function veClearV3ScanPermission(){
@@ -2874,6 +2874,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     async function handleImageScanAndSolve(event) {
+      if(veCleanPreview){event.target.value='';showToast('Clean preview is text-only; photo verification is held.');return;}
       if(veV3PreviewRequested()&&veAccountRole!=='owner'){event.target.value='';showToast('Scan V3 preview is restricted to Owner accounts.');return;}
       if(!veCanUseEngineering()){event.target.value='';showToast('Scan is temporarily under maintenance.');return;}
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) {
@@ -3584,7 +3585,49 @@ function veV3OcrSignature(value){
       host.append(panel);
     }
 
+    // Clean preview uses the existing account consent and API client, but no legacy solver.
+    const veCleanPreview=new URLSearchParams(window.location.search).get('scan')==='clean';
+    function renderCleanTextResults(data){
+      document.getElementById('ve-clean-results')?.remove();
+      const host=document.getElementById('new-item-prompt')?.parentElement;
+      if(!host)throw Error('Clean preview result container unavailable.');
+      const panel=document.createElement('section');panel.id='ve-clean-results';panel.setAttribute('aria-live','polite');
+      const add=(parent,tag,value)=>{const el=document.createElement(tag);el.textContent=String(value??'');parent.append(el);return el;};
+      add(panel,'h3','Clean Scan — Owner text preview');
+      if(!data.results?.length)add(panel,'p','No extracted results. Inspect diagnostics.');
+      for(const card of data.results||[]){
+        const article=document.createElement('article');article.style.cssText='padding:12px;margin:12px 0;border:1px solid currentColor;border-radius:10px;overflow-wrap:anywhere';
+        add(article,'strong',card.badge);add(article,'h4',card.headline);add(article,'p',card.stem);
+        for(const choice of card.choices||[]){const p=add(article,'p',choice.letter+'. '+choice.text);if(card.status==='verified'&&card.pickedChoice===choice.letter)p.style.fontWeight='bold';}
+        if(card.status!=='verified')add(article,'p','No automatically selected answer.');
+        if(card.result?.formula)add(article,'p','Formula: '+card.result.formula);
+        if(card.result?.choice?.nearest)add(article,'p','Nearest choice: '+card.result.choice.nearest+'; difference: '+card.result.choice.delta);
+        if(card.studyNote?.length){const details=document.createElement('details');add(details,'summary','Conditional study notes');for(const b of card.studyNote)add(details,'p',(b.assumption==='both-line'?'Likely: line values':'Alternative: phase values')+' — '+b.value+' '+b.unit);article.append(details);}
+        if(card.source_binding){const details=document.createElement('details');add(details,'summary','Inspect source binding');const pre=add(details,'pre',JSON.stringify(card.source_binding,null,2));pre.style.whiteSpace='pre-wrap';article.append(details);}
+        panel.append(article);
+      }
+      const diagnostics=document.createElement('details');add(diagnostics,'summary','Provider diagnostics');const pre=add(diagnostics,'pre',JSON.stringify({attempts:data.attempts,rejected:data.rejected,error:data.error},null,2));pre.style.whiteSpace='pre-wrap';panel.append(diagnostics);host.after(panel);
+    }
+    async function solveCleanText(){
+      if(!currentAuthUser?.id||veAccountRole!=='owner'){showToast('Clean Scan is Owner-only.');return;}
+      if(textSolveInProgress||scanBatchInProgress||veDetailBusy)return;
+      const textPrompt=document.getElementById('new-item-prompt')?.value.trim();
+      if(!textPrompt||textPrompt.length>12000){showToast('Paste one complete question and its choices.');return;}
+      const owner=currentAuthUser.id;
+      const consent=await veAskScanPermission('text');if(!consent)return;
+      const btn=document.getElementById('solve-text-btn');textSolveInProgress=true;if(btn)btn.disabled=true;
+      document.getElementById('ve-clean-results')?.remove();veSolveClockStart('text');
+      try{
+        const data=await callSolveApi({operation:'clean-text',scanVersion:'clean',textPrompt,scanConsent:consent});
+        if(owner!==currentAuthUser?.id)return;
+        if(data.scanVersion!=='clean')throw Error('Unexpected solver version; result discarded.');
+        renderCleanTextResults(data);veSolveClockFinish('Completed',data.results?.length||0);
+      }catch(e){showToast(e.message||'Clean Scan unavailable');if(owner===currentAuthUser?.id)renderCleanTextResults({error:e.message,attempts:e.attempts||[],results:[]});}
+      finally{textSolveInProgress=false;if(btn)btn.disabled=false;veSolveClockFinish('Interrupted',0);}
+    }
+
     async function solveCurrentText() {
+      if(veCleanPreview)return solveCleanText();
       const textV3=veV3PreviewRequested();
       if(textV3&&(!currentAuthUser?.id||veAccountRole!=='owner')){
         showToast('Scan V3 Text Solver is restricted to Owner accounts.');return;
