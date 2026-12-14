@@ -11,7 +11,8 @@ export function freeKeys(env){
 }
 export async function orchestrate(input,{env=process.env,reserve,fetcher=fetch,calculate=createPythonClient({env,fetcher})}={}){
  if(!calculate||env.CLEAN_SCAN_ENABLED!=="true"||env.VERCEL_ENV!=="preview"||env.VERCEL_GIT_COMMIT_REF!=="scan-clean-rebuild")return {error:"clean-preview-disabled"};
- const keys=freeKeys(env);
+ // Initial live smoke test: use the existing key only with the hard-coded zero-price router.
+ const keys=env.CLEAN_OPENROUTER_FREE_CONFIRMED==="true"&&env.OPENROUTER_API_KEY?{openrouter:env.OPENROUTER_API_KEY}:{};
  if(!Object.keys(keys).length)return {error:"no-confirmed-free-provider"};
  if(typeof reserve!=="function")return {error:"quota-unavailable"};
  // Each attempted provider request, including fallback, requires a reservation.
