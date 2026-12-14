@@ -93,7 +93,7 @@ function readQuantity(v){
 }
 function normalizeInterpretation(raw){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))return {issue:'missing-interpretation'};
- const target=keyAlias(keyName(raw.target)),unit=normUnit(raw.output_unit??raw.outputUnit);
+ const target=typeof raw.target==='string'?keyAlias(keyName(raw.target)):'',unit=normUnit(raw.output_unit??raw.outputUnit);
  if(!target||!unit||unit.length>24)return {issue:'missing-target-or-output-unit'};
  if(!raw.givens||typeof raw.givens!=='object'||Array.isArray(raw.givens))return {issue:'givens-not-object'};
  const keys=Object.entries(raw.givens);
@@ -130,6 +130,7 @@ export function resolveV3Interpretation(item,q,choices,checkEvidence){
  const normalized=normalizeInterpretation(raw);
  if(normalized.issue)return {issues:[normalized.issue]};
  if(q.needsImage!==false)return {issues:['image-dependent']};
+ if(item.itemType==='THEORY')return {issues:['theory-not-numeric']};
  // Explicit relation IDs may be repaired only through the same bounded, source-grounded selector.
  const rows=registeredChains(normalized).flatMap(plan=>pythonRequests([{...item,pythonPlan:plan}],[q],choices));
  if(!rows.length)return {issues:['no-compatible-registered-chain']};

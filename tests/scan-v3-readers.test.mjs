@@ -212,6 +212,12 @@ test('trial 2 registered relationships: real Python with source-grounded plans',
  const r=await run([{provider:'groq',payload:{problems}}],{typed:true,realPython:true,body:{batchQuestions:batch,quickAnswer:true}});
  assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.pythonComputed,10,JSON.stringify(r.reply.pythonPlanDiagnostics));
  for(const [i,row] of r.reply.problems.entries())assert.ok(Math.abs(row.pythonCheck.value-rows[i][1])<1e-6,JSON.stringify(row));
+ const interpretations=problems.map(({answer,pythonPlan,...rest})=>({...rest,pythonPlan:null,interpretation:{target:pythonPlan.target,givens:pythonPlan.givens,output_unit:pythonPlan.output_unit}}));
+ const planOnly=await run([{provider:'groq',payload:{problems:interpretations}}],{typed:true,realPython:true,body:{batchQuestions:batch,quickAnswer:true}});
+ assert.equal(planOnly.reply.pythonComputed,10,JSON.stringify(planOnly.reply.pythonPlanDiagnostics));
+ assert.equal(planOnly.seen.length,1);
+ for(const [i,row] of planOnly.reply.problems.entries()){assert.equal(row.answerSource,'python');assert.equal(row.pythonCheck.letter,'B');assert.ok(Math.abs(row.pythonCheck.value-rows[i][1])<1e-6,JSON.stringify(row));}
+ console.log('V3_PLAN_FIRST_TRIAL2 10/10; real Python; simulated interpretation only; zero AI answers');
 });
 
 test('adaptive recovery uses smaller unresolved groups and skips rate-limited provider',async()=>{

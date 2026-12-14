@@ -1205,7 +1205,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         vaultGuidance:ownerMethodCandidateContext([q],v3References).slice(0,850),
         methodGuidance:retrieveV3MethodGuidance(q.question)}));
       effectiveInstruction=v3.buildV3Prompt(quick,calculatorModel)+'\n'+pythonV3.pythonGuidanceForBatch(batch);
-      effectiveInstruction+=' Prioritize the registered pythonPlan over optional explanation. Do not emit method proposals during solve-only scanning. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
+      effectiveInstruction+=quick?' Provide the interpretation object first; leave answer absent for supported numerical items. Do not emit method proposals or solve the arithmetic yourself. Preserve original stated quantities.':' Prioritize the registered pythonPlan over optional explanation. Do not emit method proposals during solve-only scanning. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
     }
     const parts = [{ text: effectiveInstruction }];
 
@@ -1431,7 +1431,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
           for (const item of Array.isArray(items) ? items : []) {
             if (!item || !requestedIds.has(item.batchId) || ((!useV3||!quick||item.itemType==='THEORY'||(!item.pythonPlan&&!item.interpretation))&&(typeof item.answer !== 'string' || !item.answer.trim())) ||
               (!quick && (typeof item.steps !== 'string' || !item.steps.trim())) || item.scanStatus !== 'OK' ||
-              /^(?:unreadable|unable to read|illegible|see solution|n\/a)\b/i.test(item.answer.trim())) continue;
+              /^(?:unreadable|unable to read|illegible|see solution|n\/a)\b/i.test(typeof item.answer==='string'?item.answer.trim():'')) continue;
             const prior=recoveredById.get(item.batchId);
             if(prior&&(!useV3||planState(prior).done))continue;
             const original = batch.find(q => q.id === item.batchId);
@@ -1446,7 +1446,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
               // use only the repaired plan, not a fallback provider's answer.
               recoveredById.set(item.batchId,{...prior,required:prior.required||next.required,givens:prior.givens||next.givens,pythonPlan:next.pythonPlan,pythonPlanSource:next.pythonPlanSource||'ai',planIssues:[]});
             }else if(prior.pythonPlan==null&&next.pythonPlan!=null){
-              recoveredById.set(item.batchId,{...prior,pythonPlan:next.pythonPlan,pythonPlanSource:next.pythonPlanSource||'ai'});
+              recoveredById.set(item.batchId,{...prior,pythonPlan:next.pythonPlan,pythonPlanSource:next.pythonPlanSource||'ai',planIssues:next.planIssues||[]});
             }
           }
           if (recoveredById.size) {
@@ -1507,7 +1507,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const pendingMethods=[];
       const proposedPlans=pythonV3.pythonRequests(rawProblems,batch,printedChoices);
       const screened=inputEvidenceV3.screenPythonPlans(proposedPlans,batch);
-      const pythonPlanDiagnostics=rawProblems.map(item=>({id:item.batchId,source:item.pythonPlanSource||null,status:item.itemType==='THEORY'?'theory':item.pythonPlan==null?'missing-plan':screened.accepted.some(p=>p.id===item.batchId)?'source-matched':screened.evidence.has(item.batchId)?'source-rejected':'unsupported-plan',issues:screened.evidence.get(item.batchId)?.issues||item.planIssues||[]}));
+      const pythonPlanDiagnostics=rawProblems.map(item=>({id:item.batchId,source:item.pythonPlanSource||null,status:item.itemType==='THEORY'?'theory':item.pythonPlan==null&&item.interpretation==null?'missing-plan':screened.accepted.some(p=>p.id===item.batchId)?'source-matched':screened.evidence.has(item.batchId)?'source-rejected':'unsupported-plan',issues:screened.evidence.get(item.batchId)?.issues||item.planIssues||[]}));
       const plans=screened.accepted;
       const pythonUrl='https://'+process.env.VERCEL_URL+'/api/python-v3';
       const pythonStarted=Date.now();
@@ -1533,7 +1533,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         }
         return pythonV3.applyPythonCheck(evidenced,computed);
       });
-      return res.status(200).json({problems,model:activeModel,scanVersion:'v3',scanStatus:responsePartial?'PARTIAL':'OK',
+      return res.status(200).json({problems,model:activeModel,scanVersion:'v3',scanStatus:responsePartial||problems.some(p=>/^Review required — calculation plan unavailable/.test(p.answer))?'PARTIAL':'OK',
         missingIds:batch.filter(q=>!recoveredById.has(q.id)).map(q=>q.id),attempts,retryAfterSeconds,
         pendingMethods,methodPersistence:'disabled-solve-only',pythonPlanDiagnostics,pythonStatus:pythonResult.status,pythonDurationMs,pythonProposed:proposedPlans.length,pythonEvidenceRejected:proposedPlans.length-plans.length,pythonPlanned:plans.length,pythonComputed:[...pythonResult.results.values()].filter(r=>Number.isFinite(r.value)).length,pythonUnresolved:[...pythonResult.results.values()].filter(r=>!Number.isFinite(r.value)).length});
     }
