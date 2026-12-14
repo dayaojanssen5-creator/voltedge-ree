@@ -74,6 +74,72 @@ function symbolicPlan(p,givens){
  if(!variables.has(p.target)||!Object.keys(givens).length||!Object.keys(givens).every(k=>variables.has(k)))return null;
  return {model:'symbolic',relations:[...selected],target:p.target,givens,output_unit:p.output_unit};
 }
+// Interpretation schema uses a finite registry. Never execute or parse AI formula code.
+const PLAN_UNIT_ALIASES={'ohm':'Ω','ohms':'Ω','volts':'V','volt':'V','amperes':'A','amps':'A','uA':'µA','uF':'µF','m^3/s':'m³/s','mm^2':'mm²','m^2':'m²','cm^2':'cm²','kg/m^3':'kg/m³','m/s^2':'m/s²','ohm*m':'Ω·m','Ω m':'Ω·m','percent':'%','dimensionless':'1','unitless':'1','count':'1'};
+const PLAN_KEY_ALIASES={input_power:'shaft_input_power',back_emf_voltage:'back_emf',number_of_poles:'poles',magnetic_poles:'poles',impedance:'impedance_magnitude',total_loop_resistance:'loop_resistance',load_fraction_current:'load_fraction',rated_current_fraction:'load_fraction',cross_sectional_area:'conductor_area',gravitational_acceleration:'gravity',water_density:'density',volumetric_flow_rate:'flow',flow_rate:'flow',total_head:'head',number_of_terms:'term_count'};
+const keyName=k=>String(k??'').trim().toLowerCase().replace(/[\s-]+/g,'_');
+const keyAlias=k=>Object.hasOwn(PLAN_KEY_ALIASES,k)?PLAN_KEY_ALIASES[k]:k;
+const normUnit=u=>{if(typeof u!=='string')return null;u=u.trim().replace(/μ/g,'µ');return Object.hasOwn(PLAN_UNIT_ALIASES,u)?PLAN_UNIT_ALIASES[u]:u;};
+function readQuantity(v){
+ if(typeof v==='string'){
+  const m=v.trim().match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)\s+(.{1,24})$/i);
+  if(!m)return null;
+  v={value:Number(m[1]),unit:m[2]};
+ }
+ if(!v||typeof v!=='object'||Array.isArray(v)||!Object.hasOwn(v,'value')||!Object.hasOwn(v,'unit'))return null;
+ const val=typeof v.value==='string'&&/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i.test(v.value.trim())?Number(v.value):v.value;
+ const unit=normUnit(v.unit);
+ return typeof val==='number'&&Number.isFinite(val)&&unit&&unit.length<=24?{value:val,unit}:null;
+}
+function normalizeInterpretation(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return {issue:'missing-interpretation'};
+ const target=keyAlias(keyName(raw.target)),unit=normUnit(raw.output_unit??raw.outputUnit);
+ if(!target||!unit||unit.length>24)return {issue:'missing-target-or-output-unit'};
+ if(!raw.givens||typeof raw.givens!=='object'||Array.isArray(raw.givens))return {issue:'givens-not-object'};
+ const keys=Object.entries(raw.givens);
+ if(keys.length<1||keys.length>8)return {issue:'given-count-out-of-range'};
+ const givens=Object.create(null);
+ for(const [name,v] of keys){
+  const k=keyAlias(keyName(name)),q=readQuantity(v);
+  if(!/^[a-z][a-z_]{0,49}$/.test(k)||!q)return {issue:'invalid-quantity-shape'};
+  if(Object.hasOwn(givens,k)||k===target)return {issue:'duplicate-or-target-as-given'};
+  givens[k]=q;
+ }
+ for(const k of Object.keys(givens))if(['term_count','poles','primary_turns','secondary_turns'].includes(k)&&['1','count','pole','turn','term'].includes(givens[k].unit))givens[k].unit=({term_count:'terms',poles:'poles',primary_turns:'turns',secondary_turns:'turns'})[k];
+ return {target,givens,output_unit:target==='poles'&&['1','pole','count'].includes(unit)?'poles':unit};
+}
+function registeredChains(p){
+ const candidates=[];
+ for(const family of SYMBOLIC_FAMILIES){
+  const ids=Object.keys(family);
+  for(let mask=1;mask<(1<<ids.length);mask++){
+   const rs=ids.filter((_,i)=>mask&(1<<i));if(rs.length>3)continue;
+   const vars=new Set(rs.flatMap(id=>family[id]));
+   if(!vars.has(p.target)||!Object.keys(p.givens).every(k=>vars.has(k)))continue;
+   const known=closure(rs,family,p.givens);
+   if([...vars].every(k=>known.has(k)))candidates.push({model:'symbolic',relations:rs,target:p.target,givens:p.givens,output_unit:p.output_unit});
+  }
+ }
+ return candidates;
+}
+export function resolveV3Interpretation(item,q,choices,checkEvidence){
+ const raw=item.interpretation??item.pythonPlan;
+ const explicit=pythonRequests([item],[q],choices);
+ if(explicit.length&&checkEvidence(explicit[0].plan,q.question).status==='source-matched')return {plan:explicit[0].plan,source:'ai',issues:[]};
+ if(!raw)return {issues:['missing-plan-and-interpretation']};
+ const normalized=normalizeInterpretation(raw);
+ if(normalized.issue)return {issues:[normalized.issue]};
+ if(q.needsImage!==false)return {issues:['image-dependent']};
+ // Explicit relation IDs may be repaired only through the same bounded, source-grounded selector.
+ const rows=registeredChains(normalized).flatMap(plan=>pythonRequests([{...item,pythonPlan:plan}],[q],choices));
+ if(!rows.length)return {issues:['no-compatible-registered-chain']};
+ const accepted=rows.filter(r=>checkEvidence(r.plan,q.question).status==='source-matched');
+ if(!accepted.length)return {issues:[...new Set(rows.flatMap(r=>checkEvidence(r.plan,q.question).issues))].slice(0,12)};
+ const min=Math.min(...accepted.map(r=>r.plan.relations.length));
+ const shortest=accepted.filter(r=>r.plan.relations.length===min);
+ if(shortest.length!==1)return {issues:['ambiguous-registered-chain']};
+ return {plan:shortest[0].plan,source:item.interpretation?'ai-interpretation':'ai-normalized',issues:[]};
+}
 export function pythonRequests(items,batch,choices){
  return items.flatMap(item=>{
    const q=batch.find(q=>q.id===item.batchId),p=item.pythonPlan;
@@ -138,4 +204,16 @@ export function pythonGuidanceForBatch(batch){
  const extra=/\b(?:bjt|transistor|beta|buck|boost|converter|op[- ]?amp|operational amplifier|rectifier|capacitor|capacitance|rc\b|kinetic|stress|strain|young|modulus|axial|tensile|elongation|triangle|arithmetic|progression|sequence|series sum|hypotenuse|common difference|rotary)\b|β|µF|μF|MPa|GPa/i.test(text);
  const cut=PYTHON_GUIDANCE.indexOf(' Additional registered symbolic IDs');
  return (extra||cut<0?PYTHON_GUIDANCE:PYTHON_GUIDANCE.slice(0,cut))+( /\b(?:RLC|shunt|delta|loop resistance|two[- ]wire|pump|geometric|divider|parallel|synchronous generator|copper loss)\b/i.test(text)?TRIAL2_GUIDANCE:'');
+}
+
+export function applyPythonPrimary(candidate,computed,original,choices){
+ if(!computed||!Number.isFinite(computed.value)||candidate.pythonInputEvidence?.status!=='source-matched')return applyPythonCheck(candidate,computed);
+ if(!['unique-match','no-matching-choice','ambiguous-choices','unparseable-choices'].includes(computed.status))return applyPythonCheck(candidate,computed);
+ const aiCandidateAnswer=String(candidate.answer||'').trim();
+ const choice=choices(original.question).find(o=>o.letter===computed.letter);
+ const selected=computed.status==='unique-match'&&choice?choice.letter+'. '+choice.text:null;
+ const priorLetter=aiCandidateAnswer.match(/^([A-D])[.)]\s+/)?.[1];
+ const status=selected?(priorLetter===computed.letter?'python-agreement-conditional':priorLetter?'python-primary-disagreement':'python-primary-conditional'):'python-'+computed.status;
+ const numeric=Number(computed.value.toPrecision(12))+' '+(computed.unit==='1'?'':computed.unit);
+ return {...candidate,answer:selected||'Review required — calculated '+numeric.trim(),...(aiCandidateAnswer?{aiCandidateAnswer}:{}),answerSource:'python',pythonCheck:computed,verificationStatus:status,calculationChecked:false,reviewRequired:true};
 }

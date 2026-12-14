@@ -899,6 +899,7 @@ function scanConsentAllowed(body,accountId,now=Date.now()){
 }
 
 // Account consent is a user-controlled preference, never role authorization.
+const v3ProviderCooldown=new Map(); // process-local, no account data or credentials
 const V3_ACCOUNT_CONSENT_VERSION='2026-12-14-v3-account-v1';
 function v3AccountConsentAllowed(account,now=Date.now()){
  const c=account?.user_metadata?.ve_v3_scan_consent,t=typeof c?.acceptedAt==='string'?Date.parse(c.acceptedAt):NaN;
@@ -963,9 +964,11 @@ export default async function handler(req, res) {
       if(plan&&inputEvidenceV3.checkPlanEvidence(plan,q.question).status==='source-matched')return {...item,pythonPlan:plan,pythonPlanSource:'direct-transformer'};
       const proposed=pythonV3.pythonRequests([item],[q],printedChoices);
       if(inputEvidenceV3.screenPythonPlans(proposed,[q]).accepted.length)return {...item,pythonPlanSource:'ai'};
+      const resolution=pythonV3.resolveV3Interpretation(item,q,printedChoices,inputEvidenceV3.checkPlanEvidence);
+      if(resolution.plan)return {...item,pythonPlan:resolution.plan,pythonPlanSource:resolution.source,planIssues:[]};
       const fallback=sourceFallbackV3.sourceFallbackPlan(q);
       if(fallback){const next={...item,pythonPlan:fallback,pythonPlanSource:'source-fallback'};if(inputEvidenceV3.screenPythonPlans(pythonV3.pythonRequests([next],[q],printedChoices),[q]).accepted.length)return next;}
-      return item;
+      return {...item,planIssues:resolution.issues||[]};
     }
     async function logNotice(kind,source){
       try{await fetch(quotaUrl+'/rest/v1/rpc/ve_log_notice',{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_kind:kind,p_source:source}),signal:AbortSignal.timeout(1500)});}catch{}
@@ -1247,7 +1250,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const q=batch.find(q=>q.id===item.batchId);
       if(item.itemType==='THEORY'||q?.needsImage!==false)return {done:true};
       const proposed=pythonV3.pythonRequests([item],batch,printedChoices);
-      if(!proposed.length)return {done:false,reason:'no-supported-plan'};
+      if(!proposed.length)return {done:false,reason:'no-supported-plan',issues:item.planIssues||[]};
       const evidence=inputEvidenceV3.checkPlanEvidence(proposed[0].plan,q.question);
       return {done:evidence.status==='source-matched',reason:'plan-evidence-rejected',issues:evidence.issues};
     }
@@ -1261,6 +1264,8 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const eligible=adaptive?attempts.filter(a=>a.status===200&&!attempts.some(b=>b.provider===a.provider&&b.status===429)).at(-1):routeQueue[routeIndex];
       if(!eligible)break;
       const {provider,model}=eligible;
+      const cooldown=requestedV3?Math.ceil(((v3ProviderCooldown.get(provider)||0)-Date.now())/1000):0;
+      if(cooldown>0){retryAfterSeconds=Math.max(retryAfterSeconds,cooldown);lastStatus=429;continue;}
       const remaining = deadline - Date.now();
       const providerBudget=requestedV3 ? Math.min(remaining-3000,models.length>1?Math.floor(48000/models.length):timeoutMs) : remaining;
       if(providerBudget<=0)break;
@@ -1348,6 +1353,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             const seconds = header && /^\d+(?:\.\d+)?$/.test(header) ? Number(header) : header ? (Date.parse(header)-Date.now())/1000 : 60;
             retryAfterSeconds = Math.max(retryAfterSeconds, Number.isFinite(seconds) ? Math.ceil(seconds) : 60, 1);
             attempt.retryAfterSeconds = retryAfterSeconds;
+            if(requestedV3)v3ProviderCooldown.set(provider,Date.now()+Math.min(86400,retryAfterSeconds)*1000);
           }
           console.warn('[solve]', provider, model, 'HTTP', lastStatus);
           continue;
@@ -1423,7 +1429,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         const items = parsed?.problems;
         if (batching) {
           for (const item of Array.isArray(items) ? items : []) {
-            if (!item || !requestedIds.has(item.batchId) || typeof item.answer !== 'string' || !item.answer.trim() ||
+            if (!item || !requestedIds.has(item.batchId) || ((!useV3||!quick||item.itemType==='THEORY'||(!item.pythonPlan&&!item.interpretation))&&(typeof item.answer !== 'string' || !item.answer.trim())) ||
               (!quick && (typeof item.steps !== 'string' || !item.steps.trim())) || item.scanStatus !== 'OK' ||
               /^(?:unreadable|unable to read|illegible|see solution|n\/a)\b/i.test(item.answer.trim())) continue;
             const prior=recoveredById.get(item.batchId);
@@ -1438,7 +1444,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             if(planState(next).done){
               // Keep the original answer for independent comparison against Python;
               // use only the repaired plan, not a fallback provider's answer.
-              recoveredById.set(item.batchId,{...prior,pythonPlan:next.pythonPlan,pythonPlanSource:next.pythonPlanSource||'ai'});
+              recoveredById.set(item.batchId,{...prior,required:prior.required||next.required,givens:prior.givens||next.givens,pythonPlan:next.pythonPlan,pythonPlanSource:next.pythonPlanSource||'ai',planIssues:[]});
             }else if(prior.pythonPlan==null&&next.pythonPlan!=null){
               recoveredById.set(item.batchId,{...prior,pythonPlan:next.pythonPlan,pythonPlanSource:next.pythonPlanSource||'ai'});
             }
@@ -1501,7 +1507,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const pendingMethods=[];
       const proposedPlans=pythonV3.pythonRequests(rawProblems,batch,printedChoices);
       const screened=inputEvidenceV3.screenPythonPlans(proposedPlans,batch);
-      const pythonPlanDiagnostics=rawProblems.map(item=>({id:item.batchId,source:item.pythonPlanSource||null,status:item.itemType==='THEORY'?'theory':item.pythonPlan==null?'missing-plan':screened.accepted.some(p=>p.id===item.batchId)?'source-matched':screened.evidence.has(item.batchId)?'source-rejected':'unsupported-plan',issues:screened.evidence.get(item.batchId)?.issues||[]}));
+      const pythonPlanDiagnostics=rawProblems.map(item=>({id:item.batchId,source:item.pythonPlanSource||null,status:item.itemType==='THEORY'?'theory':item.pythonPlan==null?'missing-plan':screened.accepted.some(p=>p.id===item.batchId)?'source-matched':screened.evidence.has(item.batchId)?'source-rejected':'unsupported-plan',issues:screened.evidence.get(item.batchId)?.issues||item.planIssues||[]}));
       const plans=screened.accepted;
       const pythonUrl='https://'+process.env.VERCEL_URL+'/api/python-v3';
       const pythonStarted=Date.now();
@@ -1519,7 +1525,13 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         const result=v3.finishV3Candidate(candidate,original,{choices:printedChoices,check:checkSupportedProblem});
         // Solve-only consent: do not generate or retain shared learning proposals from user submissions.
         const evidenced=inputEvidenceV3.applyInputEvidence(result,screened.evidence.get(item.batchId));
-        return pythonV3.applyPythonCheck(evidenced,pythonResult.results.get(item.batchId));
+        const computed=pythonResult.results.get(item.batchId);
+        if(quick&&itemType==='FORMULA'){
+          const primary=pythonV3.applyPythonPrimary(evidenced,computed,original,printedChoices);
+          if(!primary.answer)return {...primary,answer:'Review required — calculation plan unavailable',reviewRequired:true};
+          return primary;
+        }
+        return pythonV3.applyPythonCheck(evidenced,computed);
       });
       return res.status(200).json({problems,model:activeModel,scanVersion:'v3',scanStatus:responsePartial?'PARTIAL':'OK',
         missingIds:batch.filter(q=>!recoveredById.has(q.id)).map(q=>q.id),attempts,retryAfterSeconds,

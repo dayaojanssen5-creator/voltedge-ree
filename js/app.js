@@ -3455,11 +3455,11 @@ function veAnswersAgree(question,a,b) {
       let python='not-performed';
       if(check){
         if(!computed)python='unresolved';
-        else if(status==='python-disagreement')python='disagreement';
+        else if(status==='python-disagreement'||status==='python-primary-disagreement')python='disagreement';
         else if(!sourceMatched||v!=='v3')python='input-or-routing-unconfirmed';
         else if(conflict===true||['choice-unconfirmed','interpretation-incomplete','python-input-unconfirmed'].includes(status))python='answer-or-input-unconfirmed';
         else if(status==='python-direct-source-conditional'&&item.pythonDirect===true&&(!hasChoices||check.status==='unique-match'))python='direct-calculation-source-conditional';
-        else if(status==='python-agreement-conditional'&&check.status==='unique-match')python='agreement-source-conditional';
+        else if(['python-agreement-conditional','python-primary-conditional'].includes(status)&&check.status==='unique-match')python='agreement-source-conditional';
         else python='computed-not-verified';
       }
       return {choiceConflicts:conflict===null?'not-checked':conflict?'detected':'none-detected',

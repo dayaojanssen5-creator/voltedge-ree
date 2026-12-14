@@ -234,3 +234,34 @@ test('V3 receives targeted methods rather than a truncated generic preamble',asy
  assert.equal(result.state,'candidate');
  assert.equal(result.candidates[0].title,'Surge Impedance & SIL (Surge Impedance Loading)');
 });
+
+test('plan-first accepts a numerical interpretation with no AI answer and calculates via real Python',async()=>{
+ const question='A water pump delivers 0.02 m³/s against a total head of 20 m. Its efficiency is 80%. Assuming water density of 1000 kg/m³ and gravitational acceleration of 9.81 m/s², determine the required shaft input power.\nA. 3.924 kW\nB. 4.905 kW\nC. 3.139 kW\nD. 6.540 kW';
+ const item={batchId:'pump',subject:'EE',itemType:'FORMULA',scanStatus:'OK',required:'shaft input power',givens:'Original source values',pythonPlan:null,interpretation:{target:'shaft_input_power',givens:{flow:'0.02 m³/s',head:'20 m',efficiency:'80 %',density:'1000 kg/m³',gravity:'9.81 m/s²'},output_unit:'kW'}};
+ const r=await run([{provider:'groq',payload:{problems:[item]}}],{typed:true,realPython:true,body:{batchQuestions:[{id:'pump',question,needsImage:false}],quickAnswer:true}});
+ assert.equal(r.reply.pythonComputed,1,JSON.stringify(r.reply));
+ assert.equal(r.reply.problems[0].answer,'B. 4.905 kW');
+ assert.equal(r.reply.problems[0].answerSource,'python');
+ assert.equal(r.reply.pythonPlanDiagnostics[0].source,'ai-interpretation');
+ assert.equal(r.reply.problems[0].verificationStatus,'python-primary-conditional');
+ assert.equal(r.seen.length,1);
+});
+test('plan-first normalization repairs omitted relations without inferring source values',async()=>{
+ const {resolveV3Interpretation}=await import('../api/_knowledge/python-v3-bridge.mjs');
+ const {checkPlanEvidence}=await import('../api/_knowledge/python-v3-evidence.mjs');
+ const q={id:'motor',needsImage:false,question:'A synchronous generator operates at 600 rpm and generates a frequency of 50 Hz. Determine the number of magnetic poles.'};
+ const item={batchId:'motor',itemType:'FORMULA',interpretation:{target:'number of poles',givens:{synchronous_rpm:'600 rpm',frequency:'50 Hz'},output_unit:'count'}};
+ const result=resolveV3Interpretation(item,q,()=>[],checkPlanEvidence);
+ assert.equal(result.plan.target,'poles');assert.equal(result.plan.output_unit,'poles');assert.deepEqual(result.plan.relations,['synchronous_speed']);
+ const wrong=resolveV3Interpretation({...item,interpretation:{...item.interpretation,givens:{synchronous_rpm:'999 rpm',frequency:'50 Hz'}}},q,()=>[],checkPlanEvidence);
+ assert.equal(wrong.plan,undefined);assert.ok(wrong.issues.some(x=>x.includes('unconfirmed')));
+});
+
+test('quick V3 replaces a wrong AI numeric answer only with source-matched Python result',async()=>{
+ const item={...answer(plan).problems[0],answer:'B. 20 V',givens:'Original source values'};
+ const r=await run([{provider:'groq',payload:{problems:[item]}}],{typed:true,realPython:true,body:{quickAnswer:true}});
+ assert.equal(r.reply.problems[0].answer,'C. 24 V');
+ assert.equal(r.reply.problems[0].aiCandidateAnswer,'B. 20 V');
+ assert.equal(r.reply.problems[0].verificationStatus,'python-primary-disagreement');
+ assert.equal(r.reply.problems[0].reviewRequired,true);
+});
