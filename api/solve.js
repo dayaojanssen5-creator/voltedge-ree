@@ -898,6 +898,10 @@ function scanConsentAllowed(body,accountId,now=Date.now()){
   (!(body?.operation==='extract'||body?.imageBase64)||c.scope!=='text');
 }
 
+// Fail closed outside the explicitly enabled, branch-scoped Vercel preview.
+function v3PreviewEnabled(env){
+ return env.V3_PREVIEW_ENABLED==='true'&&env.VERCEL_ENV==='preview'&&env.VERCEL_GIT_COMMIT_REF==='scan-v3'&&typeof env.V3_PYTHON_SECRET==='string'&&env.V3_PYTHON_SECRET.length>=32&&/^[a-z0-9-]+\.vercel\.app$/i.test(env.VERCEL_URL||'');
+}
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -926,16 +930,17 @@ export default async function handler(req, res) {
       }catch{}
       if(!allowed)return res.status(403).json({error:'Scan is temporarily under maintenance for regular accounts.'});
     }
+    const requestedV3=req.body?.scanVersion==='v3';
+    if(requestedV3&&!v3PreviewEnabled(process.env))return res.status(403).json({error:'Scan V3 preview is disabled or not configured.'});
     let ownerMethodBank=false;
-    if((req.body?.ownerMethodBank===true || req.body?.scanVersion==='v3') && operation!=='extract'){
+    if(requestedV3||(req.body?.ownerMethodBank===true && operation!=='extract')){
       try{
         const rr=await fetch(quotaUrl+'/rest/v1/ve_account_roles?select=role&user_id=eq.'+encodeURIComponent(account.id),{headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey},signal:AbortSignal.timeout(1500)});
         if(rr.ok){const rows=await rr.json();ownerMethodBank=Array.isArray(rows)&&rows.length===1&&rows[0].role==='owner';}
       }catch{}
     }
-    const requestedV3=req.body?.scanVersion==='v3';
-    if(requestedV3&&(!ownerMethodBank||operation!=='batch'))return res.status(403).json({error:'Scan V3 is restricted to authorized Owner batch testing.'});
-    const useV3=requestedV3&&ownerMethodBank;
+    if(requestedV3&&(!ownerMethodBank||!['extract','batch'].includes(operation)))return res.status(403).json({error:'Scan V3 is restricted to authorized Owner photo extraction and batch testing.'});
+    const useV3=requestedV3&&ownerMethodBank&&operation==='batch';
     const v3=useV3?await import('./_knowledge/scan-v3.mjs'):null;
     const proposals=useV3?await import('./_knowledge/method-proposals.mjs'):null;
     const pythonV3=useV3?await import('./_knowledge/python-v3-bridge.mjs'):null;
@@ -1028,7 +1033,7 @@ export default async function handler(req, res) {
       ...(openaiKey && !extracting && !needsVision && !quick ? [{provider:'openai',model:openaiModel}] : []),
       ...visionModels
     ];
-    if(useV3)models=models.filter(m=>['groq','gemini','openrouter'].includes(m.provider));
+    if(requestedV3)models=models.filter(m=>m.provider==='openrouter'&&m.model==='openrouter/free');
     if (targetNumber !== null) models.sort((a,b)=>(a.provider==='nvidia'?0:a.provider==='groq'?2:1)-(b.provider==='nvidia'?0:b.provider==='groq'?2:1));
     // A scheduled batch uses exactly one provider; client redistributes only missing IDs.
     if (batching && assignedProvider !== undefined) {
@@ -1044,7 +1049,7 @@ export default async function handler(req, res) {
     }
 
     // Opt in only after reviewing historical rules for accuracy.
-    const learnedRules = !quick && process.env.ENABLE_REVIEWED_CONVENTIONS === 'true' && textPrompt
+    const learnedRules = !requestedV3 && !quick && process.env.ENABLE_REVIEWED_CONVENTIONS === 'true' && textPrompt
       ? await fetchLearnedConventions(textPrompt) : '';
     const learnedSection = learnedRules
       ? `\n\nLearned PRC / Review-Center Conventions From Verified History (Use only when relevant and consistent with physical laws):\n${learnedRules}`
@@ -1351,7 +1356,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const proposedPlans=pythonV3.pythonRequests(rawProblems,batch,printedChoices);
       const screened=inputEvidenceV3.screenPythonPlans(proposedPlans,batch);
       const plans=screened.accepted;
-      const pythonUrl=process.env.V3_PYTHON_URL||(process.env.VERCEL_URL?'https://'+process.env.VERCEL_URL+'/api/python-v3':'');
+      const pythonUrl='https://'+process.env.VERCEL_URL+'/api/python-v3';
       const pythonStarted=Date.now();
       const pythonResult=deadline-Date.now()>300?await pythonV3.pythonBatch(plans,{url:pythonUrl,secret:process.env.V3_PYTHON_SECRET,timeoutMs:Math.min(2500,deadline-Date.now())}):{status:'deadline-exhausted',results:new Map()};
       const pythonDurationMs=Date.now()-pythonStarted;
