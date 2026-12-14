@@ -33,8 +33,8 @@ export function planOwnerEquations({model,assumption,given,target}={}){
  for(const e of m.equations){
  const missing=e.vars.filter(k=>!has(k));
  if(missing.length===0){
- const error=e.residual(values),k=e.vars[0],predicted=e.derive[k](values),scale=Math.max(1,Math.abs(values[k]),Math.abs(predicted));
- if(!Number.isFinite(error)||Math.abs(error)>1e-8*scale)return {status:'inconsistent',equation:e.id};
+ const error=e.residual(values),k=e.vars[0],predicted=e.derive[k](values),scale=Math.max(Math.abs(values[k]),Math.abs(predicted),Number.MIN_VALUE);
+ if(!Number.isFinite(error)||!Number.isFinite(predicted)||Math.abs(error)>1e-8*scale)return {status:'inconsistent',equation:e.id};
  }else if(missing.length===1){
  const k=missing[0],x=e.derive[k](values);
  if(!valid(k,x))return {status:'invalid-derived',variable:k,equation:e.id};
