@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
 const source=readFileSync(new URL('../api/solve.js',import.meta.url),'utf8')
  .replace('export default async function handler','async function handler').replaceAll('await import(', 'await loadModule(');
 const build=new Function('fetch','process','AbortSignal','loadModule',source+';return handler');
@@ -15,7 +16,7 @@ const plan={model:'symbolic',relations:['ideal_transformer_voltage'],target:'sec
  primary_turns:{value:800,unit:'turns'},secondary_turns:{value:160,unit:'turns'},primary_voltage:{value:120,unit:'V'}}};
 const extract=(text=question,status='OK')=>({scanStatus:status,moreQuestions:false,questions:[{question:text,scanStatus:'OK',needsImage:false}]});
 const answer=(pythonPlan)=>({scanStatus:'OK',problems:[{batchId:'typed1',answer:'C. 24 V',steps:'Apply the transformer turns ratio.',scanStatus:'OK',itemType:'FORMULA',required:'secondary RMS voltage',givens:[],pythonPlan}]});
-async function run(sequence,{env=verified,typed=false,body={},denyBudget=false}={}){
+async function run(sequence,{env=verified,typed=false,body={},denyBudget=false,realPython=false}={}){
  const seen=[],reservations=[]; let pythonRows=[];
  const response=(v,status=200)=>({status,ok:status<400,headers:new Headers(),json:async()=>v});
  const fetchMock=async(url,opts)=>{
@@ -25,6 +26,12 @@ async function run(sequence,{env=verified,typed=false,body={},denyBudget=false}=
    if(url.includes('/ve_reserve_ai')){reservations.push(JSON.parse(opts.body));return response({ok:!denyBudget})}
    if(url==='https://test-preview.vercel.app/api/python-v3'){
      pythonRows=JSON.parse(opts.body);
+     if(realPython){
+       const code="import json,sys,importlib.util,pathlib\np=pathlib.Path('api/python-v3.py');s=importlib.util.spec_from_file_location('solver',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nout=[]\nfor r in json.load(sys.stdin):\n try:\n  a=m.calculate(r['plan']);a.update(m.match_choices(a,r['choices']));a['vault']=m.calculation_vault_metadata(r['plan']);out.append(dict(id=r['id'],**a))\n except m.MissingData as e:out.append(dict(id=r['id'],status='missing-information',missing=e.missing))\n except (ValueError,KeyError):out.append(dict(id=r['id'],status='unsupported-or-invalid'))\nprint(json.dumps(out))";
+       const result=spawnSync('python',['-c',code],{input:JSON.stringify(pythonRows),encoding:'utf8',timeout:12000});
+       assert.equal(result.status,0,result.stderr);
+       return response({results:JSON.parse(result.stdout)});
+     }
      return response({results:pythonRows.map(r=>({id:r.id,model:r.plan.model,target:r.plan.target,relations:r.plan.relations,unit:r.plan.output_unit,value:24,letter:'C',status:'unique-match'}))});
    }
    const provider=url.includes('generativelanguage')?'gemini':url.includes('api.groq')?'groq':url.includes('openrouter.ai')?'openrouter':'UNEXPECTED';
@@ -142,4 +149,42 @@ test('batch retries only unresolved numerical IDs and keeps original answer for 
  assert.equal(r.reply.problems.find(x=>x.batchId==='retry').answer,'B. 20 V');
  assert.equal(r.seen.length,2);
  assert.equal(r.seen[1].body.includes('planRetry'),true);
+});
+
+test('full ten-item V3 handler regression with actual Python, simulated providers, and fresh inputs',async()=>{
+ const q=(value,unit)=>({value,unit});
+ const p=(relations,target,givens,output_unit)=>({model:'symbolic',relations,target,givens,output_unit});
+ const rows=[
+ ['An ideal transformer has 1,800 primary turns and 600 secondary turns. The secondary voltage is 180 V RMS. Determine primary RMS voltage.',540,'V',null],
+ ['A four-pole, 60 Hz induction motor runs at 1,710 rpm. Determine rotor frequency.',3,'Hz',null],
+ ['A forward-active BJT has emitter current 4.04 mA and beta 100. Determine base current.',40,'µA',p(['bjt_gain'],'base_current',{emitter_current:q(4.04,'mA'),beta_gain:q(100,'1')},'µA')],
+ ['An ideal boost converter operating in continuous conduction mode has an input voltage of 24 V and a duty cycle of 40%. Determine output voltage.',40,'V',null],
+ ['A balanced three-phase load draws 20 A from a 380 V line-to-line supply at 0.9 lagging power factor. Determine real power.',Math.sqrt(3)*380*20*.9/1000,'kW',null],
+ ['A 250 µF capacitor stores 0.2 J of energy. Determine the voltage across the capacitor.',40,'V',p(['capacitor_energy'],'voltage',{capacitance:q(250,'µF'),energy:q(.2,'J')},'V')],
+ ['A rod under axial tensile force 60 kN has area 300 mm² and Young’s modulus 200 GPa. Determine axial strain.',.001,'1',p(['axial_stress','hooke_axial'],'strain',{force:q(60,'kN'),area:q(300,'mm²'),young_modulus:q(200,'GPa')},'1')],
+ ['An arithmetic progression has a first term of 8 and a common difference of 4. Determine the sum of its first 15 terms.',540,'1',p(['ap_nth','ap_sum'],'series_sum',{first_term:q(8,'1'),common_difference:q(4,'1'),term_count:q(15,'terms')},'1')],
+ ['A lossless transmission line has an inductance of 1.2 mH/km and a capacitance of 12 nF/km. Find characteristic impedance.',Math.sqrt(1.2e6/12),'Ω',null],
+ ['A 150 kVA transformer has core loss 800 W and full-load copper loss 1,600 W. Determine efficiency at 60% load and 0.85 power factor.',100*76500/(76500+800+1600*.6**2),'%',null]
+ ];
+ const batch=[],problems=[];
+ for(const [i,[stem,value,unit,pythonPlan]] of rows.entries()){
+   const id='live-regression-'+(i+1);
+   const idx=i%4,vs=[value*.5,value*1.3,value*1.8];vs.splice(idx,0,value);
+   const opts=vs.map((v,j)=>'ABCD'[j]+'. '+v.toFixed(6)+(unit==='1'?'':' '+unit));
+   batch.push({id,question:stem+'\n'+opts.join('\n'),needsImage:false});
+   problems.push({batchId:id,answer:opts[idx],steps:'Fixture answer for integration comparison only.',scanStatus:'OK',itemType:'FORMULA',required:'Requested quantity',givens:'Explicit stem data',pythonPlan});
+ }
+ const r=await run([{provider:'groq',payload:{problems}}],{typed:true,realPython:true,body:{batchQuestions:batch}});
+ assert.equal(r.status,200);
+ assert.equal(r.reply.pythonComputed,10,JSON.stringify(r.reply.pythonPlanDiagnostics));
+ assert.equal(r.reply.pythonPlanned,10);
+ assert.equal(r.seen.length,1,'source fallback should avoid additional provider calls');
+ for(const [i,row] of r.reply.problems.entries()){
+   assert.equal(row.pythonCheck?.status,'unique-match',JSON.stringify(row));
+   assert.equal(row.pythonCheck?.letter,'ABCD'[i%4]);
+   assert.ok(Math.abs(row.pythonCheck.value-rows[i][1])<=1e-8*Math.max(1,Math.abs(rows[i][1])));
+   assert.equal(row.pythonCheck.vault.status,'available');
+   assert.equal(row.verificationStatus,'python-agreement-conditional');
+ }
+ console.log('V3_HANDLER_REAL_PYTHON 10/10; one simulated provider; Vault accessible 10/10');
 });
