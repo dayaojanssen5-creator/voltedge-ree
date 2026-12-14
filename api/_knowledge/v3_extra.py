@@ -2,7 +2,9 @@
 import math
 
 EXTRA_UNITS = {'F':('capacitance',1),'µF':('capacitance',1e-6),'nF':('capacitance',1e-9),'pF':('capacitance',1e-12),'Pa':('stress',1),'kPa':('stress',1e3),'MPa':('stress',1e6),'GPa':('stress',1e9),'N':('force',1),'kN':('force',1e3),'kg':('mass',1),'g':('mass',.001),'phases':('count',1),'terms':('count',1),'mm²':('area',1e-6),'mm':('length',.001)}
+EXTRA_UNITS.update({'H/km':('inductance_per_length',1e-3),'mH/km':('inductance_per_length',1e-6),'H/m':('inductance_per_length',1),'µH/m':('inductance_per_length',1e-6),'F/km':('capacitance_per_length',1e-3),'nF/km':('capacitance_per_length',1e-12),'F/m':('capacitance_per_length',1),'pF/m':('capacitance_per_length',1e-12)})
 EXTRA_RELATIONS = {
+ 'lossless_impedance':('lossless_line',{'characteristic_impedance':'resistance','inductance_per_length':'inductance_per_length','capacitance_per_length':'capacitance_per_length'},lambda x:x['characteristic_impedance']**2*x['capacitance_per_length']-x['inductance_per_length']),
  'bjt_gain':('bjt',{'collector_current':'current','base_current':'current','beta_gain':'fraction'},lambda x:x['collector_current']-x['base_current']*x['beta_gain']),
  'bjt_kcl':('bjt',{'emitter_current':'current','collector_current':'current','base_current':'current'},lambda x:x['emitter_current']-x['collector_current']-x['base_current']),
  'buck_ideal':('buck',{'output_voltage':'voltage','input_voltage':'voltage','duty_cycle':'fraction'},lambda x:x['output_voltage']-x['input_voltage']*x['duty_cycle']),

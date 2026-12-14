@@ -1,7 +1,7 @@
 // Small allowlist for explicitly ideal winding-voltage questions. Do not infer
 // unstated context or feed numbers from the answer choices to the solver.
-const ROLE=/^(?:the\s+)?(primary|secondary)(?:\s+winding)?\s+(?:has|contains)\s+(\d+)\s+turns?$/i;
-const COUNT=/^(\d+)\s+(primary|secondary)\s+(?:winding\s+)?turns?$/i;
+const ROLE=/^(?:the\s+)?(primary|secondary)(?:\s+winding)?\s+(?:has|contains)\s+((?:\d{1,3}(?:,\d{3})+|\d+))\s+turns?$/i;
+const COUNT=/^((?:\d{1,3}(?:,\d{3})+|\d+))\s+(primary|secondary)\s+(?:winding\s+)?turns?$/i;
 const OPEN=/^(?:an?|the)\s+ideal\s+(?:single[- ]phase\s+)?transformer\s+(?:has|with)\s+/i;
 const VOLT=/^(?:the\s+)?(primary|secondary)\s+(?:(rms)\s+)?voltage\s+is\s+(\d+(?:\.\d+)?)\s*(kV|V)(?:\s+(RMS))?$/i;
 const ASK=/^(?:what\s+is|find|calculate|determine|compute)\s+(?:the\s+)?(primary|secondary)\s+(?:(rms)\s+)?voltage(?:\s+in\s+(kV|V))?$/i;
@@ -9,7 +9,7 @@ const volts=u=>/^kv$/i.test(u)?'kV':'V';
 const trim=s=>s.trim().replace(/\s+/g,' ');
 function winding(s){
  const count=s.match(COUNT),role=s.match(ROLE);
- const side=(count?.[2]??role?.[1])?.toLowerCase(),value=Number(count?.[1]??role?.[2]);
+ const side=(count?.[2]??role?.[1])?.toLowerCase(),value=Number((count?.[1]??role?.[2]??'').replace(/,/g,''));
  return side&&Number.isSafeInteger(value)&&value>0 ? {side,value}:null;
 }
 

@@ -947,6 +947,14 @@ export default async function handler(req, res) {
     const proposals=useV3?await import('./_knowledge/method-proposals.mjs'):null;
     const pythonV3=useV3?await import('./_knowledge/python-v3-bridge.mjs'):null;
     const inputEvidenceV3=useV3?await import('./_knowledge/python-v3-evidence.mjs'):null;
+    const directV3=useV3?await import('./_knowledge/v3-direct-transformer.mjs'):null;
+    function v3PlanCandidate(item,q){
+      if(!q||q.needsImage!==false||item.itemType==='THEORY')return item;
+      // Independently grounded direct model is available for each item, not only single scans.
+      const plan=directV3.directTransformerPlan(q,printedChoices);
+      if(plan&&inputEvidenceV3.checkPlanEvidence(plan,q.question).status==='source-matched')return {...item,pythonPlan:plan};
+      return item;
+    }
     async function logNotice(kind,source){
       try{await fetch(quotaUrl+'/rest/v1/rpc/ve_log_notice',{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_kind:kind,p_source:source}),signal:AbortSignal.timeout(1500)});}catch{}
     }
@@ -961,7 +969,7 @@ export default async function handler(req, res) {
     if(useV3&&!imageBase64&&Array.isArray(batchQuestions)&&batchQuestions.length===1){
       const q=batchQuestions[0];
       if(q&&typeof q.id==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(q.id)){
-        const direct=await import('./_knowledge/v3-direct-transformer.mjs');
+        const direct=directV3;
         const plan=direct.directTransformerPlan(q,printedChoices);
         if(plan){
           const proposed=pythonV3.pythonRequests([{batchId:q.id,itemType:'FORMULA',pythonPlan:plan}],[q],printedChoices);
@@ -1182,7 +1190,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         vaultGuidance:retrieveVaultReferences([q.question],true,v3References,true).slice(0,700),
         methodGuidance:retrieveOwnerMethods([q.question]).slice(0,1100)}));
       effectiveInstruction=v3.buildV3Prompt(quick,calculatorModel)+'\n'+pythonV3.pythonGuidanceForBatch(batch);
-      effectiveInstruction+=' For each item include gap: existing, missing, or uncertain. Only for a genuinely missing reusable mathematical method, optionally provide method: {title, formula, variables, conditions, procedure}, using symbolic relationships and original general instructions only. Never include question wording, choices, final answers, personal data or approval status in method. Use gap uncertain if unsure. Method proposals are not verified. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
+      effectiveInstruction+=' Prioritize the registered pythonPlan over optional explanation. Do not emit method proposals during solve-only scanning. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
     }
     const parts = [{ text: effectiveInstruction }];
 
@@ -1257,7 +1265,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             : { 'Content-Type': 'application/json', Authorization: `Bearer ${isGroq ? groqKey : isOpenAI ? openaiKey : isNvidia ? nvidiaKey : routerKey}` },
           body: JSON.stringify(isGemini ? {
             contents: [{ role: 'user', parts }],
-            generationConfig: { temperature: 0, responseMimeType: 'application/json', ...(extracting || batching ? {maxOutputTokens: extracting ? 8192 : quick ? 2500 : compactDetail ? 3000 : 6144} : {}) }
+            generationConfig: { temperature: 0, responseMimeType: 'application/json', ...(extracting || batching ? {maxOutputTokens: extracting ? 8192 : quick ? (useV3?Math.min(8192,1400+batch.length*560):2500) : compactDetail ? 3000 : 6144} : {}) }
           } : isGroqVision ? {
             model, temperature: extracting ? 0.1 : 0.3,
             reasoning_effort: extracting ? 'none' : 'low',
@@ -1266,14 +1274,14 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             response_format: {type: 'json_object'}
           } : isGroq ? {
             model, temperature: 0, reasoning_effort: photoQuick ? 'medium' : quick || compactDetail ? 'low' : 'medium', include_reasoning: false,
-            max_completion_tokens: photoQuick ? 3500 : quick ? 2500 : 3500,
+            max_completion_tokens: useV3&&quick ? Math.min(8192,1400+batch.length*560) : photoQuick ? 3500 : quick ? 2500 : 3500,
             messages: [
               {role: 'system', content: effectiveInstruction},
               {role: 'user', content: parts.slice(1).map(p => p.text || '').join('\n')}
             ],
             response_format: quick && batching && !useV3 ? quickSchema : {type: 'json_object'}
           } : isNvidia ? {
-            model, temperature: 0.1, stream:false, max_tokens: extracting ? 8192 : quick ? 2500 : compactDetail ? 3000 : 6144,
+            model, temperature: 0.1, stream:false, max_tokens: extracting ? 8192 : quick ? (useV3?Math.min(8192,1400+batch.length*560):2500) : compactDetail ? 3000 : 6144,
             messages:[{role:'user',content:[{type:'text',text:effectiveInstruction},...content]}]
           } : isOpenAI ? {
             model, max_completion_tokens: compactDetail ? 3000 : 6144,
@@ -1377,7 +1385,8 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
               /^(?:unreadable|unable to read|illegible|see solution|n\/a)\b/i.test(item.answer.trim()) ||
               recoveredById.has(item.batchId)) continue;
             const original = batch.find(q => q.id === item.batchId);
-            recoveredById.set(item.batchId, {...item, question: original.question});
+            const grounded={...item, question: original.question};
+            recoveredById.set(item.batchId,useV3?v3PlanCandidate(grounded,original):grounded);
           }
           if (recoveredById.size) {
             // On a single numerical item, try the next provider if the first plan cannot
@@ -1450,6 +1459,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     if(useV3){
       const pendingMethods=[];
       const proposedPlans=pythonV3.pythonRequests(rawProblems,batch,printedChoices);
+      const pythonPlanDiagnostics=rawProblems.map(item=>({id:item.batchId,status:item.itemType==='THEORY'?'theory':item.pythonPlan==null?'missing-plan':proposedPlans.some(p=>p.id===item.batchId)?'proposed':'unsupported-plan'}));
       const screened=inputEvidenceV3.screenPythonPlans(proposedPlans,batch);
       const plans=screened.accepted;
       const pythonUrl='https://'+process.env.VERCEL_URL+'/api/python-v3';
@@ -1472,7 +1482,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       });
       return res.status(200).json({problems,model:activeModel,scanVersion:'v3',scanStatus:responsePartial?'PARTIAL':'OK',
         missingIds:batch.filter(q=>!recoveredById.has(q.id)).map(q=>q.id),attempts,retryAfterSeconds,
-        pendingMethods,methodPersistence:'disabled-solve-only',pythonStatus:pythonResult.status,pythonDurationMs,pythonProposed:proposedPlans.length,pythonEvidenceRejected:proposedPlans.length-plans.length,pythonPlanned:plans.length,pythonComputed:[...pythonResult.results.values()].filter(r=>Number.isFinite(r.value)).length,pythonUnresolved:[...pythonResult.results.values()].filter(r=>!Number.isFinite(r.value)).length});
+        pendingMethods,methodPersistence:'disabled-solve-only',pythonPlanDiagnostics,pythonStatus:pythonResult.status,pythonDurationMs,pythonProposed:proposedPlans.length,pythonEvidenceRejected:proposedPlans.length-plans.length,pythonPlanned:plans.length,pythonComputed:[...pythonResult.results.values()].filter(r=>Number.isFinite(r.value)).length,pythonUnresolved:[...pythonResult.results.values()].filter(r=>!Number.isFinite(r.value)).length});
     }
     if (quick) {
       const problems = rawProblems.map(item => ({
