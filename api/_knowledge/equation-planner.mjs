@@ -52,6 +52,7 @@ export function planOwnerEquations({model,assumption,given,target}={}){
 
 // Conservative text adapter: explicit named quantities only, no inferred assumptions.
 export function solveOwnerEquationText(problem){
+ const carnot=solveCarnotText(problem);if(carnot)return carnot;
  const additional=solveAdditionalEquationText(problem);if(additional)return additional;
  const q=String(problem.question||'');
  const opts=[...q.matchAll(/(?:^|\n)\s*([A-D])[.)]\s*([^\n]+)/g)];
@@ -145,3 +146,22 @@ function solveAdditionalEquationText(problem){
 
 models.pump={assumption:'steady-incompressible-pump',valid:{density:x=>x>0,g:x=>x>0,flow:x=>x>0,head:x=>x>0,weight:x=>x>0,hydraulic:x=>x>0,shaft:x=>x>0,eta:x=>x>0&&x<=1},equations:[product('specific weight','weight','density','g'),eq('hydraulic power',['hydraulic','weight','flow','head'],{hydraulic:v=>v.weight*v.flow*v.head,weight:v=>v.hydraulic/(v.flow*v.head),flow:v=>v.hydraulic/(v.weight*v.head),head:v=>v.hydraulic/(v.weight*v.flow)},v=>v.hydraulic-v.weight*v.flow*v.head),product('pump efficiency','hydraulic','shaft','eta')]};
 semanticModels.pump={assumption:'steady-incompressible-pump',roles:{density:['density',{'kg/m3':1}],gravity:['g',{'m/s2':1}],flow_rate:['flow',{'m3/s':1,'L/s':.001}],head:['head',{m:1}],hydraulic_power:['hydraulic',{W:1,kW:1000}],shaft_power:['shaft',{W:1,kW:1000}],efficiency:['eta',{'%':.01,'1':1}]}};
+
+function solveCarnotText(problem){
+ const q=String(problem.question||'');
+ const opts=[...q.matchAll(/(?:^|\n)\s*([A-D])[.)]\s*([^\n]+)/g)];
+ if(opts.map(x=>x[1]).join('')!=='ABCD')return null;
+ const stem=q.slice(0,opts[0].index).replace(/^\s*\d+[.)]\s+/,'');
+ if(!/\breversible heat engine\b/i.test(stem)||!/maximum thermal efficiency|Carnot efficiency/i.test(stem)||/\b(?:not|except|diagram|figure|actual efficiency)\b/i.test(stem))return null;
+ const m=stem.match(/between(?:\s+(?:two|thermal|heat|reservoirs|at))*\s+(-?\d+(?:\.\d+)?)\s*(°C|K)\s+and\s+(-?\d+(?:\.\d+)?)\s*(°C|K)/i);
+ if(!m||(stem.match(/\d+(?:\.\d+)?/g)||[]).length!==2)return null;
+ const kelvin=(n,u)=>Number(n)+(u.toUpperCase()==='°C'?273.15:0);
+ const a=kelvin(m[1],m[2]),b=kelvin(m[3],m[4]);
+ const result=solveOwnerSemantic({model:'carnot',assumption:'reversible-heat-engine',givens:[{role:'hot_temperature',value:Math.max(a,b),unit:'K'},{role:'cold_temperature',value:Math.min(a,b),unit:'K'}],target:{role:'efficiency',unit:'%'}});
+ if(result.status!=='solved')return null;
+ const parsed=opts.map(x=>{const m=x[2].trim().match(/^(\d+(?:\.\d+)?)\s*%$/);return m?{letter:x[1],text:x[2].trim(),value:+m[1],tol:.5*10**(-(m[1].split('.')[1]||'').length)}:null;});
+ if(parsed.some(x=>!x))return null;
+ const hits=parsed.filter(x=>Math.abs(x.value-result.value)<=x.tol+1e-9);
+ if(hits.length!==1)return null;
+ return {...problem,subject:'ESAS',itemType:'FORMULA',scanStatus:'OK',answer:hits[0].letter+'. '+hits[0].text,calculationChecked:true,reviewRequired:false,reasoningTopic:'Carnot heat engine',formula:'η = 1 − TL/TH',steps:'Absolute temperatures: '+Math.max(a,b)+' K and '+Math.min(a,b)+' K\nEfficiency = '+result.value+'%',calculator:'Use absolute temperatures.',shortcut:'N/A',keypoints:'Reversible heat engine only.',distractors:[]};
+}
