@@ -1070,6 +1070,8 @@ export default async function handler(req, res) {
     ];
     if(requestedV3){
       const priority=needsVision ? (preferFallback ? ['groq','gemini','openrouter'] : ['gemini','groq','openrouter']) : ['groq','gemini','openrouter'];
+      const avoid=targetNumber!==null&&priority.includes(req.body?.ocrAvoidProvider)?req.body.ocrAvoidProvider:null;
+      if(avoid){priority.splice(priority.indexOf(avoid),1);priority.push(avoid);}
       models=models.filter(m=>priority.includes(m.provider)&&(m.provider!=='openrouter'||m.model==='openrouter/free'))
         .sort((a,b)=>priority.indexOf(a.provider)-priority.indexOf(b.provider));
     }
@@ -1325,7 +1327,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             q && typeof q.question === 'string' && q.question.trim()).slice(0, MAX_SCAN_QUESTIONS).map(normalizeExtractedQuestion);
           if (targetNumber !== null) {
             const match = extracted.find(q => printedNumber(q.question) === targetNumber && q.scanStatus === 'OK');
-            if (match && !incomplete) {attempt.status=200;attempt.durationMs=Date.now()-started;return res.status(200).json({questions:[match],moreQuestions:false,scanStatus:'OK',model:servedModel,attempts});}
+            if (match && !incomplete) {attempt.status=200;attempt.durationMs=Date.now()-started;return res.status(200).json({questions:[match],moreQuestions:false,scanStatus:'OK',model:servedModel,...(requestedV3?{readerProvider:provider}:{}),attempts});}
             if(requestedV3)attempt.reason='target-not-read';
             attempt.status = lastStatus = 422; continue;
           }
@@ -1339,7 +1341,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
           if (extracted.some(q => q.scanStatus === 'OK')) {
             const {moreQuestions,partial} = classifyExtraction(parsed, extracted, incomplete, MAX_SCAN_QUESTIONS);
             attempt.status = 200; attempt.durationMs = Date.now() - started;
-            const result = {questions: extracted, moreQuestions, scanStatus: partial || numberingConflict || (expectedFirst !== null && numbers[0] !== expectedFirst) ? 'PARTIAL' : 'OK', firstPrintedNumber, lastIncludedPrintedNumber, numberingConflict: numberingConflict || (expectedFirst !== null && numbers[0] !== expectedFirst), model: servedModel, attempts};
+            const result = {questions: extracted, moreQuestions, scanStatus: partial || numberingConflict || (expectedFirst !== null && numbers[0] !== expectedFirst) ? 'PARTIAL' : 'OK', firstPrintedNumber, lastIncludedPrintedNumber, numberingConflict: numberingConflict || (expectedFirst !== null && numbers[0] !== expectedFirst), model: servedModel, ...(requestedV3?{readerProvider:provider}:{}), attempts};
             const score=extracted.filter(q=>q.scanStatus==='OK'&&q.questionNumber!==null&&!q.numberConflict).length*20+extracted.filter(q=>q.scanStatus==='OK').length+(numberingConflict?0:10)+(independent&&!numberingConflict?2:0);
             const prior=bestNumberingExtraction?.result;
             if(requestedV3&&prior){

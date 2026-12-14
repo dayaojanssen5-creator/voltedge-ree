@@ -2944,7 +2944,7 @@ function veAnswersAgree(question,a,b) {
           const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font-size:12px';
           pre.textContent=allQuestions().map(q=>{const x=solved.get(q.id);return JSON.stringify({number:getScannedQuestionNumber(q),ocr:q.scanStatus,ocrEvidence:q.ocrEvidence,localTranscription:q.localTranscription,needsImage:q.needsImage,choices:veScanChoices(q.question).length,question:q.question,answer:x?.answer,source:x?.localSolver?'browser calculation':x?.calculationChecked?'server calculation':x?.scanProvider||'pending',review:x?.reviewRequired,choiceConflict:x?veChoiceConflict(q.question,x.answer):null,requestedVersion:veV3PreviewRequested()?'v3':'legacy',actualVersion:x?.actualScanVersion||null,verificationStatus:x?.verificationStatus||null,pythonCheck:x?.pythonCheck||null,pythonInputEvidence:x?.pythonInputEvidence||null,pythonBatch:x?.pythonBatchInfo||null,error:questionErrors.get(q.id)},null,2);}).join('\n\n');
           if(veV3PreviewRequested()){
-            const checks=allQuestions().map(q=>{const x=solved.get(q.id);return {number:getScannedQuestionNumber(q),...veV3DiagnosticChecks(q.question,x,'photo',x?.actualScanVersion,q.ocrEvidence)};});
+            const checks=allQuestions().map(q=>{const x=solved.get(q.id);return {number:getScannedQuestionNumber(q),...veV3DiagnosticChecks(q.question,x,'photo',x?.actualScanVersion,q.ocrEvidence),ocrRecoveryReaders:q.ocrRecoveryReaders||null};});
             pre.textContent=[JSON.stringify({diagnosticSummary:veV3DiagnosticSummary(checks),questionChecks:checks,photoReaders:pages.map(p=>({photo:p.photo,status:p.error?'failed':p.extracted?'read':'pending',model:p.readerModel||null,attempts:p.readerAttempts||[]}))},null,2),pre.textContent].filter(Boolean).join('\n\n');
           }
           const copy=document.createElement('button');copy.type='button';copy.textContent='Copy diagnostics';copy.style.cssText='margin:8px 0;padding:8px 12px;border:1px solid currentColor;border-radius:8px;font-size:13px';copy.addEventListener('click',async()=>{if(currentAuthUser?.id!==ownerId||veAccountRole!=='owner')return;try{await navigator.clipboard.writeText(pre.textContent);copy.textContent='Copied!';}catch{const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Selected — copy manually';}});panel.append(copy,pre);document.getElementById('ocr-status-box')?.after(panel);
@@ -3028,6 +3028,7 @@ function veAnswersAgree(question,a,b) {
           const localNumbers=page.image.localNumbers||[];
           const data = await call({operation: 'extract', imageBase64, mimeType});
           page.readerModel=data.model;
+          if(veV3PreviewRequested())page.readerProvider=data.readerProvider||null;
           page.readerAttempts=(data.attempts||[]).map(({provider,status,reason})=>({provider,status,reason}));
           const aiNumbers=(data.questions||[]).map(q=>getScannedQuestionNumber(q)).filter(n=>n!==null);
           // OCR must agree on a meaningful consecutive run before it is used as a warning.
@@ -3047,6 +3048,16 @@ function veAnswersAgree(question,a,b) {
             return [{...q, id: `p${page.photo}q${index+1}`, photoIndex: page.photo, photoTotal: pages.length}];
           });
           // Independent browser OCR is evidence only; never silently replace printed values.
+          if(veV3PreviewRequested()){
+            const localBlocks=veV3LocalBlocks(page.image.localText||'',page.questions.map(q=>getScannedQuestionNumber(q)).filter(n=>n!==null));
+            for(const q of page.questions){
+              if(q.ocrEvidence==='reader disagreement'||q.scanStatus!=='OK')continue;
+              const local=localBlocks.get(getScannedQuestionNumber(q));
+              q.ocrEvidence=page.image.localConfidence>=75?veV3CompareLocalOcr(local,q.question):'unavailable';
+              if(q.ocrEvidence==='numeric disagreement'){q.scanStatus='UNREADABLE';q.localTranscription=local;}
+              else if(q.ocrEvidence==='limited comparison — incomplete local OCR')q.localTranscription=local;
+            }
+          }else{
           const localBlocks=new Map();
           const localText=page.image.localText||'';
           const starts=[...localText.matchAll(/^\s*(\d{1,4})[.)]\s+(?=\S)/gm)];
@@ -3063,6 +3074,7 @@ function veAnswersAgree(question,a,b) {
               const mismatch=(ls&&as&&ls!==as)||lc.some((c,i)=>signature(c.text)&&signature(ac[i].text)&&signature(c.text)!==signature(ac[i].text));
               if(mismatch){q.ocrEvidence='numeric disagreement';q.scanStatus='UNREADABLE';q.localTranscription=local;}
             }
+          }
           }
           const numbers=page.questions.map(q=>getScannedQuestionNumber({question:q.question}));
           page.questions.forEach((q,i)=>{if(numbers[i]!==null&&numbers.filter(n=>n===numbers[i]).length>1)q.scanStatus='UNREADABLE';});
@@ -3102,7 +3114,7 @@ function veAnswersAgree(question,a,b) {
             if (q && !solved.has(q.id)) {
               const draftId=`${uploadId}_${q.id}`;
               veQuickContext.set(draftId,{owner:ownerId, question:q.question, originalImage:page.image, image:q.needsImage !== false ? page.image : null});
-              solved.set(q.id, {...item, actualScanVersion:data.scanVersion||'legacy',pythonBatchInfo:{status:data.pythonStatus||null,computed:data.pythonComputed??null,planned:data.pythonPlanned??null,rejected:data.pythonEvidenceRejected??null,durationMs:data.pythonDurationMs??null}, scanProvider:data.model||provider, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan&&item.pythonDirect!==true}); questionErrors.delete(q.id);
+              solved.set(q.id, {...item, actualScanVersion:data.scanVersion||'legacy',pythonBatchInfo:{status:data.pythonStatus||null,computed:data.pythonComputed??null,planned:data.pythonPlanned??null,rejected:data.pythonEvidenceRejected??null,durationMs:data.pythonDurationMs??null}, scanProvider:data.model||provider, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer) || (veV3PreviewRequested()&&/incomplete local OCR|local OCR disagrees/.test(q.ocrEvidence||'')), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan&&item.pythonDirect!==true}); questionErrors.delete(q.id);
             }
           }
           for (const q of pending) if (!solved.has(q.id)) questionErrors.set(q.id, 'Incomplete AI response');
@@ -3128,17 +3140,19 @@ function veAnswersAgree(question,a,b) {
         for(const page of pages){
           if(pausedReason||!page.extracted||!page.image)continue;
           const candidates=page.questions.filter(q=>q.scanStatus!=='OK'&&q.ocrEvidence!=='reader disagreement'&&getScannedQuestionNumber(q)!==null);
-          for(const q of candidates.slice(0,2)){
+          for(const q of candidates.slice(0,veV3PreviewRequested()?3:2)){
             const number=getScannedQuestionNumber(q);
             if(page.questions.filter(x=>getScannedQuestionNumber(x)===number).length!==1)continue;
             try{
               ensureOwner();
               statusText.textContent='Re-reading question '+number+' from original photo…';
-              const reread=await call({operation:'extract',targetQuestionNumber:number,imageBase64:page.image.base64,mimeType:page.image.mimeType,preferFallback:true});
+              const reread=await call({operation:'extract',targetQuestionNumber:number,imageBase64:page.image.base64,mimeType:page.image.mimeType,preferFallback:true,...(veV3PreviewRequested()&&page.readerProvider?{ocrAvoidProvider:page.readerProvider}:{})});
               ensureOwner();
               const match=reread.questions?.find(x=>x.scanStatus==='OK'&&getScannedQuestionNumber(x)===number);
               if(match&&q.localTranscription&&veScanNorm(match.question)!==veScanNorm(q.question)){q.ocrEvidence='conflicting re-read — review original';continue;}
-              if(match&&q.localTranscription){q.ocrEvidence='AI re-read agrees; local OCR disagrees';continue;}
+              if(match&&q.localTranscription){
+                if(veV3PreviewRequested()&&veV3CanRecoverOcr(q,match,page.readerProvider,reread.readerProvider)){q.ocrEvidence='two distinct AI readers agree; local OCR disagrees — review required';q.ocrRecoveryReaders=[page.readerProvider,reread.readerProvider];q.scanStatus='OK';questionErrors.delete(q.id);continue;}
+                q.ocrEvidence='AI re-read agrees; local OCR disagrees';continue;}
               if(match){q.question=match.question;q.needsImage=match.needsImage!==false;q.scanStatus='OK';questionErrors.delete(q.id);}
             }catch(e){questionErrors.set(q.id,e.message||'Targeted re-read failed');if(e.status===429||pausedReason)break;}
           }
@@ -3388,6 +3402,8 @@ function veAnswersAgree(question,a,b) {
       const v=actualVersion||null;
       const evidence=String(ocrEvidence||'').toLowerCase();
       const independentOcr=input==='text'?'not-applicable-text':
+        evidence.startsWith('two distinct ai readers agree')?'two-ai-readers-agree-local-disagreement':
+        evidence.startsWith('limited comparison')?'limited-incomplete-local-ocr':
         /disagree|conflict/.test(evidence)?'disagreement':
         evidence==='compared'?'limited-numeric-comparison':
         evidence==='recovered — crop and independent ocr agree'?'independent-recovery-agreement':'unavailable';
@@ -3413,6 +3429,60 @@ function veAnswersAgree(question,a,b) {
     function veV3DiagnosticSummary(rows){
       const fields=['choiceConflicts','reviewFlags','independentOcrVerification','actualV3Routing','pythonCalculationVerification'];
       return {total:rows.length,...Object.fromEntries(fields.map(k=>[k,rows.reduce((out,row)=>{const label=row[k];out[label]=(out[label]||0)+1;return out;},{})]))};
+    }
+
+
+    // V3 only. Incomplete local evidence is not a contradiction. Never rewrite the AI transcription.
+    function veV3LocalBlocks(text,knownNumbers){
+      const blocks=new Map(),known=new Set(knownNumbers);
+      const marks=[...String(text||'').matchAll(/^[ \t]*(?:[vVtT][.]?[ \t]+)?(\d{1,4})[.)][ \t]+(?=\S)/gm)].filter(m=>known.has(Number(m[1])));
+      for(let i=0;i<marks.length;i++){const m=marks[i],n=Number(m[1]);blocks.set(n,blocks.has(n)?null:String(text).slice(m.index,marks[i+1]?.index??text.length));}
+      return blocks;
+    }
+    function veV3OcrTokens(value){
+      const text=String(value||'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-').replace(/^\s*(?:[vVtT][.]?\s+)?\d{1,4}[.)]\s+/,'');
+      return [...text.matchAll(/(?<![\w.])([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[eE][+-]?\d+)?|[+-]?\.\d+)(?:[ \t]*(%|(?:[kMmunpµ]?(?:VA|var|Hz|V|A|W|F|H|Ω|Pa|J|N|C)|rpm|turns?|mm[²³23]|cm[²³23]|m[²³23]|kg|mm|cm|km|m|s)(?:\/(?:km|m|s[²2]?))?)(?![A-Za-zµ]))?/g)]
+        .map(m=>({value:Number(m[1].replace(/,/g,'')),unit:(m[2]||'').replace(/turns?$/,'turns').replace(/([mc]m|m)2$/,'$1²').replace(/([mc]m|m)3$/,'$1³')}));
+    }
+    function veV3CompareTokenLists(local,remote){
+      const equal=(a,b)=>a.value===b.value;
+      if(local.length===remote.length){
+        let incomplete=false;
+        for(let i=0;i<local.length;i++){
+          if(!equal(local[i],remote[i]))return 'conflict';
+          if(local[i].unit&&remote[i].unit&&local[i].unit!==remote[i].unit)return 'conflict';
+          if(local[i].unit!==remote[i].unit)incomplete=true;
+        }
+        return incomplete||!local.length?'incomplete':'agree';
+      }
+      // Missing or extra values may conceal a different problem. Require a re-read.
+      return 'conflict';
+    }
+    function veV3CompareLocalOcr(local,remote){
+      if(!local)return 'unavailable';
+      const stem=t=>String(t).split(/(?:^|\s)A[.)]\s*/)[0];
+      const ls=veV3OcrTokens(stem(local)),rs=veV3OcrTokens(stem(remote));
+      const stemCheck=ls.length||rs.length?veV3CompareTokenLists(ls,rs):'incomplete';
+      if(stemCheck==='conflict')return 'numeric disagreement';
+      const lc=veScanChoices(local),rc=veScanChoices(remote);
+      let incomplete=stemCheck!=='agree'||lc.length!==4||rc.length!==4;
+      if(lc.length===4&&rc.length===4){
+        for(let i=0;i<4;i++){
+          const l=veV3OcrTokens(lc[i].text),r=veV3OcrTokens(rc[i].text);
+          if(!l.length&&!r.length){if(!veScanEqual(lc[i].text,rc[i].text))incomplete=true;continue;}
+          const c=veV3CompareTokenLists(l,r);
+          if(c==='conflict')return 'numeric disagreement';
+          if(c!=='agree')incomplete=true;
+        }
+      }
+      return incomplete?'limited comparison — incomplete local OCR':'compared';
+    }
+    function veV3CanRecoverOcr(q,match,firstReader,secondReader){
+      return q?.ocrEvidence==='numeric disagreement'&&!!q.localTranscription&&
+        !!match&&match.scanStatus==='OK'&&getScannedQuestionNumber(q)!==null&&getScannedQuestionNumber(q)===getScannedQuestionNumber(match)&&
+        ['gemini','groq','openrouter'].includes(firstReader)&&['gemini','groq','openrouter'].includes(secondReader)&&firstReader!==secondReader&&
+        q.needsImage===false&&match.needsImage===false&&veScanChoices(q.question).length===4&&veScanChoices(match.question).length===4&&
+        veScanNorm(q.question)===veScanNorm(match.question);
     }
 
     function veShowV3TextDiagnostics(data,question) {
