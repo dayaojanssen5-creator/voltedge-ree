@@ -5,5 +5,8 @@
   "description": "VOLTEDGE REE Auto-Solve & Study Guide",
   "engines": {
     "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test:vault": "node --test tests/vault-integrity.test.mjs"
   }
 }
