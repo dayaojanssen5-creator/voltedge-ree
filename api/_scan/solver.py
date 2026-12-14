@@ -53,6 +53,13 @@ def solve(plan):
         v,i,p=q("line_voltage","voltage"),q("line_current","current"),q("power_factor","ratio")
         if v<=0 or i<0 or not 0<=p<=1:raise ValueError("invalid-power-input")
         result,dim,formula=s.sqrt(3)*v*i*p,"power","sqrt(3)*VL*IL*pf"
+    elif method=="three_phase_conditional":
+        v,i,p=q("voltage","voltage"),q("current","current"),q("power_factor","ratio")
+        if v<=0 or i<0 or not 0<=p<=1:raise ValueError("invalid-power-input")
+        if target!="real_power":raise ValueError("target-mismatch")
+        od,scale=UNITS[unit(out)]
+        if od!="power":raise ValueError("output-unit-mismatch")
+        return {"conditional":True,"branches":[{"assumption":"both-line","value":float(s.sqrt(3)*v*i*p/scale),"unit":out},{"assumption":"both-phase","value":float(3*v*i*p/scale),"unit":out}],"choice":{"status":"review","letter":None}}
     elif method=="ideal_transformer_voltage":
         v,n1,n2=q("primary_voltage","voltage"),q("primary_turns","count"),q("secondary_turns","count")
         if min(n1,n2)<=0 or not n1.is_Integer or not n2.is_Integer:raise ValueError("invalid-turns")
