@@ -36,7 +36,8 @@ export function planOwnerEquations({model,assumption,given,target}={}){
  const error=e.residual(values),k=e.vars[0],predicted=e.derive[k](values),scale=Math.max(Math.abs(values[k]),Math.abs(predicted),Number.MIN_VALUE);
  if(!Number.isFinite(error)||!Number.isFinite(predicted)||Math.abs(error)>1e-8*scale)return {status:'inconsistent',equation:e.id};
  }else if(missing.length===1){
- const k=missing[0],x=e.derive[k](values);
+ const k=missing[0];let x=e.derive[k](values);
+ if(model==='clock'&&k==='cycles'&&Number.isFinite(x)){const n=Math.round(x);if(Number.isSafeInteger(n)&&Math.abs(x-n)<=8*Number.EPSILON*Math.abs(x))x=n;}
  if(!valid(k,x))return {status:'invalid-derived',variable:k,equation:e.id};
  values[k]=x;steps.push({equation:e.id,inputs:e.vars.filter(a=>a!==k),output:k,value:x});changed=true;
  }}
