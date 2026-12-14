@@ -10,6 +10,7 @@ const base={V3_PREVIEW_ENABLED:'true',VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF
  GEMINI_API_KEY:'unverified-key',GROQ_API_KEY:'unverified-key',ENABLE_OPENAI:'true',OPENAI_API_KEY:'paid-key'};
 const verified={V3_GEMINI_FREE_API_KEY:'free-gemini',V3_GROQ_FREE_API_KEY:'free-groq'};
 const question='An ideal single-phase transformer has 800 primary turns and 160 secondary turns. The primary voltage is 120 V RMS. What is the secondary RMS voltage?\nA. 12 V\nB. 20 V\nC. 24 V\nD. 600 V';
+const providerOnlyQuestion=question.replace(' turns. The primary', ' turns; the primary');
 const plan={model:'symbolic',relations:['ideal_transformer_voltage'],target:'secondary_voltage',output_unit:'V',givens:{
  primary_turns:{value:800,unit:'turns'},secondary_turns:{value:160,unit:'turns'},primary_voltage:{value:120,unit:'V'}}};
 const extract=(text=question,status='OK')=>({scanStatus:status,moreQuestions:false,questions:[{question:text,scanStatus:'OK',needsImage:false}]});
@@ -42,7 +43,7 @@ async function run(sequence,{env=verified,typed=false,body={},denyBudget=false}=
  let status,reply;
  const scanConsent={version:'2026-12-14-scan-v1',purpose:'solve-only',accepted:true,accountId:'owner1',scope:typed?'text':'photo',acceptedAt:new Date().toISOString()};
  await handler({method:'POST',headers:{authorization:'Bearer token'},body:{scanVersion:'v3',scanConsent,
-   ...(typed?{operation:'batch',batchQuestions:[{id:'typed1',question,needsImage:false}]}:{operation:'extract',imageBase64:'fake',mimeType:'image/png'}),...body}},
+   ...(typed?{operation:'batch',batchQuestions:[{id:'typed1',question:providerOnlyQuestion,needsImage:false}]}:{operation:'extract',imageBase64:'fake',mimeType:'image/png'}),...body}},
    {status(n){status=n;return this},json(v){reply=v;return this}});
  return {status,reply,seen,pythonRows,reservations};
 }
@@ -98,4 +99,18 @@ test('a disabled provider confirmation does not expose its project key on the pr
  {env:{VE_OWNER_GEMINI_FREE_CONFIRMED:'false',VE_OWNER_GROQ_FREE_CONFIRMED:'TRUE'}});
  assert.equal(r.status,200);
  assert.deepEqual(r.seen.map(x=>x.provider),['openrouter']);
+});
+
+test('recognized transformer reaches Python with all provider keys absent',async()=>{
+ const r=await run([],{typed:true,env:{OPENROUTER_API_KEY:'',GEMINI_API_KEY:'',GROQ_API_KEY:'',ENABLE_OPENAI:'false'},
+   body:{batchQuestions:[{id:'typed1',question,needsImage:false}]}});
+ assert.equal(r.status,200);
+ assert.equal(r.reply.model,'python-v3-direct');
+ assert.equal(r.reply.pythonComputed,1);
+ assert.equal(r.reply.problems[0].answer,'C. 24 V');
+ assert.equal(r.reply.problems[0].verificationStatus,'python-direct-source-conditional');
+ assert.equal(r.reply.problems[0].reviewRequired,true);
+ assert.deepEqual(r.seen,[]);
+ assert.deepEqual(r.reservations,[]);
+ assert.equal(r.pythonRows[0].plan.givens.secondary_turns.value,160);
 });

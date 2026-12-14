@@ -3099,7 +3099,7 @@ function veAnswersAgree(question,a,b) {
             if (q && !solved.has(q.id)) {
               const draftId=`${uploadId}_${q.id}`;
               veQuickContext.set(draftId,{owner:ownerId, question:q.question, originalImage:page.image, image:q.needsImage !== false ? page.image : null});
-              solved.set(q.id, {...item, actualScanVersion:data.scanVersion||'legacy',pythonBatchInfo:{status:data.pythonStatus||null,computed:data.pythonComputed??null,planned:data.pythonPlanned??null,rejected:data.pythonEvidenceRejected??null,durationMs:data.pythonDurationMs??null}, scanProvider:data.model||provider, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
+              solved.set(q.id, {...item, actualScanVersion:data.scanVersion||'legacy',pythonBatchInfo:{status:data.pythonStatus||null,computed:data.pythonComputed??null,planned:data.pythonPlanned??null,rejected:data.pythonEvidenceRejected??null,durationMs:data.pythonDurationMs??null}, scanProvider:data.model||provider, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan&&item.pythonDirect!==true}); questionErrors.delete(q.id);
             }
           }
           for (const q of pending) if (!solved.has(q.id)) questionErrors.set(q.id, 'Incomplete AI response');
@@ -3533,7 +3533,7 @@ function veAnswersAgree(question,a,b) {
     function veCompactSolutionHtml(draft){
       const applicable=isApplicableField;
       const format=formatSolutionText;
-      const answer='<div class="ve-scan-answer"><span>'+ (draft.reviewRequired?'Provisional answer · Review required':'Answer') +'</span><strong>'+escapeHtml(draft.answer)+'</strong><small>'+ (draft.calculationChecked?'Calculation checked — confirm givens':'AI answer · Not independently verified')+'</small></div>';
+      const answer='<div class="ve-scan-answer"><span>'+ (draft.reviewRequired?'Provisional answer · Review required':'Answer') +'</span><strong>'+escapeHtml(draft.answer)+'</strong><small>'+ (draft.pythonDirect?'Python calculation · Confirm the source values and assumptions':draft.calculationChecked?'Calculation checked — confirm givens':'AI answer · Not independently verified')+'</small></div>';
       const section=(label,body,cls='')=>'<section class="ve-scan-section '+cls+'"><h4>'+label+'</h4>'+body+'</section>';
       const detail=(label,body,open=false)=>applicable(body)?'<details class="ve-scan-extra"'+(open?' open':'')+'><summary>'+label+'</summary><div class="math-sheet-box ve-scan-math">'+format(body)+'</div></details>':'';
       const numerical=draft.itemType!=='THEORY'&&(draft.itemType==='FORMULA'||applicable(draft.formula)||applicable(draft.calculator));
@@ -3597,6 +3597,7 @@ function veAnswersAgree(question,a,b) {
         cacheHit:item.cacheHit===true,
         reviewRequired: item.reviewRequired === true || veChoiceConflict(item.question || '',item.answer),
         calculationChecked: item.calculationChecked === true,
+        pythonDirect: item.pythonDirect === true,
         previousQuickAnswer: item.previousQuickAnswer || "",
         veOpen: item.veOpen === true,
         unverified: false

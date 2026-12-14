@@ -956,6 +956,30 @@ export default async function handler(req, res) {
       if(!rr.ok)throw new Error('AI budget service unavailable');
       return await rr.json();
     }
+    // Single-item direct calculation is isolated from the provider path and uses
+    // the same allowlisted bridge, source evidence and authenticated Python endpoint.
+    if(useV3&&!imageBase64&&Array.isArray(batchQuestions)&&batchQuestions.length===1){
+      const q=batchQuestions[0];
+      if(q&&typeof q.id==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(q.id)){
+        const direct=await import('./_knowledge/v3-direct-transformer.mjs');
+        const plan=direct.directTransformerPlan(q,printedChoices);
+        if(plan){
+          const proposed=pythonV3.pythonRequests([{batchId:q.id,itemType:'FORMULA',pythonPlan:plan}],[q],printedChoices);
+          const screened=inputEvidenceV3.screenPythonPlans(proposed,[q]);
+          if(screened.accepted.length===1){
+            const started=Date.now();
+            const result=await pythonV3.pythonBatch(screened.accepted,{url:'https://'+process.env.VERCEL_URL+'/api/python-v3',secret:process.env.V3_PYTHON_SECRET,timeoutMs:2500});
+            const problem=direct.directTransformerResult(q,screened.accepted[0],screened.evidence.get(q.id),result.results.get(q.id));
+            if(problem){
+              console.info('[solve] V3 direct ideal transformer: Python computed');
+              return res.status(200).json({problems:[problem],model:'python-v3-direct',scanVersion:'v3',scanStatus:'OK',missingIds:[],attempts:[],
+                pythonStatus:result.status,pythonDurationMs:Date.now()-started,pythonProposed:1,pythonEvidenceRejected:0,pythonPlanned:1,pythonComputed:1,pythonUnresolved:0,methodPersistence:'disabled-solve-only'});
+            }
+            console.info('[solve] V3 direct ideal transformer: Python did not compute',result.status);
+          }
+        }
+      }
+    }
     const calculatorModel = new Set(["auto","Canon F-789SGA","Casio fx-570MS"]).has(requestedCalculator) ? requestedCalculator : 'auto';
     // A shared credential is eligible in V3 only after a preview-scoped free-plan confirmation.
     const v3ReaderKey=(dedicated,shared,confirmed)=>{
