@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildV3Prompt,finishV3Candidate} from '../api/_knowledge/scan-v3.mjs';
+const q={question:'Find full-load copper loss.\nA. 510.20 W\nB. 2040.82 W\nC. 1000 W\nD. 1020.41 W',needsImage:false};
+const opts=[{letter:'A',text:'510.20 W'},{letter:'B',text:'2040.82 W'},{letter:'C',text:'1000 W'},{letter:'D',text:'1020.41 W'}];
+const candidate={answer:'B. 2040.82 W',required:'Full-load copper loss',givens:'Half-load maximum efficiency',steps:'Use load-squared scaling.'};
+const choices=()=>opts;
+test('wrong legacy check never replaces AI answer',()=>{const r=finishV3Candidate(candidate,q,{choices,check:()=>({answer:'A. 510.20 W',calculationChecked:true})});assert.equal(r.answer,candidate.answer);assert.equal(r.steps,candidate.steps);assert.equal(r.verificationStatus,'legacy-disagreement');assert.equal(r.reviewRequired,true);});
+test('agreement does not falsely certify',()=>{const r=finishV3Candidate(candidate,q,{choices,check:()=>({answer:'B. 2040.82 W (calculated 2040.82 W)',calculationChecked:true})});assert.equal(r.verificationStatus,'legacy-agreement');assert.equal(r.calculationChecked,false);});
+test('wrong letter-value pair flagged',()=>assert.equal(finishV3Candidate({...candidate,answer:'A. 2040.82 W'},q,{choices}).verificationStatus,'choice-unconfirmed'));
+test('missing interpretation flagged',()=>assert.equal(finishV3Candidate({...candidate,required:''},q,{choices}).verificationStatus,'interpretation-incomplete'));
+test('diagram never uses text-only check',()=>{let called=false;const r=finishV3Candidate(candidate,{...q,needsImage:true},{choices,check:()=>{called=true;}});assert.equal(called,false);assert.equal(r.verificationStatus,'choice-consistent');});
+test('original transcription wins',()=>assert.equal(finishV3Candidate({...candidate,question:'changed'},q,{choices}).question,q.question));
+test('checker crash preserves candidate',()=>assert.equal(finishV3Candidate(candidate,q,{choices,check:()=>{throw Error('fail');}}).verificationStatus,'check-unavailable'));
+test('prompt asks for target before calculation',()=>assert.ok(buildV3Prompt(true,'auto').includes('First identify the exact requested quantity')));
