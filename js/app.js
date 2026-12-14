@@ -2161,6 +2161,2166 @@
         "3.5 mm"
       ],
       "solution": "Elastic elongation δ = FL/(AE) = 20000 × 1400/(400 × 200000) mm, using E in N/mm². Closest answer: 0.35 mm."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-mass",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-1",
+      "question": "Which term describes a measure of translational inertia?",
+      "answer": "mass",
+      "distractors": [
+        "velocity",
+        "momentum",
+        "work"
+      ],
+      "solution": "mass: a measure of translational inertia."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-mass",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-2",
+      "question": "Which description best defines mass?",
+      "answer": "a measure of translational inertia",
+      "distractors": [
+        "vector rate of change of position",
+        "mass multiplied by velocity in classical mechanics",
+        "line integral of force along displacement"
+      ],
+      "solution": "mass: a measure of translational inertia."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-velocity",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-3",
+      "question": "Which term describes vector rate of change of position?",
+      "answer": "velocity",
+      "distractors": [
+        "acceleration",
+        "impulse",
+        "power"
+      ],
+      "solution": "velocity: vector rate of change of position."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-velocity",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-4",
+      "question": "Which description best defines velocity?",
+      "answer": "vector rate of change of position",
+      "distractors": [
+        "vector rate of change of velocity",
+        "time integral of force",
+        "rate of doing work or transferring energy"
+      ],
+      "solution": "velocity: vector rate of change of position."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-acceleration",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-5",
+      "question": "Which term describes vector rate of change of velocity?",
+      "answer": "acceleration",
+      "distractors": [
+        "momentum",
+        "kinetic energy",
+        "torque"
+      ],
+      "solution": "acceleration: vector rate of change of velocity."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-acceleration",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-6",
+      "question": "Which description best defines acceleration?",
+      "answer": "vector rate of change of velocity",
+      "distractors": [
+        "mass multiplied by velocity in classical mechanics",
+        "energy associated with motion",
+        "moment of a force about a point or axis"
+      ],
+      "solution": "acceleration: vector rate of change of velocity."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-momentum",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-7",
+      "question": "Which term describes mass multiplied by velocity in classical mechanics?",
+      "answer": "momentum",
+      "distractors": [
+        "impulse",
+        "work",
+        "friction"
+      ],
+      "solution": "momentum: mass multiplied by velocity in classical mechanics."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-momentum",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-8",
+      "question": "Which description best defines momentum?",
+      "answer": "mass multiplied by velocity in classical mechanics",
+      "distractors": [
+        "time integral of force",
+        "line integral of force along displacement",
+        "contact force opposing relative tangential sliding or its tendency"
+      ],
+      "solution": "momentum: mass multiplied by velocity in classical mechanics."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-impulse",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-9",
+      "question": "Which term describes time integral of force?",
+      "answer": "impulse",
+      "distractors": [
+        "kinetic energy",
+        "power",
+        "mass"
+      ],
+      "solution": "impulse: time integral of force."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-impulse",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-10",
+      "question": "Which description best defines impulse?",
+      "answer": "time integral of force",
+      "distractors": [
+        "energy associated with motion",
+        "rate of doing work or transferring energy",
+        "a measure of translational inertia"
+      ],
+      "solution": "impulse: time integral of force."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-kinetic-energy",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-11",
+      "question": "Which term describes energy associated with motion?",
+      "answer": "kinetic energy",
+      "distractors": [
+        "work",
+        "torque",
+        "velocity"
+      ],
+      "solution": "kinetic energy: energy associated with motion."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-kinetic-energy",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-12",
+      "question": "Which description best defines kinetic energy?",
+      "answer": "energy associated with motion",
+      "distractors": [
+        "line integral of force along displacement",
+        "moment of a force about a point or axis",
+        "vector rate of change of position"
+      ],
+      "solution": "kinetic energy: energy associated with motion."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-work",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-13",
+      "question": "Which term describes line integral of force along displacement?",
+      "answer": "work",
+      "distractors": [
+        "power",
+        "friction",
+        "acceleration"
+      ],
+      "solution": "work: line integral of force along displacement."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-work",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-14",
+      "question": "Which description best defines work?",
+      "answer": "line integral of force along displacement",
+      "distractors": [
+        "rate of doing work or transferring energy",
+        "contact force opposing relative tangential sliding or its tendency",
+        "vector rate of change of velocity"
+      ],
+      "solution": "work: line integral of force along displacement."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-power",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-15",
+      "question": "Which term describes rate of doing work or transferring energy?",
+      "answer": "power",
+      "distractors": [
+        "torque",
+        "mass",
+        "momentum"
+      ],
+      "solution": "power: rate of doing work or transferring energy."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-power",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-16",
+      "question": "Which description best defines power?",
+      "answer": "rate of doing work or transferring energy",
+      "distractors": [
+        "moment of a force about a point or axis",
+        "a measure of translational inertia",
+        "mass multiplied by velocity in classical mechanics"
+      ],
+      "solution": "power: rate of doing work or transferring energy."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-torque",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-17",
+      "question": "Which term describes moment of a force about a point or axis?",
+      "answer": "torque",
+      "distractors": [
+        "friction",
+        "velocity",
+        "impulse"
+      ],
+      "solution": "torque: moment of a force about a point or axis."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-torque",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-18",
+      "question": "Which description best defines torque?",
+      "answer": "moment of a force about a point or axis",
+      "distractors": [
+        "contact force opposing relative tangential sliding or its tendency",
+        "vector rate of change of position",
+        "time integral of force"
+      ],
+      "solution": "torque: moment of a force about a point or axis."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-friction",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-19",
+      "question": "Which term describes contact force opposing relative tangential sliding or its tendency?",
+      "answer": "friction",
+      "distractors": [
+        "mass",
+        "acceleration",
+        "kinetic energy"
+      ],
+      "solution": "friction: contact force opposing relative tangential sliding or its tendency."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-friction",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-20",
+      "question": "Which description best defines friction?",
+      "answer": "contact force opposing relative tangential sliding or its tendency",
+      "distractors": [
+        "a measure of translational inertia",
+        "vector rate of change of velocity",
+        "energy associated with motion"
+      ],
+      "solution": "friction: contact force opposing relative tangential sliding or its tendency."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-temperature",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-21",
+      "question": "Which term describes thermodynamic property determining the direction of spontaneous heat flow between bodies?",
+      "answer": "temperature",
+      "distractors": [
+        "internal energy",
+        "enthalpy",
+        "isothermal process"
+      ],
+      "solution": "temperature: thermodynamic property determining the direction of spontaneous heat flow between bodies."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-temperature",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-22",
+      "question": "Which description best defines temperature?",
+      "answer": "thermodynamic property determining the direction of spontaneous heat flow between bodies",
+      "distractors": [
+        "microscopic energy stored within a thermodynamic system",
+        "internal energy plus the pressure-volume product",
+        "a process at constant temperature"
+      ],
+      "solution": "temperature: thermodynamic property determining the direction of spontaneous heat flow between bodies."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-internal-energy",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-23",
+      "question": "Which term describes microscopic energy stored within a thermodynamic system?",
+      "answer": "internal energy",
+      "distractors": [
+        "heat",
+        "entropy",
+        "isobaric process"
+      ],
+      "solution": "internal energy: microscopic energy stored within a thermodynamic system."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-internal-energy",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-24",
+      "question": "Which description best defines internal energy?",
+      "answer": "microscopic energy stored within a thermodynamic system",
+      "distractors": [
+        "energy transfer caused by a temperature difference",
+        "a thermodynamic state property whose generation is nonnegative",
+        "a process at constant pressure"
+      ],
+      "solution": "internal energy: microscopic energy stored within a thermodynamic system."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-heat",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-25",
+      "question": "Which term describes energy transfer caused by a temperature difference?",
+      "answer": "heat",
+      "distractors": [
+        "enthalpy",
+        "adiabatic process",
+        "isochoric process"
+      ],
+      "solution": "heat: energy transfer caused by a temperature difference."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-heat",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-26",
+      "question": "Which description best defines heat?",
+      "answer": "energy transfer caused by a temperature difference",
+      "distractors": [
+        "internal energy plus the pressure-volume product",
+        "a process with no heat transfer across its boundary",
+        "a process at constant volume"
+      ],
+      "solution": "heat: energy transfer caused by a temperature difference."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-enthalpy",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-27",
+      "question": "Which term describes internal energy plus the pressure-volume product?",
+      "answer": "enthalpy",
+      "distractors": [
+        "entropy",
+        "isothermal process",
+        "thermal equilibrium"
+      ],
+      "solution": "enthalpy: internal energy plus the pressure-volume product."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-enthalpy",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-28",
+      "question": "Which description best defines enthalpy?",
+      "answer": "internal energy plus the pressure-volume product",
+      "distractors": [
+        "a thermodynamic state property whose generation is nonnegative",
+        "a process at constant temperature",
+        "a condition with no net heat exchange due to temperature difference between bodies in thermal contact"
+      ],
+      "solution": "enthalpy: internal energy plus the pressure-volume product."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-entropy",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-29",
+      "question": "Which term describes a thermodynamic state property whose generation is nonnegative?",
+      "answer": "entropy",
+      "distractors": [
+        "adiabatic process",
+        "isobaric process",
+        "temperature"
+      ],
+      "solution": "entropy: a thermodynamic state property whose generation is nonnegative."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-entropy",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-30",
+      "question": "Which description best defines entropy?",
+      "answer": "a thermodynamic state property whose generation is nonnegative",
+      "distractors": [
+        "a process with no heat transfer across its boundary",
+        "a process at constant pressure",
+        "thermodynamic property determining the direction of spontaneous heat flow between bodies"
+      ],
+      "solution": "entropy: a thermodynamic state property whose generation is nonnegative."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-adiabatic-process",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-31",
+      "question": "Which term describes a process with no heat transfer across its boundary?",
+      "answer": "adiabatic process",
+      "distractors": [
+        "isothermal process",
+        "isochoric process",
+        "internal energy"
+      ],
+      "solution": "adiabatic process: a process with no heat transfer across its boundary."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-adiabatic-process",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-32",
+      "question": "Which description best defines adiabatic process?",
+      "answer": "a process with no heat transfer across its boundary",
+      "distractors": [
+        "a process at constant temperature",
+        "a process at constant volume",
+        "microscopic energy stored within a thermodynamic system"
+      ],
+      "solution": "adiabatic process: a process with no heat transfer across its boundary."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-isothermal-process",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-33",
+      "question": "Which term describes a process at constant temperature?",
+      "answer": "isothermal process",
+      "distractors": [
+        "isobaric process",
+        "thermal equilibrium",
+        "heat"
+      ],
+      "solution": "isothermal process: a process at constant temperature."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-isothermal-process",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-34",
+      "question": "Which description best defines isothermal process?",
+      "answer": "a process at constant temperature",
+      "distractors": [
+        "a process at constant pressure",
+        "a condition with no net heat exchange due to temperature difference between bodies in thermal contact",
+        "energy transfer caused by a temperature difference"
+      ],
+      "solution": "isothermal process: a process at constant temperature."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-isobaric-process",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-35",
+      "question": "Which term describes a process at constant pressure?",
+      "answer": "isobaric process",
+      "distractors": [
+        "isochoric process",
+        "temperature",
+        "enthalpy"
+      ],
+      "solution": "isobaric process: a process at constant pressure."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-isobaric-process",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-36",
+      "question": "Which description best defines isobaric process?",
+      "answer": "a process at constant pressure",
+      "distractors": [
+        "a process at constant volume",
+        "thermodynamic property determining the direction of spontaneous heat flow between bodies",
+        "internal energy plus the pressure-volume product"
+      ],
+      "solution": "isobaric process: a process at constant pressure."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-isochoric-process",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-37",
+      "question": "Which term describes a process at constant volume?",
+      "answer": "isochoric process",
+      "distractors": [
+        "thermal equilibrium",
+        "internal energy",
+        "entropy"
+      ],
+      "solution": "isochoric process: a process at constant volume."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-isochoric-process",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-38",
+      "question": "Which description best defines isochoric process?",
+      "answer": "a process at constant volume",
+      "distractors": [
+        "a condition with no net heat exchange due to temperature difference between bodies in thermal contact",
+        "microscopic energy stored within a thermodynamic system",
+        "a thermodynamic state property whose generation is nonnegative"
+      ],
+      "solution": "isochoric process: a process at constant volume."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-thermal-equilibrium",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-39",
+      "question": "Which term describes a condition with no net heat exchange due to temperature difference between bodies in thermal contact?",
+      "answer": "thermal equilibrium",
+      "distractors": [
+        "temperature",
+        "heat",
+        "adiabatic process"
+      ],
+      "solution": "thermal equilibrium: a condition with no net heat exchange due to temperature difference between bodies in thermal contact."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-thermal-equilibrium",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-40",
+      "question": "Which description best defines thermal equilibrium?",
+      "answer": "a condition with no net heat exchange due to temperature difference between bodies in thermal contact",
+      "distractors": [
+        "thermodynamic property determining the direction of spontaneous heat flow between bodies",
+        "energy transfer caused by a temperature difference",
+        "a process with no heat transfer across its boundary"
+      ],
+      "solution": "thermal equilibrium: a condition with no net heat exchange due to temperature difference between bodies in thermal contact."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-density",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-41",
+      "question": "Which term describes mass per unit volume?",
+      "answer": "density",
+      "distractors": [
+        "specific weight",
+        "dynamic viscosity",
+        "absolute pressure"
+      ],
+      "solution": "density: mass per unit volume."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-density",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-42",
+      "question": "Which description best defines density?",
+      "answer": "mass per unit volume",
+      "distractors": [
+        "weight per unit volume",
+        "the proportionality between shear stress and velocity gradient in a Newtonian fluid",
+        "pressure referenced to a perfect vacuum"
+      ],
+      "solution": "density: mass per unit volume."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-specific-weight",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-43",
+      "question": "Which term describes weight per unit volume?",
+      "answer": "specific weight",
+      "distractors": [
+        "specific volume",
+        "kinematic viscosity",
+        "volumetric flow rate"
+      ],
+      "solution": "specific weight: weight per unit volume."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-specific-weight",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-44",
+      "question": "Which description best defines specific weight?",
+      "answer": "weight per unit volume",
+      "distractors": [
+        "volume per unit mass",
+        "dynamic viscosity divided by mass density",
+        "volume passing through a section per unit time"
+      ],
+      "solution": "specific weight: weight per unit volume."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-specific-volume",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-45",
+      "question": "Which term describes volume per unit mass?",
+      "answer": "specific volume",
+      "distractors": [
+        "dynamic viscosity",
+        "gauge pressure",
+        "mass flow rate"
+      ],
+      "solution": "specific volume: volume per unit mass."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-specific-volume",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-46",
+      "question": "Which description best defines specific volume?",
+      "answer": "volume per unit mass",
+      "distractors": [
+        "the proportionality between shear stress and velocity gradient in a Newtonian fluid",
+        "pressure relative to local atmospheric pressure",
+        "mass passing through a section per unit time"
+      ],
+      "solution": "specific volume: volume per unit mass."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-dynamic-viscosity",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-47",
+      "question": "Which term describes the proportionality between shear stress and velocity gradient in a Newtonian fluid?",
+      "answer": "dynamic viscosity",
+      "distractors": [
+        "kinematic viscosity",
+        "absolute pressure",
+        "hydrostatic pressure"
+      ],
+      "solution": "dynamic viscosity: the proportionality between shear stress and velocity gradient in a Newtonian fluid."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-dynamic-viscosity",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-48",
+      "question": "Which description best defines dynamic viscosity?",
+      "answer": "the proportionality between shear stress and velocity gradient in a Newtonian fluid",
+      "distractors": [
+        "dynamic viscosity divided by mass density",
+        "pressure referenced to a perfect vacuum",
+        "pressure in a fluid at rest"
+      ],
+      "solution": "dynamic viscosity: the proportionality between shear stress and velocity gradient in a Newtonian fluid."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-kinematic-viscosity",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-49",
+      "question": "Which term describes dynamic viscosity divided by mass density?",
+      "answer": "kinematic viscosity",
+      "distractors": [
+        "gauge pressure",
+        "volumetric flow rate",
+        "density"
+      ],
+      "solution": "kinematic viscosity: dynamic viscosity divided by mass density."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-kinematic-viscosity",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-50",
+      "question": "Which description best defines kinematic viscosity?",
+      "answer": "dynamic viscosity divided by mass density",
+      "distractors": [
+        "pressure relative to local atmospheric pressure",
+        "volume passing through a section per unit time",
+        "mass per unit volume"
+      ],
+      "solution": "kinematic viscosity: dynamic viscosity divided by mass density."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-gauge-pressure",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-51",
+      "question": "Which term describes pressure relative to local atmospheric pressure?",
+      "answer": "gauge pressure",
+      "distractors": [
+        "absolute pressure",
+        "mass flow rate",
+        "specific weight"
+      ],
+      "solution": "gauge pressure: pressure relative to local atmospheric pressure."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-gauge-pressure",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-52",
+      "question": "Which description best defines gauge pressure?",
+      "answer": "pressure relative to local atmospheric pressure",
+      "distractors": [
+        "pressure referenced to a perfect vacuum",
+        "mass passing through a section per unit time",
+        "weight per unit volume"
+      ],
+      "solution": "gauge pressure: pressure relative to local atmospheric pressure."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-absolute-pressure",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-53",
+      "question": "Which term describes pressure referenced to a perfect vacuum?",
+      "answer": "absolute pressure",
+      "distractors": [
+        "volumetric flow rate",
+        "hydrostatic pressure",
+        "specific volume"
+      ],
+      "solution": "absolute pressure: pressure referenced to a perfect vacuum."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-absolute-pressure",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-54",
+      "question": "Which description best defines absolute pressure?",
+      "answer": "pressure referenced to a perfect vacuum",
+      "distractors": [
+        "volume passing through a section per unit time",
+        "pressure in a fluid at rest",
+        "volume per unit mass"
+      ],
+      "solution": "absolute pressure: pressure referenced to a perfect vacuum."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-volumetric-flow-rate",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-55",
+      "question": "Which term describes volume passing through a section per unit time?",
+      "answer": "volumetric flow rate",
+      "distractors": [
+        "mass flow rate",
+        "density",
+        "dynamic viscosity"
+      ],
+      "solution": "volumetric flow rate: volume passing through a section per unit time."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-volumetric-flow-rate",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-56",
+      "question": "Which description best defines volumetric flow rate?",
+      "answer": "volume passing through a section per unit time",
+      "distractors": [
+        "mass passing through a section per unit time",
+        "mass per unit volume",
+        "the proportionality between shear stress and velocity gradient in a Newtonian fluid"
+      ],
+      "solution": "volumetric flow rate: volume passing through a section per unit time."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-mass-flow-rate",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-57",
+      "question": "Which term describes mass passing through a section per unit time?",
+      "answer": "mass flow rate",
+      "distractors": [
+        "hydrostatic pressure",
+        "specific weight",
+        "kinematic viscosity"
+      ],
+      "solution": "mass flow rate: mass passing through a section per unit time."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-mass-flow-rate",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-58",
+      "question": "Which description best defines mass flow rate?",
+      "answer": "mass passing through a section per unit time",
+      "distractors": [
+        "pressure in a fluid at rest",
+        "weight per unit volume",
+        "dynamic viscosity divided by mass density"
+      ],
+      "solution": "mass flow rate: mass passing through a section per unit time."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-hydrostatic-pressure",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-59",
+      "question": "Which term describes pressure in a fluid at rest?",
+      "answer": "hydrostatic pressure",
+      "distractors": [
+        "density",
+        "specific volume",
+        "gauge pressure"
+      ],
+      "solution": "hydrostatic pressure: pressure in a fluid at rest."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-hydrostatic-pressure",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-60",
+      "question": "Which description best defines hydrostatic pressure?",
+      "answer": "pressure in a fluid at rest",
+      "distractors": [
+        "mass per unit volume",
+        "volume per unit mass",
+        "pressure relative to local atmospheric pressure"
+      ],
+      "solution": "hydrostatic pressure: pressure in a fluid at rest."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-normal-stress",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-61",
+      "question": "Which term describes normal force per cross-sectional area for uniform loading?",
+      "answer": "normal stress",
+      "distractors": [
+        "engineering normal strain",
+        "Young's modulus",
+        "ductility"
+      ],
+      "solution": "normal stress: normal force per cross-sectional area for uniform loading."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-normal-stress",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-62",
+      "question": "Which description best defines normal stress?",
+      "answer": "normal force per cross-sectional area for uniform loading",
+      "distractors": [
+        "change in length divided by original length",
+        "ratio of uniaxial stress to strain within the linear elastic range",
+        "ability to undergo tensile plastic deformation before fracture"
+      ],
+      "solution": "normal stress: normal force per cross-sectional area for uniform loading."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-engineering-normal-strain",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-63",
+      "question": "Which term describes change in length divided by original length?",
+      "answer": "engineering normal strain",
+      "distractors": [
+        "shear stress",
+        "shear modulus",
+        "hardness"
+      ],
+      "solution": "engineering normal strain: change in length divided by original length."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-engineering-normal-strain",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-64",
+      "question": "Which description best defines engineering normal strain?",
+      "answer": "change in length divided by original length",
+      "distractors": [
+        "tangential force per area under uniform shear",
+        "ratio of shear stress to engineering shear strain within the linear elastic range",
+        "resistance to localized indentation or scratching"
+      ],
+      "solution": "engineering normal strain: change in length divided by original length."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-shear-stress",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-65",
+      "question": "Which term describes tangential force per area under uniform shear?",
+      "answer": "shear stress",
+      "distractors": [
+        "Young's modulus",
+        "Poisson's ratio",
+        "toughness"
+      ],
+      "solution": "shear stress: tangential force per area under uniform shear."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-shear-stress",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-66",
+      "question": "Which description best defines shear stress?",
+      "answer": "tangential force per area under uniform shear",
+      "distractors": [
+        "ratio of uniaxial stress to strain within the linear elastic range",
+        "negative lateral strain divided by axial strain in uniaxial loading",
+        "energy absorbed per unit volume before fracture in a stress-strain test"
+      ],
+      "solution": "shear stress: tangential force per area under uniform shear."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-young-s-modulus",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-67",
+      "question": "Which term describes ratio of uniaxial stress to strain within the linear elastic range?",
+      "answer": "Young's modulus",
+      "distractors": [
+        "shear modulus",
+        "ductility",
+        "creep"
+      ],
+      "solution": "Young's modulus: ratio of uniaxial stress to strain within the linear elastic range."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-young-s-modulus",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-68",
+      "question": "Which description best defines Young's modulus?",
+      "answer": "ratio of uniaxial stress to strain within the linear elastic range",
+      "distractors": [
+        "ratio of shear stress to engineering shear strain within the linear elastic range",
+        "ability to undergo tensile plastic deformation before fracture",
+        "time-dependent deformation under sustained stress"
+      ],
+      "solution": "Young's modulus: ratio of uniaxial stress to strain within the linear elastic range."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-shear-modulus",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-69",
+      "question": "Which term describes ratio of shear stress to engineering shear strain within the linear elastic range?",
+      "answer": "shear modulus",
+      "distractors": [
+        "Poisson's ratio",
+        "hardness",
+        "normal stress"
+      ],
+      "solution": "shear modulus: ratio of shear stress to engineering shear strain within the linear elastic range."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-shear-modulus",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-70",
+      "question": "Which description best defines shear modulus?",
+      "answer": "ratio of shear stress to engineering shear strain within the linear elastic range",
+      "distractors": [
+        "negative lateral strain divided by axial strain in uniaxial loading",
+        "resistance to localized indentation or scratching",
+        "normal force per cross-sectional area for uniform loading"
+      ],
+      "solution": "shear modulus: ratio of shear stress to engineering shear strain within the linear elastic range."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-poisson-s-ratio",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-71",
+      "question": "Which term describes negative lateral strain divided by axial strain in uniaxial loading?",
+      "answer": "Poisson's ratio",
+      "distractors": [
+        "ductility",
+        "toughness",
+        "engineering normal strain"
+      ],
+      "solution": "Poisson's ratio: negative lateral strain divided by axial strain in uniaxial loading."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-poisson-s-ratio",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-72",
+      "question": "Which description best defines Poisson's ratio?",
+      "answer": "negative lateral strain divided by axial strain in uniaxial loading",
+      "distractors": [
+        "ability to undergo tensile plastic deformation before fracture",
+        "energy absorbed per unit volume before fracture in a stress-strain test",
+        "change in length divided by original length"
+      ],
+      "solution": "Poisson's ratio: negative lateral strain divided by axial strain in uniaxial loading."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-ductility",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-73",
+      "question": "Which term describes ability to undergo tensile plastic deformation before fracture?",
+      "answer": "ductility",
+      "distractors": [
+        "hardness",
+        "creep",
+        "shear stress"
+      ],
+      "solution": "ductility: ability to undergo tensile plastic deformation before fracture."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-ductility",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-74",
+      "question": "Which description best defines ductility?",
+      "answer": "ability to undergo tensile plastic deformation before fracture",
+      "distractors": [
+        "resistance to localized indentation or scratching",
+        "time-dependent deformation under sustained stress",
+        "tangential force per area under uniform shear"
+      ],
+      "solution": "ductility: ability to undergo tensile plastic deformation before fracture."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-hardness",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-75",
+      "question": "Which term describes resistance to localized indentation or scratching?",
+      "answer": "hardness",
+      "distractors": [
+        "toughness",
+        "normal stress",
+        "Young's modulus"
+      ],
+      "solution": "hardness: resistance to localized indentation or scratching."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-hardness",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-76",
+      "question": "Which description best defines hardness?",
+      "answer": "resistance to localized indentation or scratching",
+      "distractors": [
+        "energy absorbed per unit volume before fracture in a stress-strain test",
+        "normal force per cross-sectional area for uniform loading",
+        "ratio of uniaxial stress to strain within the linear elastic range"
+      ],
+      "solution": "hardness: resistance to localized indentation or scratching."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-toughness",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-77",
+      "question": "Which term describes energy absorbed per unit volume before fracture in a stress-strain test?",
+      "answer": "toughness",
+      "distractors": [
+        "creep",
+        "engineering normal strain",
+        "shear modulus"
+      ],
+      "solution": "toughness: energy absorbed per unit volume before fracture in a stress-strain test."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-toughness",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-78",
+      "question": "Which description best defines toughness?",
+      "answer": "energy absorbed per unit volume before fracture in a stress-strain test",
+      "distractors": [
+        "time-dependent deformation under sustained stress",
+        "change in length divided by original length",
+        "ratio of shear stress to engineering shear strain within the linear elastic range"
+      ],
+      "solution": "toughness: energy absorbed per unit volume before fracture in a stress-strain test."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-creep",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-79",
+      "question": "Which term describes time-dependent deformation under sustained stress?",
+      "answer": "creep",
+      "distractors": [
+        "normal stress",
+        "shear stress",
+        "Poisson's ratio"
+      ],
+      "solution": "creep: time-dependent deformation under sustained stress."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-creep",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-80",
+      "question": "Which description best defines creep?",
+      "answer": "time-dependent deformation under sustained stress",
+      "distractors": [
+        "normal force per cross-sectional area for uniform loading",
+        "tangential force per area under uniform shear",
+        "negative lateral strain divided by axial strain in uniaxial loading"
+      ],
+      "solution": "creep: time-dependent deformation under sustained stress."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-first-cost",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-81",
+      "question": "Which term describes initial acquisition and installation expenditure?",
+      "answer": "first cost",
+      "distractors": [
+        "salvage value",
+        "future worth",
+        "compound interest"
+      ],
+      "solution": "first cost: initial acquisition and installation expenditure."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-first-cost",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-82",
+      "question": "Which description best defines first cost?",
+      "answer": "initial acquisition and installation expenditure",
+      "distractors": [
+        "estimated remaining asset value at the end of its study life",
+        "equivalent value of dated cash flows at a specified future date",
+        "interest calculated on principal plus accumulated interest"
+      ],
+      "solution": "first cost: initial acquisition and installation expenditure."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-salvage-value",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-83",
+      "question": "Which term describes estimated remaining asset value at the end of its study life?",
+      "answer": "salvage value",
+      "distractors": [
+        "present worth",
+        "interest rate",
+        "ordinary annuity"
+      ],
+      "solution": "salvage value: estimated remaining asset value at the end of its study life."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-salvage-value",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-84",
+      "question": "Which description best defines salvage value?",
+      "answer": "estimated remaining asset value at the end of its study life",
+      "distractors": [
+        "equivalent value of dated cash flows at the present reference date",
+        "interest per unit principal per specified period",
+        "a series of equal end-of-period payments"
+      ],
+      "solution": "salvage value: estimated remaining asset value at the end of its study life."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-present-worth",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-85",
+      "question": "Which term describes equivalent value of dated cash flows at the present reference date?",
+      "answer": "present worth",
+      "distractors": [
+        "future worth",
+        "simple interest",
+        "fixed cost"
+      ],
+      "solution": "present worth: equivalent value of dated cash flows at the present reference date."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-present-worth",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-86",
+      "question": "Which description best defines present worth?",
+      "answer": "equivalent value of dated cash flows at the present reference date",
+      "distractors": [
+        "equivalent value of dated cash flows at a specified future date",
+        "interest calculated only on original principal",
+        "cost that remains constant as output changes within the relevant range"
+      ],
+      "solution": "present worth: equivalent value of dated cash flows at the present reference date."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-future-worth",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-87",
+      "question": "Which term describes equivalent value of dated cash flows at a specified future date?",
+      "answer": "future worth",
+      "distractors": [
+        "interest rate",
+        "compound interest",
+        "variable cost"
+      ],
+      "solution": "future worth: equivalent value of dated cash flows at a specified future date."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-future-worth",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-88",
+      "question": "Which description best defines future worth?",
+      "answer": "equivalent value of dated cash flows at a specified future date",
+      "distractors": [
+        "interest per unit principal per specified period",
+        "interest calculated on principal plus accumulated interest",
+        "cost that changes with the level of production"
+      ],
+      "solution": "future worth: equivalent value of dated cash flows at a specified future date."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-interest-rate",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-89",
+      "question": "Which term describes interest per unit principal per specified period?",
+      "answer": "interest rate",
+      "distractors": [
+        "simple interest",
+        "ordinary annuity",
+        "first cost"
+      ],
+      "solution": "interest rate: interest per unit principal per specified period."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-interest-rate",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-90",
+      "question": "Which description best defines interest rate?",
+      "answer": "interest per unit principal per specified period",
+      "distractors": [
+        "interest calculated only on original principal",
+        "a series of equal end-of-period payments",
+        "initial acquisition and installation expenditure"
+      ],
+      "solution": "interest rate: interest per unit principal per specified period."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-simple-interest",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-91",
+      "question": "Which term describes interest calculated only on original principal?",
+      "answer": "simple interest",
+      "distractors": [
+        "compound interest",
+        "fixed cost",
+        "salvage value"
+      ],
+      "solution": "simple interest: interest calculated only on original principal."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-simple-interest",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-92",
+      "question": "Which description best defines simple interest?",
+      "answer": "interest calculated only on original principal",
+      "distractors": [
+        "interest calculated on principal plus accumulated interest",
+        "cost that remains constant as output changes within the relevant range",
+        "estimated remaining asset value at the end of its study life"
+      ],
+      "solution": "simple interest: interest calculated only on original principal."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-compound-interest",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-93",
+      "question": "Which term describes interest calculated on principal plus accumulated interest?",
+      "answer": "compound interest",
+      "distractors": [
+        "ordinary annuity",
+        "variable cost",
+        "present worth"
+      ],
+      "solution": "compound interest: interest calculated on principal plus accumulated interest."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-compound-interest",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-94",
+      "question": "Which description best defines compound interest?",
+      "answer": "interest calculated on principal plus accumulated interest",
+      "distractors": [
+        "a series of equal end-of-period payments",
+        "cost that changes with the level of production",
+        "equivalent value of dated cash flows at the present reference date"
+      ],
+      "solution": "compound interest: interest calculated on principal plus accumulated interest."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-ordinary-annuity",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-95",
+      "question": "Which term describes a series of equal end-of-period payments?",
+      "answer": "ordinary annuity",
+      "distractors": [
+        "fixed cost",
+        "first cost",
+        "future worth"
+      ],
+      "solution": "ordinary annuity: a series of equal end-of-period payments."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-ordinary-annuity",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-96",
+      "question": "Which description best defines ordinary annuity?",
+      "answer": "a series of equal end-of-period payments",
+      "distractors": [
+        "cost that remains constant as output changes within the relevant range",
+        "initial acquisition and installation expenditure",
+        "equivalent value of dated cash flows at a specified future date"
+      ],
+      "solution": "ordinary annuity: a series of equal end-of-period payments."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-fixed-cost",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-97",
+      "question": "Which term describes cost that remains constant as output changes within the relevant range?",
+      "answer": "fixed cost",
+      "distractors": [
+        "variable cost",
+        "salvage value",
+        "interest rate"
+      ],
+      "solution": "fixed cost: cost that remains constant as output changes within the relevant range."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-fixed-cost",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-98",
+      "question": "Which description best defines fixed cost?",
+      "answer": "cost that remains constant as output changes within the relevant range",
+      "distractors": [
+        "cost that changes with the level of production",
+        "estimated remaining asset value at the end of its study life",
+        "interest per unit principal per specified period"
+      ],
+      "solution": "fixed cost: cost that remains constant as output changes within the relevant range."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-variable-cost",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-99",
+      "question": "Which term describes cost that changes with the level of production?",
+      "answer": "variable cost",
+      "distractors": [
+        "first cost",
+        "present worth",
+        "simple interest"
+      ],
+      "solution": "variable cost: cost that changes with the level of production."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-variable-cost",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-100",
+      "question": "Which description best defines variable cost?",
+      "answer": "cost that changes with the level of production",
+      "distractors": [
+        "initial acquisition and installation expenditure",
+        "equivalent value of dated cash flows at the present reference date",
+        "interest calculated only on original principal"
+      ],
+      "solution": "variable cost: cost that changes with the level of production."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-variable",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-101",
+      "question": "Which term describes a named storage location or binding for a value?",
+      "answer": "variable",
+      "distractors": [
+        "constant",
+        "loop",
+        "Boolean value"
+      ],
+      "solution": "variable: a named storage location or binding for a value."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-variable",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-102",
+      "question": "Which description best defines variable?",
+      "answer": "a named storage location or binding for a value",
+      "distractors": [
+        "a named or literal value not intended to change during execution",
+        "a control structure for repeated execution",
+        "a logical value representing true or false"
+      ],
+      "solution": "variable: a named storage location or binding for a value."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-constant",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-103",
+      "question": "Which term describes a named or literal value not intended to change during execution?",
+      "answer": "constant",
+      "distractors": [
+        "algorithm",
+        "conditional",
+        "array"
+      ],
+      "solution": "constant: a named or literal value not intended to change during execution."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-constant",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-104",
+      "question": "Which description best defines constant?",
+      "answer": "a named or literal value not intended to change during execution",
+      "distractors": [
+        "a finite effective sequence of steps for solving a specified class of problems",
+        "a control structure selecting execution based on a condition",
+        "an indexed collection of elements"
+      ],
+      "solution": "constant: a named or literal value not intended to change during execution."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-algorithm",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-105",
+      "question": "Which term describes a finite effective sequence of steps for solving a specified class of problems?",
+      "answer": "algorithm",
+      "distractors": [
+        "loop",
+        "function",
+        "syntax error"
+      ],
+      "solution": "algorithm: a finite effective sequence of steps for solving a specified class of problems."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-algorithm",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-106",
+      "question": "Which description best defines algorithm?",
+      "answer": "a finite effective sequence of steps for solving a specified class of problems",
+      "distractors": [
+        "a control structure for repeated execution",
+        "a callable reusable block of program behavior",
+        "a violation of a programming language's grammatical rules"
+      ],
+      "solution": "algorithm: a finite effective sequence of steps for solving a specified class of problems."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-loop",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-107",
+      "question": "Which term describes a control structure for repeated execution?",
+      "answer": "loop",
+      "distractors": [
+        "conditional",
+        "Boolean value",
+        "runtime error"
+      ],
+      "solution": "loop: a control structure for repeated execution."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-loop",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-108",
+      "question": "Which description best defines loop?",
+      "answer": "a control structure for repeated execution",
+      "distractors": [
+        "a control structure selecting execution based on a condition",
+        "a logical value representing true or false",
+        "an error occurring during program execution"
+      ],
+      "solution": "loop: a control structure for repeated execution."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-conditional",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-109",
+      "question": "Which term describes a control structure selecting execution based on a condition?",
+      "answer": "conditional",
+      "distractors": [
+        "function",
+        "array",
+        "variable"
+      ],
+      "solution": "conditional: a control structure selecting execution based on a condition."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-conditional",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-110",
+      "question": "Which description best defines conditional?",
+      "answer": "a control structure selecting execution based on a condition",
+      "distractors": [
+        "a callable reusable block of program behavior",
+        "an indexed collection of elements",
+        "a named storage location or binding for a value"
+      ],
+      "solution": "conditional: a control structure selecting execution based on a condition."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-function",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-111",
+      "question": "Which term describes a callable reusable block of program behavior?",
+      "answer": "function",
+      "distractors": [
+        "Boolean value",
+        "syntax error",
+        "constant"
+      ],
+      "solution": "function: a callable reusable block of program behavior."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-function",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-112",
+      "question": "Which description best defines function?",
+      "answer": "a callable reusable block of program behavior",
+      "distractors": [
+        "a logical value representing true or false",
+        "a violation of a programming language's grammatical rules",
+        "a named or literal value not intended to change during execution"
+      ],
+      "solution": "function: a callable reusable block of program behavior."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-boolean-value",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-113",
+      "question": "Which term describes a logical value representing true or false?",
+      "answer": "Boolean value",
+      "distractors": [
+        "array",
+        "runtime error",
+        "algorithm"
+      ],
+      "solution": "Boolean value: a logical value representing true or false."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-boolean-value",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-114",
+      "question": "Which description best defines Boolean value?",
+      "answer": "a logical value representing true or false",
+      "distractors": [
+        "an indexed collection of elements",
+        "an error occurring during program execution",
+        "a finite effective sequence of steps for solving a specified class of problems"
+      ],
+      "solution": "Boolean value: a logical value representing true or false."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-array",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-115",
+      "question": "Which term describes an indexed collection of elements?",
+      "answer": "array",
+      "distractors": [
+        "syntax error",
+        "variable",
+        "loop"
+      ],
+      "solution": "array: an indexed collection of elements."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-array",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-116",
+      "question": "Which description best defines array?",
+      "answer": "an indexed collection of elements",
+      "distractors": [
+        "a violation of a programming language's grammatical rules",
+        "a named storage location or binding for a value",
+        "a control structure for repeated execution"
+      ],
+      "solution": "array: an indexed collection of elements."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-syntax-error",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-117",
+      "question": "Which term describes a violation of a programming language's grammatical rules?",
+      "answer": "syntax error",
+      "distractors": [
+        "runtime error",
+        "constant",
+        "conditional"
+      ],
+      "solution": "syntax error: a violation of a programming language's grammatical rules."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-syntax-error",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-118",
+      "question": "Which description best defines syntax error?",
+      "answer": "a violation of a programming language's grammatical rules",
+      "distractors": [
+        "an error occurring during program execution",
+        "a named or literal value not intended to change during execution",
+        "a control structure selecting execution based on a condition"
+      ],
+      "solution": "syntax error: a violation of a programming language's grammatical rules."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-runtime-error",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-esas-119",
+      "question": "Which term describes an error occurring during program execution?",
+      "answer": "runtime error",
+      "distractors": [
+        "variable",
+        "algorithm",
+        "function"
+      ],
+      "solution": "runtime error: an error occurring during program execution."
+    },
+    {
+      "subject": "ESAS",
+      "topic": "Computer programming",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-ESAS-runtime-error",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-esas-120",
+      "question": "Which description best defines runtime error?",
+      "answer": "an error occurring during program execution",
+      "distractors": [
+        "a named storage location or binding for a value",
+        "a finite effective sequence of steps for solving a specified class of problems",
+        "a callable reusable block of program behavior"
+      ],
+      "solution": "runtime error: an error occurring during program execution."
     }
   ],
   "MATH": [
@@ -3365,6 +5525,2166 @@
         "75"
       ],
       "solution": "Law of cosines: c = √(a²+b²−2ab cos θ) = √(35² + 40² − 2 × 35 × 40 × cos(55°)). Closest answer: 34.91398."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-coefficient",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-1",
+      "question": "Which term describes a numerical or symbolic multiplier of a term?",
+      "answer": "coefficient",
+      "distractors": [
+        "constant term",
+        "root",
+        "complex conjugate"
+      ],
+      "solution": "coefficient: a numerical or symbolic multiplier of a term."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-coefficient",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-2",
+      "question": "Which description best defines coefficient?",
+      "answer": "a numerical or symbolic multiplier of a term",
+      "distractors": [
+        "a polynomial term independent of the variable",
+        "an input for which a function equals zero",
+        "the complex number obtained by reversing the imaginary part's sign"
+      ],
+      "solution": "coefficient: a numerical or symbolic multiplier of a term."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-constant-term",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-3",
+      "question": "Which term describes a polynomial term independent of the variable?",
+      "answer": "constant term",
+      "distractors": [
+        "degree",
+        "factor",
+        "modulus"
+      ],
+      "solution": "constant term: a polynomial term independent of the variable."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-constant-term",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-4",
+      "question": "Which description best defines constant term?",
+      "answer": "a polynomial term independent of the variable",
+      "distractors": [
+        "the highest exponent with nonzero coefficient in a nonzero polynomial",
+        "an expression multiplied with another to form a product",
+        "the distance of a complex number from the origin"
+      ],
+      "solution": "constant term: a polynomial term independent of the variable."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-degree",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-5",
+      "question": "Which term describes the highest exponent with nonzero coefficient in a nonzero polynomial?",
+      "answer": "degree",
+      "distractors": [
+        "root",
+        "reciprocal",
+        "argument"
+      ],
+      "solution": "degree: the highest exponent with nonzero coefficient in a nonzero polynomial."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-degree",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-6",
+      "question": "Which description best defines degree?",
+      "answer": "the highest exponent with nonzero coefficient in a nonzero polynomial",
+      "distractors": [
+        "an input for which a function equals zero",
+        "the multiplicative inverse of a nonzero number",
+        "an angular coordinate of a nonzero complex number"
+      ],
+      "solution": "degree: the highest exponent with nonzero coefficient in a nonzero polynomial."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-root",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-7",
+      "question": "Which term describes an input for which a function equals zero?",
+      "answer": "root",
+      "distractors": [
+        "factor",
+        "complex conjugate",
+        "real part"
+      ],
+      "solution": "root: an input for which a function equals zero."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-root",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-8",
+      "question": "Which description best defines root?",
+      "answer": "an input for which a function equals zero",
+      "distractors": [
+        "an expression multiplied with another to form a product",
+        "the complex number obtained by reversing the imaginary part's sign",
+        "the coefficient on the real axis in a rectangular complex number"
+      ],
+      "solution": "root: an input for which a function equals zero."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-factor",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-9",
+      "question": "Which term describes an expression multiplied with another to form a product?",
+      "answer": "factor",
+      "distractors": [
+        "reciprocal",
+        "modulus",
+        "coefficient"
+      ],
+      "solution": "factor: an expression multiplied with another to form a product."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-factor",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-10",
+      "question": "Which description best defines factor?",
+      "answer": "an expression multiplied with another to form a product",
+      "distractors": [
+        "the multiplicative inverse of a nonzero number",
+        "the distance of a complex number from the origin",
+        "a numerical or symbolic multiplier of a term"
+      ],
+      "solution": "factor: an expression multiplied with another to form a product."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-reciprocal",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-11",
+      "question": "Which term describes the multiplicative inverse of a nonzero number?",
+      "answer": "reciprocal",
+      "distractors": [
+        "complex conjugate",
+        "argument",
+        "constant term"
+      ],
+      "solution": "reciprocal: the multiplicative inverse of a nonzero number."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-reciprocal",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-12",
+      "question": "Which description best defines reciprocal?",
+      "answer": "the multiplicative inverse of a nonzero number",
+      "distractors": [
+        "the complex number obtained by reversing the imaginary part's sign",
+        "an angular coordinate of a nonzero complex number",
+        "a polynomial term independent of the variable"
+      ],
+      "solution": "reciprocal: the multiplicative inverse of a nonzero number."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-complex-conjugate",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-13",
+      "question": "Which term describes the complex number obtained by reversing the imaginary part's sign?",
+      "answer": "complex conjugate",
+      "distractors": [
+        "modulus",
+        "real part",
+        "degree"
+      ],
+      "solution": "complex conjugate: the complex number obtained by reversing the imaginary part's sign."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-complex-conjugate",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-14",
+      "question": "Which description best defines complex conjugate?",
+      "answer": "the complex number obtained by reversing the imaginary part's sign",
+      "distractors": [
+        "the distance of a complex number from the origin",
+        "the coefficient on the real axis in a rectangular complex number",
+        "the highest exponent with nonzero coefficient in a nonzero polynomial"
+      ],
+      "solution": "complex conjugate: the complex number obtained by reversing the imaginary part's sign."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-modulus",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-15",
+      "question": "Which term describes the distance of a complex number from the origin?",
+      "answer": "modulus",
+      "distractors": [
+        "argument",
+        "coefficient",
+        "root"
+      ],
+      "solution": "modulus: the distance of a complex number from the origin."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-modulus",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-16",
+      "question": "Which description best defines modulus?",
+      "answer": "the distance of a complex number from the origin",
+      "distractors": [
+        "an angular coordinate of a nonzero complex number",
+        "a numerical or symbolic multiplier of a term",
+        "an input for which a function equals zero"
+      ],
+      "solution": "modulus: the distance of a complex number from the origin."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-argument",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-17",
+      "question": "Which term describes an angular coordinate of a nonzero complex number?",
+      "answer": "argument",
+      "distractors": [
+        "real part",
+        "constant term",
+        "factor"
+      ],
+      "solution": "argument: an angular coordinate of a nonzero complex number."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-argument",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-18",
+      "question": "Which description best defines argument?",
+      "answer": "an angular coordinate of a nonzero complex number",
+      "distractors": [
+        "the coefficient on the real axis in a rectangular complex number",
+        "a polynomial term independent of the variable",
+        "an expression multiplied with another to form a product"
+      ],
+      "solution": "argument: an angular coordinate of a nonzero complex number."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-real-part",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-19",
+      "question": "Which term describes the coefficient on the real axis in a rectangular complex number?",
+      "answer": "real part",
+      "distractors": [
+        "coefficient",
+        "degree",
+        "reciprocal"
+      ],
+      "solution": "real part: the coefficient on the real axis in a rectangular complex number."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-real-part",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-20",
+      "question": "Which description best defines real part?",
+      "answer": "the coefficient on the real axis in a rectangular complex number",
+      "distractors": [
+        "a numerical or symbolic multiplier of a term",
+        "the highest exponent with nonzero coefficient in a nonzero polynomial",
+        "the multiplicative inverse of a nonzero number"
+      ],
+      "solution": "real part: the coefficient on the real axis in a rectangular complex number."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-sine",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-21",
+      "question": "Which term describes opposite leg divided by hypotenuse for an acute angle?",
+      "answer": "sine",
+      "distractors": [
+        "cosine",
+        "cotangent",
+        "radian"
+      ],
+      "solution": "sine: opposite leg divided by hypotenuse for an acute angle."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-sine",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-22",
+      "question": "Which description best defines sine?",
+      "answer": "opposite leg divided by hypotenuse for an acute angle",
+      "distractors": [
+        "adjacent leg divided by hypotenuse for an acute angle",
+        "adjacent leg divided by opposite leg for an acute angle",
+        "angle subtended by an arc equal in length to the radius"
+      ],
+      "solution": "sine: opposite leg divided by hypotenuse for an acute angle."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-cosine",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-23",
+      "question": "Which term describes adjacent leg divided by hypotenuse for an acute angle?",
+      "answer": "cosine",
+      "distractors": [
+        "tangent",
+        "secant",
+        "period"
+      ],
+      "solution": "cosine: adjacent leg divided by hypotenuse for an acute angle."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-cosine",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-24",
+      "question": "Which description best defines cosine?",
+      "answer": "adjacent leg divided by hypotenuse for an acute angle",
+      "distractors": [
+        "opposite leg divided by adjacent leg for an acute angle",
+        "hypotenuse divided by adjacent leg for an acute angle",
+        "smallest positive shift reproducing a nonconstant periodic function when such a minimum exists"
+      ],
+      "solution": "cosine: adjacent leg divided by hypotenuse for an acute angle."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-tangent",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-25",
+      "question": "Which term describes opposite leg divided by adjacent leg for an acute angle?",
+      "answer": "tangent",
+      "distractors": [
+        "cotangent",
+        "cosecant",
+        "amplitude"
+      ],
+      "solution": "tangent: opposite leg divided by adjacent leg for an acute angle."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-tangent",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-26",
+      "question": "Which description best defines tangent?",
+      "answer": "opposite leg divided by adjacent leg for an acute angle",
+      "distractors": [
+        "adjacent leg divided by opposite leg for an acute angle",
+        "hypotenuse divided by opposite leg for an acute angle",
+        "maximum displacement from the midline of a sinusoid"
+      ],
+      "solution": "tangent: opposite leg divided by adjacent leg for an acute angle."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-cotangent",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-27",
+      "question": "Which term describes adjacent leg divided by opposite leg for an acute angle?",
+      "answer": "cotangent",
+      "distractors": [
+        "secant",
+        "radian",
+        "phase shift"
+      ],
+      "solution": "cotangent: adjacent leg divided by opposite leg for an acute angle."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-cotangent",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-28",
+      "question": "Which description best defines cotangent?",
+      "answer": "adjacent leg divided by opposite leg for an acute angle",
+      "distractors": [
+        "hypotenuse divided by adjacent leg for an acute angle",
+        "angle subtended by an arc equal in length to the radius",
+        "horizontal displacement of a sinusoid relative to its reference form"
+      ],
+      "solution": "cotangent: adjacent leg divided by opposite leg for an acute angle."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-secant",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-29",
+      "question": "Which term describes hypotenuse divided by adjacent leg for an acute angle?",
+      "answer": "secant",
+      "distractors": [
+        "cosecant",
+        "period",
+        "sine"
+      ],
+      "solution": "secant: hypotenuse divided by adjacent leg for an acute angle."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-secant",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-30",
+      "question": "Which description best defines secant?",
+      "answer": "hypotenuse divided by adjacent leg for an acute angle",
+      "distractors": [
+        "hypotenuse divided by opposite leg for an acute angle",
+        "smallest positive shift reproducing a nonconstant periodic function when such a minimum exists",
+        "opposite leg divided by hypotenuse for an acute angle"
+      ],
+      "solution": "secant: hypotenuse divided by adjacent leg for an acute angle."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-cosecant",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-31",
+      "question": "Which term describes hypotenuse divided by opposite leg for an acute angle?",
+      "answer": "cosecant",
+      "distractors": [
+        "radian",
+        "amplitude",
+        "cosine"
+      ],
+      "solution": "cosecant: hypotenuse divided by opposite leg for an acute angle."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-cosecant",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-32",
+      "question": "Which description best defines cosecant?",
+      "answer": "hypotenuse divided by opposite leg for an acute angle",
+      "distractors": [
+        "angle subtended by an arc equal in length to the radius",
+        "maximum displacement from the midline of a sinusoid",
+        "adjacent leg divided by hypotenuse for an acute angle"
+      ],
+      "solution": "cosecant: hypotenuse divided by opposite leg for an acute angle."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-radian",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-33",
+      "question": "Which term describes angle subtended by an arc equal in length to the radius?",
+      "answer": "radian",
+      "distractors": [
+        "period",
+        "phase shift",
+        "tangent"
+      ],
+      "solution": "radian: angle subtended by an arc equal in length to the radius."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-radian",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-34",
+      "question": "Which description best defines radian?",
+      "answer": "angle subtended by an arc equal in length to the radius",
+      "distractors": [
+        "smallest positive shift reproducing a nonconstant periodic function when such a minimum exists",
+        "horizontal displacement of a sinusoid relative to its reference form",
+        "opposite leg divided by adjacent leg for an acute angle"
+      ],
+      "solution": "radian: angle subtended by an arc equal in length to the radius."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-period",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-35",
+      "question": "Which term describes smallest positive shift reproducing a nonconstant periodic function when such a minimum exists?",
+      "answer": "period",
+      "distractors": [
+        "amplitude",
+        "sine",
+        "cotangent"
+      ],
+      "solution": "period: smallest positive shift reproducing a nonconstant periodic function when such a minimum exists."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-period",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-36",
+      "question": "Which description best defines period?",
+      "answer": "smallest positive shift reproducing a nonconstant periodic function when such a minimum exists",
+      "distractors": [
+        "maximum displacement from the midline of a sinusoid",
+        "opposite leg divided by hypotenuse for an acute angle",
+        "adjacent leg divided by opposite leg for an acute angle"
+      ],
+      "solution": "period: smallest positive shift reproducing a nonconstant periodic function when such a minimum exists."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-amplitude",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-37",
+      "question": "Which term describes maximum displacement from the midline of a sinusoid?",
+      "answer": "amplitude",
+      "distractors": [
+        "phase shift",
+        "cosine",
+        "secant"
+      ],
+      "solution": "amplitude: maximum displacement from the midline of a sinusoid."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-amplitude",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-38",
+      "question": "Which description best defines amplitude?",
+      "answer": "maximum displacement from the midline of a sinusoid",
+      "distractors": [
+        "horizontal displacement of a sinusoid relative to its reference form",
+        "adjacent leg divided by hypotenuse for an acute angle",
+        "hypotenuse divided by adjacent leg for an acute angle"
+      ],
+      "solution": "amplitude: maximum displacement from the midline of a sinusoid."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-phase-shift",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-39",
+      "question": "Which term describes horizontal displacement of a sinusoid relative to its reference form?",
+      "answer": "phase shift",
+      "distractors": [
+        "sine",
+        "tangent",
+        "cosecant"
+      ],
+      "solution": "phase shift: horizontal displacement of a sinusoid relative to its reference form."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-phase-shift",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-40",
+      "question": "Which description best defines phase shift?",
+      "answer": "horizontal displacement of a sinusoid relative to its reference form",
+      "distractors": [
+        "opposite leg divided by hypotenuse for an acute angle",
+        "opposite leg divided by adjacent leg for an acute angle",
+        "hypotenuse divided by opposite leg for an acute angle"
+      ],
+      "solution": "phase shift: horizontal displacement of a sinusoid relative to its reference form."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-origin",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-41",
+      "question": "Which term describes the Cartesian point with both coordinates zero?",
+      "answer": "origin",
+      "distractors": [
+        "abscissa",
+        "slope",
+        "diameter"
+      ],
+      "solution": "origin: the Cartesian point with both coordinates zero."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-origin",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-42",
+      "question": "Which description best defines origin?",
+      "answer": "the Cartesian point with both coordinates zero",
+      "distractors": [
+        "the horizontal Cartesian coordinate",
+        "vertical change divided by nonzero horizontal change along a straight line",
+        "a chord through a circle's center"
+      ],
+      "solution": "origin: the Cartesian point with both coordinates zero."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-abscissa",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-43",
+      "question": "Which term describes the horizontal Cartesian coordinate?",
+      "answer": "abscissa",
+      "distractors": [
+        "ordinate",
+        "midpoint",
+        "chord"
+      ],
+      "solution": "abscissa: the horizontal Cartesian coordinate."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-abscissa",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-44",
+      "question": "Which description best defines abscissa?",
+      "answer": "the horizontal Cartesian coordinate",
+      "distractors": [
+        "the vertical Cartesian coordinate",
+        "the point halfway between two given endpoints",
+        "a segment joining two points of a circle"
+      ],
+      "solution": "abscissa: the horizontal Cartesian coordinate."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-ordinate",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-45",
+      "question": "Which term describes the vertical Cartesian coordinate?",
+      "answer": "ordinate",
+      "distractors": [
+        "slope",
+        "radius",
+        "tangent line"
+      ],
+      "solution": "ordinate: the vertical Cartesian coordinate."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-ordinate",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-46",
+      "question": "Which description best defines ordinate?",
+      "answer": "the vertical Cartesian coordinate",
+      "distractors": [
+        "vertical change divided by nonzero horizontal change along a straight line",
+        "distance from a circle's center to its circumference",
+        "a line touching a smooth curve in its local direction"
+      ],
+      "solution": "ordinate: the vertical Cartesian coordinate."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-slope",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-47",
+      "question": "Which term describes vertical change divided by nonzero horizontal change along a straight line?",
+      "answer": "slope",
+      "distractors": [
+        "midpoint",
+        "diameter",
+        "secant line"
+      ],
+      "solution": "slope: vertical change divided by nonzero horizontal change along a straight line."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-slope",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-48",
+      "question": "Which description best defines slope?",
+      "answer": "vertical change divided by nonzero horizontal change along a straight line",
+      "distractors": [
+        "the point halfway between two given endpoints",
+        "a chord through a circle's center",
+        "a line intersecting a circle at two distinct points"
+      ],
+      "solution": "slope: vertical change divided by nonzero horizontal change along a straight line."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-midpoint",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-49",
+      "question": "Which term describes the point halfway between two given endpoints?",
+      "answer": "midpoint",
+      "distractors": [
+        "radius",
+        "chord",
+        "origin"
+      ],
+      "solution": "midpoint: the point halfway between two given endpoints."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-midpoint",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-50",
+      "question": "Which description best defines midpoint?",
+      "answer": "the point halfway between two given endpoints",
+      "distractors": [
+        "distance from a circle's center to its circumference",
+        "a segment joining two points of a circle",
+        "the Cartesian point with both coordinates zero"
+      ],
+      "solution": "midpoint: the point halfway between two given endpoints."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-radius",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-51",
+      "question": "Which term describes distance from a circle's center to its circumference?",
+      "answer": "radius",
+      "distractors": [
+        "diameter",
+        "tangent line",
+        "abscissa"
+      ],
+      "solution": "radius: distance from a circle's center to its circumference."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-radius",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-52",
+      "question": "Which description best defines radius?",
+      "answer": "distance from a circle's center to its circumference",
+      "distractors": [
+        "a chord through a circle's center",
+        "a line touching a smooth curve in its local direction",
+        "the horizontal Cartesian coordinate"
+      ],
+      "solution": "radius: distance from a circle's center to its circumference."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-diameter",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-53",
+      "question": "Which term describes a chord through a circle's center?",
+      "answer": "diameter",
+      "distractors": [
+        "chord",
+        "secant line",
+        "ordinate"
+      ],
+      "solution": "diameter: a chord through a circle's center."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-diameter",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-54",
+      "question": "Which description best defines diameter?",
+      "answer": "a chord through a circle's center",
+      "distractors": [
+        "a segment joining two points of a circle",
+        "a line intersecting a circle at two distinct points",
+        "the vertical Cartesian coordinate"
+      ],
+      "solution": "diameter: a chord through a circle's center."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-chord",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-55",
+      "question": "Which term describes a segment joining two points of a circle?",
+      "answer": "chord",
+      "distractors": [
+        "tangent line",
+        "origin",
+        "slope"
+      ],
+      "solution": "chord: a segment joining two points of a circle."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-chord",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-56",
+      "question": "Which description best defines chord?",
+      "answer": "a segment joining two points of a circle",
+      "distractors": [
+        "a line touching a smooth curve in its local direction",
+        "the Cartesian point with both coordinates zero",
+        "vertical change divided by nonzero horizontal change along a straight line"
+      ],
+      "solution": "chord: a segment joining two points of a circle."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-tangent-line",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-57",
+      "question": "Which term describes a line touching a smooth curve in its local direction?",
+      "answer": "tangent line",
+      "distractors": [
+        "secant line",
+        "abscissa",
+        "midpoint"
+      ],
+      "solution": "tangent line: a line touching a smooth curve in its local direction."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-tangent-line",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-58",
+      "question": "Which description best defines tangent line?",
+      "answer": "a line touching a smooth curve in its local direction",
+      "distractors": [
+        "a line intersecting a circle at two distinct points",
+        "the horizontal Cartesian coordinate",
+        "the point halfway between two given endpoints"
+      ],
+      "solution": "tangent line: a line touching a smooth curve in its local direction."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-secant-line",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-59",
+      "question": "Which term describes a line intersecting a circle at two distinct points?",
+      "answer": "secant line",
+      "distractors": [
+        "origin",
+        "ordinate",
+        "radius"
+      ],
+      "solution": "secant line: a line intersecting a circle at two distinct points."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-secant-line",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-60",
+      "question": "Which description best defines secant line?",
+      "answer": "a line intersecting a circle at two distinct points",
+      "distractors": [
+        "the Cartesian point with both coordinates zero",
+        "the vertical Cartesian coordinate",
+        "distance from a circle's center to its circumference"
+      ],
+      "solution": "secant line: a line intersecting a circle at two distinct points."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-derivative",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-61",
+      "question": "Which term describes instantaneous rate of change of a differentiable function?",
+      "answer": "derivative",
+      "distractors": [
+        "limit",
+        "stationary point",
+        "concave upward"
+      ],
+      "solution": "derivative: instantaneous rate of change of a differentiable function."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-derivative",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-62",
+      "question": "Which description best defines derivative?",
+      "answer": "instantaneous rate of change of a differentiable function",
+      "distractors": [
+        "the value approached by a function near a specified input when the approach exists",
+        "a point with zero first derivative",
+        "a differentiable curve shape with nondecreasing slope"
+      ],
+      "solution": "derivative: instantaneous rate of change of a differentiable function."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-limit",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-63",
+      "question": "Which term describes the value approached by a function near a specified input when the approach exists?",
+      "answer": "limit",
+      "distractors": [
+        "continuity",
+        "local maximum",
+        "inflection point"
+      ],
+      "solution": "limit: the value approached by a function near a specified input when the approach exists."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-limit",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-64",
+      "question": "Which description best defines limit?",
+      "answer": "the value approached by a function near a specified input when the approach exists",
+      "distractors": [
+        "the property that the function value agrees with its limit at the point",
+        "a function value no smaller than nearby values",
+        "a point where a curve changes concavity"
+      ],
+      "solution": "limit: the value approached by a function near a specified input when the approach exists."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-continuity",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-65",
+      "question": "Which term describes the property that the function value agrees with its limit at the point?",
+      "answer": "continuity",
+      "distractors": [
+        "stationary point",
+        "local minimum",
+        "differential"
+      ],
+      "solution": "continuity: the property that the function value agrees with its limit at the point."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-continuity",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-66",
+      "question": "Which description best defines continuity?",
+      "answer": "the property that the function value agrees with its limit at the point",
+      "distractors": [
+        "a point with zero first derivative",
+        "a function value no larger than nearby values",
+        "the linearized change in output associated with an input increment"
+      ],
+      "solution": "continuity: the property that the function value agrees with its limit at the point."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-stationary-point",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-67",
+      "question": "Which term describes a point with zero first derivative?",
+      "answer": "stationary point",
+      "distractors": [
+        "local maximum",
+        "concave upward",
+        "chain rule"
+      ],
+      "solution": "stationary point: a point with zero first derivative."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-stationary-point",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-68",
+      "question": "Which description best defines stationary point?",
+      "answer": "a point with zero first derivative",
+      "distractors": [
+        "a function value no smaller than nearby values",
+        "a differentiable curve shape with nondecreasing slope",
+        "the differentiation rule for a composition of functions"
+      ],
+      "solution": "stationary point: a point with zero first derivative."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-local-maximum",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-69",
+      "question": "Which term describes a function value no smaller than nearby values?",
+      "answer": "local maximum",
+      "distractors": [
+        "local minimum",
+        "inflection point",
+        "derivative"
+      ],
+      "solution": "local maximum: a function value no smaller than nearby values."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-local-maximum",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-70",
+      "question": "Which description best defines local maximum?",
+      "answer": "a function value no smaller than nearby values",
+      "distractors": [
+        "a function value no larger than nearby values",
+        "a point where a curve changes concavity",
+        "instantaneous rate of change of a differentiable function"
+      ],
+      "solution": "local maximum: a function value no smaller than nearby values."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-local-minimum",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-71",
+      "question": "Which term describes a function value no larger than nearby values?",
+      "answer": "local minimum",
+      "distractors": [
+        "concave upward",
+        "differential",
+        "limit"
+      ],
+      "solution": "local minimum: a function value no larger than nearby values."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-local-minimum",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-72",
+      "question": "Which description best defines local minimum?",
+      "answer": "a function value no larger than nearby values",
+      "distractors": [
+        "a differentiable curve shape with nondecreasing slope",
+        "the linearized change in output associated with an input increment",
+        "the value approached by a function near a specified input when the approach exists"
+      ],
+      "solution": "local minimum: a function value no larger than nearby values."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-concave-upward",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-73",
+      "question": "Which term describes a differentiable curve shape with nondecreasing slope?",
+      "answer": "concave upward",
+      "distractors": [
+        "inflection point",
+        "chain rule",
+        "continuity"
+      ],
+      "solution": "concave upward: a differentiable curve shape with nondecreasing slope."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-concave-upward",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-74",
+      "question": "Which description best defines concave upward?",
+      "answer": "a differentiable curve shape with nondecreasing slope",
+      "distractors": [
+        "a point where a curve changes concavity",
+        "the differentiation rule for a composition of functions",
+        "the property that the function value agrees with its limit at the point"
+      ],
+      "solution": "concave upward: a differentiable curve shape with nondecreasing slope."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-inflection-point",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-75",
+      "question": "Which term describes a point where a curve changes concavity?",
+      "answer": "inflection point",
+      "distractors": [
+        "differential",
+        "derivative",
+        "stationary point"
+      ],
+      "solution": "inflection point: a point where a curve changes concavity."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-inflection-point",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-76",
+      "question": "Which description best defines inflection point?",
+      "answer": "a point where a curve changes concavity",
+      "distractors": [
+        "the linearized change in output associated with an input increment",
+        "instantaneous rate of change of a differentiable function",
+        "a point with zero first derivative"
+      ],
+      "solution": "inflection point: a point where a curve changes concavity."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-differential",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-77",
+      "question": "Which term describes the linearized change in output associated with an input increment?",
+      "answer": "differential",
+      "distractors": [
+        "chain rule",
+        "limit",
+        "local maximum"
+      ],
+      "solution": "differential: the linearized change in output associated with an input increment."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-differential",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-78",
+      "question": "Which description best defines differential?",
+      "answer": "the linearized change in output associated with an input increment",
+      "distractors": [
+        "the differentiation rule for a composition of functions",
+        "the value approached by a function near a specified input when the approach exists",
+        "a function value no smaller than nearby values"
+      ],
+      "solution": "differential: the linearized change in output associated with an input increment."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-chain-rule",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-79",
+      "question": "Which term describes the differentiation rule for a composition of functions?",
+      "answer": "chain rule",
+      "distractors": [
+        "derivative",
+        "continuity",
+        "local minimum"
+      ],
+      "solution": "chain rule: the differentiation rule for a composition of functions."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-chain-rule",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-80",
+      "question": "Which description best defines chain rule?",
+      "answer": "the differentiation rule for a composition of functions",
+      "distractors": [
+        "instantaneous rate of change of a differentiable function",
+        "the property that the function value agrees with its limit at the point",
+        "a function value no larger than nearby values"
+      ],
+      "solution": "chain rule: the differentiation rule for a composition of functions."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-sample-space",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-81",
+      "question": "Which term describes the set of all possible outcomes?",
+      "answer": "sample space",
+      "distractors": [
+        "event",
+        "median",
+        "arithmetic mean"
+      ],
+      "solution": "sample space: the set of all possible outcomes."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-sample-space",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-82",
+      "question": "Which description best defines sample space?",
+      "answer": "the set of all possible outcomes",
+      "distractors": [
+        "a subset of the sample space",
+        "a central ordered observation or average of the middle pair for finite real data",
+        "sum of observations divided by their count"
+      ],
+      "solution": "sample space: the set of all possible outcomes."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-event",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-83",
+      "question": "Which term describes a subset of the sample space?",
+      "answer": "event",
+      "distractors": [
+        "complement",
+        "mode",
+        "variance"
+      ],
+      "solution": "event: a subset of the sample space."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-event",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-84",
+      "question": "Which description best defines event?",
+      "answer": "a subset of the sample space",
+      "distractors": [
+        "the outcomes outside a specified event but within the sample space",
+        "a value attaining the highest frequency in a dataset",
+        "expected squared deviation of a random variable from its mean"
+      ],
+      "solution": "event: a subset of the sample space."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-complement",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-85",
+      "question": "Which term describes the outcomes outside a specified event but within the sample space?",
+      "answer": "complement",
+      "distractors": [
+        "median",
+        "range",
+        "standard deviation"
+      ],
+      "solution": "complement: the outcomes outside a specified event but within the sample space."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-complement",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-86",
+      "question": "Which description best defines complement?",
+      "answer": "the outcomes outside a specified event but within the sample space",
+      "distractors": [
+        "a central ordered observation or average of the middle pair for finite real data",
+        "maximum observation minus minimum observation",
+        "the nonnegative square root of variance"
+      ],
+      "solution": "complement: the outcomes outside a specified event but within the sample space."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-median",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-87",
+      "question": "Which term describes a central ordered observation or average of the middle pair for finite real data?",
+      "answer": "median",
+      "distractors": [
+        "mode",
+        "arithmetic mean",
+        "conditional probability"
+      ],
+      "solution": "median: a central ordered observation or average of the middle pair for finite real data."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-median",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-88",
+      "question": "Which description best defines median?",
+      "answer": "a central ordered observation or average of the middle pair for finite real data",
+      "distractors": [
+        "a value attaining the highest frequency in a dataset",
+        "sum of observations divided by their count",
+        "the probability of an event given that another event of positive probability occurs"
+      ],
+      "solution": "median: a central ordered observation or average of the middle pair for finite real data."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-mode",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-89",
+      "question": "Which term describes a value attaining the highest frequency in a dataset?",
+      "answer": "mode",
+      "distractors": [
+        "range",
+        "variance",
+        "sample space"
+      ],
+      "solution": "mode: a value attaining the highest frequency in a dataset."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-mode",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-90",
+      "question": "Which description best defines mode?",
+      "answer": "a value attaining the highest frequency in a dataset",
+      "distractors": [
+        "maximum observation minus minimum observation",
+        "expected squared deviation of a random variable from its mean",
+        "the set of all possible outcomes"
+      ],
+      "solution": "mode: a value attaining the highest frequency in a dataset."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-range",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-91",
+      "question": "Which term describes maximum observation minus minimum observation?",
+      "answer": "range",
+      "distractors": [
+        "arithmetic mean",
+        "standard deviation",
+        "event"
+      ],
+      "solution": "range: maximum observation minus minimum observation."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-range",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-92",
+      "question": "Which description best defines range?",
+      "answer": "maximum observation minus minimum observation",
+      "distractors": [
+        "sum of observations divided by their count",
+        "the nonnegative square root of variance",
+        "a subset of the sample space"
+      ],
+      "solution": "range: maximum observation minus minimum observation."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-arithmetic-mean",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-93",
+      "question": "Which term describes sum of observations divided by their count?",
+      "answer": "arithmetic mean",
+      "distractors": [
+        "variance",
+        "conditional probability",
+        "complement"
+      ],
+      "solution": "arithmetic mean: sum of observations divided by their count."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-arithmetic-mean",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-94",
+      "question": "Which description best defines arithmetic mean?",
+      "answer": "sum of observations divided by their count",
+      "distractors": [
+        "expected squared deviation of a random variable from its mean",
+        "the probability of an event given that another event of positive probability occurs",
+        "the outcomes outside a specified event but within the sample space"
+      ],
+      "solution": "arithmetic mean: sum of observations divided by their count."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-variance",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-95",
+      "question": "Which term describes expected squared deviation of a random variable from its mean?",
+      "answer": "variance",
+      "distractors": [
+        "standard deviation",
+        "sample space",
+        "median"
+      ],
+      "solution": "variance: expected squared deviation of a random variable from its mean."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-variance",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-96",
+      "question": "Which description best defines variance?",
+      "answer": "expected squared deviation of a random variable from its mean",
+      "distractors": [
+        "the nonnegative square root of variance",
+        "the set of all possible outcomes",
+        "a central ordered observation or average of the middle pair for finite real data"
+      ],
+      "solution": "variance: expected squared deviation of a random variable from its mean."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-standard-deviation",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-97",
+      "question": "Which term describes the nonnegative square root of variance?",
+      "answer": "standard deviation",
+      "distractors": [
+        "conditional probability",
+        "event",
+        "mode"
+      ],
+      "solution": "standard deviation: the nonnegative square root of variance."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-standard-deviation",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-98",
+      "question": "Which description best defines standard deviation?",
+      "answer": "the nonnegative square root of variance",
+      "distractors": [
+        "the probability of an event given that another event of positive probability occurs",
+        "a subset of the sample space",
+        "a value attaining the highest frequency in a dataset"
+      ],
+      "solution": "standard deviation: the nonnegative square root of variance."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-conditional-probability",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-99",
+      "question": "Which term describes the probability of an event given that another event of positive probability occurs?",
+      "answer": "conditional probability",
+      "distractors": [
+        "sample space",
+        "complement",
+        "range"
+      ],
+      "solution": "conditional probability: the probability of an event given that another event of positive probability occurs."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-conditional-probability",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-100",
+      "question": "Which description best defines conditional probability?",
+      "answer": "the probability of an event given that another event of positive probability occurs",
+      "distractors": [
+        "the set of all possible outcomes",
+        "the outcomes outside a specified event but within the sample space",
+        "maximum observation minus minimum observation"
+      ],
+      "solution": "conditional probability: the probability of an event given that another event of positive probability occurs."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-matrix-transpose",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-101",
+      "question": "Which term describes a matrix formed by exchanging row and column indices?",
+      "answer": "matrix transpose",
+      "distractors": [
+        "identity matrix",
+        "diagonal matrix",
+        "eigenvector"
+      ],
+      "solution": "matrix transpose: a matrix formed by exchanging row and column indices."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-matrix-transpose",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-102",
+      "question": "Which description best defines matrix transpose?",
+      "answer": "a matrix formed by exchanging row and column indices",
+      "distractors": [
+        "a square matrix with diagonal ones and off-diagonal zeros",
+        "a square matrix with every off-diagonal entry zero",
+        "a nonzero vector mapped to a scalar multiple of itself by a linear transformation"
+      ],
+      "solution": "matrix transpose: a matrix formed by exchanging row and column indices."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-identity-matrix",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-103",
+      "question": "Which term describes a square matrix with diagonal ones and off-diagonal zeros?",
+      "answer": "identity matrix",
+      "distractors": [
+        "zero matrix",
+        "trace",
+        "eigenvalue"
+      ],
+      "solution": "identity matrix: a square matrix with diagonal ones and off-diagonal zeros."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-identity-matrix",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-104",
+      "question": "Which description best defines identity matrix?",
+      "answer": "a square matrix with diagonal ones and off-diagonal zeros",
+      "distractors": [
+        "a matrix all of whose entries are zero",
+        "sum of diagonal entries of a square matrix",
+        "the scalar multiplier associated with an eigenvector"
+      ],
+      "solution": "identity matrix: a square matrix with diagonal ones and off-diagonal zeros."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-zero-matrix",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-105",
+      "question": "Which term describes a matrix all of whose entries are zero?",
+      "answer": "zero matrix",
+      "distractors": [
+        "diagonal matrix",
+        "determinant",
+        "rank"
+      ],
+      "solution": "zero matrix: a matrix all of whose entries are zero."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-zero-matrix",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-106",
+      "question": "Which description best defines zero matrix?",
+      "answer": "a matrix all of whose entries are zero",
+      "distractors": [
+        "a square matrix with every off-diagonal entry zero",
+        "a scalar associated with a square matrix that vanishes exactly when it is singular",
+        "dimension of the column space of a matrix"
+      ],
+      "solution": "zero matrix: a matrix all of whose entries are zero."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-diagonal-matrix",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-107",
+      "question": "Which term describes a square matrix with every off-diagonal entry zero?",
+      "answer": "diagonal matrix",
+      "distractors": [
+        "trace",
+        "eigenvector",
+        "dot product"
+      ],
+      "solution": "diagonal matrix: a square matrix with every off-diagonal entry zero."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-diagonal-matrix",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-108",
+      "question": "Which description best defines diagonal matrix?",
+      "answer": "a square matrix with every off-diagonal entry zero",
+      "distractors": [
+        "sum of diagonal entries of a square matrix",
+        "a nonzero vector mapped to a scalar multiple of itself by a linear transformation",
+        "sum of pairwise component products of two real Euclidean vectors"
+      ],
+      "solution": "diagonal matrix: a square matrix with every off-diagonal entry zero."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-trace",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-109",
+      "question": "Which term describes sum of diagonal entries of a square matrix?",
+      "answer": "trace",
+      "distractors": [
+        "determinant",
+        "eigenvalue",
+        "matrix transpose"
+      ],
+      "solution": "trace: sum of diagonal entries of a square matrix."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-trace",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-110",
+      "question": "Which description best defines trace?",
+      "answer": "sum of diagonal entries of a square matrix",
+      "distractors": [
+        "a scalar associated with a square matrix that vanishes exactly when it is singular",
+        "the scalar multiplier associated with an eigenvector",
+        "a matrix formed by exchanging row and column indices"
+      ],
+      "solution": "trace: sum of diagonal entries of a square matrix."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-determinant",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-111",
+      "question": "Which term describes a scalar associated with a square matrix that vanishes exactly when it is singular?",
+      "answer": "determinant",
+      "distractors": [
+        "eigenvector",
+        "rank",
+        "identity matrix"
+      ],
+      "solution": "determinant: a scalar associated with a square matrix that vanishes exactly when it is singular."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-determinant",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-112",
+      "question": "Which description best defines determinant?",
+      "answer": "a scalar associated with a square matrix that vanishes exactly when it is singular",
+      "distractors": [
+        "a nonzero vector mapped to a scalar multiple of itself by a linear transformation",
+        "dimension of the column space of a matrix",
+        "a square matrix with diagonal ones and off-diagonal zeros"
+      ],
+      "solution": "determinant: a scalar associated with a square matrix that vanishes exactly when it is singular."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-eigenvector",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-113",
+      "question": "Which term describes a nonzero vector mapped to a scalar multiple of itself by a linear transformation?",
+      "answer": "eigenvector",
+      "distractors": [
+        "eigenvalue",
+        "dot product",
+        "zero matrix"
+      ],
+      "solution": "eigenvector: a nonzero vector mapped to a scalar multiple of itself by a linear transformation."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-eigenvector",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-114",
+      "question": "Which description best defines eigenvector?",
+      "answer": "a nonzero vector mapped to a scalar multiple of itself by a linear transformation",
+      "distractors": [
+        "the scalar multiplier associated with an eigenvector",
+        "sum of pairwise component products of two real Euclidean vectors",
+        "a matrix all of whose entries are zero"
+      ],
+      "solution": "eigenvector: a nonzero vector mapped to a scalar multiple of itself by a linear transformation."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-eigenvalue",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-115",
+      "question": "Which term describes the scalar multiplier associated with an eigenvector?",
+      "answer": "eigenvalue",
+      "distractors": [
+        "rank",
+        "matrix transpose",
+        "diagonal matrix"
+      ],
+      "solution": "eigenvalue: the scalar multiplier associated with an eigenvector."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-eigenvalue",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-116",
+      "question": "Which description best defines eigenvalue?",
+      "answer": "the scalar multiplier associated with an eigenvector",
+      "distractors": [
+        "dimension of the column space of a matrix",
+        "a matrix formed by exchanging row and column indices",
+        "a square matrix with every off-diagonal entry zero"
+      ],
+      "solution": "eigenvalue: the scalar multiplier associated with an eigenvector."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-rank",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-117",
+      "question": "Which term describes dimension of the column space of a matrix?",
+      "answer": "rank",
+      "distractors": [
+        "dot product",
+        "identity matrix",
+        "trace"
+      ],
+      "solution": "rank: dimension of the column space of a matrix."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-rank",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-118",
+      "question": "Which description best defines rank?",
+      "answer": "dimension of the column space of a matrix",
+      "distractors": [
+        "sum of pairwise component products of two real Euclidean vectors",
+        "a square matrix with diagonal ones and off-diagonal zeros",
+        "sum of diagonal entries of a square matrix"
+      ],
+      "solution": "rank: dimension of the column space of a matrix."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-dot-product",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-math-119",
+      "question": "Which term describes sum of pairwise component products of two real Euclidean vectors?",
+      "answer": "dot product",
+      "distractors": [
+        "matrix transpose",
+        "zero matrix",
+        "determinant"
+      ],
+      "solution": "dot product: sum of pairwise component products of two real Euclidean vectors."
+    },
+    {
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-MATH-dot-product",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-math-120",
+      "question": "Which description best defines dot product?",
+      "answer": "sum of pairwise component products of two real Euclidean vectors",
+      "distractors": [
+        "a matrix formed by exchanging row and column indices",
+        "a matrix all of whose entries are zero",
+        "a scalar associated with a square matrix that vanishes exactly when it is singular"
+      ],
+      "solution": "dot product: sum of pairwise component products of two real Euclidean vectors."
     }
   ],
   "EE": [
@@ -5419,6 +9739,2166 @@
         "44.791 kW"
       ],
       "solution": "Pshaft = (1 − slip)Pag − Prot = (1 − 4.7/100) × 47 − 940/1000 kW. Closest answer: 43.851 kW."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-conductance",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-1",
+      "question": "Which term describes reciprocal of positive electrical resistance?",
+      "answer": "conductance",
+      "distractors": [
+        "open circuit",
+        "node",
+        "current divider"
+      ],
+      "solution": "conductance: reciprocal of positive electrical resistance."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-conductance",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-2",
+      "question": "Which description best defines conductance?",
+      "answer": "reciprocal of positive electrical resistance",
+      "distractors": [
+        "a break with ideally zero branch current at finite voltage",
+        "a set of points joined by ideal conductors",
+        "a parallel network that splits an incoming current"
+      ],
+      "solution": "conductance: reciprocal of positive electrical resistance."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-open-circuit",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-3",
+      "question": "Which term describes a break with ideally zero branch current at finite voltage?",
+      "answer": "open circuit",
+      "distractors": [
+        "short circuit",
+        "branch",
+        "passive sign convention"
+      ],
+      "solution": "open circuit: a break with ideally zero branch current at finite voltage."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-open-circuit",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-4",
+      "question": "Which description best defines open circuit?",
+      "answer": "a break with ideally zero branch current at finite voltage",
+      "distractors": [
+        "an ideal connection with zero voltage drop",
+        "a circuit path between two nodes",
+        "a reference convention with current entering the positive voltage terminal"
+      ],
+      "solution": "open circuit: a break with ideally zero branch current at finite voltage."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-short-circuit",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-5",
+      "question": "Which term describes an ideal connection with zero voltage drop?",
+      "answer": "short circuit",
+      "distractors": [
+        "node",
+        "voltage divider",
+        "ampere-hour"
+      ],
+      "solution": "short circuit: an ideal connection with zero voltage drop."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-short-circuit",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-6",
+      "question": "Which description best defines short circuit?",
+      "answer": "an ideal connection with zero voltage drop",
+      "distractors": [
+        "a set of points joined by ideal conductors",
+        "a series network that provides a fraction of its input voltage",
+        "a unit of electric charge equal to 3600 coulombs"
+      ],
+      "solution": "short circuit: an ideal connection with zero voltage drop."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-node",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-7",
+      "question": "Which term describes a set of points joined by ideal conductors?",
+      "answer": "node",
+      "distractors": [
+        "branch",
+        "current divider",
+        "conductivity"
+      ],
+      "solution": "node: a set of points joined by ideal conductors."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-node",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-8",
+      "question": "Which description best defines node?",
+      "answer": "a set of points joined by ideal conductors",
+      "distractors": [
+        "a circuit path between two nodes",
+        "a parallel network that splits an incoming current",
+        "a material property equal to the reciprocal of resistivity"
+      ],
+      "solution": "node: a set of points joined by ideal conductors."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-branch",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-9",
+      "question": "Which term describes a circuit path between two nodes?",
+      "answer": "branch",
+      "distractors": [
+        "voltage divider",
+        "passive sign convention",
+        "conductance"
+      ],
+      "solution": "branch: a circuit path between two nodes."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-branch",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-10",
+      "question": "Which description best defines branch?",
+      "answer": "a circuit path between two nodes",
+      "distractors": [
+        "a series network that provides a fraction of its input voltage",
+        "a reference convention with current entering the positive voltage terminal",
+        "reciprocal of positive electrical resistance"
+      ],
+      "solution": "branch: a circuit path between two nodes."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-voltage-divider",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-11",
+      "question": "Which term describes a series network that provides a fraction of its input voltage?",
+      "answer": "voltage divider",
+      "distractors": [
+        "current divider",
+        "ampere-hour",
+        "open circuit"
+      ],
+      "solution": "voltage divider: a series network that provides a fraction of its input voltage."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-voltage-divider",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-12",
+      "question": "Which description best defines voltage divider?",
+      "answer": "a series network that provides a fraction of its input voltage",
+      "distractors": [
+        "a parallel network that splits an incoming current",
+        "a unit of electric charge equal to 3600 coulombs",
+        "a break with ideally zero branch current at finite voltage"
+      ],
+      "solution": "voltage divider: a series network that provides a fraction of its input voltage."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-current-divider",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-13",
+      "question": "Which term describes a parallel network that splits an incoming current?",
+      "answer": "current divider",
+      "distractors": [
+        "passive sign convention",
+        "conductivity",
+        "short circuit"
+      ],
+      "solution": "current divider: a parallel network that splits an incoming current."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-current-divider",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-14",
+      "question": "Which description best defines current divider?",
+      "answer": "a parallel network that splits an incoming current",
+      "distractors": [
+        "a reference convention with current entering the positive voltage terminal",
+        "a material property equal to the reciprocal of resistivity",
+        "an ideal connection with zero voltage drop"
+      ],
+      "solution": "current divider: a parallel network that splits an incoming current."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-passive-sign-convention",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-15",
+      "question": "Which term describes a reference convention with current entering the positive voltage terminal?",
+      "answer": "passive sign convention",
+      "distractors": [
+        "ampere-hour",
+        "conductance",
+        "node"
+      ],
+      "solution": "passive sign convention: a reference convention with current entering the positive voltage terminal."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-passive-sign-convention",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-16",
+      "question": "Which description best defines passive sign convention?",
+      "answer": "a reference convention with current entering the positive voltage terminal",
+      "distractors": [
+        "a unit of electric charge equal to 3600 coulombs",
+        "reciprocal of positive electrical resistance",
+        "a set of points joined by ideal conductors"
+      ],
+      "solution": "passive sign convention: a reference convention with current entering the positive voltage terminal."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-ampere-hour",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-17",
+      "question": "Which term describes a unit of electric charge equal to 3600 coulombs?",
+      "answer": "ampere-hour",
+      "distractors": [
+        "conductivity",
+        "open circuit",
+        "branch"
+      ],
+      "solution": "ampere-hour: a unit of electric charge equal to 3600 coulombs."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-ampere-hour",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-18",
+      "question": "Which description best defines ampere-hour?",
+      "answer": "a unit of electric charge equal to 3600 coulombs",
+      "distractors": [
+        "a material property equal to the reciprocal of resistivity",
+        "a break with ideally zero branch current at finite voltage",
+        "a circuit path between two nodes"
+      ],
+      "solution": "ampere-hour: a unit of electric charge equal to 3600 coulombs."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-conductivity",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-19",
+      "question": "Which term describes a material property equal to the reciprocal of resistivity?",
+      "answer": "conductivity",
+      "distractors": [
+        "conductance",
+        "short circuit",
+        "voltage divider"
+      ],
+      "solution": "conductivity: a material property equal to the reciprocal of resistivity."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-conductivity",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-20",
+      "question": "Which description best defines conductivity?",
+      "answer": "a material property equal to the reciprocal of resistivity",
+      "distractors": [
+        "reciprocal of positive electrical resistance",
+        "an ideal connection with zero voltage drop",
+        "a series network that provides a fraction of its input voltage"
+      ],
+      "solution": "conductivity: a material property equal to the reciprocal of resistivity."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-admittance",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-21",
+      "question": "Which term describes the complex reciprocal of impedance?",
+      "answer": "admittance",
+      "distractors": [
+        "susceptance",
+        "impedance",
+        "apparent power"
+      ],
+      "solution": "admittance: the complex reciprocal of impedance."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-admittance",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-22",
+      "question": "Which description best defines admittance?",
+      "answer": "the complex reciprocal of impedance",
+      "distractors": [
+        "the imaginary component of admittance",
+        "the complex ratio of sinusoidal voltage to current phasors",
+        "the product of RMS voltage and RMS current magnitudes in a single-phase circuit"
+      ],
+      "solution": "admittance: the complex reciprocal of impedance."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-susceptance",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-23",
+      "question": "Which term describes the imaginary component of admittance?",
+      "answer": "susceptance",
+      "distractors": [
+        "reactance",
+        "inductive reactance",
+        "real power"
+      ],
+      "solution": "susceptance: the imaginary component of admittance."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-susceptance",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-24",
+      "question": "Which description best defines susceptance?",
+      "answer": "the imaginary component of admittance",
+      "distractors": [
+        "the imaginary component of impedance",
+        "the positive reactance magnitude 2πfL of an ideal inductor",
+        "the average rate of net energy transfer"
+      ],
+      "solution": "susceptance: the imaginary component of admittance."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-reactance",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-25",
+      "question": "Which term describes the imaginary component of impedance?",
+      "answer": "reactance",
+      "distractors": [
+        "impedance",
+        "capacitive reactance",
+        "complex power"
+      ],
+      "solution": "reactance: the imaginary component of impedance."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-reactance",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-26",
+      "question": "Which description best defines reactance?",
+      "answer": "the imaginary component of impedance",
+      "distractors": [
+        "the complex ratio of sinusoidal voltage to current phasors",
+        "the negative reactance −1/(2πfC) of an ideal capacitor",
+        "the product of an RMS voltage phasor and conjugate current phasor"
+      ],
+      "solution": "reactance: the imaginary component of impedance."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-impedance",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-27",
+      "question": "Which term describes the complex ratio of sinusoidal voltage to current phasors?",
+      "answer": "impedance",
+      "distractors": [
+        "inductive reactance",
+        "apparent power",
+        "phase sequence"
+      ],
+      "solution": "impedance: the complex ratio of sinusoidal voltage to current phasors."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-impedance",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-28",
+      "question": "Which description best defines impedance?",
+      "answer": "the complex ratio of sinusoidal voltage to current phasors",
+      "distractors": [
+        "the positive reactance magnitude 2πfL of an ideal inductor",
+        "the product of RMS voltage and RMS current magnitudes in a single-phase circuit",
+        "the order in which three phase voltages reach corresponding points in their cycles"
+      ],
+      "solution": "impedance: the complex ratio of sinusoidal voltage to current phasors."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-inductive-reactance",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-29",
+      "question": "Which term describes the positive reactance magnitude 2πfL of an ideal inductor?",
+      "answer": "inductive reactance",
+      "distractors": [
+        "capacitive reactance",
+        "real power",
+        "admittance"
+      ],
+      "solution": "inductive reactance: the positive reactance magnitude 2πfL of an ideal inductor."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-inductive-reactance",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-30",
+      "question": "Which description best defines inductive reactance?",
+      "answer": "the positive reactance magnitude 2πfL of an ideal inductor",
+      "distractors": [
+        "the negative reactance −1/(2πfC) of an ideal capacitor",
+        "the average rate of net energy transfer",
+        "the complex reciprocal of impedance"
+      ],
+      "solution": "inductive reactance: the positive reactance magnitude 2πfL of an ideal inductor."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-capacitive-reactance",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-31",
+      "question": "Which term describes the negative reactance −1/(2πfC) of an ideal capacitor?",
+      "answer": "capacitive reactance",
+      "distractors": [
+        "apparent power",
+        "complex power",
+        "susceptance"
+      ],
+      "solution": "capacitive reactance: the negative reactance −1/(2πfC) of an ideal capacitor."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-capacitive-reactance",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-32",
+      "question": "Which description best defines capacitive reactance?",
+      "answer": "the negative reactance −1/(2πfC) of an ideal capacitor",
+      "distractors": [
+        "the product of RMS voltage and RMS current magnitudes in a single-phase circuit",
+        "the product of an RMS voltage phasor and conjugate current phasor",
+        "the imaginary component of admittance"
+      ],
+      "solution": "capacitive reactance: the negative reactance −1/(2πfC) of an ideal capacitor."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-apparent-power",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-33",
+      "question": "Which term describes the product of RMS voltage and RMS current magnitudes in a single-phase circuit?",
+      "answer": "apparent power",
+      "distractors": [
+        "real power",
+        "phase sequence",
+        "reactance"
+      ],
+      "solution": "apparent power: the product of RMS voltage and RMS current magnitudes in a single-phase circuit."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-apparent-power",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-34",
+      "question": "Which description best defines apparent power?",
+      "answer": "the product of RMS voltage and RMS current magnitudes in a single-phase circuit",
+      "distractors": [
+        "the average rate of net energy transfer",
+        "the order in which three phase voltages reach corresponding points in their cycles",
+        "the imaginary component of impedance"
+      ],
+      "solution": "apparent power: the product of RMS voltage and RMS current magnitudes in a single-phase circuit."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-real-power",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-35",
+      "question": "Which term describes the average rate of net energy transfer?",
+      "answer": "real power",
+      "distractors": [
+        "complex power",
+        "admittance",
+        "impedance"
+      ],
+      "solution": "real power: the average rate of net energy transfer."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-real-power",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-36",
+      "question": "Which description best defines real power?",
+      "answer": "the average rate of net energy transfer",
+      "distractors": [
+        "the product of an RMS voltage phasor and conjugate current phasor",
+        "the complex reciprocal of impedance",
+        "the complex ratio of sinusoidal voltage to current phasors"
+      ],
+      "solution": "real power: the average rate of net energy transfer."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-complex-power",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-37",
+      "question": "Which term describes the product of an RMS voltage phasor and conjugate current phasor?",
+      "answer": "complex power",
+      "distractors": [
+        "phase sequence",
+        "susceptance",
+        "inductive reactance"
+      ],
+      "solution": "complex power: the product of an RMS voltage phasor and conjugate current phasor."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-complex-power",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-38",
+      "question": "Which description best defines complex power?",
+      "answer": "the product of an RMS voltage phasor and conjugate current phasor",
+      "distractors": [
+        "the order in which three phase voltages reach corresponding points in their cycles",
+        "the imaginary component of admittance",
+        "the positive reactance magnitude 2πfL of an ideal inductor"
+      ],
+      "solution": "complex power: the product of an RMS voltage phasor and conjugate current phasor."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-phase-sequence",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-39",
+      "question": "Which term describes the order in which three phase voltages reach corresponding points in their cycles?",
+      "answer": "phase sequence",
+      "distractors": [
+        "admittance",
+        "reactance",
+        "capacitive reactance"
+      ],
+      "solution": "phase sequence: the order in which three phase voltages reach corresponding points in their cycles."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-phase-sequence",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-40",
+      "question": "Which description best defines phase sequence?",
+      "answer": "the order in which three phase voltages reach corresponding points in their cycles",
+      "distractors": [
+        "the complex reciprocal of impedance",
+        "the imaginary component of impedance",
+        "the negative reactance −1/(2πfC) of an ideal capacitor"
+      ],
+      "solution": "phase sequence: the order in which three phase voltages reach corresponding points in their cycles."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-primary-winding",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-41",
+      "question": "Which term describes the transformer winding receiving the input supply?",
+      "answer": "primary winding",
+      "distractors": [
+        "secondary winding",
+        "copper loss",
+        "brush"
+      ],
+      "solution": "primary winding: the transformer winding receiving the input supply."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-primary-winding",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-42",
+      "question": "Which description best defines primary winding?",
+      "answer": "the transformer winding receiving the input supply",
+      "distractors": [
+        "the transformer winding supplying the output load",
+        "resistive heating in a machine's windings",
+        "a sliding electrical contact on a rotating electrical machine"
+      ],
+      "solution": "primary winding: the transformer winding receiving the input supply."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-secondary-winding",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-43",
+      "question": "Which term describes the transformer winding supplying the output load?",
+      "answer": "secondary winding",
+      "distractors": [
+        "turns ratio",
+        "core loss",
+        "commutation"
+      ],
+      "solution": "secondary winding: the transformer winding supplying the output load."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-secondary-winding",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-44",
+      "question": "Which description best defines secondary winding?",
+      "answer": "the transformer winding supplying the output load",
+      "distractors": [
+        "the ratio of winding turn counts",
+        "magnetic hysteresis and eddy-current losses in the iron core",
+        "the switching of current between armature coils as a DC machine rotates"
+      ],
+      "solution": "secondary winding: the transformer winding supplying the output load."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-turns-ratio",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-45",
+      "question": "Which term describes the ratio of winding turn counts?",
+      "answer": "turns ratio",
+      "distractors": [
+        "copper loss",
+        "prime mover",
+        "armature winding"
+      ],
+      "solution": "turns ratio: the ratio of winding turn counts."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-turns-ratio",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-46",
+      "question": "Which description best defines turns ratio?",
+      "answer": "the ratio of winding turn counts",
+      "distractors": [
+        "resistive heating in a machine's windings",
+        "the mechanical drive supplying a generator shaft",
+        "the winding in which the working EMF is induced"
+      ],
+      "solution": "turns ratio: the ratio of winding turn counts."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-copper-loss",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-47",
+      "question": "Which term describes resistive heating in a machine's windings?",
+      "answer": "copper loss",
+      "distractors": [
+        "core loss",
+        "brush",
+        "excitation winding"
+      ],
+      "solution": "copper loss: resistive heating in a machine's windings."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-copper-loss",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-48",
+      "question": "Which description best defines copper loss?",
+      "answer": "resistive heating in a machine's windings",
+      "distractors": [
+        "magnetic hysteresis and eddy-current losses in the iron core",
+        "a sliding electrical contact on a rotating electrical machine",
+        "a winding that establishes the machine's main magnetic field"
+      ],
+      "solution": "copper loss: resistive heating in a machine's windings."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-core-loss",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-49",
+      "question": "Which term describes magnetic hysteresis and eddy-current losses in the iron core?",
+      "answer": "core loss",
+      "distractors": [
+        "prime mover",
+        "commutation",
+        "primary winding"
+      ],
+      "solution": "core loss: magnetic hysteresis and eddy-current losses in the iron core."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-core-loss",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-50",
+      "question": "Which description best defines core loss?",
+      "answer": "magnetic hysteresis and eddy-current losses in the iron core",
+      "distractors": [
+        "the mechanical drive supplying a generator shaft",
+        "the switching of current between armature coils as a DC machine rotates",
+        "the transformer winding receiving the input supply"
+      ],
+      "solution": "core loss: magnetic hysteresis and eddy-current losses in the iron core."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-prime-mover",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-51",
+      "question": "Which term describes the mechanical drive supplying a generator shaft?",
+      "answer": "prime mover",
+      "distractors": [
+        "brush",
+        "armature winding",
+        "secondary winding"
+      ],
+      "solution": "prime mover: the mechanical drive supplying a generator shaft."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-prime-mover",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-52",
+      "question": "Which description best defines prime mover?",
+      "answer": "the mechanical drive supplying a generator shaft",
+      "distractors": [
+        "a sliding electrical contact on a rotating electrical machine",
+        "the winding in which the working EMF is induced",
+        "the transformer winding supplying the output load"
+      ],
+      "solution": "prime mover: the mechanical drive supplying a generator shaft."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-brush",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-53",
+      "question": "Which term describes a sliding electrical contact on a rotating electrical machine?",
+      "answer": "brush",
+      "distractors": [
+        "commutation",
+        "excitation winding",
+        "turns ratio"
+      ],
+      "solution": "brush: a sliding electrical contact on a rotating electrical machine."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-brush",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-54",
+      "question": "Which description best defines brush?",
+      "answer": "a sliding electrical contact on a rotating electrical machine",
+      "distractors": [
+        "the switching of current between armature coils as a DC machine rotates",
+        "a winding that establishes the machine's main magnetic field",
+        "the ratio of winding turn counts"
+      ],
+      "solution": "brush: a sliding electrical contact on a rotating electrical machine."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-commutation",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-55",
+      "question": "Which term describes the switching of current between armature coils as a DC machine rotates?",
+      "answer": "commutation",
+      "distractors": [
+        "armature winding",
+        "primary winding",
+        "copper loss"
+      ],
+      "solution": "commutation: the switching of current between armature coils as a DC machine rotates."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-commutation",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-56",
+      "question": "Which description best defines commutation?",
+      "answer": "the switching of current between armature coils as a DC machine rotates",
+      "distractors": [
+        "the winding in which the working EMF is induced",
+        "the transformer winding receiving the input supply",
+        "resistive heating in a machine's windings"
+      ],
+      "solution": "commutation: the switching of current between armature coils as a DC machine rotates."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-armature-winding",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-57",
+      "question": "Which term describes the winding in which the working EMF is induced?",
+      "answer": "armature winding",
+      "distractors": [
+        "excitation winding",
+        "secondary winding",
+        "core loss"
+      ],
+      "solution": "armature winding: the winding in which the working EMF is induced."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-armature-winding",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-58",
+      "question": "Which description best defines armature winding?",
+      "answer": "the winding in which the working EMF is induced",
+      "distractors": [
+        "a winding that establishes the machine's main magnetic field",
+        "the transformer winding supplying the output load",
+        "magnetic hysteresis and eddy-current losses in the iron core"
+      ],
+      "solution": "armature winding: the winding in which the working EMF is induced."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-excitation-winding",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-59",
+      "question": "Which term describes a winding that establishes the machine's main magnetic field?",
+      "answer": "excitation winding",
+      "distractors": [
+        "primary winding",
+        "turns ratio",
+        "prime mover"
+      ],
+      "solution": "excitation winding: a winding that establishes the machine's main magnetic field."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-excitation-winding",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-60",
+      "question": "Which description best defines excitation winding?",
+      "answer": "a winding that establishes the machine's main magnetic field",
+      "distractors": [
+        "the transformer winding receiving the input supply",
+        "the ratio of winding turn counts",
+        "the mechanical drive supplying a generator shaft"
+      ],
+      "solution": "excitation winding: a winding that establishes the machine's main magnetic field."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-slip",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-61",
+      "question": "Which term describes the fractional difference between synchronous and rotor speed relative to synchronous speed?",
+      "answer": "slip",
+      "distractors": [
+        "synchronous speed",
+        "rotor",
+        "end ring"
+      ],
+      "solution": "slip: the fractional difference between synchronous and rotor speed relative to synchronous speed."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-slip",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-62",
+      "question": "Which description best defines slip?",
+      "answer": "the fractional difference between synchronous and rotor speed relative to synchronous speed",
+      "distractors": [
+        "the rotational speed of a fundamental rotating magnetic field",
+        "the rotating part of a machine",
+        "the conductor joining the ends of squirrel-cage rotor bars"
+      ],
+      "solution": "slip: the fractional difference between synchronous and rotor speed relative to synchronous speed."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-synchronous-speed",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-63",
+      "question": "Which term describes the rotational speed of a fundamental rotating magnetic field?",
+      "answer": "synchronous speed",
+      "distractors": [
+        "stator",
+        "air gap",
+        "shaft torque"
+      ],
+      "solution": "synchronous speed: the rotational speed of a fundamental rotating magnetic field."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-synchronous-speed",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-64",
+      "question": "Which description best defines synchronous speed?",
+      "answer": "the rotational speed of a fundamental rotating magnetic field",
+      "distractors": [
+        "the stationary part of a rotating electrical machine",
+        "the clearance between rotor and stator magnetic structures",
+        "the turning moment delivered at a machine shaft"
+      ],
+      "solution": "synchronous speed: the rotational speed of a fundamental rotating magnetic field."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-stator",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-65",
+      "question": "Which term describes the stationary part of a rotating electrical machine?",
+      "answer": "stator",
+      "distractors": [
+        "rotor",
+        "bearing",
+        "mechanical output power"
+      ],
+      "solution": "stator: the stationary part of a rotating electrical machine."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-stator",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-66",
+      "question": "Which description best defines stator?",
+      "answer": "the stationary part of a rotating electrical machine",
+      "distractors": [
+        "the rotating part of a machine",
+        "the mechanical component supporting a rotating shaft",
+        "shaft torque multiplied by angular shaft speed"
+      ],
+      "solution": "stator: the stationary part of a rotating electrical machine."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-rotor",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-67",
+      "question": "Which term describes the rotating part of a machine?",
+      "answer": "rotor",
+      "distractors": [
+        "air gap",
+        "end ring",
+        "starting torque"
+      ],
+      "solution": "rotor: the rotating part of a machine."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-rotor",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-68",
+      "question": "Which description best defines rotor?",
+      "answer": "the rotating part of a machine",
+      "distractors": [
+        "the clearance between rotor and stator magnetic structures",
+        "the conductor joining the ends of squirrel-cage rotor bars",
+        "the torque developed at standstill during motor starting"
+      ],
+      "solution": "rotor: the rotating part of a machine."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-air-gap",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-69",
+      "question": "Which term describes the clearance between rotor and stator magnetic structures?",
+      "answer": "air gap",
+      "distractors": [
+        "bearing",
+        "shaft torque",
+        "slip"
+      ],
+      "solution": "air gap: the clearance between rotor and stator magnetic structures."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-air-gap",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-70",
+      "question": "Which description best defines air gap?",
+      "answer": "the clearance between rotor and stator magnetic structures",
+      "distractors": [
+        "the mechanical component supporting a rotating shaft",
+        "the turning moment delivered at a machine shaft",
+        "the fractional difference between synchronous and rotor speed relative to synchronous speed"
+      ],
+      "solution": "air gap: the clearance between rotor and stator magnetic structures."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-bearing",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-71",
+      "question": "Which term describes the mechanical component supporting a rotating shaft?",
+      "answer": "bearing",
+      "distractors": [
+        "end ring",
+        "mechanical output power",
+        "synchronous speed"
+      ],
+      "solution": "bearing: the mechanical component supporting a rotating shaft."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-bearing",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-72",
+      "question": "Which description best defines bearing?",
+      "answer": "the mechanical component supporting a rotating shaft",
+      "distractors": [
+        "the conductor joining the ends of squirrel-cage rotor bars",
+        "shaft torque multiplied by angular shaft speed",
+        "the rotational speed of a fundamental rotating magnetic field"
+      ],
+      "solution": "bearing: the mechanical component supporting a rotating shaft."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-end-ring",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-73",
+      "question": "Which term describes the conductor joining the ends of squirrel-cage rotor bars?",
+      "answer": "end ring",
+      "distractors": [
+        "shaft torque",
+        "starting torque",
+        "stator"
+      ],
+      "solution": "end ring: the conductor joining the ends of squirrel-cage rotor bars."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-end-ring",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-74",
+      "question": "Which description best defines end ring?",
+      "answer": "the conductor joining the ends of squirrel-cage rotor bars",
+      "distractors": [
+        "the turning moment delivered at a machine shaft",
+        "the torque developed at standstill during motor starting",
+        "the stationary part of a rotating electrical machine"
+      ],
+      "solution": "end ring: the conductor joining the ends of squirrel-cage rotor bars."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-shaft-torque",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-75",
+      "question": "Which term describes the turning moment delivered at a machine shaft?",
+      "answer": "shaft torque",
+      "distractors": [
+        "mechanical output power",
+        "slip",
+        "rotor"
+      ],
+      "solution": "shaft torque: the turning moment delivered at a machine shaft."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-shaft-torque",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-76",
+      "question": "Which description best defines shaft torque?",
+      "answer": "the turning moment delivered at a machine shaft",
+      "distractors": [
+        "shaft torque multiplied by angular shaft speed",
+        "the fractional difference between synchronous and rotor speed relative to synchronous speed",
+        "the rotating part of a machine"
+      ],
+      "solution": "shaft torque: the turning moment delivered at a machine shaft."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-mechanical-output-power",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-77",
+      "question": "Which term describes shaft torque multiplied by angular shaft speed?",
+      "answer": "mechanical output power",
+      "distractors": [
+        "starting torque",
+        "synchronous speed",
+        "air gap"
+      ],
+      "solution": "mechanical output power: shaft torque multiplied by angular shaft speed."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-mechanical-output-power",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-78",
+      "question": "Which description best defines mechanical output power?",
+      "answer": "shaft torque multiplied by angular shaft speed",
+      "distractors": [
+        "the torque developed at standstill during motor starting",
+        "the rotational speed of a fundamental rotating magnetic field",
+        "the clearance between rotor and stator magnetic structures"
+      ],
+      "solution": "mechanical output power: shaft torque multiplied by angular shaft speed."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-starting-torque",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-79",
+      "question": "Which term describes the torque developed at standstill during motor starting?",
+      "answer": "starting torque",
+      "distractors": [
+        "slip",
+        "stator",
+        "bearing"
+      ],
+      "solution": "starting torque: the torque developed at standstill during motor starting."
+    },
+    {
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-starting-torque",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-80",
+      "question": "Which description best defines starting torque?",
+      "answer": "the torque developed at standstill during motor starting",
+      "distractors": [
+        "the fractional difference between synchronous and rotor speed relative to synchronous speed",
+        "the stationary part of a rotating electrical machine",
+        "the mechanical component supporting a rotating shaft"
+      ],
+      "solution": "starting torque: the torque developed at standstill during motor starting."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-busbar",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-81",
+      "question": "Which term describes a common conductor for connecting multiple electrical circuits?",
+      "answer": "busbar",
+      "distractors": [
+        "feeder",
+        "load factor",
+        "diversity factor"
+      ],
+      "solution": "busbar: a common conductor for connecting multiple electrical circuits."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-busbar",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-82",
+      "question": "Which description best defines busbar?",
+      "answer": "a common conductor for connecting multiple electrical circuits",
+      "distractors": [
+        "a circuit carrying power from a supply point toward distribution loads",
+        "average demand divided by maximum demand for the same interval",
+        "sum of individual maximum demands divided by coincident group maximum demand"
+      ],
+      "solution": "busbar: a common conductor for connecting multiple electrical circuits."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-feeder",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-83",
+      "question": "Which term describes a circuit carrying power from a supply point toward distribution loads?",
+      "answer": "feeder",
+      "distractors": [
+        "substation",
+        "capacity factor",
+        "single-line diagram"
+      ],
+      "solution": "feeder: a circuit carrying power from a supply point toward distribution loads."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-feeder",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-84",
+      "question": "Which description best defines feeder?",
+      "answer": "a circuit carrying power from a supply point toward distribution loads",
+      "distractors": [
+        "a facility for switching, transforming or controlling electric power",
+        "actual generated energy divided by rated capacity times total elapsed time",
+        "a simplified representative one-line drawing of a three-phase network"
+      ],
+      "solution": "feeder: a circuit carrying power from a supply point toward distribution loads."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-substation",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-85",
+      "question": "Which term describes a facility for switching, transforming or controlling electric power?",
+      "answer": "substation",
+      "distractors": [
+        "load factor",
+        "demand factor",
+        "line voltage"
+      ],
+      "solution": "substation: a facility for switching, transforming or controlling electric power."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-substation",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-86",
+      "question": "Which description best defines substation?",
+      "answer": "a facility for switching, transforming or controlling electric power",
+      "distractors": [
+        "average demand divided by maximum demand for the same interval",
+        "maximum demand divided by total connected load",
+        "the potential difference between two phase conductors"
+      ],
+      "solution": "substation: a facility for switching, transforming or controlling electric power."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-load-factor",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-87",
+      "question": "Which term describes average demand divided by maximum demand for the same interval?",
+      "answer": "load factor",
+      "distractors": [
+        "capacity factor",
+        "diversity factor",
+        "phase voltage"
+      ],
+      "solution": "load factor: average demand divided by maximum demand for the same interval."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-load-factor",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-88",
+      "question": "Which description best defines load factor?",
+      "answer": "average demand divided by maximum demand for the same interval",
+      "distractors": [
+        "actual generated energy divided by rated capacity times total elapsed time",
+        "sum of individual maximum demands divided by coincident group maximum demand",
+        "the voltage across an individual phase winding or load"
+      ],
+      "solution": "load factor: average demand divided by maximum demand for the same interval."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-capacity-factor",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-89",
+      "question": "Which term describes actual generated energy divided by rated capacity times total elapsed time?",
+      "answer": "capacity factor",
+      "distractors": [
+        "demand factor",
+        "single-line diagram",
+        "busbar"
+      ],
+      "solution": "capacity factor: actual generated energy divided by rated capacity times total elapsed time."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-capacity-factor",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-90",
+      "question": "Which description best defines capacity factor?",
+      "answer": "actual generated energy divided by rated capacity times total elapsed time",
+      "distractors": [
+        "maximum demand divided by total connected load",
+        "a simplified representative one-line drawing of a three-phase network",
+        "a common conductor for connecting multiple electrical circuits"
+      ],
+      "solution": "capacity factor: actual generated energy divided by rated capacity times total elapsed time."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-demand-factor",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-91",
+      "question": "Which term describes maximum demand divided by total connected load?",
+      "answer": "demand factor",
+      "distractors": [
+        "diversity factor",
+        "line voltage",
+        "feeder"
+      ],
+      "solution": "demand factor: maximum demand divided by total connected load."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-demand-factor",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-92",
+      "question": "Which description best defines demand factor?",
+      "answer": "maximum demand divided by total connected load",
+      "distractors": [
+        "sum of individual maximum demands divided by coincident group maximum demand",
+        "the potential difference between two phase conductors",
+        "a circuit carrying power from a supply point toward distribution loads"
+      ],
+      "solution": "demand factor: maximum demand divided by total connected load."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-diversity-factor",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-93",
+      "question": "Which term describes sum of individual maximum demands divided by coincident group maximum demand?",
+      "answer": "diversity factor",
+      "distractors": [
+        "single-line diagram",
+        "phase voltage",
+        "substation"
+      ],
+      "solution": "diversity factor: sum of individual maximum demands divided by coincident group maximum demand."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-diversity-factor",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-94",
+      "question": "Which description best defines diversity factor?",
+      "answer": "sum of individual maximum demands divided by coincident group maximum demand",
+      "distractors": [
+        "a simplified representative one-line drawing of a three-phase network",
+        "the voltage across an individual phase winding or load",
+        "a facility for switching, transforming or controlling electric power"
+      ],
+      "solution": "diversity factor: sum of individual maximum demands divided by coincident group maximum demand."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-single-line-diagram",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-95",
+      "question": "Which term describes a simplified representative one-line drawing of a three-phase network?",
+      "answer": "single-line diagram",
+      "distractors": [
+        "line voltage",
+        "busbar",
+        "load factor"
+      ],
+      "solution": "single-line diagram: a simplified representative one-line drawing of a three-phase network."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-single-line-diagram",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-96",
+      "question": "Which description best defines single-line diagram?",
+      "answer": "a simplified representative one-line drawing of a three-phase network",
+      "distractors": [
+        "the potential difference between two phase conductors",
+        "a common conductor for connecting multiple electrical circuits",
+        "average demand divided by maximum demand for the same interval"
+      ],
+      "solution": "single-line diagram: a simplified representative one-line drawing of a three-phase network."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-line-voltage",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-97",
+      "question": "Which term describes the potential difference between two phase conductors?",
+      "answer": "line voltage",
+      "distractors": [
+        "phase voltage",
+        "feeder",
+        "capacity factor"
+      ],
+      "solution": "line voltage: the potential difference between two phase conductors."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-line-voltage",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-98",
+      "question": "Which description best defines line voltage?",
+      "answer": "the potential difference between two phase conductors",
+      "distractors": [
+        "the voltage across an individual phase winding or load",
+        "a circuit carrying power from a supply point toward distribution loads",
+        "actual generated energy divided by rated capacity times total elapsed time"
+      ],
+      "solution": "line voltage: the potential difference between two phase conductors."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-phase-voltage",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-99",
+      "question": "Which term describes the voltage across an individual phase winding or load?",
+      "answer": "phase voltage",
+      "distractors": [
+        "busbar",
+        "substation",
+        "demand factor"
+      ],
+      "solution": "phase voltage: the voltage across an individual phase winding or load."
+    },
+    {
+      "subject": "EE",
+      "topic": "Power System Analysis",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-phase-voltage",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-100",
+      "question": "Which description best defines phase voltage?",
+      "answer": "the voltage across an individual phase winding or load",
+      "distractors": [
+        "a common conductor for connecting multiple electrical circuits",
+        "a facility for switching, transforming or controlling electric power",
+        "maximum demand divided by total connected load"
+      ],
+      "solution": "phase voltage: the voltage across an individual phase winding or load."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-resolution",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-101",
+      "question": "Which term describes smallest distinguishable change in an instrument indication?",
+      "answer": "resolution",
+      "distractors": [
+        "repeatability",
+        "calibration",
+        "oscilloscope"
+      ],
+      "solution": "resolution: smallest distinguishable change in an instrument indication."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-resolution",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-102",
+      "question": "Which description best defines resolution?",
+      "answer": "smallest distinguishable change in an instrument indication",
+      "distractors": [
+        "agreement of repeated measurements under the same conditions",
+        "establishing the relationship between instrument indications and reference values",
+        "an instrument displaying electrical waveforms versus time"
+      ],
+      "solution": "resolution: smallest distinguishable change in an instrument indication."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-repeatability",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-103",
+      "question": "Which term describes agreement of repeated measurements under the same conditions?",
+      "answer": "repeatability",
+      "distractors": [
+        "sensitivity",
+        "offset error",
+        "voltmeter"
+      ],
+      "solution": "repeatability: agreement of repeated measurements under the same conditions."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-repeatability",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-104",
+      "question": "Which description best defines repeatability?",
+      "answer": "agreement of repeated measurements under the same conditions",
+      "distractors": [
+        "change in instrument indication per change in input quantity",
+        "a reading displacement present at zero input",
+        "an instrument measuring potential difference"
+      ],
+      "solution": "repeatability: agreement of repeated measurements under the same conditions."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-sensitivity",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-105",
+      "question": "Which term describes change in instrument indication per change in input quantity?",
+      "answer": "sensitivity",
+      "distractors": [
+        "calibration",
+        "full-scale value",
+        "ammeter"
+      ],
+      "solution": "sensitivity: change in instrument indication per change in input quantity."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-sensitivity",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-106",
+      "question": "Which description best defines sensitivity?",
+      "answer": "change in instrument indication per change in input quantity",
+      "distractors": [
+        "establishing the relationship between instrument indications and reference values",
+        "the upper end of a specified measurement range",
+        "an instrument measuring electrical current"
+      ],
+      "solution": "sensitivity: change in instrument indication per change in input quantity."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-calibration",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-107",
+      "question": "Which term describes establishing the relationship between instrument indications and reference values?",
+      "answer": "calibration",
+      "distractors": [
+        "offset error",
+        "oscilloscope",
+        "wattmeter"
+      ],
+      "solution": "calibration: establishing the relationship between instrument indications and reference values."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-calibration",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-108",
+      "question": "Which description best defines calibration?",
+      "answer": "establishing the relationship between instrument indications and reference values",
+      "distractors": [
+        "a reading displacement present at zero input",
+        "an instrument displaying electrical waveforms versus time",
+        "an instrument measuring real electrical power"
+      ],
+      "solution": "calibration: establishing the relationship between instrument indications and reference values."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-offset-error",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-109",
+      "question": "Which term describes a reading displacement present at zero input?",
+      "answer": "offset error",
+      "distractors": [
+        "full-scale value",
+        "voltmeter",
+        "resolution"
+      ],
+      "solution": "offset error: a reading displacement present at zero input."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-offset-error",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-110",
+      "question": "Which description best defines offset error?",
+      "answer": "a reading displacement present at zero input",
+      "distractors": [
+        "the upper end of a specified measurement range",
+        "an instrument measuring potential difference",
+        "smallest distinguishable change in an instrument indication"
+      ],
+      "solution": "offset error: a reading displacement present at zero input."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-full-scale-value",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-111",
+      "question": "Which term describes the upper end of a specified measurement range?",
+      "answer": "full-scale value",
+      "distractors": [
+        "oscilloscope",
+        "ammeter",
+        "repeatability"
+      ],
+      "solution": "full-scale value: the upper end of a specified measurement range."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-full-scale-value",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-112",
+      "question": "Which description best defines full-scale value?",
+      "answer": "the upper end of a specified measurement range",
+      "distractors": [
+        "an instrument displaying electrical waveforms versus time",
+        "an instrument measuring electrical current",
+        "agreement of repeated measurements under the same conditions"
+      ],
+      "solution": "full-scale value: the upper end of a specified measurement range."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-oscilloscope",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-113",
+      "question": "Which term describes an instrument displaying electrical waveforms versus time?",
+      "answer": "oscilloscope",
+      "distractors": [
+        "voltmeter",
+        "wattmeter",
+        "sensitivity"
+      ],
+      "solution": "oscilloscope: an instrument displaying electrical waveforms versus time."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-oscilloscope",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-114",
+      "question": "Which description best defines oscilloscope?",
+      "answer": "an instrument displaying electrical waveforms versus time",
+      "distractors": [
+        "an instrument measuring potential difference",
+        "an instrument measuring real electrical power",
+        "change in instrument indication per change in input quantity"
+      ],
+      "solution": "oscilloscope: an instrument displaying electrical waveforms versus time."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-voltmeter",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-115",
+      "question": "Which term describes an instrument measuring potential difference?",
+      "answer": "voltmeter",
+      "distractors": [
+        "ammeter",
+        "resolution",
+        "calibration"
+      ],
+      "solution": "voltmeter: an instrument measuring potential difference."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-voltmeter",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-116",
+      "question": "Which description best defines voltmeter?",
+      "answer": "an instrument measuring potential difference",
+      "distractors": [
+        "an instrument measuring electrical current",
+        "smallest distinguishable change in an instrument indication",
+        "establishing the relationship between instrument indications and reference values"
+      ],
+      "solution": "voltmeter: an instrument measuring potential difference."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-ammeter",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-117",
+      "question": "Which term describes an instrument measuring electrical current?",
+      "answer": "ammeter",
+      "distractors": [
+        "wattmeter",
+        "repeatability",
+        "offset error"
+      ],
+      "solution": "ammeter: an instrument measuring electrical current."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-ammeter",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-118",
+      "question": "Which description best defines ammeter?",
+      "answer": "an instrument measuring electrical current",
+      "distractors": [
+        "an instrument measuring real electrical power",
+        "agreement of repeated measurements under the same conditions",
+        "a reading displacement present at zero input"
+      ],
+      "solution": "ammeter: an instrument measuring electrical current."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-wattmeter",
+      "learningStage": 1,
+      "id": "ve-foundation-theory-ee-119",
+      "question": "Which term describes an instrument measuring real electrical power?",
+      "answer": "wattmeter",
+      "distractors": [
+        "resolution",
+        "sensitivity",
+        "full-scale value"
+      ],
+      "solution": "wattmeter: an instrument measuring real electrical power."
+    },
+    {
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "difficulty": "easy",
+      "methodFamily": "theory-EE-wattmeter",
+      "learningStage": 2,
+      "id": "ve-foundation-theory-ee-120",
+      "question": "Which description best defines wattmeter?",
+      "answer": "an instrument measuring real electrical power",
+      "distractors": [
+        "smallest distinguishable change in an instrument indication",
+        "change in instrument indication per change in input quantity",
+        "the upper end of a specified measurement range"
+      ],
+      "solution": "wattmeter: an instrument measuring real electrical power."
     }
   ]
 };
