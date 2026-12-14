@@ -104,8 +104,9 @@
     function veQuizModeLabel(mode){return ({THEORY:'Theory',SOLVING:'Solving',MIXED:'Mixed'})[veQuizMode(mode)];}
     function veQuizQuota(mode,total=50){mode=veQuizMode(mode);const solving=mode==='THEORY'?0:mode==='SOLVING'?total:total-Math.round(total*.3);return {solving,theory:total-solving};}
     function veSyncQuizModes(){document.querySelectorAll('[data-quiz-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quizMode===selectedQuizMode)));const n=document.getElementById('ve-regular-mode-note');if(n)n.textContent=({THEORY:'50 theoretical questions',SOLVING:'50 calculation problems',MIXED:'35 solving + 15 theory'})[selectedQuizMode]+' · Solutions after answering';}
-    function vePickQuizMode(mode){selectedQuizMode=veQuizMode(mode);veSyncQuizModes();syncGatePickerUI(selectedGateSubject);}
-    function veConfirmQuizChange(user){const count=user?.dailyItems?.length||0;return !count||((user.dailyReviewedIds||[]).length>=count)||confirm('Replace unfinished practice set? Your answer history is retained.');}
+    function vePickQuizMode(mode){if(!veConfirmQuizChange(getActiveUser()))return;selectedQuizMode=veQuizMode(mode);veSyncQuizModes();syncGatePickerUI(selectedGateSubject);}
+    function veQuizLocked(user){const items=user?.dailyItems||[];return items.length>0&&!veDeckExpired(items)&&items.some(q=>typeof user?.dailyAnswers?.[q.id]?.pickedCorrect!=='boolean');}
+    function veConfirmQuizChange(user){if(!veQuizLocked(user))return true;showToast('Finish the active quiz before choosing another subject, mode or set.');return false;}
     let exerciseDeckOpened = false;
 
     const EXERCISE_QUESTION_BANK = {
@@ -12194,7 +12195,7 @@
       const current = normalizeSubject(subj);
       document.querySelectorAll('.exercise-subj-btn').forEach(btn => {
         const isSelected = current && btn.dataset.subj === current;
-        btn.disabled = false;
+        btn.disabled = veQuizLocked(getActiveUser());
         btn.className = isSelected
           ? 'exercise-subj-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950 transition'
           : 'exercise-subj-btn px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition';
@@ -12241,6 +12242,7 @@
     }
 
     function previewGateSubject(subj) {
+      if(!veConfirmQuizChange(getActiveUser()))return;
       syncGatePickerUI(subj);
     }
 
@@ -12256,7 +12258,10 @@
         Array.isArray(user?.dailyItems) &&
         user.dailyItems.length > 0;
 
+      const locked=veQuizLocked(user);if(locked){exerciseDeckOpened=true;activeExerciseSubject=chosenSubj;selectedQuizMode=veDeckMode(user.dailyItems);}
       const showGate = !exerciseDeckOpened || !chosenSubj || !hasDeck;
+      for(const el of headerEl.querySelectorAll('button'))if(el.id==='exercise-reshuffle-btn'||el.hasAttribute('data-subj')||String(el.getAttribute('onclick')).includes('returnToLevelPicker')){el.disabled=locked;el.classList.toggle('opacity-50',locked);}
+      const lockNote=document.getElementById('ve-quiz-lock-note');if(lockNote)lockNote.textContent=locked?'Quiz locked to this subject and mode until all questions are answered.':'Choose a new set when ready.';
 
       if (showGate) {
         veSyncQuizModes();
@@ -12273,6 +12278,7 @@
 
     function returnToLevelPicker() {
       const user = getActiveUser();
+      if(!veConfirmQuizChange(user))return;
       exerciseDeckOpened = false;
       selectedGateSubject = normalizeSubject(user?.dailySubject || activeExerciseSubject);
       selectedQuizMode = veDeckMode(user?.dailyItems);
@@ -12693,7 +12699,7 @@ function calculatorSymbols(value = '') {
 
     function veEvaluatedAnswers(user){return Object.fromEntries(Object.entries(user?.dailyAnswers||{}).filter(([id,a])=>a?.evaluatedSet===true&&typeof a.pickedCorrect==='boolean'));}
     function veCompletedStats(user){const stats={MATH:{attempts:0,correct:0},ESAS:{attempts:0,correct:0},EE:{attempts:0,correct:0}};for(const a of Object.values(veEvaluatedAnswers(user))){if(stats[a.subject]){stats[a.subject].attempts++;if(a.pickedCorrect)stats[a.subject].correct++;}}return stats;}
-    function veDeckExpired(items){if(!Array.isArray(items)||!items.length)return false;const m=String(items[0].id||'').match(/__(\d{13})_[a-z0-9]+$/);return !m||Date.now()-Number(m[1])>=86400000;}
+    function veDeckExpired(items){if(!Array.isArray(items)||!items.length)return false;if(items[0]?.quizLockVersion===1)return false;const m=String(items[0].id||'').match(/__(\d{13})_[a-z0-9]+$/);return !m||Date.now()-Number(m[1])>=86400000;}
     function veExpireDeck(user){if(!user||!veDeckExpired(user.dailyItems))return false;user.dailyItems=[];user.dailyQuestionIds=[];user.dailyReviewedIds=[];exerciseDeckOpened=false;Object.keys(exerciseSessionChoicesCache).forEach(k=>delete exerciseSessionChoicesCache[k]);return true;}
     function computeAnalyticsBreakdown(user) {
       const answers = veEvaluatedAnswers(user);
@@ -13051,7 +13057,8 @@ function calculatorSymbols(value = '') {
       if (!cloudRow) return localProfile;
       const cloudProfile = mapRowToProfile(cloudRow, currentAuthUser || { id: localProfile.id, email: localProfile.email });
 
-      const activeDailyItems = (localProfile.dailyItems || []).filter(Boolean);
+      const remoteLocked=veQuizLocked(cloudProfile);const localItems=(localProfile.dailyItems||[]).filter(Boolean);
+      const activeDailyItems = (remoteLocked&&cloudProfile.dailyItems[0]?.id!==localItems[0]?.id?cloudProfile.dailyItems:localItems).filter(Boolean);
       if(veDeckExpired(activeDailyItems))activeDailyItems.length=0;
       const validIds = new Set(activeDailyItems.map(i => i.id));
 
@@ -13103,7 +13110,7 @@ function calculatorSymbols(value = '') {
         workedItems: Array.from(workedMap.values()),
         customVaultItems: Array.from(vaultMap.values()),
         dailyDate: localProfile.dailyDate || cloudProfile.dailyDate || getLocalDateKey(),
-        dailySubject: normalizeSubject(localProfile.dailySubject) || normalizeSubject(cloudProfile.dailySubject) || '',
+        dailySubject: normalizeSubject(activeDailyItems[0]?.subject) || normalizeSubject(localProfile.dailySubject) || normalizeSubject(cloudProfile.dailySubject) || '',
         dailyDifficulty: 'RANDOM',
         dailyItems: activeDailyItems,
         dailyQuestionIds: activeQuestionIds,
@@ -13345,34 +13352,6 @@ function veGuidedState(records,track){
 }
 function veGuidedNext(track,records){const state=veGuidedState(records,track.id);return {state,item:state.done?null:track.items.find(q=>q.learningStage===state.next&&!state.used.has(q.id))||null};}
 
-let veGuidedTrack=null,veGuidedOwner=null;
-window.veCloseGuided=function(){veGuidedTrack=null;veGuidedOwner=null;const root=document.getElementById('ve-guided-quiz');if(root){root.classList.add('hidden');root.replaceChildren();}};
-window.veOpenGuided=function(){const u=getActiveUser(),root=document.getElementById('ve-guided-quiz');if(!u?.id||currentAuthUser?.id!==u.id||!root)return;veGuidedOwner=u.id;veGuidedTrack=null;root.classList.remove('hidden');veRenderGuided();};
-function veRenderGuided(){
- const u=getActiveUser(),root=document.getElementById('ve-guided-quiz');if(!u?.id||u.id!==veGuidedOwner||currentAuthUser?.id!==u.id||!root)return;root.replaceChildren();
- const el=(tag,txt,cls='')=>{const e=document.createElement(tag);e.textContent=txt;e.className=cls;root.append(e);return e;};
- const btn=(txt,fn)=>{const b=el('button',txt,'w-full text-left rounded-xl border border-[#1E3A5F] bg-[#0A192F] p-3 text-xs text-slate-200 hover:border-amber-400');b.type='button';b.onclick=fn;return b;};
- el('h3','Five-stage guided practice','font-bold text-white');el('p','1 Foundation · 2 Reinforcement · 3 Transition · 4 Application · 5 Challenge','text-xs text-slate-400');btn('Close guided practice',()=>window.veCloseGuided());
- const tracks=veGuidedBank(),records=Object.values(u.dailyAnswers||{});
- if(!veGuidedTrack){for(const t of tracks){const st=veGuidedState(records,t.id);btn(t.subject+' · '+t.title+' · '+(st.done?'Completed':'Stage '+st.next+'/5'),()=>{veGuidedTrack=t.id;veRenderGuided();});}return;}
- const track=tracks.find(t=>t.id===veGuidedTrack);if(!track){veGuidedTrack=null;veRenderGuided();return;}
- btn('Choose another topic',()=>{veGuidedTrack=null;veRenderGuided();});
- const {state,item:q}=veGuidedNext(track,records);
- el('p',track.title+' · '+(state.done?'Completed':VE_STAGE_NAMES[state.next-1]+' ('+state.next+'/5)'),'font-bold text-amber-300 text-xs');
- if(!q){el('p',state.done?'You completed all five stages. Continue with another topic.':'No fresh verified variant remains at this stage. Review the Vault or choose another topic.','text-sm text-slate-300');return;}
- el('p',q.question,'text-sm text-white');let answered=false;const choices=pickRandomItems([q.answer,...q.distractors],4),buttons=[];
- for(const choice of choices)buttons.push(btn(choice,async()=>{
-  const active=getActiveUser();if(answered||active?.id!==u.id||currentAuthUser?.id!==u.id||veGuidedOwner!==u.id||veGuidedTrack!==track.id)return;
-  answered=true;for(const b of buttons)b.disabled=true;
-  const id='guided:'+crypto.randomUUID(),ok=choice===q.answer;
-  const record={guidedVersion:1,guidedAttemptId:id,originalItemId:q.id,methodFamily:track.id,learningStage:q.learningStage,pickedCorrect:ok,chosenText:choice,correctAnswer:q.answer,question:q.question,subject:q.subject,topic:q.topic,itemType:'FORMULA',answeredAt:new Date().toISOString()};
-  active.dailyAnswers=active.dailyAnswers||{};active.dailyAnswers[id]=record;
-  el('p',ok?'Correct.':'Not quite. Correct answer: '+q.answer,ok?'text-emerald-300 font-bold text-xs':'text-rose-300 font-bold text-xs');el('p',q.solution,'text-slate-300 text-xs');const status=el('p','Saving progress…','text-slate-400 text-xs');
-  try{saveLocalExerciseQuizState(active);await persistUserProfile(active);if(currentAuthUser?.id!==u.id||veGuidedOwner!==u.id||veGuidedTrack!==track.id)return;if(!ok)await veSaveVaultRecord('mistake',{...record,id:crypto.randomUUID(),itemId:id,at:record.answeredAt}).catch(()=>{});status.textContent='Progress recorded on this device; cloud sync may be pending.';}catch{status.textContent='Cloud sync unavailable.';}
-  if(currentAuthUser?.id===u.id&&veGuidedOwner===u.id&&veGuidedTrack===track.id)btn('Continue',()=>veRenderGuided());
- }));
-}
-
     function veMasteryDifficulty(item) {
       const raw=item?.masteryDifficulty ?? item?.difficulty ?? item?.level;
       if (raw===2 || /^(hard|advanced|difficult)$/i.test(String(raw))) return 2;
@@ -13420,44 +13399,53 @@ function veRenderGuided(){
     }
 
     function buildBalancedRandomQuiz(pool,total=50,user=null,mode='MIXED') {
-      const unique=[],ids=new Set(),prompts=new Set();
-      for(const item of pool||[]){
+      const subject=pool?.[0]?.subject,tracks=veGuidedBank().filter(t=>t.subject===subject),unique=[],ids=new Set(),prompts=new Set();
+      for(const item of [...(pool||[]),...tracks.flatMap(t=>t.items.filter(q=>q.learningStage<=2))]){
         if(!item?.id||!item?.question||!String(item.answer??'').trim())continue;
         const id=String(item.originalItemId||item.id).split('__')[0],prompt=veMasteryIdentity(item,id);
-        if(ids.has(id)||prompts.has(prompt))continue;
-        ids.add(id);prompts.add(prompt);unique.push(item);
+        if(ids.has(id)||prompts.has(prompt))continue;ids.add(id);prompts.add(prompt);unique.push(item);
       }
-      const mastery=veMasteryStates(user);
-      const {solving:targetSolving,theory:targetTheory}=veQuizQuota(mode,total);
+      const mastery=veMasteryStates(user),history=Object.values(user?.dailyAnswers||{}),seen=new Set(history.map(a=>a.originalItemId)),used=new Set();
+      const quota=veQuizQuota(mode,total),blocks=[];
+      for(const t of tracks){
+        if(quota.solving-blocks.length<5)break;
+        const block=[];
+        for(let stage=1;stage<=5;stage++){
+          const options=t.items.filter(q=>q.learningStage===stage&&!used.has(q.id));
+          const fresh=options.filter(q=>!seen.has(q.id)),q=pickRandomItems(fresh.length?fresh:options,1)[0];
+          if(q)block.push({...q,veAdaptiveTrack:t.id,veAdaptiveBlock:t.id+'-block'});
+        }
+        if(block.length===5){blocks.push(...block);for(const q of block)used.add(q.id);}
+      }
       function select(kind,count){
         const groups=new Map();
-        for(const item of unique){
-          if(classifyExerciseItem(item)!==kind)continue;
-          const topic=veMasteryTopic(item),state=mastery.get(topic)||{level:0,attempts:0,missed:0};
-          const difficulty=veMasteryDifficulty(item);
-          if(difficulty>state.level)continue;
-          if(!groups.has(topic))groups.set(topic,{state,items:[],used:0});
-          groups.get(topic).items.push({item,difficulty,tie:Math.random()});
-        }
-        const available=[...groups.values()];
-        for(const group of available)group.items.sort((a,b)=>b.difficulty-a.difficulty||a.tie-b.tie);
-        const picked=[];
+        for(const q of unique.filter(q=>!used.has(q.id)&&classifyExerciseItem(q)===kind)){const key=veMasteryTopic(q),st=mastery.get(key)||{level:0,missed:0,attempts:0};if(!groups.has(key))groups.set(key,{st,used:0,items:[]});groups.get(key).items.push({q,priority:(seen.has(q.id)?100:0)+(veMasteryDifficulty(q)>st.level?20:0)+Math.random()});}
+        const gs=[...groups.values()],picked=[],families=new Set();
         while(picked.length<count){
-          const candidates=available.filter(g=>g.items.length);
-          if(!candidates.length)break;
-          // One question per topic per round where possible; weak topics win ties.
-          const min=Math.min(...candidates.map(g=>g.used));
-          const round=candidates.filter(g=>g.used===min);
-          const ranked=round.map(g=>({g,rank:-Math.log(Math.max(Math.random(),1e-12))/(1+3*g.state.missed/(g.state.attempts+2))})).sort((a,b)=>a.rank-b.rank);
-          const group=ranked[0].g;group.used++;picked.push(group.items.shift().item);
-        }
-        return picked;
+          const avail=gs.flatMap(g=>g.items.map(x=>({g,x})));if(!avail.length)break;
+          const unseen=avail.filter(({x})=>!seen.has(x.q.id)),eligible=unseen.length?unseen:avail;
+          const freshFamily=eligible.filter(({x})=>!families.has(x.q.methodFamily||x.q.id));
+          const options=freshFamily.length?freshFamily:eligible;
+          options.sort((a,b)=>a.x.priority-b.x.priority+(a.g.used-b.g.used)*2);
+          const {g,x}=options[0];g.items.splice(g.items.indexOf(x),1);g.used++;
+          const q=x.q;families.add(q.methodFamily||q.id);used.add(q.id);picked.push(q);
+        }return picked;
       }
-      const solving=select('SOLVING',targetSolving),theory=select('THEORY',targetTheory);
-      const items=pickRandomItems([...solving,...theory],total);
-      return {items,solvingCount:solving.length,theoryCount:theory.length,short:total-items.length};
+      const solving=select('SOLVING',quota.solving-blocks.length),theory=select('THEORY',quota.theory);
+      return {items:[...blocks,...pickRandomItems([...solving,...theory],total-blocks.length)],solvingCount:solving.length+blocks.length,theoryCount:theory.length,short:total-solving.length-theory.length-blocks.length};
     }
-
+    function veAdaptNextQuizSlot(user,itemId,correct){
+      const items=user.dailyItems||[],idx=items.findIndex(q=>q.id===itemId),q=items[idx],next=items[idx+1];
+      if(!q?.veAdaptiveBlock||next?.veAdaptiveBlock!==q.veAdaptiveBlock||user.dailyAnswers?.[next.id])return;
+      const prev=items[idx-1],previousWrong=prev?.veAdaptiveBlock===q.veAdaptiveBlock&&user.dailyAnswers?.[prev.id]?.pickedCorrect===false;
+      const stage=correct?Math.min(5,q.learningStage+1):Math.max(1,q.learningStage-(previousWrong?1:0));
+      if(next.learningStage===stage)return;
+      const track=veGuidedBank().find(t=>t.id===q.veAdaptiveTrack);if(!track)return;
+      const used=new Set(items.map(x=>x.originalItemId||x.id));const candidate=track.items.find(x=>x.learningStage===stage&&!used.has(x.id));
+      if(!candidate)return;
+      items[idx+1]={...candidate,id:next.id,originalItemId:candidate.id,exerciseQuizMode:next.exerciseQuizMode,exerciseQuizQuota:next.exerciseQuizQuota,quizLockVersion:1,masteryVersion:1,masteryDifficulty:veMasteryDifficulty(candidate),veAdaptiveTrack:q.veAdaptiveTrack,veAdaptiveBlock:q.veAdaptiveBlock};
+      delete exerciseSessionChoicesCache[next.id];
+    }
     function pickRandomItems(arr, count = 50) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -13540,6 +13528,7 @@ function veRenderGuided(){
     async function ensureExerciseQuizSet(user, forceNewSet = false, requestedMode = null) {
       if (!user) return user;
       const expired=veExpireDeck(user);
+      if(veQuizLocked(user)){activeExerciseSubject=normalizeSubject(user.dailyItems[0].subject);user.dailySubject=activeExerciseSubject;exerciseDeckOpened=true;return user;}
       const localState = expired?null:readLocalExerciseQuizState(user);
 
       const subj = normalizeSubject(activeExerciseSubject) || normalizeSubject(user.dailySubject);
@@ -13597,10 +13586,11 @@ function veRenderGuided(){
         user.dailyQuizMix = { solving: balanced.solvingCount, theory: balanced.theoryCount, short: balanced.short };
         user.dailyDate = getLocalDateKey();
         user.dailySubject = subj;
-        user.dailyItems = picked.map(i => ({...i, exerciseQuizMode: mode, exerciseQuizQuota: veQuizQuota(mode), masteryVersion: 1, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
+        user.dailyItems = picked.map(i => ({...i, exerciseQuizMode: mode, exerciseQuizQuota: veQuizQuota(mode), quizLockVersion:1, masteryVersion: 1, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
         user.dailyQuestionIds = user.dailyItems.map(i => i.id);
         user.dailyReviewedIds = [];
         await persistUserProfile(user);
+        if(currentUserProfile?.id===user.id)user=currentUserProfile;
       } else {
         saveLocalExerciseQuizState(user);
       }
@@ -13612,7 +13602,7 @@ function veRenderGuided(){
     async function reshuffleExerciseQuestions() {
       const activeUser = getActiveUser();
       if (!activeUser) return;
-      if((activeUser.dailyReviewedIds||[]).length && (activeUser.dailyReviewedIds||[]).length < (activeUser.dailyItems||[]).length && !confirm('Discard unfinished quiz progress? Mistakes remain saved.'))return;
+      if(!veConfirmQuizChange(activeUser))return;
       const subj = normalizeSubject(activeUser.dailySubject || activeExerciseSubject) || 'EE';
       activeExerciseSubject = subj;
       activeUser.dailySubject = subj;
@@ -13642,6 +13632,8 @@ function veRenderGuided(){
         return;
       }
 
+      const firstUnanswered=(activeUser.dailyItems||[]).find(q=>typeof activeUser.dailyAnswers?.[q.id]?.pickedCorrect!=='boolean');
+      if(firstUnanswered?.id!==itemId)return;
       const choicesContainer = document.getElementById(`exercise-choices-${idx}`);
       const feedbackEl = document.getElementById(`exercise-feedback-${idx}`);
       if (!choicesContainer) return;
@@ -13712,6 +13704,7 @@ function veRenderGuided(){
         pickedCorrect,
         masteryVersion: 1,
         masteryDifficulty: veMasteryDifficulty(item),
+        learningStage:item?.learningStage||null,methodFamily:item?.methodFamily||null,
         answeredAt: new Date().toISOString(),
         originalItemId: item?.originalItemId || item?.id || itemId,
         question: String(item?.question || '').slice(0,12000),
@@ -13720,6 +13713,7 @@ function veRenderGuided(){
         itemType: isTheory ? 'THEORY' : 'FORMULA',
         topic: item?.topic || `[${subj === 'EE' ? 'EE Prof' : subj} • General Review]`
       };
+      veAdaptNextQuizSlot(activeUser,itemId,pickedCorrect);
       saveLocalExerciseQuizState(activeUser);
 
       if(!pickedCorrect) await veSaveVaultRecord('mistake',{...activeUser.dailyAnswers[itemId],id:crypto.randomUUID(),itemId,at:new Date().toISOString()}).catch(()=>{});
@@ -13805,7 +13799,7 @@ function veRenderGuided(){
       if (countEl) countEl.textContent = `${done} / ${total} Answered`;
       if (barEl) barEl.style.width = `${pct}%`;
       if (homeEl) homeEl.textContent = `${done} / ${total}`;
-      const note=document.getElementById('ve-quiz-eval-note');if(note)note.textContent=validIds.length&&done===total?'Practice results saved · '+total+' items'+(total<50?' (short set)':''):'Results after completing the available set · 24-hour limit';
+      const note=document.getElementById('ve-quiz-eval-note');if(note)note.textContent=validIds.length&&done===total?'Practice results saved · '+total+' items'+(total<50?' (short set)':''):'Finish the active set to unlock subject and mode selection.';
       const setHome=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
       setHome('ve-home-review-pct',`${pct}%`);setHome('ve-home-goal-count',`${Math.min(done,10)} / 10`);setHome('ve-review-subject',`${normalizeSubject(user.dailySubject || activeExerciseSubject) || 'Choose a subject'} · Exercise Quiz`);
       const reviewBar=document.getElementById('ve-home-review-bar');if(reviewBar)reviewBar.style.width=`${pct}%`;
@@ -13860,7 +13854,9 @@ function veRenderGuided(){
       const savedAnswers = user.dailyAnswers || {};
       const distractorPool = [...dailyItems, ...(user.workedItems || [])];
 
+      const firstUnansweredIdx=dailyItems.findIndex(q=>typeof savedAnswers[q.id]?.pickedCorrect!=='boolean');
       dailyItems.forEach((item, idx) => {
+        if(firstUnansweredIdx>=0&&idx>firstUnansweredIdx)return;
         const badgeColor = item.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
                            item.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
                            'text-amber-400 bg-amber-400/15';
@@ -13928,6 +13924,7 @@ function veRenderGuided(){
               <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${escapeHtml(item.subject)}</span>
               <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-[#0A192F] text-slate-300 border border-[#1E3A5F]">${isConceptual ? 'Theoretical' : 'Solving'}</span>
               ${item.topic ? `<span class="text-[9px] font-mono-code text-slate-400">${escapeHtml(item.topic)}</span>` : ''}
+              ${item.veAdaptiveBlock?`<span class="text-[9px] text-amber-300">Stage ${item.learningStage}/5 · ${escapeHtml(VE_STAGE_NAMES[item.learningStage-1])}</span>`:''}
             </div>
             <span class="text-[10px] font-mono-code font-bold ${isDone ? 'text-emerald-400' : 'text-slate-400'}">
               ${isDone ? '✓ Answered' : 'Pick A–D'}
@@ -15951,7 +15948,6 @@ function veAnswersAgree(question,a,b) {
     function veCanUseEngineering(){return !!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);}
     function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'Beta / Owner':'🔒 Beta access';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
     function veResetRole(preserveClock=false){
-      window.veCloseGuided?.();
       document.getElementById('ve-scan-diagnostics')?.remove();
       if(!preserveClock){veClockRoleRefresh=null;veSolveClockClear();}else document.getElementById('ve-solve-clock')?.remove();
       const hybrid=document.getElementById('ve-hybrid-stats');if(hybrid){hybrid.open=false;hybrid.querySelectorAll('[data-hybrid]').forEach(e=>e.textContent='0');}

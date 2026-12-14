@@ -1,0 +1,18 @@
+{
+  "tests": 44,
+  "bank": {
+    "ESAS": {
+      "theory": 126,
+      "solving": 116
+    },
+    "MATH": {
+      "theory": 126,
+      "solving": 66
+    },
+    "EE": {
+      "theory": 126,
+      "solving": 116
+    }
+  },
+  "note": "Account lock and integrated scaling checked in extracted production functions; browser and server integration require separate test."
+}
