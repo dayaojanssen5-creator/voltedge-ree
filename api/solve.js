@@ -955,11 +955,16 @@ export default async function handler(req, res) {
     const pythonV3=useV3?await import('./_knowledge/python-v3-bridge.mjs'):null;
     const inputEvidenceV3=useV3?await import('./_knowledge/python-v3-evidence.mjs'):null;
     const directV3=useV3?await import('./_knowledge/v3-direct-transformer.mjs'):null;
+    const sourceFallbackV3=useV3?await import('./_knowledge/v3-source-fallback.mjs'):null;
     function v3PlanCandidate(item,q){
       if(!q||q.needsImage!==false||item.itemType==='THEORY')return item;
       // Independently grounded direct model is available for each item, not only single scans.
       const plan=directV3.directTransformerPlan(q,printedChoices);
-      if(plan&&inputEvidenceV3.checkPlanEvidence(plan,q.question).status==='source-matched')return {...item,pythonPlan:plan};
+      if(plan&&inputEvidenceV3.checkPlanEvidence(plan,q.question).status==='source-matched')return {...item,pythonPlan:plan,pythonPlanSource:'direct-transformer'};
+      const proposed=pythonV3.pythonRequests([item],[q],printedChoices);
+      if(inputEvidenceV3.screenPythonPlans(proposed,[q]).accepted.length)return {...item,pythonPlanSource:'ai'};
+      const fallback=sourceFallbackV3.sourceFallbackPlan(q);
+      if(fallback){const next={...item,pythonPlan:fallback,pythonPlanSource:'source-fallback'};if(inputEvidenceV3.screenPythonPlans(pythonV3.pythonRequests([next],[q],printedChoices),[q]).accepted.length)return next;}
       return item;
     }
     async function logNotice(kind,source){
@@ -1420,9 +1425,9 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             if(planState(next).done){
               // Keep the original answer for independent comparison against Python;
               // use only the repaired plan, not a fallback provider's answer.
-              recoveredById.set(item.batchId,{...prior,pythonPlan:next.pythonPlan});
+              recoveredById.set(item.batchId,{...prior,pythonPlan:next.pythonPlan,pythonPlanSource:next.pythonPlanSource||'ai'});
             }else if(prior.pythonPlan==null&&next.pythonPlan!=null){
-              recoveredById.set(item.batchId,{...prior,pythonPlan:next.pythonPlan});
+              recoveredById.set(item.batchId,{...prior,pythonPlan:next.pythonPlan,pythonPlanSource:next.pythonPlanSource||'ai'});
             }
           }
           if (recoveredById.size) {
@@ -1481,7 +1486,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const pendingMethods=[];
       const proposedPlans=pythonV3.pythonRequests(rawProblems,batch,printedChoices);
       const screened=inputEvidenceV3.screenPythonPlans(proposedPlans,batch);
-      const pythonPlanDiagnostics=rawProblems.map(item=>({id:item.batchId,status:item.itemType==='THEORY'?'theory':item.pythonPlan==null?'missing-plan':screened.accepted.some(p=>p.id===item.batchId)?'source-matched':screened.evidence.has(item.batchId)?'source-rejected':'unsupported-plan',issues:screened.evidence.get(item.batchId)?.issues||[]}));
+      const pythonPlanDiagnostics=rawProblems.map(item=>({id:item.batchId,source:item.pythonPlanSource||null,status:item.itemType==='THEORY'?'theory':item.pythonPlan==null?'missing-plan':screened.accepted.some(p=>p.id===item.batchId)?'source-matched':screened.evidence.has(item.batchId)?'source-rejected':'unsupported-plan',issues:screened.evidence.get(item.batchId)?.issues||[]}));
       const plans=screened.accepted;
       const pythonUrl='https://'+process.env.VERCEL_URL+'/api/python-v3';
       const pythonStarted=Date.now();

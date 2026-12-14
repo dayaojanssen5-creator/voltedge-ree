@@ -33,4 +33,8 @@ class Symbolic(unittest.TestCase):
   with self.assertRaises(ValueError): solve(['synchronous_speed'],'synchronous_rpm',{'frequency':q(60,'Hz'),'poles':q(3,'poles')},'rpm')
  def test_extra_givens(self):
   with self.assertRaises(ValueError): solve(['dc_ohm'],'resistance',{'voltage':q(20,'V'),'current':q(4,'A'),'power':q(80,'W')},'Ω')
+ def test_bjt_coupled_reverse(self):
+  for beta in (40,80,100,160):
+   for target,expected in [('base_current',4000/(beta+1)),('collector_current',4000*beta/(beta+1))]:
+    self.assertAlmostEqual(solve(['bjt_gain','bjt_kcl'],target,{'emitter_current':q(4,'mA'),'beta_gain':q(beta,'1')},'µA')['value'],expected)
 if __name__=='__main__':unittest.main()

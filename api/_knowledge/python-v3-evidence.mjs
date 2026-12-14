@@ -120,6 +120,12 @@ export function checkPlanEvidence(plan,question){
    if(counts.length&&new Set(counts).size===1&&counts[0]===g.value){matched.push(key);continue;}
    if(counts.length){issues.push('given-unconfirmed:'+key);continue;}
   }
+  if(key==='power_factor'&&['%','1','pu'].includes(u)&&!/\b(?:not|instead of|rather than|corrected|correction)\b/i.test(stem)){
+   const p=new RegExp('(?<![\\w.,])('+num+')\\s*(%)?\\s*(?:(?:lagging|leading)\\s+)?(?:power\\s+factor|pf)\\b','gi');
+   const values=[...stem.matchAll(p)].map(m=>number(m[1])/(m[2]?100:1));
+   if(values.length&&new Set(values).size===1&&near(values[0],u==='%'?g.value/100:g.value)){matched.push(key);continue;}
+   if(values.length){issues.push('given-unconfirmed:'+key);continue;}
+  }
   if(key==='load_fraction'&&['%','1','pu'].includes(u)&&!/\b(?:not|instead of|rather than|overload)\b/i.test(stem)){
    const values=[...stem.matchAll(/\b(?:at|operates at|operating at)\s+(\d+(?:\.\d+)?)\s*%\s+(?:(?:of\s+)?(?:full|rated)\s+)?load\b/gi)].map(m=>Number(m[1]));
    if(values.length&&new Set(values).size===1&&near(values[0],u==='%'?g.value:g.value*100)){matched.push(key);continue;}

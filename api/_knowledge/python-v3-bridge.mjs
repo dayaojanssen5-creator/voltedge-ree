@@ -39,6 +39,7 @@ function expandedApplicability(plan,stem){
 function closure(ids,family,givens){
  const known=new Set(Object.keys(givens));let changed=true;
  while(changed){changed=false;for(const id of ids){const unknown=family[id].filter(k=>!known.has(k));if(unknown.length===1){known.add(unknown[0]);changed=true;}}}
+ if(ids.includes('bjt_gain')&&ids.includes('bjt_kcl')&&known.has('emitter_current')&&known.has('beta_gain')){known.add('base_current');known.add('collector_current');}
  return known;
 }
 function selectChain(ids,family,givens,target){
@@ -74,7 +75,7 @@ export function pythonRequests(items,batch,choices){
    if(p.model==='bridge_rectifier_piv'&&(!/\bbridge\b/i.test(stem)||/cent(?:er|re)[ -]?tap/i.test(stem)))return [];
    if(p.model==='electron_escape_speed'&&(!/\belectron/i.test(stem)||!/work function/i.test(stem)))return [];
    if(p.model.includes('rectifier')&&/\b(?:filtered|capacitor filter|forward drop|forward resistance|nonideal|non-ideal)\b/i.test(stem))return [];
-   const givens=Object.fromEntries(Object.entries(p.givens).map(([k,v])=>[k,{value:v?.value,unit:v?.unit==='1'&&['term_count','poles','primary_turns','secondary_turns'].includes(k)?({term_count:'terms',poles:'poles',primary_turns:'turns',secondary_turns:'turns'})[k]:v?.unit}]));
+   const givens=Object.fromEntries(Object.entries(p.givens).map(([k,v])=>[k,{value:v?.value,unit:['1','count','dimensionless','pole','turn','term'].includes(v?.unit)&&['term_count','poles','primary_turns','secondary_turns'].includes(k)?({term_count:'terms',poles:'poles',primary_turns:'turns',secondary_turns:'turns'})[k]:v?.unit}]));
    if(Object.keys(givens).length>8||Object.values(givens).some(v=>typeof v.value!=='number'||!Number.isFinite(v.value)||typeof v.unit!=='string'||v.unit.length>24)||p.output_unit.length>24)return [];
    const plan=p.model==='symbolic'?symbolicPlan(p,givens):{model:p.model,givens,output_unit:p.output_unit};
    return plan&&expandedApplicability(plan,stem)?[{id:q.id,plan,choices:choices(q.question)}]:[];

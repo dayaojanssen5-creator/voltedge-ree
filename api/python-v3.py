@@ -134,6 +134,18 @@ def calculate_symbolic(plan):
             if len(candidates)!=1: raise ValueError('no unique admissible root')
             values[name]=candidates[0]; derived.append({'quantity':name,'value_si':candidates[0],'relation':rid}); progress=True
         if not progress: break
+    # Simultaneous linear equations for the registered BJT family only.
+    missing=sorted(set(dims)-set(values))
+    if len(missing)==2 and set(ids)=={'bjt_gain','bjt_kcl'}:
+        unknown=[symbols[k] for k in missing]
+        known={symbols[k]:sp.Rational(str(v)) for k,v in values.items()}
+        matrix,rhs=sp.linear_eq_to_matrix([e.subs(known) for e in expressions],unknown)
+        solutions=list(sp.linsolve((matrix,rhs),unknown))
+        if len(solutions)==1 and all(v.is_real is True and not v.free_symbols for v in solutions[0]):
+            resolved={k:float(v) for k,v in zip(missing,solutions[0])}
+            if all(valid_symbolic_value(k,v) for k,v in resolved.items()):
+                values.update(resolved)
+                derived.extend({'quantity':k,'value_si':v,'relation':'bjt_gain+bjt_kcl'} for k,v in resolved.items())
     if target not in values or set(dims)-set(values): raise MissingData(set(dims)-set(values))
     # Validate every selected equation, including redundant constraints, against its term scale.
     for expr in expressions:
