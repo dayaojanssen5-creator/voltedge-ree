@@ -1,0 +1,21 @@
+# Local secrets; keep example templates versionable
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+# Dependencies and build artifacts
+node_modules/
+.vercel/
+.next/
+dist/
+coverage/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+*.log
