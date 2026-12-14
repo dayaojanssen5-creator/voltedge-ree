@@ -32,18 +32,18 @@ export async function extract(input,{freeKeys={},only=null,fetcher=fetch,timeout
  if(!freeKeys[provider])continue;
  const req=requestFor(provider,input,freeKeys[provider]);
  const started=Date.now();
- let status,data;
- try{const r=await fetcher(req.url,{method:"POST",headers:{"Content-Type":"application/json",...req.headers},body:JSON.stringify(req.body),signal:AbortSignal.timeout(timeoutMs)});status=r.status;try{data=await r.json()}catch{data=null}}
+ let status,data,retryAfter=null;
+ try{const r=await fetcher(req.url,{method:"POST",headers:{"Content-Type":"application/json",...req.headers},body:JSON.stringify(req.body),signal:AbortSignal.timeout(timeoutMs)});status=r.status;const h=r.headers?.get?.('retry-after');if(typeof h==='string'&&h.length<=80){if(/^\d{1,10}$/.test(h))retryAfter=Number(h);else if(Number.isFinite(Date.parse(h)))retryAfter=Math.max(0,Math.ceil((Date.parse(h)-Date.now())/1000));}try{data=await r.json()}catch{data=null}}
  catch(e){status=e?.name==="TimeoutError"||e?.name==="AbortError"?"timeout":"network-error";}
  const error=data?.error;
- attempts.push({provider,status,errorCode:clean(typeof error?.code==="number"?String(error.code):error?.code)||clean(error?.status),errorParam:clean(error?.param),durationMs:Date.now()-started});
+ attempts.push({provider,providerLabel:provider==='groq'?'Fast text fallback':provider,status,retryAfter,errorCode:clean(typeof error?.code==="number"?String(error.code):error?.code)||clean(error?.status),errorParam:clean(error?.param),durationMs:Date.now()-started});
  if(status===200){
  try{const raw=provider==="gemini"?data?.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||"").join(""):data?.choices?.[0]?.message?.content;
  const normalized=normalizeBatch(JSON.parse(raw));
  if(!normalized.items.length)return {...normalized,provider,attempts,error:"invalid-provider-output"};
  return {...normalized,provider,attempts};}catch{return {items:[],rejected:[],attempts,error:"invalid-provider-output"};}
  }
- if(!canFallback(status))break;
+ if(status!==402&&!canFallback(status))break;
  }
  return {items:[],rejected:[],attempts,error:"extraction-unavailable"};
 }
