@@ -1355,6 +1355,9 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         const content = requestParts.slice(1).map(p => p.inlineData
           ? { type: 'image_url', image_url: { url: `data:${p.inlineData.mimeType};base64,${p.inlineData.data}` } }
           : { type: 'text', text: p.text });
+        let recoveredGroqOutput=null;
+        const strictGroq=useV3&&quick&&isGroq&&!isGroqVision&&model==='openai/gpt-oss-120b';
+        if(strictGroq)attempt.responseMode='strict-json-schema';
         const response = await fetch(endpoint, {
           method: 'POST', signal: controller.signal,
           headers: isGemini
@@ -1366,17 +1369,18 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
           } : isGroqVision ? {
             model, temperature: extracting ? 0.1 : 0.3,
             reasoning_effort: extracting ? 'none' : 'low',
+            ...(requestedV3?{reasoning_format:'hidden'}:{}),
             max_completion_tokens: extracting ? 5000 : quick ? 2500 : 3500,
             messages: [{role: 'user', content: [{type: 'text', text: effectiveInstruction}, ...content]}],
             response_format: {type: 'json_object'}
           } : isGroq ? {
-            model, temperature: 0, reasoning_effort: photoQuick ? 'medium' : quick || compactDetail ? 'low' : 'medium', include_reasoning: false,
+            model, temperature: 0, reasoning_effort: strictGroq?'low':photoQuick ? 'medium' : quick || compactDetail ? 'low' : 'medium', include_reasoning: false,
             max_completion_tokens: useV3&&quick ? Math.min(8192,1400+pendingV3.length*560) : photoQuick ? 3500 : quick ? 2500 : 3500,
             messages: [
-              {role: 'system', content: effectiveInstruction},
+              {role: 'system', content: strictGroq?v3.groqV3QuickPrompt()+'\n'+pythonV3.pythonGuidanceForBatch(batch):effectiveInstruction},
               {role: 'user', content: requestParts.slice(1).map(p => p.text || '').join('\n')}
             ],
-            response_format: quick && batching && !useV3 ? quickSchema : {type: 'json_object'}
+            response_format: strictGroq?v3.groqV3QuickSchema():quick && batching && !useV3 ? quickSchema : {type: 'json_object'}
           } : isNvidia ? {
             model, temperature: 0.1, stream:false, max_tokens: extracting ? 8192 : quick ? (useV3?Math.min(8192,1400+pendingV3.length*560):2500) : compactDetail ? 3000 : 6144,
             messages:[{role:'user',content:[{type:'text',text:effectiveInstruction},...content]}]
@@ -1406,10 +1410,44 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             attempt.retryAfterSeconds = retryAfterSeconds;
             if(requestedV3)v3ProviderCooldown.set(provider,Date.now()+Math.min(86400,retryAfterSeconds)*1000);
           }
-          console.warn('[solve]', provider, model, 'HTTP', lastStatus);
-          continue;
+          // Groq may return complete generated records in a JSON-validation error.
+          // Never log error messages or generated text; only allowlisted metadata.
+          if(requestedV3&&isGroq&&lastStatus===400){
+            attempt.httpStatus=400;
+            let err=null;
+            try{const body=await response.json();err=body?.error;}catch{}
+            const code=String(err?.code||'');
+            const knownCodes=['json_validate_failed','json_validation_failed','invalid_request_error','invalid_value','unsupported_value','model_not_found','model_decommissioned','model_terms_required','model_permission_blocked_org','model_permission_blocked_project','context_length_exceeded','tool_use_failed','content_filter','content_policy_violation'];
+            const knownParams=['model','response_format','reasoning_effort','reasoning_format','include_reasoning','messages','max_completion_tokens','temperature','response_format.json_schema','response_format.json_schema.schema'];
+            attempt.errorCode=knownCodes.includes(code)?code:'unclassified';
+            if(knownParams.includes(err?.param))attempt.errorParam=err.param;
+            if(['content_filter','content_policy_violation'].includes(code)){
+              attempt.reason='provider-content-block';
+              return res.status(422).json({error:'The AI provider declined this input. No alternate was tried.',attempts});
+            }
+            if(['json_validate_failed','json_validation_failed'].includes(code)){
+              attempt.reason='groq-json-validation';
+              const generated=typeof err?.failed_generation==='string'?err.failed_generation.trim():'';
+              attempt.generatedChars=generated.length;
+              // Only recover a JSON-rooted response, never reasoning, tool output,
+              // refusals, guessed repairs or arbitrary prose. Existing item/ID gates apply.
+              if(generated.length<=120000&&/^\{\s*"(?:problems|questions|scanStatus|moreQuestions|firstPrintedNumber)"\s*:/.test(generated)){
+                const field=extracting?'questions':'problems';
+                let rows=[];
+                try{const parsed=JSON.parse(generated);if(Array.isArray(parsed[field]))rows=parsed[field];}catch{rows=recoverCompleteItems(generated,field);}
+                if(rows.length&&rows.length<=(extracting?MAX_SCAN_QUESTIONS:10)){
+                  recoveredGroqOutput=JSON.stringify({scanStatus:'PARTIAL',[field]:rows});
+                  attempt.recoveredFromHttp400=true;
+                  attempt.recoveredItems=rows.length;
+                }
+              }
+            }else if(code==='tool_use_failed')attempt.reason='groq-tool-generation-rejected';
+            else attempt.reason='groq-request-rejected';
+          }
+          console.warn('[solve]', provider, model, 'HTTP', lastStatus,attempt.errorCode||'');
+          if(!recoveredGroqOutput)continue;
         }
-        const data = await response.json();
+        const data = recoveredGroqOutput?{model,choices:[{finish_reason:'length',message:{content:recoveredGroqOutput}}]}:await response.json();
         const candidate = isGemini ? data?.candidates?.[0] : data?.choices?.[0];
         const finish = isGemini ? candidate?.finishReason : candidate?.finish_reason;
         const incomplete = !!finish && finish !== (isGemini ? 'STOP' : 'stop');

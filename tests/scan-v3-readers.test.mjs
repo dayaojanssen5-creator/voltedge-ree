@@ -37,7 +37,7 @@ async function run(sequence,{env=verified,typed=false,body={},denyBudget=false,r
    const provider=url.includes('generativelanguage')?'gemini':url.includes('api.groq')?'groq':url.includes('openrouter.ai')?'openrouter':'UNEXPECTED';
    const payload=JSON.parse(opts.body);seen.push({provider,model:payload.model,key:opts.headers['x-goog-api-key']??opts.headers.Authorization?.slice(7),body:JSON.stringify(payload)});
    const entry=sequence[seen.length-1];assert.equal(provider,entry?.provider);
-   if(entry.error)return response({},entry.error);
+   if(entry.error)return response(entry.errorBody||{},entry.error);
    if(entry.block)return response(provider==='gemini'?{promptFeedback:{blockReason:'SAFETY'}}:{choices:[{finish_reason:'content_filter'}]});
    const text=JSON.stringify(entry.payload);
    return response(provider==='gemini'?{candidates:[{finishReason:'STOP',content:{parts:[{text}]}}]}:{model:payload.model,choices:[{finish_reason:'stop',message:{content:text}}]});
@@ -379,4 +379,44 @@ test('fresh variants: copper loss, turbine output, free thermal expansion use ac
  const r=await run([],{typed:true,realPython:true,env:{OPENROUTER_API_KEY:'',GEMINI_API_KEY:'',GROQ_API_KEY:'',ENABLE_OPENAI:'false'},body:{batchQuestions:batch,quickAnswer:true}});
  assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.pythonComputed,3,JSON.stringify(r.reply));assert.deepEqual(r.reply.problems.map(x=>x.answer),['A. 360 W','B. 6.867 kW','C. 1.32 mm']);assert.deepEqual(r.seen,[]);
  for(const p of r.reply.problems)assert.equal(p.pythonCheck.vault.linkStatus,'complete');
+});
+
+test('V3 quick GPT-OSS uses strict closed schema and list interpretation reaches real Python',async()=>{
+ const item={...answer().problems[0],subject:'EE',givens:'800 primary turns, 160 secondary turns, 120 V RMS',pythonPlan:undefined,interpretation:{target:'secondary_voltage',output_unit:'V',givens:Object.entries(plan.givens).map(([name,q])=>({name,...q}))}};
+ const r=await run([{provider:'groq',payload:{problems:[item]}}],{typed:true,realPython:true,body:{quickAnswer:true}});
+ assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.pythonComputed,1);
+ const body=JSON.parse(r.seen[0].body);assert.equal(body.response_format.type,'json_schema');assert.equal(body.response_format.json_schema.strict,true);
+ assert.equal(body.reasoning_effort,'low');assert.equal(body.include_reasoning,false);
+ const schema=body.response_format.json_schema.schema;
+ function check(s){if(s.type==='object'){assert.equal(s.additionalProperties,false);assert.deepEqual(s.required,Object.keys(s.properties));Object.values(s.properties).forEach(check);}if(s.type==='array')check(s.items);}
+ check(schema);assert.ok(body.messages[0].content.includes('givens list'));
+ assert.equal(r.reply.problems[0].answer,'C. 24 V');assert.equal(r.reply.attempts[0].responseMode,'strict-json-schema');
+});
+test('Groq JSON-validation 400 retains complete exact-ID records, retries only missing items',async()=>{
+ const batch=[{id:'one',needsImage:false,question:providerOnlyQuestion},{id:'two',needsImage:false,question:providerOnlyQuestion}];
+ const a={...answer(plan).problems[0],batchId:'one',givens:'source data'};
+ const b={...a,batchId:'two'};
+ const r=await run([{provider:'groq',error:400,errorBody:{error:{code:'json_validate_failed',message:'PRIVATE_MESSAGE',failed_generation:'{"problems":['+JSON.stringify(a)+',{"batchId":"two"'}}},{provider:'gemini',payload:{problems:[b]}}],{typed:true,realPython:true,body:{quickAnswer:true,batchQuestions:batch}});
+ assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.pythonComputed,2);assert.deepEqual(r.reply.missingIds,[]);
+ assert.equal(r.reply.attempts[0].httpStatus,400);assert.equal(r.reply.attempts[0].recoveredFromHttp400,true);assert.equal(r.reply.attempts[1].requestedItems,1);
+ assert.ok(!r.seen[1].body.includes('"id":"one"'));assert.ok(!JSON.stringify(r.reply).includes('PRIVATE_MESSAGE'));
+});
+test('Groq invalid request 400 exposes only allowlisted diagnostics and falls back',async()=>{
+ const r=await run([{provider:'groq',error:400,errorBody:{error:{code:'invalid_value',param:'response_format',message:'PRIVATE_MESSAGE',failed_generation:'PRIVATE_RAW'}}},{provider:'gemini',payload:answer(plan)}],{typed:true,body:{quickAnswer:true}});
+ assert.equal(r.status,200);assert.equal(r.reply.attempts[0].reason,'groq-request-rejected');assert.equal(r.reply.attempts[0].errorCode,'invalid_value');assert.equal(r.reply.attempts[0].errorParam,'response_format');assert.ok(!JSON.stringify(r.reply).includes('PRIVATE_'));
+});
+test('V3 Groq OCR uses hidden reasoning; JSON-rejected readable records remain partial',async()=>{
+ const q={question:'1. A resistor has a resistance of 2 Ω.\nA. 1\nB. 2\nC. 3\nD. 4',questionNumber:1,scanStatus:'OK',needsImage:false};
+ const r=await run([{provider:'gemini',error:503},{provider:'groq',error:400,errorBody:{error:{code:'json_validate_failed',failed_generation:'{"questions":['+JSON.stringify(q)+',{"question":'}}},{provider:'openrouter',error:503}]);
+ assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.questions.length,1);assert.equal(r.reply.scanStatus,'PARTIAL');assert.equal(r.reply.attempts[1].httpStatus,400);
+ const b=JSON.parse(r.seen[1].body);assert.equal(b.reasoning_format,'hidden');assert.equal(b.reasoning_effort,'none');
+});
+test('400 safety rejection is not rerouted or recovered',async()=>{
+ const r=await run([{provider:'groq',error:400,errorBody:{error:{code:'content_policy_violation',failed_generation:JSON.stringify(answer(plan))}}}],{typed:true,body:{quickAnswer:true}});
+ assert.equal(r.status,422);assert.equal(r.seen.length,1);assert.equal(r.reply.attempts[0].reason,'provider-content-block');
+});
+test('invalid optional Groq quantity list does not lose a usable answer',async()=>{
+ const item={...answer().problems[0],givens:'source data',interpretation:{target:'secondary_voltage',output_unit:'V',givens:[{name:'primary_turns',value:800,unit:'turns'},{name:'primary_turns',value:160,unit:'turns'}]}};
+ const r=await run([{provider:'groq',payload:{problems:[item]}}],{typed:true,body:{quickAnswer:true}});
+ assert.equal(r.status,200);assert.equal(r.reply.problems[0].answer,'C. 24 V');assert.equal(r.reply.problems[0].answerSource,'ai');assert.equal(r.reply.pythonComputed,0);assert.equal(r.seen.length,1);
 });
