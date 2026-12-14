@@ -2518,6 +2518,10 @@ function calculatorSymbols(value = '') {
 
     // Permission is specific to this action; no account-wide or localStorage grant.
     const VE_SCAN_CONSENT_VERSION='2026-12-14-scan-v1';
+    // Explicit URL opt-in, never the authority for server-side access.
+    function veV3PreviewRequested(){
+      return new URLSearchParams(window.location.search).get('scan')==='v3';
+    }
     function veAskScanPermission(scope){
       const owner=currentAuthUser?.id;
       if(!owner){showToast('Sign in before using Scan.');return null;}
@@ -2538,6 +2542,8 @@ function calculatorSymbols(value = '') {
     // Backend owns model fallback; avoid duplicate paid requests.
     async function callSolveApi(payload) {
       if(!veScanPermissionValid(payload.scanConsent,currentAuthUser?.id))throw new Error('Scan permission is missing or expired. Start a new request.');
+      const v3Preview=veV3PreviewRequested()&&['extract','batch'].includes(payload.operation);
+      if(v3Preview&&veAccountRole!=='owner')throw new Error('Scan V3 preview is restricted to Owner accounts.');
       const headers = { 'Content-Type': 'application/json' };
       let calculatorModel = 'auto';
       if (supabaseClient?.auth) {
@@ -2552,7 +2558,7 @@ function calculatorSymbols(value = '') {
       try {
         veHybridStat('apiRequests');if(payload.operation==='extract')veHybridStat('apiExtract');
         const response = await fetch('/api/solve', {
-          method: 'POST', headers, body: JSON.stringify({ ...payload, ownerMethodBank: !!currentAuthUser?.id && veAccountRole==='owner', calculatorModel, ...(payload.operation==='extract'?{}:{methodHints:vePriorMethodHints(Array.isArray(payload.batchQuestions)?payload.batchQuestions.map(q=>q.question):[payload.textPrompt||''],getActiveUser())}) }), signal: controller.signal
+          method: 'POST', headers, body: JSON.stringify({ ...payload, ...(v3Preview?{scanVersion:'v3',...(payload.operation==='batch'?{assignedProvider:'openrouter'}:{})}:{}), ownerMethodBank: !!currentAuthUser?.id && veAccountRole==='owner', calculatorModel, ...(payload.operation==='extract'?{}:{methodHints:vePriorMethodHints(Array.isArray(payload.batchQuestions)?payload.batchQuestions.map(q=>q.question):[payload.textPrompt||''],getActiveUser())}) }), signal: controller.signal
         });
         const raw = await response.text();
         let data;
@@ -2684,7 +2690,7 @@ function veAnswersAgree(question,a,b) {
       const entry = veResults.find(x => x.draftId === id);
       const context = veQuickContext.get(id);
       if (!entry || !entry.quickOnly || !context || context.owner !== currentAuthUser?.id) return;
-      const reusable=(entry.localSolver===true||entry.calculationChecked===true)&&!!entry.steps&&!entry.reviewRequired;
+      const reusable=!veV3PreviewRequested()&&(entry.localSolver===true||entry.calculationChecked===true)&&!!entry.steps&&!entry.reviewRequired;
       if(!reusable && Date.now()<scanCooldownUntil){showToast(`AI cooldown: ${Math.ceil((scanCooldownUntil-Date.now())/1000)}s remaining.`);return;}
       const scanConsent=reusable?null:veAskScanPermission('follow-up');if(!reusable&&!scanConsent)return;
       veDetailBusy = true;
@@ -2824,6 +2830,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     async function handleImageScanAndSolve(event) {
+      if(veV3PreviewRequested()&&veAccountRole!=='owner'){event.target.value='';showToast('Scan V3 preview is restricted to Owner accounts.');return;}
       if(!veCanUseEngineering()){event.target.value='';showToast('Scan is temporarily under maintenance.');return;}
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) {
         showToast('A scan is already processing. Please wait for it to finish.');
@@ -2902,7 +2909,7 @@ function veAnswersAgree(question,a,b) {
       const hashes = new Set();
       let preferFallback = false, savedTotal = 0, pausedReason = '', rateLimited = false;
       const providerBlockedUntil = new Map();
-      const providerNames = ['groq','gemini','openrouter'];
+      const providerNames = veV3PreviewRequested()?['openrouter']:['groq','gemini','openrouter'];
       const uploadId = `w_${Date.now()}_${Math.random().toString(36).slice(2,8)}`;
       const ensureOwner = () => { if ((currentAuthUser?.id || null) !== ownerId) throw new Error('Account changed. Start a new scan.'); };
       const recordProvider = data => {
@@ -3122,7 +3129,7 @@ function veAnswersAgree(question,a,b) {
           page.unreadableCount=page.questions.filter(q=>q.scanStatus!=='OK').length;
         }
         // Only complete, readable, explicitly text-only transcriptions qualify for local calculation.
-        for(const page of pages){if(page.partial||page.overLimit||page.limitUncertain)continue;for(const q of page.questions){if(q.scanStatus!=='OK'||q.needsImage!==false||solved.has(q.id))continue;const local=veHybridTry(q.question,'photo');if(!local)continue;const draftId=`${uploadId}_${q.id}`;veQuickContext.set(draftId,{owner:ownerId,question:q.question,originalImage:page.image,image:null});solved.set(q.id,{...local,draftId,question:q.question,questionNumber:getScannedQuestionNumber({question:q.question}),photoIndex:page.photo,photoTotal:pages.length,quickOnly:quickScan});questionErrors.delete(q.id);}}
+        if(!veV3PreviewRequested())for(const page of pages){if(page.partial||page.overLimit||page.limitUncertain)continue;for(const q of page.questions){if(q.scanStatus!=='OK'||q.needsImage!==false||solved.has(q.id))continue;const local=veHybridTry(q.question,'photo');if(!local)continue;const draftId=`${uploadId}_${q.id}`;veQuickContext.set(draftId,{owner:ownerId,question:q.question,originalImage:page.image,image:null});solved.set(q.id,{...local,draftId,question:q.question,questionNumber:getScannedQuestionNumber({question:q.question}),photoIndex:page.photo,photoTotal:pages.length,quickOnly:quickScan});questionErrors.delete(q.id);}}
         await display(false);
         // Initial allocation by original page position: 10 / 5 / 5.
         // Each provider is serial internally, but the three queues run concurrently.
@@ -3133,7 +3140,7 @@ function veAnswersAgree(question,a,b) {
             for (let i=0; i<page.questions.length; i++) {
               const q=page.questions[i];
               if (q.scanStatus !== 'OK' || solved.has(q.id)) continue;
-              const preferred = i<10 ? 'groq' : i<15 ? 'gemini' : 'openrouter';
+              const preferred = veV3PreviewRequested()?'openrouter':i<10 ? 'groq' : i<15 ? 'gemini' : 'openrouter';
               const available=[preferred,...providerNames.filter(p=>p!==preferred)].filter(p=>
                 (providerBlockedUntil.get(p)||0)<=Date.now() && !(tried.get(q.id)||new Set()).has(p));
               if (!available.length) continue;
@@ -3356,6 +3363,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     async function solveCurrentText() {
+      if(veV3PreviewRequested()){showToast('V3 preview currently supports photo Scan only. Use the normal site for typed solving.');return;}
       if (textSolveInProgress || scanBatchInProgress || veDetailBusy) {
         showToast('A solve request is already running. Please wait.');
         return;
