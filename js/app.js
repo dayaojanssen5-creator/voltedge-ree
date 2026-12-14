@@ -108,1070 +108,7 @@
     function veConfirmQuizChange(user){const count=user?.dailyItems?.length||0;return !count||((user.dailyReviewedIds||[]).length>=count)||confirm('Replace unfinished practice set? Your answer history is retained.');}
     let exerciseDeckOpened = false;
 
-    const EXERCISE_QUESTION_BANK = {
-  "ESAS": [
-    {
-      "id": "ve-study-esas-0001",
-      "subject": "ESAS",
-      "topic": "Engineering Mechanics",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A 12 kg body accelerates at 2.5 m/s² on a horizontal surface. Find the net horizontal force.",
-      "answer": "30 N",
-      "distractors": [
-        "4.8 N",
-        "14.5 N",
-        "120 N"
-      ],
-      "solution": "F=ma=12×2.5=30 N."
-    },
-    {
-      "id": "ve-study-esas-0002",
-      "subject": "ESAS",
-      "topic": "Engineering Mechanics",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A 4 kg object initially at rest falls through 5 m without air resistance. Use g=9.81 m/s². Find kinetic energy immediately before impact.",
-      "answer": "196.2 J",
-      "distractors": [
-        "98.1 J",
-        "39.24 J",
-        "784.8 J"
-      ],
-      "solution": "Energy conservation: KE=mgh=4×9.81×5=196.2 J."
-    },
-    {
-      "id": "ve-study-esas-0003",
-      "subject": "ESAS",
-      "topic": "Fluid Mechanics",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Water flows steadily through a full pipe at 2 m/s. The diameter is reduced from 100 mm to 50 mm. Find the speed in the smaller pipe, assuming incompressible flow.",
-      "answer": "8 m/s",
-      "distractors": [
-        "4 m/s",
-        "1 m/s",
-        "0.5 m/s"
-      ],
-      "solution": "A1v1=A2v2; A1/A2=(100/50)²=4, so v2=8 m/s. Common mistake: using diameter ratio instead of area ratio."
-    },
-    {
-      "id": "ve-study-esas-0004",
-      "subject": "ESAS",
-      "topic": "Basic Thermodynamics",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A closed system absorbs 600 kJ of heat and performs 230 kJ of work on its surroundings. Neglect kinetic and potential energy changes. Find the internal energy change.",
-      "answer": "+370 kJ",
-      "distractors": [
-        "+830 kJ",
-        "−370 kJ",
-        "−830 kJ"
-      ],
-      "solution": "With work by the system positive, ΔU=Q−W=600−230=370 kJ."
-    },
-    {
-      "id": "ve-study-esas-0005",
-      "subject": "ESAS",
-      "topic": "Engineering Economics",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A deposit earns 12% nominal annual interest compounded monthly. Find the effective annual rate to two decimal places.",
-      "answer": "12.68%",
-      "distractors": [
-        "12.00%",
-        "1.00%",
-        "13.44%"
-      ],
-      "solution": "i=(1+0.12/12)^12−1=0.126825. Common mistake: using nominal annual rate directly."
-    },
-    {
-      "id": "ve-study-esas-0006",
-      "subject": "ESAS",
-      "topic": "Engineering Economics",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "An equipment purchase costs ₱80,000 with a ₱10,000 salvage value after 7 years. Determine straight-line annual depreciation.",
-      "answer": "₱10,000",
-      "distractors": [
-        "₱11,428.57",
-        "₱12,857.14",
-        "₱70,000"
-      ],
-      "solution": "Annual depreciation=(80,000−10,000)/7=₱10,000."
-    },
-    {
-      "id": "ve-study-esas-0007",
-      "subject": "ESAS",
-      "topic": "Fundamentals of Deformable Bodies",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A uniform steel rod of cross-sectional area 200 mm² carries 30 kN axial tension. Find the average normal tensile stress.",
-      "answer": "150 MPa",
-      "distractors": [
-        "15 MPa",
-        "6 MPa",
-        "600 MPa"
-      ],
-      "solution": "σ=30,000 N/200 mm²=150 N/mm²=150 MPa."
-    },
-    {
-      "id": "ve-study-esas-0008",
-      "subject": "ESAS",
-      "topic": "Fluid Mechanics",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "For a body floating at rest in a liquid, neglect surface tension. What equals its weight?",
-      "answer": "Buoyant force",
-      "distractors": [
-        "Mass of displaced liquid",
-        "Pressure at the bottom surface",
-        "Volume of the body"
-      ],
-      "solution": "Net vertical force is zero, so upward buoyancy equals weight."
-    },
-    {
-      "id": "ve-study-esas-0009",
-      "subject": "ESAS",
-      "topic": "Basic Thermodynamics",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "Which property of a closed system is a state function?",
-      "answer": "Internal energy",
-      "distractors": [
-        "Heat transfer",
-        "Boundary work",
-        "Shaft work"
-      ],
-      "solution": "Internal energy depends on state; heat and work depend on the path."
-    },
-    {
-      "id": "ve-study-esas-0010",
-      "subject": "ESAS",
-      "topic": "Engineering Mechanics",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "Which condition is sufficient for the center of mass of a rigid body to have zero translational acceleration?",
-      "answer": "Zero resultant external force",
-      "distractors": [
-        "Zero resultant moment only",
-        "Constant nonzero net force",
-        "Zero velocity at one instant"
-      ],
-      "solution": "Newton's second law for the center of mass: ΣF=ma."
-    },
-    {
-      "id": "ve-retired-quiz-10871",
-      "subject": "ESAS",
-      "topic": "Engineering Economics",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "An investment of ₱23000 earns 7.6% effective annual interest for 4 years. Find future value. (Choose the closest value.)",
-      "answer": "30830.24 PHP",
-      "distractors": [
-        "29992 PHP",
-        "17158.48 PHP",
-        "28652.64 PHP"
-      ],
-      "solution": "F = P(1+i)ⁿ = 23000(1 + 7.6/100)^4 PHP. Closest answer: 30830.24 PHP."
-    },
-    {
-      "id": "ve-retired-quiz-10872",
-      "subject": "ESAS",
-      "topic": "Engineering Economics",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Equipment costs ₱115000, salvage ₱11500, life 10 years. Find annual straight-line depreciation. (Choose the closest value.)",
-      "answer": "10350 PHP/year",
-      "distractors": [
-        "11500 PHP/year",
-        "12650 PHP/year",
-        "12109.5 PHP/year"
-      ],
-      "solution": "Annual straight-line depreciation = (cost − salvage)/life = (115000 − 11500)/10 PHP/year. Closest answer: 10350 PHP/year."
-    },
-    {
-      "id": "ve-retired-quiz-10873",
-      "subject": "ESAS",
-      "topic": "Engineering Economics",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Deposit ₱2300 at each year-end for 6 years at 7.3% annual interest. Find future worth immediately after last deposit. (Choose the closest value.)",
-      "answer": "16577.45 PHP",
-      "distractors": [
-        "10862.24 PHP",
-        "13800 PHP",
-        "3510.154 PHP"
-      ],
-      "solution": "Ordinary annuity future value F = A[(1+i)ⁿ−1]/i, i = 7.3/100; F = 2300[(1+i)^6−1]/i PHP. Closest answer: 16577.45 PHP."
-    },
-    {
-      "id": "ve-retired-quiz-10886",
-      "subject": "ESAS",
-      "topic": "Engineering Economics",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "An investment of ₱24000 earns 7.8% effective annual interest for 5 years. Find future value. (Choose the closest value.)",
-      "answer": "34938.56 PHP",
-      "distractors": [
-        "32410.54 PHP",
-        "33360 PHP",
-        "16486.08 PHP"
-      ],
-      "solution": "F = P(1+i)ⁿ = 24000(1 + 7.8/100)^5 PHP. Closest answer: 34938.56 PHP."
-    },
-    {
-      "id": "ve-retired-quiz-10887",
-      "subject": "ESAS",
-      "topic": "Engineering Economics",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Equipment costs ₱120000, salvage ₱12000, life 11 years. Find annual straight-line depreciation. (Choose the closest value.)",
-      "answer": "9818.182 PHP/year",
-      "distractors": [
-        "10909.09 PHP/year",
-        "12000 PHP/year",
-        "10800 PHP/year"
-      ],
-      "solution": "Annual straight-line depreciation = (cost − salvage)/life = (120000 − 12000)/11 PHP/year. Closest answer: 9818.182 PHP/year."
-    },
-    {
-      "id": "ve-retired-quiz-10888",
-      "subject": "ESAS",
-      "topic": "Engineering Economics",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Deposit ₱2400 at each year-end for 7 years at 7.4% annual interest. Find future worth immediately after last deposit. (Choose the closest value.)",
-      "answer": "21025.17 PHP",
-      "distractors": [
-        "16800 PHP",
-        "12755.86 PHP",
-        "3955.863 PHP"
-      ],
-      "solution": "Ordinary annuity future value F = A[(1+i)ⁿ−1]/i, i = 7.4/100; F = 2400[(1+i)^7−1]/i PHP. Closest answer: 21025.17 PHP."
-    },
-    {
-      "id": "ve-retired-quiz-10889",
-      "subject": "ESAS",
-      "topic": "Basic Thermodynamics",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A mass 16 kg of ideal air at 370 K occupies 2.4 m³. With R=287 J/(kg·K), find absolute pressure. (Choose the closest value.)",
-      "answer": "707.9333 kPa",
-      "distractors": [
-        "4077.696 kPa",
-        "707933.3 kPa",
-        "44.24583 kPa"
-      ],
-      "solution": "Ideal gas law P = mRT/V = 16 × 287 × 370/2.4 Pa; divide by 1000 to obtain kPa. Closest answer: 707.9333 kPa."
-    },
-    {
-      "id": "ve-retired-quiz-10890",
-      "subject": "ESAS",
-      "topic": "Basic Thermodynamics",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A reversible heat engine operates between 640 K and 294 K. Determine maximum thermal efficiency. (Choose the closest value.)",
-      "answer": "54.0625 %",
-      "distractors": [
-        "217.6871 %",
-        "45.9375 %",
-        "117.6871 %"
-      ],
-      "solution": "Carnot efficiency = 100(1 − Tc/Th) = 100(1 − 294/640) percent; both temperatures are absolute. Closest answer: 54.0625 %."
-    },
-    {
-      "id": "ve-retired-quiz-10891",
-      "subject": "ESAS",
-      "topic": "Basic Thermodynamics",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A closed system receives 120 kJ heat and does 24 kJ work. Neglect kinetic/potential changes. Find internal energy increase. (Choose the closest value.)",
-      "answer": "96 kJ",
-      "distractors": [
-        "144 kJ",
-        "-96 kJ",
-        "120 kJ"
-      ],
-      "solution": "First law for the closed system: ΔU = Q − W = 120 − 24 kJ (work done by the system is positive). Closest answer: 96 kJ."
-    },
-    {
-      "id": "ve-retired-quiz-20155",
-      "subject": "ESAS",
-      "topic": "Engineering Economics",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "What is the annual straight-line depreciation amount?",
-      "answer": "Depreciable cost divided by useful life",
-      "distractors": [
-        "Salvage value divided by purchase price",
-        "Original cost multiplied by interest rate",
-        "Annual revenue minus variable cost"
-      ],
-      "solution": "Depreciable cost is purchase basis less salvage value."
-    },
-    {
-      "id": "ve-retired-quiz-20211",
-      "subject": "ESAS",
-      "topic": "Engineering Mechanics",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "What is the SI unit of power?",
-      "answer": "Watt",
-      "distractors": [
-        "Newton",
-        "Joule",
-        "Pascal"
-      ],
-      "solution": "Power is energy transferred per unit time."
-    },
-    {
-      "id": "ve-retired-quiz-20212",
-      "subject": "ESAS",
-      "topic": "Engineering Mechanics",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "What is the SI unit of pressure?",
-      "answer": "Pascal",
-      "distractors": [
-        "Coulomb",
-        "Watt",
-        "Joule"
-      ],
-      "solution": "One pascal equals one newton per square meter."
-    }
-  ],
-  "MATH": [
-    {
-      "id": "ve-study-math-0001",
-      "subject": "MATH",
-      "topic": "Algebra and Complex Numbers",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Find the larger real root of 2x²−7x+3=0.",
-      "answer": "3",
-      "distractors": [
-        "0.5",
-        "1.5",
-        "7"
-      ],
-      "solution": "Factor as (2x−1)(x−3)=0; roots 0.5 and 3."
-    },
-    {
-      "id": "ve-study-math-0002",
-      "subject": "MATH",
-      "topic": "Algebra and Complex Numbers",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A vehicle travels 60 km at 40 km/h and another 60 km at 60 km/h. Find the average speed.",
-      "answer": "48 km/h",
-      "distractors": [
-        "50 km/h",
-        "40 km/h",
-        "52 km/h"
-      ],
-      "solution": "Total time=1.5+1=2.5 h. Average=120/2.5=48 km/h. Common mistake: arithmetic mean of speeds."
-    },
-    {
-      "id": "ve-study-math-0003",
-      "subject": "MATH",
-      "topic": "Trigonometry",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Two sides of a triangle measure 5 and 8 units, with an included angle of 60°. Find the third side.",
-      "answer": "7 units",
-      "distractors": [
-        "√89 units",
-        "13 units",
-        "3 units"
-      ],
-      "solution": "Cosine law: c²=25+64−2×5×8×cos60°=49."
-    },
-    {
-      "id": "ve-study-math-0004",
-      "subject": "MATH",
-      "topic": "Calculus 1 — Differential",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Find the derivative of f(x)=x²eˣ at x=1.",
-      "answer": "3e",
-      "distractors": [
-        "e",
-        "2e",
-        "4e"
-      ],
-      "solution": "Product rule gives f′=eˣ(2x+x²); at 1, f′=3e."
-    },
-    {
-      "id": "ve-study-math-0005",
-      "subject": "MATH",
-      "topic": "Calculus 2 — Integral",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Evaluate the definite integral of f(x)=x over the interval −2 to 2.",
-      "answer": "0",
-      "distractors": [
-        "4",
-        "−4",
-        "8"
-      ],
-      "solution": "The function is odd over symmetric limits; positive and negative contributions cancel. Common mistake: confusing signed integral with geometric area."
-    },
-    {
-      "id": "ve-study-math-0006",
-      "subject": "MATH",
-      "topic": "Engineering Mathematics for EE",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Determine the determinant of the matrix with first row (4, 3) and second row (2, 5).",
-      "answer": "14",
-      "distractors": [
-        "26",
-        "20",
-        "6"
-      ],
-      "solution": "det=4×5−3×2=14."
-    },
-    {
-      "id": "ve-study-math-0007",
-      "subject": "MATH",
-      "topic": "Probability, Statistics and Data Analysis",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Three independent devices each have probability 0.1 of failure during a test. Find the probability exactly one fails.",
-      "answer": "0.243",
-      "distractors": [
-        "0.081",
-        "0.027",
-        "0.271"
-      ],
-      "solution": "Binomial probability=3×0.1×0.9²=0.243."
-    },
-    {
-      "id": "ve-study-math-0008",
-      "subject": "MATH",
-      "topic": "Calculus 1 — Differential",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "What does the derivative of a differentiable real function at a point represent geometrically?",
-      "answer": "Slope of its tangent line",
-      "distractors": [
-        "Area under the entire curve",
-        "Always the y-intercept",
-        "Always the curve's maximum"
-      ],
-      "solution": "The derivative is the instantaneous slope, when finite."
-    },
-    {
-      "id": "ve-study-math-0009",
-      "subject": "MATH",
-      "topic": "Numerical Methods and Analysis",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "For a continuous function on [a,b], which condition guarantees at least one root strictly between the endpoints?",
-      "answer": "f(a)f(b)<0",
-      "distractors": [
-        "f(a)f(b)>0",
-        "f(a)=f(b)>0",
-        "The interval length equals one"
-      ],
-      "solution": "Opposite endpoint signs and continuity imply a zero in the interval."
-    },
-    {
-      "id": "ve-study-math-0010",
-      "subject": "MATH",
-      "topic": "Probability, Statistics and Data Analysis",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "For two events with nonzero probabilities, what equation characterizes independence?",
-      "answer": "P(A∩B)=P(A)P(B)",
-      "distractors": [
-        "P(A∩B)=0",
-        "P(A∪B)=P(A)+P(B)",
-        "P(A)=P(B)"
-      ],
-      "solution": "Independence means the joint probability equals the product of the marginal probabilities."
-    },
-    {
-      "id": "ve-retired-quiz-10622",
-      "subject": "MATH",
-      "topic": "Algebra and Complex Numbers",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Calculate the determinant of matrix [19, 18; 2, 20]. (Choose the closest value.)",
-      "answer": "344",
-      "distractors": [
-        "-344",
-        "416",
-        "380"
-      ],
-      "solution": "det = ad − bc = 19 × 20 − 18 × 2. Closest answer: 344."
-    },
-    {
-      "id": "ve-retired-quiz-10628",
-      "subject": "MATH",
-      "topic": "Algebra and Complex Numbers",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Find the real part of (18+j19)/(2+j3). (Choose the closest value.)",
-      "answer": "7.153846",
-      "distractors": [
-        "-1.230769",
-        "-1.615385",
-        "9"
-      ],
-      "solution": "Multiply numerator and denominator by the conjugate of the denominator. Real part = (ac + bd)/(c²+d²) = (18 × 2 + 19 × 3)/(2² + 3²). Closest answer: 7.153846."
-    },
-    {
-      "id": "ve-retired-quiz-10629",
-      "subject": "MATH",
-      "topic": "Trigonometry",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Find the magnitude of the cross product of (18, 19, 0) and (0, 1, 2). (Choose the closest value.)",
-      "answer": "55.35341",
-      "distractors": [
-        "56",
-        "18",
-        "58.5235"
-      ],
-      "solution": "A×B = (Ay Bz − Az By, Az Bx − Ax Bz, Ax By − Ay Bx). Here |A×B| = √[(19 × 2 − 0 × 1)² + (0 × 0 − 18 × 2)² + (18 × 1 − 19 × 0)²]. Closest answer: 55.35341."
-    },
-    {
-      "id": "ve-retired-quiz-10630",
-      "subject": "MATH",
-      "topic": "Trigonometry",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Two triangle sides are 31 and 36; included angle 51°. Find opposite side. (Choose the closest value.)",
-      "answer": "29.19515",
-      "distractors": [
-        "60.51151",
-        "47.50789",
-        "67"
-      ],
-      "solution": "Law of cosines: c = √(a²+b²−2ab cos θ) = √(31² + 36² − 2 × 31 × 36 × cos(51°)). Closest answer: 29.19515."
-    },
-    {
-      "id": "ve-retired-quiz-10633",
-      "subject": "MATH",
-      "topic": "Algebra and Complex Numbers",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A geometric progression begins at 19, ratio 1.42, 5 terms. Find sum. (Choose the closest value.)",
-      "answer": "215.9456",
-      "distractors": [
-        "77.25151",
-        "95",
-        "90.69714"
-      ],
-      "solution": "Geometric sum Sn = a(rⁿ−1)/(r−1) = 19(1.42^5−1)/(1.42−1). Closest answer: 215.9456."
-    },
-    {
-      "id": "ve-retired-quiz-10635",
-      "subject": "MATH",
-      "topic": "Trigonometry",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Find volume of a right circular cone with radius 18 and height 21. (Choose the closest value.)",
-      "answer": "7125.132 cubic units",
-      "distractors": [
-        "10687.7 cubic units",
-        "21375.4 cubic units",
-        "395.8407 cubic units"
-      ],
-      "solution": "Cone volume = πr²h/3 = π × 18² × 21/3 cubic units. Closest answer: 7125.132 cubic units."
-    },
-    {
-      "id": "ve-retired-quiz-10643",
-      "subject": "MATH",
-      "topic": "Algebra and Complex Numbers",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Find the real part of (19+j20)/(3+j4). (Choose the closest value.)",
-      "answer": "5.48",
-      "distractors": [
-        "6.333333",
-        "-0.64",
-        "-0.92"
-      ],
-      "solution": "Multiply numerator and denominator by the conjugate of the denominator. Real part = (ac + bd)/(c²+d²) = (19 × 3 + 20 × 4)/(3² + 4²). Closest answer: 5.48."
-    },
-    {
-      "id": "ve-retired-quiz-10644",
-      "subject": "MATH",
-      "topic": "Trigonometry",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Find the magnitude of the cross product of (19, 20, 0) and (0, 2, 3). (Choose the closest value.)",
-      "answer": "91.06591",
-      "distractors": [
-        "98",
-        "38",
-        "99.46356"
-      ],
-      "solution": "A×B = (Ay Bz − Az By, Az Bx − Ax Bz, Ax By − Ay Bx). Here |A×B| = √[(20 × 3 − 0 × 2)² + (0 × 0 − 19 × 3)² + (19 × 2 − 20 × 0)²]. Closest answer: 91.06591."
-    },
-    {
-      "id": "ve-retired-quiz-10645",
-      "subject": "MATH",
-      "topic": "Trigonometry",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "Two triangle sides are 32 and 37; included angle 52°. Find opposite side. (Choose the closest value.)",
-      "answer": "30.57963",
-      "distractors": [
-        "48.9183",
-        "62.05551",
-        "69"
-      ],
-      "solution": "Law of cosines: c = √(a²+b²−2ab cos θ) = √(32² + 37² − 2 × 32 × 37 × cos(52°)). Closest answer: 30.57963."
-    },
-    {
-      "id": "ve-retired-quiz-20102",
-      "subject": "MATH",
-      "topic": "Algebra and Complex Numbers",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "What is the sum of roots of ax²+bx+c=0 with a nonzero?",
-      "answer": "−b/a",
-      "distractors": [
-        "c/a",
-        "b/a",
-        "−c/a"
-      ],
-      "solution": "Vieta's formulas give the negative coefficient ratio."
-    },
-    {
-      "id": "ve-retired-quiz-20103",
-      "subject": "MATH",
-      "topic": "Algebra and Complex Numbers",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "When does a real quadratic have two distinct real roots?",
-      "answer": "Its discriminant is positive",
-      "distractors": [
-        "Its leading coefficient is negative",
-        "Its discriminant is zero",
-        "Its discriminant is negative"
-      ],
-      "solution": "The quadratic formula has two distinct real square-root branches."
-    },
-    {
-      "id": "ve-retired-quiz-20150",
-      "subject": "MATH",
-      "topic": "Probability, Statistics and Data Analysis",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "What does a correlation coefficient of zero imply in general?",
-      "answer": "No linear correlation, but nonlinear dependence may exist",
-      "distractors": [
-        "The variables must be identical",
-        "The variables are always independent",
-        "The variables are perfectly negatively correlated"
-      ],
-      "solution": "Zero covariance does not rule out nonlinear dependence."
-    }
-  ],
-  "EE": [
-    {
-      "id": "ve-study-ee-0001",
-      "subject": "EE",
-      "topic": "Electric Circuits 1",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A 48 V ideal source supplies a 12 Ω resistor. Determine the resistor's power dissipation.",
-      "answer": "192 W",
-      "distractors": [
-        "4 W",
-        "48 W",
-        "576 W"
-      ],
-      "solution": "I=48/12=4 A. P=VI=192 W."
-    },
-    {
-      "id": "ve-study-ee-0002",
-      "subject": "EE",
-      "topic": "Electric Circuits 1",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A 9 Ω and an 18 Ω resistor are connected in parallel, then in series with 4 Ω. Find the equivalent resistance.",
-      "answer": "10 Ω",
-      "distractors": [
-        "13 Ω",
-        "22 Ω",
-        "31 Ω"
-      ],
-      "solution": "Rp=9×18/(9+18)=6 Ω. Add 4 Ω. Common mistake: adding the parallel resistances directly."
-    },
-    {
-      "id": "ve-study-ee-0003",
-      "subject": "EE",
-      "topic": "Electric Circuits 1",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "An unloaded voltage divider has 3 kΩ and 7 kΩ resistors in series across 20 V. What is the voltage across the 7 kΩ resistor?",
-      "answer": "14 V",
-      "distractors": [
-        "6 V",
-        "8.57 V",
-        "20 V"
-      ],
-      "solution": "V=20×7/(3+7)=14 V."
-    },
-    {
-      "id": "ve-study-ee-0004",
-      "subject": "EE",
-      "topic": "Electric Circuits 1",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "At a node, 8 A and 5 A enter, while 4 A and an unknown current leave. Find the unknown outgoing current.",
-      "answer": "9 A",
-      "distractors": [
-        "1 A",
-        "13 A",
-        "17 A"
-      ],
-      "solution": "KCL: 8+5=4+I; I=9 A."
-    },
-    {
-      "id": "ve-study-ee-0005",
-      "subject": "EE",
-      "topic": "Electric Circuits 2",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A sinusoidal voltage of peak value 170 V is applied to a 50 Ω pure resistor. Find average real power.",
-      "answer": "289 W",
-      "distractors": [
-        "578 W",
-        "144.5 W",
-        "3.4 W"
-      ],
-      "solution": "Vrms=170/√2 V; P=170²/(2×50)=289 W. Common mistake: treating peak voltage as RMS."
-    },
-    {
-      "id": "ve-study-ee-0006",
-      "subject": "EE",
-      "topic": "Electric Circuits 2",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A series RL circuit has R=12 Ω, XL=16 Ω, and 100 V rms supply. Determine real power.",
-      "answer": "300 W",
-      "distractors": [
-        "500 W",
-        "400 W",
-        "833.3 W"
-      ],
-      "solution": "|Z|=√(12²+16²)=20 Ω; I=5 A; P=I²R=300 W."
-    },
-    {
-      "id": "ve-study-ee-0007",
-      "subject": "EE",
-      "topic": "Electrical Machines 1",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "An ideal single-phase transformer has 800 primary and 200 secondary turns. The primary is supplied at 240 V rms. Find secondary current for an 8 Ω resistive load.",
-      "answer": "7.5 A",
-      "distractors": [
-        "1.875 A",
-        "30 A",
-        "3.75 A"
-      ],
-      "solution": "Vs=240×200/800=60 V; Is=60/8=7.5 A."
-    },
-    {
-      "id": "ve-study-ee-0008",
-      "subject": "EE",
-      "topic": "Electric Circuits 1",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "Which quantity is identical in each element of a single unbranched series circuit?",
-      "answer": "Current",
-      "distractors": [
-        "Voltage drop",
-        "Power dissipation",
-        "Resistance"
-      ],
-      "solution": "The same charge flow passes through all series elements."
-    },
-    {
-      "id": "ve-study-ee-0009",
-      "subject": "EE",
-      "topic": "Electric Circuits 2",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "For a pure ideal inductor under sinusoidal steady state, how does current relate to voltage?",
-      "answer": "Current lags voltage by 90°",
-      "distractors": [
-        "Current leads voltage by 90°",
-        "Current and voltage are in phase",
-        "Current lags voltage by 180°"
-      ],
-      "solution": "From v=L di/dt, voltage leads current by 90°."
-    },
-    {
-      "id": "ve-study-ee-0010",
-      "subject": "EE",
-      "topic": "Electrical Machines 1",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "Why does a transformer not sustain secondary EMF when its core magnetic flux is constant?",
-      "answer": "The time derivative of flux is zero",
-      "distractors": [
-        "The turns ratio becomes zero",
-        "The secondary resistance becomes infinite",
-        "The core permeability becomes zero"
-      ],
-      "solution": "Induced EMF depends on the rate of change of magnetic flux."
-    },
-    {
-      "id": "ve-retired-quiz-10271",
-      "subject": "EE",
-      "topic": "Electric Circuits 2",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A series RL load has R=24 Ω, X_L=27 Ω and supply 215 V RMS. Find real power. (Choose the closest value.)",
-      "answer": "850.1149 W",
-      "distractors": [
-        "956.3793 W",
-        "1926.042 W",
-        "1279.592 W"
-      ],
-      "solution": "P = V²R/(R² + XL²) = 215² × 24/(24² + 27²) W. Closest answer: 850.1149 W."
-    },
-    {
-      "id": "ve-retired-quiz-10272",
-      "subject": "EE",
-      "topic": "Electric Circuits 2",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A balanced three-phase 475 V line-to-line load draws 48 A at 0.89 lagging PF. Find real input power. (Choose the closest value.)",
-      "answer": "35.14677 kW",
-      "distractors": [
-        "39.49076 kW",
-        "20.292 kW",
-        "60.876 kW"
-      ],
-      "solution": "P = √3 VL IL PF/1000 = √3 × 475 × 48 × 0.89/1000 kW. Closest answer: 35.14677 kW."
-    },
-    {
-      "id": "ve-retired-quiz-10282",
-      "subject": "EE",
-      "topic": "Electric Circuits 2",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A series RLC circuit has 58 mH, 29 μF and 7.8 Ω. Find the quality factor at resonance. (Choose the closest value.)",
-      "answer": "5.733508",
-      "distractors": [
-        "348.8266",
-        "0.1744133",
-        "0.1813094"
-      ],
-      "solution": "Q = √(L/C)/R = √(58 × 10⁻³/(29 × 10⁻⁶))/7.8. Closest answer: 5.733508."
-    },
-    {
-      "id": "ve-retired-quiz-10285",
-      "subject": "EE",
-      "topic": "Electric Circuits 2",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "An initially uncharged 290 μF capacitor charges through 5.8 kΩ from 58 V DC. Find capacitor voltage after 4 time constants. (Choose the closest value.)",
-      "answer": "56.93769 V",
-      "distractors": [
-        "1.062307 V",
-        "12.82955 V",
-        "58 V"
-      ],
-      "solution": "At t = 4 RC, Vc = V(1 − exp(−t/RC)) = 58[1 − exp(−4)] V. Closest answer: 56.93769 V."
-    },
-    {
-      "id": "ve-retired-quiz-10286",
-      "subject": "EE",
-      "topic": "Electric Circuits 2",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A series RL load has R=25 Ω, X_L=28 Ω and supply 220 V RMS. Find real power. (Choose the closest value.)",
-      "answer": "858.7651 W",
-      "distractors": [
-        "1936 W",
-        "961.8169 W",
-        "1289.407 W"
-      ],
-      "solution": "P = V²R/(R² + XL²) = 220² × 25/(25² + 28²) W. Closest answer: 858.7651 W."
-    },
-    {
-      "id": "ve-retired-quiz-10287",
-      "subject": "EE",
-      "topic": "Electric Circuits 2",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A balanced three-phase 480 V line-to-line load draws 50 A at 0.9 lagging PF. Find real input power. (Choose the closest value.)",
-      "answer": "37.4123 kW",
-      "distractors": [
-        "64.8 kW",
-        "21.6 kW",
-        "41.56922 kW"
-      ],
-      "solution": "P = √3 VL IL PF/1000 = √3 × 480 × 50 × 0.9/1000 kW. Closest answer: 37.4123 kW."
-    },
-    {
-      "id": "ve-retired-quiz-10288",
-      "subject": "EE",
-      "topic": "Electric Circuits 2",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A 150 kW inductive load at 0.8 PF is corrected to 0.95 lagging. Find the capacitor rating. (Choose the closest value.)",
-      "answer": "63.19738 kvar",
-      "distractors": [
-        "49.30262 kvar",
-        "112.5 kvar",
-        "22.5 kvar"
-      ],
-      "solution": "Qc = P[tan(arccos PF1) − tan(arccos PF2)] = 150[tan(arccos 0.8) − tan(arccos 0.95)] kvar. Closest answer: 63.19738 kvar."
-    },
-    {
-      "id": "ve-retired-quiz-10297",
-      "subject": "EE",
-      "topic": "Electric Circuits 2",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "A series RLC circuit has 60 mH, 30 μF and 8 Ω. Find the quality factor at resonance. (Choose the closest value.)",
-      "answer": "5.59017",
-      "distractors": [
-        "357.7709",
-        "0.1788854",
-        "0.1767767"
-      ],
-      "solution": "Q = √(L/C)/R = √(60 × 10⁻³/(30 × 10⁻⁶))/8. Closest answer: 5.59017."
-    },
-    {
-      "id": "ve-retired-quiz-10300",
-      "subject": "EE",
-      "topic": "Electric Circuits 2",
-      "difficulty": "easy",
-      "itemType": "FORMULA",
-      "quizType": "SOLVING",
-      "question": "An initially uncharged 300 μF capacitor charges through 6 kΩ from 60 V DC. Find capacitor voltage after 1 time constant. (Choose the closest value.)",
-      "answer": "37.92723 V",
-      "distractors": [
-        "44.37486 V",
-        "22.07277 V",
-        "60 V"
-      ],
-      "solution": "At t = 1 RC, Vc = V(1 − exp(−t/RC)) = 60[1 − exp(−1)] V. Closest answer: 37.92723 V."
-    },
-    {
-      "id": "ve-retired-quiz-20020",
-      "subject": "EE",
-      "topic": "Electric Circuits 2",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "For a balanced wye load, how does line current compare with phase current?",
-      "answer": "They are equal",
-      "distractors": [
-        "They are always opposite",
-        "Line current is √3 times phase current",
-        "Line current is one-third phase current"
-      ],
-      "solution": "Each line is in series with one phase."
-    },
-    {
-      "id": "ve-retired-quiz-20098",
-      "subject": "EE",
-      "topic": "Electronics",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "What characterizes a stable continuous-time finite-dimensional LTI system's poles for asymptotic stability?",
-      "answer": "All poles strictly in the left half-plane",
-      "distractors": [
-        "All poles strictly in the right half-plane",
-        "All poles at the origin",
-        "Any poles on the imaginary axis"
-      ],
-      "solution": "Left-half-plane natural modes decay exponentially."
-    },
-    {
-      "id": "ve-retired-quiz-20099",
-      "subject": "EE",
-      "topic": "Electronics",
-      "difficulty": "easy",
-      "itemType": "THEORY",
-      "quizType": "THEORY",
-      "question": "What is the main function of a rectifier?",
-      "answer": "Convert AC to unidirectional electrical output",
-      "distractors": [
-        "Store magnetic energy only",
-        "Convert DC to AC",
-        "Measure rotor slip"
-      ],
-      "solution": "Rectification allows current of one output polarity."
-    }
-  ]
-};
+    const EXERCISE_QUESTION_BANK = globalThis.VE_QUIZ_STAGE_BANK;
 
     const FORMULA_ENHANCEMENTS = [
       {
@@ -2549,89 +1486,76 @@ function calculatorSymbols(value = '') {
       return 'SOLVING';
     }
 
+    // Quiz-only five-stage learning. Old attempts remain in analytics but do not
+    // automatically certify a stage in the new model.
     function veMasteryDifficulty(item) {
       const raw=item?.masteryDifficulty ?? item?.difficulty ?? item?.level;
       if (raw===2 || /^(hard|advanced|difficult)$/i.test(String(raw))) return 2;
       if (raw===1 || /^(medium|moderate|intermediate)$/i.test(String(raw))) return 1;
       return 0;
     }
-
+    function veStage(item){return Number.isInteger(item?.masteryStage)&&item.masteryStage>=1&&item.masteryStage<=5?item.masteryStage:1;}
     function veMasteryTopic(item) {
       const subject=String(item?.subject||'').toUpperCase();
       const topic=String(item?.topic||'General Review').replace(/^\[|\]$/g,'').replace(/^(?:EE Prof|EE|ESAS|MATH|Mathematics)\s*[•:]\s*/i,'').trim().toLowerCase();
-      return subject+'|'+(topic||'general review');
+      return subject+'|'+(topic||'general review')+'|'+classifyExerciseItem(item);
     }
-
     function veMasteryIdentity(item,id) {
       const prompt=String(item?.question||item?.prompt||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
       return prompt?'q:'+prompt:'id:'+String(item?.originalItemId||id||item?.id||'').split('__')[0];
     }
-
+    function veStageState(){return {stage:1,wrong:0,mastered:false,attempts:0,missed:0,seen:new Set()};}
     function veMasteryStates(user) {
-      const states=new Map();
-      const records=Object.entries(user?.dailyAnswers||{}).filter(([id,a])=>a&&typeof a.pickedCorrect==='boolean');
-      for(const [id,a] of records){
-        const key=veMasteryTopic(a);
-        if(!states.has(key)) states.set(key,{level:0,correct:new Set(),wrong:0,attempts:0,missed:0});
-        const s=states.get(key);s.attempts++;if(!a.pickedCorrect)s.missed++;
-      }
-      // Old records have no trustworthy answer order; use them for topic weighting,
-      // never reconstruct a consecutive streak from unordered JSONB keys.
-      const ordered=records.filter(([id,a])=>a.masteryVersion===1&&[0,1,2].includes(a.masteryDifficulty)&&Number.isFinite(Date.parse(a.answeredAt))).sort((a,b)=>Date.parse(a[1].answeredAt)-Date.parse(b[1].answeredAt)||a[0].localeCompare(b[0]));
-      for(const [id,a] of ordered){
-        const s=states.get(veMasteryTopic(a)),level=a.masteryDifficulty;
-        // A saved deck can contain lower-level review questions or questions selected
-        // before a promotion. Only current-level attempts affect progression.
-        if(level!==s.level)continue;
-        if(a.pickedCorrect){
-          s.wrong=0;
-          s.correct.add(veMasteryIdentity(a,id));
-          if(s.correct.size>=3&&s.level<2){s.level++;s.correct.clear();}
-        }else{
-          s.correct.clear();s.wrong++;
-          if(s.wrong>=2){s.level=Math.max(0,s.level-1);s.wrong=0;}
-        }
+      const states=new Map(), records=Object.entries(user?.dailyAnswers||{}).filter(([,a])=>a&&typeof a.pickedCorrect==='boolean');
+      for(const [,a] of records){const key=veMasteryTopic(a);if(!states.has(key))states.set(key,veStageState());const s=states.get(key);s.attempts++;if(!a.pickedCorrect)s.missed++;}
+      const ordered=records.filter(([,a])=>a.masteryVersion===2&&Number.isInteger(a.masteryStage)&&a.masteryStage>=1&&a.masteryStage<=5&&Number.isFinite(Date.parse(a.answeredAt))).sort((a,b)=>Date.parse(a[1].answeredAt)-Date.parse(b[1].answeredAt)||a[0].localeCompare(b[0]));
+      for(const [id,a] of ordered){const s=states.get(veMasteryTopic(a)), stage=veStage(a),identity=veMasteryIdentity(a,id);
+        if(stage!==s.stage)continue;
+        if(a.pickedCorrect){s.wrong=0;if(s.seen.has(identity))continue;s.seen.add(identity);if(s.stage<5)s.stage++;else s.mastered=true;}
+        else {s.wrong++;if(s.wrong>=2){s.stage=Math.max(1,s.stage-1);s.wrong=0;s.mastered=false;s.seen.clear();}}
       }
       return states;
     }
-
+    function veUniqueQuizItems(pool){
+      const ids=new Set(),prompts=new Set(),out=[];
+      for(const q of pool||[]){if(!q?.id||!q.question||!String(q.answer??'').trim()||!Array.isArray(q.distractors)||q.distractors.length!==3||new Set([q.answer,...q.distractors].map(x=>String(x).trim().toLowerCase()).filter(Boolean)).size!==4)continue;
+        const id=String(q.originalItemId||q.id).split('__')[0],p=veMasteryIdentity(q,id);if(ids.has(id)||prompts.has(p))continue;ids.add(id);prompts.add(p);out.push(q);}
+      return out;
+    }
     function buildBalancedRandomQuiz(pool,total=50,user=null,mode='MIXED') {
-      const unique=[],ids=new Set(),prompts=new Set();
-      for(const item of pool||[]){
-        if(!item?.id||!item?.question||!String(item.answer??'').trim())continue;
-        const id=String(item.originalItemId||item.id).split('__')[0],prompt=veMasteryIdentity(item,id);
-        if(ids.has(id)||prompts.has(prompt))continue;
-        ids.add(id);prompts.add(prompt);unique.push(item);
+      // Allocate the requested mix first. Future slots are NOT exposed to the
+      // learner; each is replaced with a level-appropriate question when reached.
+      const unique=veUniqueQuizItems(pool), quota=veQuizQuota(mode,total);
+      const solving=pickRandomItems(unique.filter(q=>classifyExerciseItem(q)==='SOLVING'),quota.solving);
+      const theory=pickRandomItems(unique.filter(q=>classifyExerciseItem(q)==='THEORY'),quota.theory);
+      return {items:[...solving,...theory],solvingCount:solving.length,theoryCount:theory.length,short:total-solving.length-theory.length};
+    }
+    function veChooseStageQuestion(pool,user,kind){
+      const states=veMasteryStates(user), deck=user.dailyItems||[], answers=user.dailyAnswers||{};
+      const finished=deck.filter(q=>typeof answers[q.id]?.pickedCorrect==='boolean');
+      const used=new Set(finished.map(q=>veMasteryIdentity(q,q.id)));
+      const prev=finished.slice().reverse().find(q=>classifyExerciseItem(q)===kind);
+      const lastKey=prev?veMasteryTopic(prev):null, lastState=lastKey?states.get(lastKey):null;
+      const historical=new Set(Object.values(answers).filter(a=>a&&typeof a.pickedCorrect==='boolean').map(a=>veMasteryIdentity(a,a.originalItemId)));
+      const items=veUniqueQuizItems(pool).filter(q=>classifyExerciseItem(q)===kind&&!used.has(veMasteryIdentity(q,q.id))).map(q=>{const key=veMasteryTopic(q),state=states.get(key)||veStageState();return {q,key,state,stage:veStage(q),fresh:!historical.has(veMasteryIdentity(q,q.id)),tie:Math.random()};}).filter(x=>x.stage<=x.state.stage);
+      // Prefer exact-stage, unfinished topic sequences; lower-stage material is
+      // review only and cannot advance the learner past an unavailable stage.
+      const exact=items.filter(x=>x.stage===x.state.stage),candidates=exact.length?exact:items;
+      candidates.sort((a,b)=>Number(b.key===lastKey&&!lastState?.mastered)-Number(a.key===lastKey&&!lastState?.mastered)||Number(a.state.mastered)-Number(b.state.mastered)||Number(b.fresh)-Number(a.fresh)||a.state.attempts-b.state.attempts||b.stage-a.stage||b.state.missed-a.state.missed||a.tie-b.tie);
+      return candidates[0]?.q||null;
+    }
+    function vePrepareNextStageItem(user,pool){
+      const deck=user?.dailyItems,answers=user?.dailyAnswers||{};if(!Array.isArray(deck)||deck[0]?.masteryVersion!==2)return false;
+      let changed=false;
+      while(true){const i=deck.findIndex(q=>typeof answers[q.id]?.pickedCorrect!=='boolean');if(i<0)break;
+        const slot=deck[i];if(slot.stageReady===true)break;
+        const q=veChooseStageQuestion(pool,user,classifyExerciseItem(slot));
+        if(!q){deck.splice(i,1);changed=true;continue;}
+        const suffix=String(slot.id).match(/__(\d{13})_[a-z0-9]+$/)?.[1]||String(Date.now());
+        deck[i]={...q,exerciseQuizMode:slot.exerciseQuizMode,exerciseQuizQuota:slot.exerciseQuizQuota,masteryVersion:2,masteryStage:veStage(q),masteryDifficulty:veMasteryDifficulty(q),originalItemId:q.originalItemId||q.id,id:(q.originalItemId||q.id)+'__'+suffix+'_'+Math.random().toString(36).slice(2,8),stageReady:true};changed=true;break;
       }
-      const mastery=veMasteryStates(user);
-      const {solving:targetSolving,theory:targetTheory}=veQuizQuota(mode,total);
-      function select(kind,count){
-        const groups=new Map();
-        for(const item of unique){
-          if(classifyExerciseItem(item)!==kind)continue;
-          const topic=veMasteryTopic(item),state=mastery.get(topic)||{level:0,attempts:0,missed:0};
-          const difficulty=veMasteryDifficulty(item);
-          if(difficulty>state.level)continue;
-          if(!groups.has(topic))groups.set(topic,{state,items:[],used:0});
-          groups.get(topic).items.push({item,difficulty,tie:Math.random()});
-        }
-        const available=[...groups.values()];
-        for(const group of available)group.items.sort((a,b)=>b.difficulty-a.difficulty||a.tie-b.tie);
-        const picked=[];
-        while(picked.length<count){
-          const candidates=available.filter(g=>g.items.length);
-          if(!candidates.length)break;
-          // One question per topic per round where possible; weak topics win ties.
-          const min=Math.min(...candidates.map(g=>g.used));
-          const round=candidates.filter(g=>g.used===min);
-          const ranked=round.map(g=>({g,rank:-Math.log(Math.max(Math.random(),1e-12))/(1+3*g.state.missed/(g.state.attempts+2))})).sort((a,b)=>a.rank-b.rank);
-          const group=ranked[0].g;group.used++;picked.push(group.items.shift().item);
-        }
-        return picked;
-      }
-      const solving=select('SOLVING',targetSolving),theory=select('THEORY',targetTheory);
-      const items=pickRandomItems([...solving,...theory],total);
-      return {items,solvingCount:solving.length,theoryCount:theory.length,short:total-items.length};
+      if(changed)user.dailyQuestionIds=deck.map(q=>q.id);
+      return changed;
     }
 
     function pickRandomItems(arr, count = 50) {
@@ -2773,9 +1697,10 @@ function calculatorSymbols(value = '') {
         user.dailyQuizMix = { solving: balanced.solvingCount, theory: balanced.theoryCount, short: balanced.short };
         user.dailyDate = getLocalDateKey();
         user.dailySubject = subj;
-        user.dailyItems = picked.map(i => ({...i, exerciseQuizMode: mode, exerciseQuizQuota: veQuizQuota(mode), masteryVersion: 1, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
+        user.dailyItems = picked.map(i => ({...i, exerciseQuizMode: mode, exerciseQuizQuota: veQuizQuota(mode), masteryVersion: 2, masteryStage: veStage(i), stageReady: false, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
         user.dailyQuestionIds = user.dailyItems.map(i => i.id);
         user.dailyReviewedIds = [];
+        vePrepareNextStageItem(user,bankPool);
         await persistUserProfile(user);
       } else {
         saveLocalExerciseQuizState(user);
@@ -2818,6 +1743,7 @@ function calculatorSymbols(value = '') {
         return;
       }
 
+      const readyDeck=activeUser.dailyItems||[];if(readyDeck[0]?.masteryVersion===2){const next=readyDeck.find(q=>typeof activeUser.dailyAnswers?.[q.id]?.pickedCorrect!=='boolean');if(!next||next.id!==itemId||next.stageReady!==true||readyDeck[idx]?.id!==itemId||!['A','B','C','D'].includes(chosenLetter))return;}
       const choicesContainer = document.getElementById(`exercise-choices-${idx}`);
       const feedbackEl = document.getElementById(`exercise-feedback-${idx}`);
       if (!choicesContainer) return;
@@ -2880,13 +1806,15 @@ function calculatorSymbols(value = '') {
       }
 
       const subj = ['EE', 'ESAS', 'MATH'].includes(item?.subject) ? item.subject : committedSubj;
-      const isTheory = item?.itemType === 'THEORY' || (!isApplicableField(item?.formula) && !isApplicableField(item?.calculator));
+      const isTheory = classifyExerciseItem(item)==='THEORY';
 
       activeUser.dailyAnswers = activeUser.dailyAnswers || {};
       activeUser.dailyAnswers[itemId] = {
         chosenText,
         pickedCorrect,
-        masteryVersion: 1,
+        masteryVersion: item?.masteryVersion===2?2:1,
+        masteryStage: veStage(item),
+        quizType: classifyExerciseItem(item),
         masteryDifficulty: veMasteryDifficulty(item),
         answeredAt: new Date().toISOString(),
         originalItemId: item?.originalItemId || item?.id || itemId,
@@ -2951,10 +1879,12 @@ function calculatorSymbols(value = '') {
         stored.dailyReviewedIds = Array.from(reviewed);
         stored.lastActiveDate = getLocalDateKey();
         newlyReviewed = true;
+        vePrepareNextStageItem(stored,EXERCISE_QUESTION_BANK[normalizeSubject(stored.dailySubject)]||[]);
 
-        const targetCount = validIds.length;
-        if (targetCount === 50 && validIds.every(id=>typeof stored.dailyAnswers?.[id]?.pickedCorrect==='boolean')) {
-          for(const id of validIds)stored.dailyAnswers[id].evaluatedSet=true;
+        const finalIds=(stored.dailyItems||[]).map(q=>q.id);
+        const targetCount = finalIds.length;
+        if (targetCount === 50 && finalIds.every(id=>typeof stored.dailyAnswers?.[id]?.pickedCorrect==='boolean')) {
+          for(const id of finalIds)stored.dailyAnswers[id].evaluatedSet=true;
           syncRatingDisplay(stored);
           showToast('50-Item Set Complete! Check Analytics for your Theoretical vs. Solving breakdown.');
         }
@@ -2981,7 +1911,7 @@ function calculatorSymbols(value = '') {
       if (countEl) countEl.textContent = `${done} / ${total} Answered`;
       if (barEl) barEl.style.width = `${pct}%`;
       if (homeEl) homeEl.textContent = `${done} / ${total}`;
-      const note=document.getElementById('ve-quiz-eval-note');if(note)note.textContent=done===50?'Evaluation saved.':'Results after 50 answers · 24-hour limit';
+      const note=document.getElementById('ve-quiz-eval-note');if(note)note.textContent=done===50?'Evaluation saved.':(dailyItems.length&&done===dailyItems.length?'Practice complete · full evaluation requires 50 questions':'Results after 50 answers · 24-hour limit');
       const setHome=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
       setHome('ve-home-review-pct',`${pct}%`);setHome('ve-home-goal-count',`${Math.min(done,10)} / 10`);setHome('ve-review-subject',`${normalizeSubject(user.dailySubject || activeExerciseSubject) || 'Choose a subject'} · Exercise Quiz`);
       const reviewBar=document.getElementById('ve-home-review-bar');if(reviewBar)reviewBar.style.width=`${pct}%`;
@@ -2990,6 +1920,7 @@ function calculatorSymbols(value = '') {
 
     function renderExerciseQuestions(user) {
       const subj = normalizeSubject(user.dailySubject || activeExerciseSubject);
+      if(vePrepareNextStageItem(user,EXERCISE_QUESTION_BANK[subj]||[]))saveLocalExerciseQuizState(user);
       syncSubjectButtonsUI(subj);
       syncExerciseGateVisibility(user);
 
@@ -3028,7 +1959,7 @@ function calculatorSymbols(value = '') {
       const mix = {solving:dailyItems.filter(i=>classifyExerciseItem(i)==='SOLVING').length,theory:dailyItems.filter(i=>classifyExerciseItem(i)==='THEORY').length};
       const deckMode=veDeckMode(dailyItems);
       const quota=dailyItems[0]?.exerciseQuizQuota || (deckMode==='MIXED'?{solving:40,theory:10}:veQuizQuota(deckMode));
-      if (dailyItems.some(i=>i.masteryVersion===1) && (mix.solving !== quota.solving || mix.theory !== quota.theory)) {
+      if (dailyItems.some(i=>i.masteryVersion===1||i.masteryVersion===2) && (mix.solving !== quota.solving || mix.theory !== quota.theory)) {
         list.insertAdjacentHTML('afterbegin', `<div class="rounded-xl border border-amber-400/35 bg-amber-400/10 px-3 py-2 text-[11px] text-amber-200">Current bank mix: ${mix.solving} solving + ${mix.theory} theoretical. Target: ${quota.solving} solving + ${quota.theory} theory. More eligible questions are needed; no duplicates.</div>`);
       }
 
@@ -3036,7 +1967,9 @@ function calculatorSymbols(value = '') {
       const savedAnswers = user.dailyAnswers || {};
       const distractorPool = [...dailyItems, ...(user.workedItems || [])];
 
+      const stagedDeck=dailyItems[0]?.masteryVersion===2;const nextPending=stagedDeck?dailyItems.findIndex(q=>typeof savedAnswers[q.id]?.pickedCorrect!=='boolean'):-1;
       dailyItems.forEach((item, idx) => {
+        if(stagedDeck&&!savedAnswers[item.id]&&(idx!==nextPending||!item.stageReady))return;
         const badgeColor = item.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
                            item.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
                            'text-amber-400 bg-amber-400/15';
@@ -3104,6 +2037,7 @@ function calculatorSymbols(value = '') {
               <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${escapeHtml(item.subject)}</span>
               <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-[#0A192F] text-slate-300 border border-[#1E3A5F]">${isConceptual ? 'Theoretical' : 'Solving'}</span>
               ${item.topic ? `<span class="text-[9px] font-mono-code text-slate-400">${escapeHtml(item.topic)}</span>` : ''}
+              ${item.masteryVersion===2?`<span class="text-[9px] font-bold text-amber-300">Stage ${veStage(item)} · ${['Foundation','Reinforcement','Transition','Application','Challenge'][veStage(item)-1]}</span>`:''}
             </div>
             <span class="text-[10px] font-mono-code font-bold ${isDone ? 'text-emerald-400' : 'text-slate-400'}">
               ${isDone ? '✓ Answered' : 'Pick A–D'}
