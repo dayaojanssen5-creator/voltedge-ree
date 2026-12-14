@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {solveItems} from "../api/_scan/pipeline.mjs";
+const item={id:"1",stem:"A series RLC circuit has R = 9 Ω, XL = 20 Ω, and XC = 8 Ω. Determine the impedance magnitude.",type:"numeric",target:"impedance",targetUnit:"Ω",choices:[{letter:"B",text:"15 Ω"}],givens:[{name:"resistance",value:9,unit:"Ω"},{name:"inductive_reactance",value:20,unit:"Ω"},{name:"capacitive_reactance",value:8,unit:"Ω"}],roles:[{quantity:"resistance",role:"R",evidence:"R = 9 Ω"},{quantity:"inductive_reactance",role:"XL",evidence:"XL = 20 Ω"},{quantity:"capacitive_reactance",role:"XC",evidence:"XC = 8 Ω"}],missingCritical:[]};
+const calculate=async()=>({value:15,exact:"15",unit:"Ω",formula:"sqrt(R^2+(XL-XC)^2)",choice:{status:"exact-match",letter:"B"}});
+test("confirmed source and valid calculation result",async()=>assert.equal((await solveItems([item],{calculate,sourceConfirmed:true}))[0].status,"verified"));
+test("unconfirmed photo transcription is not verified",async()=>assert.equal((await solveItems([item],{calculate}))[0].status,"review"));
+test("fabricated quantity cannot reach Python",async()=>{const changed={...item,givens:item.givens.map(g=>g.name==="resistance"?{...g,value:12}:g)};const r=await solveItems([changed],{calculate:async()=>assert.fail("unexpected calculation"),sourceConfirmed:true});assert.equal(r[0].reason,"independent-source-binding-failed");});
+test("failed item does not discard others",async()=>{const r=await solveItems([item,{...item,id:"2"}],{sourceConfirmed:true,calculate:(()=>{let n=0;return async()=>{if(++n===1)throw Error("failed");return calculate();};})()});assert.equal(r[0].status,"review");assert.equal(r[1].status,"verified");});
+test("near match never chooses letter",async()=>{const r=await solveItems([item],{sourceConfirmed:true,calculate:async()=>({...await calculate(),choice:{status:"near-match",letter:"B"}})});assert.equal(r[0].letter,null);assert.equal(r[0].status,"near-match");});
+test("theory never calls Python",async()=>{const r=await solveItems([{...item,type:"theory"}],{calculate:async()=>assert.fail()});assert.equal(r[0].pythonVerified,false);assert.equal(r[0].status,"study");});
