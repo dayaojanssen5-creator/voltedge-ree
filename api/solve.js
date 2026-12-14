@@ -889,6 +889,15 @@ function veRankProviders(models,vision){
   return models.map((m,i)=>{const h=veProviderHistory.get(veProviderKey(m.provider,m.model,vision));return {m,i,score:h&&now-h.at<600000?h.ms+h.fail*12000+(h.coolUntil>now?120000:0):12000+i*500};}).sort((a,b)=>a.score-b.score||a.i-b.i).map(x=>x.m);
 }
 
+// Purpose-specific request permission. Not a durable consent receipt.
+const SCAN_CONSENT_VERSION='2026-12-14-scan-v1';
+function scanConsentAllowed(body,accountId,now=Date.now()){
+ const c=body?.scanConsent;
+ const t=typeof c?.acceptedAt==='string'?Date.parse(c.acceptedAt):NaN;
+ return !!accountId&&c?.version===SCAN_CONSENT_VERSION&&c?.purpose==='solve-only'&&c?.accepted===true&&c?.accountId===accountId&&['photo','text','follow-up'].includes(c?.scope)&&Number.isFinite(t)&&t<=now+60000&&t>=now-6*60*60*1000&&
+  (!(body?.operation==='extract'||body?.imageBase64)||c.scope!=='text');
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -905,6 +914,8 @@ export default async function handler(req, res) {
     if(!identity.ok)return res.status(401).json({error:'Sign in again to use the AI solver.'});
     const account=await identity.json();
     if(!account.id||!account.email_confirmed_at)return res.status(403).json({error:'Verified account required.'});
+    if(!scanConsentAllowed(req.body,account.id))return res.status(403).json({error:'Permission is missing, expired or does not match this account. Start a new request to continue.'});
+    if(autoLearn===true||verifiedSolution!=null)return res.status(403).json({error:'Shared learning from submitted questions is not enabled.'});
     // Owner-only experiment. Never trust a client-supplied account role.
     // Temporary Scan maintenance: fail closed using authenticated account role.
     if(operation==='extract'||operation==='batch'||imageBase64){
