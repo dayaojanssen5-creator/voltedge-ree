@@ -952,7 +952,6 @@ export default async function handler(req, res) {
     if(requestedV3&&!v3AccountConsentAllowed(account))return res.status(403).json({error:'Scan V3 account permission is missing or withdrawn. Start a new scan to confirm permission.'});
     const useV3=requestedV3&&ownerMethodBank&&operation==='batch';
     const v3=useV3?await import('./_knowledge/scan-v3.mjs'):null;
-    const proposals=useV3?await import('./_knowledge/method-proposals.mjs'):null;
     const pythonV3=useV3?await import('./_knowledge/python-v3-bridge.mjs'):null;
     const inputEvidenceV3=useV3?await import('./_knowledge/python-v3-evidence.mjs'):null;
     const directV3=useV3?await import('./_knowledge/v3-direct-transformer.mjs'):null;
@@ -1196,12 +1195,10 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     }
     if (photoQuick) effectiveInstruction += '\nSCAN ACCURACY PRIORITY: For each ID separately, identify exactly what is asked, the givens and units; solve from first principles before looking at options. For numerical items independently recompute or check by substitution and dimensional analysis. For theory evaluate each option against the governing principle, including NOT/EXCEPT and limiting conditions. Never carry data or an answer over from a neighboring question. If a unique printed choice is justified, output its letter followed by its exact printed option text, without paraphrasing. If a numerical option matches only at its displayed rounding precision, append (calculated VALUE UNIT). If none matches or the photo conflicts with the transcription, report No correct option or Review required with the actual result; never invent a choice. Keep the final output concise and do not treat a valid JSON record as proof of correctness.';
     if (!extracting) effectiveInstruction += '\nSOLVING BEFORE FLAGGING: Read the whole stem and all choices. Distinguish illegible transcription from insufficient mathematical data. Derive implicit values using applicable physical laws, cancellation, alternative equations or logical elimination. Do not invent givens or use options to reconstruct missing text. If a unique result is supported, answer; if essential ambiguity remains, state the specific missing datum or conditional result. For NOT/EXCEPT evaluate every option. Independently check by substitution or an alternative relation when possible; never claim a check was executed if it was not.';
-    let v3References=[];
     let v3Batch=batch;
     if(useV3){
       const {loadV3VaultCatalog,v3VaultGuidance}=await import('./_knowledge/v3-vault.mjs');
       const catalog=await loadV3VaultCatalog(process.cwd());
-      v3References=catalog.references;
       const {retrieveV3MethodGuidance}=await import('./_knowledge/method-bank.js');
       v3Batch=batch.map(q=>({id:q.id,question:q.question,needsImage:q.needsImage===true,
         vaultGuidance:v3VaultGuidance(q,catalog),

@@ -6,7 +6,7 @@ Status: source-code preparation only. Do not merge into main, promote a deployme
 Use Python 3 with the pinned requirements.txt (SymPy 1.14.0) and Node 18 or later. From the repository root:
 ```sh
 python -m unittest discover -s tests -p 'test*.py'
-node --test tests/scan-v3.test.mjs tests/method-proposals.test.mjs tests/python-v3-bridge.test.mjs tests/python-v3-evidence.test.mjs tests/scan-consent.test.mjs tests/scan-v3-preview.test.mjs
+node --test tests/scan-v3.test.mjs tests/python-v3-bridge.test.mjs tests/python-v3-evidence.test.mjs tests/scan-consent.test.mjs tests/scan-v3-preview.test.mjs
 ```
 The existing file tests/test-python-v3.py also matches Python discovery. Tests use synthetic questions, test credentials and local/mocked requests only. Do not put real credentials or user uploads into the repository or test artifacts.
 
