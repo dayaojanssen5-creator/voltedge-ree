@@ -191,8 +191,17 @@ def calculation_vault_metadata(plan):
     except (ImportError, OSError, ValueError, TypeError, KeyError):
         return {'status':'unavailable','referenceOnly':True}
 
+def preview_enabled(env):
+    return (env.get('V3_PREVIEW_ENABLED') == 'true' and
+            env.get('VERCEL_ENV') == 'preview' and
+            env.get('VERCEL_GIT_COMMIT_REF') == 'scan-v3' and
+            len(env.get('V3_PYTHON_SECRET', '')) >= 32 and
+            re.fullmatch(r'[a-zA-Z0-9-]+\.vercel\.app', env.get('VERCEL_URL', '')) is not None)
+
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
+        if not preview_enabled(os.environ):
+            self.send_error(403); return
         secret=os.environ.get('V3_PYTHON_SECRET','')
         try:
             size=int(self.headers.get('Content-Length','0'))
