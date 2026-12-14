@@ -34,8 +34,19 @@ function scalar(stem,key,value){
  }
  return false;
 }
+// Do not mistake an ampere followed by a period for option A.
+function questionStem(question){
+ const raw=norm(question);
+ const line=raw.match(/(?:^|\n)\s*A[.)]\s+/);
+ if(line)return raw.slice(0,line.index).replace(/^\s*\d+[.)]\s*/,'');
+ const marks=[...raw.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];
+ for(let i=marks.length-4;i>=0;i--){
+  if(marks.slice(i,i+4).map(m=>m[1]).join('')==='ABCD')return raw.slice(0,marks[i].index).replace(/^\s*\d+[.)]\s*/,'');
+ }
+ return raw.replace(/^\s*\d+[.)]\s*/,'');
+}
 export function checkPlanEvidence(plan,question){
- const stem=norm(question).split(/(?:^|\s)A[.)]\s+/)[0].replace(/^\s*\d+[.)]\s*/,'');
+ const stem=questionStem(question);
  const target=plan.model==='symbolic'?plan.target:fixed[plan.model];
  const cues=[...stem.matchAll(/\b(?:find|calculate|determine|compute|evaluate|estimate|what\s+(?:is|are|must be|will be)|how much|how many)\b/gi)];
  const last=cues.at(-1),clause=last?stem.slice(last.index+last[0].length).trim():'';
@@ -44,11 +55,16 @@ export function checkPlanEvidence(plan,question){
  else if(incompatible[target]?.test(clause)||/\b(?:not|except|difference between|ratio of|compared with)\b/i.test(clause))issues.push('target-ambiguous');
  const explicit=clause.match(new RegExp('\\bin\\s+('+units+')(?![\\p{L}\\d²³/])','u'));
  if(explicit&&canon(explicit[1])!==canon(plan.output_unit))issues.push('output-unit-conflict');
- const givenText=last?stem.slice(0,last.index):stem;
+ const givenText=stem;
  const ts=tokens(givenText);
  for(const [key,g] of Object.entries(plan.givens||{})){
   const u=canon(g.unit),c=ts.filter(t=>t.unit===u&&near(t.value,g.value));
-  if(c.some(t=>roleMatch(givenText,t,key))){matched.push(key);continue;}
+  if(c.some(t=>roleMatch(givenText,t,key))){
+   // Generic names cannot distinguish multiple unequal quantities of the same stated unit.
+   const distinct=new Set(ts.filter(t=>t.unit===u).map(t=>t.value));
+   if(!roles[key]&&distinct.size>1){issues.push('role-unconfirmed:'+key);continue;}
+   matched.push(key);continue;
+  }
   if((u==='1'||u==='pu')&&scalar(givenText,key,g.value)){matched.push(key);continue;}
   if(key==='load_fraction'&&((u==='1'||u==='pu')&&near(g.value,.5)||u==='%'&&near(g.value,50))&&/\bhalf[- ]load\b/i.test(givenText)){matched.push(key);continue;}
   issues.push(c.length?'role-unconfirmed:'+key:'given-unconfirmed:'+key);
