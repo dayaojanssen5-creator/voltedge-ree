@@ -14,7 +14,7 @@ async function request(role,changes={},bodyChanges={}){
  const handler=new Function('fetch','process','AbortSignal',api.replace('export default async function handler','async function handler')+';return handler')(
   async url=>{
    calls.push(url);
-   if(url.endsWith('/auth/v1/user'))return {ok:true,json:async()=>({id:'owner1',email_confirmed_at:'confirmed'})};
+   if(url.endsWith('/auth/v1/user'))return {ok:true,json:async()=>({id:'owner1',email_confirmed_at:'confirmed',user_metadata:{ve_v3_scan_consent:{version:'2026-12-14-v3-account-v1',purpose:'solve-only',accepted:true,accountId:'owner1',acceptedAt:new Date().toISOString()}}})};
    if(url.includes('/ve_account_roles?'))return {ok:true,json:async()=>[{role}]};
    throw Error('Unexpected provider or quota request');
   },{env:{...env,...changes}},{timeout:()=>null});

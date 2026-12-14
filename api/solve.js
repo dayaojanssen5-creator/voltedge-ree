@@ -898,6 +898,12 @@ function scanConsentAllowed(body,accountId,now=Date.now()){
   (!(body?.operation==='extract'||body?.imageBase64)||c.scope!=='text');
 }
 
+// Account consent is a user-controlled preference, never role authorization.
+const V3_ACCOUNT_CONSENT_VERSION='2026-12-14-v3-account-v1';
+function v3AccountConsentAllowed(account,now=Date.now()){
+ const c=account?.user_metadata?.ve_v3_scan_consent,t=typeof c?.acceptedAt==='string'?Date.parse(c.acceptedAt):NaN;
+ return !!account?.id&&c?.accountId===account.id&&c?.version===V3_ACCOUNT_CONSENT_VERSION&&c?.purpose==='solve-only'&&c?.accepted===true&&Number.isFinite(t)&&t<=now+60000;
+}
 // Fail closed outside the explicitly enabled, branch-scoped Vercel preview.
 function v3PreviewEnabled(env){
  return env.V3_PREVIEW_ENABLED==='true'&&env.VERCEL_ENV==='preview'&&env.VERCEL_GIT_COMMIT_REF==='scan-v3'&&typeof env.V3_PYTHON_SECRET==='string'&&env.V3_PYTHON_SECRET.length>=32&&/^[a-z0-9-]+\.vercel\.app$/i.test(env.VERCEL_URL||'');
@@ -942,6 +948,7 @@ export default async function handler(req, res) {
       }catch{}
     }
     if(requestedV3&&(!ownerMethodBank||!['extract','batch'].includes(operation)))return res.status(403).json({error:'Scan V3 is restricted to authorized Owner photo extraction and batch testing.'});
+    if(requestedV3&&!v3AccountConsentAllowed(account))return res.status(403).json({error:'Scan V3 account permission is missing or withdrawn. Start a new scan to confirm permission.'});
     const useV3=requestedV3&&ownerMethodBank&&operation==='batch';
     const v3=useV3?await import('./_knowledge/scan-v3.mjs'):null;
     const proposals=useV3?await import('./_knowledge/method-proposals.mjs'):null;

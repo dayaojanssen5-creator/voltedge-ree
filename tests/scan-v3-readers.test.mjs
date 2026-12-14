@@ -19,7 +19,7 @@ async function run(sequence,{env=verified,typed=false,body={},denyBudget=false}=
  const seen=[],reservations=[]; let pythonRows=[];
  const response=(v,status=200)=>({status,ok:status<400,headers:new Headers(),json:async()=>v});
  const fetchMock=async(url,opts)=>{
-   if(url.endsWith('/auth/v1/user'))return response({id:'owner1',email_confirmed_at:'yes'});
+   if(url.endsWith('/auth/v1/user'))return response({id:'owner1',email_confirmed_at:'yes',user_metadata:{ve_v3_scan_consent:{version:'2026-12-14-v3-account-v1',purpose:'solve-only',accepted:true,accountId:'owner1',acceptedAt:new Date().toISOString()}}});
    if(url.includes('/ve_account_roles?'))return response([{role:'owner'}]);
    if(url.endsWith('/ve_log_notice'))return response({});
    if(url.includes('/ve_reserve_ai')){reservations.push(JSON.parse(opts.body));return response({ok:!denyBudget})}

@@ -851,6 +851,10 @@ function calculatorSymbols(value = '') {
         title.textContent = 'Terms of Use';
         body.textContent = "TERMS OF USE — VOLTEDGE REE\n\n1. Educational purpose. VoltEdge REE is an independent study aid for Electrical Engineering students and REE licensure candidates. It is not affiliated with or endorsed by PRC or any review center. It does not guarantee examination results or replace professional engineering advice. AI-assisted tools are supplementary; students are encouraged to solve problems independently, understand concepts and verify solutions.\n\n2. AI accuracy. AI answers, formulas, calculator instructions and readiness estimates may contain errors. Verify them against authoritative references and the original problem statement.\n\n3. Acceptable use. Upload only material you are authorized to use. Do not upload confidential examination materials, unauthorized copyrighted content, sensitive personal records or other people's personal data without a lawful basis. Do not misuse accounts, attempt unauthorized access or circumvent service limits.\n\n4. Free public beta. Access is subject to usage limits, service availability and changes during testing.\n\n5. Privacy and personal data. The Privacy Notice below describes the information processed, its purposes, external AI processing, retention, security and your rights under RA 10173. Acknowledging these terms does not waive statutory privacy rights or substitute for any consent separately required by law. The Scan permission is purpose-specific. It grants no ownership of submitted materials or license for unrelated reuse. Only upload material you have the rights and permissions to use.\n\nPRIVACY NOTICE — Philippine Data Privacy Act of 2012 (RA 10173)\n\n1. Information processed. VoltEdge REE processes account details (name, email and target examination when provided), saved worked guides, custom formulas, quiz answers, mistake history, review progress and readiness estimates. Typed questions, uploaded photos and technical usage information may also be processed when you use the service.\n\n2. Purpose. Information is used to operate accounts, solve study questions, save learning records, personalize review recommendations, maintain service reliability, prevent abuse and respond to support requests. Scan permission. Before submitting a photo or typed question, you will be asked to authorize processing for the requested study assistance, including related OCR, calculations and retries. You may cancel without submitting. This permission does not authorize VoltEdge to use your submission for shared model training or shared Vault content. Saving a question and solution to your private Worked Guides is a separate action. Third-party provider data use and retention terms must be reviewed separately; do not submit confidential or unnecessary personal data. Readiness estimates are educational indicators, not official examination results or eligibility decisions.\n\n3. Service providers. Supabase supports authentication and database storage; Vercel hosts the application and its processing endpoint. When external AI processing is needed, submitted questions, images or extracted text may be sent to AI service providers to generate study assistance. These services may process information outside the Philippines. Do not upload IDs, passwords, personal records, confidential examinations or material containing unnecessary personal information. Provider logging and retention may differ from VoltEdge's own storage.\n\n4. Retention. Account and saved learning records are generally kept while the account remains active. Information should be retained only as necessary for the stated purposes, security, dispute resolution or legal obligations. Some review history and preferences are also stored in your browser. Exact server-log, backup and external AI-provider retention periods have not yet been confirmed during beta; contact us for current information. Clearing browser storage does not delete server records.\n\n5. Security. VoltEdge uses account authentication and intends to restrict private records to their respective account owners. No online service can guarantee absolute security. Do not share your login credentials; report suspected unauthorized access promptly. Database access controls are subject to ongoing testing.\n\n6. Your rights. Subject to applicable law, you may request information about processing, access, correction, erasure or blocking, object to processing, request data portability where applicable, and seek remedies or lodge a complaint with the National Privacy Commission (privacy.gov.ph).\n\n7. Requests and contact. For privacy inquiries, account deletion or correction, email voltedgeree11@gmail.com with the subject Privacy Request. Use your registered email where possible. Identity verification may be necessary. We will assess and respond in accordance with applicable law. Do not send your password.\n\n8. Updates. This notice may be revised as the beta evolves. Material changes should be communicated through the website.";
       }
+      if(type==='privacy'&&veV3PreviewRequested()&&currentAuthUser?.id){
+        body.textContent=body.textContent.replace('Before submitting a photo or typed question, you will be asked to authorize processing for the requested study assistance, including related OCR, calculations and retries. You may cancel without submitting.','Before your first Scan V3 submission, you will be asked to authorize processing for future submissions on your account, including related OCR, calculations and retries. You may cancel without submitting, withdraw below or review a revised notice when needed. Other scan versions request permission per action.');
+        const withdraw=document.createElement('button');withdraw.type='button';withdraw.textContent='Withdraw Scan V3 permission';withdraw.className='mt-4 px-3 py-2 rounded-lg border border-slate-500 text-sm';withdraw.addEventListener('click',veWithdrawV3ScanPermission);body.append(document.createElement('br'),withdraw);
+      }
       modal.classList.remove('hidden');
     }
 
@@ -2516,39 +2520,61 @@ function calculatorSymbols(value = '') {
       } finally { select.disabled = false; }
     }
 
-    // V3-only temporary permission; other scan modes still ask per action.
+    // V3 uses an explicit, revocable account preference. Other scan modes still ask per action.
     const VE_SCAN_CONSENT_VERSION='2026-12-14-scan-v1';
-    // Explicit URL opt-in, never the authority for server-side access.
-    // Capture the initial opt-in before SPA navigation; preserve it for this document.
+    const VE_V3_ACCOUNT_CONSENT_VERSION='2026-12-14-v3-account-v1';
+    const VE_V3_ACCOUNT_CONSENT_KEY='ve_v3_scan_consent';
     const veV3InitialOptIn=window.__veV3InitialOptIn===true||new URLSearchParams(window.location.search).get('scan')==='v3';
     function veV3PreviewRequested(){
       return veV3InitialOptIn||new URLSearchParams(window.location.search).get('scan')==='v3';
     }
+    // Remove obsolete session cache; durable consent is never cleared just by signing out.
     function veClearV3ScanPermission(){
       try{window.sessionStorage.removeItem('ve_v3_scan_permission_v1');}catch{}
     }
-    function veAskScanPermission(scope){
+    function veV3AccountConsentValid(user){
+      const c=user?.user_metadata?.[VE_V3_ACCOUNT_CONSENT_KEY],t=Date.parse(c?.acceptedAt||'');
+      return !!user?.id&&c?.accountId===user.id&&c?.version===VE_V3_ACCOUNT_CONSENT_VERSION&&c?.purpose==='solve-only'&&c?.accepted===true&&Number.isFinite(t)&&t<=Date.now()+60000;
+    }
+    let veV3PermissionBusy=false;
+    async function veAskScanPermission(scope){
       const owner=currentAuthUser?.id;
       if(!owner){showToast('Sign in before using Scan.');return null;}
-      const v3=veV3PreviewRequested();
-      if(v3){
-        try{
-          const cached=JSON.parse(window.sessionStorage.getItem('ve_v3_scan_permission_v1')||'null');
-          if(veScanPermissionValid(cached,owner))return {...cached,scope};
-        }catch{}
+      const grant=()=>({version:VE_SCAN_CONSENT_VERSION,purpose:'solve-only',accepted:true,accountId:owner,scope,acceptedAt:new Date().toISOString()});
+      const legacyNotice='Permission to process this study question\n\nI confirm I may use the selected material. I allow VoltEdge to process this question for my requested answer, OCR, calculations and related retries. Photos or extracted text may be sent to configured AI providers, including outside the Philippines. Provider retention and data-use terms may differ; retention periods are not fully verified.\n\nI will remove personal data, confidential exams and material I am not authorized to use. This permission does not authorize VoltEdge to train a shared model or add my upload to its shared Vault. Saving a worked guide requires a separate action.\n\nChoose OK to continue or Cancel to stop. Read Privacy Notice for details.';
+      if(!veV3PreviewRequested())return window.confirm(legacyNotice)&&currentAuthUser?.id===owner?grant():null;
+      if(veV3PermissionBusy)return null;
+      veV3PermissionBusy=true;
+      try{
+        const latest=await supabaseClient.auth.getUser();
+        if(latest.error||latest.data?.user?.id!==owner||currentAuthUser?.id!==owner)throw Error('Could not verify your account permission.');
+        currentAuthUser=latest.data.user;
+        if(veV3AccountConsentValid(currentAuthUser))return grant();
+        if(!window.confirm('Permission to use Scan V3 on this account\n\nI confirm I may use every study material I choose to submit. I allow VoltEdge to process future Scan V3 submissions for requested answers, OCR, calculations and related retries. Photos or extracted text may be sent to Gemini, Groq or OpenRouter when configured, including outside the Philippines. Provider retention and data-use terms may differ; retention periods are not fully verified.\n\nI will remove personal data, confidential exams and unauthorized material. This permission does not authorize shared model training or shared Vault content. Saving a worked guide requires a separate action.\n\nThis choice is saved to your account until withdrawn or the notice changes. Withdraw at any time in Privacy Notice. Choose OK to allow Scan V3 or Cancel to stop.'))return null;
+        if(currentAuthUser?.id!==owner)return null;
+        const consent={version:VE_V3_ACCOUNT_CONSENT_VERSION,purpose:'solve-only',accepted:true,accountId:owner,acceptedAt:new Date().toISOString()};
+        const saved=await supabaseClient.auth.updateUser({data:{[VE_V3_ACCOUNT_CONSENT_KEY]:consent}});
+        if(saved.error||saved.data?.user?.id!==owner||currentAuthUser?.id!==owner||!veV3AccountConsentValid(saved.data.user))throw Error('Could not save Scan V3 permission.');
+        currentAuthUser=saved.data.user;
+        return grant();
+      }catch(e){showToast(e.message||'Could not verify Scan V3 permission.');return null;}
+      finally{veV3PermissionBusy=false;}
+    }
+    async function veWithdrawV3ScanPermission(){
+      const owner=currentAuthUser?.id;
+      if(!owner||!veV3PreviewRequested()||veV3PermissionBusy)return;
+      if(!window.confirm('Withdraw Scan V3 permission? New scans will require your consent again.'))return;
+      veV3PermissionBusy=true;
+      try{
+        const latest=await supabaseClient.auth.getUser();
+        if(latest.error||latest.data?.user?.id!==owner||currentAuthUser?.id!==owner)throw Error('Account changed.');
+        const saved=await supabaseClient.auth.updateUser({data:{[VE_V3_ACCOUNT_CONSENT_KEY]:null}});
+        if(saved.error||saved.data?.user?.id!==owner||currentAuthUser?.id!==owner||veV3AccountConsentValid(saved.data.user))throw Error('Could not withdraw permission.');
+        currentAuthUser=saved.data.user;
         veClearV3ScanPermission();
-      }
-      const v3Providers=v3?' In Scan V3, providers may include Gemini, Groq, and OpenRouter when configured.':'';
-      const accepted=window.confirm(
-        (v3?'Permission to use Scan V3 for this session\n\n':'Permission to process this study question\n\n')+
-        (v3?'I confirm I may use each selected study material. I allow VoltEdge to process questions I choose to submit during this browser-tab session (up to 6 hours) for requested answers, OCR, calculations and related retries.':'I confirm I may use the selected material. I allow VoltEdge to process this question for my requested answer, OCR, calculations and related retries.')+' Photos or extracted text may be sent to configured AI providers, including outside the Philippines. Provider retention and data-use terms may differ; retention periods are not fully verified.'+v3Providers+'\n\n'+
-        'I will remove personal data, confidential exams and material I am not authorized to use. This permission does not authorize VoltEdge to train a shared model or add my upload to its shared Vault. Saving a worked guide requires a separate action.\n\n'+
-        (v3?'Choose OK to allow Scan V3 for this session or Cancel to stop. Sign out or close this tab to end the permission. Read Privacy Notice for details.':'Choose OK to continue or Cancel to stop. Read Privacy Notice for details.')
-      );
-      if(!accepted||currentAuthUser?.id!==owner)return null;
-      const grant={version:VE_SCAN_CONSENT_VERSION,purpose:'solve-only',accepted:true,accountId:owner,scope,acceptedAt:new Date().toISOString()};
-      if(v3){try{window.sessionStorage.setItem('ve_v3_scan_permission_v1',JSON.stringify(grant));}catch{}}
-      return grant;
+        showToast('Scan V3 permission withdrawn.');
+      }catch(e){showToast(e.message||'Could not withdraw permission.');}
+      finally{veV3PermissionBusy=false;}
     }
     function veScanPermissionValid(c,accountId,now=Date.now()){
       const t=Date.parse(c?.acceptedAt||'');
@@ -2688,7 +2714,7 @@ function veAnswersAgree(question,a,b) {
       if(scanBatchInProgress||textSolveInProgress||veDetailBusy) return showToast('Finish the active request first.');
       const context=veQuickContext.get(id), entry=veResults.find(x=>x.draftId===id);
       if(!context||!entry||context.owner!==currentAuthUser?.id)return;
-      const scanConsent=veAskScanPermission('follow-up');if(!scanConsent)return;
+      const scanConsent=await veAskScanPermission('follow-up');if(!scanConsent)return;
       veDetailBusy=true;
       try {
         const q=await veReadOriginalChoice(context,scanConsent);
@@ -2710,7 +2736,7 @@ function veAnswersAgree(question,a,b) {
       if (!entry || !entry.quickOnly || !context || context.owner !== currentAuthUser?.id) return;
       const reusable=!veV3PreviewRequested()&&(entry.localSolver===true||entry.calculationChecked===true)&&!!entry.steps&&!entry.reviewRequired;
       if(!reusable && Date.now()<scanCooldownUntil){showToast(`AI cooldown: ${Math.ceil((scanCooldownUntil-Date.now())/1000)}s remaining.`);return;}
-      const scanConsent=reusable?null:veAskScanPermission('follow-up');if(!reusable&&!scanConsent)return;
+      const scanConsent=reusable?null:await veAskScanPermission('follow-up');if(!reusable&&!scanConsent)return;
       veDetailBusy = true;
       const button = document.getElementById('ve-detail-'+id);
       let noticeTimer;
@@ -2866,7 +2892,7 @@ function veAnswersAgree(question,a,b) {
         return;
       }
 
-      const scanConsent=veAskScanPermission('photo');
+      const scanConsent=await veAskScanPermission('photo');
       if(!scanConsent){event.target.value='';showToast('Upload cancelled.');return;}
       scanBatchInProgress = true;
       veSolveClockStart('scan');
@@ -3574,7 +3600,7 @@ function veV3OcrSignature(value){
         return;
       }
       if(textV3&&textPrompt.length>12000){showToast('Paste one question, up to 12,000 characters.');return;}
-      const scanConsent=veAskScanPermission('text');if(!scanConsent)return;
+      const scanConsent=await veAskScanPermission('text');if(!scanConsent)return;
       document.getElementById('ve-v3-text-diagnostics')?.remove();
       retryScanWork = null;
       document.getElementById('scan-retry-btn')?.classList.add('hidden');

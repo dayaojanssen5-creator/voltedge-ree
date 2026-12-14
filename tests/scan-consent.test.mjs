@@ -22,13 +22,13 @@ test('consent bound to account, time and action',()=>{
  assert.equal(allowed({scanConsent:{...consent,scope:'text'},operation:'extract'},'user1',now),false);
  assert.equal(allowed({scanConsent:{...consent,scope:'text'},textPrompt:'question'},'user1',now),true);
 });
-test('cancel creates no grant; legacy never stores permission',()=>{
+test('cancel creates no grant; legacy never stores permission',async()=>{
  const i=client.indexOf('const VE_SCAN_CONSENT_VERSION='),j=client.indexOf('// Backend owns model fallback',i);
  const code=client.slice(i,j);
  assert.ok(!/localStorage/.test(code));
  const build=accepted=>new Function('currentAuthUser','window','showToast',code+';return veAskScanPermission;')({id:'user1'},{location:{search:""},confirm:()=>accepted},()=>{});
- assert.equal(build(false)('photo'),null);
- const c=build(true)('photo');
+ assert.equal(await build(false)('photo'),null);
+ const c=await build(true)('photo');
  assert.equal(c.accountId,'user1');assert.equal(c.purpose,'solve-only');assert.equal(c.accepted,true);
 });
 test('upload permission precedes processing and saving is explicit',()=>{
@@ -51,19 +51,32 @@ test('server rejects missing permission and shared learning before provider use'
  assert.equal(calls.length,2);assert.ok(calls.every(x=>x.endsWith('/auth/v1/user')));
 });
 
-test('V3 consent is reused in the same tab, keeps timestamp, binds account and expires',()=>{
+test('V3 consent persists across account sessions and devices; cancel and withdrawal are respected',async()=>{
  const i=client.indexOf('const VE_SCAN_CONSENT_VERSION='),j=client.indexOf('// Backend owns model fallback',i);
- const store=new Map();let confirms=0,accepted=true;
- const win={location:{search:'?scan=v3'},sessionStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},confirm:()=>{confirms++;return accepted}};
- const build=new Function('currentAuthUser','window','showToast',client.slice(i,j)+';return {ask:veAskScanPermission,clear:veClearV3ScanPermission,setUser:u=>currentAuthUser=u};');
- let a=build({id:'user1'},win,()=>{});
- accepted=false;assert.equal(a.ask('photo'),null);assert.equal(store.size,0);
- accepted=true;const first=a.ask('photo');assert.equal(confirms,2);
- const second=a.ask('text');assert.equal(confirms,2);assert.equal(second.scope,'text');assert.equal(second.acceptedAt,first.acceptedAt);
- a=build({id:'user1'},win,()=>{});assert.equal(a.ask('follow-up').acceptedAt,first.acceptedAt);assert.equal(confirms,2);
- a.setUser({id:'user2'});assert.equal(a.ask('photo').accountId,'user2');assert.equal(confirms,3);
- const key='ve_v3_scan_permission_v1',old=JSON.parse(store.get(key));store.set(key,JSON.stringify({...old,acceptedAt:new Date(Date.now()-7*3600000).toISOString()}));
- a.ask('photo');assert.equal(confirms,4);
- a.clear();assert.equal(store.size,0);a.ask('photo');assert.equal(confirms,5);
- win.location.search='';const legacy=build({id:'user1'},win,()=>{});legacy.ask('photo');legacy.ask('photo');assert.equal(confirms,7);
+ let user={id:'user1',user_metadata:{}},confirms=0,accepted=false;
+ const auth={getUser:async()=>({data:{user}}),updateUser:async({data})=>{user={...user,user_metadata:{...user.user_metadata,...data}};return {data:{user}};}};
+ const win={location:{search:'?scan=v3'},confirm:()=>{confirms++;return accepted}};
+ const build=new Function('currentAuthUser','window','showToast','supabaseClient',client.slice(i,j)+';return {ask:veAskScanPermission,withdraw:veWithdrawV3ScanPermission};');
+ let a=build(user,win,()=>{},{auth});
+ assert.equal(await a.ask('photo'),null);assert.equal(confirms,1);assert.deepEqual(user.user_metadata,{});
+ accepted=true;const first=await a.ask('photo');assert.equal(confirms,2);assert.equal(first.scope,'photo');
+ const receipt=user.user_metadata.ve_v3_scan_consent;
+ const second=await a.ask('text');assert.equal(second.scope,'text');assert.equal(confirms,2);
+ a=build(user,win,()=>{},{auth});assert.ok(await a.ask('follow-up'));assert.equal(confirms,2);assert.deepEqual(user.user_metadata.ve_v3_scan_consent,receipt);
+ await a.withdraw();assert.equal(confirms,3);assert.equal(user.user_metadata.ve_v3_scan_consent,null);
+ assert.ok(await a.ask('photo'));assert.equal(confirms,4);
+ user={id:'user2',user_metadata:{ve_v3_scan_consent:receipt}};
+ a=build(user,win,()=>{},{auth});assert.ok(await a.ask('photo'));assert.equal(confirms,5);
+ user={...user,user_metadata:{ve_v3_scan_consent:{...user.user_metadata.ve_v3_scan_consent,version:'old'}}};
+ a=build(user,win,()=>{},{auth});assert.ok(await a.ask('photo'));assert.equal(confirms,6);
+});
+test('V3 backend checks durable account preference without using it for role grants',()=>{
+ const i=api.indexOf('const V3_ACCOUNT_CONSENT_VERSION='),j=api.indexOf('// Fail closed outside',i);
+ const allowed=new Function(api.slice(i,j)+';return v3AccountConsentAllowed;')();
+ const account={id:'user1',user_metadata:{ve_v3_scan_consent:{version:'2026-12-14-v3-account-v1',purpose:'solve-only',accepted:true,accountId:'user1',acceptedAt:new Date(now-8*3600000).toISOString()}}};
+ assert.equal(allowed(account,now),true);
+ assert.equal(allowed({...account,id:'user2'},now),false);
+ assert.equal(allowed({...account,user_metadata:{}},now),false);
+ assert.equal(allowed({...account,user_metadata:{ve_v3_scan_consent:null}},now),false);
+ assert.ok(api.indexOf("if(requestedV3&&(!ownerMethodBank")<api.indexOf("if(requestedV3&&!v3AccountConsentAllowed(account))"));
 });
