@@ -27,7 +27,9 @@ def calculate_batch(body):
                 v=g["value"]
                 if isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or abs(v)>1e15:raise ValueError()
             result=solve(p)
-            if not math.isfinite(result["value"]):raise ValueError()
+            if result.get("conditional") is True:
+                if len(result["branches"])!=2 or not all(math.isfinite(b["value"]) for b in result["branches"]):raise ValueError()
+            elif not math.isfinite(result["value"]):raise ValueError()
             results.append({"id":row["id"],"result":result})
         except Exception:
             results.append({"id":row.get("id") if isinstance(row,dict) else None,"error":"calculation-rejected"})
