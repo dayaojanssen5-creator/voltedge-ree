@@ -25,6 +25,7 @@ class VaultTests(unittest.TestCase):
         (self.root/path).write_text(data, encoding='utf-8')
     def tearDown(self):
         m.load_vault.cache_clear()
+        m._lookup_registered.cache_clear()
         self.tmp.cleanup()
     def test_all_categories(self):
         catalog=m.load_vault(self.root)
@@ -59,9 +60,9 @@ class VaultTests(unittest.TestCase):
         self.assertNotIn('PRIVATE_UPLOAD',json.dumps(m.retrieve_vault('PRIVATE_UPLOAD',self.root)))
     def test_lookup_excludes_input_text(self):
         from unittest.mock import patch
-        with patch.object(m,'vault_lookup',return_value={}) as lookup:
+        with patch.object(m,'vault_lookup',return_value={'status':'unavailable'}) as lookup:
             m.lookup_for_plan({'model':'symbolic','relations':['dc_ohm'],'target':'voltage','givens':{'PRIVATE_UPLOAD':99},'question':'PRIVATE_TEXT'})
-            lookup.assert_called_once_with('dc ohm voltage')
+            lookup.assert_called_once_with('dc ohm')
     def test_metadata(self):
         result=m.vault_lookup('transformer',self.root)
         self.assertEqual(result['formulaCount'],2); self.assertEqual(result['theoryCount'],1)
