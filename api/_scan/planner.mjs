@@ -1,6 +1,7 @@
 // Fail closed until each method's applicability and source quantities are checked.
 import {gate} from "./contract.mjs";
 const methods=[
+ ["ohms_law_current","current",["voltage","resistance"],/\bDC\b/i],
  ["series_rlc","impedance",["resistance","inductive_reactance","capacitive_reactance"],/\bseries\b/i],
  ["three_phase_line_power","real_power",["line_voltage","line_current","power_factor"],/\bbalanced\b/i],
  ["ideal_transformer_voltage","secondary_voltage",["primary_voltage","primary_turns","secondary_turns"],/\bideal\b/i],
