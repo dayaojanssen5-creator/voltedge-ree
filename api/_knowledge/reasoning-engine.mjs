@@ -348,11 +348,16 @@ const balancedLinePower=mkRule('Balanced three-phase line power',s=>/\b(?:three.
  if(/reactive power/i.test(target)&&/\bkvar\b/i.test(target)&&/lagging/i.test(s)&&!/leading/i.test(s))return sr('EE',S*Math.sqrt(1-p*p),'kvar','Q=√3 V_LL I_L √(1−PF²)/1000','V_LL='+V+' V; I_L='+I+' A; PF='+p,'Multiply apparent power by sin φ.','Lagging load; positive reactive power.');
 });
 
+const basicPopulationVariance=mkRule('Population variance',s=>/^\s*(?:\d+[.)]\s*)?(?:find|calculate|compute|determine) the population variance of\s+[+-]?\d/i.test(s),s=>{
+ const m=s.match(/population variance of\s+([+-]?\d+(?:\.\d+)?(?:\s*,\s*[+-]?\d+(?:\.\d+)?)*)(?:\s*\.)?\s*$/i);if(!m)return;const a=m[1].split(',').map(Number);if(a.length>100)return;const mean=a.reduce((x,y)=>x+y,0)/a.length;return ma(a.reduce((v,x)=>v+(x-mean)**2,0)/a.length,'','σ²=Σ(x_i−μ)²/N','Values='+a.join(', ')+'; mean='+mean,'Sum squared deviations and divide by N.','Population variance uses N, not N−1.');});
+const basicDeterminant=mkRule('Two by two determinant',s=>requested(s,/\bdeterminant\b/i)&&!/inverse|eigenvalue|minor|cofactor/i.test(s),s=>{
+ const m=s.match(/(?:matrix\s*\[\[\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\]\s*,\s*\[\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\]\s*\]|matrix with rows\s*\(\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\)\s*and\s*\(\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\))/i);if(!m)return;const [a,b,c,d]=(m[1]===undefined?m.slice(5,9):m.slice(1,5)).map(Number);return ma(a*d-b*c,'','det(A)=ad−bc',JSON.stringify([[a,b],[c,d]]),'Subtract the off-diagonal product from the diagonal product.','Determinant may be negative or zero.');});
+
 export function solveOwnerReasoning(problem){
  const q=String(problem.question||''),choices=choicesOf(q);if(choices.length!==4)return null;
  const stem=q.slice(0,choices[0].start);
  if(/figure|diagram|shown below|shown above|unreadable|\[unclear\]|\b(?:NOT|EXCEPT|incorrect|false statement)\b/i.test(stem.replace(/\border does not matter\b/gi,'order irrelevant')))return null;
- const matches=[...rules,...extraRules,...subjectRules,...mixedRules,...novelRules,balancedLinePower].filter(r=>r.match(stem)).map(rule=>({rule,r:rule.solve(stem)})).filter(x=>x.r);if(matches.length===0)return solveOwnerConcept(problem,stem,choices);if(matches.length!==1)return null;
+ const matches=[...rules,...extraRules,...subjectRules,...mixedRules,...novelRules,balancedLinePower,basicPopulationVariance,basicDeterminant].filter(r=>r.match(stem)).map(rule=>({rule,r:rule.solve(stem)})).filter(x=>x.r);if(matches.length===0)return solveOwnerConcept(problem,stem,choices);if(matches.length!==1)return null;
  const {rule,r}=matches[0];if(!r||!Number.isFinite(r.value)||(!r.signed&&r.value<=0))return null;
  const normalizeUnit=u=>String(u||'').replace(/\s+/g,'').replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/^°$/,'deg').replace(/^degrees?$/i,'deg').toLowerCase();
  const unit=normalizeUnit(r.unit);
