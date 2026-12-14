@@ -2519,8 +2519,10 @@ function calculatorSymbols(value = '') {
     // Permission is specific to this action; no account-wide or localStorage grant.
     const VE_SCAN_CONSENT_VERSION='2026-12-14-scan-v1';
     // Explicit URL opt-in, never the authority for server-side access.
+    // Capture the initial opt-in before SPA navigation; preserve it for this document.
+    const veV3InitialOptIn=window.__veV3InitialOptIn===true||new URLSearchParams(window.location.search).get('scan')==='v3';
     function veV3PreviewRequested(){
-      return new URLSearchParams(window.location.search).get('scan')==='v3';
+      return veV3InitialOptIn||new URLSearchParams(window.location.search).get('scan')==='v3';
     }
     function veAskScanPermission(scope){
       const owner=currentAuthUser?.id;
@@ -2935,9 +2937,9 @@ function veAnswersAgree(question,a,b) {
         if(ordered.length){const b=document.createElement('button');b.id='ve-copy-scan-answers';b.type='button';b.textContent='Copy all answers';b.style.cssText='margin:8px 0;padding:8px 12px;border:1px solid currentColor;border-radius:8px';b.onclick=async()=>{if(currentAuthUser?.id!==ownerId)return;const value=promptItems.map(q=>{const x=solved.get(q.id);return (getScannedQuestionNumber(q)??'?')+'. '+(x?.answer||'Unresolved')+(x?.reviewRequired?' [Review required]':'');}).join('\n');try{await navigator.clipboard.writeText(value);b.textContent='Copied!';}catch{const t=document.createElement('textarea');t.value=value;b.after(t);t.select();b.textContent='Select and copy';}};document.getElementById('ocr-status-box')?.after(b);}
         if(currentAuthUser?.id===ownerId && veAccountRole==='owner'){
           const panel=document.createElement('details');panel.id='ve-scan-diagnostics';
-          const summary=document.createElement('summary');summary.textContent='Owner · Scan diagnostics';panel.append(summary);
+          const summary=document.createElement('summary');summary.textContent='Owner · Scan diagnostics · '+(veV3PreviewRequested()?'V3 requested':'Legacy mode');panel.append(summary);
           const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font-size:12px';
-          pre.textContent=allQuestions().map(q=>{const x=solved.get(q.id);return JSON.stringify({number:getScannedQuestionNumber(q),ocr:q.scanStatus,ocrEvidence:q.ocrEvidence,localTranscription:q.localTranscription,needsImage:q.needsImage,choices:veScanChoices(q.question).length,question:q.question,answer:x?.answer,source:x?.localSolver?'browser calculation':x?.calculationChecked?'server calculation':x?.scanProvider||'pending',review:x?.reviewRequired,choiceConflict:x?veChoiceConflict(q.question,x.answer):null,error:questionErrors.get(q.id)},null,2);}).join('\n\n');
+          pre.textContent=allQuestions().map(q=>{const x=solved.get(q.id);return JSON.stringify({number:getScannedQuestionNumber(q),ocr:q.scanStatus,ocrEvidence:q.ocrEvidence,localTranscription:q.localTranscription,needsImage:q.needsImage,choices:veScanChoices(q.question).length,question:q.question,answer:x?.answer,source:x?.localSolver?'browser calculation':x?.calculationChecked?'server calculation':x?.scanProvider||'pending',review:x?.reviewRequired,choiceConflict:x?veChoiceConflict(q.question,x.answer):null,requestedVersion:veV3PreviewRequested()?'v3':'legacy',actualVersion:x?.actualScanVersion||null,verificationStatus:x?.verificationStatus||null,pythonCheck:x?.pythonCheck||null,pythonInputEvidence:x?.pythonInputEvidence||null,pythonBatch:x?.pythonBatchInfo||null,error:questionErrors.get(q.id)},null,2);}).join('\n\n');
           const copy=document.createElement('button');copy.type='button';copy.textContent='Copy diagnostics';copy.style.cssText='margin:8px 0;padding:8px 12px;border:1px solid currentColor;border-radius:8px;font-size:13px';copy.addEventListener('click',async()=>{if(currentAuthUser?.id!==ownerId||veAccountRole!=='owner')return;try{await navigator.clipboard.writeText(pre.textContent);copy.textContent='Copied!';}catch{const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Selected — copy manually';}});panel.append(copy,pre);document.getElementById('ocr-status-box')?.after(panel);
         }
         const percent = total ? Math.min(99, Math.round(solved.size / total * 100)) : 0;
@@ -3076,6 +3078,7 @@ function veAnswersAgree(question,a,b) {
           ensureOwner();
           const data = await callSolveApi({...payload, scanConsent, verifyAccuracy:true});
           ensureOwner();
+          if(veV3PreviewRequested()&&data.scanVersion!=='v3')throw new Error('V3 response missing version marker. Legacy results rejected.');
           const attempt = (data.attempts || []).find(a => a.provider === provider);
           if (provider === 'groq' && typeof attempt?.remainingTokens === 'number' && attempt.remainingTokens < 3500) {
             // Conservatively reserve room for the next request; server quota remains authoritative.
@@ -3086,7 +3089,7 @@ function veAnswersAgree(question,a,b) {
             if (q && !solved.has(q.id)) {
               const draftId=`${uploadId}_${q.id}`;
               veQuickContext.set(draftId,{owner:ownerId, question:q.question, originalImage:page.image, image:q.needsImage !== false ? page.image : null});
-              solved.set(q.id, {...item, scanProvider:data.model||provider, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
+              solved.set(q.id, {...item, actualScanVersion:data.scanVersion||'legacy',pythonBatchInfo:{status:data.pythonStatus||null,computed:data.pythonComputed??null,planned:data.pythonPlanned??null,rejected:data.pythonEvidenceRejected??null,durationMs:data.pythonDurationMs??null}, scanProvider:data.model||provider, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
             }
           }
           for (const q of pending) if (!solved.has(q.id)) questionErrors.set(q.id, 'Incomplete AI response');
@@ -4264,7 +4267,7 @@ function veAnswersAgree(question,a,b) {
     window.addEventListener('popstate',()=>{if(getActiveUser())switchTab(veRouteTab(),false);});
     function switchTab(tabName, updateRoute=true) {
       if(tabName==='guide'&&!veCanUseEngineering()){showToast('Scan is temporarily under maintenance. Available to Owner and Beta testers only.');return;}
-      if(updateRoute){const path=tabName==='quiz'?'/quiz.html':tabName==='mock'?'/mock-exam.html':'/';if(location.pathname!==path)history.pushState(null,'',path);}
+      if(updateRoute){const path=tabName==='quiz'?'/quiz.html':tabName==='mock'?'/mock-exam.html':'/';const destination=path+(veV3PreviewRequested()?'?scan=v3':'');if(location.pathname+location.search!==destination)history.pushState(null,'',destination);}
       ['home', 'guide', 'quiz', 'mock', 'vault', 'analytics'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add('hidden');
       });
