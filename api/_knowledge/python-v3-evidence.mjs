@@ -71,3 +71,21 @@ export function checkPlanEvidence(plan,question){
  }
  return {status:issues.length?'source-unconfirmed':'source-matched',matched,issues};
 }
+
+export function screenPythonPlans(records,batch){
+ const accepted=[],evidence=new Map();
+ for(const record of records){
+  const original=batch.find(q=>q.id===record.id);
+  if(!original||original.needsImage!==false)continue;
+  const checked=checkPlanEvidence(record.plan,original.question);
+  evidence.set(record.id,checked);
+  if(checked.status==='source-matched')accepted.push(record);
+ }
+ return {accepted,evidence};
+}
+export function applyInputEvidence(candidate,evidence){
+ if(!evidence)return candidate;
+ const out={...candidate,pythonInputEvidence:evidence,reviewRequired:true,calculationChecked:false};
+ if(evidence.status!=='source-matched')out.verificationStatus='python-input-unconfirmed';
+ return out;
+}
