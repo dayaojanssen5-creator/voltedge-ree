@@ -8,7 +8,7 @@ const sup={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','�
 const number=s=>Number(s.replace(/,/g,'').replace(/[×x]\s*10\s*\^?/,'e').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g,c=>sup[c]).replace(/\s/g,''));
 const near=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-10*Math.max(Math.abs(a),Math.abs(b),1e-300);
 function tokens(stem){
- const re=new RegExp('(?<![\\w.,])('+num+')\\s*('+units+')(?![\\p{L}\\d²³/])','gu');
+ const re=new RegExp('(?<![\\w.,])('+num+')\\s*[- ]?\\s*('+units+')(?![\\p{L}\\d²³/])','gu');
  return [...stem.matchAll(re)].map(m=>({value:number(m[1]),unit:canon(m[2]),start:m.index,end:m.index+m[0].length}));
 }
 const fixed={electron_escape_speed:'speed',center_tap_rectifier_dc_current:'dc_current',center_tap_rectifier_piv:'piv',bridge_rectifier_piv:'piv',ohm_voltage:'voltage',ohm_current:'current',resistor_power_voltage:'power',resistor_power_current:'power'};
@@ -18,8 +18,8 @@ const roles={primary_voltage:/\bprimary\b/i,secondary_voltage:/\bsecondary\b/i,p
 const opposite={core_loss:/\bcopper\s+loss/i,copper_loss:/\b(?:core|iron)\s+loss|full[- ]load\s+copper\s+loss/i,full_load_copper_loss:/\b(?:core|iron)\s+loss/i,primary_voltage:/\bsecondary\b/i,secondary_voltage:/\bprimary\b/i,primary_current:/\bsecondary\b/i,secondary_current:/\bprimary\b/i,primary_turns:/\bsecondary\b/i,secondary_turns:/\bprimary\b/i,airgap_power:/\b(?:shaft|input|developed)\s+power\b/i};
 function roleMatch(stem,t,key){
  const role=roles[key];if(!role)return true;
- const before=stem.slice(Math.max(0,t.start-55),t.start).split(/[;,\n]|\band\b/).at(-1);
- const after=stem.slice(t.end,t.end+45).split(/[;,\n]|\band\b/)[0];
+ const before=stem.slice(Math.max(0,t.start-55),t.start).split(/[;,\n]|\.(?=\s|$)|\band\b|\b(?:find|calculate|determine|compute|what is)\b/i).at(-1);
+ const after=stem.slice(t.end,t.end+45).split(/[;,\n]|\.(?=\s|$)|\band\b|\b(?:find|calculate|determine|compute|what is)\b/i)[0];
  const local=before+' '+after;
  return role.test(local)&&!opposite[key]?.test(local);
 }
