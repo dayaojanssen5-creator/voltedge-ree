@@ -174,3 +174,9 @@ export function interpretEngineeringRequest(stem){
  const request=s.slice(requests[0].index),prefix=s.slice(0,requests[0].index);
  return {request,prefix,negative:/\b(?:not|except|incorrect|false)\b/i.test(request),stem:s};
 }
+
+models.rigidGas={assumption:'sealed-rigid-ideal-gas',valid:{p1:x=>x>0,p2:x=>x>0,g1:x=>Number.isFinite(x),g2:x=>Number.isFinite(x),atm:x=>x>0,t1:x=>x>0,t2:x=>x>0,ratio:x=>x>0},equations:[
+eq('initial absolute pressure',['p1','g1','atm'],{p1:v=>v.g1+v.atm,g1:v=>v.p1-v.atm,atm:v=>v.p1-v.g1},v=>v.p1-v.g1-v.atm),
+eq('final absolute pressure',['p2','g2','atm'],{p2:v=>v.g2+v.atm,g2:v=>v.p2-v.atm,atm:v=>v.p2-v.g2},v=>v.p2-v.g2-v.atm),
+product('initial pressure temperature relation','p1','ratio','t1'),product('final pressure temperature relation','p2','ratio','t2')]};
+semanticModels.rigidGas={assumption:'sealed-rigid-ideal-gas',roles:{initial_gauge_pressure:['g1',{Pa:1,kPa:1000}],final_gauge_pressure:['g2',{Pa:1,kPa:1000}],initial_absolute_pressure:['p1',{Pa:1,kPa:1000}],final_absolute_pressure:['p2',{Pa:1,kPa:1000}],atmospheric_pressure:['atm',{Pa:1,kPa:1000}],initial_temperature:['t1',{K:1}],final_temperature:['t2',{K:1}]}};
