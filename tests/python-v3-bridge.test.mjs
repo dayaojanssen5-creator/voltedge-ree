@@ -98,3 +98,14 @@ test('compact prompts avoid irrelevant expanded guidance',()=>{
  assert.equal(pythonGuidanceForBatch([{question:'Find the current of an ideal boost converter.'}]),PYTHON_GUIDANCE);
  assert.ok(pythonGuidanceForBatch([{question:'Find synchronous speed of a motor.'}]).length<PYTHON_GUIDANCE.length);
 });
+
+const records=[{id:'x',plan:{model:'ohm_voltage',output_unit:'V'},choices:[]}];
+const result={id:'x',model:'ohm_voltage',unit:'V',value:12,status:'unique-match',letter:'A'};
+const call=async results=>pythonBatch(records,{url:'https://test.invalid/api/python-v3',secret:'s'.repeat(32),sign:()=> 'mock',fetcher:async()=>({ok:true,json:async()=>({results})})});
+test('duplicate response ID rejected, regardless of order',async()=>{const conflicting={...result,letter:'B',value:18};for(const rows of [[result,conflicting],[conflicting,result]])assert.equal((await call(rows)).results.size,0);});
+test('non-string response letter rejected',async()=>assert.equal((await call([{...result,letter:['A']}])).results.size,0));
+test('Python agreement must not mask unconfirmed printed choice',()=>{const c={answer:'A. 18 V',verificationStatus:'choice-unconfirmed'};const r=applyPythonCheck(c,result);assert.equal(r.verificationStatus,'choice-unconfirmed');assert.equal(r.answer,c.answer);assert.equal(r.calculationChecked,false);});
+test('Python agreement must not mask incomplete interpretation',()=>assert.equal(applyPythonCheck({answer:'A. 12 V',verificationStatus:'interpretation-incomplete'},result).verificationStatus,'interpretation-incomplete'));
+test('Python agreement must not mask unconfirmed input evidence',()=>assert.equal(applyPythonCheck({answer:'A. 12 V',verificationStatus:'python-input-unconfirmed'},result).verificationStatus,'python-input-unconfirmed'));
+test('valid unique response retained',async()=>assert.equal((await call([result])).results.get('x').value,12));
+test('conditional agreement remains unverified',()=>{const r=applyPythonCheck({answer:'A. 12 V',verificationStatus:'choice-consistent'},result);assert.equal(r.verificationStatus,'python-agreement-conditional');assert.equal(r.calculationChecked,false);assert.equal(r.reviewRequired,true);});
