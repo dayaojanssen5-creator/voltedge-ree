@@ -93,7 +93,8 @@ function solveAdditionalEquationText(problem){
  if(opts.map(x=>x[1]).join('')!=='ABCD')return null;
  const stem=q.slice(0,opts[0].index).replace(/^\s*\d+[.)]\s+/,'');
  if(/diagram|figure|except|unreadable|not|losses|variable current|multiple/i.test(stem))return null;
- const req=stem.match(/\b(?:find|calculate|determine|compute|what is)\b([^?]*)/i);if(!req)return null;
+ const intent=interpretEngineeringRequest(stem);if(!intent||intent.negative||/\d/.test(intent.request.replace(/\b(?:W\/m2|m2)\b/gi,'unit')))return null;
+ const req={index:intent.prefix.length,1:intent.request};
  const configs=[
  ['battery','constant-current-nominal-voltage',/\bbattery\b/i,/\bconstant current\b/i,[['current','(?:constant )?current','A'],['hours','(?:charging )?duration','h|hours'],['voltage','nominal voltage','V'],['charge','charge','Ah'],['energy','(?:stored )?energy','Wh']]],
  ['solar','steady-pv-operating-point',/\b(?:solar cell|PV panel)\b/i,/\bsteady\b/i,[['v','(?:output )?voltage','V'],['i','(?:output )?current','A'],['irradiance','irradiance','W/m²|W/m2'],['area','area','m²|m2'],['p','output power','W'],['eta','efficiency','%']]],
@@ -164,4 +165,12 @@ function solveCarnotText(problem){
  const hits=parsed.filter(x=>Math.abs(x.value-result.value)<=x.tol+1e-9);
  if(hits.length!==1)return null;
  return {...problem,subject:'ESAS',itemType:'FORMULA',scanStatus:'OK',answer:hits[0].letter+'. '+hits[0].text,calculationChecked:true,reviewRequired:false,reasoningTopic:'Carnot heat engine',formula:'η = 1 − TL/TH',steps:'Absolute temperatures: '+Math.max(a,b)+' K and '+Math.min(a,b)+' K\nEfficiency = '+result.value+'%',calculator:'Use absolute temperatures.',shortcut:'N/A',keypoints:'Reversible heat engine only.',distractors:[]};
+}
+
+export function interpretEngineeringRequest(stem){
+ const s=String(stem||'').trim();
+ const requests=[...s.matchAll(/\b(?:find|calculate|determine|compute|evaluate|obtain|what\s+(?:is|are)|how\s+(?:much|many)|which\s+statement)\b/gi)];
+ if(requests.length!==1)return null;
+ const request=s.slice(requests[0].index),prefix=s.slice(0,requests[0].index);
+ return {request,prefix,negative:/\b(?:not|except|incorrect|false)\b/i.test(request),stem:s};
 }
