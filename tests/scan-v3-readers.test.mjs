@@ -184,7 +184,7 @@ test('full ten-item V3 handler regression with actual Python, simulated provider
    assert.equal(row.pythonCheck?.letter,'ABCD'[i%4]);
    assert.ok(Math.abs(row.pythonCheck.value-rows[i][1])<=1e-8*Math.max(1,Math.abs(rows[i][1])));
    assert.equal(row.pythonCheck.vault.status,'available');
-   assert.equal(row.verificationStatus,'python-agreement-conditional');
+   assert.equal(row.verificationStatus,row.pythonDirect?'python-direct-source-conditional':'python-agreement-conditional');
  }
  console.log('V3_HANDLER_REAL_PYTHON 10/10; one simulated provider; Vault accessible 10/10');
 });
@@ -324,4 +324,21 @@ test('invalid provider envelopes are reported without exposing response contents
  const r=await run([{provider:'groq',payload:{result:'PRIVATE_RAW_RESPONSE'}},{provider:'gemini',payload:{problems:[{batchId:'wrong',scanStatus:'OK',answer:'A. 12 V',itemType:'FORMULA'}]}}],{typed:true,env:{...verified,OPENROUTER_API_KEY:''},body:{quickAnswer:true}});
  assert.equal(r.status,502);assert.equal(r.reply.attempts[0].responseEnvelope,'invalid');assert.equal(r.reply.attempts[1].recordCounts.unknownId,1);
  assert.ok(!JSON.stringify(r.reply).includes('PRIVATE_RAW_RESPONSE'));
+});
+
+test('recognized multi-question text uses real Python before AI with no keys',async()=>{
+ const batch=[
+ {id:'rlc',needsImage:false,question:'A series RLC circuit has a resistance of 9 Ω, inductive reactance of 20 Ω and capacitive reactance of 8 Ω. Determine the magnitude of its impedance.\\nA. 9 Ω\\nB. 15 Ω\\nC. 28 Ω\\nD. 37 Ω'},
+ {id:'cap',needsImage:false,question:'A capacitor stores 0.32 J of energy when charged to 400 V. Determine its capacitance.\\nA. 2 µF\\nB. 4 µF\\nC. 8 µF\\nD. 16 µF'}
+ ].map(q=>({...q,question:q.question.replaceAll('\\\\n','\\n')}));
+ const r=await run([],{typed:true,realPython:true,env:{OPENROUTER_API_KEY:'',GEMINI_API_KEY:'',GROQ_API_KEY:'',ENABLE_OPENAI:'false'},body:{batchQuestions:batch,quickAnswer:true}});
+ assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.pythonComputed,2);
+ assert.equal(r.reply.pythonDirectComputed,2);assert.equal(r.reply.problems.map(p=>p.answer).join('|'),'B. 15 Ω|B. 4 µF');
+ assert.deepEqual(r.seen,[]);assert.deepEqual(r.reservations,[]);
+});
+test('AI failure returns completed direct Python results and missing IDs',async()=>{
+ const batch=[{id:'local',question,needsImage:false},{id:'unknown',question:'Which principle governs transformers?\\nA. induction\\nB. friction\\nC. evaporation\\nD. gravity',needsImage:false}].map(q=>({...q,question:q.question.replaceAll('\\\\n','\\n')}));
+ const r=await run([{provider:'groq',error:502},{provider:'gemini',error:503}],{typed:true,realPython:true,env:{...verified,OPENROUTER_API_KEY:''},body:{batchQuestions:batch,quickAnswer:true}});
+ assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.scanStatus,'PARTIAL');assert.deepEqual(r.reply.missingIds,['unknown']);assert.equal(r.reply.pythonComputed,1);
+ assert.equal(r.reply.problems[0].answer,'C. 24 V');assert.equal(r.seen.length,2);assert.ok(r.seen.every(x=>!x.body.includes('800 primary turns')));
 });
