@@ -1,6 +1,20 @@
 // Independent arithmetic, not independent proof of AI-selected inputs or model.
-export const PYTHON_GUIDANCE='When an exact supported model applies, supply pythonPlan: {model, givens: {quantity_name:{value:number,unit:string}}, output_unit:string}. Use original stated quantities and units, never choice values or executable code. Omit the plan otherwise. Models and givens: electron_escape_speed(work_function in eV or J); center_tap_rectifier_dc_current(half_secondary_rms,load_resistance); center_tap_rectifier_piv(half_secondary_rms); bridge_rectifier_piv(secondary_rms); ohm_voltage(current,resistance); ohm_current(voltage,resistance); resistor_power_voltage(voltage,resistance); resistor_power_current(current,resistance). Rectifier models require ideal diodes, sinusoidal source and unfiltered output; half-secondary voltage means RMS of each half, not end-to-end. Distinguish average current and diode PIV. Resistor models require actual resistor voltage/current. Omit ambiguous or image-dependent models. Output unit must be the requested unit.';
-const MODELS=new Set(['electron_escape_speed','center_tap_rectifier_dc_current','center_tap_rectifier_piv','bridge_rectifier_piv','ohm_voltage','ohm_current','resistor_power_voltage','resistor_power_current']);
+export const PYTHON_GUIDANCE='When an exact supported model applies, supply pythonPlan: {model, givens: {quantity_name:{value:number,unit:string}}, output_unit:string}. Use original stated quantities and units, never choice values or executable code. Omit the plan otherwise. Models and givens: electron_escape_speed(work_function in eV or J); center_tap_rectifier_dc_current(half_secondary_rms,load_resistance); center_tap_rectifier_piv(half_secondary_rms); bridge_rectifier_piv(secondary_rms); ohm_voltage(current,resistance); ohm_current(voltage,resistance); resistor_power_voltage(voltage,resistance); resistor_power_current(current,resistance). Rectifier models require ideal diodes, sinusoidal source and unfiltered output; half-secondary voltage means RMS of each half, not end-to-end. Distinguish average current and diode PIV. Resistor models require actual resistor voltage/current. Omit ambiguous or image-dependent models. Output unit must be the requested unit. Alternatively use model symbolic with relations:[one to three registered IDs], target:exact unknown variable name, givens and output_unit. Choose only related equations with stated applicability. DC circuit: dc_ohm(voltage,current,resistance), dc_power(power,voltage,current), constant_power_energy(energy,power,time). Ideal single-phase transformer: ideal_transformer_voltage(primary_voltage,secondary_voltage,primary_turns,secondary_turns), ideal_transformer_current(primary_current,secondary_current,primary_turns,secondary_turns), ideal_transformer_secondary_va(secondary_va,secondary_voltage,secondary_current). Induction motor in positive motoring slip below 1: synchronous_speed(synchronous_rpm,frequency,poles), motor_slip(synchronous_rpm,rotor_rpm,slip), rotor_frequency(rotor_frequency,frequency,slip). Incompressible flow: incompressible_flow(flow,area,speed). Rectangle: rectangle_area(area,length,width). Use turns and poles as count units, rpm, Hz, pu or %, VA/kVA, m² or cm², m³/s or L/s, s/h, J/Wh as appropriate. Supply only actual givens, not precomputed intermediates. Never supply formula strings or arbitrary expressions.';
+const MODELS=new Set(['symbolic','electron_escape_speed','center_tap_rectifier_dc_current','center_tap_rectifier_piv','bridge_rectifier_piv','ohm_voltage','ohm_current','resistor_power_voltage','resistor_power_current']);
+const SYMBOLIC_FAMILIES=[
+ {dc_ohm:['voltage','current','resistance'],dc_power:['power','voltage','current'],constant_power_energy:['energy','power','time']},
+ {ideal_transformer_voltage:['primary_voltage','secondary_voltage','primary_turns','secondary_turns'],ideal_transformer_current:['primary_current','secondary_current','primary_turns','secondary_turns'],ideal_transformer_secondary_va:['secondary_va','secondary_voltage','secondary_current']},
+ {synchronous_speed:['synchronous_rpm','frequency','poles'],motor_slip:['synchronous_rpm','rotor_rpm','slip'],rotor_frequency:['rotor_frequency','frequency','slip']},
+ {incompressible_flow:['flow','area','speed']},{rectangle_area:['area','length','width']}
+];
+function symbolicPlan(p,givens){
+ if(!Array.isArray(p.relations)||p.relations.length<1||p.relations.length>3||new Set(p.relations).size!==p.relations.length||typeof p.target!=='string'||Object.hasOwn(givens,p.target))return null;
+ const family=SYMBOLIC_FAMILIES.find(f=>p.relations.every(id=>typeof id==='string'&&Object.hasOwn(f,id)));
+ if(!family)return null;
+ const variables=new Set(p.relations.flatMap(id=>family[id]));
+ if(!variables.has(p.target)||!Object.keys(givens).length||!Object.keys(givens).every(k=>variables.has(k)))return null;
+ return {model:'symbolic',relations:[...p.relations],target:p.target,givens,output_unit:p.output_unit};
+}
 export function pythonRequests(items,batch,choices){
  return items.flatMap(item=>{
    const q=batch.find(q=>q.id===item.batchId),p=item.pythonPlan;
@@ -12,7 +26,8 @@ export function pythonRequests(items,batch,choices){
    if(p.model.includes('rectifier')&&/\b(?:filtered|capacitor filter|forward drop|forward resistance|nonideal|non-ideal)\b/i.test(stem))return [];
    const givens=Object.fromEntries(Object.entries(p.givens).map(([k,v])=>[k,{value:v?.value,unit:v?.unit}]));
    if(Object.keys(givens).length>8||Object.values(givens).some(v=>typeof v.value!=='number'||!Number.isFinite(v.value)||typeof v.unit!=='string'||v.unit.length>24)||p.output_unit.length>24)return [];
-   return [{id:q.id,plan:{model:p.model,givens,output_unit:p.output_unit},choices:choices(q.question)}];
+   const plan=p.model==='symbolic'?symbolicPlan(p,givens):{model:p.model,givens,output_unit:p.output_unit};
+   return plan?[{id:q.id,plan,choices:choices(q.question)}]:[];
  });
 }
 export async function pythonBatch(records,{url,secret,fetcher=globalThis.fetch,timeoutMs=2500,sign}={}){
@@ -30,7 +45,8 @@ export async function pythonBatch(records,{url,secret,fetcher=globalThis.fetch,t
    for(const r of payload.results){
       const expected=records.find(x=>x.id===r?.id);
       if(!expected||results.has(r.id)||r.model!==expected.plan.model||r.unit!==expected.plan.output_unit||!Number.isFinite(r.value)||!['unique-match','no-matching-choice','ambiguous-choices','unparseable-choices'].includes(r.status)||r.status==='unique-match'&&!/^[ABCD]$/.test(r.letter))continue;
-      results.set(r.id,{model:r.model,value:r.value,unit:r.unit,status:r.status,letter:r.status==='unique-match'?r.letter:null});
+      if(r.model==='symbolic'&&(r.target!==expected.plan.target||JSON.stringify(r.relations)!==JSON.stringify(expected.plan.relations)))continue;
+      results.set(r.id,{model:r.model,value:r.value,unit:r.unit,status:r.status,letter:r.status==='unique-match'?r.letter:null,...(r.model==='symbolic'?{target:r.target,relations:r.relations}:{})});
    }
    return {status:'completed',results};
  }catch{return {status:'unavailable',results:new Map()};}
