@@ -26,10 +26,12 @@ export async function runScanV2({question,ownerAuthorized,needsImage}, {interpre
  if(Math.abs(result.value-planned.value)>1e-8*Math.max(Math.abs(result.value),Math.abs(planned.value),Number.MIN_VALUE))return stop('verify','calculation-disagreement');
  const matches=[];
  for(const opt of opts){
-  const m=opt[2].trim().match(/^([+-]?\d+(?:\.\d+)?)\s*(.*)$/);
-  if(!m||m[2]!==planned.unit)return stop('choices','unsupported-choice-format');
-  const tolerance=.5*10**(-(m[1].split('.')[1]||'').length);
-  if(Math.abs(Number(m[1])-planned.value)<=tolerance+1e-12*Math.abs(planned.value))matches.push(opt);
+  const m=opt[2].trim().match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:[eE]([+-]?\d+))?\s*(.*)$/);
+  if(!m||m[3]!==planned.unit)return stop('choices','unsupported-choice-format');
+  const exponent=Number(m[2]||0), numeric=Number(m[1]+(m[2]===undefined?'':'e'+m[2]));
+  const tolerance=.5*10**(exponent-(m[1].split('.')[1]||'').length);
+  if(!Number.isFinite(numeric)||!Number.isFinite(tolerance)||tolerance<=0||(numeric===0&&Number(m[1])!==0))return stop('choices','unsupported-choice-format');
+  if(Math.abs(numeric-planned.value)<=tolerance+1e-12*Math.abs(planned.value))matches.push(opt);
  }
  if(matches.length!==1)return stop('choices',matches.length?'ambiguous-match':'no-matching-choice');
  // Agreement alone does not establish correct interpretation or applicability.
