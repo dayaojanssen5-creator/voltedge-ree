@@ -48,3 +48,22 @@ test('symbolic disagreement does not certify or overwrite AI answer',async()=>{
  const x=applyPythonCheck({answer:'A. 96 W'},(await symResponse({})).results.get('s1'));
  assert.equal(x.answer,'A. 96 W');assert.equal(x.verificationStatus,'python-disagreement');assert.equal(x.reviewRequired,true);
 });
+
+const eeUnit=(value,unit)=>({value,unit});
+const eeRequest=(question,relations,target,givens,output_unit)=>pythonRequests([{batchId:'ee1',itemType:'FORMULA',pythonPlan:{model:'symbolic',relations,target,givens,output_unit}}],[{id:'ee1',needsImage:false,question}],()=>[]).length;
+const acRelations=['three_phase_va','ac_real_power'],acGivens={line_voltage:eeUnit(400,'V'),line_current:eeUnit(20,'A'),power_factor:eeUnit(.8,'1')};
+test('expanded balanced three-phase context required',()=>{
+ assert.equal(eeRequest('A balanced three-phase load.',acRelations,'real_power',acGivens,'kW'),1);
+ for(const question of ['A balanced single-phase load.','An unbalanced three-phase load.','A three-phase load.'])assert.equal(eeRequest(question,acRelations,'real_power',acGivens,'kW'),0);
+});
+test('expanded transformer loss context and limit',()=>{
+ const relations=['transformer_copper_loss'],givens={full_load_copper_loss:eeUnit(2000,'W'),load_fraction:eeUnit(.5,'1')};
+ assert.equal(eeRequest('A transformer operates at half load.',relations,'copper_loss',givens,'W'),1);
+ assert.equal(eeRequest('A transformer has maximum efficiency at half load.',relations,'copper_loss',givens,'W'),0);
+});
+test('expanded motor power only accepts supported operating context',()=>{
+ const relations=['rotor_developed_power'],givens={airgap_power:eeUnit(30,'kW'),slip:eeUnit(.04,'1')};
+ assert.equal(eeRequest('An induction motor develops power.',relations,'developed_power',givens,'kW'),1);
+ assert.equal(eeRequest('An induction machine is generating.',relations,'developed_power',givens,'kW'),0);
+});
+test('original DC model remains available',()=>assert.equal(eeRequest('A resistor.',['dc_ohm'],'voltage',{current:eeUnit(2,'A'),resistance:eeUnit(3,'Ω')},'V'),1));
