@@ -1,4 +1,4 @@
-/* Verified numerical relations and manually reviewed starter questions. Preview candidate; not a PRC question bank. */
+/* Original practice bank; numerical relation checks and conceptual review. Preview candidate. */
 globalThis.VE_QUIZ_STAGE_BANK = {
   "ESAS": [
     {
@@ -5504,6 +5504,2191 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=30 m/s. Answer: 30 m/s",
       "verification": "independent-relation-check"
+    },
+    {
+      "id": "ve-stage-theory-esas-mech-1",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "question": "What is the SI force unit?",
+      "answer": "Newton",
+      "distractors": [
+        "Joule",
+        "Watt",
+        "Pascal"
+      ],
+      "solution": "N=kg·m/s².",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-mech",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-mech-2",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "question": "Which quantity is mass multiplied by velocity?",
+      "answer": "Linear momentum",
+      "distractors": [
+        "Kinetic energy",
+        "Acceleration",
+        "Mechanical power"
+      ],
+      "solution": "Momentum is mv.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-mech",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-mech-3",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "question": "What is the SI unit for mechanical work?",
+      "answer": "Joule",
+      "distractors": [
+        "Newton",
+        "Kilogram",
+        "Watt"
+      ],
+      "solution": "Work has units N·m.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-mech",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-mech-4",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "question": "What equals the time rate of change of momentum in an inertial frame?",
+      "answer": "Resultant external force",
+      "distractors": [
+        "Kinetic energy",
+        "Displacement",
+        "Mass alone"
+      ],
+      "solution": "Newton's law relates force to momentum.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-mech",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-mech-5",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "question": "For constant mass at constant velocity in an inertial frame, what must vanish?",
+      "answer": "Resultant external force",
+      "distractors": [
+        "Momentum necessarily",
+        "Position necessarily",
+        "Kinetic energy necessarily"
+      ],
+      "solution": "Acceleration is zero.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-mech",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-mech-6",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "question": "Why does a perpendicular force do no work during a displacement?",
+      "answer": "Force-displacement dot product is zero",
+      "distractors": [
+        "The force magnitude must be zero",
+        "Displacement must be zero",
+        "Gravity always cancels it"
+      ],
+      "solution": "W=F·d.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-mech",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-mech-7",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "question": "Why may a rigid body rotate despite zero net force?",
+      "answer": "A nonzero resultant moment can act",
+      "distractors": [
+        "Zero force means zero torque always",
+        "Mass vanishes",
+        "No external forces exist"
+      ],
+      "solution": "A couple can have torque without net force.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-mech",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-mech-8",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "question": "In an isolated inelastic collision, what is conserved?",
+      "answer": "Total linear momentum",
+      "distractors": [
+        "Total kinetic energy always",
+        "Each object's momentum",
+        "Each object's speed"
+      ],
+      "solution": "Internal interactions exchange momentum.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-mech",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-mech-9",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "question": "Why may a body's normal reaction differ from its weight?",
+      "answer": "Other vertical forces or acceleration can affect balance",
+      "distractors": [
+        "Gravity is always zero",
+        "Normal force always points down",
+        "All bodies have equal mass"
+      ],
+      "solution": "Vertical force balance determines reaction.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-mech",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-mech-10",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "question": "Why can applied work exceed kinetic-energy gain for a cart pushed against friction?",
+      "answer": "Friction contributes negative work",
+      "distractors": [
+        "Friction always increases kinetic energy",
+        "Kinetic energy ignores net work",
+        "Applied force is zero"
+      ],
+      "solution": "Net work equals change in KE.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-mech",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-mech-11",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "question": "Why does centripetal acceleration not increase speed in uniform circular motion?",
+      "answer": "It changes velocity direction, not magnitude",
+      "distractors": [
+        "Acceleration changes only speed",
+        "Velocity vector stays constant",
+        "The force is tangent to the path"
+      ],
+      "solution": "Radial acceleration is perpendicular to velocity.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-mech",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-econ-1",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "question": "What does principal denote in an interest calculation?",
+      "answer": "Starting invested or borrowed sum",
+      "distractors": [
+        "Interest only",
+        "Number of periods",
+        "Discount rate"
+      ],
+      "solution": "Principal is the starting amount.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-econ",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-econ-2",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "question": "What does straight-line depreciation allocate over asset life?",
+      "answer": "Depreciable asset cost",
+      "distractors": [
+        "Only the interest rate",
+        "Annual sales",
+        "All operating expenses"
+      ],
+      "solution": "Depreciation allocates cost.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-econ",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-econ-3",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "question": "What is estimated salvage value?",
+      "answer": "Expected value recovered at end of useful life",
+      "distractors": [
+        "Purchase price always",
+        "Annual maintenance",
+        "Nominal interest"
+      ],
+      "solution": "Salvage is the residual value.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-econ",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-econ-4",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "question": "Why does compound interest differ from simple interest?",
+      "answer": "Prior interest can also earn interest",
+      "distractors": [
+        "Compounding never depends on time",
+        "Simple interest is always zero",
+        "Compounding ignores principal"
+      ],
+      "solution": "Interest is added to the base.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-econ",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-econ-5",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "question": "What is a future cash flow discounted to the present called?",
+      "answer": "Present worth",
+      "distractors": [
+        "Future worth",
+        "Book depreciation",
+        "Sunk cost necessarily"
+      ],
+      "solution": "Discounting gives present equivalent.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-econ",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-econ-6",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "question": "Why match interest-rate period with annuity payment period?",
+      "answer": "The formula assumes one rate per payment interval",
+      "distractors": [
+        "Rates are independent of time units",
+        "Annual and monthly rates always match",
+        "Payments have no time value"
+      ],
+      "solution": "Rate and period units must be consistent.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-econ",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-econ-7",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "question": "Why can equal nominal annual rates with different compounding periods give different effective rates?",
+      "answer": "Crediting interest at different times changes accumulation",
+      "distractors": [
+        "Nominal includes all frequency effects",
+        "Principal must differ",
+        "Effective always equals nominal"
+      ],
+      "solution": "Frequency affects annual compounding.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-econ",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-econ-8",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "question": "What distinguishes annuity due from ordinary annuity?",
+      "answer": "Beginning-of-period rather than end-of-period payments",
+      "distractors": [
+        "Unequal payments required",
+        "Zero interest required",
+        "No future worth"
+      ],
+      "solution": "Timing changes accumulation.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-econ",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-econ-9",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "question": "Why exclude sunk costs from future incremental choices?",
+      "answer": "They cannot be changed by the decision",
+      "distractors": [
+        "They equal future cash flows",
+        "They are always opportunity costs",
+        "They determine future revenue"
+      ],
+      "solution": "Only future differential effects matter.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-econ",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-econ-10",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "question": "Why compare present worth instead of only total undiscounted project receipts?",
+      "answer": "Timing, initial cost and required return can differ",
+      "distractors": [
+        "All future receipts have equal present value",
+        "Every project has equal life",
+        "Discounting applies only to costs"
+      ],
+      "solution": "Present worth includes timing and outflows.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-econ",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-econ-11",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "question": "When alternatives provide equivalent service over different lives, what must be addressed?",
+      "answer": "Consistent comparison horizon or equivalent annual basis",
+      "distractors": [
+        "Only larger initial cost",
+        "Ignoring replacements",
+        "Using shortest life without assumptions"
+      ],
+      "solution": "Different lives require a consistent comparison basis.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-econ",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-fluid-1",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "question": "What quantity does volume flow rate express?",
+      "answer": "Volume per unit time",
+      "distractors": [
+        "Mass per unit volume",
+        "Force per unit area",
+        "Energy per unit mass"
+      ],
+      "solution": "Q is volume transferred per time.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-fluid",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-fluid-2",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "question": "What is the SI pressure unit?",
+      "answer": "Pascal",
+      "distractors": [
+        "Joule",
+        "Newton per meter",
+        "Watt"
+      ],
+      "solution": "Pa=N/m².",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-fluid",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-fluid-3",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "question": "Which property is mass divided by volume?",
+      "answer": "Density",
+      "distractors": [
+        "Viscosity",
+        "Specific heat",
+        "Velocity"
+      ],
+      "solution": "ρ=m/V.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-fluid",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-fluid-4",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "question": "In a steady incompressible single pipe without leakage, what is constant through all sections?",
+      "answer": "Volume flow rate",
+      "distractors": [
+        "Mean speed at every area",
+        "Static pressure at every height",
+        "Pipe area"
+      ],
+      "solution": "Continuity preserves Q.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-fluid",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-fluid-5",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "question": "At fixed density, what increases gauge pressure beneath a free liquid surface?",
+      "answer": "Increasing depth",
+      "distractors": [
+        "Reducing depth",
+        "Reducing gravity",
+        "Moving above the surface"
+      ],
+      "solution": "p=ρgh.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-fluid",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-fluid-6",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "question": "Why does a narrowing pipe increase speed at fixed incompressible Q?",
+      "answer": "Area decreases",
+      "distractors": [
+        "Density vanishes",
+        "Viscosity disappears",
+        "Flow rate must double"
+      ],
+      "solution": "Q=Av.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-fluid",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-fluid-7",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "question": "Why does the simple Bernoulli equation need modification across a pump?",
+      "answer": "The pump adds mechanical energy",
+      "distractors": [
+        "The pump removes all pressure",
+        "Velocity becomes zero",
+        "Mass conservation fails"
+      ],
+      "solution": "Pump head enters the energy balance.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-fluid",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-fluid-8",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "question": "What ratio is represented by Reynolds number?",
+      "answer": "Inertial to viscous effects",
+      "distractors": [
+        "Absolute pressure to temperature",
+        "Pump power to flow only",
+        "Fluid temperature alone"
+      ],
+      "solution": "Re compares inertial and viscous scales.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-fluid",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-fluid-9",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "question": "Why may sufficiently low local absolute pressure produce cavitation?",
+      "answer": "Liquid can reach its vapor-pressure condition",
+      "distractors": [
+        "Density becomes infinite",
+        "Gravity stops",
+        "Speed becomes negative"
+      ],
+      "solution": "Vapor cavities may form and collapse.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-fluid",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-fluid-10",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "question": "A pipe narrows while rising with negligible losses. Why can static pressure fall?",
+      "answer": "Velocity and elevation energy terms can both rise",
+      "distractors": [
+        "Continuity requires pressure rise everywhere",
+        "Elevation is irrelevant",
+        "No fluid can flow"
+      ],
+      "solution": "The Bernoulli terms exchange energy.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-fluid",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-fluid-11",
+      "subject": "ESAS",
+      "topic": "Fluid Mechanics",
+      "question": "Why is inlet velocity alone insufficient to determine both branch outlet velocities?",
+      "answer": "Outlet areas and flow-distribution information are required",
+      "distractors": [
+        "Both velocities equal inlet always",
+        "Every outlet pressure is zero",
+        "Mass balance uniquely determines all unknowns"
+      ],
+      "solution": "One balance cannot determine multiple unknown flows.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-fluid",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-thermo-1",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "question": "What is the absolute SI temperature unit?",
+      "answer": "Kelvin",
+      "distractors": [
+        "Joule",
+        "Pascal",
+        "Watt"
+      ],
+      "solution": "Kelvin is the SI base temperature unit.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-thermo",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-thermo-2",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "question": "What is conserved by the thermodynamic first law?",
+      "answer": "Energy",
+      "distractors": [
+        "Entropy in every irreversible process",
+        "Temperature in every process",
+        "Pressure in every process"
+      ],
+      "solution": "The first law expresses energy conservation.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-thermo",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-thermo-3",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "question": "What remains fixed in an isothermal process?",
+      "answer": "Temperature",
+      "distractors": [
+        "Pressure necessarily",
+        "Volume necessarily",
+        "Internal energy of every substance necessarily"
+      ],
+      "solution": "Isothermal means constant temperature.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-thermo",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-thermo-4",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "question": "What distinguishes a closed thermodynamic system?",
+      "answer": "No mass crosses its boundary",
+      "distractors": [
+        "No energy ever crosses its boundary",
+        "Fixed volume necessarily",
+        "Zero pressure"
+      ],
+      "solution": "Closed systems may exchange energy.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-thermo",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-thermo-5",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "question": "What defines an adiabatic process?",
+      "answer": "No heat transfer",
+      "distractors": [
+        "No work transfer",
+        "Constant temperature always",
+        "Constant volume always"
+      ],
+      "solution": "Adiabatic concerns heat transfer.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-thermo",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-thermo-6",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "question": "Why must absolute temperatures enter the Carnot formula?",
+      "answer": "The relation uses thermodynamic temperature ratios",
+      "distractors": [
+        "Celsius differences are always zero",
+        "Pressure replaces temperature",
+        "Temperature ratios are invariant under arbitrary offsets"
+      ],
+      "solution": "Ratios require an absolute scale.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-thermo",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-thermo-7",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "question": "Why is heat not a stored system property?",
+      "answer": "It is energy transfer caused by temperature difference",
+      "distractors": [
+        "It equals internal energy",
+        "It is fixed in every process",
+        "It is independent of boundaries"
+      ],
+      "solution": "Heat is a path-dependent transfer.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-thermo",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-thermo-8",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "question": "For a closed system with negligible kinetic and potential energy change, what gives ΔU under work-out-positive convention?",
+      "answer": "Heat input minus work output",
+      "distractors": [
+        "Heat input plus work output",
+        "Temperature alone without substance data",
+        "Pressure multiplied by time"
+      ],
+      "solution": "ΔU=Q−W.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-thermo",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-thermo-9",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "question": "Why can ideal gas temperature increase during adiabatic compression?",
+      "answer": "Work input raises internal energy",
+      "distractors": [
+        "Heat must enter",
+        "Pressure stays fixed",
+        "Internal energy is independent of temperature"
+      ],
+      "solution": "Without heat, work input can raise U.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-thermo",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-thermo-10",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "question": "Why does a real engine not exceed reversible efficiency between the same thermal reservoirs?",
+      "answer": "Irreversibility generates entropy and limits useful work",
+      "distractors": [
+        "Real engines are always isothermal",
+        "Heat input must vanish",
+        "Cold reservoirs never absorb heat"
+      ],
+      "solution": "The second law bounds efficiency.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-thermo",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-thermo-11",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "question": "Why is a closed-system energy balance alone incomplete for a steady turbine?",
+      "answer": "Mass carries enthalpy and other energy across the boundary",
+      "distractors": [
+        "Turbines never perform work",
+        "Mass cannot enter a turbine",
+        "Only volume change matters"
+      ],
+      "solution": "Open-system energy balance includes mass-flow terms.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-thermo",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-strength-1",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "question": "What does average axial normal stress equal?",
+      "answer": "Normal force divided by cross-sectional area",
+      "distractors": [
+        "Force multiplied by length",
+        "Length change divided by length",
+        "Force divided by time"
+      ],
+      "solution": "σ=F/A.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-strength",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-strength-2",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "question": "How is axial engineering strain calculated?",
+      "answer": "Length change divided by original length",
+      "distractors": [
+        "Force divided by area",
+        "Stress divided by time",
+        "Length times area"
+      ],
+      "solution": "Strain is dimensionless.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-strength",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-strength-3",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "question": "What distinguishes elastic deformation?",
+      "answer": "Recoverable upon unloading",
+      "distractors": [
+        "Permanent by definition",
+        "Only fatigue failure",
+        "No strain ever"
+      ],
+      "solution": "Ideal elastic strain is recoverable.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-strength",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-strength-4",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "question": "For uniaxial linear elasticity, what does Young's modulus equal?",
+      "answer": "Normal stress divided by normal strain",
+      "distractors": [
+        "Force multiplied by speed",
+        "Area divided by length",
+        "Specimen mass"
+      ],
+      "solution": "E=σ/ε.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-strength",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-strength-5",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "question": "With fixed axial force, how does larger area affect average normal stress?",
+      "answer": "It decreases",
+      "distractors": [
+        "It increases",
+        "It is unchanged",
+        "It becomes infinite"
+      ],
+      "solution": "Stress varies inversely with area.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-strength",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-strength-6",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "question": "Why may Hooke's law fail at large loads?",
+      "answer": "Material can leave its linear elastic range",
+      "distractors": [
+        "All solids remain perfectly elastic",
+        "Stress has no relation to strain",
+        "Modulus is always zero"
+      ],
+      "solution": "Nonlinear or plastic behavior changes the relation.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-strength",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-strength-7",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "question": "Why can fatigue failure occur below static yield stress?",
+      "answer": "Cyclic loads can initiate and grow cracks",
+      "distractors": [
+        "Yield stress becomes zero each cycle",
+        "Every constant load causes fatigue",
+        "Only compression causes fatigue"
+      ],
+      "solution": "Fatigue depends on repeated load and flaws.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-strength",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-strength-8",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "question": "Why does restrained thermal expansion generate stress?",
+      "answer": "Restraint prevents free strain and supplies reaction",
+      "distractors": [
+        "Temperature cannot affect dimensions",
+        "Modulus becomes zero",
+        "The member necessarily expands freely"
+      ],
+      "solution": "Compatibility and constitutive laws produce stress.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-strength",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-strength-9",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "question": "How do strength and stiffness differ?",
+      "answer": "Strength concerns stress capacity while stiffness concerns resistance to deformation",
+      "distractors": [
+        "Both always equal Young's modulus",
+        "Stiffness is total mass",
+        "Strength depends only on specimen length"
+      ],
+      "solution": "Strength and elastic response are distinct.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-strength",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-strength-10",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "question": "Which failure mechanism is important for slender compression members below yield stress?",
+      "answer": "Buckling",
+      "distractors": [
+        "Only tensile fracture",
+        "Electrical breakdown",
+        "Free thermal expansion"
+      ],
+      "solution": "Compression instability can govern.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-strength",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-strength-11",
+      "subject": "ESAS",
+      "topic": "Fundamentals of Deformable Bodies",
+      "question": "Why may average axial stress underestimate failure risk near a notch?",
+      "answer": "Local stress concentration may be higher",
+      "distractors": [
+        "Stress remains uniform around discontinuities",
+        "Average stress is always maximum",
+        "Notches increase net area"
+      ],
+      "solution": "Geometry amplifies local stress.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-strength",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-chem-1",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "question": "What does atomic number identify?",
+      "answer": "Number of protons",
+      "distractors": [
+        "Total nucleons always",
+        "Number of neutrons alone",
+        "Number of molecules"
+      ],
+      "solution": "Proton count identifies element.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-chem",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-chem-2",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "question": "What is a molecule?",
+      "answer": "Bonded group of atoms",
+      "distractors": [
+        "Only a proton",
+        "Only an isolated electron",
+        "Always a metal ion"
+      ],
+      "solution": "Molecules consist of bonded atoms.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-chem",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-chem-3",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "question": "What is the unit mol used to express?",
+      "answer": "Amount of substance",
+      "distractors": [
+        "Electric current",
+        "Mass density",
+        "Pressure"
+      ],
+      "solution": "The mole is the SI amount-of-substance unit.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-chem",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-chem-4",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "question": "What is an aqueous solution's solvent?",
+      "answer": "Water",
+      "distractors": [
+        "Always an acid",
+        "Always a salt",
+        "Any metal"
+      ],
+      "solution": "Aqueous means water is solvent.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-chem",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-chem-5",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "question": "What does oxidation involve in electron-transfer terms?",
+      "answer": "Loss of electrons",
+      "distractors": [
+        "Gain of electrons",
+        "Loss of all atoms",
+        "No electron transfer"
+      ],
+      "solution": "Oxidation is electron loss.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-chem",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-chem-6",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "question": "What does reduction involve in electron-transfer terms?",
+      "answer": "Gain of electrons",
+      "distractors": [
+        "Loss of electrons",
+        "Increase of all oxidation numbers",
+        "Only heating"
+      ],
+      "solution": "Reduction is electron gain.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-chem",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-chem-7",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "question": "Why does a balanced chemical equation conserve mass in ordinary chemical reactions?",
+      "answer": "It balances numbers of atoms of each element",
+      "distractors": [
+        "Atoms are created freely",
+        "All products have equal masses individually",
+        "Every reaction loses nuclei"
+      ],
+      "solution": "Atoms rearrange without ordinary chemical nuclear changes.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-chem",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-chem-8",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "question": "What does molarity depend on?",
+      "answer": "Moles of solute and final solution volume",
+      "distractors": [
+        "Solute mass alone regardless of molar mass",
+        "Solvent color",
+        "Only pressure"
+      ],
+      "solution": "Molarity is mol/L solution.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-chem",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-chem-9",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "question": "Why can a catalyst speed attainment of equilibrium without changing the equilibrium constant at fixed temperature?",
+      "answer": "It changes reaction pathways and rates in both directions",
+      "distractors": [
+        "It changes thermodynamic equilibrium arbitrarily",
+        "It is consumed as a stoichiometric reactant always",
+        "It prevents the reverse reaction"
+      ],
+      "solution": "Catalysis alters kinetics, not equilibrium.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-chem",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-chem-10",
+      "subject": "ESAS",
+      "topic": "Chemistry",
+      "question": "Why does a sacrificial anode protect a connected metal?",
+      "answer": "The anode oxidizes preferentially",
+      "distractors": [
+        "The anode prevents all electron flow",
+        "It raises corrosion potential of the protected metal to infinity",
+        "It dissolves only the protected metal"
+      ],
+      "solution": "Preferential oxidation protects the cathodic metal.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-chem",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comp-1",
+      "subject": "ESAS",
+      "topic": "Computer Fundamentals",
+      "question": "What base is used in binary notation?",
+      "answer": "2",
+      "distractors": [
+        "8",
+        "10",
+        "16"
+      ],
+      "solution": "Binary uses two digits.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-comp",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comp-2",
+      "subject": "ESAS",
+      "topic": "Computer Fundamentals",
+      "question": "What is one bit?",
+      "answer": "One binary digit",
+      "distractors": [
+        "Eight bytes",
+        "Ten decimal digits",
+        "One volt by definition"
+      ],
+      "solution": "A bit has binary state.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-comp",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comp-3",
+      "subject": "ESAS",
+      "topic": "Computer Fundamentals",
+      "question": "How many bits are conventionally in a byte?",
+      "answer": "8",
+      "distractors": [
+        "2",
+        "4",
+        "16"
+      ],
+      "solution": "A byte has eight bits.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-comp",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comp-4",
+      "subject": "ESAS",
+      "topic": "Computer Fundamentals",
+      "question": "What does CPU stand for?",
+      "answer": "Central processing unit",
+      "distractors": [
+        "Current protection unit",
+        "Control power utility",
+        "Common phase unit"
+      ],
+      "solution": "CPU executes instructions.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-comp",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comp-5",
+      "subject": "ESAS",
+      "topic": "Computer Fundamentals",
+      "question": "What does RAM generally provide?",
+      "answer": "Volatile working memory",
+      "distractors": [
+        "Permanent mechanical storage",
+        "Fixed line voltage",
+        "Only optical input"
+      ],
+      "solution": "RAM stores accessible working data.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-comp",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comp-6",
+      "subject": "ESAS",
+      "topic": "Computer Fundamentals",
+      "question": "What is Boolean logic used to model?",
+      "answer": "True/false logical operations",
+      "distractors": [
+        "Fluid flow alone",
+        "Thermal resistance only",
+        "Continuous material stress only"
+      ],
+      "solution": "Boolean variables have logical states.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-comp",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comp-7",
+      "subject": "ESAS",
+      "topic": "Computer Fundamentals",
+      "question": "What output does a two-input NAND gate give when both inputs are high?",
+      "answer": "Low",
+      "distractors": [
+        "High",
+        "Undefined",
+        "Always alternating"
+      ],
+      "solution": "NAND negates AND.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-comp",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comp-8",
+      "subject": "ESAS",
+      "topic": "Computer Fundamentals",
+      "question": "Why does sequential logic differ from purely combinational logic?",
+      "answer": "Its behavior can depend on stored state",
+      "distractors": [
+        "Its outputs never depend on inputs",
+        "It uses no electrical signals",
+        "Every gate must be an analog amplifier"
+      ],
+      "solution": "Memory affects behavior.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-comp",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comp-9",
+      "subject": "ESAS",
+      "topic": "Computer Fundamentals",
+      "question": "Why may a digital counter overflow?",
+      "answer": "Finite register width limits representable values",
+      "distractors": [
+        "Every register stores infinite digits",
+        "Clock frequency changes binary base",
+        "The count is always negative"
+      ],
+      "solution": "Finite bits impose range.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-comp",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comp-10",
+      "subject": "ESAS",
+      "topic": "Computer Fundamentals",
+      "question": "Why is debouncing useful for a mechanical switch connected to a digital input?",
+      "answer": "One physical action may create multiple transitions",
+      "distractors": [
+        "Every switch produces only perfect transitions",
+        "Debouncing increases input voltage infinitely",
+        "Digital circuits never sample transitions"
+      ],
+      "solution": "Mechanical contacts can bounce.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-comp",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-proj-1",
+      "subject": "ESAS",
+      "topic": "Project Management",
+      "question": "What is a project schedule used for?",
+      "answer": "Planning activities and timing",
+      "distractors": [
+        "Calculating conductor ampacity alone",
+        "Storing fuel",
+        "Measuring capacitance"
+      ],
+      "solution": "Schedules organize work over time.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-proj",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-proj-2",
+      "subject": "ESAS",
+      "topic": "Project Management",
+      "question": "What does a milestone denote?",
+      "answer": "Significant event or checkpoint",
+      "distractors": [
+        "A material resistance unit",
+        "Always a full work shift",
+        "Only the project's cost"
+      ],
+      "solution": "Milestones mark key points.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-proj",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-proj-3",
+      "subject": "ESAS",
+      "topic": "Project Management",
+      "question": "What is project scope?",
+      "answer": "Work and deliverables included in the project",
+      "distractors": [
+        "Only the team size",
+        "Only the payment frequency",
+        "A type of relay"
+      ],
+      "solution": "Scope defines included work.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-proj",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-proj-4",
+      "subject": "ESAS",
+      "topic": "Project Management",
+      "question": "What does resource allocation assign?",
+      "answer": "Available resources to activities",
+      "distractors": [
+        "Voltage to every phase equally",
+        "Only numerical units",
+        "Probability one to every event"
+      ],
+      "solution": "Resources support activity execution.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-proj",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-proj-5",
+      "subject": "ESAS",
+      "topic": "Project Management",
+      "question": "What does a project budget estimate?",
+      "answer": "Planned cost",
+      "distractors": [
+        "Only elapsed time",
+        "Electrical frequency",
+        "Stress concentration"
+      ],
+      "solution": "Budget is financial plan.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-proj",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-proj-6",
+      "subject": "ESAS",
+      "topic": "Project Management",
+      "question": "What does a predecessor activity mean?",
+      "answer": "An activity required before a dependent activity under its relationship",
+      "distractors": [
+        "Always the last project task",
+        "An unrelated activity",
+        "A completed project"
+      ],
+      "solution": "Dependencies specify sequencing.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-proj",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-proj-7",
+      "subject": "ESAS",
+      "topic": "Project Management",
+      "question": "What does zero total float generally mean in a standard unconstrained CPM schedule?",
+      "answer": "Delay can affect project completion if the activity is critical",
+      "distractors": [
+        "Activity may be delayed without limit",
+        "Activity duration is zero",
+        "Project has no dependencies"
+      ],
+      "solution": "Critical activities lack scheduling slack under the model.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-proj",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-proj-8",
+      "subject": "ESAS",
+      "topic": "Project Management",
+      "question": "What does PERT account for in duration estimates?",
+      "answer": "Optimistic, most likely and pessimistic estimates",
+      "distractors": [
+        "Only electrical power",
+        "Exactly one fixed estimate always",
+        "Only completed costs"
+      ],
+      "solution": "PERT uses uncertain duration estimates.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-proj",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-proj-9",
+      "subject": "ESAS",
+      "topic": "Project Management",
+      "question": "Why can adding workers fail to shorten every project activity?",
+      "answer": "Work may have dependencies or indivisible tasks",
+      "distractors": [
+        "Every task is perfectly parallelizable",
+        "Workers have no effect on any task",
+        "All schedules are independent of resources"
+      ],
+      "solution": "Resource and task constraints matter.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-proj",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-proj-10",
+      "subject": "ESAS",
+      "topic": "Project Management",
+      "question": "Why should an actual project track deviations from baseline rather than simply replacing the original plan silently?",
+      "answer": "Variance reveals performance and supports controlled changes",
+      "distractors": [
+        "Baselines are never useful",
+        "Every deviation means success",
+        "The plan cannot be changed"
+      ],
+      "solution": "Tracking preserves comparison and accountability.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-proj",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-safety-1",
+      "subject": "ESAS",
+      "topic": "Electrical safety",
+      "question": "What is the primary goal of occupational safety?",
+      "answer": "Prevent harm to workers",
+      "distractors": [
+        "Maximize unsafe exposure",
+        "Eliminate documentation",
+        "Increase fault current"
+      ],
+      "solution": "Safety aims to prevent injuries and illness.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-safety",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-safety-2",
+      "subject": "ESAS",
+      "topic": "Electrical safety",
+      "question": "What is a hazard?",
+      "answer": "Potential source of harm",
+      "distractors": [
+        "Only an actual injury",
+        "A completed repair",
+        "An assurance of zero risk"
+      ],
+      "solution": "Hazards can cause harm.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-safety",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-safety-3",
+      "subject": "ESAS",
+      "topic": "Electrical safety",
+      "question": "What does PPE stand for?",
+      "answer": "Personal protective equipment",
+      "distractors": [
+        "Primary phase excitation",
+        "Public power estimate",
+        "Parallel protective earthing"
+      ],
+      "solution": "PPE is protective equipment for individuals.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-safety",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-safety-4",
+      "subject": "ESAS",
+      "topic": "Electrical safety",
+      "question": "What is the purpose of an emergency exit route?",
+      "answer": "Allow safe evacuation",
+      "distractors": [
+        "Store electrical materials",
+        "Block movement during fire",
+        "Increase work time"
+      ],
+      "solution": "Exits support evacuation.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-safety",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-safety-5",
+      "subject": "ESAS",
+      "topic": "Electrical safety",
+      "question": "What is the meaning of de-energized equipment?",
+      "answer": "Its hazardous energy supply has been isolated and safe state established as applicable",
+      "distractors": [
+        "It is always safe simply because a switch is off",
+        "It operates above rated voltage",
+        "Its protective conductors are disconnected"
+      ],
+      "solution": "Isolation and verification are essential.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-safety",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-safety-6",
+      "subject": "ESAS",
+      "topic": "Electrical safety",
+      "question": "What is an incident report intended to document?",
+      "answer": "Relevant facts about an event",
+      "distractors": [
+        "Only speculation",
+        "Conceal hazards",
+        "Replace all corrective action"
+      ],
+      "solution": "Reports support learning and corrective action.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-safety",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-safety-7",
+      "subject": "ESAS",
+      "topic": "Electrical safety",
+      "question": "What should be checked after isolation before electrical servicing?",
+      "answer": "Absence of hazardous voltage using applicable safe procedure",
+      "distractors": [
+        "Only the switch label",
+        "Only ambient temperature",
+        "Only the equipment color"
+      ],
+      "solution": "Isolation status must be verified.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-safety",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-safety-8",
+      "subject": "ESAS",
+      "topic": "Electrical safety",
+      "question": "What is generally preferred over PPE alone in the hierarchy of controls?",
+      "answer": "Eliminating or controlling hazards at source",
+      "distractors": [
+        "Removing every warning sign",
+        "Relying on chance",
+        "Increasing exposure time"
+      ],
+      "solution": "Higher-order controls are generally preferred.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-safety",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-safety-9",
+      "subject": "ESAS",
+      "topic": "Electrical safety",
+      "question": "Why is correct equipment fault rating a safety requirement?",
+      "answer": "Fault energy may exceed equipment interruption or withstand capability",
+      "distractors": [
+        "Normal load always bounds fault current",
+        "Ratings apply only to appearance",
+        "Fault current is never hazardous"
+      ],
+      "solution": "Equipment must suit the available duty.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-safety",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-safety-10",
+      "subject": "ESAS",
+      "topic": "Electrical safety",
+      "question": "When an electrical code requirement is uncertain, what is the appropriate professional action?",
+      "answer": "Verify the applicable edition and seek qualified guidance",
+      "distractors": [
+        "Invent a universal value",
+        "Ignore the requirement",
+        "Assume every jurisdiction is identical"
+      ],
+      "solution": "Use applicable authoritative provisions.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-safety",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-physics-1",
+      "subject": "ESAS",
+      "topic": "Physics and Energy",
+      "question": "What is the SI unit of energy?",
+      "answer": "Joule",
+      "distractors": [
+        "Watt",
+        "Newton",
+        "Pascal"
+      ],
+      "solution": "Energy is measured in joules.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-physics",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-physics-2",
+      "subject": "ESAS",
+      "topic": "Physics and Energy",
+      "question": "What does frequency measure?",
+      "answer": "Cycles per unit time",
+      "distractors": [
+        "Distance per cycle only",
+        "Energy per metre",
+        "Force per area"
+      ],
+      "solution": "Frequency is cycles per second.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-physics",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-physics-3",
+      "subject": "ESAS",
+      "topic": "Physics and Energy",
+      "question": "What is wavelength?",
+      "answer": "Distance between corresponding successive wave phases",
+      "distractors": [
+        "Cycles per second",
+        "Wave amplitude",
+        "Wave energy always"
+      ],
+      "solution": "Wavelength is spatial period.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-physics",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-physics-4",
+      "subject": "ESAS",
+      "topic": "Physics and Energy",
+      "question": "What is the SI unit of electric charge?",
+      "answer": "Coulomb",
+      "distractors": [
+        "Ampere",
+        "Volt",
+        "Ohm"
+      ],
+      "solution": "Charge is measured in coulombs.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-physics",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-physics-5",
+      "subject": "ESAS",
+      "topic": "Physics and Energy",
+      "question": "What is kinetic energy associated with?",
+      "answer": "Motion",
+      "distractors": [
+        "Only temperature",
+        "Only pressure",
+        "Only chemical composition"
+      ],
+      "solution": "Kinetic energy is energy of motion.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-physics",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-physics-6",
+      "subject": "ESAS",
+      "topic": "Physics and Energy",
+      "question": "What is mechanical power?",
+      "answer": "Rate of doing work",
+      "distractors": [
+        "Force alone",
+        "Energy stored per mass always",
+        "Momentum alone"
+      ],
+      "solution": "Power is work per time.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-physics",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-physics-7",
+      "subject": "ESAS",
+      "topic": "Physics and Energy",
+      "question": "Why is the frequency of light unchanged across a stationary transparent interface?",
+      "answer": "Phase continuity preserves temporal frequency",
+      "distractors": [
+        "Speed is always unchanged",
+        "Wavelength is always unchanged",
+        "Light becomes sound"
+      ],
+      "solution": "Frequency remains set by source.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-physics",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-physics-8",
+      "subject": "ESAS",
+      "topic": "Physics and Energy",
+      "question": "What conditions permit total internal reflection?",
+      "answer": "From higher to lower refractive index above critical angle",
+      "distractors": [
+        "From lower to higher index at every angle",
+        "Only at normal incidence",
+        "Whenever light is absorbed"
+      ],
+      "solution": "Total internal reflection requires appropriate indices and angle.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-physics",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-physics-9",
+      "subject": "ESAS",
+      "topic": "Physics and Energy",
+      "question": "Why does energy conservation not imply conservation of mechanical energy in every process?",
+      "answer": "Mechanical energy may transform into internal or other energy",
+      "distractors": [
+        "Total energy is always destroyed by friction",
+        "Energy conservation applies only to electricity",
+        "Mechanical energy always increases"
+      ],
+      "solution": "Total energy includes nonmechanical forms.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-physics",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-physics-10",
+      "subject": "ESAS",
+      "topic": "Physics and Energy",
+      "question": "Why can a driven oscillator respond strongly near resonance but have finite amplitude?",
+      "answer": "Damping limits the steady response",
+      "distractors": [
+        "Resonance removes every loss",
+        "Frequency becomes zero",
+        "The oscillator has no mass"
+      ],
+      "solution": "Damping dissipates energy and bounds response.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-physics",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comms-1",
+      "subject": "ESAS",
+      "topic": "Electronics and Communications",
+      "question": "What is a signal used to convey?",
+      "answer": "Information",
+      "distractors": [
+        "Only mechanical mass",
+        "Only thermal insulation",
+        "Static friction"
+      ],
+      "solution": "Signals represent information.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-comms",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comms-2",
+      "subject": "ESAS",
+      "topic": "Electronics and Communications",
+      "question": "What is carrier frequency in communication?",
+      "answer": "Frequency of the carrier waveform",
+      "distractors": [
+        "Always data bit rate",
+        "Only bandwidth",
+        "A resistance value"
+      ],
+      "solution": "A carrier supports modulation.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-comms",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comms-3",
+      "subject": "ESAS",
+      "topic": "Electronics and Communications",
+      "question": "What does bandwidth describe?",
+      "answer": "Range of frequencies involved or passed",
+      "distractors": [
+        "Only maximum voltage",
+        "Electrical resistance",
+        "Mass flow rate"
+      ],
+      "solution": "Bandwidth is frequency span.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-comms",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comms-4",
+      "subject": "ESAS",
+      "topic": "Electronics and Communications",
+      "question": "What does noise mean in a communication system?",
+      "answer": "Unwanted disturbance affecting a signal",
+      "distractors": [
+        "Only useful information",
+        "A guaranteed zero signal",
+        "Only carrier frequency"
+      ],
+      "solution": "Noise degrades signals.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-comms",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comms-5",
+      "subject": "ESAS",
+      "topic": "Electronics and Communications",
+      "question": "What is an analog signal typically characterized by?",
+      "answer": "Continuously varying amplitude",
+      "distractors": [
+        "Exactly two fixed levels always",
+        "No time variation",
+        "Only mechanical rotation"
+      ],
+      "solution": "Analog amplitudes can vary continuously.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-comms",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comms-6",
+      "subject": "ESAS",
+      "topic": "Electronics and Communications",
+      "question": "What is sampling?",
+      "answer": "Taking signal values at discrete times",
+      "distractors": [
+        "Removing every frequency",
+        "Increasing carrier energy necessarily",
+        "Measuring only resistance"
+      ],
+      "solution": "Sampling discretizes time.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-comms",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comms-7",
+      "subject": "ESAS",
+      "topic": "Electronics and Communications",
+      "question": "Why is an anti-aliasing filter used before sampling?",
+      "answer": "Limit out-of-band frequency components",
+      "distractors": [
+        "Increase aliasing",
+        "Guarantee infinite bandwidth",
+        "Remove the need to sample"
+      ],
+      "solution": "Filtering helps prevent frequency overlap.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-comms",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comms-8",
+      "subject": "ESAS",
+      "topic": "Electronics and Communications",
+      "question": "What distinguishes frequency modulation from amplitude modulation?",
+      "answer": "It varies instantaneous carrier frequency",
+      "distractors": [
+        "It changes only amplitude",
+        "It uses no carrier",
+        "It is always DC"
+      ],
+      "solution": "FM encodes through frequency variation.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-comms",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comms-9",
+      "subject": "ESAS",
+      "topic": "Electronics and Communications",
+      "question": "Why does higher signal-to-noise ratio generally improve achievable reliable communication performance?",
+      "answer": "The signal is more distinguishable from noise",
+      "distractors": [
+        "Noise power always increases",
+        "Bandwidth becomes infinite",
+        "All errors vanish regardless of coding"
+      ],
+      "solution": "SNR affects distinguishability and capacity.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-comms",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-esas-comms-10",
+      "subject": "ESAS",
+      "topic": "Electronics and Communications",
+      "question": "Why does increasing quantization bit depth generally reduce ideal quantization step size at fixed span?",
+      "answer": "More representable levels divide the span",
+      "distractors": [
+        "The span always grows",
+        "Sampling frequency must become zero",
+        "Each level becomes larger"
+      ],
+      "solution": "More levels give finer amplitude steps.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-comms",
+      "verification": "concept-and-choice-review"
     }
   ],
   "MATH": [
@@ -11010,6 +13195,2191 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=20(20-1)/[45(45-1)−25(25-1)]. Answer: 0.27536232",
       "verification": "independent-relation-check"
+    },
+    {
+      "id": "ve-stage-theory-math-algebra-1",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "question": "What distinguishes a linear equation in one unknown?",
+      "answer": "Only first-power unknown terms with constant coefficients",
+      "distractors": [
+        "A squared unknown",
+        "An exponential unknown",
+        "An unknown in every denominator"
+      ],
+      "solution": "A linear equation has form ax+b=0.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-algebra",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-algebra-2",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "question": "What is the additive inverse of a+jb?",
+      "answer": "−a−jb",
+      "distractors": [
+        "a−jb",
+        "−a+jb",
+        "a+jb"
+      ],
+      "solution": "Their sum is zero.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-algebra",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-algebra-3",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "question": "For a real logarithm, what must its argument be?",
+      "answer": "Positive",
+      "distractors": [
+        "Zero",
+        "Always negative",
+        "Imaginary"
+      ],
+      "solution": "Real logarithms require positive arguments.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-algebra",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-algebra-4",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "question": "What is z multiplied by its complex conjugate?",
+      "answer": "Squared magnitude of z",
+      "distractors": [
+        "Real part of z",
+        "Always one",
+        "Purely imaginary"
+      ],
+      "solution": "zz*=a²+b².",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-algebra",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-algebra-5",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "question": "When is ax²+bx+c genuinely quadratic?",
+      "answer": "a is nonzero",
+      "distractors": [
+        "b alone is nonzero",
+        "c alone is nonzero",
+        "c is negative"
+      ],
+      "solution": "The quadratic coefficient cannot vanish.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-algebra",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-algebra-6",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "question": "Why check roots obtained after squaring a radical equation?",
+      "answer": "Squaring can introduce extraneous solutions",
+      "distractors": [
+        "All squared equations lose every root",
+        "Radicals have no domain restrictions",
+        "All polynomial roots are valid"
+      ],
+      "solution": "Squaring loses sign information.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-algebra",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-algebra-7",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "question": "What must be checked before dividing an equation by an expression involving x?",
+      "answer": "Whether the divisor can be zero",
+      "distractors": [
+        "Whether x is an integer",
+        "Whether the equation is quadratic",
+        "Only whether coefficients are positive"
+      ],
+      "solution": "Division by zero is undefined and can discard roots.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-algebra",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-algebra-8",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "question": "What does a singular square coefficient matrix imply for Ax=b?",
+      "answer": "It does not have a unique solution for every b",
+      "distractors": [
+        "Every b has exactly one solution",
+        "Every entry is zero",
+        "Every b is inconsistent"
+      ],
+      "solution": "A singular matrix lacks an inverse.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-algebra",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-algebra-9",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "question": "Why can canceling a common factor not restore excluded points of a rational function?",
+      "answer": "The original denominator still defines its domain",
+      "distractors": [
+        "Cancellation removes all domain restrictions",
+        "The numerator is never zero",
+        "All original denominators are nonzero"
+      ],
+      "solution": "Excluded points remain excluded unless a new function is defined.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-algebra",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-algebra-10",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "question": "A real-coefficient quadratic has a nonreal root. What must its other root be?",
+      "answer": "Its complex conjugate",
+      "distractors": [
+        "Zero",
+        "Always real",
+        "Its additive inverse in every case"
+      ],
+      "solution": "Nonreal roots pair under conjugation.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-algebra",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-algebra-11",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "question": "Why do complex integer roots require multiple argument branches?",
+      "answer": "Full rotations yield distinct root angles after division",
+      "distractors": [
+        "Complex numbers have no magnitude",
+        "Every root is real",
+        "All branches give one root"
+      ],
+      "solution": "Root angles account for 2π multiples.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-algebra",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-trig-1",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "question": "Which ratio is opposite leg divided by hypotenuse?",
+      "answer": "Sine",
+      "distractors": [
+        "Cosine",
+        "Tangent",
+        "Cotangent"
+      ],
+      "solution": "This is the definition of sine.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-trig",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-trig-2",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "question": "What is cosine's least positive period in radians?",
+      "answer": "2π",
+      "distractors": [
+        "π",
+        "π/2",
+        "4π"
+      ],
+      "solution": "Cosine repeats after a full turn.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-trig",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-trig-3",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "question": "What is the dot product of two perpendicular nonzero vectors?",
+      "answer": "Zero",
+      "distractors": [
+        "Product of magnitudes",
+        "Always one",
+        "Difference of magnitudes"
+      ],
+      "solution": "cos90°=0.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-trig",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-trig-4",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "question": "Which sign does sine have in quadrant II?",
+      "answer": "Positive",
+      "distractors": [
+        "Negative",
+        "Always zero",
+        "Undefined"
+      ],
+      "solution": "Unit circle y is positive.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-trig",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-trig-5",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "question": "Which identity follows from the unit circle radius?",
+      "answer": "sin²θ+cos²θ=1",
+      "distractors": [
+        "sinθ+cosθ=1 for all θ",
+        "tanθ=cosθ/sinθ",
+        "sin²θ−cos²θ=1 for all θ"
+      ],
+      "solution": "The coordinate squares sum to one.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-trig",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-trig-6",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "question": "Why does arcsin(sin θ) not always equal θ?",
+      "answer": "Arcsin returns principal values",
+      "distractors": [
+        "Sine has no inverse on any interval",
+        "Sine is always negative",
+        "Radians are forbidden"
+      ],
+      "solution": "Arcsin has a restricted output interval.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-trig",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-trig-7",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "question": "Why may some SSA triangle data give two solutions?",
+      "answer": "Supplementary angles can share a sine",
+      "distractors": [
+        "The cosine law never works",
+        "Triangle angles sum to more than 180°",
+        "All sides must be equal"
+      ],
+      "solution": "This creates the ambiguous SSA case.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-trig",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-trig-8",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "question": "What determines sign of scalar projection onto a nonzero direction?",
+      "answer": "Cosine of the angle between vectors",
+      "distractors": [
+        "Vector magnitude alone",
+        "Unit of measurement",
+        "Cross-product magnitude alone"
+      ],
+      "solution": "Projection equals magnitude times signed cosine.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-trig",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-trig-9",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "question": "Which law uses two known sides and their included angle to obtain the third side?",
+      "answer": "Law of cosines",
+      "distractors": [
+        "Law of sines with no opposite pair",
+        "Pythagorean theorem for all angles",
+        "Midpoint theorem alone"
+      ],
+      "solution": "The cosine law solves SAS.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-trig",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-trig-10",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "question": "Why is perpendicular distance nonnegative even if normal projection is signed?",
+      "answer": "Distance takes the magnitude",
+      "distractors": [
+        "All projections are positive",
+        "Normals always point upward",
+        "Coordinates cannot be negative"
+      ],
+      "solution": "Magnitude removes direction.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-trig",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-trig-11",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "question": "Why is half the cross-product magnitude the area of a triangle with two adjacent side vectors?",
+      "answer": "The cross product gives the parallelogram area",
+      "distractors": [
+        "The cross product gives perimeter",
+        "It gives twice a side length",
+        "Vectors must be unit length"
+      ],
+      "solution": "The triangle has half the parallelogram area.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-trig",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-diff-1",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "question": "What does differentiation at a point describe?",
+      "answer": "Instantaneous rate of change",
+      "distractors": [
+        "Total accumulated area",
+        "Average of function values",
+        "Constant term"
+      ],
+      "solution": "A derivative is the limiting local rate.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-diff",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-diff-2",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "question": "What is the derivative of a constant?",
+      "answer": "Zero",
+      "distractors": [
+        "The constant itself",
+        "One always",
+        "Undefined everywhere"
+      ],
+      "solution": "A constant does not change.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-diff",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-diff-3",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "question": "Which rule differentiates a product of two functions?",
+      "answer": "Product rule",
+      "distractors": [
+        "Remainder theorem",
+        "Geometric-series rule",
+        "Inverse matrix rule"
+      ],
+      "solution": "The derivative is f′g+fg′.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-diff",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-diff-4",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "question": "What additional factor appears when differentiating a composite function?",
+      "answer": "Derivative of the inner function",
+      "distractors": [
+        "Integral of the inner function",
+        "Inverse of the outer function always",
+        "Average value"
+      ],
+      "solution": "The chain rule multiplies by the inner derivative.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-diff",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-diff-5",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "question": "What is known about the derivative at a differentiable stationary point?",
+      "answer": "It is zero",
+      "distractors": [
+        "It is always positive",
+        "It is always negative",
+        "It equals the function value"
+      ],
+      "solution": "Stationary means zero slope.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-diff",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-diff-6",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "question": "Why can continuity fail to imply differentiability?",
+      "answer": "A graph may have a corner",
+      "distractors": [
+        "All continuous graphs are constant",
+        "Derivatives exist only for polynomials",
+        "Continuous functions must have infinite slope"
+      ],
+      "solution": "A corner can lack a unique derivative.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-diff",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-diff-7",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "question": "Why is f′=0 alone insufficient to prove a maximum?",
+      "answer": "The point might be a minimum or neither",
+      "distractors": [
+        "Second derivative must be negative",
+        "The function is constant everywhere",
+        "Maxima cannot have derivatives"
+      ],
+      "solution": "A sign or curvature test is needed.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-diff",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-diff-8",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "question": "What does a positive-to-negative change of derivative around an interior point indicate?",
+      "answer": "Local maximum",
+      "distractors": [
+        "Local minimum",
+        "Vertical asymptote necessarily",
+        "Constant function everywhere"
+      ],
+      "solution": "Increasing changes to decreasing.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-diff",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-diff-9",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "question": "Why does differentiating y² implicitly with respect to x include dy/dx?",
+      "answer": "y depends on x so the chain rule applies",
+      "distractors": [
+        "All y terms are constant",
+        "y must be independent",
+        "Implicit equations are always linear"
+      ],
+      "solution": "d(y²)/dx=2y dy/dx.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-diff",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-diff-10",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "question": "At an instant of zero velocity, why can acceleration be nonzero?",
+      "answer": "Velocity may be changing at that instant",
+      "distractors": [
+        "Position must be constant forever",
+        "Acceleration equals position",
+        "Velocity can never change sign"
+      ],
+      "solution": "Acceleration is dv/dt.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-diff",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-diff-11",
+      "subject": "MATH",
+      "topic": "Calculus 1 — Differential",
+      "question": "Why check feasible endpoints when maximizing a function over a closed interval?",
+      "answer": "A global extremum may occur at an endpoint",
+      "distractors": [
+        "All global extrema occur at stationary interior points",
+        "Endpoints lack values",
+        "Every interval is infinite"
+      ],
+      "solution": "Interior derivative tests do not cover boundaries.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-diff",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-integral-1",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "question": "What is recovered by finding an antiderivative?",
+      "answer": "A function whose derivative is the integrand",
+      "distractors": [
+        "The derivative of the integrand",
+        "The maximum of the integrand",
+        "Product of all values"
+      ],
+      "solution": "Antidifferentiation reverses differentiation.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-integral",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-integral-2",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "question": "What term is needed in the general indefinite integral on an interval?",
+      "answer": "Arbitrary additive constant",
+      "distractors": [
+        "A fixed factor of two",
+        "An upper endpoint",
+        "A negative sign always"
+      ],
+      "solution": "Constants vanish under differentiation.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-integral",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-integral-3",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "question": "What geometric quantity does integrating a nonnegative continuous function give?",
+      "answer": "Area between graph and horizontal axis",
+      "distractors": [
+        "Arc length",
+        "Maximum height",
+        "Average slope"
+      ],
+      "solution": "Nonnegative signed area equals area.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-integral",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-integral-4",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "question": "How does reversing definite-integral limits affect the integral?",
+      "answer": "Reverses its sign",
+      "distractors": [
+        "Squares it",
+        "Never changes it",
+        "Differentiates it"
+      ],
+      "solution": "Orientation changes signed accumulation.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-integral",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-integral-5",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "question": "Which method is useful for a composition multiplied by its inner derivative?",
+      "answer": "Substitution",
+      "distractors": [
+        "Matrix inversion",
+        "Only partial fractions",
+        "Always long division"
+      ],
+      "solution": "Substitution incorporates the inner derivative.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-integral",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-integral-6",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "question": "Why may the integral of a nonzero function be zero?",
+      "answer": "Positive and negative contributions cancel",
+      "distractors": [
+        "All values must be zero",
+        "Positive values are ignored",
+        "The interval must have zero length"
+      ],
+      "solution": "The integral is signed.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-integral",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-integral-7",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "question": "Why is a limit required at a singular improper-integral endpoint?",
+      "answer": "Ordinary bounded-integrand conditions fail",
+      "distractors": [
+        "Every singularity is removable",
+        "All improper integrals diverge",
+        "The antiderivative must be zero"
+      ],
+      "solution": "A limit defines convergence.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-integral",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-integral-8",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "question": "How should geometric area be found when the graph changes sign?",
+      "answer": "Split at zeros and add absolute area contributions",
+      "distractors": [
+        "Integrate ignoring signs always",
+        "Square endpoints",
+        "Differentiate at every zero"
+      ],
+      "solution": "Geometric area is nonnegative.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-integral",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-integral-9",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "question": "Why does integration by parts generate another integral?",
+      "answer": "It rearranges the integrated product rule",
+      "distractors": [
+        "It doubles the original integral by definition",
+        "It removes all constants",
+        "It applies only to odd functions"
+      ],
+      "solution": "The product rule yields the parts identity.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-integral",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-integral-10",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "question": "Why does an odd continuous function integrate to zero over symmetric limits?",
+      "answer": "Opposite points cancel",
+      "distractors": [
+        "Odd functions are identically zero",
+        "Every symmetric integral is zero",
+        "Odd functions have no antiderivative"
+      ],
+      "solution": "f(−x)=−f(x).",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-integral",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-integral-11",
+      "subject": "MATH",
+      "topic": "Calculus 2 — Integral",
+      "question": "Why is maximum force times displacement not generally the work of a varying force?",
+      "answer": "Work is the integral of the force component along displacement",
+      "distractors": [
+        "Work depends only on the greatest force",
+        "Variable force does no work",
+        "Displacement is irrelevant"
+      ],
+      "solution": "The force must be accumulated along the path.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-integral",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-stats-1",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "question": "What range contains every valid probability?",
+      "answer": "0 to 1 inclusive",
+      "distractors": [
+        "Any positive number",
+        "−1 to 1",
+        "Only 0 or 1"
+      ],
+      "solution": "Probabilities are normalized.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-stats",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-stats-2",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "question": "What is the arithmetic mean of a data set?",
+      "answer": "Sum divided by count",
+      "distractors": [
+        "Largest value",
+        "Middle value in every distribution",
+        "Most frequent value"
+      ],
+      "solution": "The mean averages all observations.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-stats",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-stats-3",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "question": "What does standard deviation describe?",
+      "answer": "Spread around the mean",
+      "distractors": [
+        "Total count",
+        "Event probability only",
+        "Sign of correlation"
+      ],
+      "solution": "It is the square root of variance.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-stats",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-stats-4",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "question": "How is an event's complement probability related to its probability?",
+      "answer": "One minus the probability",
+      "distractors": [
+        "Its square",
+        "Its reciprocal",
+        "Always equal"
+      ],
+      "solution": "The two events partition outcomes.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-stats",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-stats-5",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "question": "What property defines independent events?",
+      "answer": "Joint probability equals product of marginal probabilities",
+      "distractors": [
+        "They cannot both occur",
+        "They always occur together",
+        "Their probabilities are equal"
+      ],
+      "solution": "Independence gives P(A∩B)=P(A)P(B).",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-stats",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-stats-6",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "question": "Why can successive draws without replacement be dependent?",
+      "answer": "Population composition changes",
+      "distractors": [
+        "Every draw has probability one",
+        "Every outcome is identical",
+        "Replacement always reduces population size"
+      ],
+      "solution": "Conditional probabilities may change.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-stats",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-stats-7",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "question": "Why is zero Pearson correlation insufficient to prove independence?",
+      "answer": "Nonlinear dependence can remain",
+      "distractors": [
+        "Pearson captures every dependence",
+        "Zero correlation means zero variance",
+        "Independent variables always correlate positively"
+      ],
+      "solution": "Pearson measures linear association.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-stats",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-stats-8",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "question": "Why does the usual unbiased sample variance use n−1?",
+      "answer": "Estimating the sample mean costs one degree of freedom",
+      "distractors": [
+        "One recorded observation is removed",
+        "The population variance is negative",
+        "Every sample has an outlier"
+      ],
+      "solution": "The correction accounts for estimated mean.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-stats",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-stats-9",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "question": "What assumption is needed for a binomial count?",
+      "answer": "Independent Bernoulli trials with fixed success probability",
+      "distractors": [
+        "Different unknown probabilities every trial",
+        "Sampling without replacement always",
+        "Continuous outcomes only"
+      ],
+      "solution": "Binomial requires fixed n, p and independence.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-stats",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-stats-10",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "question": "Why is an average alone insufficient for comparing process reliability?",
+      "answer": "Spread and tail behavior may differ",
+      "distractors": [
+        "Equal averages guarantee equal distributions",
+        "Mean equals maximum",
+        "Variation is irrelevant"
+      ],
+      "solution": "Reliability depends on more than location.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-stats",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-stats-11",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "question": "Rejecting a null hypothesis at a chosen significance level does not alone establish what?",
+      "answer": "A practically large effect or certainty that the alternative is true",
+      "distractors": [
+        "That a statistical rule was used",
+        "That a threshold was specified",
+        "That evidence was judged against the null"
+      ],
+      "solution": "Significance is not practical magnitude or proof.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-stats",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-matrix-1",
+      "subject": "MATH",
+      "topic": "Linear Algebra",
+      "question": "What is a matrix?",
+      "answer": "Rectangular array of entries",
+      "distractors": [
+        "A single equation root only",
+        "A probability distribution always",
+        "A scalar with no entries"
+      ],
+      "solution": "Matrices organize entries in rows and columns.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-matrix",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-matrix-2",
+      "subject": "MATH",
+      "topic": "Linear Algebra",
+      "question": "What is a square matrix?",
+      "answer": "Equal numbers of rows and columns",
+      "distractors": [
+        "Every entry is squared",
+        "Only one row",
+        "Only diagonal zeros"
+      ],
+      "solution": "Square matrices have n rows and n columns.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-matrix",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-matrix-3",
+      "subject": "MATH",
+      "topic": "Linear Algebra",
+      "question": "What does the identity matrix have on its main diagonal?",
+      "answer": "Ones",
+      "distractors": [
+        "Zeros",
+        "Arbitrary negative numbers",
+        "Only imaginary values"
+      ],
+      "solution": "The identity maps every vector to itself.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-matrix",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-matrix-4",
+      "subject": "MATH",
+      "topic": "Linear Algebra",
+      "question": "Which matrix operation interchanges rows and columns?",
+      "answer": "Transpose",
+      "distractors": [
+        "Determinant",
+        "Trace",
+        "Scalar multiplication"
+      ],
+      "solution": "Transpose swaps indices.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-matrix",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-matrix-5",
+      "subject": "MATH",
+      "topic": "Linear Algebra",
+      "question": "What is a matrix's trace?",
+      "answer": "Sum of diagonal entries",
+      "distractors": [
+        "Product of every entry",
+        "Number of nonzero rows only",
+        "Sum of every entry"
+      ],
+      "solution": "Trace is sum of diagonal elements.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-matrix",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-matrix-6",
+      "subject": "MATH",
+      "topic": "Linear Algebra",
+      "question": "What does rank measure?",
+      "answer": "Dimension of the column space",
+      "distractors": [
+        "Sum of eigenvalues alone",
+        "Largest entry",
+        "Determinant magnitude"
+      ],
+      "solution": "Rank counts independent column directions.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-matrix",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-matrix-7",
+      "subject": "MATH",
+      "topic": "Linear Algebra",
+      "question": "When is a square matrix invertible?",
+      "answer": "Its determinant is nonzero",
+      "distractors": [
+        "Its determinant is zero",
+        "It has a zero row",
+        "All columns are identical"
+      ],
+      "solution": "Nonzero determinant means nonsingular.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-matrix",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-matrix-8",
+      "subject": "MATH",
+      "topic": "Linear Algebra",
+      "question": "What does multiplying a matrix by a compatible vector represent?",
+      "answer": "A linear transformation of the vector",
+      "distractors": [
+        "Always a scalar product",
+        "Always a zero matrix",
+        "A nonlinear transformation necessarily"
+      ],
+      "solution": "Matrix-vector multiplication is linear.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-matrix",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-matrix-9",
+      "subject": "MATH",
+      "topic": "Linear Algebra",
+      "question": "What defines an eigenvector for a matrix?",
+      "answer": "Nonzero vector mapped to a scalar multiple of itself",
+      "distractors": [
+        "Any zero vector",
+        "Every vector mapped to zero",
+        "Only a vector with all entries equal"
+      ],
+      "solution": "Av=λv, v≠0.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-matrix",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-matrix-10",
+      "subject": "MATH",
+      "topic": "Linear Algebra",
+      "question": "Why can row reduction solve a linear system without changing its solution set?",
+      "answer": "Elementary row operations preserve equation equivalence",
+      "distractors": [
+        "They arbitrarily replace coefficients",
+        "They always make equations nonlinear",
+        "They add unknowns"
+      ],
+      "solution": "Reversible equation operations preserve solutions.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-matrix",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-num-1",
+      "subject": "MATH",
+      "topic": "Numerical Methods and Analysis",
+      "question": "What does numerical root finding seek?",
+      "answer": "An approximate zero of a function",
+      "distractors": [
+        "An exact integral always",
+        "A matrix dimension",
+        "A probability necessarily"
+      ],
+      "solution": "Roots satisfy f(x)=0.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-num",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-num-2",
+      "subject": "MATH",
+      "topic": "Numerical Methods and Analysis",
+      "question": "What is an iteration?",
+      "answer": "Repeated application of a computational step",
+      "distractors": [
+        "Only a final answer",
+        "An exact proof of convergence always",
+        "A dimensionless physical unit"
+      ],
+      "solution": "Iterative methods refine approximations.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-num",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-num-3",
+      "subject": "MATH",
+      "topic": "Numerical Methods and Analysis",
+      "question": "What does numerical error compare?",
+      "answer": "Approximation and reference or exact value",
+      "distractors": [
+        "Two units only",
+        "Function domain and range",
+        "Only unrelated numbers"
+      ],
+      "solution": "Error measures discrepancy.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-num",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-num-4",
+      "subject": "MATH",
+      "topic": "Numerical Methods and Analysis",
+      "question": "What is interpolation used for?",
+      "answer": "Estimating values between known data points",
+      "distractors": [
+        "Always predicting beyond all data",
+        "Proving every data point exact",
+        "Finding units"
+      ],
+      "solution": "Interpolation estimates inside data range.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-num",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-num-5",
+      "subject": "MATH",
+      "topic": "Numerical Methods and Analysis",
+      "question": "What does a tolerance specify?",
+      "answer": "An allowed error or convergence criterion",
+      "distractors": [
+        "Number of matrix rows always",
+        "The exact root itself",
+        "A physical resistance"
+      ],
+      "solution": "Tolerance sets acceptable stopping conditions.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-num",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-num-6",
+      "subject": "MATH",
+      "topic": "Numerical Methods and Analysis",
+      "question": "Which numerical integration method uses trapezoidal areas?",
+      "answer": "Trapezoidal rule",
+      "distractors": [
+        "Newton-Raphson",
+        "Gaussian elimination",
+        "Bisection"
+      ],
+      "solution": "It sums trapezoid approximations.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-num",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-num-7",
+      "subject": "MATH",
+      "topic": "Numerical Methods and Analysis",
+      "question": "Why require continuity and opposite endpoint signs for a standard bisection bracket?",
+      "answer": "They guarantee at least one zero between endpoints",
+      "distractors": [
+        "They guarantee exactly one root always",
+        "They make function constant",
+        "They eliminate every iteration"
+      ],
+      "solution": "Intermediate value theorem gives existence.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-num",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-num-8",
+      "subject": "MATH",
+      "topic": "Numerical Methods and Analysis",
+      "question": "Why can Newton-Raphson fail near a zero derivative?",
+      "answer": "Its update divides by the derivative",
+      "distractors": [
+        "It never uses derivatives",
+        "It requires no initial guess",
+        "It always converges in one step"
+      ],
+      "solution": "A small or zero derivative can cause unstable updates.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-num",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-num-9",
+      "subject": "MATH",
+      "topic": "Numerical Methods and Analysis",
+      "question": "What is extrapolation compared with interpolation?",
+      "answer": "Estimating outside the data interval",
+      "distractors": [
+        "Estimating inside it",
+        "Always exact integration",
+        "A derivative rule"
+      ],
+      "solution": "Extrapolation goes outside known bounds.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-num",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-num-10",
+      "subject": "MATH",
+      "topic": "Numerical Methods and Analysis",
+      "question": "Why should a smaller numerical step not automatically be assumed to eliminate all error?",
+      "answer": "Roundoff, stability and model errors may remain",
+      "distractors": [
+        "Smaller steps always create exact answers",
+        "Errors cannot be measured",
+        "Every method has only one fixed error"
+      ],
+      "solution": "Truncation and roundoff can trade off.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-num",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-ode-1",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "question": "What does a differential equation involve?",
+      "answer": "An unknown function and its derivatives",
+      "distractors": [
+        "Only whole-number constants",
+        "Only a matrix determinant",
+        "Only geometry"
+      ],
+      "solution": "Derivatives relate the unknown function to other quantities.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-ode",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-ode-2",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "question": "What does ODE stand for?",
+      "answer": "Ordinary differential equation",
+      "distractors": [
+        "Ordered decimal expansion",
+        "Optional data estimate",
+        "Orthogonal discrete element"
+      ],
+      "solution": "ODE involves derivatives with respect to one independent variable.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-ode",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-ode-3",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "question": "What is a first-order ODE's highest derivative?",
+      "answer": "First derivative",
+      "distractors": [
+        "Second derivative",
+        "Third derivative",
+        "No derivative"
+      ],
+      "solution": "Order is highest derivative present.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-ode",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-ode-4",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "question": "What does an initial condition specify?",
+      "answer": "Value or derivative information at a starting point",
+      "distractors": [
+        "The integration method always",
+        "All future values explicitly",
+        "The matrix size only"
+      ],
+      "solution": "Initial data select a solution under suitable conditions.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-ode",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-ode-5",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "question": "What is an equilibrium solution of y′=f(y)?",
+      "answer": "Constant y where f(y)=0",
+      "distractors": [
+        "Every increasing function",
+        "Every periodic function",
+        "Only the zero function"
+      ],
+      "solution": "An equilibrium has zero derivative.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-ode",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-ode-6",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "question": "Which variable is independent in dy/dt?",
+      "answer": "t",
+      "distractors": [
+        "y",
+        "dy",
+        "dt alone as a constant"
+      ],
+      "solution": "y is differentiated with respect to t.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-ode",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-ode-7",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "question": "What makes a first-order equation separable?",
+      "answer": "It can be arranged into y-only and independent-variable-only factors",
+      "distractors": [
+        "It always has a constant solution only",
+        "It contains no derivative",
+        "It has only integer coefficients"
+      ],
+      "solution": "Separation allows integration on each side.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-ode",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-ode-8",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "question": "Why do arbitrary constants appear in general ODE solutions?",
+      "answer": "Integration introduces families of solutions",
+      "distractors": [
+        "Initial conditions are never needed",
+        "Derivatives preserve constants",
+        "Every solution is unique without data"
+      ],
+      "solution": "Initial data can determine constants.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-ode",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-ode-9",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "question": "Why can dividing by a factor involving the unknown lose an equilibrium solution?",
+      "answer": "The factor may be zero for that solution",
+      "distractors": [
+        "Every equilibrium has infinite derivative",
+        "Division changes time units only",
+        "Zero is never a valid function value"
+      ],
+      "solution": "Check excluded cases separately.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-ode",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-ode-10",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "question": "Why may a numerical ODE solution require step-size or stability analysis even with correct initial data?",
+      "answer": "Discretization can accumulate error or become unstable",
+      "distractors": [
+        "Every step gives the exact solution",
+        "Initial data eliminate rounding",
+        "All numerical methods are identical"
+      ],
+      "solution": "Method stability and truncation matter.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-ode",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-geometry-1",
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "question": "What are coordinates of a point used to specify?",
+      "answer": "Its position relative to a coordinate system",
+      "distractors": [
+        "Its mass",
+        "Its probability",
+        "Its derivative necessarily"
+      ],
+      "solution": "Coordinates locate points.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-geometry",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-geometry-2",
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "question": "What does the radius of a circle measure?",
+      "answer": "Distance from center to circumference",
+      "distractors": [
+        "Its diameter",
+        "Its circumference",
+        "Its area"
+      ],
+      "solution": "Radius is center-to-boundary distance.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-geometry",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-geometry-3",
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "question": "What is a straight line's slope?",
+      "answer": "Vertical change divided by horizontal change",
+      "distractors": [
+        "Length divided by area",
+        "Always positive",
+        "Its y-intercept"
+      ],
+      "solution": "Slope is rise over run for nonvertical lines.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-geometry",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-geometry-4",
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "question": "What is the midpoint of a line segment?",
+      "answer": "Average of corresponding endpoint coordinates",
+      "distractors": [
+        "Product of coordinates",
+        "One endpoint always",
+        "The origin always"
+      ],
+      "solution": "Midpoint averages positions.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-geometry",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-geometry-5",
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "question": "What is a circle's diameter?",
+      "answer": "Twice its radius",
+      "distractors": [
+        "Half its radius",
+        "π times radius",
+        "Radius squared"
+      ],
+      "solution": "Diameter passes through center.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-geometry",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-geometry-6",
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "question": "What is a tangent line to a circle at a point perpendicular to?",
+      "answer": "Radius to that point",
+      "distractors": [
+        "Every secant",
+        "The x-axis always",
+        "The y-axis always"
+      ],
+      "solution": "Circle tangent is orthogonal to its radius.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-geometry",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-geometry-7",
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "question": "What characterizes a parabola as a locus?",
+      "answer": "Equal distance from focus and directrix",
+      "distractors": [
+        "Equal distance from two foci in sum",
+        "Constant product of coordinates",
+        "Every point lies at a fixed center distance"
+      ],
+      "solution": "Parabola uses focus-directrix equality.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-geometry",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-geometry-8",
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "question": "Why does a vertical line have no finite slope in the usual rise/run definition?",
+      "answer": "Horizontal change is zero",
+      "distractors": [
+        "Vertical change is always zero",
+        "It cannot intersect a graph",
+        "It has no coordinates"
+      ],
+      "solution": "Division by zero is undefined.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-geometry",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-geometry-9",
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "question": "What is an ellipse's focal property?",
+      "answer": "Sum of distances to its two foci is constant",
+      "distractors": [
+        "Difference is constant",
+        "Distance to one focus is always zero",
+        "Product is always zero"
+      ],
+      "solution": "An ellipse is defined by constant distance sum.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-geometry",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-geometry-10",
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "question": "Why must a point-to-line distance formula normalize by the normal-vector magnitude?",
+      "answer": "Equation coefficients can be rescaled without changing the line",
+      "distractors": [
+        "Every line has unit coefficients",
+        "Distance depends on arbitrary equation scaling",
+        "The normal has zero length always"
+      ],
+      "solution": "Normalization makes distance invariant under rescaling.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-geometry",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-complex-1",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "question": "What is j² in electrical engineering complex notation?",
+      "answer": "−1",
+      "distractors": [
+        "1",
+        "0",
+        "j"
+      ],
+      "solution": "j is the imaginary unit.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-complex",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-complex-2",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "question": "What does the magnitude of a complex number describe?",
+      "answer": "Its distance from the origin in the complex plane",
+      "distractors": [
+        "Only its imaginary component",
+        "Its argument only",
+        "Always its real part"
+      ],
+      "solution": "Magnitude is a nonnegative distance.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-complex",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-complex-3",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "question": "What is a complex number's argument?",
+      "answer": "Angular direction in the complex plane",
+      "distractors": [
+        "Its squared magnitude",
+        "Its real part",
+        "Its reciprocal always"
+      ],
+      "solution": "Argument is a phase angle.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-complex",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-complex-4",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "question": "What form uses magnitude and phase angle?",
+      "answer": "Polar form",
+      "distractors": [
+        "Only rectangular form",
+        "Scalar determinant form",
+        "Polynomial degree"
+      ],
+      "solution": "Polar form specifies magnitude and angle.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-complex",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-complex-5",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "question": "What is the real part of a+jb?",
+      "answer": "a",
+      "distractors": [
+        "b",
+        "j",
+        "a+b"
+      ],
+      "solution": "a is the real component.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-complex",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-complex-6",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "question": "What is the imaginary component coefficient of a+jb?",
+      "answer": "b",
+      "distractors": [
+        "a",
+        "j²",
+        "a−b"
+      ],
+      "solution": "b multiplies j.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-complex",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-complex-7",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "question": "How are complex magnitudes combined under multiplication?",
+      "answer": "They multiply",
+      "distractors": [
+        "They always add",
+        "They always subtract",
+        "They become zero"
+      ],
+      "solution": "Magnitude of product is product of magnitudes.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-complex",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-complex-8",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "question": "What happens to complex arguments when nonzero numbers are multiplied?",
+      "answer": "They add modulo full rotations",
+      "distractors": [
+        "They multiply always",
+        "They become zero",
+        "They must be equal"
+      ],
+      "solution": "Polar multiplication adds phase.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-complex",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-complex-9",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "question": "Why can complex division be performed using a conjugate denominator?",
+      "answer": "The product of a nonzero denominator and its conjugate is real and positive",
+      "distractors": [
+        "The denominator becomes zero",
+        "The numerator must be real",
+        "Conjugates eliminate all imaginary results"
+      ],
+      "solution": "Conjugation rationalizes the denominator.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-complex",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-complex-10",
+      "subject": "MATH",
+      "topic": "Engineering Mathematics for EE",
+      "question": "Why should atan2 rather than an unqualified arctangent of y/x be used for rectangular-to-polar conversion?",
+      "answer": "It resolves the correct quadrant and axis cases",
+      "distractors": [
+        "It ignores coordinate signs",
+        "It forces all angles to zero",
+        "It always returns only positive angles"
+      ],
+      "solution": "Both coordinate signs determine the quadrant.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-complex",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-transform-1",
+      "subject": "MATH",
+      "topic": "Transforms",
+      "question": "What independent transform variable is conventionally used for a Laplace transform?",
+      "answer": "s",
+      "distractors": [
+        "Always y",
+        "Only x as a matrix",
+        "Only j²"
+      ],
+      "solution": "Laplace-domain functions are commonly written F(s).",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-transform",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-transform-2",
+      "subject": "MATH",
+      "topic": "Transforms",
+      "question": "What is a Fourier series designed to represent?",
+      "answer": "A periodic function by harmonically related components",
+      "distractors": [
+        "Only an isolated matrix",
+        "A probability of one",
+        "A polynomial root only"
+      ],
+      "solution": "Fourier series uses periodic harmonics.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-transform",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-transform-3",
+      "subject": "MATH",
+      "topic": "Transforms",
+      "question": "What property allows a Laplace transform of a sum to be split?",
+      "answer": "Linearity",
+      "distractors": [
+        "Period doubling",
+        "Matrix singularity",
+        "Random sampling"
+      ],
+      "solution": "A transform of a weighted sum is a weighted sum.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-transform",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-transform-4",
+      "subject": "MATH",
+      "topic": "Transforms",
+      "question": "What does a unit step model?",
+      "answer": "A signal switching from zero to one at a specified instant",
+      "distractors": [
+        "A sinusoid of fixed period",
+        "A constant negative resistor",
+        "An infinite derivative everywhere"
+      ],
+      "solution": "A step is a simple switching input.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-transform",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-transform-5",
+      "subject": "MATH",
+      "topic": "Transforms",
+      "question": "What does DC component of a periodic signal mean?",
+      "answer": "Its average value over a period",
+      "distractors": [
+        "Its highest frequency",
+        "Its peak-to-peak difference",
+        "Its derivative at zero"
+      ],
+      "solution": "The zero-frequency term is the average.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-transform",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-transform-6",
+      "subject": "MATH",
+      "topic": "Transforms",
+      "question": "What is the fundamental angular frequency of a periodic signal with period T?",
+      "answer": "2π/T",
+      "distractors": [
+        "T/2π",
+        "2πT",
+        "1/(2πT)"
+      ],
+      "solution": "ω0=2π/T.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-transform",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-transform-7",
+      "subject": "MATH",
+      "topic": "Transforms",
+      "question": "Why do even functions have no sine coefficients in a symmetric Fourier expansion?",
+      "answer": "Products with sine are odd and integrate to zero",
+      "distractors": [
+        "Sine is always zero",
+        "Even functions are all constant",
+        "Fourier coefficients are always positive"
+      ],
+      "solution": "Symmetry causes cancellation.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-transform",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-transform-8",
+      "subject": "MATH",
+      "topic": "Transforms",
+      "question": "How does a time derivative appear in a unilateral Laplace transform under usual conditions?",
+      "answer": "sF(s) minus initial value",
+      "distractors": [
+        "F(s)/s only",
+        "F(s) squared",
+        "Always zero"
+      ],
+      "solution": "Integration by parts gives the initial-value term.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-transform",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-transform-9",
+      "subject": "MATH",
+      "topic": "Transforms",
+      "question": "Why cannot the final-value theorem be applied blindly to an unstable response?",
+      "answer": "The required pole conditions may fail and the limit may not exist",
+      "distractors": [
+        "Every unstable response converges",
+        "The theorem always gives infinity",
+        "It requires no existence conditions"
+      ],
+      "solution": "The theorem has stability conditions.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-transform",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-math-transform-10",
+      "subject": "MATH",
+      "topic": "Transforms",
+      "question": "Why can a periodic nonsinusoidal waveform contain several frequencies?",
+      "answer": "Its Fourier representation includes harmonics",
+      "distractors": [
+        "All periodic signals are one sinusoid",
+        "Period implies zero frequency",
+        "Harmonics prevent periodicity"
+      ],
+      "solution": "Harmonic components can share a fundamental period.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-transform",
+      "verification": "concept-and-choice-review"
     }
   ],
   "EE": [
@@ -16516,6 +20886,2191 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       ],
       "solution": "Qnew=840−420=420 var; Snew=√(1120²+420²); PF=P/Snew=0.93632918.",
       "verification": "independent-relation-check"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-1",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "question": "What does electric current measure in an electric circuit?",
+      "answer": "Rate of charge flow",
+      "distractors": [
+        "Energy per charge",
+        "Charge per volt",
+        "Force per charge"
+      ],
+      "solution": "I=dq/dt.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-dc",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-2",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "question": "With fixed resistance, what happens when the voltage across an ideal resistor doubles?",
+      "answer": "Current doubles",
+      "distractors": [
+        "Current halves",
+        "Current is unchanged",
+        "Current quadruples"
+      ],
+      "solution": "Ohm's law gives proportionality.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-dc",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-3",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "question": "What quantity must agree in all components of an unbranched series path?",
+      "answer": "Current",
+      "distractors": [
+        "Voltage drop",
+        "Resistance",
+        "Power"
+      ],
+      "solution": "Conservation of charge gives common current.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-dc",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-4",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "question": "Adding a positive parallel resistor to a positive resistance produces what equivalent resistance?",
+      "answer": "Smaller than either branch resistance",
+      "distractors": [
+        "Larger than their sum",
+        "Equal to the larger branch",
+        "Always zero"
+      ],
+      "solution": "Parallel conductances add.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-dc",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-5",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "question": "Which positive parallel branch has larger current at common voltage?",
+      "answer": "Lower resistance",
+      "distractors": [
+        "Higher resistance",
+        "Higher power rating necessarily",
+        "Both regardless of resistance"
+      ],
+      "solution": "I=V/R.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-dc",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-6",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "question": "When finding resistance of a linear circuit containing dependent sources, what is required?",
+      "answer": "Retain dependent sources and use a test source if needed",
+      "distractors": [
+        "Deactivate all dependent sources",
+        "Short every element",
+        "Assume zero resistance"
+      ],
+      "solution": "Dependent source relationships remain active.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-dc",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-7",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "question": "For a two-terminal element under passive sign convention, negative vi signifies what?",
+      "answer": "Delivery of power to the circuit",
+      "distractors": [
+        "Positive absorbed power",
+        "Zero transferred energy",
+        "Necessarily negative physical resistance"
+      ],
+      "solution": "Absorbed power p=vi is signed.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-dc",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-8",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "question": "Why does superposition of current contributions not directly give total power by adding individual powers?",
+      "answer": "Power is nonlinear in current",
+      "distractors": [
+        "Linear circuits violate charge conservation",
+        "Resistance is always source dependent",
+        "Voltage cannot be superposed"
+      ],
+      "solution": "Squaring summed currents introduces cross terms.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-dc",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-9",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "question": "What happens to the output of a resistive divider when a finite positive load is placed across the lower resistor?",
+      "answer": "It falls",
+      "distractors": [
+        "It rises",
+        "It remains exactly fixed",
+        "It becomes the input voltage"
+      ],
+      "solution": "The effective lower-leg resistance decreases.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-dc",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-10",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "question": "Why is a matched resistive Thevenin load not the point of maximum source efficiency?",
+      "answer": "It dissipates equal power in source resistance and load",
+      "distractors": [
+        "It draws zero current",
+        "The source has no loss",
+        "Its terminal voltage is zero"
+      ],
+      "solution": "At resistance match, the two resistances have equal I²R loss.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-dc",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-11",
+      "subject": "EE",
+      "topic": "Electric Circuits 1",
+      "question": "At equal emf and equal positive discharge current, which observation indicates larger battery internal resistance?",
+      "answer": "Greater terminal voltage drop",
+      "distractors": [
+        "Greater terminal voltage",
+        "Greater short-circuit current",
+        "Unchanged drop for every current"
+      ],
+      "solution": "Vterminal=emf−Ir.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-dc",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-ac-1",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "question": "Which unit denotes apparent electrical power?",
+      "answer": "VA",
+      "distractors": [
+        "var",
+        "Wb",
+        "Hz"
+      ],
+      "solution": "Apparent power is expressed in volt-amperes.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-ac",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-ac-2",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "question": "Which form of energy is stored in an ideal capacitor?",
+      "answer": "Electric-field energy",
+      "distractors": [
+        "Magnetic-field energy only",
+        "Mechanical shaft energy",
+        "Chemical energy by definition"
+      ],
+      "solution": "Capacitor energy resides in the electric field.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-ac",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-ac-3",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "question": "What is a sinusoidal current's RMS value physically related to?",
+      "answer": "Equivalent resistive heating by DC",
+      "distractors": [
+        "Its peak value only",
+        "Its signed average",
+        "Its frequency"
+      ],
+      "solution": "Heating depends on mean-square current.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-ac",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-ac-4",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "question": "For a purely resistive sinusoidal load, which power component is zero?",
+      "answer": "Reactive",
+      "distractors": [
+        "Real at nonzero current",
+        "Apparent at nonzero current",
+        "Both RMS values"
+      ],
+      "solution": "The phase displacement is zero.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-ac",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-ac-5",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "question": "At fixed AC frequency, how does increasing L affect XL?",
+      "answer": "Increases it",
+      "distractors": [
+        "Decreases it",
+        "No change",
+        "Makes it negative"
+      ],
+      "solution": "XL=2πfL.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-ac",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-ac-6",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "question": "Why is voltage continuous across a capacitor during ordinary finite-current switching?",
+      "answer": "A jump would require an impulse of current",
+      "distractors": [
+        "Capacitance always vanishes",
+        "The current must always vanish",
+        "Voltage equals the supply at all times"
+      ],
+      "solution": "i=C dv/dt.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-ac",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-ac-7",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "question": "At fixed RMS voltage and real power, what does reducing true PF cause?",
+      "answer": "Higher RMS current",
+      "distractors": [
+        "Lower RMS current",
+        "Higher frequency",
+        "Zero real power"
+      ],
+      "solution": "PF=P/(VI).",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-ac",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-ac-8",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "question": "Above series RLC resonance, which net reactance is present?",
+      "answer": "Inductive",
+      "distractors": [
+        "Capacitive",
+        "Zero at every frequency",
+        "Undefined"
+      ],
+      "solution": "XL increases while XC decreases with f.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-ac",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-ac-9",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "question": "If resistance rises in a series resonant circuit with unchanged L and C, what happens to Q?",
+      "answer": "It falls",
+      "distractors": [
+        "It rises",
+        "It stays fixed",
+        "It becomes infinite"
+      ],
+      "solution": "Q=ω0L/R.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-ac",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-ac-10",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "question": "Which consequence may follow excessive shunt capacitive compensation of an inductive load?",
+      "answer": "Leading source current",
+      "distractors": [
+        "Zero real power necessarily",
+        "Zero RMS current necessarily",
+        "A reversed frequency"
+      ],
+      "solution": "Net vars can become capacitive.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-ac",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-ac-11",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "question": "Why can displacement PF alone overestimate true PF for a nonlinear load on a sinusoidal source?",
+      "answer": "Harmonic current contributes to RMS apparent power",
+      "distractors": [
+        "Every harmonic supplies the same real power",
+        "Current lacks an RMS value",
+        "Frequency is undefined"
+      ],
+      "solution": "Distortion increases current RMS without proportional real power.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-ac",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-xfmr-1",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "question": "What couples the windings of a two-winding isolated transformer?",
+      "answer": "Changing linked magnetic flux",
+      "distractors": [
+        "Direct conduction between windings",
+        "Mechanical rotation",
+        "Commutator action"
+      ],
+      "solution": "Mutual induction transfers energy.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-xfmr",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-xfmr-2",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "question": "Which loss is associated with resistive winding current?",
+      "answer": "Copper loss",
+      "distractors": [
+        "Hysteresis loss",
+        "Windage",
+        "Bearing friction"
+      ],
+      "solution": "Copper loss is approximately I²R.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-xfmr",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-xfmr-3",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "question": "Which turns arrangement gives ideal step-down voltage?",
+      "answer": "More primary than secondary turns",
+      "distractors": [
+        "More secondary than primary turns",
+        "Equal turns only",
+        "No secondary turns"
+      ],
+      "solution": "The voltage ratio follows turns.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-xfmr",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-xfmr-4",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "question": "Why does a conventional laminated core use insulation between sheets?",
+      "answer": "Reduce eddy-current loops",
+      "distractors": [
+        "Increase core conduction",
+        "Eliminate all hysteresis",
+        "Short the sheets together"
+      ],
+      "solution": "Insulation limits circulating currents.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-xfmr",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-xfmr-5",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "question": "If ideal transformer primary voltage halves at fixed turns ratio, what happens to secondary voltage?",
+      "answer": "It halves",
+      "distractors": [
+        "It doubles",
+        "It stays constant",
+        "It becomes DC"
+      ],
+      "solution": "Ideal voltage ratio remains constant.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-xfmr",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-xfmr-6",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "question": "Why is a no-load test useful for estimating core loss?",
+      "answer": "Small current makes winding losses relatively small",
+      "distractors": [
+        "Rated load copper loss dominates",
+        "The primary is shorted",
+        "It is a DC test"
+      ],
+      "solution": "At rated excitation, core loss dominates.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-xfmr",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-xfmr-7",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "question": "At equal ideal transferred apparent power, why does step-down secondary current increase?",
+      "answer": "Current ratio is inverse voltage ratio",
+      "distractors": [
+        "Current ratio is direct voltage ratio",
+        "Energy is generated inside the core",
+        "The secondary is always open"
+      ],
+      "solution": "Ideal power balance gives inverse current ratio.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-xfmr",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-xfmr-8",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "question": "At unchanged sinusoidal voltage and frequency, reducing primary turns causes what?",
+      "answer": "Greater peak core flux",
+      "distractors": [
+        "Smaller peak core flux",
+        "Zero core flux",
+        "No change in peak flux"
+      ],
+      "solution": "V≈4.44fNΦmax.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-xfmr",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-xfmr-9",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "question": "Why is reduced applied voltage used in a typical transformer short-circuit test?",
+      "answer": "Leakage impedance is small and rated current is reached at low voltage",
+      "distractors": [
+        "Rated voltage can never produce current",
+        "Core flux must be maximum",
+        "The test winding is always open"
+      ],
+      "solution": "Low impedance limits required test voltage.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-xfmr",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-xfmr-10",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "question": "Equal voltage ratios but unequal percent impedance in parallel transformers can cause what?",
+      "answer": "Nonproportional load sharing",
+      "distractors": [
+        "Different grid frequencies",
+        "Zero winding losses",
+        "Exactly equal rated load fractions always"
+      ],
+      "solution": "Impedance affects load distribution.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-xfmr",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-xfmr-11",
+      "subject": "EE",
+      "topic": "Electrical Machines 1",
+      "question": "Why can excessive V/f cause sharply increased transformer excitation current?",
+      "answer": "Core saturation",
+      "distractors": [
+        "Mechanical turns-ratio change",
+        "Zero winding resistance",
+        "Zero flux"
+      ],
+      "solution": "Higher V/f increases flux and may saturate the core.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-xfmr",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-protect-1",
+      "subject": "EE",
+      "topic": "Protection",
+      "question": "What function does a protective relay perform?",
+      "answer": "Detect defined abnormal electrical conditions",
+      "distractors": [
+        "Convert DC to AC",
+        "Increase conductor ampacity",
+        "Set shaft speed"
+      ],
+      "solution": "Relays detect conditions and initiate protection.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-protect",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-protect-2",
+      "subject": "EE",
+      "topic": "Protection",
+      "question": "Which device is intended to interrupt fault current within its specified ratings?",
+      "answer": "Circuit breaker",
+      "distractors": [
+        "Ordinary disconnector",
+        "Current transformer",
+        "Voltmeter"
+      ],
+      "solution": "A breaker is rated for interruption.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-protect",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-protect-3",
+      "subject": "EE",
+      "topic": "Protection",
+      "question": "What chiefly causes a fuse element to heat?",
+      "answer": "Current magnitude and duration",
+      "distractors": [
+        "Voltage phase alone",
+        "Frequency alone",
+        "Insulation color"
+      ],
+      "solution": "Resistive heating depends on current and time.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-protect",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-protect-4",
+      "subject": "EE",
+      "topic": "Protection",
+      "question": "What does selective protection seek to keep operating?",
+      "answer": "Healthy sections",
+      "distractors": [
+        "All faulted branches",
+        "Every tripped upstream breaker",
+        "Only the faulted zone"
+      ],
+      "solution": "Selectivity minimizes unnecessary outage.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-protect",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-protect-5",
+      "subject": "EE",
+      "topic": "Protection",
+      "question": "What does equipment bonding establish?",
+      "answer": "Conductive continuity between exposed parts",
+      "distractors": [
+        "An open fault path",
+        "A separate power supply",
+        "Higher frequency"
+      ],
+      "solution": "Bonding maintains continuity.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-protect",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-protect-6",
+      "subject": "EE",
+      "topic": "Protection",
+      "question": "Why is opening an energized conventional current transformer's secondary hazardous?",
+      "answer": "Potentially high induced secondary voltage",
+      "distractors": [
+        "Primary current must become zero",
+        "It becomes a regulated voltage source",
+        "All core flux disappears"
+      ],
+      "solution": "Unbalanced ampere-turns can create high flux and voltage.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-protect",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-protect-7",
+      "subject": "EE",
+      "topic": "Protection",
+      "question": "What does a residual-current device primarily monitor?",
+      "answer": "Current imbalance in monitored conductors",
+      "distractors": [
+        "Only conductor temperature",
+        "Only power factor",
+        "All line-to-line overloads directly"
+      ],
+      "solution": "Residual current is current imbalance.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-protect",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-protect-8",
+      "subject": "EE",
+      "topic": "Protection",
+      "question": "Why coordinate a downstream breaker with an upstream one?",
+      "answer": "The downstream device should clear its own fault zone first where possible",
+      "distractors": [
+        "Both must always trip together",
+        "The upstream breaker must always trip first",
+        "Fault current should increase"
+      ],
+      "solution": "Coordination limits the interruption.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-protect",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-protect-9",
+      "subject": "EE",
+      "topic": "Protection",
+      "question": "What distinguishes an interrupting rating from a continuous-current rating?",
+      "answer": "Fault interruption capability versus normal current carrying",
+      "distractors": [
+        "They are identical",
+        "It specifies paint color",
+        "It specifies supply frequency only"
+      ],
+      "solution": "Different electrical duties require different ratings.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-protect",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-protect-10",
+      "subject": "EE",
+      "topic": "Protection",
+      "question": "A differential relay measures imbalance during an external fault. What should be evaluated?",
+      "answer": "CT saturation and ratio mismatch",
+      "distractors": [
+        "Room light level",
+        "Shaft rotation alone",
+        "Supply frequency alone"
+      ],
+      "solution": "CT errors can create false differential current.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-protect",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-protect-11",
+      "subject": "EE",
+      "topic": "Protection",
+      "question": "Why is selecting a breaker only by its load-current rating insufficient?",
+      "answer": "Available fault duty must also be within its interrupting rating",
+      "distractors": [
+        "Load rating guarantees fault interruption",
+        "Load current predicts all faults",
+        "Breakers never see fault current"
+      ],
+      "solution": "The device must safely clear prospective faults.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-protect",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-control-1",
+      "subject": "EE",
+      "topic": "Electronics",
+      "question": "What conversion is made by an AC rectifier?",
+      "answer": "AC to unidirectional output",
+      "distractors": [
+        "DC to AC",
+        "AC to mechanical rotation",
+        "DC to magnetic torque"
+      ],
+      "solution": "Rectification establishes a one-polarity output.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-control",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-control-2",
+      "subject": "EE",
+      "topic": "Electronics",
+      "question": "What is the input current of an ideal op-amp?",
+      "answer": "Zero",
+      "distractors": [
+        "Infinite",
+        "Its full output current",
+        "Rated load current"
+      ],
+      "solution": "Ideal input impedance is infinite.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-control",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-control-3",
+      "subject": "EE",
+      "topic": "Electronics",
+      "question": "Which controller term accumulates error over time?",
+      "answer": "Integral",
+      "distractors": [
+        "Derivative alone",
+        "Proportional alone",
+        "Fixed bias"
+      ],
+      "solution": "Integral action accumulates error.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-control",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-control-4",
+      "subject": "EE",
+      "topic": "Electronics",
+      "question": "What does fixed-frequency pulse-width modulation vary?",
+      "answer": "Duty ratio",
+      "distractors": [
+        "Supply pole count",
+        "Core material",
+        "Number of phases"
+      ],
+      "solution": "It varies on-time fraction.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-control",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-control-5",
+      "subject": "EE",
+      "topic": "Electronics",
+      "question": "A stable negative-feedback amplifier generally has what advantage?",
+      "answer": "Reduced gain sensitivity",
+      "distractors": [
+        "Unlimited output swing",
+        "Guaranteed zero noise",
+        "No power loss"
+      ],
+      "solution": "Feedback reduces gain sensitivity.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-control",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-control-6",
+      "subject": "EE",
+      "topic": "Electronics",
+      "question": "Why use a freewheeling path for a switched inductive load?",
+      "answer": "Stored inductive energy maintains current",
+      "distractors": [
+        "Inductance vanishes when switched off",
+        "The supply must reverse frequency",
+        "No voltage can be induced"
+      ],
+      "solution": "Current needs a path to avoid a large spike.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-control",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-control-7",
+      "subject": "EE",
+      "topic": "Electronics",
+      "question": "Why is supply headroom relevant to practical op-amps?",
+      "answer": "It limits available output swing",
+      "distractors": [
+        "Output can exceed any rail indefinitely",
+        "Frequency must be zero",
+        "Output is always half the supply"
+      ],
+      "solution": "Real devices have finite output limits.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-control",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-control-8",
+      "subject": "EE",
+      "topic": "Electronics",
+      "question": "What can sustained integral action during actuator saturation produce?",
+      "answer": "Integrator windup",
+      "distractors": [
+        "Guaranteed instantaneous settling",
+        "Automatic plant linearity",
+        "Identically zero error"
+      ],
+      "solution": "Integral accumulation may exceed available actuation.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-control",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-control-9",
+      "subject": "EE",
+      "topic": "Electronics",
+      "question": "For a continuous-time LTI system without hidden modes, why are right-half-plane poles undesirable?",
+      "answer": "Growing exponential modes",
+      "distractors": [
+        "Guaranteed decay",
+        "No transients",
+        "Zero DC gain necessarily"
+      ],
+      "solution": "Positive real parts produce growing modes.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-control",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-control-10",
+      "subject": "EE",
+      "topic": "Electronics",
+      "question": "Why might an ideal continuous-conduction buck formula fail at very light load?",
+      "answer": "Current may become discontinuous",
+      "distractors": [
+        "Input must equal output",
+        "Switching frequency vanishes necessarily",
+        "All stored energy is zero"
+      ],
+      "solution": "DCM differs from CCM operation.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-control",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-control-11",
+      "subject": "EE",
+      "topic": "Electronics",
+      "question": "Why can increasing controller bandwidth in a delayed plant compromise stability?",
+      "answer": "Delay adds phase lag near crossover",
+      "distractors": [
+        "It guarantees phase margin",
+        "It removes all error",
+        "It guarantees no overshoot"
+      ],
+      "solution": "Higher crossover can reduce phase margin.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-control",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-induction-1",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "question": "What component of an induction motor is stationary?",
+      "answer": "Stator",
+      "distractors": [
+        "Rotor",
+        "Shaft",
+        "Rotor cage"
+      ],
+      "solution": "The stator carries stationary windings.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-induction",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-induction-2",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "question": "What supplies the fundamental rotating field in a three-phase induction motor?",
+      "answer": "Three-phase stator currents",
+      "distractors": [
+        "DC commutator current",
+        "Shaft bearings",
+        "Rotor speed alone"
+      ],
+      "solution": "Phase-displaced stator currents produce rotating flux.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-induction",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-induction-3",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "question": "What does positive slip mean in normal induction motoring?",
+      "answer": "Rotor speed below synchronous speed",
+      "distractors": [
+        "Rotor speed above synchronous speed",
+        "Rotor speed equals synchronous speed",
+        "Stator frequency is zero"
+      ],
+      "solution": "s=(Ns−Nr)/Ns.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-induction",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-induction-4",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "question": "Which two quantities determine synchronous speed?",
+      "answer": "Supply frequency and pole count",
+      "distractors": [
+        "Rotor resistance and torque",
+        "Stator current and bearing size",
+        "Voltage and power factor"
+      ],
+      "solution": "Ns=120f/P.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-induction",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-induction-5",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "question": "What is the usual construction of a squirrel-cage rotor?",
+      "answer": "Conductive bars joined by end rings",
+      "distractors": [
+        "A series commutator winding",
+        "A permanent open winding",
+        "Two separate slip rings per bar"
+      ],
+      "solution": "End rings short the cage bars.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-induction",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-induction-6",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "question": "What does mechanical shaft output refer to?",
+      "answer": "Useful mechanical power delivered at the shaft",
+      "distractors": [
+        "All input apparent power",
+        "Rotor copper loss alone",
+        "Stator reactive power"
+      ],
+      "solution": "Shaft power is after internal losses.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-induction",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-induction-7",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "question": "Why is an ideal induction motor unable to produce fundamental induction torque at exactly synchronous speed?",
+      "answer": "No relative motion of rotor and fundamental rotating field",
+      "distractors": [
+        "Rotor current is at maximum",
+        "Stator frequency doubles",
+        "Rotor resistance vanishes"
+      ],
+      "solution": "No relative motion means no induced rotor EMF.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-induction",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-induction-8",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "question": "What happens to rotor electrical frequency during normal acceleration from standstill toward synchronism?",
+      "answer": "It falls",
+      "distractors": [
+        "It rises above supply frequency",
+        "It remains equal to supply frequency",
+        "It becomes mechanical rpm"
+      ],
+      "solution": "Rotor frequency magnitude equals slip times supply frequency.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-induction",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-induction-9",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "question": "Why may starting torque drop sharply during undervoltage at constant frequency?",
+      "answer": "Approximate starting torque varies with voltage squared",
+      "distractors": [
+        "Torque is independent of voltage",
+        "Pole count increases automatically",
+        "The rotor becomes a synchronous generator"
+      ],
+      "solution": "Induction torque is voltage dependent.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-induction",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-induction-10",
+      "subject": "EE",
+      "topic": "Electrical Machines 2",
+      "question": "Why is rotor developed mechanical power not the same as shaft power?",
+      "answer": "Mechanical losses reduce delivered shaft output",
+      "distractors": [
+        "All rotor copper loss is added at shaft",
+        "Stator reactive power adds mechanical output",
+        "Rotor speed never changes"
+      ],
+      "solution": "Friction and windage reduce available output.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-induction",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-sync-1",
+      "subject": "EE",
+      "topic": "Synchronous Machines",
+      "question": "What is the rotor's steady speed for a synchronized machine connected to a fixed-frequency grid?",
+      "answer": "Synchronous speed",
+      "distractors": [
+        "Always zero",
+        "Always twice synchronous speed",
+        "Arbitrary mechanical speed"
+      ],
+      "solution": "Grid frequency and poles set synchronous speed.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-sync",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-sync-2",
+      "subject": "EE",
+      "topic": "Synchronous Machines",
+      "question": "Which machine converts mechanical input to AC electrical output?",
+      "answer": "Alternator",
+      "distractors": [
+        "Rectifier",
+        "Battery charger",
+        "Transformer"
+      ],
+      "solution": "An alternator is an AC generator.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-sync",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-sync-3",
+      "subject": "EE",
+      "topic": "Synchronous Machines",
+      "question": "What creates the field in a conventional wound-field synchronous generator rotor?",
+      "answer": "DC excitation",
+      "distractors": [
+        "DC armature load alone",
+        "Bearing friction",
+        "Slip-generated rotor current only"
+      ],
+      "solution": "DC excitation creates rotor flux.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-sync",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-sync-4",
+      "subject": "EE",
+      "topic": "Synchronous Machines",
+      "question": "What is the angle between corresponding rotating field references called in synchronous-machine power analysis?",
+      "answer": "Power or load angle",
+      "distractors": [
+        "Brush contact angle",
+        "Power-factor magnitude",
+        "Slip frequency"
+      ],
+      "solution": "Load angle measures relative electrical angle.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-sync",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-sync-5",
+      "subject": "EE",
+      "topic": "Synchronous Machines",
+      "question": "What is a synchronous condenser used to adjust?",
+      "answer": "Reactive power",
+      "distractors": [
+        "Conductor resistivity",
+        "Grid pole count",
+        "Battery charge chemistry"
+      ],
+      "solution": "It exchanges reactive power.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-sync",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-sync-6",
+      "subject": "EE",
+      "topic": "Synchronous Machines",
+      "question": "What does a prime mover supply to a generator?",
+      "answer": "Mechanical power",
+      "distractors": [
+        "Only reactive current",
+        "Insulation resistance",
+        "DC load voltage directly"
+      ],
+      "solution": "Mechanical input is converted to electrical output.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-sync",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-sync-7",
+      "subject": "EE",
+      "topic": "Synchronous Machines",
+      "question": "Why must phase sequence match before paralleling an alternator?",
+      "answer": "Wrong phase sequence prevents corresponding phases from staying aligned",
+      "distractors": [
+        "It determines bearing temperature alone",
+        "It changes rated shaft diameter",
+        "Phase sequence is irrelevant on a live bus"
+      ],
+      "solution": "Matching phases requires matching sequence.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-sync",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-sync-8",
+      "subject": "EE",
+      "topic": "Synchronous Machines",
+      "question": "What normally changes when real mechanical input is increased for a stable grid-connected synchronous generator?",
+      "answer": "Power angle and real output",
+      "distractors": [
+        "Permanent steady speed above grid speed",
+        "Supply pole count",
+        "Grid voltage necessarily doubles"
+      ],
+      "solution": "The rotor stays synchronized while load angle shifts.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-sync",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-sync-9",
+      "subject": "EE",
+      "topic": "Synchronous Machines",
+      "question": "At fixed real power, which control primarily changes reactive exchange of a grid-connected wound-field synchronous generator?",
+      "answer": "Field excitation",
+      "distractors": [
+        "Prime mover torque alone",
+        "Shaft diameter",
+        "Bearing lubricant"
+      ],
+      "solution": "Excitation controls internal emf and reactive exchange.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-sync",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-sync-10",
+      "subject": "EE",
+      "topic": "Synchronous Machines",
+      "question": "Why must a synchronous motor have a suitable starting method?",
+      "answer": "Average starting torque is not inherently sufficient for a conventional non-self-starting design",
+      "distractors": [
+        "Its supply must always be DC",
+        "Its rotor is always locked mechanically",
+        "It operates only at negative slip forever"
+      ],
+      "solution": "It needs a way to reach near synchronism.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-sync",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-machine-1",
+      "subject": "EE",
+      "topic": "DC Machines",
+      "question": "What winding carries load-related armature current in a conventional DC machine?",
+      "answer": "Armature winding",
+      "distractors": [
+        "Insulation winding",
+        "Cooling winding",
+        "Bearing winding"
+      ],
+      "solution": "Armature carries the converted electrical current.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-dc-machine",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-machine-2",
+      "subject": "EE",
+      "topic": "DC Machines",
+      "question": "What establishes the main flux in a wound-field DC machine?",
+      "answer": "Field winding current",
+      "distractors": [
+        "Shaft friction",
+        "Commutator resistance alone",
+        "Ambient temperature alone"
+      ],
+      "solution": "Field excitation establishes flux.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-dc-machine",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-machine-3",
+      "subject": "EE",
+      "topic": "DC Machines",
+      "question": "What is the function of a commutator in a conventional DC generator?",
+      "answer": "Mechanical rectification at brushes",
+      "distractors": [
+        "AC frequency conversion without contact",
+        "Increasing pole count",
+        "Cooling the armature"
+      ],
+      "solution": "It switches armature connections as rotation occurs.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-dc-machine",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-machine-4",
+      "subject": "EE",
+      "topic": "DC Machines",
+      "question": "What is the name of induced voltage opposing applied voltage in a DC motor?",
+      "answer": "Back EMF",
+      "distractors": [
+        "Line capacitance",
+        "Leakage conductance",
+        "Starting torque"
+      ],
+      "solution": "Back emf is induced by motion.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-dc-machine",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-machine-5",
+      "subject": "EE",
+      "topic": "DC Machines",
+      "question": "Which motor connection has a field winding in parallel with the armature supply?",
+      "answer": "Shunt motor",
+      "distractors": [
+        "Series motor",
+        "Cage induction motor",
+        "Reluctance motor"
+      ],
+      "solution": "A shunt field spans the supply.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-dc-machine",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-machine-6",
+      "subject": "EE",
+      "topic": "DC Machines",
+      "question": "What is the SI unit of torque?",
+      "answer": "N·m",
+      "distractors": [
+        "Wb",
+        "A/s",
+        "Ω·m"
+      ],
+      "solution": "Torque is moment of force.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-dc-machine",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-machine-7",
+      "subject": "EE",
+      "topic": "DC Machines",
+      "question": "Why is a starter used for a typical DC motor at rest?",
+      "answer": "Back EMF is initially zero and armature current can be excessive",
+      "distractors": [
+        "Back EMF is initially above supply",
+        "Armature resistance is infinite",
+        "Starting load always absorbs zero current"
+      ],
+      "solution": "At rest, current is limited mainly by winding resistance.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-dc-machine",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-machine-8",
+      "subject": "EE",
+      "topic": "DC Machines",
+      "question": "At fixed field flux, increasing armature current generally increases which quantity?",
+      "answer": "Electromagnetic torque",
+      "distractors": [
+        "Synchronous pole count",
+        "Field frequency",
+        "Mechanical air gap"
+      ],
+      "solution": "Torque is proportional to flux times armature current.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-dc-machine",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-machine-9",
+      "subject": "EE",
+      "topic": "DC Machines",
+      "question": "Why can a conventional series DC motor overspeed at light load?",
+      "answer": "Reduced current weakens series-field flux and speed may rise",
+      "distractors": [
+        "Flux necessarily becomes infinite",
+        "Mechanical torque becomes unrelated to current",
+        "The machine becomes an induction generator"
+      ],
+      "solution": "Low field flux can yield excessive speed.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-dc-machine",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-dc-machine-10",
+      "subject": "EE",
+      "topic": "DC Machines",
+      "question": "How can a separately excited DC motor reverse torque direction without reversing both field and armature?",
+      "answer": "Reverse one of the two current directions",
+      "distractors": [
+        "Reverse both currents together",
+        "Increase both currents equally",
+        "Only change bearing friction"
+      ],
+      "solution": "Torque sign depends on flux times armature current.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-dc-machine",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-lines-1",
+      "subject": "EE",
+      "topic": "Power systems",
+      "question": "What is the function of transmission conductors?",
+      "answer": "Carry electrical energy between locations",
+      "distractors": [
+        "Store fuel",
+        "Convert mechanical torque directly",
+        "Measure bearing temperature"
+      ],
+      "solution": "Conductors carry current.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-lines",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-lines-2",
+      "subject": "EE",
+      "topic": "Power systems",
+      "question": "What electrical quantity drives insulation stress?",
+      "answer": "Voltage difference",
+      "distractors": [
+        "Mechanical mass alone",
+        "Energy billing rate",
+        "Rotor slip"
+      ],
+      "solution": "Potential difference produces electric field.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-lines",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-lines-3",
+      "subject": "EE",
+      "topic": "Power systems",
+      "question": "Which quantity is reduced for fixed three-phase real power and PF when line voltage increases?",
+      "answer": "Line current",
+      "distractors": [
+        "Frequency",
+        "Pole count",
+        "Power necessarily"
+      ],
+      "solution": "P=√3VLILPF.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-lines",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-lines-4",
+      "subject": "EE",
+      "topic": "Power systems",
+      "question": "What is the unit of line inductance per kilometre?",
+      "answer": "H/km",
+      "distractors": [
+        "F/km",
+        "W/km",
+        "Ω·km²"
+      ],
+      "solution": "Inductance is measured in henries.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-lines",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-lines-5",
+      "subject": "EE",
+      "topic": "Power systems",
+      "question": "What is the term for ionization of air around a high-electric-field conductor?",
+      "answer": "Corona",
+      "distractors": [
+        "Cavitation",
+        "Creep",
+        "Skin cooling"
+      ],
+      "solution": "Corona is gas ionization.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-lines",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-lines-6",
+      "subject": "EE",
+      "topic": "Power systems",
+      "question": "What is the purpose of an electrical substation?",
+      "answer": "Transform, switch and protect electric power connections",
+      "distractors": [
+        "Generate fuel chemically",
+        "Provide only mechanical lubrication",
+        "Eliminate all transmission losses"
+      ],
+      "solution": "Substations interface power network sections.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-lines",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-lines-7",
+      "subject": "EE",
+      "topic": "Power systems",
+      "question": "Why can higher transmission voltage reduce resistive line loss at unchanged delivered power and PF?",
+      "answer": "Current decreases and I²R loss falls",
+      "distractors": [
+        "Resistance always becomes zero",
+        "Power becomes entirely reactive",
+        "Frequency necessarily falls"
+      ],
+      "solution": "Lower current reduces resistive heating.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-lines",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-lines-8",
+      "subject": "EE",
+      "topic": "Power systems",
+      "question": "What does phase conductor transposition improve on an asymmetrically spaced line?",
+      "answer": "Average phase inductance and capacitance balance",
+      "distractors": [
+        "Eliminates all fault current",
+        "Changes AC to DC",
+        "Guarantees zero corona"
+      ],
+      "solution": "Each phase samples physical positions.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-lines",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-lines-9",
+      "subject": "EE",
+      "topic": "Power systems",
+      "question": "Why may a lightly loaded long AC line have receiving voltage above sending voltage?",
+      "answer": "Distributed line charging interacts with series inductance",
+      "distractors": [
+        "All line resistance is negative",
+        "Frequency doubles",
+        "Receiving load supplies only DC"
+      ],
+      "solution": "The Ferranti effect results from distributed parameters.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-lines",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-lines-10",
+      "subject": "EE",
+      "topic": "Power systems",
+      "question": "Why cannot a short-line model always be extended to a long transmission line?",
+      "answer": "Distributed shunt and series effects become important",
+      "distractors": [
+        "Long lines have no capacitance",
+        "Short lines always have infinite resistance",
+        "Voltage is independent of line length"
+      ],
+      "solution": "Model assumptions must suit line length and operating conditions.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-lines",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-meter-1",
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "question": "What instrument measures electrical current?",
+      "answer": "Ammeter",
+      "distractors": [
+        "Voltmeter",
+        "Wattmeter only",
+        "Tachometer"
+      ],
+      "solution": "An ammeter measures current.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-meter",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-meter-2",
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "question": "What instrument measures potential difference?",
+      "answer": "Voltmeter",
+      "distractors": [
+        "Ammeter",
+        "Frequency meter only",
+        "Tachometer"
+      ],
+      "solution": "A voltmeter measures voltage.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-meter",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-meter-3",
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "question": "What quantity does a wattmeter measure?",
+      "answer": "Real electrical power",
+      "distractors": [
+        "Charge alone",
+        "Resistance alone",
+        "Rotor speed"
+      ],
+      "solution": "It measures active power.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-meter",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-meter-4",
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "question": "How is a conventional voltmeter connected to a component?",
+      "answer": "Across its terminals",
+      "distractors": [
+        "In series with every load",
+        "Across only a short circuit always",
+        "In series with protective earth"
+      ],
+      "solution": "Voltage is measured across two points.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-meter",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-meter-5",
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "question": "What does measurement resolution describe?",
+      "answer": "Smallest distinguishable increment",
+      "distractors": [
+        "Largest allowed fault current",
+        "Supply frequency",
+        "Total energy consumed"
+      ],
+      "solution": "Resolution is smallest readable change.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-meter",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-meter-6",
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "question": "What is a calibration reference used for?",
+      "answer": "Comparing readings against known values",
+      "distractors": [
+        "Increasing load current",
+        "Changing measured unit arbitrarily",
+        "Making error impossible"
+      ],
+      "solution": "Calibration compares to a reference standard.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-meter",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-meter-7",
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "question": "Why should a voltmeter have high input resistance?",
+      "answer": "Minimize loading of the measured circuit",
+      "distractors": [
+        "Draw maximum current",
+        "Short the circuit",
+        "Increase source internal resistance"
+      ],
+      "solution": "High resistance reduces current draw.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-meter",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-meter-8",
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "question": "Why is a current transformer ratio needed when interpreting its secondary current?",
+      "answer": "It relates measured secondary current to primary current",
+      "distractors": [
+        "It gives primary voltage directly",
+        "It determines line frequency",
+        "It makes saturation impossible"
+      ],
+      "solution": "The specified ratio converts currents under its conditions.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-meter",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-meter-9",
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "question": "What distinguishes full-scale accuracy specification from percentage-of-reading error?",
+      "answer": "A constant full-scale error is a larger fraction at low readings",
+      "distractors": [
+        "They always give identical errors",
+        "Both describe only display resolution",
+        "Full-scale error is zero below half range"
+      ],
+      "solution": "Percent-of-reading depends on the actual reading.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-meter",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-meter-10",
+      "subject": "EE",
+      "topic": "Instrumentation",
+      "question": "Why can a meter with adequate resolution still give an inaccurate result?",
+      "answer": "Systematic calibration or loading errors may remain",
+      "distractors": [
+        "Resolution guarantees accuracy",
+        "All measurements have zero bias",
+        "The display digit count fixes circuit behavior"
+      ],
+      "solution": "Resolution and accuracy are distinct.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-meter",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-light-1",
+      "subject": "EE",
+      "topic": "Illumination",
+      "question": "What is luminous flux measured in?",
+      "answer": "Lumen",
+      "distractors": [
+        "Lux",
+        "Candela per metre",
+        "Watt-hour"
+      ],
+      "solution": "Lumens quantify visible luminous flux.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-light",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-light-2",
+      "subject": "EE",
+      "topic": "Illumination",
+      "question": "What is illuminance measured in?",
+      "answer": "Lux",
+      "distractors": [
+        "Lumen alone",
+        "Candela alone",
+        "Kelvin"
+      ],
+      "solution": "Lux is lumens per square metre.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-light",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-light-3",
+      "subject": "EE",
+      "topic": "Illumination",
+      "question": "What is luminous intensity measured in?",
+      "answer": "Candela",
+      "distractors": [
+        "Lux",
+        "Joule",
+        "Ohm"
+      ],
+      "solution": "Candela measures intensity in a direction.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-light",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-light-4",
+      "subject": "EE",
+      "topic": "Illumination",
+      "question": "What does lamp luminous efficacy compare?",
+      "answer": "Luminous flux to electrical input power",
+      "distractors": [
+        "Voltage to current",
+        "Light intensity to frequency only",
+        "Power to shaft speed"
+      ],
+      "solution": "Efficacy is lm/W.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-light",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-light-5",
+      "subject": "EE",
+      "topic": "Illumination",
+      "question": "What is task lighting intended to illuminate?",
+      "answer": "A specific work area",
+      "distractors": [
+        "Only the building exterior",
+        "The supply transformer",
+        "Every space uniformly by definition"
+      ],
+      "solution": "Task lighting supports an activity.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-light",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-light-6",
+      "subject": "EE",
+      "topic": "Illumination",
+      "question": "What quantity is commonly used for correlated color temperature?",
+      "answer": "Kelvin",
+      "distractors": [
+        "Lux",
+        "Ohm",
+        "Ampere"
+      ],
+      "solution": "CCT is expressed in kelvin.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 1,
+      "difficulty": "easy",
+      "methodFamily": "concept-light",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-light-7",
+      "subject": "EE",
+      "topic": "Illumination",
+      "question": "Why does direct illuminance from an ideal point source fall as distance increases?",
+      "answer": "Inverse-square spreading of intensity",
+      "distractors": [
+        "Flux must grow with distance",
+        "Intensity becomes negative",
+        "Distance does not matter"
+      ],
+      "solution": "E=I/r² for normal incidence.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 2,
+      "difficulty": "easy",
+      "methodFamily": "concept-light",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-light-8",
+      "subject": "EE",
+      "topic": "Illumination",
+      "question": "What does the lumen method primarily estimate?",
+      "answer": "Average maintained illuminance",
+      "distractors": [
+        "Every point's precise illuminance",
+        "Fault current",
+        "Wire voltage drop"
+      ],
+      "solution": "It estimates average lighting level.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 3,
+      "difficulty": "medium",
+      "methodFamily": "concept-light",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-light-9",
+      "subject": "EE",
+      "topic": "Illumination",
+      "question": "Why may a room with acceptable average illuminance still need lighting adjustments?",
+      "answer": "Poor uniformity or glare may affect tasks",
+      "distractors": [
+        "Average proves every location identical",
+        "Glare cannot occur indoors",
+        "Uniformity is unrelated to lighting"
+      ],
+      "solution": "Lighting quality depends on spatial distribution and glare.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 4,
+      "difficulty": "medium",
+      "methodFamily": "concept-light",
+      "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-stage-theory-ee-light-10",
+      "subject": "EE",
+      "topic": "Illumination",
+      "question": "Why account for a maintenance factor in lighting design?",
+      "answer": "Light output and surface cleanliness may decline over time",
+      "distractors": [
+        "Every lamp increases output indefinitely",
+        "Maintenance changes SI units",
+        "It guarantees zero energy use"
+      ],
+      "solution": "Maintenance factor accounts for depreciation.",
+      "quizType": "THEORY",
+      "itemType": "THEORY",
+      "masteryStage": 5,
+      "difficulty": "medium",
+      "methodFamily": "concept-light",
+      "verification": "concept-and-choice-review"
     }
   ]
 };
