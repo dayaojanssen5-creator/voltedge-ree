@@ -846,10 +846,10 @@ function calculatorSymbols(value = '') {
       body.style.whiteSpace = 'pre-wrap';
       if (type === 'privacy') {
         title.textContent = 'Privacy Notice';
-        body.textContent = "PRIVACY NOTICE — Philippine Data Privacy Act of 2012 (RA 10173)\n\n1. Information processed. VoltEdge REE processes account details (name, email and target examination when provided), saved worked guides, custom formulas, quiz answers, mistake history, review progress and readiness estimates. Typed questions, uploaded photos and technical usage information may also be processed when you use the service.\n\n2. Purpose. Information is used to operate accounts, solve study questions, save learning records, personalize review recommendations, maintain service reliability, prevent abuse and respond to support requests. Readiness estimates are educational indicators, not official examination results or eligibility decisions.\n\n3. Service providers. Supabase supports authentication and database storage; Vercel hosts the application and its processing endpoint. When external AI processing is needed, submitted questions, images or extracted text may be sent to AI service providers to generate study assistance. These services may process information outside the Philippines. Do not upload IDs, passwords, personal records, confidential examinations or material containing unnecessary personal information. Provider logging and retention may differ from VoltEdge's own storage.\n\n4. Retention. Account and saved learning records are generally kept while the account remains active. Information should be retained only as necessary for the stated purposes, security, dispute resolution or legal obligations. Some review history and preferences are also stored in your browser. Exact server-log, backup and external AI-provider retention periods have not yet been confirmed during beta; contact us for current information. Clearing browser storage does not delete server records.\n\n5. Security. VoltEdge uses account authentication and intends to restrict private records to their respective account owners. No online service can guarantee absolute security. Do not share your login credentials; report suspected unauthorized access promptly. Database access controls are subject to ongoing testing.\n\n6. Your rights. Subject to applicable law, you may request information about processing, access, correction, erasure or blocking, object to processing, request data portability where applicable, and seek remedies or lodge a complaint with the National Privacy Commission (privacy.gov.ph).\n\n7. Requests and contact. For privacy inquiries, account deletion or correction, email voltedgeree11@gmail.com with the subject Privacy Request. Use your registered email where possible. Identity verification may be necessary. We will assess and respond in accordance with applicable law. Do not send your password.\n\n8. Updates. This notice may be revised as the beta evolves. Material changes should be communicated through the website.";
+        body.textContent = "PRIVACY NOTICE — Philippine Data Privacy Act of 2012 (RA 10173)\n\n1. Information processed. VoltEdge REE processes account details (name, email and target examination when provided), saved worked guides, custom formulas, quiz answers, mistake history, review progress and readiness estimates. Typed questions, uploaded photos and technical usage information may also be processed when you use the service.\n\n2. Purpose. Information is used to operate accounts, solve study questions, save learning records, personalize review recommendations, maintain service reliability, prevent abuse and respond to support requests. Scan permission. Before submitting a photo or typed question, you will be asked to authorize processing for the requested study assistance, including related OCR, calculations and retries. You may cancel without submitting. This permission does not authorize VoltEdge to use your submission for shared model training or shared Vault content. Saving a question and solution to your private Worked Guides is a separate action. Third-party provider data use and retention terms must be reviewed separately; do not submit confidential or unnecessary personal data. Readiness estimates are educational indicators, not official examination results or eligibility decisions.\n\n3. Service providers. Supabase supports authentication and database storage; Vercel hosts the application and its processing endpoint. When external AI processing is needed, submitted questions, images or extracted text may be sent to AI service providers to generate study assistance. These services may process information outside the Philippines. Do not upload IDs, passwords, personal records, confidential examinations or material containing unnecessary personal information. Provider logging and retention may differ from VoltEdge's own storage.\n\n4. Retention. Account and saved learning records are generally kept while the account remains active. Information should be retained only as necessary for the stated purposes, security, dispute resolution or legal obligations. Some review history and preferences are also stored in your browser. Exact server-log, backup and external AI-provider retention periods have not yet been confirmed during beta; contact us for current information. Clearing browser storage does not delete server records.\n\n5. Security. VoltEdge uses account authentication and intends to restrict private records to their respective account owners. No online service can guarantee absolute security. Do not share your login credentials; report suspected unauthorized access promptly. Database access controls are subject to ongoing testing.\n\n6. Your rights. Subject to applicable law, you may request information about processing, access, correction, erasure or blocking, object to processing, request data portability where applicable, and seek remedies or lodge a complaint with the National Privacy Commission (privacy.gov.ph).\n\n7. Requests and contact. For privacy inquiries, account deletion or correction, email voltedgeree11@gmail.com with the subject Privacy Request. Use your registered email where possible. Identity verification may be necessary. We will assess and respond in accordance with applicable law. Do not send your password.\n\n8. Updates. This notice may be revised as the beta evolves. Material changes should be communicated through the website.";
       } else {
         title.textContent = 'Terms of Use';
-        body.textContent = "TERMS OF USE — VOLTEDGE REE\n\n1. Educational purpose. VoltEdge REE is an independent study aid for Electrical Engineering students and REE licensure candidates. It is not affiliated with or endorsed by PRC or any review center. It does not guarantee examination results or replace professional engineering advice. AI-assisted tools are supplementary; students are encouraged to solve problems independently, understand concepts and verify solutions.\n\n2. AI accuracy. AI answers, formulas, calculator instructions and readiness estimates may contain errors. Verify them against authoritative references and the original problem statement.\n\n3. Acceptable use. Upload only material you are authorized to use. Do not upload confidential examination materials, unauthorized copyrighted content, sensitive personal records or other people's personal data without a lawful basis. Do not misuse accounts, attempt unauthorized access or circumvent service limits.\n\n4. Free public beta. Access is subject to usage limits, service availability and changes during testing.\n\n5. Privacy and personal data. The Privacy Notice below describes the information processed, its purposes, external AI processing, retention, security and your rights under RA 10173. Acknowledging these terms does not waive statutory privacy rights or substitute for any consent separately required by law.\n\nPRIVACY NOTICE — Philippine Data Privacy Act of 2012 (RA 10173)\n\n1. Information processed. VoltEdge REE processes account details (name, email and target examination when provided), saved worked guides, custom formulas, quiz answers, mistake history, review progress and readiness estimates. Typed questions, uploaded photos and technical usage information may also be processed when you use the service.\n\n2. Purpose. Information is used to operate accounts, solve study questions, save learning records, personalize review recommendations, maintain service reliability, prevent abuse and respond to support requests. Readiness estimates are educational indicators, not official examination results or eligibility decisions.\n\n3. Service providers. Supabase supports authentication and database storage; Vercel hosts the application and its processing endpoint. When external AI processing is needed, submitted questions, images or extracted text may be sent to AI service providers to generate study assistance. These services may process information outside the Philippines. Do not upload IDs, passwords, personal records, confidential examinations or material containing unnecessary personal information. Provider logging and retention may differ from VoltEdge's own storage.\n\n4. Retention. Account and saved learning records are generally kept while the account remains active. Information should be retained only as necessary for the stated purposes, security, dispute resolution or legal obligations. Some review history and preferences are also stored in your browser. Exact server-log, backup and external AI-provider retention periods have not yet been confirmed during beta; contact us for current information. Clearing browser storage does not delete server records.\n\n5. Security. VoltEdge uses account authentication and intends to restrict private records to their respective account owners. No online service can guarantee absolute security. Do not share your login credentials; report suspected unauthorized access promptly. Database access controls are subject to ongoing testing.\n\n6. Your rights. Subject to applicable law, you may request information about processing, access, correction, erasure or blocking, object to processing, request data portability where applicable, and seek remedies or lodge a complaint with the National Privacy Commission (privacy.gov.ph).\n\n7. Requests and contact. For privacy inquiries, account deletion or correction, email voltedgeree11@gmail.com with the subject Privacy Request. Use your registered email where possible. Identity verification may be necessary. We will assess and respond in accordance with applicable law. Do not send your password.\n\n8. Updates. This notice may be revised as the beta evolves. Material changes should be communicated through the website.";
+        body.textContent = "TERMS OF USE — VOLTEDGE REE\n\n1. Educational purpose. VoltEdge REE is an independent study aid for Electrical Engineering students and REE licensure candidates. It is not affiliated with or endorsed by PRC or any review center. It does not guarantee examination results or replace professional engineering advice. AI-assisted tools are supplementary; students are encouraged to solve problems independently, understand concepts and verify solutions.\n\n2. AI accuracy. AI answers, formulas, calculator instructions and readiness estimates may contain errors. Verify them against authoritative references and the original problem statement.\n\n3. Acceptable use. Upload only material you are authorized to use. Do not upload confidential examination materials, unauthorized copyrighted content, sensitive personal records or other people's personal data without a lawful basis. Do not misuse accounts, attempt unauthorized access or circumvent service limits.\n\n4. Free public beta. Access is subject to usage limits, service availability and changes during testing.\n\n5. Privacy and personal data. The Privacy Notice below describes the information processed, its purposes, external AI processing, retention, security and your rights under RA 10173. Acknowledging these terms does not waive statutory privacy rights or substitute for any consent separately required by law. The Scan permission is purpose-specific. It grants no ownership of submitted materials or license for unrelated reuse. Only upload material you have the rights and permissions to use.\n\nPRIVACY NOTICE — Philippine Data Privacy Act of 2012 (RA 10173)\n\n1. Information processed. VoltEdge REE processes account details (name, email and target examination when provided), saved worked guides, custom formulas, quiz answers, mistake history, review progress and readiness estimates. Typed questions, uploaded photos and technical usage information may also be processed when you use the service.\n\n2. Purpose. Information is used to operate accounts, solve study questions, save learning records, personalize review recommendations, maintain service reliability, prevent abuse and respond to support requests. Scan permission. Before submitting a photo or typed question, you will be asked to authorize processing for the requested study assistance, including related OCR, calculations and retries. You may cancel without submitting. This permission does not authorize VoltEdge to use your submission for shared model training or shared Vault content. Saving a question and solution to your private Worked Guides is a separate action. Third-party provider data use and retention terms must be reviewed separately; do not submit confidential or unnecessary personal data. Readiness estimates are educational indicators, not official examination results or eligibility decisions.\n\n3. Service providers. Supabase supports authentication and database storage; Vercel hosts the application and its processing endpoint. When external AI processing is needed, submitted questions, images or extracted text may be sent to AI service providers to generate study assistance. These services may process information outside the Philippines. Do not upload IDs, passwords, personal records, confidential examinations or material containing unnecessary personal information. Provider logging and retention may differ from VoltEdge's own storage.\n\n4. Retention. Account and saved learning records are generally kept while the account remains active. Information should be retained only as necessary for the stated purposes, security, dispute resolution or legal obligations. Some review history and preferences are also stored in your browser. Exact server-log, backup and external AI-provider retention periods have not yet been confirmed during beta; contact us for current information. Clearing browser storage does not delete server records.\n\n5. Security. VoltEdge uses account authentication and intends to restrict private records to their respective account owners. No online service can guarantee absolute security. Do not share your login credentials; report suspected unauthorized access promptly. Database access controls are subject to ongoing testing.\n\n6. Your rights. Subject to applicable law, you may request information about processing, access, correction, erasure or blocking, object to processing, request data portability where applicable, and seek remedies or lodge a complaint with the National Privacy Commission (privacy.gov.ph).\n\n7. Requests and contact. For privacy inquiries, account deletion or correction, email voltedgeree11@gmail.com with the subject Privacy Request. Use your registered email where possible. Identity verification may be necessary. We will assess and respond in accordance with applicable law. Do not send your password.\n\n8. Updates. This notice may be revised as the beta evolves. Material changes should be communicated through the website.";
       }
       modal.classList.remove('hidden');
     }
@@ -2516,13 +2516,34 @@ function calculatorSymbols(value = '') {
       } finally { select.disabled = false; }
     }
 
+    // Permission is specific to this action; no account-wide or localStorage grant.
+    const VE_SCAN_CONSENT_VERSION='2026-12-14-scan-v1';
+    function veAskScanPermission(scope){
+      const owner=currentAuthUser?.id;
+      if(!owner){showToast('Sign in before using Scan.');return null;}
+      const accepted=window.confirm(
+        'Permission to process this study question\n\n'+
+        'I confirm I may use the selected material. I allow VoltEdge to process this question for my requested answer, OCR, calculations and related retries. Photos or extracted text may be sent to configured AI providers, including outside the Philippines. Provider retention and data-use terms may differ; retention periods are not fully verified.\n\n'+
+        'I will remove personal data, confidential exams and material I am not authorized to use. This permission does not authorize VoltEdge to train a shared model or add my upload to its shared Vault. Saving a worked guide requires a separate action.\n\n'+
+        'Choose OK to continue or Cancel to stop. Read Privacy Notice for details.'
+      );
+      if(!accepted||currentAuthUser?.id!==owner)return null;
+      return {version:VE_SCAN_CONSENT_VERSION,purpose:'solve-only',accepted:true,accountId:owner,scope,acceptedAt:new Date().toISOString()};
+    }
+    function veScanPermissionValid(c,accountId,now=Date.now()){
+      const t=Date.parse(c?.acceptedAt||'');
+      return !!accountId&&c?.version===VE_SCAN_CONSENT_VERSION&&c?.purpose==='solve-only'&&c?.accepted===true&&c?.accountId===accountId&&['photo','text','follow-up'].includes(c?.scope)&&Number.isFinite(t)&&t<=now+60000&&t>=now-6*60*60*1000;
+    }
+
     // Backend owns model fallback; avoid duplicate paid requests.
     async function callSolveApi(payload) {
+      if(!veScanPermissionValid(payload.scanConsent,currentAuthUser?.id))throw new Error('Scan permission is missing or expired. Start a new request.');
       const headers = { 'Content-Type': 'application/json' };
       let calculatorModel = 'auto';
       if (supabaseClient?.auth) {
         const { data: { session } } = await supabaseClient.auth.getSession();
-        if (session?.access_token) headers.Authorization = `Bearer ${session.access_token}`;
+        if(!session?.access_token||session.user?.id!==payload.scanConsent.accountId||currentAuthUser?.id!==payload.scanConsent.accountId)throw new Error('Account changed. Start a new request.');
+        headers.Authorization = `Bearer ${session.access_token}`;
         calculatorModel = normalizeCalculatorModel(session?.user?.user_metadata?.calculator_model);
       }
       const controller = new AbortController();
@@ -2629,12 +2650,12 @@ function veAnswerIdentity(question,answer){
 function veAnswersAgree(question,a,b) {
       return veAnswerIdentity(question,a).key===veAnswerIdentity(question,b).key;
     }
-    async function veReadOriginalChoice(context) {
+    async function veReadOriginalChoice(context,scanConsent) {
       if (!context?.originalImage) throw new Error('Original photo unavailable. Upload a cropped photo.');
       const number=getScannedQuestionNumber({question:context.question});
       if(number===null) throw new Error('Printed question number unavailable. Upload a cropped photo.');
       const image=context.originalImage;
-      const data=await callSolveApi({operation:'extract',targetQuestionNumber:number,imageBase64:image.base64,mimeType:image.mimeType,preferFallback:true});
+      const data=await callSolveApi({operation:'extract',scanConsent,targetQuestionNumber:number,imageBase64:image.base64,mimeType:image.mimeType,preferFallback:true});
       const q=data.questions?.find(x=>getScannedQuestionNumber(x)===number&&x.scanStatus==='OK');
       if(!q) throw new Error('Unable to verify the original choices. Upload a clearer crop.');
       return q;
@@ -2643,13 +2664,14 @@ function veAnswersAgree(question,a,b) {
       if(scanBatchInProgress||textSolveInProgress||veDetailBusy) return showToast('Finish the active request first.');
       const context=veQuickContext.get(id), entry=veResults.find(x=>x.draftId===id);
       if(!context||!entry||context.owner!==currentAuthUser?.id)return;
+      const scanConsent=veAskScanPermission('follow-up');if(!scanConsent)return;
       veDetailBusy=true;
       try {
-        const q=await veReadOriginalChoice(context);
+        const q=await veReadOriginalChoice(context,scanConsent);
         if(context.owner!==currentAuthUser?.id)return;
         // Ask the user to compare the new literal transcription before accepting it.
         if(!window.confirm('Compare with original photo before accepting:\n\n'+q.question+'\n\nUse this transcription?'))return;
-        const data=await callSolveApi({operation:'batch',quickAnswer:true,batchQuestions:[{id:'recheck1',question:q.question,needsImage:q.needsImage!==false}],...(q.needsImage!==false?{imageBase64:context.originalImage.base64,mimeType:context.originalImage.mimeType}:{})});
+        const data=await callSolveApi({operation:'batch',scanConsent,quickAnswer:true,batchQuestions:[{id:'recheck1',question:q.question,needsImage:q.needsImage!==false}],...(q.needsImage!==false?{imageBase64:context.originalImage.base64,mimeType:context.originalImage.mimeType}:{})});
         if(context.owner!==currentAuthUser?.id)return;
         const item=data.problems?.find(x=>x.batchId==='recheck1'); if(!item)throw new Error('No answer returned. Retry.');
         context.question=q.question;context.image=q.needsImage!==false?context.originalImage:null;
@@ -2664,6 +2686,7 @@ function veAnswersAgree(question,a,b) {
       if (!entry || !entry.quickOnly || !context || context.owner !== currentAuthUser?.id) return;
       const reusable=(entry.localSolver===true||entry.calculationChecked===true)&&!!entry.steps&&!entry.reviewRequired;
       if(!reusable && Date.now()<scanCooldownUntil){showToast(`AI cooldown: ${Math.ceil((scanCooldownUntil-Date.now())/1000)}s remaining.`);return;}
+      const scanConsent=reusable?null:veAskScanPermission('follow-up');if(!reusable&&!scanConsent)return;
       veDetailBusy = true;
       const button = document.getElementById('ve-detail-'+id);
       let noticeTimer;
@@ -2675,7 +2698,7 @@ function veAnswersAgree(question,a,b) {
           await renderAutoResultCards(veResults.map(x=>x.draftId===id?updated:x),{save:false,preserveReveal:true});return;
         }
         noticeTimer=setTimeout(()=>{if(button?.isConnected)button.textContent='Checking…';},8000);
-        const payload = {operation:'batch', batchQuestions:[{id:'detail1', question:context.question, needsImage:!!context.image}], verifyAccuracy:true, fastDetail:veCanUseEngineering()};
+        const payload = {operation:'batch', scanConsent, batchQuestions:[{id:'detail1', question:context.question, needsImage:!!context.image}], verifyAccuracy:true, fastDetail:veCanUseEngineering()};
         if (context.image) {payload.imageBase64=context.image.base64;payload.mimeType=context.image.mimeType;}
         const data = await callSolveApi(payload);
         if (context.owner !== currentAuthUser?.id) return;
@@ -2695,6 +2718,7 @@ function veAnswersAgree(question,a,b) {
       if (!context || context.owner !== currentAuthUser?.id) return;
       const draft=lastSolvedDrafts.find(x=>x.id===id && !x.quickOnly);
       if (!draft || draft.reviewRequired || !draft.steps || /^(cannot determine|insufficient data|unreadable)/i.test(draft.answer)) {showToast('Incomplete or ambiguous answer cannot be saved.');return;}
+      if(!window.confirm('Save this question and its solution to your account Worked Guides? This does not grant permission for shared Vault or model training use.'))return;
       veDetailBusy=true;
       try {const n=await autoSaveDraftsToWorkedGuides([draft]);showToast(n?'Saved to Worked Guides':'Already saved or unavailable');} catch(e){showToast(e.message||'Save failed');} finally {veDetailBusy=false;}
     }
@@ -2817,6 +2841,8 @@ function veAnswersAgree(question,a,b) {
         return;
       }
 
+      const scanConsent=veAskScanPermission('photo');
+      if(!scanConsent){event.target.value='';showToast('Upload cancelled.');return;}
       scanBatchInProgress = true;
       veSolveClockStart('scan');
       const files = rawFiles;
@@ -2885,7 +2911,7 @@ function veAnswersAgree(question,a,b) {
       };
       const call = async payload => {
         ensureOwner();
-        try { const data = await callSolveApi({...payload, preferFallback, verifyAccuracy: true}); recordProvider(data); return data; }
+        try { const data = await callSolveApi({...payload, scanConsent, preferFallback, verifyAccuracy: true}); recordProvider(data); return data; }
         catch (e) { recordProvider(e); if (scanShouldPause(e)) { pausedReason = e.message || 'AI unavailable'; rateLimited = e.status === 429; scanCooldownUntil = Date.now() + veCooldown(e); } throw e; }
       };
       const allQuestions = () => pages.flatMap(page => page.questions);
@@ -2895,7 +2921,7 @@ function veAnswersAgree(question,a,b) {
         // Preserve original numbering and show the transcription even if solving fails.
         const promptItems = sortScannedProblemsByQuestionNumber(allQuestions());
         document.getElementById('new-item-prompt').value = promptItems.map(q => q.question).join('\n\n');
-        if (ordered.length) savedTotal += await renderAutoResultCards(ordered, {save: final && !quickScan, preserveReveal: true});
+        if (ordered.length) savedTotal += await renderAutoResultCards(ordered, {save: false, preserveReveal: true});
         const total = allQuestions().length;
         document.getElementById('ve-scan-diagnostics')?.remove();
         document.getElementById('ve-copy-scan-answers')?.remove();
@@ -3041,7 +3067,7 @@ function veAnswersAgree(question,a,b) {
         if (pending.some(q => q.needsImage !== false)) { payload.imageBase64 = page.image.base64; payload.mimeType = page.image.mimeType; }
         try {
           ensureOwner();
-          const data = await callSolveApi({...payload, verifyAccuracy:true});
+          const data = await callSolveApi({...payload, scanConsent, verifyAccuracy:true});
           ensureOwner();
           const attempt = (data.attempts || []).find(a => a.provider === provider);
           if (provider === 'groq' && typeof attempt?.remainingTokens === 'number' && attempt.remainingTokens < 3500) {
@@ -3340,6 +3366,7 @@ function veAnswersAgree(question,a,b) {
         showToast('Enter or upload a question first');
         return;
       }
+      const scanConsent=veAskScanPermission('text');if(!scanConsent)return;
       retryScanWork = null;
       document.getElementById('scan-retry-btn')?.classList.add('hidden');
       document.getElementById('scan-error-detail')?.classList.add('hidden');
@@ -3353,13 +3380,13 @@ function veAnswersAgree(question,a,b) {
         const quickText=veMode==='quick';
         const owner=currentAuthUser?.id;
         const local = veHybridTry(textPrompt,'typed');
-        const data = local ? {problems:[local]} : await callSolveApi({ textPrompt, verifyAccuracy: true, quickAnswer:quickText });
+        const data = local ? {problems:[local]} : await callSolveApi({ textPrompt, scanConsent, verifyAccuracy: true, quickAnswer:quickText });
         if (owner !== currentAuthUser?.id) return;
 
         const problems = Array.isArray(data.problems) && data.problems.length ? data.problems : [data];
         const withIds=problems.map((item,i)=>({...item,draftId:`w_${Date.now()}_text${i}`,quickOnly:quickText}));
         for(const item of withIds) veQuickContext.set(item.draftId,{owner,question:item.question,image:null});
-        const savedCount = await renderAutoResultCards(withIds,{save:!quickText});
+        const savedCount = await renderAutoResultCards(withIds,{save:false});
         veSolveClockFinish(data.scanStatus==='PARTIAL'?'Partial':'Completed',withIds.filter(x=>x.answer).length);
         if (savedCount > 0) {
           showToast(`Solved & saved ${savedCount} new ${savedCount === 1 ? 'problem' : 'problems'}`);
@@ -3574,7 +3601,7 @@ function veAnswersAgree(question,a,b) {
           </button>
         `;
         container.appendChild(card);
-        if (draft.veOpen) {
+        if (!draft.quickOnly && !save) {
           const saveButton=card.querySelector('button[onclick^="switchTab"]');
           if(saveButton){saveButton.removeAttribute('onclick');saveButton.textContent=draft.reviewRequired?'Review required — cannot save':'Save detailed solution';saveButton.disabled=draft.reviewRequired;saveButton.onclick=()=>veSaveDetail(draft.id);}
         }
