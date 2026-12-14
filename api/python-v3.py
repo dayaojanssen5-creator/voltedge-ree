@@ -4,6 +4,10 @@ from http.server import BaseHTTPRequestHandler
 try:
     from api._knowledge.v3_extra import EXTRA_UNITS, EXTRA_RELATIONS, EXTRA_MODELS, extra_domain
 except ModuleNotFoundError:
+    # Support direct execution of existing regression scripts from a source checkout.
+    import sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
     from _knowledge.v3_extra import EXTRA_UNITS, EXTRA_RELATIONS, EXTRA_MODELS, extra_domain
 
 UNITS = {'J':('energy',1),'eV':('energy',1.602176634e-19),
