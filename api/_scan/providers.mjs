@@ -25,11 +25,28 @@ export function normalizeBatch(raw){
  }
  return {items,rejected};
 }
-export async function extract(input,{freeKeys={},only=null,fetcher=fetch,timeoutMs=12000}={}){
+// Warm-instance cache only; no cross-instance persistence is claimed.
+export function createCooldowns(){
+ const entries=new Map();
+ return {
+  check(provider,now=Date.now()){const e=entries.get(provider);if(!e)return null;if(e.until<=now){entries.delete(provider);return null;}return e;},
+  trip(provider,attempt,now=Date.now()){
+   const status=attempt.status;
+   const duration=status===402?Infinity:status===429?20000:status==="timeout"||status==="network-error"||status===408||(status>=500&&status<=599)?15000:0;
+   if(!duration)return;
+   const header=Number.isFinite(attempt.retryAfter)&&attempt.retryAfter>=0?attempt.retryAfter*1000:0;
+   const until=Math.max(entries.get(provider)?.until||0,now+Math.max(duration,header));
+   entries.set(provider,{until,reason:status===402?"payment-lock":String(status)});
+  }
+ };
+}
+export const warmCooldowns=createCooldowns();
+export async function extract(input,{freeKeys={},only=null,fetcher=fetch,timeoutMs=12000,cooldowns=null,now=Date.now}={}){
  const order=only?[only]:input.image?["gemini","openrouter"]:["gemini","openrouter","groq"];
  const attempts=[];
  for(const provider of order){
  if(!freeKeys[provider])continue;
+ const held=cooldowns?.check(provider,now());if(held){attempts.push({provider,status:"cooldown",errorCode:held.reason,retryAfter:Number.isFinite(held.until)?Math.ceil((held.until-now())/1000):null,durationMs:0});continue;}
  const req=requestFor(provider,input,freeKeys[provider]);
  const started=Date.now();
  let status,data,retryAfter=null;
@@ -37,6 +54,7 @@ export async function extract(input,{freeKeys={},only=null,fetcher=fetch,timeout
  catch(e){status=e?.name==="TimeoutError"||e?.name==="AbortError"?"timeout":"network-error";}
  const error=data?.error;
  attempts.push({provider,providerLabel:provider==='groq'?'Fast text fallback':provider,status,retryAfter,errorCode:clean(typeof error?.code==="number"?String(error.code):error?.code)||clean(error?.status),errorParam:clean(error?.param),durationMs:Date.now()-started});
+ cooldowns?.trip(provider,attempts[attempts.length-1],now());
  if(status===200){
  try{const raw=provider==="gemini"?data?.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||"").join(""):data?.choices?.[0]?.message?.content;
  const normalized=normalizeBatch(JSON.parse(raw));
