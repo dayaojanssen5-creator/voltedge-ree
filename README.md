@@ -41,9 +41,13 @@ Set optional sensitive Preview variables only on the `scan-v3` branch:
 - `V3_GEMINI_FREE_API_KEY`: key from a confirmed unbilled Gemini API project.
 - `V3_GROQ_FREE_API_KEY`: key from a confirmed Groq Free organization.
 
-The legacy Gemini/Groq keys are intentionally not reused. OpenRouter uses
-`openrouter/free` only. The optional keys must stay unset until their account
-billing tier is verified; their names do not enforce a provider's billing plan.
+OpenRouter uses `openrouter/free` only. The optional keys must stay unset until
+their account billing tier is verified. Alternatively, explicitly enable an
+existing project key with `VE_OWNER_GEMINI_FREE_CONFIRMED=true` or
+`VE_OWNER_GROQ_FREE_CONFIRMED=true`, scoped to Preview and the `scan-v3` branch.
+Only set these flags for the confirmed unbilled account/project. Reconfirm before
+changing a key or upgrading the provider account. These settings are evidence
+of an owner/operator check; they do not enforce a provider's billing plan.
 Use an authorized test image, and inspect Copy diagnostics for reader attempts
 and whether the original question produced a Python plan. A successful reader
 or solve response is not proof of Python execution or answer accuracy.

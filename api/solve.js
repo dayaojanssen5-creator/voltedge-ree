@@ -957,11 +957,19 @@ export default async function handler(req, res) {
       return await rr.json();
     }
     const calculatorModel = new Set(["auto","Canon F-789SGA","Casio fx-570MS"]).has(requestedCalculator) ? requestedCalculator : 'auto';
-    // V3 must never borrow a legacy credential whose billing tier is unknown.
-    const apiKey = (process.env[requestedV3?'V3_GEMINI_FREE_API_KEY':'GEMINI_API_KEY'] || '').trim();
+    // A shared credential is eligible in V3 only after a preview-scoped free-plan confirmation.
+    const v3ReaderKey=(dedicated,shared,confirmed)=>{
+      const key=(process.env[dedicated]||'').trim();
+      return key||(process.env[confirmed]==='true'?(process.env[shared]||'').trim():'');
+    };
+    const apiKey = requestedV3
+      ? v3ReaderKey('V3_GEMINI_FREE_API_KEY','GEMINI_API_KEY','VE_OWNER_GEMINI_FREE_CONFIRMED')
+      : (process.env.GEMINI_API_KEY || '').trim();
 
     const routerKey = (process.env.OPENROUTER_API_KEY || '').trim();
-    const groqKey = (process.env[requestedV3?'V3_GROQ_FREE_API_KEY':'GROQ_API_KEY'] || '').trim();
+    const groqKey = requestedV3
+      ? v3ReaderKey('V3_GROQ_FREE_API_KEY','GROQ_API_KEY','VE_OWNER_GROQ_FREE_CONFIRMED')
+      : (process.env.GROQ_API_KEY || '').trim();
     const nvidiaKey = process.env.ENABLE_NVIDIA === 'true' ? (process.env.NVIDIA_API_KEY || '').trim() : '';
     const nvidiaVisionModel = (process.env.NVIDIA_VISION_MODEL || '').trim();
     const nvidiaTextModel = (process.env.NVIDIA_TEXT_MODEL || nvidiaVisionModel).trim();

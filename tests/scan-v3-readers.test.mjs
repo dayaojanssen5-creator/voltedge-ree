@@ -86,3 +86,16 @@ test('a swapped plan stays unverified even after all fallbacks',async()=>{
  assert.equal(r.status,200);assert.equal(r.reply.pythonComputed,0);assert.equal(r.reply.pythonProposed,1);assert.equal(r.reply.pythonEvidenceRejected,1);
  assert.equal(r.reply.attempts[0].reason,'plan-evidence-rejected');
 });
+
+test('preview can use the unchanged project credentials only with the corresponding confirmation flags',async()=>{
+ const r=await run([{provider:'gemini',error:429},{provider:'groq',payload:extract()}],
+ {env:{VE_OWNER_GEMINI_FREE_CONFIRMED:'true',VE_OWNER_GROQ_FREE_CONFIRMED:'true',GEMINI_API_KEY:'confirmed-same-gemini',GROQ_API_KEY:'confirmed-same-groq'}});
+ assert.equal(r.status,200);
+ assert.deepEqual(r.seen.map(x=>x.key),['confirmed-same-gemini','confirmed-same-groq']);
+});
+test('a disabled provider confirmation does not expose its project key on the preview',async()=>{
+ const r=await run([{provider:'openrouter',payload:extract()}],
+ {env:{VE_OWNER_GEMINI_FREE_CONFIRMED:'false',VE_OWNER_GROQ_FREE_CONFIRMED:'TRUE'}});
+ assert.equal(r.status,200);
+ assert.deepEqual(r.seen.map(x=>x.provider),['openrouter']);
+});
