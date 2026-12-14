@@ -26,7 +26,7 @@ export function normalizeBatch(raw){
  return {items,rejected};
 }
 export async function extract(input,{freeKeys={},only=null,fetcher=fetch,timeoutMs=12000}={}){
- const order=only?[only]:input.image?["gemini","openrouter"]:["groq","gemini","openrouter"];
+ const order=only?[only]:input.image?["gemini","openrouter"]:["gemini","openrouter","groq"];
  const attempts=[];
  for(const provider of order){
  if(!freeKeys[provider])continue;
