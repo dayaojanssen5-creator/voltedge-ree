@@ -189,8 +189,15 @@ export function validateOwnerSemanticEvidence(input,question){
  const stem=question.split(/\n\s*A[.)]\s/)[0];
  const seen=new Set();
  for(const g of input.givens){
-  if(typeof g.evidence!=='string'||!g.evidence.trim()||!stem.includes(g.evidence)||seen.has(g.evidence)||typeof g.value!=='number'||!Number.isFinite(g.value)||typeof g.unit!=='string')return {status:'invalid-evidence'};
+  if(!g||typeof g.evidence!=='string'||!g.evidence.trim()||!stem.includes(g.evidence)||seen.has(g.evidence)||typeof g.value!=='number'||!Number.isFinite(g.value)||typeof g.unit!=='string')return {status:'invalid-evidence'};
   const normalized=g.evidence.trim();
+  const occurrences=[];
+  for(let i=stem.indexOf(normalized);i!==-1;i=stem.indexOf(normalized,i+1)){
+   const before=stem[i-1]||'',after=stem[i+normalized.length]||'',following=stem[i+normalized.length+1]||'';
+   if(/[\p{L}\p{N}_.+\-−]/u.test(before)||/[\p{L}\p{N}_]/u.test(after)||(after==='.'&&/\d/.test(following)))continue;
+   occurrences.push(i);
+  }
+  if(occurrences.length!==1)return {status:'invalid-evidence'};
   const m=normalized.match(/^([+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)\s*(.+)$/);
   if(!m||Number(m[1])!==g.value||m[2].trim()!==g.unit)return {status:'invalid-evidence'};
   seen.add(g.evidence);
