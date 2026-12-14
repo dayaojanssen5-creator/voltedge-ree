@@ -1,0 +1,50 @@
+"""Trusted V3 relationships; no expressions from users or AI are executed."""
+import math
+
+EXTRA_UNITS = {'F':('capacitance',1),'µF':('capacitance',1e-6),'nF':('capacitance',1e-9),'pF':('capacitance',1e-12),'Pa':('stress',1),'kPa':('stress',1e3),'MPa':('stress',1e6),'GPa':('stress',1e9),'N':('force',1),'kN':('force',1e3),'kg':('mass',1),'g':('mass',.001),'phases':('count',1),'terms':('count',1),'mm²':('area',1e-6),'mm':('length',.001)}
+EXTRA_RELATIONS = {
+ 'bjt_gain':('bjt',{'collector_current':'current','base_current':'current','beta_gain':'fraction'},lambda x:x['collector_current']-x['base_current']*x['beta_gain']),
+ 'bjt_kcl':('bjt',{'emitter_current':'current','collector_current':'current','base_current':'current'},lambda x:x['emitter_current']-x['collector_current']-x['base_current']),
+ 'buck_ideal':('buck',{'output_voltage':'voltage','input_voltage':'voltage','duty_cycle':'fraction'},lambda x:x['output_voltage']-x['input_voltage']*x['duty_cycle']),
+ 'boost_ideal':('boost',{'output_voltage':'voltage','input_voltage':'voltage','duty_cycle':'fraction'},lambda x:x['output_voltage']*(1-x['duty_cycle'])-x['input_voltage']),
+ 'noninverting_gain':('opamp',{'voltage_gain':'fraction','feedback_resistance':'resistance','ground_resistance':'resistance'},lambda x:(x['voltage_gain']-1)*x['ground_resistance']-x['feedback_resistance']),
+ 'capacitor_energy':('capacitor',{'energy':'energy','capacitance':'capacitance','voltage':'voltage'},lambda x:2*x['energy']-x['capacitance']*x['voltage']**2),
+ 'rc_time_constant':('rc',{'time_constant':'time','resistance':'resistance','capacitance':'capacitance'},lambda x:x['time_constant']-x['resistance']*x['capacitance']),
+ 'bridge_average_ideal':('bridge',{'dc_voltage':'voltage','secondary_rms':'voltage'},lambda x:x['dc_voltage']-2*math.sqrt(2)*x['secondary_rms']/math.pi),
+ 'axial_stress':('elastic',{'stress':'stress','force':'force','area':'area'},lambda x:x['stress']*x['area']-x['force']),
+ 'axial_strain':('elastic',{'strain':'fraction','extension':'length','original_length':'length'},lambda x:x['strain']*x['original_length']-x['extension']),
+ 'hooke_axial':('elastic',{'stress':'stress','strain':'fraction','young_modulus':'stress'},lambda x:x['stress']-x['strain']*x['young_modulus']),
+ 'kinetic_energy':('motion',{'energy':'energy','mass':'mass','speed':'speed'},lambda x:2*x['energy']-x['mass']*x['speed']**2),
+ 'right_triangle':('right_triangle',{'hypotenuse':'length','leg_a':'length','leg_b':'length'},lambda x:x['hypotenuse']**2-x['leg_a']**2-x['leg_b']**2),
+ 'triangle_area':('triangle',{'area':'area','base':'length','height':'length'},lambda x:2*x['area']-x['base']*x['height']),
+ 'ap_nth':('ap',{'nth_term':'fraction','first_term':'fraction','term_count':'count','common_difference':'fraction'},lambda x:x['nth_term']-x['first_term']-(x['term_count']-1)*x['common_difference']),
+ 'ap_sum':('ap',{'series_sum':'fraction','first_term':'fraction','nth_term':'fraction','term_count':'count'},lambda x:2*x['series_sum']-x['term_count']*(x['first_term']+x['nth_term'])),
+}
+
+def halfwave(g):
+    peak=math.sqrt(2)*g['secondary_rms']; drop=g['forward_voltage']
+    if drop>=peak: raise ValueError('no conduction; zero output outside positive model')
+    theta=math.asin(drop/peak)
+    return g['load_resistance']/(g['load_resistance']+g['series_resistance']+g['diode_resistance'])*(2*peak*math.cos(theta)-drop*(math.pi-2*theta))/(2*math.pi)
+
+def rotary_voltage(g):
+    n=g['phase_count']
+    if n not in (3,6,12): raise ValueError('unsupported equally spaced ring count')
+    return math.sin(math.pi/n)/math.sqrt(2)
+
+def rotary_current(g):
+    n=g['phase_count']; eta=g['efficiency']; pf=g['power_factor']
+    if n not in (3,6,12) or not 0<eta<=1 or not 0<pf<=1: raise ValueError('invalid rotary operating condition')
+    return 2*math.sqrt(2)/(n*eta*pf)
+
+EXTRA_MODELS={
+ 'halfwave_nonideal_avg':({'secondary_rms':'voltage','forward_voltage':'voltage','series_resistance':'resistance','diode_resistance':'resistance','load_resistance':'resistance'},'voltage',halfwave),
+ 'rotary_adjacent_voltage_ratio':({'phase_count':'count'},'fraction',rotary_voltage),
+ 'rotary_line_current_ratio':({'phase_count':'count','efficiency':'fraction','power_factor':'fraction'},'fraction',rotary_current),
+}
+
+def extra_domain(name,value):
+    if name=='duty_cycle': return 0<value<1
+    if name=='term_count': return float(value).is_integer() and value>=2
+    if name=='voltage_gain': return value>1
+    return True
