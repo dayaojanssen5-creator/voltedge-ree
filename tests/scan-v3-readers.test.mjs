@@ -342,3 +342,24 @@ test('AI failure returns completed direct Python results and missing IDs',async(
  assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.scanStatus,'PARTIAL');assert.deepEqual(r.reply.missingIds,['unknown']);assert.equal(r.reply.pythonComputed,1);
  assert.equal(r.reply.problems[0].answer,'C. 24 V');assert.equal(r.seen.length,2);assert.ok(r.seen.every(x=>!x.body.includes('800 primary turns')));
 });
+
+test('all 223 authorized formulas are discoverable; unsupported entries remain reference-only',async()=>{
+ const {loadV3VaultCatalog,v3VaultCandidates,v3VaultGuidance}=await import('../api/_knowledge/v3-vault.mjs');
+ const c=await loadV3VaultCatalog();
+ assert.equal(c.formulaCount,223);assert.equal(c.theoryCount,156);assert.equal(c.linkedFormulaCount,32);
+ const formulas=c.references.filter(e=>e.type==='FORMULA');
+ for(const e of formulas){
+  const matches=v3VaultCandidates(e.title,c);
+  assert.ok(matches.some(x=>x.title===e.title),e.title);
+  const guidance=v3VaultGuidance({question:e.title,needsImage:false},c);
+  assert.ok(guidance.includes(e.title),e.title);
+  if(e.referenceRequired){
+   assert.ok(guidance.includes('No unverified rule values supplied'),e.title);
+   assert.ok(!guidance.includes('Formula:'),e.title);
+  }else if(!Object.values(c.links).includes(e.title)){
+   assert.ok(guidance.includes('study reference only; no linked Python method'),e.title);
+  }
+ }
+ assert.equal(formulas.filter(e=>e.referenceRequired).length,12);
+ console.log('V3_COMPLETE_VAULT_ACCESS 223/223; 32 linked titles; 12 reference-required');
+});

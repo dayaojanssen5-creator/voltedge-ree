@@ -13,9 +13,9 @@ export async function loadV3VaultCatalog(root=process.cwd()){
   if(!Array.isArray(entries)||!entries.length||entries.some(e=>!e||!CATS.includes(e.cat)||!['FORMULA','THEORY'].includes(e.type)||typeof e.title!=='string')||!links||Array.isArray(links)||typeof links!=='object'||Object.values(links).some(t=>typeof t!=='string'))throw Error('invalid Vault schema');
   const guides={};
   for(const cat of CATS){guides[cat]=literal(await read('data/formula-guides/'+cat.toLowerCase()+'.js'),'(globalThis.VE_FORMULA_STUDY ||= {})["'+cat+'"] = ');if(!guides[cat]||Array.isArray(guides[cat])||typeof guides[cat]!=='object'||Object.values(guides[cat]).some(x=>typeof x!=='string'))throw Error('invalid guide schema');}
-  const refs=entries.filter(e=>!Object.keys(e).some(k=>ACCESS.test(k))).map(e=>({title:e.title,topic:e.topic||e.cat,formula:e.type==='FORMULA'?String(e.formula||''):'',note:String(e.type==='THEORY'?e.answer||e.note||'':e.note||''),condition:String(e.condition||e.note||''),verification:e.formulaVerification||'',usage:e.type==='FORMULA'?String(guides[e.cat][e.title]||''):'',trap:String(e.trap||''),type:e.type,cat:e.cat})).filter(isOwnerStudyReference);
+  const refs=entries.filter(e=>!Object.keys(e).some(k=>ACCESS.test(k))).map(e=>({title:e.title,topic:e.topic||e.cat,formula:e.type==='FORMULA'?String(e.formula||''):'',note:String(e.type==='THEORY'?e.answer||e.note||'':e.note||''),condition:String(e.condition||e.note||''),verification:e.formulaVerification||'',usage:e.type==='FORMULA'?String(guides[e.cat][e.title]||''):'',trap:String(e.trap||''),type:e.type,cat:e.cat})).map(e=>({...e,referenceRequired:!isOwnerStudyReference(e)}));
   const formulaTitles=new Set(refs.filter(e=>e.type==='FORMULA').map(e=>e.title));
-  return {status:'available',references:refs,links,linkedModelCount:Object.values(links).filter(t=>formulaTitles.has(t)).length};
+  return {status:'available',references:refs,links,formulaCount:refs.filter(e=>e.type==='FORMULA').length,theoryCount:refs.filter(e=>e.type==='THEORY').length,linkedFormulaCount:new Set(Object.values(links).filter(t=>formulaTitles.has(t))).size,linkedModelCount:Object.values(links).filter(t=>formulaTitles.has(t)).length};
  }catch{return {status:'unavailable',references:[],links:{},linkedModelCount:0};}
 }
 // Candidate recognition uses the stem and requested quantity, never the options.
@@ -58,21 +58,60 @@ const CUES=[
  [/\b(?:constant power|constant current|DC|resistor)\b/i,/\b(?:energy|joules|watt.hours|duration)\b/i,['constant_power_energy']],
  [/\b(?:DC|resistor|resistance|ohm)\b/i,/\b(?:voltage|current|power|resistance)\b/i,['dc_ohm','dc_power','ohm_voltage','ohm_current','resistor_power_voltage','resistor_power_current']]
 ];
+
+// Search the complete authorized static catalog, including formulas without Python methods.
+// Code-dependent entries are discoverable by title but never supply unverified rule values.
+const STOP=new Set('a an the of in to on at by with for from and or is are was were be given find calculate determine compute what how much many value using use per total formula method law equation'.split(' '));
+const words=s=>new Set(String(s||'').normalize('NFKC').toLowerCase().match(/[\p{L}][\p{L}\p{N}]*/gu)?.filter(w=>!STOP.has(w))||[]);
+const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
+function sourceStem(question){
+ const raw=String(question||'').slice(0,12000);
+ const line=raw.match(/(?:^|\n)\s*A[.)]\s+/);
+ const marks=[...raw.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];
+ const start=marks.findIndex((m,i)=>marks.slice(i,i+4).map(t=>t[1]).join('')==='ABCD');
+ return line?raw.slice(0,line.index):start>=0?raw.slice(0,marks[start].index):raw;
+}
+function catalogRank(stem,refs){
+ const query=words(stem),normalized=norm(stem);
+ const overlap=set=>[...query].filter(w=>set.has(w)).length;
+ return refs.map(e=>{
+  const title=words(e.title),a=overlap(title),b=overlap(words(e.topic)),c=overlap(words([e.note,e.condition,e.trap,e.usage].join(' ')));
+  const exact=normalized.includes(norm(e.title));
+  return {e,exact,score:exact?10000+norm(e.title).length:8*a+3*b+Math.min(c,4),eligible:exact||a>=2||(a>=1&&b>=1&&c>=1)};
+ }).filter(r=>r.eligible).sort((a,b)=>b.score-a.score||a.e.title.localeCompare(b.e.title));
+}
 export function v3VaultCandidates(question,catalog){
- const stem=String(question||'').split(/(?:^|\n)\s*A[.)]\s+/)[0].slice(0,12000);
- if(/\b(?:diagram|figure|shown below|shown above|PEC|Philippine Electrical Code|RA\s*7920)\b/i.test(stem))return [];
- const byTitle=new Map(catalog.references.filter(e=>e.type==='FORMULA').map(e=>[e.title,e]));
+ const stem=sourceStem(question);
+ if(/\b(?:diagram|figure|shown below|shown above)\b/i.test(stem))return [];
+ const refs=catalog.references||[],byTitle=new Map(refs.filter(e=>e.type==='FORMULA').map(e=>[e.title,e]));
+ const modelIds=title=>Object.keys(catalog.links||{}).filter(id=>catalog.links[id]===title);
  const found=new Map();
- for(const [domain,target,ids] of CUES)if(domain.test(stem)&&target.test(stem)){
-  for(const id of ids){const title=catalog.links[id];if(byTitle.has(title)&&!found.has(title))found.set(title,{...byTitle.get(title),modelIds:ids.filter(i=>catalog.links[i]===title)});}
+ const add=e=>{if(e&&!found.has(e.title))found.set(e.title,{...e,modelIds:modelIds(e.title)});};
+ const ranked=catalogRank(stem,refs);
+ // Explicit formula/topic names take priority; do not restrict retrieval to registered IDs.
+ for(const row of ranked.filter(r=>r.exact))add(row.e);
+ const code=/\b(?:PEC|NEC|Philippine Electrical Code|RA\s*7920)\b/i.test(stem)||ranked.some(r=>r.exact&&r.e.referenceRequired);
+ if(code){
+  for(const row of ranked.filter(r=>r.e.referenceRequired))add(row.e);
+  return [...found.values()].filter(e=>e.referenceRequired).slice(0,3);
  }
+ for(const [domain,target,ids] of CUES)if(domain.test(stem)&&target.test(stem)){
+  for(const id of ids)add(byTitle.get(catalog.links[id]));
+ }
+ for(const row of ranked)if(!row.e.referenceRequired)add(row.e);
  return [...found.values()].slice(0,3);
 }
 export function v3VaultGuidance(q,catalog){
  if(catalog.status!=='available')return 'Vault unavailable; use only registered equations and independently validate applicability.';
+ if(q.needsImage===true)return 'Inspect the original figure before selecting a formula.';
  const chosen=v3VaultCandidates(q.question,catalog);
- if(!chosen.length)return ownerMethodCandidateContext([q],catalog.references).slice(0,850);
+ if(!chosen.length)return ownerMethodCandidateContext([q],catalog.references.filter(e=>!e.referenceRequired)).slice(0,850);
  const clean=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n);
- const rows=chosen.map((e,i)=>'Reference only: '+e.title+' ['+e.modelIds.join(', ')+']\nFormula: '+clean(e.formula,i===0?300:150)+'\nCondition: '+clean(e.condition,120)+'\nTrap: '+clean(e.trap,100));
+ const rows=chosen.map((e,i)=>{
+  if(e.referenceRequired)return 'Study topic: '+e.title+'. Official applicable code/reference and conditions required. No unverified rule values supplied; do not infer missing multipliers.';
+  const kind=e.modelIds.length?'registered method candidate':'study reference only; no linked Python method';
+  const body=e.type==='FORMULA'?'Formula: '+clean(e.formula,i===0?300:120):'Concept: '+clean(e.note,i===0?250:100);
+  return 'Reference: '+e.title+' ['+kind+(e.modelIds.length?': '+e.modelIds.join(', '):'')+']\n'+body+'\nCondition: '+clean(e.condition,100)+'\nTrap: '+clean(e.trap,80)+'\nReview: '+clean(e.verification||'not independently verified',45);
+ });
  return rows.join('\n').slice(0,850);
 }
