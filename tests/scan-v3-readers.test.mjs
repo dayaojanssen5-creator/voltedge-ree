@@ -174,8 +174,8 @@ test('full ten-item V3 handler regression with actual Python, simulated provider
    batch.push({id,question:stem+'\n'+opts.join('\n'),needsImage:false});
    problems.push({batchId:id,answer:opts[idx],steps:'Fixture answer for integration comparison only.',scanStatus:'OK',itemType:'FORMULA',required:'Requested quantity',givens:'Explicit stem data',pythonPlan});
  }
- const r=await run([{provider:'groq',payload:{problems}}],{typed:true,realPython:true,body:{batchQuestions:batch}});
- assert.equal(r.status,200);
+ const r=await run([{provider:'groq',payload:{problems}}],{typed:true,realPython:true,body:{batchQuestions:batch,quickAnswer:true}});
+ assert.equal(r.status,200,JSON.stringify(r.reply));
  assert.equal(r.reply.pythonComputed,10,JSON.stringify(r.reply.pythonPlanDiagnostics));
  assert.equal(r.reply.pythonPlanned,10);
  assert.equal(r.seen.length,1,'source fallback should avoid additional provider calls');
