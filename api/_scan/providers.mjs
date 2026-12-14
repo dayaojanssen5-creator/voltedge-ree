@@ -1,0 +1,47 @@
+import {batchSchema,groqPayload,extractionInstruction,canFallback} from "./contract.mjs";
+const schema={type:"json_schema",json_schema:{name:"scan_items",strict:true,schema:batchSchema}};
+export function requestFor(provider,{text="",image=null},key){
+ if(!key)throw new Error("missing-free-key");
+ if(provider==="groq"&&!image)return {url:"https://api.groq.com/openai/v1/chat/completions",headers:{Authorization:"Bearer "+key},body:groqPayload(text)};
+ if(provider==="gemini")return {url:"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",headers:{"x-goog-api-key":key},body:{systemInstruction:{parts:[{text:extractionInstruction}]},contents:[{role:"user",parts:[{text},...(image?[{inlineData:{mimeType:image.mimeType,data:image.data}}]:[])]}],generationConfig:{responseMimeType:"application/json",responseJsonSchema:batchSchema}}};
+ if(provider==="openrouter")return {url:"https://openrouter.ai/api/v1/chat/completions",headers:{Authorization:"Bearer "+key},body:{model:"openrouter/free",provider:{require_parameters:true},messages:[{role:"system",content:extractionInstruction},{role:"user",content:image?[{type:"text",text},{type:"image_url",image_url:{url:"data:"+image.mimeType+";base64,"+image.data}}]:text}],response_format:schema}};
+ throw new Error("unsupported-provider-input");
+}
+const clean=v=>typeof v==="string"&&/^[a-zA-Z0-9_.\-\[\]]{1,100}$/.test(v)?v:null;
+function matches(s,v){
+ if(s.type==="object")return !!v&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).every(k=>Object.hasOwn(s.properties,k))&&s.required.every(k=>Object.hasOwn(v,k)&&matches(s.properties[k],v[k]));
+ if(s.type==="array")return Array.isArray(v)&&v.every(x=>matches(s.items,x));
+ if(s.type==="string")return typeof v==="string"&&(!s.enum||s.enum.includes(v));
+ if(s.type==="number")return Number.isFinite(v);
+ return false;
+}
+export function normalizeBatch(raw){
+ if(!raw||!Array.isArray(raw.items)||raw.items.length>20)throw new Error("invalid-envelope");
+ const counts=new Map();for(const row of raw.items)counts.set(row?.id,(counts.get(row?.id)||0)+1);
+ const items=[],rejected=[];
+ for(const row of raw.items){
+ if(!matches(batchSchema.properties.items.items,row)||!row.id.trim()||!row.stem.trim()||counts.get(row.id)!==1){rejected.push({id:clean(row?.id),reason:"invalid-or-duplicate-item"});continue;}
+ items.push(row);
+ }
+ return {items,rejected};
+}
+export async function extract(input,{freeKeys={},only=null,fetcher=fetch,timeoutMs=12000}={}){
+ const order=only?[only]:input.image?["gemini","openrouter"]:["groq","gemini","openrouter"];
+ const attempts=[];
+ for(const provider of order){
+ if(!freeKeys[provider])continue;
+ const req=requestFor(provider,input,freeKeys[provider]);
+ const started=Date.now();
+ let status,data;
+ try{const r=await fetcher(req.url,{method:"POST",headers:{"Content-Type":"application/json",...req.headers},body:JSON.stringify(req.body),signal:AbortSignal.timeout(timeoutMs)});status=r.status;try{data=await r.json()}catch{data=null}}
+ catch(e){status=e?.name==="TimeoutError"||e?.name==="AbortError"?"timeout":"network-error";}
+ const error=data?.error;
+ attempts.push({provider,status,errorCode:clean(error?.code)||clean(error?.status),errorParam:clean(error?.param),durationMs:Date.now()-started});
+ if(status===200){
+ try{const raw=provider==="gemini"?data?.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||"").join(""):data?.choices?.[0]?.message?.content;
+ return {...normalizeBatch(JSON.parse(raw)),provider,attempts};}catch{return {items:[],rejected:[],attempts,error:"invalid-provider-output"};}
+ }
+ if(!canFallback(status))break;
+ }
+ return {items:[],rejected:[],attempts,error:"extraction-unavailable"};
+}
