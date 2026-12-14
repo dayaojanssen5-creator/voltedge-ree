@@ -22,10 +22,10 @@ test('consent bound to account, time and action',()=>{
  assert.equal(allowed({scanConsent:{...consent,scope:'text'},operation:'extract'},'user1',now),false);
  assert.equal(allowed({scanConsent:{...consent,scope:'text'},textPrompt:'question'},'user1',now),true);
 });
-test('cancel creates no grant; permission is not stored in browser',()=>{
+test('cancel creates no grant; legacy never stores permission',()=>{
  const i=client.indexOf('const VE_SCAN_CONSENT_VERSION='),j=client.indexOf('// Backend owns model fallback',i);
  const code=client.slice(i,j);
- assert.ok(!/localStorage|sessionStorage/.test(code));
+ assert.ok(!/localStorage/.test(code));
  const build=accepted=>new Function('currentAuthUser','window','showToast',code+';return veAskScanPermission;')({id:'user1'},{location:{search:""},confirm:()=>accepted},()=>{});
  assert.equal(build(false)('photo'),null);
  const c=build(true)('photo');
@@ -49,4 +49,21 @@ test('server rejects missing permission and shared learning before provider use'
   assert.equal(status,403);assert.ok(/Permission|Shared learning/.test(reply.error));
  }
  assert.equal(calls.length,2);assert.ok(calls.every(x=>x.endsWith('/auth/v1/user')));
+});
+
+test('V3 consent is reused in the same tab, keeps timestamp, binds account and expires',()=>{
+ const i=client.indexOf('const VE_SCAN_CONSENT_VERSION='),j=client.indexOf('// Backend owns model fallback',i);
+ const store=new Map();let confirms=0,accepted=true;
+ const win={location:{search:'?scan=v3'},sessionStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},confirm:()=>{confirms++;return accepted}};
+ const build=new Function('currentAuthUser','window','showToast',client.slice(i,j)+';return {ask:veAskScanPermission,clear:veClearV3ScanPermission,setUser:u=>currentAuthUser=u};');
+ let a=build({id:'user1'},win,()=>{});
+ accepted=false;assert.equal(a.ask('photo'),null);assert.equal(store.size,0);
+ accepted=true;const first=a.ask('photo');assert.equal(confirms,2);
+ const second=a.ask('text');assert.equal(confirms,2);assert.equal(second.scope,'text');assert.equal(second.acceptedAt,first.acceptedAt);
+ a=build({id:'user1'},win,()=>{});assert.equal(a.ask('follow-up').acceptedAt,first.acceptedAt);assert.equal(confirms,2);
+ a.setUser({id:'user2'});assert.equal(a.ask('photo').accountId,'user2');assert.equal(confirms,3);
+ const key='ve_v3_scan_permission_v1',old=JSON.parse(store.get(key));store.set(key,JSON.stringify({...old,acceptedAt:new Date(Date.now()-7*3600000).toISOString()}));
+ a.ask('photo');assert.equal(confirms,4);
+ a.clear();assert.equal(store.size,0);a.ask('photo');assert.equal(confirms,5);
+ win.location.search='';const legacy=build({id:'user1'},win,()=>{});legacy.ask('photo');legacy.ask('photo');assert.equal(confirms,7);
 });

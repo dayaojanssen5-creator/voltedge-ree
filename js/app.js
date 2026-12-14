@@ -77,7 +77,7 @@
       supabaseClient.auth.onAuthStateChange((event,session) => {
         if (event === 'PASSWORD_RECOVERY' && session?.user?.id) {
           veRecoverySessionUser=session.user.id;openNewPasswordModal();
-        }else if(event==='SIGNED_OUT'){veRecoverySessionUser=null;}
+        }else if(event==='SIGNED_OUT'){veRecoverySessionUser=null;veClearV3ScanPermission();}
       });
     }
 
@@ -2516,7 +2516,7 @@ function calculatorSymbols(value = '') {
       } finally { select.disabled = false; }
     }
 
-    // Permission is specific to this action; no account-wide or localStorage grant.
+    // V3-only temporary permission; other scan modes still ask per action.
     const VE_SCAN_CONSENT_VERSION='2026-12-14-scan-v1';
     // Explicit URL opt-in, never the authority for server-side access.
     // Capture the initial opt-in before SPA navigation; preserve it for this document.
@@ -2524,18 +2524,31 @@ function calculatorSymbols(value = '') {
     function veV3PreviewRequested(){
       return veV3InitialOptIn||new URLSearchParams(window.location.search).get('scan')==='v3';
     }
+    function veClearV3ScanPermission(){
+      try{window.sessionStorage.removeItem('ve_v3_scan_permission_v1');}catch{}
+    }
     function veAskScanPermission(scope){
       const owner=currentAuthUser?.id;
       if(!owner){showToast('Sign in before using Scan.');return null;}
-      const v3Providers=veV3PreviewRequested()?' In Scan V3, providers may include Gemini, Groq, and OpenRouter when configured.':'';
+      const v3=veV3PreviewRequested();
+      if(v3){
+        try{
+          const cached=JSON.parse(window.sessionStorage.getItem('ve_v3_scan_permission_v1')||'null');
+          if(veScanPermissionValid(cached,owner))return {...cached,scope};
+        }catch{}
+        veClearV3ScanPermission();
+      }
+      const v3Providers=v3?' In Scan V3, providers may include Gemini, Groq, and OpenRouter when configured.':'';
       const accepted=window.confirm(
-        'Permission to process this study question\n\n'+
-        'I confirm I may use the selected material. I allow VoltEdge to process this question for my requested answer, OCR, calculations and related retries. Photos or extracted text may be sent to configured AI providers, including outside the Philippines. Provider retention and data-use terms may differ; retention periods are not fully verified.'+v3Providers+'\n\n'+
+        (v3?'Permission to use Scan V3 for this session\n\n':'Permission to process this study question\n\n')+
+        (v3?'I confirm I may use each selected study material. I allow VoltEdge to process questions I choose to submit during this browser-tab session (up to 6 hours) for requested answers, OCR, calculations and related retries.':'I confirm I may use the selected material. I allow VoltEdge to process this question for my requested answer, OCR, calculations and related retries.')+' Photos or extracted text may be sent to configured AI providers, including outside the Philippines. Provider retention and data-use terms may differ; retention periods are not fully verified.'+v3Providers+'\n\n'+
         'I will remove personal data, confidential exams and material I am not authorized to use. This permission does not authorize VoltEdge to train a shared model or add my upload to its shared Vault. Saving a worked guide requires a separate action.\n\n'+
-        'Choose OK to continue or Cancel to stop. Read Privacy Notice for details.'
+        (v3?'Choose OK to allow Scan V3 for this session or Cancel to stop. Sign out or close this tab to end the permission. Read Privacy Notice for details.':'Choose OK to continue or Cancel to stop. Read Privacy Notice for details.')
       );
       if(!accepted||currentAuthUser?.id!==owner)return null;
-      return {version:VE_SCAN_CONSENT_VERSION,purpose:'solve-only',accepted:true,accountId:owner,scope,acceptedAt:new Date().toISOString()};
+      const grant={version:VE_SCAN_CONSENT_VERSION,purpose:'solve-only',accepted:true,accountId:owner,scope,acceptedAt:new Date().toISOString()};
+      if(v3){try{window.sessionStorage.setItem('ve_v3_scan_permission_v1',JSON.stringify(grant));}catch{}}
+      return grant;
     }
     function veScanPermissionValid(c,accountId,now=Date.now()){
       const t=Date.parse(c?.acceptedAt||'');
@@ -4127,6 +4140,7 @@ function veV3OcrSignature(value){
         return;
       }
 
+      veClearV3ScanPermission();
       currentAuthUser = data.user;
       localStorage.setItem(STORAGE_LAST_EMAIL_KEY, email);
 
@@ -4243,6 +4257,7 @@ function veV3OcrSignature(value){
         return;
       }
 
+      veClearV3ScanPermission();
       currentAuthUser = data.user;
       localStorage.setItem(STORAGE_LAST_EMAIL_KEY, pendingRegSignup.email);
       const regMeta = { ...pendingRegSignup };
@@ -4434,6 +4449,7 @@ function veV3OcrSignature(value){
     }
 
     async function confirmLogout() {
+      veClearV3ScanPermission();
       veReleaseScanPreview();
       document.getElementById('ocr-preview-img')?.classList.add('hidden');
       veResetRole();
@@ -5263,6 +5279,7 @@ function veV3OcrSignature(value){
         if(error)throw error;
         const session=data?.session;
         if (!session?.user) {
+          veClearV3ScanPermission();
           veShowLoginAfterRestore();
           if(veRecoveryCallbackError==='otp_expired'){openResetPasswordModal();const fb=document.getElementById('reset-password-feedback');fb.classList.remove('hidden');fb.textContent=veRecoveryMessage({code:'otp_expired'},'Request a fresh link.');}
           return;
