@@ -12,3 +12,7 @@ test('same proposal deduplicated',()=>assert.equal(stage(raw,{existing:[stage()]
 test('missing application conditions rejected',()=>assert.equal(stage({...raw,method:{...raw.method,conditions:''}}),null));
 test('answer key text rejected',()=>assert.equal(stage({...raw,method:{...raw.method,procedure:'Use answer key'}}),null));
 test('unexpected subject rejected',()=>assert.equal(stage(raw,{subject:'other'}),null));
+test('embedded URL excluded even after whitespace',()=>assert.equal(stage({...raw,method:{...raw.method,procedure:'Read https:// example.com'}}),null));
+test('same formula and conditions under new title deduplicated',()=>assert.equal(stage({...raw,method:{...raw.method,title:'Pump specific-speed relationship'}},{existing:[stage()]}),null));
+test('same formula and conditions in references deduplicated',()=>assert.equal(stage({...raw,method:{...raw.method,title:'Pump specific-speed relationship'}},{references:[stage()]}),null));
+test('malformed reference row does not crash staging',()=>assert.equal(stage(raw,{references:[null]}).status,'pending'));
