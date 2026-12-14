@@ -7,12 +7,12 @@ export function renderItem(item,r){
  return {id:item.id,stem:item.stem,choices:item.choices,...r,pickedChoice:selected,letter:selected,badge:badges[r.status]||"Review",headline:r.reviewPrompt||(r.result?String(r.result.value)+" "+r.result.unit:r.reason||"Review question"),studyNote:r.conditionalBranches?.map(b=>({assumption:b.assumption,value:b.value,unit:b.unit}))||[]};
 }
 export function freeKeys(env){
- return Object.fromEntries(["gemini","groq","openrouter"].flatMap(p=>{const n=p.toUpperCase();return env["CLEAN_"+n+"_FREE_CONFIRMED"]==="true"&&env["CLEAN_"+n+"_FREE_API_KEY"]?[[p,env["CLEAN_"+n+"_FREE_API_KEY"]]]:[];}));
+ return Object.fromEntries(["gemini","openrouter","groq"].flatMap(p=>{const n=p.toUpperCase();const key=env["CLEAN_"+n+"_FREE_API_KEY"]||(p==="openrouter"?env.OPENROUTER_API_KEY:null);return env["CLEAN_"+n+"_FREE_CONFIRMED"]==="true"&&key?[[p,key]]:[];}));
 }
 export async function orchestrate(input,{env=process.env,reserve,fetcher=fetch,calculate=createPythonClient({env,fetcher})}={}){
  if(!calculate||env.CLEAN_SCAN_ENABLED!=="true"||env.VERCEL_ENV!=="preview"||env.VERCEL_GIT_COMMIT_REF!=="scan-clean-rebuild")return {error:"clean-preview-disabled"};
- // Initial live smoke test: use the existing key only with the hard-coded zero-price router.
- const keys=env.CLEAN_OPENROUTER_FREE_CONFIRMED==="true"&&env.OPENROUTER_API_KEY?{openrouter:env.OPENROUTER_API_KEY}:{};
+ // Gemini/Groq require separately configured and confirmed free credentials; OpenRouter is hard-coded free.
+ const keys=freeKeys(env);
  if(!Object.keys(keys).length)return {error:"no-confirmed-free-provider"};
  if(typeof reserve!=="function")return {error:"quota-unavailable"};
  // Each attempted provider request, including fallback, requires a reservation.
