@@ -8,7 +8,7 @@ const METHODS=[
 {topic:'Protection and faults',match:/relay|pickup|plug setting|fault current|thevenin reactance|\bct\b/i,methods:'CT secondary current=primary current/CT ratio; PSM=secondary fault current/pickup current in secondary amperes; substitute in the stated relay curve and TMS, no assumed curve. Three-phase bolted fault Ipu=Vpu/Z1pu; Ibase=Sbase/(√3 VLLbase).'},
 {topic:'Transmission lines',match:/transmission line|ab\s*cd|nominal\s*[πp]|gmr|gmd|phase spacing|inductance per phase/i,methods:'Nominal π: A=D=1+ZY/2, B=Z, C=Y(1+ZY/4); distinguish nominal T. Transposed line GMD=(Dab Dbc Dca)^(1/3); L=2e−7 ln(GMD/GMR) H/m; multiply by 1e6 for mH/km. Do not use physical radius in place of given GMR.'},
 {topic:'Economy and probability',match:/present worth|net present|salvage|annuity|probability|at least|independent components/i,methods:'NPW=−initial+annual net cash flow(P/A,i,n)+salvage(P/F,i,n), end-of-period unless stated. At least k successes: use binomial sum or complement, with independent constant-p trials; check bounds 0≤P≤1.'},
-{topic:'Fluid and hydro',match:/pump|hydro|head|flow rate|bernoulli/i,methods:'Hydraulic power=ρgQH; pump electrical input divides by pump and motor efficiency; hydro generator output multiplies by efficiencies. Use net/total dynamic head as stated. Check dimensional result W.'},
+{topic:'Fluid and hydro',match:/pump|hydro|head|flow rate|bernoulli/i,methods:'Hydraulic power=ρgQH; pump shaft input divides by pump efficiency; electrical input additionally divides by motor efficiency when applicable. Hydro turbine/generator output multiplies by efficiencies. Use net/total dynamic head as stated. Check dimensional result W.'},
 {topic:'Laplace and eigenvalues',match:/laplace|eigenvalue|symmetric matrix/i,methods:'Complete square for inverse Laplace and split numerator into shifted s term and constant; verify by forward transform. Eigenvalues solve det(A−λI)=0; for symmetric matrices eigenvalues real, check trace and determinant; verify largest not merely first root.'},
 {topic:'Lighting',match:/illuminance|luminous|candlepower|floodlight|luminaire/i,methods:'Point source E=I cosθ/d² with angle to surface normal; horizontal floor E=Ih/d³. Uniform flux E=Φ/A; lumen method divides required lumens by utilization, maintenance and lumens per fixture. Round fixture counts upward.'},
 {topic:'Numerical analysis',match:/newton|bisection|secant|simpson|trapezoid|interpolation/i,methods:'Choose method explicitly requested. Bisection needs sign-changing continuous bracket; Newton requires nonzero derivative; secant distinct function values; Simpson 1/3 even equal subintervals. Verify residual or approximation error where possible.'}
@@ -28,6 +28,20 @@ export function scanTrapHints(stem){
  return TRAPS.filter(([pattern])=>pattern.test(stem)).map(([,hint])=>hint);
 }
 
+// V3 only: return actual method content first, not a truncated generic preamble.
+export function retrieveV3MethodGuidance(question){
+ const stem=stemOf(question);
+ const targeted=[];
+ if(/\bseries RLC\b/i.test(stem)&&/\bimpedance\b/i.test(stem))targeted.push('Series RLC: magnitude = sqrt(R²+(XL−XC)²); keep reactance sign.');
+ if(/\b(?:two.wire|loop resistance)\b/i.test(stem)&&/\bDC\b/i.test(stem))targeted.push('Equal two-wire DC loop: R=2ρℓ/A for one-way length; not for total conductor length.');
+ if(/\bgeometric (?:progression|series|sequence)\b/i.test(stem))targeted.push('Finite GP: S=a(1−r^n)/(1−r), or na if r=1; distinguish finite and infinite sums.');
+ if(/\b(?:series|parallel)\b/i.test(stem)&&/\bload resistor\b/i.test(stem))targeted.push('Loaded divider: reduce the parallel load combination first, then use voltage division across that equivalent resistance.');
+ const methods=METHODS.filter(x=>x.match.test(stem)).slice(0,3).map(x=>x.topic+': '+x.methods);
+ const traps=scanTrapHints(stem).slice(0,2);
+ const output=[];let size=0;
+ for(const entry of [...targeted,...methods,...traps])if(size+entry.length+1<=700){output.push(entry);size+=entry.length+1;}
+ return output.join('\n')||'No curated method matched; derive from first principles and use only registered relationships.';
+}
 export function retrieveOwnerMethods(questions){
  const output=['For every input: read the entire stem and all choices before declaring missing information. Identify the requested quantity; distinguish essential data from redundant or implicitly derivable data. Try alternative valid equations, cancellation, standard explicitly applicable relationships and logical elimination. Do not invent values or reconstruct unreadable text from guesses. If a unique result follows, answer and explain the derivation; if an assumption is necessary, label it and report conditional results; flag only unresolved essential ambiguity. Choices may check a derivation but must not manufacture missing givens.\n'];let remaining=4200-output[0].length;
  for(const [i,q] of questions.slice(0,20).entries()){
@@ -45,6 +59,13 @@ export function retrieveOwnerMethods(questions){
 // canonical Vault entries. Do not read the answer options, stored worked answers,
 // or previous final numbers. A candidate is a hypothesis, not a verified answer.
 const CANDIDATES=[
+[/\blossless transmission line\b/i,/\b(?:characteristic impedance|surge impedance)\b/i,['Surge Impedance & SIL (Surge Impedance Loading)']],
+[/\b(?:dc shunt motor|dc motor)\b/i,/\b(?:back emf|armature current|field current)\b/i,['DC Generator EMF & Motor Back-EMF',"Kirchhoff's current and voltage laws"]],
+[/\bsynchronous generator\b/i,/\b(?:poles|frequency|synchronous speed)\b/i,['Synchronous Speed & Induction Motor Slip']],
+[/\b(?:two.wire|conductor|resistivity)\b/i,/\b(?:loop resistance|conductor resistance|resistivity)\b/i,['Conductor resistance and temperature']],
+[/\b(?:resistor|resistance)\b/i,/\b(?:parallel|series)\b/i,['Series and parallel resistance']],
+[/\b(?:capacitor|capacitance)\b/i,/\b(?:stores? .*energy|stored energy|energy stored|energy in)\b/i,['Energy Stored in Inductor & Capacitor']],
+
 [/\b(?:power factor|pf)\b/i,/\b(?:capacitor|compensat|correct|improv)/i,['Power Factor Correction Capacitor kVAR']],
 [/\btransformer\b/i,/\b(?:fault|short.circuit current)\b/i,['Symmetrical Three-Phase Fault Current','Three-phase distribution transformer rated current']],
 [/\btransformer\b/i,/\b(?:turns|emf|voltage ratio)\b/i,['Transformer EMF Equation & Turns Ratio']],

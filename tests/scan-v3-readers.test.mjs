@@ -224,3 +224,13 @@ test('adaptive recovery uses smaller unresolved groups and skips rate-limited pr
  assert.equal(r.reply.missingIds.length,0);
  assert.ok(!r.seen[2].body.includes('"id":"part0"'));
 });
+
+test('V3 receives targeted methods rather than a truncated generic preamble',async()=>{
+ const {retrieveV3MethodGuidance,identifyOwnerMethodCandidates}=await import('../api/_knowledge/method-bank.js');
+ assert.match(retrieveV3MethodGuidance('A water pump delivers fluid against a head. Determine shaft input power.'),/pump shaft input divides by pump efficiency/);
+ assert.match(retrieveV3MethodGuidance('A series RLC circuit has resistance. Determine impedance.'),/sqrt\(R²/);
+ assert.match(retrieveV3MethodGuidance('A two-wire DC circuit. Determine loop resistance.'),/2ρℓ\/A/);
+ const result=identifyOwnerMethodCandidates('A lossless transmission line. Determine characteristic impedance.',[{title:'Surge Impedance & SIL (Surge Impedance Loading)'}]);
+ assert.equal(result.state,'candidate');
+ assert.equal(result.candidates[0].title,'Surge Impedance & SIL (Surge Impedance Loading)');
+});
