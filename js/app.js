@@ -269,6 +269,198 @@
         "Zero velocity at one instant"
       ],
       "solution": "Newton's second law for the center of mass: ΣF=ma."
+    },
+    {
+      "id": "ve-retired-quiz-10871",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "An investment of ₱23000 earns 7.6% effective annual interest for 4 years. Find future value. (Choose the closest value.)",
+      "answer": "30830.24 PHP",
+      "distractors": [
+        "29992 PHP",
+        "17158.48 PHP",
+        "28652.64 PHP"
+      ],
+      "solution": "F = P(1+i)ⁿ = 23000(1 + 7.6/100)^4 PHP. Closest answer: 30830.24 PHP."
+    },
+    {
+      "id": "ve-retired-quiz-10872",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Equipment costs ₱115000, salvage ₱11500, life 10 years. Find annual straight-line depreciation. (Choose the closest value.)",
+      "answer": "10350 PHP/year",
+      "distractors": [
+        "11500 PHP/year",
+        "12650 PHP/year",
+        "12109.5 PHP/year"
+      ],
+      "solution": "Annual straight-line depreciation = (cost − salvage)/life = (115000 − 11500)/10 PHP/year. Closest answer: 10350 PHP/year."
+    },
+    {
+      "id": "ve-retired-quiz-10873",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Deposit ₱2300 at each year-end for 6 years at 7.3% annual interest. Find future worth immediately after last deposit. (Choose the closest value.)",
+      "answer": "16577.45 PHP",
+      "distractors": [
+        "10862.24 PHP",
+        "13800 PHP",
+        "3510.154 PHP"
+      ],
+      "solution": "Ordinary annuity future value F = A[(1+i)ⁿ−1]/i, i = 7.3/100; F = 2300[(1+i)^6−1]/i PHP. Closest answer: 16577.45 PHP."
+    },
+    {
+      "id": "ve-retired-quiz-10886",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "An investment of ₱24000 earns 7.8% effective annual interest for 5 years. Find future value. (Choose the closest value.)",
+      "answer": "34938.56 PHP",
+      "distractors": [
+        "32410.54 PHP",
+        "33360 PHP",
+        "16486.08 PHP"
+      ],
+      "solution": "F = P(1+i)ⁿ = 24000(1 + 7.8/100)^5 PHP. Closest answer: 34938.56 PHP."
+    },
+    {
+      "id": "ve-retired-quiz-10887",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Equipment costs ₱120000, salvage ₱12000, life 11 years. Find annual straight-line depreciation. (Choose the closest value.)",
+      "answer": "9818.182 PHP/year",
+      "distractors": [
+        "10909.09 PHP/year",
+        "12000 PHP/year",
+        "10800 PHP/year"
+      ],
+      "solution": "Annual straight-line depreciation = (cost − salvage)/life = (120000 − 12000)/11 PHP/year. Closest answer: 9818.182 PHP/year."
+    },
+    {
+      "id": "ve-retired-quiz-10888",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Deposit ₱2400 at each year-end for 7 years at 7.4% annual interest. Find future worth immediately after last deposit. (Choose the closest value.)",
+      "answer": "21025.17 PHP",
+      "distractors": [
+        "16800 PHP",
+        "12755.86 PHP",
+        "3955.863 PHP"
+      ],
+      "solution": "Ordinary annuity future value F = A[(1+i)ⁿ−1]/i, i = 7.4/100; F = 2400[(1+i)^7−1]/i PHP. Closest answer: 21025.17 PHP."
+    },
+    {
+      "id": "ve-retired-quiz-10889",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A mass 16 kg of ideal air at 370 K occupies 2.4 m³. With R=287 J/(kg·K), find absolute pressure. (Choose the closest value.)",
+      "answer": "707.9333 kPa",
+      "distractors": [
+        "4077.696 kPa",
+        "707933.3 kPa",
+        "44.24583 kPa"
+      ],
+      "solution": "Ideal gas law P = mRT/V = 16 × 287 × 370/2.4 Pa; divide by 1000 to obtain kPa. Closest answer: 707.9333 kPa."
+    },
+    {
+      "id": "ve-retired-quiz-10890",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A reversible heat engine operates between 640 K and 294 K. Determine maximum thermal efficiency. (Choose the closest value.)",
+      "answer": "54.0625 %",
+      "distractors": [
+        "217.6871 %",
+        "45.9375 %",
+        "117.6871 %"
+      ],
+      "solution": "Carnot efficiency = 100(1 − Tc/Th) = 100(1 − 294/640) percent; both temperatures are absolute. Closest answer: 54.0625 %."
+    },
+    {
+      "id": "ve-retired-quiz-10891",
+      "subject": "ESAS",
+      "topic": "Basic Thermodynamics",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A closed system receives 120 kJ heat and does 24 kJ work. Neglect kinetic/potential changes. Find internal energy increase. (Choose the closest value.)",
+      "answer": "96 kJ",
+      "distractors": [
+        "144 kJ",
+        "-96 kJ",
+        "120 kJ"
+      ],
+      "solution": "First law for the closed system: ΔU = Q − W = 120 − 24 kJ (work done by the system is positive). Closest answer: 96 kJ."
+    },
+    {
+      "id": "ve-retired-quiz-20155",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "What is the annual straight-line depreciation amount?",
+      "answer": "Depreciable cost divided by useful life",
+      "distractors": [
+        "Salvage value divided by purchase price",
+        "Original cost multiplied by interest rate",
+        "Annual revenue minus variable cost"
+      ],
+      "solution": "Depreciable cost is purchase basis less salvage value."
+    },
+    {
+      "id": "ve-retired-quiz-20211",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "What is the SI unit of power?",
+      "answer": "Watt",
+      "distractors": [
+        "Newton",
+        "Joule",
+        "Pascal"
+      ],
+      "solution": "Power is energy transferred per unit time."
+    },
+    {
+      "id": "ve-retired-quiz-20212",
+      "subject": "ESAS",
+      "topic": "Engineering Mechanics",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "What is the SI unit of pressure?",
+      "answer": "Pascal",
+      "distractors": [
+        "Coulomb",
+        "Watt",
+        "Joule"
+      ],
+      "solution": "One pascal equals one newton per square meter."
     }
   ],
   "MATH": [
@@ -431,6 +623,198 @@
         "P(A)=P(B)"
       ],
       "solution": "Independence means the joint probability equals the product of the marginal probabilities."
+    },
+    {
+      "id": "ve-retired-quiz-10622",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Calculate the determinant of matrix [19, 18; 2, 20]. (Choose the closest value.)",
+      "answer": "344",
+      "distractors": [
+        "-344",
+        "416",
+        "380"
+      ],
+      "solution": "det = ad − bc = 19 × 20 − 18 × 2. Closest answer: 344."
+    },
+    {
+      "id": "ve-retired-quiz-10628",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Find the real part of (18+j19)/(2+j3). (Choose the closest value.)",
+      "answer": "7.153846",
+      "distractors": [
+        "-1.230769",
+        "-1.615385",
+        "9"
+      ],
+      "solution": "Multiply numerator and denominator by the conjugate of the denominator. Real part = (ac + bd)/(c²+d²) = (18 × 2 + 19 × 3)/(2² + 3²). Closest answer: 7.153846."
+    },
+    {
+      "id": "ve-retired-quiz-10629",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Find the magnitude of the cross product of (18, 19, 0) and (0, 1, 2). (Choose the closest value.)",
+      "answer": "55.35341",
+      "distractors": [
+        "56",
+        "18",
+        "58.5235"
+      ],
+      "solution": "A×B = (Ay Bz − Az By, Az Bx − Ax Bz, Ax By − Ay Bx). Here |A×B| = √[(19 × 2 − 0 × 1)² + (0 × 0 − 18 × 2)² + (18 × 1 − 19 × 0)²]. Closest answer: 55.35341."
+    },
+    {
+      "id": "ve-retired-quiz-10630",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Two triangle sides are 31 and 36; included angle 51°. Find opposite side. (Choose the closest value.)",
+      "answer": "29.19515",
+      "distractors": [
+        "60.51151",
+        "47.50789",
+        "67"
+      ],
+      "solution": "Law of cosines: c = √(a²+b²−2ab cos θ) = √(31² + 36² − 2 × 31 × 36 × cos(51°)). Closest answer: 29.19515."
+    },
+    {
+      "id": "ve-retired-quiz-10633",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A geometric progression begins at 19, ratio 1.42, 5 terms. Find sum. (Choose the closest value.)",
+      "answer": "215.9456",
+      "distractors": [
+        "77.25151",
+        "95",
+        "90.69714"
+      ],
+      "solution": "Geometric sum Sn = a(rⁿ−1)/(r−1) = 19(1.42^5−1)/(1.42−1). Closest answer: 215.9456."
+    },
+    {
+      "id": "ve-retired-quiz-10635",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Find volume of a right circular cone with radius 18 and height 21. (Choose the closest value.)",
+      "answer": "7125.132 cubic units",
+      "distractors": [
+        "10687.7 cubic units",
+        "21375.4 cubic units",
+        "395.8407 cubic units"
+      ],
+      "solution": "Cone volume = πr²h/3 = π × 18² × 21/3 cubic units. Closest answer: 7125.132 cubic units."
+    },
+    {
+      "id": "ve-retired-quiz-10643",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Find the real part of (19+j20)/(3+j4). (Choose the closest value.)",
+      "answer": "5.48",
+      "distractors": [
+        "6.333333",
+        "-0.64",
+        "-0.92"
+      ],
+      "solution": "Multiply numerator and denominator by the conjugate of the denominator. Real part = (ac + bd)/(c²+d²) = (19 × 3 + 20 × 4)/(3² + 4²). Closest answer: 5.48."
+    },
+    {
+      "id": "ve-retired-quiz-10644",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Find the magnitude of the cross product of (19, 20, 0) and (0, 2, 3). (Choose the closest value.)",
+      "answer": "91.06591",
+      "distractors": [
+        "98",
+        "38",
+        "99.46356"
+      ],
+      "solution": "A×B = (Ay Bz − Az By, Az Bx − Ax Bz, Ax By − Ay Bx). Here |A×B| = √[(20 × 3 − 0 × 2)² + (0 × 0 − 19 × 3)² + (19 × 2 − 20 × 0)²]. Closest answer: 91.06591."
+    },
+    {
+      "id": "ve-retired-quiz-10645",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "Two triangle sides are 32 and 37; included angle 52°. Find opposite side. (Choose the closest value.)",
+      "answer": "30.57963",
+      "distractors": [
+        "48.9183",
+        "62.05551",
+        "69"
+      ],
+      "solution": "Law of cosines: c = √(a²+b²−2ab cos θ) = √(32² + 37² − 2 × 32 × 37 × cos(52°)). Closest answer: 30.57963."
+    },
+    {
+      "id": "ve-retired-quiz-20102",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "What is the sum of roots of ax²+bx+c=0 with a nonzero?",
+      "answer": "−b/a",
+      "distractors": [
+        "c/a",
+        "b/a",
+        "−c/a"
+      ],
+      "solution": "Vieta's formulas give the negative coefficient ratio."
+    },
+    {
+      "id": "ve-retired-quiz-20103",
+      "subject": "MATH",
+      "topic": "Algebra and Complex Numbers",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "When does a real quadratic have two distinct real roots?",
+      "answer": "Its discriminant is positive",
+      "distractors": [
+        "Its leading coefficient is negative",
+        "Its discriminant is zero",
+        "Its discriminant is negative"
+      ],
+      "solution": "The quadratic formula has two distinct real square-root branches."
+    },
+    {
+      "id": "ve-retired-quiz-20150",
+      "subject": "MATH",
+      "topic": "Probability, Statistics and Data Analysis",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "What does a correlation coefficient of zero imply in general?",
+      "answer": "No linear correlation, but nonlinear dependence may exist",
+      "distractors": [
+        "The variables must be identical",
+        "The variables are always independent",
+        "The variables are perfectly negatively correlated"
+      ],
+      "solution": "Zero covariance does not rule out nonlinear dependence."
     }
   ],
   "EE": [
@@ -593,6 +977,198 @@
         "The core permeability becomes zero"
       ],
       "solution": "Induced EMF depends on the rate of change of magnetic flux."
+    },
+    {
+      "id": "ve-retired-quiz-10271",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A series RL load has R=24 Ω, X_L=27 Ω and supply 215 V RMS. Find real power. (Choose the closest value.)",
+      "answer": "850.1149 W",
+      "distractors": [
+        "956.3793 W",
+        "1926.042 W",
+        "1279.592 W"
+      ],
+      "solution": "P = V²R/(R² + XL²) = 215² × 24/(24² + 27²) W. Closest answer: 850.1149 W."
+    },
+    {
+      "id": "ve-retired-quiz-10272",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A balanced three-phase 475 V line-to-line load draws 48 A at 0.89 lagging PF. Find real input power. (Choose the closest value.)",
+      "answer": "35.14677 kW",
+      "distractors": [
+        "39.49076 kW",
+        "20.292 kW",
+        "60.876 kW"
+      ],
+      "solution": "P = √3 VL IL PF/1000 = √3 × 475 × 48 × 0.89/1000 kW. Closest answer: 35.14677 kW."
+    },
+    {
+      "id": "ve-retired-quiz-10282",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A series RLC circuit has 58 mH, 29 μF and 7.8 Ω. Find the quality factor at resonance. (Choose the closest value.)",
+      "answer": "5.733508",
+      "distractors": [
+        "348.8266",
+        "0.1744133",
+        "0.1813094"
+      ],
+      "solution": "Q = √(L/C)/R = √(58 × 10⁻³/(29 × 10⁻⁶))/7.8. Closest answer: 5.733508."
+    },
+    {
+      "id": "ve-retired-quiz-10285",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "An initially uncharged 290 μF capacitor charges through 5.8 kΩ from 58 V DC. Find capacitor voltage after 4 time constants. (Choose the closest value.)",
+      "answer": "56.93769 V",
+      "distractors": [
+        "1.062307 V",
+        "12.82955 V",
+        "58 V"
+      ],
+      "solution": "At t = 4 RC, Vc = V(1 − exp(−t/RC)) = 58[1 − exp(−4)] V. Closest answer: 56.93769 V."
+    },
+    {
+      "id": "ve-retired-quiz-10286",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A series RL load has R=25 Ω, X_L=28 Ω and supply 220 V RMS. Find real power. (Choose the closest value.)",
+      "answer": "858.7651 W",
+      "distractors": [
+        "1936 W",
+        "961.8169 W",
+        "1289.407 W"
+      ],
+      "solution": "P = V²R/(R² + XL²) = 220² × 25/(25² + 28²) W. Closest answer: 858.7651 W."
+    },
+    {
+      "id": "ve-retired-quiz-10287",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A balanced three-phase 480 V line-to-line load draws 50 A at 0.9 lagging PF. Find real input power. (Choose the closest value.)",
+      "answer": "37.4123 kW",
+      "distractors": [
+        "64.8 kW",
+        "21.6 kW",
+        "41.56922 kW"
+      ],
+      "solution": "P = √3 VL IL PF/1000 = √3 × 480 × 50 × 0.9/1000 kW. Closest answer: 37.4123 kW."
+    },
+    {
+      "id": "ve-retired-quiz-10288",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A 150 kW inductive load at 0.8 PF is corrected to 0.95 lagging. Find the capacitor rating. (Choose the closest value.)",
+      "answer": "63.19738 kvar",
+      "distractors": [
+        "49.30262 kvar",
+        "112.5 kvar",
+        "22.5 kvar"
+      ],
+      "solution": "Qc = P[tan(arccos PF1) − tan(arccos PF2)] = 150[tan(arccos 0.8) − tan(arccos 0.95)] kvar. Closest answer: 63.19738 kvar."
+    },
+    {
+      "id": "ve-retired-quiz-10297",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "A series RLC circuit has 60 mH, 30 μF and 8 Ω. Find the quality factor at resonance. (Choose the closest value.)",
+      "answer": "5.59017",
+      "distractors": [
+        "357.7709",
+        "0.1788854",
+        "0.1767767"
+      ],
+      "solution": "Q = √(L/C)/R = √(60 × 10⁻³/(30 × 10⁻⁶))/8. Closest answer: 5.59017."
+    },
+    {
+      "id": "ve-retired-quiz-10300",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "question": "An initially uncharged 300 μF capacitor charges through 6 kΩ from 60 V DC. Find capacitor voltage after 1 time constant. (Choose the closest value.)",
+      "answer": "37.92723 V",
+      "distractors": [
+        "44.37486 V",
+        "22.07277 V",
+        "60 V"
+      ],
+      "solution": "At t = 1 RC, Vc = V(1 − exp(−t/RC)) = 60[1 − exp(−1)] V. Closest answer: 37.92723 V."
+    },
+    {
+      "id": "ve-retired-quiz-20020",
+      "subject": "EE",
+      "topic": "Electric Circuits 2",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "For a balanced wye load, how does line current compare with phase current?",
+      "answer": "They are equal",
+      "distractors": [
+        "They are always opposite",
+        "Line current is √3 times phase current",
+        "Line current is one-third phase current"
+      ],
+      "solution": "Each line is in series with one phase."
+    },
+    {
+      "id": "ve-retired-quiz-20098",
+      "subject": "EE",
+      "topic": "Electronics",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "What characterizes a stable continuous-time finite-dimensional LTI system's poles for asymptotic stability?",
+      "answer": "All poles strictly in the left half-plane",
+      "distractors": [
+        "All poles strictly in the right half-plane",
+        "All poles at the origin",
+        "Any poles on the imaginary axis"
+      ],
+      "solution": "Left-half-plane natural modes decay exponentially."
+    },
+    {
+      "id": "ve-retired-quiz-20099",
+      "subject": "EE",
+      "topic": "Electronics",
+      "difficulty": "easy",
+      "itemType": "THEORY",
+      "quizType": "THEORY",
+      "question": "What is the main function of a rectifier?",
+      "answer": "Convert AC to unidirectional electrical output",
+      "distractors": [
+        "Store magnetic energy only",
+        "Convert DC to AC",
+        "Measure rotor slip"
+      ],
+      "solution": "Rectification allows current of one output polarity."
     }
   ]
 };
