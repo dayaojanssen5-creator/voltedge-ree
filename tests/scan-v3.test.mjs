@@ -13,3 +13,7 @@ test('diagram never uses text-only check',()=>{let called=false;const r=finishV3
 test('original transcription wins',()=>assert.equal(finishV3Candidate({...candidate,question:'changed'},q,{choices}).question,q.question));
 test('checker crash preserves candidate',()=>assert.equal(finishV3Candidate(candidate,q,{choices,check:()=>{throw Error('fail');}}).verificationStatus,'check-unavailable'));
 test('prompt asks for target before calculation',()=>assert.ok(buildV3Prompt(true,'auto').includes('First identify the exact requested quantity')));
+test('choice parser crash does not crash candidate processing',()=>{const r=finishV3Candidate(candidate,q,{choices:()=>{throw Error('malformed OCR');}});assert.equal(r.verificationStatus,'choice-unconfirmed');assert.equal(r.answer,candidate.answer);});
+test('null choices fail closed',()=>assert.equal(finishV3Candidate(candidate,q,{choices:()=>null}).verificationStatus,'choice-unconfirmed'));
+test('duplicate choice letters fail closed',()=>assert.equal(finishV3Candidate(candidate,q,{choices:()=>[opts[0],opts[1],opts[1],opts[3]]}).verificationStatus,'choice-unconfirmed'));
+test('null choice entry fails closed',()=>assert.equal(finishV3Candidate(candidate,q,{choices:()=>[null,...opts.slice(1)]}).verificationStatus,'choice-unconfirmed'));
