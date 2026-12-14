@@ -1,18 +1,32 @@
 // Independent arithmetic, not independent proof of AI-selected inputs or model.
-export const PYTHON_GUIDANCE='When an exact supported model applies, supply pythonPlan: {model, givens: {quantity_name:{value:number,unit:string}}, output_unit:string}. Use original stated quantities and units, never choice values or executable code. Omit the plan otherwise. Models and givens: electron_escape_speed(work_function in eV or J); center_tap_rectifier_dc_current(half_secondary_rms,load_resistance); center_tap_rectifier_piv(half_secondary_rms); bridge_rectifier_piv(secondary_rms); ohm_voltage(current,resistance); ohm_current(voltage,resistance); resistor_power_voltage(voltage,resistance); resistor_power_current(current,resistance). Rectifier models require ideal diodes, sinusoidal source and unfiltered output; half-secondary voltage means RMS of each half, not end-to-end. Distinguish average current and diode PIV. Resistor models require actual resistor voltage/current. Omit ambiguous or image-dependent models. Output unit must be the requested unit. Alternatively use model symbolic with relations:[one to three registered IDs], target:exact unknown variable name, givens and output_unit. Choose only related equations with stated applicability. DC circuit: dc_ohm(voltage,current,resistance), dc_power(power,voltage,current), constant_power_energy(energy,power,time). Ideal single-phase transformer: ideal_transformer_voltage(primary_voltage,secondary_voltage,primary_turns,secondary_turns), ideal_transformer_current(primary_current,secondary_current,primary_turns,secondary_turns), ideal_transformer_secondary_va(secondary_va,secondary_voltage,secondary_current). Induction motor in positive motoring slip below 1: synchronous_speed(synchronous_rpm,frequency,poles), motor_slip(synchronous_rpm,rotor_rpm,slip), rotor_frequency(rotor_frequency,frequency,slip). Incompressible flow: incompressible_flow(flow,area,speed). Rectangle: rectangle_area(area,length,width). Use turns and poles as count units, rpm, Hz, pu or %, VA/kVA, m² or cm², m³/s or L/s, s/h, J/Wh as appropriate. Supply only actual givens, not precomputed intermediates. Never supply formula strings or arbitrary expressions. Additional relations: balanced sinusoidal AC three_phase_va(apparent_power,line_voltage,line_current), ac_real_power(real_power,apparent_power,power_factor), ac_power_triangle(apparent_power,real_power,reactive_magnitude). For three-phase VA use explicitly balanced load and line RMS quantities; reactive magnitude is unsigned, not signed Q; do not use triangle for distortion. Transformer loss family: transformer_output(output_power,rated_va,load_fraction,power_factor), transformer_copper_loss(copper_loss,full_load_copper_loss,load_fraction), transformer_efficiency(efficiency,output_power,core_loss,copper_loss). Assume constant core loss and copper loss proportional to load fraction squared, rated-or-below operation; do not use for maximum-efficiency conditions without separate justification. Motor family: rotor_copper_loss(rotor_copper_loss,airgap_power,slip), rotor_developed_power(developed_power,airgap_power,slip); air-gap power is not electrical input; developed power excludes shaft rotational losses. Fractions efficiency, load_fraction and power_factor must be in (0,1]; use var/kvar for reactive magnitude.';
-const MODELS=new Set(['symbolic','electron_escape_speed','center_tap_rectifier_dc_current','center_tap_rectifier_piv','bridge_rectifier_piv','ohm_voltage','ohm_current','resistor_power_voltage','resistor_power_current']);
+export const PYTHON_GUIDANCE='When an exact supported model applies, supply pythonPlan: {model, givens: {quantity_name:{value:number,unit:string}}, output_unit:string}. Use original stated quantities and units, never choice values or executable code. Omit the plan otherwise. Models and givens: electron_escape_speed(work_function in eV or J); center_tap_rectifier_dc_current(half_secondary_rms,load_resistance); center_tap_rectifier_piv(half_secondary_rms); bridge_rectifier_piv(secondary_rms); ohm_voltage(current,resistance); ohm_current(voltage,resistance); resistor_power_voltage(voltage,resistance); resistor_power_current(current,resistance). Rectifier models require ideal diodes, sinusoidal source and unfiltered output; half-secondary voltage means RMS of each half, not end-to-end. Distinguish average current and diode PIV. Resistor models require actual resistor voltage/current. Omit ambiguous or image-dependent models. Output unit must be the requested unit. Alternatively use model symbolic with relations:[one to three registered IDs], target:exact unknown variable name, givens and output_unit. Choose only related equations with stated applicability. DC circuit: dc_ohm(voltage,current,resistance), dc_power(power,voltage,current), constant_power_energy(energy,power,time). Ideal single-phase transformer: ideal_transformer_voltage(primary_voltage,secondary_voltage,primary_turns,secondary_turns), ideal_transformer_current(primary_current,secondary_current,primary_turns,secondary_turns), ideal_transformer_secondary_va(secondary_va,secondary_voltage,secondary_current). Induction motor in positive motoring slip below 1: synchronous_speed(synchronous_rpm,frequency,poles), motor_slip(synchronous_rpm,rotor_rpm,slip), rotor_frequency(rotor_frequency,frequency,slip). Incompressible flow: incompressible_flow(flow,area,speed). Rectangle: rectangle_area(area,length,width). Use turns and poles as count units, rpm, Hz, pu or %, VA/kVA, m² or cm², m³/s or L/s, s/h, J/Wh as appropriate. Supply only actual givens, not precomputed intermediates. Never supply formula strings or arbitrary expressions. Additional relations: balanced sinusoidal AC three_phase_va(apparent_power,line_voltage,line_current), ac_real_power(real_power,apparent_power,power_factor), ac_power_triangle(apparent_power,real_power,reactive_magnitude). For three-phase VA use explicitly balanced load and line RMS quantities; reactive magnitude is unsigned, not signed Q; do not use triangle for distortion. Transformer loss family: transformer_output(output_power,rated_va,load_fraction,power_factor), transformer_copper_loss(copper_loss,full_load_copper_loss,load_fraction), transformer_efficiency(efficiency,output_power,core_loss,copper_loss). Assume constant core loss and copper loss proportional to load fraction squared, rated-or-below operation; do not use for maximum-efficiency conditions without separate justification. Motor family: rotor_copper_loss(rotor_copper_loss,airgap_power,slip), rotor_developed_power(developed_power,airgap_power,slip); air-gap power is not electrical input; developed power excludes shaft rotational losses. Fractions efficiency, load_fraction and power_factor must be in (0,1]; use var/kvar for reactive magnitude.'+" Additional registered symbolic IDs (only use under their physical assumptions): bjt_gain(collector_current,base_current,beta_gain); bjt_kcl(emitter_current,collector_current,base_current); buck_ideal(output_voltage,input_voltage,duty_cycle); boost_ideal(output_voltage,input_voltage,duty_cycle); noninverting_gain(voltage_gain,feedback_resistance,ground_resistance); capacitor_energy(energy,capacitance,voltage); rc_time_constant(time_constant,resistance,capacitance); bridge_average_ideal(dc_voltage,secondary_rms); axial_stress(stress,force,area); axial_strain(strain,extension,original_length); hooke_axial(stress,strain,young_modulus); kinetic_energy(energy,mass,speed); right_triangle(hypotenuse,leg_a,leg_b); triangle_area(area,base,height); ap_nth(nth_term,first_term,term_count,common_difference); ap_sum(series_sum,first_term,nth_term,term_count). BJT forward-active current magnitudes; ideal buck/boost steady CCM; noninverting ideal linear negative-feedback opamp; linear capacitance, single RC time constant; ideal unfiltered sinusoidal full-wave bridge; uniform axial tension and linear elasticity for Hooke; nonrelativistic kinetic energy; right triangle; positive increasing arithmetic progression only, unit 1 for terms and difference, terms for count. Fixed models: halfwave_nonideal_avg(secondary_rms,forward_voltage,series_resistance,diode_resistance,load_resistance) uses constant forward drop and linear resistances, sinusoidal unfiltered half-wave; rotary_adjacent_voltage_ratio(phase_count) uses equally spaced rings and ideal sinusoidal induced voltage; rotary_line_current_ratio(phase_count,efficiency,power_factor) assumes balanced AC input to DC output, ring-neutral phase voltage and given efficiency/PF. Use phases for ring count (3/6/12), unit 1 or % for ratio. Units F/µF/nF/pF, Pa/MPa/GPa, N/kN, kg/g, mm/mm². If a plan lacks an input, omit that given rather than invent it. Do not claim full verification.";
+const MODELS=new Set(['halfwave_nonideal_avg','rotary_adjacent_voltage_ratio','rotary_line_current_ratio','symbolic','electron_escape_speed','center_tap_rectifier_dc_current','center_tap_rectifier_piv','bridge_rectifier_piv','ohm_voltage','ohm_current','resistor_power_voltage','resistor_power_current']);
 const SYMBOLIC_FAMILIES=[
  {dc_ohm:['voltage','current','resistance'],dc_power:['power','voltage','current'],constant_power_energy:['energy','power','time']},
  {ideal_transformer_voltage:['primary_voltage','secondary_voltage','primary_turns','secondary_turns'],ideal_transformer_current:['primary_current','secondary_current','primary_turns','secondary_turns'],ideal_transformer_secondary_va:['secondary_va','secondary_voltage','secondary_current']},
  {synchronous_speed:['synchronous_rpm','frequency','poles'],motor_slip:['synchronous_rpm','rotor_rpm','slip'],rotor_frequency:['rotor_frequency','frequency','slip'],rotor_copper_loss:['rotor_copper_loss','airgap_power','slip'],rotor_developed_power:['developed_power','airgap_power','slip']},
  {three_phase_va:['apparent_power','line_voltage','line_current'],ac_real_power:['real_power','apparent_power','power_factor'],ac_power_triangle:['apparent_power','real_power','reactive_magnitude']},
  {transformer_output:['output_power','rated_va','load_fraction','power_factor'],transformer_copper_loss:['copper_loss','full_load_copper_loss','load_fraction'],transformer_efficiency:['efficiency','output_power','core_loss','copper_loss']},
- {incompressible_flow:['flow','area','speed']},{rectangle_area:['area','length','width']}
+ {incompressible_flow:['flow','area','speed']},{rectangle_area:['area','length','width']},
+ ...[{"bjt_gain":["collector_current","base_current","beta_gain"],"bjt_kcl":["emitter_current","collector_current","base_current"]},{"buck_ideal":["output_voltage","input_voltage","duty_cycle"]},{"boost_ideal":["output_voltage","input_voltage","duty_cycle"]},{"noninverting_gain":["voltage_gain","feedback_resistance","ground_resistance"]},{"capacitor_energy":["energy","capacitance","voltage"]},{"rc_time_constant":["time_constant","resistance","capacitance"]},{"bridge_average_ideal":["dc_voltage","secondary_rms"]},{"axial_stress":["stress","force","area"],"axial_strain":["strain","extension","original_length"],"hooke_axial":["stress","strain","young_modulus"]},{"kinetic_energy":["energy","mass","speed"]},{"right_triangle":["hypotenuse","leg_a","leg_b"]},{"triangle_area":["area","base","height"]},{"ap_nth":["nth_term","first_term","term_count","common_difference"],"ap_sum":["series_sum","first_term","nth_term","term_count"]}]
 ];
 // Conservative screening of explicitly incompatible contexts; not proof of model selection.
 function expandedApplicability(plan,stem){
+ if(plan.model==='halfwave_nonideal_avg')return /\bhalf[- ]wave\b/i.test(stem)&&/\brectifier\b/i.test(stem)&&!/\b(?:capacitor filter|filtered output|inductive load|full[- ]wave)\b/i.test(stem);
+ if(plan.model.startsWith('rotary_'))return /\b(?:rotary|synchronous)\s+converter\b/i.test(stem)&&/\b(?:rings?|slip rings?)\b/i.test(stem)&&!/\b(?:inverted|inverter|dc[- ]to[- ]ac|unbalanced)\b/i.test(stem);
  if(plan.model!=='symbolic')return true;
  const ids=plan.relations;
+ if(ids.some(x=>x.startsWith('bjt_'))&&(!/\b(?:bjt|transistor)\b/i.test(stem)||/\b(?:saturated|saturation|cutoff|mosfet|jfet)\b/i.test(stem)))return false;
+ if(ids.includes('buck_ideal')&&(!/\bbuck\b/i.test(stem)||!/\bideal\b/i.test(stem)||!/\b(?:ccm|continuous conduction)\b/i.test(stem)||/\bbuck[- ]boost\b|\bdiscontinuous\b/i.test(stem)))return false;
+ if(ids.includes('boost_ideal')&&(!/\bboost\b/i.test(stem)||!/\bideal\b/i.test(stem)||!/\b(?:ccm|continuous conduction)\b/i.test(stem)||/\bbuck[- ]boost\b|\bdiscontinuous\b/i.test(stem)))return false;
+ if(ids.includes('noninverting_gain')&&(!/\bnon[- ]?inverting\b/i.test(stem)||!/\b(?:op[- ]?amp|operational amplifier)\b/i.test(stem)||/\b(?:saturat\w*|slew|clipping)\b/i.test(stem)))return false;
+ if(ids.includes('bridge_average_ideal')&&(!/\bbridge\b/i.test(stem)||!/\brectifier\b/i.test(stem)||!/\bideal\b/i.test(stem)||/\b(?:scr|controlled|forward drop|filter capacitor|filtered output|center[- ]tap)\b/i.test(stem)))return false;
+ if(ids.includes('capacitor_energy')&&(!/\bcapacitor\b/i.test(stem)||/\b(?:nonlinear|variable capacitance)\b/i.test(stem)))return false;
+ if(ids.includes('rc_time_constant')&&(!/\b(?:rc|resistor.capacitor)\b/i.test(stem)||/\b(?:rlc|multiple capacitors)\b/i.test(stem)))return false;
+ if(ids.some(x=>['axial_stress','axial_strain','hooke_axial'].includes(x))&&(!/\b(?:axial|tension|tensile|elongation|young.s modulus)\b/i.test(stem)||/\b(?:shear|bending|plastic|compression|compressive)\b/i.test(stem)))return false;
+ if(ids.includes('kinetic_energy')&&/\b(?:relativistic|speed of light)\b/i.test(stem))return false;
+ if(ids.includes('right_triangle')&&!/\bright[- ](?:angle[d]?|triangle)\b/i.test(stem))return false;
+ if(ids.some(x=>x.startsWith('ap_'))&&(!/\b(?:arithmetic progression|arithmetic sequence|arithmetic series)\b/i.test(stem)||/\b(?:decreasing|negative|descending)\b/i.test(stem)))return false;
  const ac=ids.some(x=>['three_phase_va','ac_real_power','ac_power_triangle'].includes(x));
  if(ac&&/\b(?:unbalanced|non[- ]?sinusoidal|harmonic distortion|distorted|nonlinear load)\b/i.test(stem))return false;
  if(ids.includes('three_phase_va')&&(!/\b(?:three|3)[ -]?phase\b|3\s*φ/i.test(stem)||!/\b(?:balanced|symmetrical)\b/i.test(stem)||/\b(?:single|1)[ -]?phase\b/i.test(stem)))return false;
@@ -20,19 +34,41 @@ function expandedApplicability(plan,stem){
  if(ids.some(x=>['rotor_copper_loss','rotor_developed_power'].includes(x))&&(!/\binduction\s+(?:motor|machine)\b/i.test(stem)||/\b(?:generator|generating|plugging)\b/i.test(stem)))return false;
  return true;
 }
+// Bounded forward graph closure: use only registered variables, never manufacture values.
+function closure(ids,family,givens){
+ const known=new Set(Object.keys(givens));let changed=true;
+ while(changed){changed=false;for(const id of ids){const unknown=family[id].filter(k=>!known.has(k));if(unknown.length===1){known.add(unknown[0]);changed=true;}}}
+ return known;
+}
+function selectChain(ids,family,givens,target){
+ const keys=Object.keys(givens);
+ const valid=rs=>{const vars=new Set(rs.flatMap(id=>family[id]));const known=closure(rs,family,givens);return keys.every(k=>vars.has(k))&&vars.has(target)&&[...vars].every(k=>known.has(k));};
+ if(valid(ids))return ids;
+ // Expand only narrowly scoped, internally consistent families. Preserve other families.
+ if(!['dc_ohm','bjt_gain','ap_nth','axial_stress'].some(id=>Object.hasOwn(family,id)))return ids;
+ const all=Object.keys(family);const found=[];
+ for(let mask=1;mask<(1<<all.length);mask++){const rs=all.filter((_,i)=>mask&(1<<i));if(rs.length<=3&&valid(rs))found.push(rs);}
+ const size=Math.min(...found.map(x=>x.length)),minimal=found.filter(x=>x.length===size);
+ return minimal.length===1?minimal[0]:ids;
+}
 function symbolicPlan(p,givens){
  if(!Array.isArray(p.relations)||p.relations.length<1||p.relations.length>3||new Set(p.relations).size!==p.relations.length||typeof p.target!=='string'||Object.hasOwn(givens,p.target))return null;
  const family=SYMBOLIC_FAMILIES.find(f=>p.relations.every(id=>typeof id==='string'&&Object.hasOwn(f,id)));
  if(!family)return null;
- const variables=new Set(p.relations.flatMap(id=>family[id]));
+ const selected=selectChain(p.relations,family,givens,p.target);
+ const variables=new Set(selected.flatMap(id=>family[id]));
  if(!variables.has(p.target)||!Object.keys(givens).length||!Object.keys(givens).every(k=>variables.has(k)))return null;
- return {model:'symbolic',relations:[...p.relations],target:p.target,givens,output_unit:p.output_unit};
+ return {model:'symbolic',relations:[...selected],target:p.target,givens,output_unit:p.output_unit};
 }
 export function pythonRequests(items,batch,choices){
  return items.flatMap(item=>{
    const q=batch.find(q=>q.id===item.batchId),p=item.pythonPlan;
    if(!q||q.needsImage!==false||item.itemType==='THEORY'||!p||!MODELS.has(p.model)||!p.givens||typeof p.givens!=='object'||Array.isArray(p.givens)||typeof p.output_unit!=='string')return [];
-   const stem=q.question.split(/(?:^|\s)A[.)]\s+/)[0];
+   const raw=q.question;
+   const line=raw.match(/(?:^|\n)\s*A[.)]\s+/);
+   const marks=[...raw.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];
+   const start=marks.findIndex((m,i)=>marks.slice(i,i+4).map(t=>t[1]).join('')==='ABCD');
+   const stem=line?raw.slice(0,line.index):start>=0?raw.slice(0,marks[start].index):raw;
    if(p.model.startsWith('center_tap_')&&!/cent(?:er|re)[ -]?tap/i.test(stem))return [];
    if(p.model==='bridge_rectifier_piv'&&(!/\bbridge\b/i.test(stem)||/cent(?:er|re)[ -]?tap/i.test(stem)))return [];
    if(p.model==='electron_escape_speed'&&(!/\belectron/i.test(stem)||!/work function/i.test(stem)))return [];
@@ -57,7 +93,10 @@ export async function pythonBatch(records,{url,secret,fetcher=globalThis.fetch,t
    if(!Array.isArray(payload.results))return {status:'invalid-response',results};
    for(const r of payload.results){
       const expected=records.find(x=>x.id===r?.id);
-      if(!expected||results.has(r.id)||r.model!==expected.plan.model||r.unit!==expected.plan.output_unit||!Number.isFinite(r.value)||!['unique-match','no-matching-choice','ambiguous-choices','unparseable-choices'].includes(r.status)||r.status==='unique-match'&&!/^[ABCD]$/.test(r.letter))continue;
+      if(!expected||results.has(r.id))continue;
+      if(r.status==='missing-information'&&Array.isArray(r.missing)&&r.missing.length<=10&&r.missing.every(x=>typeof x==='string'&&/^[a-z][a-z_]{0,49}$/.test(x))){results.set(r.id,{status:r.status,missing:r.missing});continue;}
+      if(r.status==='unsupported-or-invalid'){results.set(r.id,{status:r.status});continue;}
+      if(r.model!==expected.plan.model||r.unit!==expected.plan.output_unit||!Number.isFinite(r.value)||!['unique-match','no-matching-choice','ambiguous-choices','unparseable-choices'].includes(r.status)||r.status==='unique-match'&&!/^[ABCD]$/.test(r.letter))continue;
       if(r.model==='symbolic'&&(r.target!==expected.plan.target||JSON.stringify(r.relations)!==JSON.stringify(expected.plan.relations)))continue;
       results.set(r.id,{model:r.model,value:r.value,unit:r.unit,status:r.status,letter:r.status==='unique-match'?r.letter:null,...(r.model==='symbolic'?{target:r.target,relations:r.relations}:{})});
    }
@@ -66,6 +105,7 @@ export async function pythonBatch(records,{url,secret,fetcher=globalThis.fetch,t
 }
 export function applyPythonCheck(candidate,computed){
  if(!computed)return candidate;
+ if(['missing-information','unsupported-or-invalid'].includes(computed.status))return {...candidate,pythonCheck:computed,verificationStatus:'python-'+computed.status,calculationChecked:false,reviewRequired:true};
  const letter=String(candidate.answer||'').match(/^([A-D])[.)]\s+/)?.[1];
  const verificationStatus=computed.status==='unique-match'?(letter===computed.letter?'python-agreement-conditional':'python-disagreement'):('python-'+computed.status);
  return {...candidate,pythonCheck:computed,verificationStatus,calculationChecked:false,reviewRequired:true};
