@@ -24,7 +24,7 @@ export async function solveItems(items,{calculate,sourceConfirmed=false}={}){
     const result=await calculate(conditional);
     const b=result?.branches;
     if(result?.conditional!==true||!Array.isArray(b)||b.length!==2||b[0].assumption!=="both-line"||b[1].assumption!=="both-phase"||b.some(x=>!Number.isFinite(x.value)||x.unit!==conditional.targetUnit))return base;
-    return {...base,conditionalBranches:b};
+    return {...base,conditionalBranches:b,conditional_branches:b,study_note_order:["both-line","both-phase"],pickedChoice:null};
    }catch{return base;}
  }
  const route=planItem(item);
@@ -39,7 +39,8 @@ export async function solveItems(items,{calculate,sourceConfirmed=false}={}){
  if(!c||!["exact-match","rounding-match","near-match","no-match","ambiguous-choices"].includes(c.status))return review("invalid-choice-status");
  const selected=["exact-match","rounding-match"].includes(c.status);
  if(selected&&(!/^[A-D]$/.test(c.letter)||item.choices.filter(x=>x.letter===c.letter).length!==1))return review("invalid-choice-letter");
- return {id,status:selected?"verified":c.status,letter:selected?c.letter:null,pythonVerified:true,result};
+ const source_binding={method_id:route.plan.method,solver_method:"forward_sympy",target:route.plan.target,target_unit:route.plan.targetUnit,bound_inputs:Object.fromEntries(Object.entries(route.plan.givens).map(([name,g])=>[name,{raw_value:g.value,unit:g.unit,role:name,evidence_status:"independently-source-matched"}]))};
+ return {id,status:selected?"verified":c.status,letter:selected?c.letter:null,pythonVerified:true,result,source_binding};
  }catch{return review("item-processing-failed");}
  }));
 }
