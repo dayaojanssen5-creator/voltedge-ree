@@ -916,12 +916,17 @@ export default async function handler(req, res) {
       if(!allowed)return res.status(403).json({error:'Scan is temporarily under maintenance for regular accounts.'});
     }
     let ownerMethodBank=false;
-    if(req.body?.ownerMethodBank===true && operation!=='extract'){
+    if((req.body?.ownerMethodBank===true || req.body?.scanVersion==='v3') && operation!=='extract'){
       try{
         const rr=await fetch(quotaUrl+'/rest/v1/ve_account_roles?select=role&user_id=eq.'+encodeURIComponent(account.id),{headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey},signal:AbortSignal.timeout(1500)});
         if(rr.ok){const rows=await rr.json();ownerMethodBank=Array.isArray(rows)&&rows.length===1&&rows[0].role==='owner';}
       }catch{}
     }
+    const requestedV3=req.body?.scanVersion==='v3';
+    if(requestedV3&&(!ownerMethodBank||operation!=='batch'))return res.status(403).json({error:'Scan V3 is restricted to authorized Owner batch testing.'});
+    const useV3=requestedV3&&ownerMethodBank;
+    const v3=useV3?await import('./_knowledge/scan-v3.mjs'):null;
+    const proposals=useV3?await import('./_knowledge/method-proposals.mjs'):null;
     async function logNotice(kind,source){
       try{await fetch(quotaUrl+'/rest/v1/rpc/ve_log_notice',{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_kind:kind,p_source:source}),signal:AbortSignal.timeout(1500)});}catch{}
     }
@@ -983,7 +988,7 @@ export default async function handler(req, res) {
     // Solve fully supported text batches without consuming an AI request.
     // Do not bypass image-dependent or ambiguous reference-based questions.
     let ownerReasoning=null;
-    if(ownerMethodBank&&!needsVision){
+    if(ownerMethodBank&&!needsVision&&!useV3){
       try{const legacy=(await import('./_knowledge/reasoning-engine.mjs')).solveOwnerReasoning; const planner=(await import('./_knowledge/equation-planner.mjs')).solveOwnerEquationText; ownerReasoning=p=>planner(p)||legacy(p);}catch(e){console.warn('Owner reasoning unavailable',e?.message);}
     }
     if(ownerReasoning&&!batching&&!extracting&&typeof textPrompt==='string'){
@@ -991,7 +996,7 @@ export default async function handler(req, res) {
       if(p)return res.status(200).json({problems:[p],model:'local-reasoning',scanStatus:'OK',attempts:[]});
     }
     const localChecked=[];
-    if(batching){
+    if(batching&&!useV3){
       for(const q of batch){
         if(q.needsImage!==false)continue;
         const input={question:q.question,batchId:q.id,answer:'',subject:'EE',...(quick?{quickOnly:true}:{})};
@@ -1010,6 +1015,7 @@ export default async function handler(req, res) {
       ...(openaiKey && !extracting && !needsVision && !quick ? [{provider:'openai',model:openaiModel}] : []),
       ...visionModels
     ];
+    if(useV3)models=models.filter(m=>['groq','gemini','openrouter'].includes(m.provider));
     if (targetNumber !== null) models.sort((a,b)=>(a.provider==='nvidia'?0:a.provider==='groq'?2:1)-(b.provider==='nvidia'?0:b.provider==='groq'?2:1));
     // A scheduled batch uses exactly one provider; client redistributes only missing IDs.
     if (batching && assignedProvider !== undefined) {
@@ -1108,6 +1114,17 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     }
     if (photoQuick) effectiveInstruction += '\nSCAN ACCURACY PRIORITY: For each ID separately, identify exactly what is asked, the givens and units; solve from first principles before looking at options. For numerical items independently recompute or check by substitution and dimensional analysis. For theory evaluate each option against the governing principle, including NOT/EXCEPT and limiting conditions. Never carry data or an answer over from a neighboring question. If a unique printed choice is justified, output its letter followed by its exact printed option text, without paraphrasing. If a numerical option matches only at its displayed rounding precision, append (calculated VALUE UNIT). If none matches or the photo conflicts with the transcription, report No correct option or Review required with the actual result; never invent a choice. Keep the final output concise and do not treat a valid JSON record as proof of correctness.';
     if (!extracting) effectiveInstruction += '\nSOLVING BEFORE FLAGGING: Read the whole stem and all choices. Distinguish illegible transcription from insufficient mathematical data. Derive implicit values using applicable physical laws, cancellation, alternative equations or logical elimination. Do not invent givens or use options to reconstruct missing text. If a unique result is supported, answer; if essential ambiguity remains, state the specific missing datum or conditional result. For NOT/EXCEPT evaluate every option. Independently check by substitution or an alternative relation when possible; never claim a check was executed if it was not.';
+    let v3References=[];
+    let v3Batch=batch;
+    if(useV3){
+      v3References=await loadCurrentVaultReferences(true);
+      const {retrieveOwnerMethods}=await import('./_knowledge/method-bank.js');
+      v3Batch=batch.map(q=>({id:q.id,question:q.question,needsImage:q.needsImage===true,
+        vaultGuidance:retrieveVaultReferences([q.question],true,v3References,true).slice(0,700),
+        methodGuidance:retrieveOwnerMethods([q.question]).slice(0,1100)}));
+      effectiveInstruction=v3.buildV3Prompt(quick,calculatorModel);
+      effectiveInstruction+=' For each item include gap: existing, missing, or uncertain. Only for a genuinely missing reusable mathematical method, optionally provide method: {title, formula, variables, conditions, procedure}, using symbolic relationships and original general instructions only. Never include question wording, choices, final answers, personal data or approval status in method. Use gap uncertain if unsure. Method proposals are not verified. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
+    }
     const parts = [{ text: effectiveInstruction }];
 
     if (imageBase64) {
@@ -1122,7 +1139,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       });
     }
 
-    if (batching) parts.push({text: JSON.stringify(batch)});
+    if (batching) parts.push({text: JSON.stringify(useV3?v3Batch:batch)});
     if (!extracting && !batching && textPrompt && String(textPrompt).trim()) {
       parts.push({
         text: `Analyze and solve the following problem(s) accurately and consistently:\n${String(textPrompt).trim()}`
@@ -1191,7 +1208,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
               {role: 'system', content: effectiveInstruction},
               {role: 'user', content: parts.slice(1).map(p => p.text || '').join('\n')}
             ],
-            response_format: quick && batching ? quickSchema : {type: 'json_object'}
+            response_format: quick && batching && !useV3 ? quickSchema : {type: 'json_object'}
           } : isNvidia ? {
             model, temperature: 0.1, stream:false, max_tokens: extracting ? 8192 : quick ? 2500 : compactDetail ? 3000 : 6144,
             messages:[{role:'user',content:[{type:'text',text:effectiveInstruction},...content]}]
@@ -1316,6 +1333,26 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       return res.status(retryAfterSeconds ? 429 : [400, 404].includes(lastStatus) ? 502 : lastStatus).json({ error: (retryAfterSeconds ? 'AI rate limit reached.' : error) + ' ' + attempts.map(a => a.provider + ': ' + (a.status || 'not completed')).join('; '), attempts, retryAfterSeconds });
     }
 
+    if(useV3){
+      const pendingMethods=[];
+      const problems=rawProblems.map(item=>{
+        const original=batch.find(q=>q.id===item.batchId);
+        const subject=['EE','ESAS','MATH'].includes(item.subject)?item.subject:'EE';
+        const itemType=item.itemType==='THEORY'?'THEORY':'FORMULA';
+        const candidate={batchId:item.batchId,subject,itemType,answer:String(item.answer||'').trim(),
+          required:item.required,givens:item.givens, ...(quick?{quickOnly:true}:{
+            formula:sanitizeFormulaField(item.formula||'N/A'),steps:String(item.steps||'').slice(0,12000),
+            keypoints:sanitizeMathProse(item.keypoints||'N/A'),shortcut:sanitizeShortcutField(item.shortcut||'N/A',itemType),
+            calculator:itemType==='THEORY'?'N/A':sanitizePlainField(calculatorSymbols(item.calculator||'N/A')),distractors:[]})};
+        const result=v3.finishV3Candidate(candidate,original,{choices:printedChoices,check:checkSupportedProblem});
+        const proposal=proposals.stageMethodProposal(item,{subject,references:v3References,existing:pendingMethods});
+        if(proposal)pendingMethods.push(proposal);
+        return result;
+      });
+      return res.status(200).json({problems,model:activeModel,scanVersion:'v3',scanStatus:responsePartial?'PARTIAL':'OK',
+        missingIds:batch.filter(q=>!recoveredById.has(q.id)).map(q=>q.id),attempts,retryAfterSeconds,
+        pendingMethods,methodPersistence:'not-configured'});
+    }
     if (quick) {
       const problems = rawProblems.map(item => ({
         question: String(item.question || textPrompt || '').trim(),
