@@ -42,6 +42,7 @@ MODELS={
 # Trusted relation registry: no parsing or execution of AI-supplied expressions.
 UNITS.update({'s':('time',1),'ms':('time',.001),'min':('time',60),'h':('time',3600),
  'Wh':('energy',3600),'kWh':('energy',3600000),'turns':('count',1),'poles':('count',1),
+ 'var':('reactive_power',1),'kvar':('reactive_power',1000),'Mvar':('reactive_power',1e6),
  'VA':('apparent_power',1),'kVA':('apparent_power',1000),'MVA':('apparent_power',1e6),
  'm':('length',1),'cm':('length',.01),'m²':('area',1),'cm²':('area',.0001),
  'm^2':('area',1),'cm^2':('area',.0001),'m³/s':('flow',1),'m^3/s':('flow',1),'L/s':('flow',.001)})
@@ -58,10 +59,18 @@ RELATIONS={
  'rotor_frequency':('motor',{'rotor_frequency':'frequency','frequency':'frequency','slip':'fraction'},lambda x:x['rotor_frequency']-x['frequency']*x['slip']),
  'incompressible_flow':('flow',{'flow':'flow','area':'area','speed':'speed'},lambda x:x['flow']-x['area']*x['speed']),
  'rectangle_area':('geometry',{'area':'area','length':'length','width':'length'},lambda x:x['area']-x['length']*x['width']),
+ 'three_phase_va':('balanced_ac',{'apparent_power':'apparent_power','line_voltage':'voltage','line_current':'current'},lambda x:x['apparent_power']-math.sqrt(3)*x['line_voltage']*x['line_current']),
+ 'ac_real_power':('balanced_ac',{'real_power':'power','apparent_power':'apparent_power','power_factor':'fraction'},lambda x:x['real_power']-x['apparent_power']*x['power_factor']),
+ 'ac_power_triangle':('balanced_ac',{'apparent_power':'apparent_power','real_power':'power','reactive_magnitude':'reactive_power'},lambda x:x['apparent_power']**2-x['real_power']**2-x['reactive_magnitude']**2),
+ 'transformer_output':('transformer_loss',{'output_power':'power','rated_va':'apparent_power','load_fraction':'fraction','power_factor':'fraction'},lambda x:x['output_power']-x['rated_va']*x['load_fraction']*x['power_factor']),
+ 'transformer_copper_loss':('transformer_loss',{'copper_loss':'power','full_load_copper_loss':'power','load_fraction':'fraction'},lambda x:x['copper_loss']-x['full_load_copper_loss']*x['load_fraction']**2),
+ 'transformer_efficiency':('transformer_loss',{'efficiency':'fraction','output_power':'power','core_loss':'power','copper_loss':'power'},lambda x:x['output_power']-x['efficiency']*(x['output_power']+x['core_loss']+x['copper_loss'])),
+ 'rotor_copper_loss':('motor',{'rotor_copper_loss':'power','airgap_power':'power','slip':'fraction'},lambda x:x['rotor_copper_loss']-x['airgap_power']*x['slip']),
+ 'rotor_developed_power':('motor',{'developed_power':'power','airgap_power':'power','slip':'fraction'},lambda x:x['developed_power']-x['airgap_power']*(1-x['slip'])),
 }
 
 def valid_symbolic_value(name,value):
-    return math.isfinite(value) and value>0 and (name!='slip' or value<1) and (name!='poles' or value.is_integer() and int(value)%2==0) and (not name.endswith('_turns') or value.is_integer())
+    return math.isfinite(value) and value>0 and (name!='slip' or value<1) and (name not in {'efficiency','power_factor','load_fraction'} or value<=1) and (name!='poles' or value.is_integer() and int(value)%2==0) and (not name.endswith('_turns') or value.is_integer())
 
 def calculate_symbolic(plan):
     if set(plan)!={'model','relations','target','givens','output_unit'}: raise ValueError('symbolic schema')
