@@ -328,16 +328,16 @@ test('invalid provider envelopes are reported without exposing response contents
 
 test('recognized multi-question text uses real Python before AI with no keys',async()=>{
  const batch=[
- {id:'rlc',needsImage:false,question:'A series RLC circuit has a resistance of 9 Ω, inductive reactance of 20 Ω and capacitive reactance of 8 Ω. Determine the magnitude of its impedance.\\nA. 9 Ω\\nB. 15 Ω\\nC. 28 Ω\\nD. 37 Ω'},
- {id:'cap',needsImage:false,question:'A capacitor stores 0.32 J of energy when charged to 400 V. Determine its capacitance.\\nA. 2 µF\\nB. 4 µF\\nC. 8 µF\\nD. 16 µF'}
- ].map(q=>({...q,question:q.question.replaceAll('\\\\n','\\n')}));
+ {id:'rlc',needsImage:false,question:'A series RLC circuit has a resistance of 9 Ω, inductive reactance of 20 Ω and capacitive reactance of 8 Ω. Determine the magnitude of its impedance.\nA. 9 Ω\nB. 15 Ω\nC. 28 Ω\nD. 37 Ω'},
+ {id:'cap',needsImage:false,question:'A capacitor stores 0.32 J of energy when charged to 400 V. Determine its capacitance.\nA. 2 µF\nB. 4 µF\nC. 8 µF\nD. 16 µF'}
+ ].map(q=>({...q,question:q.question.replaceAll('\\\n','\n')}));
  const r=await run([],{typed:true,realPython:true,env:{OPENROUTER_API_KEY:'',GEMINI_API_KEY:'',GROQ_API_KEY:'',ENABLE_OPENAI:'false'},body:{batchQuestions:batch,quickAnswer:true}});
  assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.pythonComputed,2);
  assert.equal(r.reply.pythonDirectComputed,2);assert.equal(r.reply.problems.map(p=>p.answer).join('|'),'B. 15 Ω|B. 4 µF');
  assert.deepEqual(r.seen,[]);assert.deepEqual(r.reservations,[]);
 });
 test('AI failure returns completed direct Python results and missing IDs',async()=>{
- const batch=[{id:'local',question,needsImage:false},{id:'unknown',question:'Which principle governs transformers?\\nA. induction\\nB. friction\\nC. evaporation\\nD. gravity',needsImage:false}].map(q=>({...q,question:q.question.replaceAll('\\\\n','\\n')}));
+ const batch=[{id:'local',question,needsImage:false},{id:'unknown',question:'Which principle governs transformers?\nA. induction\nB. friction\nC. evaporation\nD. gravity',needsImage:false}].map(q=>({...q,question:q.question.replaceAll('\\\n','\n')}));
  const r=await run([{provider:'groq',error:502},{provider:'gemini',error:503}],{typed:true,realPython:true,env:{...verified,OPENROUTER_API_KEY:''},body:{batchQuestions:batch,quickAnswer:true}});
  assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.scanStatus,'PARTIAL');assert.deepEqual(r.reply.missingIds,['unknown']);assert.equal(r.reply.pythonComputed,1);
  assert.equal(r.reply.problems[0].answer,'C. 24 V');assert.equal(r.seen.length,2);assert.ok(r.seen.every(x=>!x.body.includes('800 primary turns')));
