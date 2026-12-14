@@ -12,6 +12,10 @@ export function independentEvidence(item,plan){
  const r=(p,u)=>read(stem,p,u);
  let givens,target;
  switch(plan.method){
+ case "ohms_law_current":
+ // Narrow complete template: one DC source, one resistor, current requested.
+ if(!new RegExp("^\\s*(?:\\d+\\.\\s*)?A\\s+"+n+"\\s*V DC source supplies a\\s+"+n+"\\s*Ω resistor\\.\\s*Find the current in amperes\\.\\s*$","i").test(stem))return false;
+ target="current";givens={voltage:r(n+"\\s*V DC source","V"),resistance:r(n+"\\s*Ω resistor","Ω")};break;
  case "series_rlc":
  if(!/\bseries\s+RLC\b/i.test(stem)||!/\b(?:impedance magnitude|magnitude of (?:its |the )?impedance)\b/i.test(stem))return false;
  target="impedance";
