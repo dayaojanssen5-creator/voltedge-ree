@@ -4,6 +4,8 @@ import sympy as s
 
 # dimension, SI scale
 UNITS = {"1":("ratio",1), "%":("ratio",s.Rational(1,100)), "ohm":("resistance",1), "V":("voltage",1), "kV":("voltage",1000), "A":("current",1), "mA":("current",s.Rational(1,1000)), "uA":("current",s.Rational(1,1000000)), "W":("power",1), "kW":("power",1000), "turns":("count",1), "periods":("count",1), "PHP":("money",1), "USD":("usd",1)}
+
+UNITS.update({"mV":("voltage",s.Rational(1,1000)),"kA":("current",1000),"MW":("power",10**6),"VA":("apparent_power",1),"kVA":("apparent_power",1000),"MVA":("apparent_power",10**6),"var":("reactive_power",1),"kvar":("reactive_power",1000),"kVAR":("reactive_power",1000),"kohm":("resistance",1000),"Mohm":("resistance",10**6),"H":("inductance",1),"mH":("inductance",s.Rational(1,1000)),"uH":("inductance",s.Rational(1,10**6)),"F":("capacitance",1),"mF":("capacitance",s.Rational(1,1000)),"uF":("capacitance",s.Rational(1,10**6)),"nF":("capacitance",s.Rational(1,10**9)),"pF":("capacitance",s.Rational(1,10**12)),"Hz":("frequency",1),"kHz":("frequency",1000),"MHz":("frequency",10**6)})
 def unit(u):
     return str(u).strip().replace("Ω","ohm").replace("Ω","ohm").replace("µ","u").replace("μ","u")
 def quantity(q,dim):
@@ -59,6 +61,40 @@ def solve(plan):
         i,b=q("base_current","current"),q("beta_gain","ratio")
         if min(i,b)<0:raise ValueError("invalid-bjt-input")
         result,dim,formula=i*(b+1),"current","Ib*(beta+1)"
+    elif method in ("inductive_reactance","capacitive_reactance","resonant_frequency"):
+        if method=="resonant_frequency":
+            l,c=q("inductance","inductance"),q("capacitance","capacitance")
+            if min(l,c)<=0:raise ValueError("nonpositive-lc")
+            result,dim,formula=1/(2*s.pi*s.sqrt(l*c)),"frequency","1/(2*pi*sqrt(L*C))"
+        else:
+            f=q("frequency","frequency")
+            x=q("inductance","inductance") if method=="inductive_reactance" else q("capacitance","capacitance")
+            if min(f,x)<=0:raise ValueError("nonpositive-input")
+            result,dim,formula=(2*s.pi*f*x,"resistance","2*pi*f*L") if method=="inductive_reactance" else (1/(2*s.pi*f*x),"resistance","1/(2*pi*f*C)")
+    elif method=="ohms_law_current":
+        v,r=q("voltage","voltage"),q("resistance","resistance")
+        if r<=0:raise ValueError("nonpositive-resistance")
+        result,dim,formula=v/r,"current","V/R"
+    elif method=="three_phase_apparent_power":
+        v,i=q("line_voltage","voltage"),q("line_current","current")
+        if v<=0 or i<0:raise ValueError("invalid-line-input")
+        result,dim,formula=s.sqrt(3)*v*i,"apparent_power","sqrt(3)*VL*IL"
+    elif method=="bjt_collector_current":
+        i,b=q("base_current","current"),q("beta_gain","ratio")
+        if min(i,b)<0:raise ValueError("invalid-bjt-input")
+        result,dim,formula=i*b,"current","Ib*beta"
+    elif method=="voltage_divider":
+        v,a,b=q("input_voltage","voltage"),q("upper_resistance","resistance"),q("lower_resistance","resistance")
+        if min(a,b)<=0:raise ValueError("nonpositive-resistance")
+        result,dim,formula=v*b/(a+b),"voltage","Vin*Rlower/(Rupper+Rlower)"
+    elif method=="noninverting_gain":
+        a,b=q("feedback_resistance","resistance"),q("ground_resistance","resistance")
+        if a<0 or b<=0:raise ValueError("invalid-resistance")
+        result,dim,formula=1+a/b,"ratio","1+Rf/Rg"
+    elif method=="pf_correction":
+        p,a,b=q("real_power","power"),q("pf_initial","ratio"),q("pf_target","ratio")
+        if p<=0 or not 0<a<=b<=1:raise ValueError("invalid-lagging-pf")
+        result,dim,formula=p*(s.sqrt(1-a*a)/a-s.sqrt(1-b*b)/b),"reactive_power","P*(tan(acos(pf1))-tan(acos(pf2)))"
     elif method in ("compound_future","compound_present","annuity_future","annuity_present","simple_interest"):
         d,k=UNITS[unit(out)]
         if d not in ("money","usd"):raise ValueError("currency-required")
@@ -73,6 +109,7 @@ def solve(plan):
         dim=d
     else:raise ValueError("unsupported-method")
     expected={"series_rlc":"impedance","three_phase_line_power":"real_power","ideal_transformer_voltage":"secondary_voltage","bjt_emitter_current":"emitter_current","compound_future":"future_value","compound_present":"present_value","annuity_future":"future_value","annuity_present":"present_value","simple_interest":"interest"}
+    expected.update({"inductive_reactance":"inductive_reactance","capacitive_reactance":"capacitive_reactance","resonant_frequency":"resonant_frequency","ohms_law_current":"current","three_phase_apparent_power":"apparent_power","bjt_collector_current":"collector_current","voltage_divider":"output_voltage","noninverting_gain":"voltage_gain","pf_correction":"capacitor_reactive_power"})
     if target!=expected[method]:raise ValueError("target-mismatch")
     od,scale=UNITS[unit(out)]
     if od!=dim:raise ValueError("output-unit-mismatch")
