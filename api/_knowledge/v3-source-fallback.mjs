@@ -6,7 +6,7 @@ const N='((?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?)';
 const ask='(?:find|calculate|determine|compute|what is)\\s+(?:the\\s+|its\\s+)?';
 const pattern=s=>new RegExp('^'+s+'[?.!]?$', 'i');
 const rules=[
- [pattern('(?:a|the)\\s+series RLC circuit has\\s+R\\s*=\\s*'+N+'\\s*Ω,\\s*XL\\s*=\\s*'+N+'\\s*Ω,\\s*and\\s+XC\\s*=\\s*'+N+'\\s*Ω\\.\\s*'+ask+'(?:impedance magnitude|magnitude of (?:its|the) impedance)'),m=>p(['series_rlc_magnitude'],'impedance_magnitude',{resistance:q(n(m[1]),'Ω'),inductive_reactance:q(n(m[2]),'Ω'),capacitive_reactance:q(n(m[3]),'Ω')},'Ω')],
+ [pattern('(?:a|the)\\s+series RLC circuit has\\s+R\\s*=\\s*'+N+'\\s*Ω,\\s*X_L\\s*=\\s*'+N+'\\s*Ω,\\s*and\\s+X_C\\s*=\\s*'+N+'\\s*Ω\\.\\s*'+ask+'(?:impedance magnitude|magnitude of (?:its|the) impedance)'),m=>p(['series_rlc_magnitude'],'impedance_magnitude',{resistance:q(n(m[1]),'Ω'),inductive_reactance:q(n(m[2]),'Ω'),capacitive_reactance:q(n(m[3]),'Ω')},'Ω')],
  [pattern('(?:a|the)\\s+balanced three[- ]phase load draws (?:a )?line current of '+N+'\\s*A at (?:a )?line voltage of '+N+'\\s*V and '+N+'\\s*(?:(?:lagging|leading)\\s+)?power factor\\.\\s*'+ask+'(?:total )?real power'),m=>p(['three_phase_va','ac_real_power'],'real_power',{line_current:q(n(m[1]),'A'),line_voltage:q(n(m[2]),'V'),power_factor:q(n(m[3]),'1')},'kW')],
  [pattern('(?:a|the)\\s+(?:'+N+'\\s*(?:kVA|VA|MVA)\\s+)?transformer has (?:a )?full[- ]load copper loss of '+N+'\\s*(W|kW)\\.\\s*'+ask+'copper loss (?:when operating )?at '+N+'\\s*% of (?:its |the )?rated current'),m=>p(['transformer_copper_loss'],'copper_loss',{full_load_copper_loss:q(n(m[2]),m[3]),load_fraction:q(n(m[4]),'%')},m[3])],
  [pattern('(?:a|the)\\s+water turbine receives (?:a )?flow rate of '+N+'\\s*m³/s under (?:a )?net head of '+N+'\\s*m\\.\\s*If its efficiency is '+N+'\\s*%,\\s*'+ask+'mechanical output power\\.\\s*Use water density of '+N+'\\s*kg/m³ and gravity of '+N+'\\s*m/s²'),m=>p(['turbine_output'],'turbine_output_power',{flow:q(n(m[1]),'m³/s'),head:q(n(m[2]),'m'),efficiency:q(n(m[3]),'%'),density:q(n(m[4]),'kg/m³'),gravity:q(n(m[5]),'m/s²')},'kW')],
@@ -29,7 +29,7 @@ export function sourceFallbackPlan(original){
  const marks=[...raw.matchAll(/(?:^|\s)([A-D])[.)]\s*/g)];
  const starts=marks.filter((m,i)=>marks.length-i===4&&marks.slice(i).map(t=>t[1]).join('')==='ABCD');
  if(starts.length!==1)return null;
- const stem=raw.slice(0,starts[0].index).replace(/^\s*\d+[.)]\s*/,'').trim().replace(/\s+/g,' ').replace(/μ/g,'µ').replace(/[–−]/g,'-');
+ const stem=raw.slice(0,starts[0].index).replace(/^\s*\d+[.)]\s*/,'').trim().replace(/\s+/g,' ').replace(/μ/g,'µ').replace(/[–−]/g,'-').replace(/\bX(?:_?[lLcC]|ₗ)(?=\s*=)/g,m=>'X_'+(/c/i.test(m)?'C':'L'));
  for(const [re,build] of rules){const m=stem.match(re);if(!m)continue;const result=build(m);if(Object.values(result.givens).every(g=>Number.isFinite(g.value)&&g.value>0))return result;}
  return null;
 }

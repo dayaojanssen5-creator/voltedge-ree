@@ -1,5 +1,5 @@
 // Checks explicit source evidence, not OCR correctness or semantic proof.
-const norm=s=>String(s??'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-');
+const norm=s=>String(s??'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-').replace(/([+-])[ \t]+(?=\d|\.\d)/g,'$1').replace(/\bX(?:_?[lLcC]|ₗ)(?=\s*=)/g,m=>'X_'+(/c/i.test(m)?'C':'L'));
 const alias={'ohm·m':'Ω·m','kg/m^3':'kg/m³','m/s^2':'m/s²',ohm:'Ω',ohms:'Ω',volts:'V',volt:'V',vrms:'V','v rms':'V',amperes:'A',ampere:'A',amps:'A','cm/sec':'cm/s','m/sec':'m/s',percent:'%',hours:'h',hour:'h',seconds:'s',second:'s',turn:'turns',pole:'poles','cm^2':'cm²','m^2':'m²','m^3/s':'m³/s',ua:'µA'};
 const canon=u=>{u=norm(u).trim().replace(/\s+/g,' ');return Object.hasOwn(alias,u.toLowerCase())?alias[u.toLowerCase()]:u;};
 const units='/°C|°C|Ω·m|kg/m³|m/s²|mH/km|H/km|µH/m|H/m|nF/km|F/km|pF/m|F/m|mm²|µF|nF|pF|F|MPa|GPa|kPa|Pa|kN|N|kg|g|phases|terms|mm|cm/sec|m/sec|V rms|Vrms|ohms|ohm|volts|volt|amperes|ampere|amps|percent|hours|hour|seconds|second|turns|turn|poles|pole|m\\^3/s|m³/s|cm\\^2|cm²|m\\^2|m²|km/h|cm/s|m/s|L/s|Mvar|kvar|var|MVA|kVA|VA|kWh|Wh|MW|kW|W|kHz|Hz|mV|kV|V|mA|µA|uA|A|MΩ|kΩ|Ω|eV|J|rpm|ms|min|s|h|cm|m|pu|%';
@@ -39,8 +39,8 @@ function roleMatch(stem,t,key){
  if(key==='gravity'&&/\bgravity of\s*$/i.test(leftText))return true;
  if(/\bseries RLC\b/i.test(stem)){
   if(key==='resistance')return /(?:\bresistance of|\bR\s*=)\s*$/i.test(leftText)&&!/reactance of\s*$/i.test(leftText);
-  if(key==='inductive_reactance'&&/\bXL\s*=\s*$/i.test(leftText))return true;
-  if(key==='capacitive_reactance'&&/\bXC\s*=\s*$/i.test(leftText))return true;
+  if(key==='inductive_reactance'&&/\bX_L\s*=\s*$/i.test(leftText))return true;
+  if(key==='capacitive_reactance'&&/\bX_C\s*=\s*$/i.test(leftText))return true;
  }
  if(key==='line_voltage'&&/\bbalanced delta[- ]connected\b/i.test(stem)&&/^\s*three[- ]phase supply\b/i.test(rightText))return true;
  if(key==='synchronous_rpm'&&/\bsynchronous generator\b/i.test(stem)&&/\b(?:operates|runs) at\s*$/i.test(leftText))return true;
