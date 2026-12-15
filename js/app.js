@@ -2590,7 +2590,7 @@ function calculatorSymbols(value = '') {
         }
         const available=[...groups.values()];
         for(const group of available)group.items.sort((a,b)=>Number(a.seen)-Number(b.seen)||Number(b.reinforce)-Number(a.reinforce)||b.difficulty-a.difficulty||a.tie-b.tie);
-        const picked=[];
+        const picked=[],familyCounts=new Map();
         while(picked.length<count){
           const candidates=available.filter(g=>g.items.length);
           if(!candidates.length)break;
@@ -2598,7 +2598,7 @@ function calculatorSymbols(value = '') {
           const min=Math.min(...candidates.map(g=>g.used/g.weight));
           const round=candidates.filter(g=>g.used/g.weight<=min+0.05);
           const ranked=round.map(g=>({g,rank:-Math.log(Math.max(Math.random(),1e-12))/(1+3*g.state.missed/(g.state.attempts+2)+(adaptive.missed.has(veMasteryTopic(g.items[0].item))?1:0))})).sort((a,b)=>a.rank-b.rank);
-          const group=ranked[0].g;group.used++;picked.push(group.items.shift().item);
+          const group=ranked[0].g;group.used++;const family=x=>x.item.variantFamily||x.item.id;const minFamily=Math.min(...group.items.map(x=>familyCounts.get(family(x))||0));const idx=group.items.findIndex(x=>(familyCounts.get(family(x))||0)===minFamily);const chosen=group.items.splice(idx,1)[0];const key=family(chosen);familyCounts.set(key,(familyCounts.get(key)||0)+1);picked.push(chosen.item);
         }
         return picked;
       }
@@ -2733,7 +2733,9 @@ function calculatorSymbols(value = '') {
           ? EXERCISE_QUESTION_BANK[subj]
           : (Array.isArray(user.workedItems) ? user.workedItems : starterWorkedItems()).filter(i => normalizeSubject(i.subject) === subj);
 
-        const balanced = buildBalancedRandomQuiz(bankPool, 50, user, mode);
+        const adaptiveUser={...user,dailyAnswers:{...(user.dailyAnswers||{})}};
+        veCaptureSkipped(adaptiveUser);
+        const balanced = buildBalancedRandomQuiz(bankPool, 50, adaptiveUser, mode);
         const picked = balanced.items;
         if (!picked.length) {
           const prior=normalizeSubject(user.dailyItems?.[0]?.subject);
@@ -2855,7 +2857,7 @@ function calculatorSymbols(value = '') {
       }
 
       const subj = ['EE', 'ESAS', 'MATH'].includes(item?.subject) ? item.subject : committedSubj;
-      const isTheory = item?.itemType === 'THEORY' || (!isApplicableField(item?.formula) && !isApplicableField(item?.calculator));
+      const isTheory = classifyExerciseItem(item)==='THEORY';
 
       activeUser.dailyAnswers = activeUser.dailyAnswers || {};
       activeUser.dailyAnswers[itemId] = {

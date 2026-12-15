@@ -11,3 +11,6 @@ Source snapshot: main 28d32ead2a2c53b9ab6ff37641f1a08fb0ef30bc. PRC reference: h
 
 ## Mock numeric audit
 750 solving records compared using independent formula implementations across 87 normalized stem patterns. All keyed options were uniquely closest and within 2% relative error, or matched the exact derived text for interval/eigenvalue cases. This is an initial numerical pass, not full semantic, unit, precision or ambiguity certification. For example, question 1 should explicitly state whether 400 V is line-to-line. All 250 theory records still require option-by-option semantic audit. The live database was not modified.
+
+## Expanded practice bank
+New calculation families and 158 original theory items are stored separately by subject. Deterministic generation checks the arithmetic twice and requires distinct options. It does not establish full editorial review, exact TOS item balance, legal/PEC content sufficiency, or complete difficulty coverage for every topic. The expansion is a development preview only. Theoretical entries need independent semantic review. No live DB changes.
