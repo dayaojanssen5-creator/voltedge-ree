@@ -1319,8 +1319,13 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     const recoveredById = new Map();
     const conflictingReads = new Set();
     // V3 retries only unresolved IDs and retains the first usable answer when no better plan arrives.
+    const v3PlanStates=new WeakMap();
     function planState(item){
       if(!item)return {done:false,reason:'missing-answer'};
+      if(v3PlanStates.has(item))return v3PlanStates.get(item);
+      const state=computePlanState(item);v3PlanStates.set(item,state);return state;
+    }
+    function computePlanState(item){
       const q=batch.find(q=>q.id===item.batchId);
       if(q?.needsImage!==false)return {done:true};
       const proposed=pythonV3.pythonRequests([item],batch,printedChoices);
@@ -1658,7 +1663,12 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         if(quick&&itemType==='FORMULA'){
           const primary=pythonV3.applyPythonPrimary(evidenced,computed,original,printedChoices);
           if(!primary.answer)return {...primary,answer:'Review required — calculation plan unavailable',reviewRequired:true};
-          return primary.answerSource==='python'?primary:{...primary,answerSource:'ai',reviewRequired:true};
+          if(primary.answerSource==='python'){
+            const record=plans.find(r=>r.id===item.batchId);
+            const detail=record&&['python-agreement-conditional','python-primary-conditional'].includes(primary.verificationStatus)&&item.interpretationRepairStatus!=='disagreement'&&(!primary.aiCandidateAnswer||primary.verificationStatus==='python-agreement-conditional')?sourceFallbackV3.directStudyDetails(record,computed,screened.evidence.get(item.batchId)):{};
+            return detail?.steps?{...primary,...detail,pythonDetailsReusable:true}:primary;
+          }
+          return {...primary,answerSource:'ai',reviewRequired:true};
         }
         return {...pythonV3.applyPythonCheck(evidenced,computed),answerSource:'ai'};
       });

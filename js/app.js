@@ -2769,7 +2769,7 @@ function veAnswersAgree(question,a,b) {
       return blocks.size===numbers.length&&numbers.every(n=>typeof blocks.get(n)==='string'&&veScanChoices(blocks.get(n)).length===4);
     }
     function veV3CanReuseDetail(entry,context){
-      return !!(entry&&(entry.actualScanVersion==='v3'||entry.scanVersion==='v3')&&entry.pythonDirect===true&&
+      return !!(entry&&(entry.actualScanVersion==='v3'||entry.scanVersion==='v3')&&(entry.pythonDirect===true||entry.pythonDetailsReusable===true)&&entry.interpretationRepairStatus!=='disagreement'&&
         entry.pythonInputEvidence?.status==='source-matched'&&entry.pythonCheck?.status==='unique-match'&&
         Number.isFinite(entry.pythonCheck?.value)&&typeof entry.steps==='string'&&entry.steps.trim()&&
         context&&!context.image&&context.question===entry.question&&!veChoiceConflict(entry.question,entry.answer)&&
@@ -2798,9 +2798,10 @@ function veAnswersAgree(question,a,b) {
         if (context.image) {payload.imageBase64=context.image.base64;payload.mimeType=context.image.mimeType;}
         const data = await callSolveApi(payload);
         if (context.owner !== currentAuthUser?.id) return;
+        if(veV3PreviewRequested()&&data.scanVersion!=='v3')throw new Error('V3 response missing version marker. Legacy results rejected.');
         const item = data.problems?.find(x => x.batchId === 'detail1');
         if (!item || !item.steps || !item.answer) throw new Error('No complete solution returned. Try again.');
-        const updated = {...entry,...item, draftId:id, question:context.question, quickOnly:false, veOpen:true, previousQuickAnswer:entry.answer, reviewRequired:!!item.reviewRequired || (!veAnswersAgree(context.question,entry.answer,item.answer) && !item.calculationChecked)};
+        const updated = {...(veV3PreviewRequested()?{actualScanVersion:'v3',photoIndex:entry.photoIndex,photoTotal:entry.photoTotal,questionNumber:entry.questionNumber,ocrEvidence:entry.ocrEvidence}:entry),...item, draftId:id, question:context.question, quickOnly:false, veOpen:true, previousQuickAnswer:entry.answer, reviewRequired:!!item.reviewRequired || (veV3PreviewRequested()&&!!entry.reviewRequired) || (!veAnswersAgree(context.question,entry.answer,item.answer) && !item.calculationChecked)};
         const all = veResults.map(x=>x.draftId===id?updated:x);
         await renderAutoResultCards(all,{save:false,preserveReveal:true});
       } catch(error) {
@@ -3202,7 +3203,7 @@ function veAnswersAgree(question,a,b) {
             if (q && !solved.has(q.id)) {
               const draftId=`${uploadId}_${q.id}`;
               veQuickContext.set(draftId,{owner:ownerId, question:q.question, originalImage:page.image, image:q.needsImage !== false ? page.image : null});
-              solved.set(q.id, {...item, actualScanVersion:data.scanVersion||'legacy',pythonBatchInfo:{status:data.pythonStatus||null,computed:data.pythonComputed??null,planned:data.pythonPlanned??null,rejected:data.pythonEvidenceRejected??null,durationMs:data.pythonDurationMs??null}, pythonPlanDiagnostic:veV3PreviewRequested()?data.pythonPlanDiagnostics?.find(d=>d.id===q.id)||null:null,solveAttempts:veV3PreviewRequested()?data.attempts||[]:null,scanProvider:data.model||provider, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer) || (veV3PreviewRequested()&&/incomplete local OCR|local OCR disagrees/.test(q.ocrEvidence||'')), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
+              solved.set(q.id, {...item, actualScanVersion:data.scanVersion||'legacy',ocrEvidence:q.ocrEvidence||null,pythonBatchInfo:{status:data.pythonStatus||null,computed:data.pythonComputed??null,planned:data.pythonPlanned??null,rejected:data.pythonEvidenceRejected??null,durationMs:data.pythonDurationMs??null}, pythonPlanDiagnostic:veV3PreviewRequested()?data.pythonPlanDiagnostics?.find(d=>d.id===q.id)||null:null,solveAttempts:veV3PreviewRequested()?data.attempts||[]:null,scanProvider:data.model||provider, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer) || (veV3PreviewRequested()&&/incomplete local OCR|local OCR disagrees/.test(q.ocrEvidence||'')), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
             }
           }
           for (const q of pending) if (!solved.has(q.id)) questionErrors.set(q.id, 'Incomplete AI response');
@@ -3482,6 +3483,42 @@ function veAnswersAgree(question,a,b) {
 
 
     // Owner V3 diagnostics: report evidence, not presumed correctness.
+    function veV3ReviewReasons(question,item,ocrEvidence){
+      const codes=[];
+      const add=c=>{if(!codes.includes(c))codes.push(c);};
+      const evidence=String(ocrEvidence||'').toLowerCase(),status=item?.verificationStatus||'';
+      if(evidence.startsWith('two distinct ai readers agree'))add('ocr-recovered');
+      else if(/disagree|conflict|unconfirmed/.test(evidence))add('ocr-disagreement');
+      else if(evidence.startsWith('limited comparison'))add('ocr-incomplete');
+      else if(evidence==='unavailable')add('ocr-unavailable');
+      if(!item||!String(item.answer||'').trim()){add('unsolved');return codes;}
+      if(veChoiceConflict(question,item.answer)||status==='choice-unconfirmed')add('choice-conflict');
+      if(['python-disagreement','python-primary-disagreement','legacy-disagreement'].includes(status)||item.interpretationRepairStatus==='disagreement')add('calculation-or-reader-disagreement');
+      if(status==='python-input-unconfirmed'||item.pythonInputEvidence?.status==='source-unconfirmed')add('source-input-unconfirmed');
+      if(status==='interpretation-incomplete')add('interpretation-incomplete');
+      if(item.answerFormatRecovered===true||status==='choice-format-recovered')add('answer-format-recovered');
+      if(['python-no-matching-choice','python-ambiguous-choices','python-unparseable-choices'].includes(status))add('no-unique-choice');
+      if(['python-missing-information','python-unsupported-or-invalid'].includes(status))add('python-unresolved');
+      if(['python-direct-source-conditional','python-agreement-conditional','python-primary-conditional'].includes(status)&&item.pythonInputEvidence?.status==='source-matched'&&item.pythonCheck?.status==='unique-match')add('python-conditional');
+      else if(item.reviewRequired===true&&!codes.includes('calculation-or-reader-disagreement'))add('not-independently-verified');
+      return codes;
+    }
+    function veV3ReviewLabel(code){
+      return ({'ocr-recovered':'Two AI readers agree; compare the original image.',
+        'ocr-disagreement':'OCR readers disagree; verify the original symbols and values.',
+        'ocr-incomplete':'Local OCR evidence incomplete; confirm source text.',
+        'ocr-unavailable':'Independent local OCR evidence unavailable.',
+        'choice-conflict':'Answer letter or value conflicts with the printed choices.',
+        'calculation-or-reader-disagreement':'Calculation or interpretation disagrees with another result.',
+        'source-input-unconfirmed':'Python input could not be grounded in the question.',
+        'interpretation-incomplete':'Requested quantity or source givens are incomplete.',
+        'answer-format-recovered':'Printed answer text recovered from the letter only.',
+        'no-unique-choice':'Calculation does not identify one unique printed choice.',
+        'python-unresolved':'Python could not complete the registered calculation.',
+        'python-conditional':'Python calculated a matching answer; confirm source and assumptions.',
+        'not-independently-verified':'Answer not independently verified.',
+        'unsolved':'Question not solved.'})[code]||'Review the original question.';
+    }
     function veV3DiagnosticChecks(question,item,input='photo',actualVersion=null,ocrEvidence=null){
       const answer=typeof item?.answer==='string'&&item.answer.trim()!=='';
       const choices=veScanChoices(question||'');
@@ -3512,7 +3549,7 @@ function veAnswersAgree(question,a,b) {
         reviewFlags:item?.reviewRequired===true?'required':item?.reviewRequired===false&&answer?'none':'unconfirmed',
         independentOcrVerification:independentOcr,
         actualV3Routing:v==='v3'?'confirmed':v?'unexpected-version':'unconfirmed',
-        pythonCalculationVerification:python};
+        pythonCalculationVerification:python,reviewReasons:veV3ReviewReasons(question,item,input==='photo'?ocrEvidence:null)};
     }
     function veV3DiagnosticSummary(rows){
       const fields=['choiceConflicts','reviewFlags','independentOcrVerification','actualV3Routing','pythonCalculationVerification'];
@@ -3841,6 +3878,7 @@ function veV3OcrSignature(value){
         reviewRequired: item.reviewRequired === true || veChoiceConflict(item.question || '',item.answer),
         calculationChecked: item.calculationChecked === true,
         pythonDirect: item.pythonDirect === true,
+        reviewReasons:veV3PreviewRequested()?veV3ReviewReasons(item.question||'',item,item.ocrEvidence):[],
         previousQuickAnswer: item.previousQuickAnswer || "",
         veOpen: item.veOpen === true,
         unverified: false
@@ -3867,9 +3905,9 @@ function veV3OcrSignature(value){
           card.querySelector('button').onclick=()=>veOpenSolution(draft.id);
           if(longReview){const detail=document.createElement('details');detail.className='text-xs text-amber-300';const title=document.createElement('summary');title.className='cursor-pointer';title.textContent='Why review is needed';const reason=document.createElement('p');reason.className='mt-1 break-words';reason.textContent=draft.answer;detail.append(title,reason);card.appendChild(detail);}
           if(veQuickContext.get(draft.id)?.originalImage){
-            const re=document.createElement('button');re.type='button';re.className='text-xs text-amber-300 underline';re.textContent=draft.reviewRequired?'Review original choices':'Re-read choices';re.onclick=()=>veRecheckChoice(draft.id);card.appendChild(re);
+            const re=document.createElement('button');re.type='button';re.className='text-xs text-amber-300 underline';re.textContent=veV3PreviewRequested()?'Re-read original photo':draft.reviewRequired?'Review original choices':'Re-read choices';re.onclick=()=>veRecheckChoice(draft.id);card.appendChild(re);
           }
-          if(draft.reviewRequired){const note=document.createElement('p');note.className='text-xs text-amber-300';note.textContent='Needs review — verify the original question and choices.';card.appendChild(note);}
+          if(draft.reviewRequired){const note=document.createElement('p');note.className='text-xs text-amber-300';note.textContent=draft.reviewReasons.length?draft.reviewReasons.map(veV3ReviewLabel).join(' '):'Needs review — verify the original question and choices.';card.appendChild(note);}
           container.appendChild(card);return;
         }
         const badgeColor = draft.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' :

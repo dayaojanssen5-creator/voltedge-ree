@@ -11,6 +11,7 @@ on:
       - 'tests/v3-performance-regression.test.mjs'
       - 'tests/v3-symbol-familiarity.test.mjs'
       - 'tests/v3-live-recovery.test.mjs'
+      - 'tests/v3-review-routing.test.mjs'
       - 'api/python-v3.py'
       - 'api/solve.js'
       - 'tools/owner*.py'
@@ -41,7 +42,7 @@ jobs:
       - name: V3 structured and integration regressions (preview branch only)
         if: github.ref == 'refs/heads/scan-v3'
         run: |
-          node --test tests/scan-consent.test.mjs tests/v3-python-routing-regression.test.mjs tests/scan-v3-readers.test.mjs tests/v3-direct-transformer.test.mjs tests/python-v3-bridge.test.mjs tests/python-v3-evidence.test.mjs tests/scan-v3.test.mjs tests/v3-engineering-symbols.test.mjs tests/v3-diagnostic-evidence.test.mjs tests/v3-ocr-recovery.test.mjs tests/v3-review-ocr-audit.test.mjs tests/v3-performance-regression.test.mjs tests/v3-symbol-familiarity.test.mjs tests/v3-live-recovery.test.mjs
+          node --test tests/scan-consent.test.mjs tests/v3-python-routing-regression.test.mjs tests/scan-v3-readers.test.mjs tests/v3-direct-transformer.test.mjs tests/python-v3-bridge.test.mjs tests/python-v3-evidence.test.mjs tests/scan-v3.test.mjs tests/v3-engineering-symbols.test.mjs tests/v3-diagnostic-evidence.test.mjs tests/v3-ocr-recovery.test.mjs tests/v3-review-ocr-audit.test.mjs tests/v3-performance-regression.test.mjs tests/v3-symbol-familiarity.test.mjs tests/v3-live-recovery.test.mjs tests/v3-review-routing.test.mjs
           python -m unittest discover -s tests -p 'test_v3_stress.py' -v
           python -m unittest discover -s tests -p 'test_symbolic*.py' -v
           python -m unittest discover -s tests -p 'test_v3_extended_integration.py' -v

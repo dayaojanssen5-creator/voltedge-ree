@@ -6,6 +6,9 @@ const N='((?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?)';
 const ask='(?:find|calculate|determine|compute|what is)\\s+(?:the\\s+|its\\s+)?';
 const pattern=s=>new RegExp('^'+s+'[?.!]?$', 'i');
 const rules=[
+ [pattern('(?:a|the)\\s+capacitor has\\s+(?:a\\s+)?capacitance of '+N+'\\s*(µF|nF|pF|F)\\s+and is charged to '+N+'\\s*V\\.\\s*'+ask+'(?:stored energy|energy stored)(?: in (?:the )?capacitor)?'),m=>['µF','nF','pF','F'].includes(m[2])?p(['capacitor_energy'],'energy',{capacitance:q(n(m[1]),m[2]),voltage:q(n(m[3]),'V')},'J'):null],
+ [pattern('(?:a|the)\\s+(?:series\\s+)?RC circuit has\\s+(?:a\\s+)?resistance of '+N+'\\s*(Ω|kΩ|MΩ)\\s+and\\s+(?:a\\s+)?capacitance of '+N+'\\s*(µF|nF|pF|F)\\.\\s*'+ask+'time constant'),m=>['Ω','kΩ','MΩ'].includes(m[2])&&['µF','nF','pF','F'].includes(m[4])?p(['rc_time_constant'],'time_constant',{resistance:q(n(m[1]),m[2]),capacitance:q(n(m[3]),m[4])},'s'):null],
+ [pattern('(?:a|the)\\s+current of '+N+'\\s*(A|mA|µA)\\s+flows through\\s+(?:a\\s+)?'+N+'\\s*(Ω|kΩ|MΩ)\\s+resistor\\.\\s*'+ask+'(?:voltage|voltage drop)(?: across (?:the )?resistor)?'),m=>['A','mA','µA'].includes(m[2])&&['Ω','kΩ','MΩ'].includes(m[4])?p(['dc_ohm'],'voltage',{current:q(n(m[1]),m[2]),resistance:q(n(m[3]),m[4])},'V'):null],
  [pattern('(?:a|the)\\s+forward[- ]active\\s+(?:BJT|bipolar junction transistor)\\s+has\\s+(?:a\\s+)?base current of '+N+'\\s*(µA|mA|A)\\s+and\\s+(?:a\\s+)?(?:current gain(?:\\s+β)?|beta|β)\\s+(?:of\\s+)?'+N+'\\.\\s*'+ask+'(emitter|collector) current'),m=>['µA','mA','A'].includes(m[2])?p(m[4].toLowerCase()==='emitter'?['bjt_gain','bjt_kcl']:['bjt_gain'],m[4].toLowerCase()+'_current',{base_current:q(n(m[1]),m[2]),beta_gain:q(n(m[3]),'1')},'mA'):null],
  [pattern('(?:a|the)\\s+series RLC circuit has\\s+R\\s*=\\s*'+N+'\\s*Ω,\\s*X_L\\s*=\\s*'+N+'\\s*Ω,\\s*and\\s+X_C\\s*=\\s*'+N+'\\s*Ω\\.\\s*'+ask+'(?:impedance magnitude|magnitude of (?:its|the) impedance)'),m=>p(['series_rlc_magnitude'],'impedance_magnitude',{resistance:q(n(m[1]),'Ω'),inductive_reactance:q(n(m[2]),'Ω'),capacitive_reactance:q(n(m[3]),'Ω')},'Ω')],
  [pattern('(?:a|the)\\s+balanced three[- ]phase load draws (?:a )?line current of '+N+'\\s*A at (?:a )?line voltage of '+N+'\\s*V and '+N+'\\s*(?:(?:lagging|leading)\\s+)?power factor\\.\\s*'+ask+'(?:total )?real power'),m=>p(['three_phase_va','ac_real_power'],'real_power',{line_current:q(n(m[1]),'A'),line_voltage:q(n(m[2]),'V'),power_factor:q(n(m[3]),'1')},'kW')],
@@ -51,6 +54,12 @@ export function directStudyDetails(record,computed,evidence){
   turbine_output:'Pout = ρgQHη',
   thermal_free_expansion:'ΔL = αLΔT',
   capacitor_energy:'E = ½CV²',
+  rc_time_constant:'τ = RC',
+  dc_ohm:'V = IR',
+  dc_power:'P = VI',
+  constant_power_energy:'E = Pt',
+  buck_ideal:'Vo = DVi',
+  noninverting_gain:'Av = 1 + Rf/Rg',
   bjt_gain:'Ic = βIb',
   bjt_kcl:'Ie = Ic + Ib',
   synchronous_speed:'Ns = 120f / p',
