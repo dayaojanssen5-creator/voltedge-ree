@@ -1951,16 +1951,14 @@ function calculatorSymbols(value = '') {
       if (attempts <= 0 || pct == null) {
         return { label: 'NO ATTEMPTS YET', badgeClass: 'text-slate-400' };
       }
-      if (prevPct != null && pct - prevPct >= 5) {
-        return { label: 'IMPROVING ↑', badgeClass: 'text-emerald-300' };
-      }
+
       if (pct < 50) {
-        return { label: 'NEEDS FOCUS (<50%)', badgeClass: 'text-rose-400' };
+        return { label: 'NEEDS IMPROVEMENT', badgeClass: 'text-rose-400' };
       }
       if (pct < 70) {
-        return { label: 'ON TRACK (MID)', badgeClass: 'text-amber-300' };
+        return { label: 'REVIEW MORE', badgeClass: 'text-amber-300' };
       }
-      return { label: 'BOARD PACE (70%+)', badgeClass: 'text-emerald-400' };
+      return pct < 90 ? { label: 'KEEP IT UP', badgeClass: 'text-sky-400' } : { label: 'MAINTAIN EXCELLENCE', badgeClass: 'text-emerald-400' };
     }
 
     function veEvaluatedAnswers(user){return Object.fromEntries(Object.entries(user?.dailyAnswers||{}).filter(([id,a])=>a?.evaluatedSet===true&&typeof a.pickedCorrect==='boolean'));}
@@ -2057,7 +2055,7 @@ function calculatorSymbols(value = '') {
     function veCoachTopicName(t){return String(t?.topic||'').replace(/^\[[^•]+•\s*/,'').replace(/\]$/,'').trim();}
     function veCoachRender(user) {
       const root=document.getElementById('ve-coach-topics'),plan=document.getElementById('ve-coach-plan');if(!root||!plan)return;
-      const topics=veCoachTopics(user).slice(0,3);root.replaceChildren();
+      const unlocked=Object.keys(veEvaluatedAnswers(user)).length>=50;document.getElementById('ve-coach').hidden=!unlocked;root.replaceChildren();if(!unlocked)return;const topics=veCoachTopics(user).filter(t=>t.n>0).slice(0,3);
       plan.textContent=topics[0]?.n>=10?'Today: review your priority topic, then practice up to 10 questions.':topics.length?'Preliminary results: practice the suggested topic. At least 10 recorded quiz attempts are required before identifying a measured weakness.':'Start baseline practice. Answer at least 10 recorded quiz questions per topic to measure weak areas.';
       for(const t of topics){
         const row=document.createElement('div');row.className='rounded-lg border border-[#1E3A5F] p-2 space-y-1';
@@ -5771,7 +5769,7 @@ function veAnswersAgree(question,a,b) {
       if(index>=0)veHandbookShow(index,true);
     }
     function veVaultView(view, returnFocus = false) {
-      const labels = {LABS:'VoltLabs Formulas',FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', KNOWLEDGE:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & SI Prefixes', ENGINEERING:'Engineering Calculator'};
+      const labels = {LABS:'VoltLabs Formulas',FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', KNOWLEDGE:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & Unit Conversions', ENGINEERING:'Engineering Calculator'};
       if(view==='LABS'&&!veCanUsePrivateFormulas()){showToast('This formula collection is private.');return;}
       if(view==='ENGINEERING'&&!veCanUseEngineering()){showToast('Engineering Calculator is available to beta and owner accounts.');return;}
       if (!Object.prototype.hasOwnProperty.call(labels, view)) view = 'MENU';
@@ -5793,7 +5791,7 @@ function veAnswersAgree(question,a,b) {
       library.classList.toggle('hidden', !isLibrary);
       guides.classList.toggle('hidden', !isGuide);
       mistakes.classList.toggle('hidden', view !== 'MISTAKES');
-      document.getElementById('ve-vault-convert').classList.toggle('hidden',view!=='CONVERT');
+      document.getElementById('ve-vault-convert').classList.toggle('hidden',!['CONVERT','NOTATION'].includes(view));
       document.getElementById('ve-vault-notation').classList.toggle('hidden',view!=='NOTATION');
       document.getElementById('ve-vault-engineering').classList.toggle('hidden',view!=='ENGINEERING');
       heading.textContent = labels[view] || '';
@@ -5813,6 +5811,7 @@ function veAnswersAgree(question,a,b) {
         veEngInit();
       } else if (view === 'NOTATION') {
         veSciRender();
+        veInitConverter();
       } else if (view === 'CONVERT') {
         veInitConverter();
       } else if (view === 'MISTAKES') {
