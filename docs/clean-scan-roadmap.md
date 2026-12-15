@@ -23,3 +23,5 @@ Keep scan-clean-rebuild isolated from automatic deployment. No manual deployment
 A passed offline test does not establish live accuracy or speed. Do not claim zero bugs.
 
 - Engineering Units, Scientific Notation and Physical Constants Bank: shared registry now includes electromagnetic compound units, CODATA constants with exactness metadata, and safe scientific notation parsing for Python values and choices. Student-facing Vault and source-extraction integration remain pending.
+
+- Scientific-notation handoff: scoped extraction hint and independent source literal parsing. Offline integration test uses provider-shaped fixtures and the actual Python batch calculation function, not a live model. Exact unit/role matching and narrow method gates remain in place; broader semantic planner and shared dimensional evidence work are pending.

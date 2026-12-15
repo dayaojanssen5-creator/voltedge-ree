@@ -6,9 +6,10 @@ export const itemSchema=obj({id:str,stem:str,choices:list(obj({letter:str,text:s
 export const batchSchema=obj({items:list(itemSchema)});
 export const extractionInstruction="Extract only; do not solve. Read each whole question; identify its target, givens, units and physical conditions. Copy the stem verbatim (including question number), choices separately, preserving order, IDs, signs and symbols. Bind each given to a short exact source span; never infer givens from choices. For numerical items specify target and targetUnit (1 if dimensionless); unknowns go in missingCritical. Return only the schema.";
 const rlcInstruction="For direct series RLC impedance use impedance, resistance, inductive_reactance, capacitive_reactance.";
+const notationInstruction="For powers-of-ten notation, encode the complete numeric value as a JSON number and retain its original notation in the evidence span; keep the printed unit.";
 const imageInstruction="Transcribe visible text; preserve subscripts, superscripts, Greek letters and unit prefixes. Do not guess unreadable values or diagram connections; record missingCritical.";
 export function extractionPrompt({text="",image=null}={}){
- return [extractionInstruction,(image||/\bRLC\b|inductive reactance|capacitive reactance/i.test(text))?rlcInstruction:null,image?imageInstruction:null].filter(Boolean).join(" ");
+ return [extractionInstruction,(image||/\bRLC\b|inductive reactance|capacitive reactance/i.test(text))?rlcInstruction:null,(image||/\d\s*(?:[eE][+\-−]?\d|[×xX*]\s*10\s*(?:\^|[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹]))/.test(text))?notationInstruction:null,image?imageInstruction:null].filter(Boolean).join(" ");
 }
 export function groqPayload(text){return {model:"openai/gpt-oss-120b",reasoning_effort:"low",messages:[{role:"system",content:extractionPrompt({text})},{role:"user",content:text}],response_format:{type:"json_schema",json_schema:{name:"scan_items",strict:true,schema:batchSchema}}};}
 export function canFallback(status){return status===429||status===408||(Number.isInteger(status)&&status>=500&&status<=599)||status==="timeout"||status==="network-error"||status==="invalid-provider-output";}

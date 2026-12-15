@@ -1,11 +1,29 @@
 // Independent, deliberately narrow source parser for the first four methods.
 // No answer-choice values, AI evidence spans, or AI role labels are used.
-const n="([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))";
+const decimal=String.raw`[+-]?(?:\d+(?:\.\d+)?|\.\d+)`;
+const exp=String.raw`(?:[eE][+-]?\d+|\s*[×xX*]\s*10\s*(?:\^\s*[+-]?\d+|[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))`;
+// One capture for the complete source literal; reject partial exponent matches.
+const n="(?<![\\w.+\\-^⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻])("+decimal+"(?:"+exp+")?)(?![\\d.eE⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]|\\s*[×xX*]\\s*10)";
+const superscripts="⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻";
+function sourceNumber(raw){
+ const text=raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g,c=>"0123456789+-"[superscripts.indexOf(c)]);
+ const m=text.match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))(?:[eE]([+-]?\d+)|\s*[×xX*]\s*10\s*\^?\s*([+-]?\d+))?$/);
+ if(!m||m[1].length>80)return null;
+ const exponent=m[2]??m[3]??"0";
+ if(exponent.length>4||Math.abs(Number(exponent))>100)return null;
+ const value=Number(m[1]+"e"+exponent);
+ return Number.isFinite(value)?value:null;
+}
 const norm=t=>t.normalize("NFC").replace(/[μµ]/g,"u").replace(/Ω/g,"Ω").replace(/−/g,"-");
 const read=(stem,pattern,unit)=>{
  const matches=[...stem.matchAll(new RegExp(pattern,"gi"))];
  if(matches.length!==1)return null;
- return {value:Number(matches[0][1]),unit,evidence:matches[0][0]};
+ const match=matches[0];
+ // Do not independently bind a suffix of malformed or unsupported multiplication notation.
+ const before=stem.slice(0,match.index);
+ if(/(?:[×*^]|\d\s+[xX])\s*$/.test(before))return null;
+ const value=sourceNumber(match[1]);
+ return value===null?null:{value,unit,evidence:match[0]};
 };
 function independentlyBound(item,plan){
  const stem=norm(item.stem).split(/\n\s*[A-D][.)]/)[0];
