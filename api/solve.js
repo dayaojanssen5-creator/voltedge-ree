@@ -783,6 +783,21 @@ function checkSupportedProblem(problem, detailed=false) {
 
 // A matching letter/text pair is an integrity check, not proof of engineering accuracy.
 // Do not rewrite an inconsistent AI answer to make it appear correct.
+function veMatchingChoices(choices, value, norm) {
+  const raw=String(value||'').trim().replace(/\s+\(calculated [^\n]+\)$/i,'');
+  const variants=[norm(raw)];
+  // Remove only one balanced outer wrapper; keep mathematical parentheses inside.
+  if(raw.startsWith('(')&&raw.endsWith(')')){
+    let depth=0,valid=true;
+    for(let i=0;i<raw.length;i++){
+      if(raw[i]==='(')depth++;
+      if(raw[i]===')')depth--;
+      if(depth<0||(depth===0&&i<raw.length-1)){valid=false;break;}
+    }
+    if(valid&&depth===0)variants.push(norm(raw.slice(1,-1)));
+  }
+  return choices.filter(c=>variants.includes(norm(c.text)));
+}
 function veScanQuickChoice(problem) {
   const q = String(problem.question || '');
   const a = String(problem.answer || '').trim();
@@ -793,15 +808,10 @@ function veScanQuickChoice(problem) {
     return /(?:^|\s)[A-D][.)]\s+/.test(q) ? {...problem,reviewRequired:true} : problem;
   }
   const selected = a.match(/^([A-D])(?:[.)]\s*|\s+)(.+)$/s);
-  const norm = scanChoiceNorm;
-  const choice = selected && choices.find(c=>c.letter===selected[1].toUpperCase());
-  const value = selected ? selected[2].replace(/\s+\(calculated [^\n]+\)$/i,'') : '';
-  if (!choice || norm(choice.text)!==norm(value)) {
-    const matches=choices.filter(c=>norm(c.text)===norm(value));
-    if(selected&&matches.length===1)return {...problem,answer:matches[0].letter+'. '+matches[0].text,reviewRequired:problem.reviewRequired===true,choiceLetterCorrected:true};
-    return {...problem,reviewRequired:true};
-  }
-  return problem;
+  const hits=selected?veMatchingChoices(choices,selected[2],scanChoiceNorm):[];
+  // A letter/value disagreement is not safe to silently correct.
+  if(new Set(choices.map(c=>scanChoiceNorm(c.text))).size!==4||hits.length!==1||hits[0].letter!==selected?.[1])return {...problem,reviewRequired:true};
+  return {...problem,answer:hits[0].letter+'. '+hits[0].text};
 }
 
 function attachChoiceLetterIfMissing(problem = {}) {
