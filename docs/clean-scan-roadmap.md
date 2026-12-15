@@ -5,6 +5,7 @@ Keep scan-clean-rebuild isolated from automatic deployment. No manual deployment
 ## Implemented in development
 - Per-question typed source binding and choice recovery; prior regression green.
 - Expanded Python SI units; prior regression green.
+- Shared data-only REE conversion registry: electrical, mechanical, thermal, fluids, chemistry, mathematics, and telecom; exact rational/symbolic scales and explicit temperature offsets. Student Vault UI and wider end-to-end source binding still pending.
 - Batch transport for independently validated Python plans, per-result IDs and isolation, hard Python deadline, browser session timeout, slow-request notice.
 - Compact extraction prompt with scoped RLC/image instructions; per-attempt provider-reported token usage (missing counts remain unknown). Regression and live comparison required.
 

@@ -1,5 +1,9 @@
 {
-  "git": {"deploymentEnabled": {"scan-clean-rebuild": false}},
+  "git": {
+    "deploymentEnabled": {
+      "scan-clean-rebuild": false
+    }
+  },
   "functions": {
     "api/solve.js": {
       "maxDuration": 60,
@@ -8,6 +12,9 @@
     "api/python-v3.py": {
       "excludeFiles": "{api/_knowledge/method-bank.js,tests/**,__tests__/**,**/*.test.py,**/test_*.py}",
       "includeFiles": "{data/vault.js,data/formula-guides/*.js,api/_knowledge/v3-vault-links.json}"
+    },
+    "api/python-clean.py": {
+      "includeFiles": "api/_scan/unit-registry.json"
     }
   },
   "crons": [

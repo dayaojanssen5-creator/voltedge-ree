@@ -2,34 +2,38 @@
 import re
 import sympy as s
 
-# dimension, SI scale
-UNITS = {"1":("ratio",1), "%":("ratio",s.Rational(1,100)), "ohm":("resistance",1), "V":("voltage",1), "kV":("voltage",1000), "A":("current",1), "mA":("current",s.Rational(1,1000)), "uA":("current",s.Rational(1,1000000)), "W":("power",1), "kW":("power",1000), "turns":("count",1), "periods":("count",1), "PHP":("money",1), "USD":("usd",1)}
-
-UNITS.update({"mV":("voltage",s.Rational(1,1000)),"kA":("current",1000),"MW":("power",10**6),"VA":("apparent_power",1),"kVA":("apparent_power",1000),"MVA":("apparent_power",10**6),"var":("reactive_power",1),"kvar":("reactive_power",1000),"kVAR":("reactive_power",1000),"kohm":("resistance",1000),"Mohm":("resistance",10**6),"H":("inductance",1),"mH":("inductance",s.Rational(1,1000)),"uH":("inductance",s.Rational(1,10**6)),"F":("capacitance",1),"mF":("capacitance",s.Rational(1,1000)),"uF":("capacitance",s.Rational(1,10**6)),"nF":("capacitance",s.Rational(1,10**9)),"pF":("capacitance",s.Rational(1,10**12)),"Hz":("frequency",1),"kHz":("frequency",1000),"MHz":("frequency",10**6)})
-# SI prefixes are case-sensitive. Preserve physical quantity kinds even when
-# their SI dimensions coincide (e.g. energy vs torque, flux vs flux density).
-UNITS.update({
-    "J":("energy",1), "kJ":("energy",1000), "MJ":("energy",10**6),
-    "mJ":("energy",s.Rational(1,1000)), "uJ":("energy",s.Rational(1,10**6)),
-    "Wh":("energy",3600), "kWh":("energy",3600000),
-    "Wb":("magnetic_flux",1), "mWb":("magnetic_flux",s.Rational(1,1000)),
-    "uWb":("magnetic_flux",s.Rational(1,10**6)),
-    "T":("magnetic_flux_density",1), "mT":("magnetic_flux_density",s.Rational(1,1000)),
-    "uT":("magnetic_flux_density",s.Rational(1,10**6)),
-    "C":("charge",1), "mC":("charge",s.Rational(1,1000)), "uC":("charge",s.Rational(1,10**6)),
-    "cd":("luminous_intensity",1), "lm":("luminous_flux",1), "lx":("illuminance",1),
-    "lm/W":("luminous_efficacy",1),
-    "m":("length",1), "cm":("length",s.Rational(1,100)), "mm":("length",s.Rational(1,1000)),
-    "s":("time",1), "ms":("time",s.Rational(1,1000)), "us":("time",s.Rational(1,10**6)),
-})
+# Shared, data-only unit registry. Never evaluate formulas from input.
+import json
+from pathlib import Path
+_REGISTRY=json.loads(Path(__file__).with_name("unit-registry.json").read_text(encoding="utf-8"))
+def _rational(value):
+    # Accept trusted numeric constants or a ratio of two decimal constants only.
+    parts=str(value).split("/")
+    if len(parts)>2:raise ValueError("invalid-scale")
+    result=s.Rational(parts[0])
+    return result/s.Rational(parts[1]) if len(parts)==2 else result
+UNITS={symbol:(row["kind"],_rational(row["scale"])*s.pi**row.get("piPower",0)) for symbol,row in _REGISTRY["units"].items()}
+OFFSETS={symbol:_rational(row.get("offset","0")) for symbol,row in _REGISTRY["units"].items()}
 def unit(u):
-    return str(u).strip().replace("Ω","ohm").replace("Ω","ohm").replace("µ","u").replace("μ","u")
+    normalized=str(u).strip().replace("Ω","Ω").replace("µ","u").replace("μ","u")
+    normalized=_REGISTRY["aliases"].get(normalized,normalized)
+    return normalized.replace("Ω","ohm")
 def quantity(q,dim):
-    d,k=UNITS[unit(q["unit"])]
+    symbol=unit(q["unit"]);d,k=UNITS[symbol]
     if d!=dim: raise ValueError("unit-mismatch")
     v=s.Rational(str(q["value"]))
-    if not v.is_finite: raise ValueError("nonfinite")
-    return v*k
+    if not v.is_finite:raise ValueError("nonfinite")
+    result=v*k+OFFSETS[symbol]
+    if dim=="temperature" and result<0:raise ValueError("below-absolute-zero")
+    return result
+def from_base(value,target_unit,kind):
+    symbol=unit(target_unit);d,k=UNITS[symbol]
+    if d!=kind:raise ValueError("unit-mismatch")
+    if kind=="temperature" and value<0:raise ValueError("below-absolute-zero")
+    return (value-OFFSETS[symbol])/k
+def convert(value,source_unit,target_unit):
+    kind=UNITS[unit(source_unit)][0]
+    return from_base(quantity({"value":value,"unit":source_unit},kind),target_unit,kind)
 def reconcile(value, choices, target_unit):
     # Match using printed decimal precision; near match is advisory only.
     candidates=[]
@@ -42,7 +46,8 @@ def reconcile(value, choices, target_unit):
             cd,ck=UNITS[unit(u or target_unit)]
             if cd!=d: continue
         except KeyError: continue
-        v=s.Rational(n)*ck/k
+        try: v=convert(n,u or target_unit,target_unit)
+        except (ValueError,KeyError): continue
         resolution=s.Rational(1,10**len(n.partition(".")[2]))*ck/k
         delta=abs(value-v)
         candidates.append((delta,c["letter"],v,resolution))
@@ -136,5 +141,5 @@ def solve(plan):
     if target!=expected[method]:raise ValueError("target-mismatch")
     od,scale=UNITS[unit(out)]
     if od!=dim:raise ValueError("output-unit-mismatch")
-    value=result/scale
+    value=from_base(result,out,dim)
     return {"value":float(value),"exact":str(value),"unit":out,"formula":formula,"choice":reconcile(value,plan.get("choices",[]),out)}

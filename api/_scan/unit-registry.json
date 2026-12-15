@@ -1,0 +1,1571 @@
+{
+  "schemaVersion": 1,
+  "description": "REE unit conversion registry; scale to the canonical unit within a quantity kind; offsets for absolute temperatures only. No dB, AWG or gauge/absolute pressure guessing. Default hp means mechanical horsepower, Btu means IT Btu; explicit variants included. Some non-SI constants are rounded. Currency rates are not inferred.",
+  "references": [
+    "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+    "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes",
+    "https://www.prc.gov.ph/sites/default/files/exam%20program%20september%202026%20%28electrical%29.pdf"
+  ],
+  "prefixes": {
+    "q": -30,
+    "r": -27,
+    "y": -24,
+    "z": -21,
+    "a": -18,
+    "f": -15,
+    "p": -12,
+    "n": -9,
+    "u": -6,
+    "m": -3,
+    "c": -2,
+    "d": -1,
+    "da": 1,
+    "h": 2,
+    "k": 3,
+    "M": 6,
+    "G": 9,
+    "T": 12,
+    "P": 15,
+    "E": 18,
+    "Z": 21,
+    "Y": 24,
+    "R": 27,
+    "Q": 30
+  },
+  "aliases": {
+    "rpm": "rpm",
+    "r/min": "rpm",
+    "ohms": "ohm",
+    "Ω": "ohm",
+    "Ω": "ohm",
+    "kΩ": "kohm",
+    "MΩ": "Mohm",
+    "GΩ": "Gohm",
+    "V*s": "V·s",
+    "T*m^2": "T·m²",
+    "N*m": "N·m",
+    "m^2": "m²",
+    "cm^2": "cm²",
+    "mm^2": "mm²",
+    "ft^2": "ft²",
+    "in^2": "in²",
+    "m^3": "m³",
+    "cm^3": "cm³",
+    "mm^3": "mm³",
+    "ft^3": "ft³",
+    "in^3": "in³",
+    "N/m^2": "N/m²",
+    "m/s^2": "m/s²",
+    "kg/m^3": "kg/m³",
+    "m^3/s": "m³/s",
+    "m^3/h": "m³/h",
+    "lm/m^2": "lm/m²",
+    "kgf/cm^2": "kgf/cm²",
+    "degC": "°C",
+    "degF": "°F",
+    "degR": "°R",
+    "deltaC": "Δ°C",
+    "deltaF": "Δ°F",
+    "deltaK": "ΔK",
+    "deltaR": "Δ°R",
+    "bps": "bit/s",
+    "kbps": "kbit/s",
+    "Mbps": "Mbit/s",
+    "Gbps": "Gbit/s"
+  },
+  "units": {
+    "1": {
+      "kind": "ratio",
+      "scale": "1"
+    },
+    "ohm": {
+      "kind": "resistance",
+      "scale": "1"
+    },
+    "pohm": {
+      "kind": "resistance",
+      "scale": "1e-12"
+    },
+    "nohm": {
+      "kind": "resistance",
+      "scale": "1e-9"
+    },
+    "uohm": {
+      "kind": "resistance",
+      "scale": "1e-6"
+    },
+    "mohm": {
+      "kind": "resistance",
+      "scale": "1e-3"
+    },
+    "kohm": {
+      "kind": "resistance",
+      "scale": "1e3"
+    },
+    "Mohm": {
+      "kind": "resistance",
+      "scale": "1e6"
+    },
+    "Gohm": {
+      "kind": "resistance",
+      "scale": "1e9"
+    },
+    "Tohm": {
+      "kind": "resistance",
+      "scale": "1e12"
+    },
+    "V": {
+      "kind": "voltage",
+      "scale": "1"
+    },
+    "pV": {
+      "kind": "voltage",
+      "scale": "1e-12"
+    },
+    "nV": {
+      "kind": "voltage",
+      "scale": "1e-9"
+    },
+    "uV": {
+      "kind": "voltage",
+      "scale": "1e-6"
+    },
+    "mV": {
+      "kind": "voltage",
+      "scale": "1e-3"
+    },
+    "kV": {
+      "kind": "voltage",
+      "scale": "1e3"
+    },
+    "MV": {
+      "kind": "voltage",
+      "scale": "1e6"
+    },
+    "GV": {
+      "kind": "voltage",
+      "scale": "1e9"
+    },
+    "TV": {
+      "kind": "voltage",
+      "scale": "1e12"
+    },
+    "A": {
+      "kind": "current",
+      "scale": "1"
+    },
+    "pA": {
+      "kind": "current",
+      "scale": "1e-12"
+    },
+    "nA": {
+      "kind": "current",
+      "scale": "1e-9"
+    },
+    "uA": {
+      "kind": "current",
+      "scale": "1e-6"
+    },
+    "mA": {
+      "kind": "current",
+      "scale": "1e-3"
+    },
+    "kA": {
+      "kind": "current",
+      "scale": "1e3"
+    },
+    "MA": {
+      "kind": "current",
+      "scale": "1e6"
+    },
+    "GA": {
+      "kind": "current",
+      "scale": "1e9"
+    },
+    "TA": {
+      "kind": "current",
+      "scale": "1e12"
+    },
+    "W": {
+      "kind": "power",
+      "scale": "1"
+    },
+    "pW": {
+      "kind": "power",
+      "scale": "1e-12"
+    },
+    "nW": {
+      "kind": "power",
+      "scale": "1e-9"
+    },
+    "uW": {
+      "kind": "power",
+      "scale": "1e-6"
+    },
+    "mW": {
+      "kind": "power",
+      "scale": "1e-3"
+    },
+    "kW": {
+      "kind": "power",
+      "scale": "1e3"
+    },
+    "MW": {
+      "kind": "power",
+      "scale": "1e6"
+    },
+    "GW": {
+      "kind": "power",
+      "scale": "1e9"
+    },
+    "TW": {
+      "kind": "power",
+      "scale": "1e12"
+    },
+    "VA": {
+      "kind": "apparent_power",
+      "scale": "1"
+    },
+    "pVA": {
+      "kind": "apparent_power",
+      "scale": "1e-12"
+    },
+    "nVA": {
+      "kind": "apparent_power",
+      "scale": "1e-9"
+    },
+    "uVA": {
+      "kind": "apparent_power",
+      "scale": "1e-6"
+    },
+    "mVA": {
+      "kind": "apparent_power",
+      "scale": "1e-3"
+    },
+    "kVA": {
+      "kind": "apparent_power",
+      "scale": "1e3"
+    },
+    "MVA": {
+      "kind": "apparent_power",
+      "scale": "1e6"
+    },
+    "GVA": {
+      "kind": "apparent_power",
+      "scale": "1e9"
+    },
+    "TVA": {
+      "kind": "apparent_power",
+      "scale": "1e12"
+    },
+    "var": {
+      "kind": "reactive_power",
+      "scale": "1"
+    },
+    "pvar": {
+      "kind": "reactive_power",
+      "scale": "1e-12"
+    },
+    "nvar": {
+      "kind": "reactive_power",
+      "scale": "1e-9"
+    },
+    "uvar": {
+      "kind": "reactive_power",
+      "scale": "1e-6"
+    },
+    "mvar": {
+      "kind": "reactive_power",
+      "scale": "1e-3"
+    },
+    "kvar": {
+      "kind": "reactive_power",
+      "scale": "1e3"
+    },
+    "Mvar": {
+      "kind": "reactive_power",
+      "scale": "1e6"
+    },
+    "Gvar": {
+      "kind": "reactive_power",
+      "scale": "1e9"
+    },
+    "Tvar": {
+      "kind": "reactive_power",
+      "scale": "1e12"
+    },
+    "H": {
+      "kind": "inductance",
+      "scale": "1"
+    },
+    "pH": {
+      "kind": "inductance",
+      "scale": "1e-12"
+    },
+    "nH": {
+      "kind": "inductance",
+      "scale": "1e-9"
+    },
+    "uH": {
+      "kind": "inductance",
+      "scale": "1e-6"
+    },
+    "mH": {
+      "kind": "inductance",
+      "scale": "1e-3"
+    },
+    "kH": {
+      "kind": "inductance",
+      "scale": "1e3"
+    },
+    "MH": {
+      "kind": "inductance",
+      "scale": "1e6"
+    },
+    "GH": {
+      "kind": "inductance",
+      "scale": "1e9"
+    },
+    "TH": {
+      "kind": "inductance",
+      "scale": "1e12"
+    },
+    "F": {
+      "kind": "capacitance",
+      "scale": "1"
+    },
+    "pF": {
+      "kind": "capacitance",
+      "scale": "1e-12"
+    },
+    "nF": {
+      "kind": "capacitance",
+      "scale": "1e-9"
+    },
+    "uF": {
+      "kind": "capacitance",
+      "scale": "1e-6"
+    },
+    "mF": {
+      "kind": "capacitance",
+      "scale": "1e-3"
+    },
+    "kF": {
+      "kind": "capacitance",
+      "scale": "1e3"
+    },
+    "MF": {
+      "kind": "capacitance",
+      "scale": "1e6"
+    },
+    "GF": {
+      "kind": "capacitance",
+      "scale": "1e9"
+    },
+    "TF": {
+      "kind": "capacitance",
+      "scale": "1e12"
+    },
+    "Hz": {
+      "kind": "frequency",
+      "scale": "1"
+    },
+    "pHz": {
+      "kind": "frequency",
+      "scale": "1e-12"
+    },
+    "nHz": {
+      "kind": "frequency",
+      "scale": "1e-9"
+    },
+    "uHz": {
+      "kind": "frequency",
+      "scale": "1e-6"
+    },
+    "mHz": {
+      "kind": "frequency",
+      "scale": "1e-3"
+    },
+    "kHz": {
+      "kind": "frequency",
+      "scale": "1e3"
+    },
+    "MHz": {
+      "kind": "frequency",
+      "scale": "1e6"
+    },
+    "GHz": {
+      "kind": "frequency",
+      "scale": "1e9"
+    },
+    "THz": {
+      "kind": "frequency",
+      "scale": "1e12"
+    },
+    "J": {
+      "kind": "energy",
+      "scale": "1"
+    },
+    "pJ": {
+      "kind": "energy",
+      "scale": "1e-12"
+    },
+    "nJ": {
+      "kind": "energy",
+      "scale": "1e-9"
+    },
+    "uJ": {
+      "kind": "energy",
+      "scale": "1e-6"
+    },
+    "mJ": {
+      "kind": "energy",
+      "scale": "1e-3"
+    },
+    "kJ": {
+      "kind": "energy",
+      "scale": "1e3"
+    },
+    "MJ": {
+      "kind": "energy",
+      "scale": "1e6"
+    },
+    "GJ": {
+      "kind": "energy",
+      "scale": "1e9"
+    },
+    "TJ": {
+      "kind": "energy",
+      "scale": "1e12"
+    },
+    "Wb": {
+      "kind": "magnetic_flux",
+      "scale": "1"
+    },
+    "pWb": {
+      "kind": "magnetic_flux",
+      "scale": "1e-12"
+    },
+    "nWb": {
+      "kind": "magnetic_flux",
+      "scale": "1e-9"
+    },
+    "uWb": {
+      "kind": "magnetic_flux",
+      "scale": "1e-6"
+    },
+    "mWb": {
+      "kind": "magnetic_flux",
+      "scale": "1e-3"
+    },
+    "kWb": {
+      "kind": "magnetic_flux",
+      "scale": "1e3"
+    },
+    "MWb": {
+      "kind": "magnetic_flux",
+      "scale": "1e6"
+    },
+    "GWb": {
+      "kind": "magnetic_flux",
+      "scale": "1e9"
+    },
+    "TWb": {
+      "kind": "magnetic_flux",
+      "scale": "1e12"
+    },
+    "T": {
+      "kind": "magnetic_flux_density",
+      "scale": "1"
+    },
+    "pT": {
+      "kind": "magnetic_flux_density",
+      "scale": "1e-12"
+    },
+    "nT": {
+      "kind": "magnetic_flux_density",
+      "scale": "1e-9"
+    },
+    "uT": {
+      "kind": "magnetic_flux_density",
+      "scale": "1e-6"
+    },
+    "mT": {
+      "kind": "magnetic_flux_density",
+      "scale": "1e-3"
+    },
+    "kT": {
+      "kind": "magnetic_flux_density",
+      "scale": "1e3"
+    },
+    "MT": {
+      "kind": "magnetic_flux_density",
+      "scale": "1e6"
+    },
+    "GT": {
+      "kind": "magnetic_flux_density",
+      "scale": "1e9"
+    },
+    "TT": {
+      "kind": "magnetic_flux_density",
+      "scale": "1e12"
+    },
+    "C": {
+      "kind": "charge",
+      "scale": "1"
+    },
+    "pC": {
+      "kind": "charge",
+      "scale": "1e-12"
+    },
+    "nC": {
+      "kind": "charge",
+      "scale": "1e-9"
+    },
+    "uC": {
+      "kind": "charge",
+      "scale": "1e-6"
+    },
+    "mC": {
+      "kind": "charge",
+      "scale": "1e-3"
+    },
+    "kC": {
+      "kind": "charge",
+      "scale": "1e3"
+    },
+    "MC": {
+      "kind": "charge",
+      "scale": "1e6"
+    },
+    "GC": {
+      "kind": "charge",
+      "scale": "1e9"
+    },
+    "TC": {
+      "kind": "charge",
+      "scale": "1e12"
+    },
+    "S": {
+      "kind": "conductance",
+      "scale": "1"
+    },
+    "pS": {
+      "kind": "conductance",
+      "scale": "1e-12"
+    },
+    "nS": {
+      "kind": "conductance",
+      "scale": "1e-9"
+    },
+    "uS": {
+      "kind": "conductance",
+      "scale": "1e-6"
+    },
+    "mS": {
+      "kind": "conductance",
+      "scale": "1e-3"
+    },
+    "kS": {
+      "kind": "conductance",
+      "scale": "1e3"
+    },
+    "MS": {
+      "kind": "conductance",
+      "scale": "1e6"
+    },
+    "GS": {
+      "kind": "conductance",
+      "scale": "1e9"
+    },
+    "TS": {
+      "kind": "conductance",
+      "scale": "1e12"
+    },
+    "Pa": {
+      "kind": "pressure",
+      "scale": "1"
+    },
+    "pPa": {
+      "kind": "pressure",
+      "scale": "1e-12"
+    },
+    "nPa": {
+      "kind": "pressure",
+      "scale": "1e-9"
+    },
+    "uPa": {
+      "kind": "pressure",
+      "scale": "1e-6"
+    },
+    "mPa": {
+      "kind": "pressure",
+      "scale": "1e-3"
+    },
+    "kPa": {
+      "kind": "pressure",
+      "scale": "1e3"
+    },
+    "MPa": {
+      "kind": "pressure",
+      "scale": "1e6"
+    },
+    "GPa": {
+      "kind": "pressure",
+      "scale": "1e9"
+    },
+    "TPa": {
+      "kind": "pressure",
+      "scale": "1e12"
+    },
+    "N": {
+      "kind": "force",
+      "scale": "1"
+    },
+    "pN": {
+      "kind": "force",
+      "scale": "1e-12"
+    },
+    "nN": {
+      "kind": "force",
+      "scale": "1e-9"
+    },
+    "uN": {
+      "kind": "force",
+      "scale": "1e-6"
+    },
+    "mN": {
+      "kind": "force",
+      "scale": "1e-3"
+    },
+    "kN": {
+      "kind": "force",
+      "scale": "1e3"
+    },
+    "MN": {
+      "kind": "force",
+      "scale": "1e6"
+    },
+    "GN": {
+      "kind": "force",
+      "scale": "1e9"
+    },
+    "TN": {
+      "kind": "force",
+      "scale": "1e12"
+    },
+    "kVAR": {
+      "kind": "reactive_power",
+      "scale": "1000"
+    },
+    "%": {
+      "kind": "ratio",
+      "scale": "1/100"
+    },
+    "pu": {
+      "kind": "ratio",
+      "scale": "1"
+    },
+    "ppm": {
+      "kind": "ratio",
+      "scale": "1/1000000"
+    },
+    "ppb": {
+      "kind": "ratio",
+      "scale": "1/1000000000"
+    },
+    "turns": {
+      "kind": "count",
+      "scale": "1"
+    },
+    "periods": {
+      "kind": "count",
+      "scale": "1"
+    },
+    "PHP": {
+      "kind": "money",
+      "scale": "1"
+    },
+    "USD": {
+      "kind": "usd",
+      "scale": "1"
+    },
+    "Wh": {
+      "kind": "energy",
+      "scale": "3600"
+    },
+    "kWh": {
+      "kind": "energy",
+      "scale": "3600000"
+    },
+    "MWh": {
+      "kind": "energy",
+      "scale": "3600000000"
+    },
+    "GWh": {
+      "kind": "energy",
+      "scale": "3600000000000"
+    },
+    "cal": {
+      "kind": "energy",
+      "scale": "4.184"
+    },
+    "kcal": {
+      "kind": "energy",
+      "scale": "4184"
+    },
+    "Btu_IT": {
+      "kind": "energy",
+      "scale": "1055.05585262"
+    },
+    "Btu": {
+      "kind": "energy",
+      "scale": "1055.05585262"
+    },
+    "Btu_th": {
+      "kind": "energy",
+      "scale": "1054.35026444"
+    },
+    "eV": {
+      "kind": "energy",
+      "scale": "1.602176634e-19"
+    },
+    "keV": {
+      "kind": "energy",
+      "scale": "1.602176634e-16"
+    },
+    "MeV": {
+      "kind": "energy",
+      "scale": "1.602176634e-13"
+    },
+    "ft·lbf": {
+      "kind": "energy",
+      "scale": "1.3558179483314004"
+    },
+    "hp": {
+      "kind": "power",
+      "scale": "745.69987158227022"
+    },
+    "hp_mech": {
+      "kind": "power",
+      "scale": "745.69987158227022"
+    },
+    "hp_metric": {
+      "kind": "power",
+      "scale": "735.49875"
+    },
+    "hp_electric": {
+      "kind": "power",
+      "scale": "746"
+    },
+    "hp_boiler": {
+      "kind": "power",
+      "scale": "9809.5"
+    },
+    "Btu/h": {
+      "kind": "power",
+      "scale": "1055.05585262/3600"
+    },
+    "ton_ref": {
+      "kind": "power",
+      "scale": "12660670.23144/3600"
+    },
+    "Ah": {
+      "kind": "charge",
+      "scale": "3600"
+    },
+    "mAh": {
+      "kind": "charge",
+      "scale": "3.6"
+    },
+    "kAh": {
+      "kind": "charge",
+      "scale": "3600000"
+    },
+    "A·s": {
+      "kind": "charge",
+      "scale": "1"
+    },
+    "V·s": {
+      "kind": "magnetic_flux",
+      "scale": "1"
+    },
+    "T·m²": {
+      "kind": "magnetic_flux",
+      "scale": "1"
+    },
+    "Mx": {
+      "kind": "magnetic_flux",
+      "scale": "1e-8"
+    },
+    "G_gauss": {
+      "kind": "magnetic_flux_density",
+      "scale": "1e-4"
+    },
+    "gauss": {
+      "kind": "magnetic_flux_density",
+      "scale": "1e-4"
+    },
+    "V/A": {
+      "kind": "resistance",
+      "scale": "1"
+    },
+    "A/V": {
+      "kind": "conductance",
+      "scale": "1"
+    },
+    "Wb/A": {
+      "kind": "inductance",
+      "scale": "1"
+    },
+    "V·s/A": {
+      "kind": "inductance",
+      "scale": "1"
+    },
+    "C/V": {
+      "kind": "capacitance",
+      "scale": "1"
+    },
+    "J/s": {
+      "kind": "power",
+      "scale": "1"
+    },
+    "W·s": {
+      "kind": "energy",
+      "scale": "1"
+    },
+    "cd": {
+      "kind": "luminous_intensity",
+      "scale": "1"
+    },
+    "mcd": {
+      "kind": "luminous_intensity",
+      "scale": "1e-3"
+    },
+    "lm": {
+      "kind": "luminous_flux",
+      "scale": "1"
+    },
+    "klm": {
+      "kind": "luminous_flux",
+      "scale": "1000"
+    },
+    "lx": {
+      "kind": "illuminance",
+      "scale": "1"
+    },
+    "klx": {
+      "kind": "illuminance",
+      "scale": "1000"
+    },
+    "lm/m²": {
+      "kind": "illuminance",
+      "scale": "1"
+    },
+    "fc": {
+      "kind": "illuminance",
+      "scale": "1/0.09290304"
+    },
+    "phot": {
+      "kind": "illuminance",
+      "scale": "10000"
+    },
+    "lm/W": {
+      "kind": "luminous_efficacy",
+      "scale": "1"
+    },
+    "cd/m²": {
+      "kind": "luminance",
+      "scale": "1"
+    },
+    "nit": {
+      "kind": "luminance",
+      "scale": "1"
+    },
+    "m": {
+      "kind": "length",
+      "scale": "1"
+    },
+    "km": {
+      "kind": "length",
+      "scale": "1000"
+    },
+    "dm": {
+      "kind": "length",
+      "scale": "0.1"
+    },
+    "cm": {
+      "kind": "length",
+      "scale": "0.01"
+    },
+    "mm": {
+      "kind": "length",
+      "scale": "0.001"
+    },
+    "um": {
+      "kind": "length",
+      "scale": "1e-6"
+    },
+    "nm": {
+      "kind": "length",
+      "scale": "1e-9"
+    },
+    "in": {
+      "kind": "length",
+      "scale": "0.0254"
+    },
+    "ft": {
+      "kind": "length",
+      "scale": "0.3048"
+    },
+    "yd": {
+      "kind": "length",
+      "scale": "0.9144"
+    },
+    "mi": {
+      "kind": "length",
+      "scale": "1609.344"
+    },
+    "mil": {
+      "kind": "length",
+      "scale": "0.0000254"
+    },
+    "m²": {
+      "kind": "area",
+      "scale": "1"
+    },
+    "km²": {
+      "kind": "area",
+      "scale": "1e6"
+    },
+    "cm²": {
+      "kind": "area",
+      "scale": "1e-4"
+    },
+    "mm²": {
+      "kind": "area",
+      "scale": "1e-6"
+    },
+    "in²": {
+      "kind": "area",
+      "scale": "0.00064516"
+    },
+    "ft²": {
+      "kind": "area",
+      "scale": "0.09290304"
+    },
+    "ha": {
+      "kind": "area",
+      "scale": "10000"
+    },
+    "acre": {
+      "kind": "area",
+      "scale": "4046.8564224"
+    },
+    "cmil": {
+      "kind": "area",
+      "scale": "0.00000000016129",
+      "piPower": 1
+    },
+    "m³": {
+      "kind": "volume",
+      "scale": "1"
+    },
+    "cm³": {
+      "kind": "volume",
+      "scale": "1e-6"
+    },
+    "mm³": {
+      "kind": "volume",
+      "scale": "1e-9"
+    },
+    "L": {
+      "kind": "volume",
+      "scale": "0.001"
+    },
+    "mL": {
+      "kind": "volume",
+      "scale": "1e-6"
+    },
+    "uL": {
+      "kind": "volume",
+      "scale": "1e-9"
+    },
+    "ft³": {
+      "kind": "volume",
+      "scale": "0.028316846592"
+    },
+    "in³": {
+      "kind": "volume",
+      "scale": "0.000016387064"
+    },
+    "gal_US": {
+      "kind": "volume",
+      "scale": "0.003785411784"
+    },
+    "gal_UK": {
+      "kind": "volume",
+      "scale": "0.00454609"
+    },
+    "s": {
+      "kind": "time",
+      "scale": "1"
+    },
+    "ms": {
+      "kind": "time",
+      "scale": "1e-3"
+    },
+    "us": {
+      "kind": "time",
+      "scale": "1e-6"
+    },
+    "ns": {
+      "kind": "time",
+      "scale": "1e-9"
+    },
+    "min": {
+      "kind": "time",
+      "scale": "60"
+    },
+    "h": {
+      "kind": "time",
+      "scale": "3600"
+    },
+    "d": {
+      "kind": "time",
+      "scale": "86400"
+    },
+    "kg": {
+      "kind": "mass",
+      "scale": "1"
+    },
+    "g": {
+      "kind": "mass",
+      "scale": "0.001"
+    },
+    "mg": {
+      "kind": "mass",
+      "scale": "1e-6"
+    },
+    "ug": {
+      "kind": "mass",
+      "scale": "1e-9"
+    },
+    "t": {
+      "kind": "mass",
+      "scale": "1000"
+    },
+    "lb": {
+      "kind": "mass",
+      "scale": "0.45359237"
+    },
+    "oz": {
+      "kind": "mass",
+      "scale": "0.028349523125"
+    },
+    "slug": {
+      "kind": "mass",
+      "scale": "14.5939029372064"
+    },
+    "lbf": {
+      "kind": "force",
+      "scale": "4.4482216152605"
+    },
+    "kgf": {
+      "kind": "force",
+      "scale": "9.80665"
+    },
+    "dyn": {
+      "kind": "force",
+      "scale": "1e-5"
+    },
+    "N/m²": {
+      "kind": "pressure",
+      "scale": "1"
+    },
+    "bar": {
+      "kind": "pressure",
+      "scale": "100000"
+    },
+    "mbar": {
+      "kind": "pressure",
+      "scale": "100"
+    },
+    "atm": {
+      "kind": "pressure",
+      "scale": "101325"
+    },
+    "psi": {
+      "kind": "pressure",
+      "scale": "4.4482216152605/0.00064516"
+    },
+    "Torr": {
+      "kind": "pressure",
+      "scale": "101325/760"
+    },
+    "mmHg": {
+      "kind": "pressure",
+      "scale": "133.322387415"
+    },
+    "kgf/cm²": {
+      "kind": "pressure",
+      "scale": "98066.5"
+    },
+    "N·m": {
+      "kind": "torque",
+      "scale": "1"
+    },
+    "kN·m": {
+      "kind": "torque",
+      "scale": "1000"
+    },
+    "lbf·ft": {
+      "kind": "torque",
+      "scale": "1.3558179483314004"
+    },
+    "lbf·in": {
+      "kind": "torque",
+      "scale": "0.1129848290276167"
+    },
+    "rad": {
+      "kind": "angle",
+      "scale": "1"
+    },
+    "deg": {
+      "kind": "angle",
+      "scale": "1/180",
+      "piPower": 1
+    },
+    "°": {
+      "kind": "angle",
+      "scale": "1/180",
+      "piPower": 1
+    },
+    "rev": {
+      "kind": "angle",
+      "scale": "2",
+      "piPower": 1
+    },
+    "arcmin": {
+      "kind": "angle",
+      "scale": "1/10800",
+      "piPower": 1
+    },
+    "arcsec": {
+      "kind": "angle",
+      "scale": "1/648000",
+      "piPower": 1
+    },
+    "rad/s": {
+      "kind": "angular_speed",
+      "scale": "1"
+    },
+    "rpm": {
+      "kind": "angular_speed",
+      "scale": "1/30",
+      "piPower": 1
+    },
+    "r/min": {
+      "kind": "angular_speed",
+      "scale": "1/30",
+      "piPower": 1
+    },
+    "rev/s": {
+      "kind": "angular_speed",
+      "scale": "2",
+      "piPower": 1
+    },
+    "deg/s": {
+      "kind": "angular_speed",
+      "scale": "1/180",
+      "piPower": 1
+    },
+    "m/s": {
+      "kind": "velocity",
+      "scale": "1"
+    },
+    "km/h": {
+      "kind": "velocity",
+      "scale": "5/18"
+    },
+    "ft/s": {
+      "kind": "velocity",
+      "scale": "0.3048"
+    },
+    "mph": {
+      "kind": "velocity",
+      "scale": "0.44704"
+    },
+    "m/s²": {
+      "kind": "acceleration",
+      "scale": "1"
+    },
+    "ft/s²": {
+      "kind": "acceleration",
+      "scale": "0.3048"
+    },
+    "g0": {
+      "kind": "acceleration",
+      "scale": "9.80665"
+    },
+    "kg/m³": {
+      "kind": "density",
+      "scale": "1"
+    },
+    "g/cm³": {
+      "kind": "density",
+      "scale": "1000"
+    },
+    "kg/L": {
+      "kind": "density",
+      "scale": "1000"
+    },
+    "lb/ft³": {
+      "kind": "density",
+      "scale": "0.45359237/0.028316846592"
+    },
+    "m³/s": {
+      "kind": "volume_flow",
+      "scale": "1"
+    },
+    "m³/h": {
+      "kind": "volume_flow",
+      "scale": "1/3600"
+    },
+    "L/s": {
+      "kind": "volume_flow",
+      "scale": "0.001"
+    },
+    "L/min": {
+      "kind": "volume_flow",
+      "scale": "1/60000"
+    },
+    "L/h": {
+      "kind": "volume_flow",
+      "scale": "1/3600000"
+    },
+    "ft³/s": {
+      "kind": "volume_flow",
+      "scale": "0.028316846592"
+    },
+    "cfm": {
+      "kind": "volume_flow",
+      "scale": "0.028316846592/60"
+    },
+    "gpm_US": {
+      "kind": "volume_flow",
+      "scale": "0.003785411784/60"
+    },
+    "gpm_UK": {
+      "kind": "volume_flow",
+      "scale": "0.00454609/60"
+    },
+    "kg/s": {
+      "kind": "mass_flow",
+      "scale": "1"
+    },
+    "kg/h": {
+      "kind": "mass_flow",
+      "scale": "1/3600"
+    },
+    "lb/h": {
+      "kind": "mass_flow",
+      "scale": "0.45359237/3600"
+    },
+    "Pa·s": {
+      "kind": "dynamic_viscosity",
+      "scale": "1"
+    },
+    "mPa·s": {
+      "kind": "dynamic_viscosity",
+      "scale": "0.001"
+    },
+    "P": {
+      "kind": "dynamic_viscosity",
+      "scale": "0.1"
+    },
+    "cP": {
+      "kind": "dynamic_viscosity",
+      "scale": "0.001"
+    },
+    "m²/s": {
+      "kind": "kinematic_viscosity",
+      "scale": "1"
+    },
+    "St": {
+      "kind": "kinematic_viscosity",
+      "scale": "1e-4"
+    },
+    "cSt": {
+      "kind": "kinematic_viscosity",
+      "scale": "1e-6"
+    },
+    "mm²/s": {
+      "kind": "kinematic_viscosity",
+      "scale": "1e-6"
+    },
+    "ohm·m": {
+      "kind": "resistivity",
+      "scale": "1"
+    },
+    "ohm·cm": {
+      "kind": "resistivity",
+      "scale": "0.01"
+    },
+    "uohm·m": {
+      "kind": "resistivity",
+      "scale": "1e-6"
+    },
+    "ohm·mm²/m": {
+      "kind": "resistivity",
+      "scale": "1e-6"
+    },
+    "S/m": {
+      "kind": "conductivity",
+      "scale": "1"
+    },
+    "mS/cm": {
+      "kind": "conductivity",
+      "scale": "0.1"
+    },
+    "uS/cm": {
+      "kind": "conductivity",
+      "scale": "0.0001"
+    },
+    "V/m": {
+      "kind": "electric_field",
+      "scale": "1"
+    },
+    "kV/m": {
+      "kind": "electric_field",
+      "scale": "1000"
+    },
+    "V/cm": {
+      "kind": "electric_field",
+      "scale": "100"
+    },
+    "A/m": {
+      "kind": "magnetic_field",
+      "scale": "1"
+    },
+    "kA/m": {
+      "kind": "magnetic_field",
+      "scale": "1000"
+    },
+    "Oe": {
+      "kind": "magnetic_field",
+      "scale": "250",
+      "piPower": -1
+    },
+    "A/m²": {
+      "kind": "current_density",
+      "scale": "1"
+    },
+    "A/mm²": {
+      "kind": "current_density",
+      "scale": "1e6"
+    },
+    "A/cm²": {
+      "kind": "current_density",
+      "scale": "1e4"
+    },
+    "J/kg": {
+      "kind": "specific_energy",
+      "scale": "1"
+    },
+    "kJ/kg": {
+      "kind": "specific_energy",
+      "scale": "1000"
+    },
+    "MJ/kg": {
+      "kind": "specific_energy",
+      "scale": "1e6"
+    },
+    "Btu/lb": {
+      "kind": "specific_energy",
+      "scale": "1055.05585262/0.45359237"
+    },
+    "J/(kg·K)": {
+      "kind": "specific_heat",
+      "scale": "1"
+    },
+    "kJ/(kg·K)": {
+      "kind": "specific_heat",
+      "scale": "1000"
+    },
+    "Btu/(lb·°F)": {
+      "kind": "specific_heat",
+      "scale": "1055.05585262/0.2519957611111111"
+    },
+    "J/K": {
+      "kind": "heat_capacity",
+      "scale": "1"
+    },
+    "kJ/K": {
+      "kind": "heat_capacity",
+      "scale": "1000"
+    },
+    "W/(m·K)": {
+      "kind": "thermal_conductivity",
+      "scale": "1"
+    },
+    "kW/(m·K)": {
+      "kind": "thermal_conductivity",
+      "scale": "1000"
+    },
+    "W/(m²·K)": {
+      "kind": "heat_transfer_coefficient",
+      "scale": "1"
+    },
+    "kW/(m²·K)": {
+      "kind": "heat_transfer_coefficient",
+      "scale": "1000"
+    },
+    "W/m²": {
+      "kind": "heat_flux",
+      "scale": "1"
+    },
+    "kW/m²": {
+      "kind": "heat_flux",
+      "scale": "1000"
+    },
+    "K": {
+      "kind": "temperature",
+      "scale": "1"
+    },
+    "°C": {
+      "kind": "temperature",
+      "scale": "1",
+      "offset": "273.15"
+    },
+    "°F": {
+      "kind": "temperature",
+      "scale": "5/9",
+      "offset": "45967/180"
+    },
+    "°R": {
+      "kind": "temperature",
+      "scale": "5/9"
+    },
+    "ΔK": {
+      "kind": "temperature_difference",
+      "scale": "1"
+    },
+    "Δ°C": {
+      "kind": "temperature_difference",
+      "scale": "1"
+    },
+    "Δ°F": {
+      "kind": "temperature_difference",
+      "scale": "5/9"
+    },
+    "Δ°R": {
+      "kind": "temperature_difference",
+      "scale": "5/9"
+    },
+    "mol": {
+      "kind": "amount",
+      "scale": "1"
+    },
+    "kmol": {
+      "kind": "amount",
+      "scale": "1000"
+    },
+    "mmol": {
+      "kind": "amount",
+      "scale": "0.001"
+    },
+    "kg/mol": {
+      "kind": "molar_mass",
+      "scale": "1"
+    },
+    "g/mol": {
+      "kind": "molar_mass",
+      "scale": "0.001"
+    },
+    "kg/kmol": {
+      "kind": "molar_mass",
+      "scale": "0.001"
+    },
+    "mol/m³": {
+      "kind": "molar_concentration",
+      "scale": "1"
+    },
+    "mol/L": {
+      "kind": "molar_concentration",
+      "scale": "1000"
+    },
+    "mmol/L": {
+      "kind": "molar_concentration",
+      "scale": "1"
+    },
+    "bit": {
+      "kind": "data_size",
+      "scale": "1"
+    },
+    "B": {
+      "kind": "data_size",
+      "scale": "8"
+    },
+    "kbit": {
+      "kind": "data_size",
+      "scale": "1000"
+    },
+    "Mbit": {
+      "kind": "data_size",
+      "scale": "1e6"
+    },
+    "Gbit": {
+      "kind": "data_size",
+      "scale": "1e9"
+    },
+    "kB": {
+      "kind": "data_size",
+      "scale": "8000"
+    },
+    "MB": {
+      "kind": "data_size",
+      "scale": "8e6"
+    },
+    "GB": {
+      "kind": "data_size",
+      "scale": "8e9"
+    },
+    "KiB": {
+      "kind": "data_size",
+      "scale": "8192"
+    },
+    "MiB": {
+      "kind": "data_size",
+      "scale": "8388608"
+    },
+    "GiB": {
+      "kind": "data_size",
+      "scale": "8589934592"
+    },
+    "bit/s": {
+      "kind": "data_rate",
+      "scale": "1"
+    },
+    "kbit/s": {
+      "kind": "data_rate",
+      "scale": "1000"
+    },
+    "Mbit/s": {
+      "kind": "data_rate",
+      "scale": "1e6"
+    },
+    "Gbit/s": {
+      "kind": "data_rate",
+      "scale": "1e9"
+    },
+    "B/s": {
+      "kind": "data_rate",
+      "scale": "8"
+    },
+    "MB/s": {
+      "kind": "data_rate",
+      "scale": "8e6"
+    }
+  }
+}
