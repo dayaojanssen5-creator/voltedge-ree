@@ -41,8 +41,8 @@ export function createCooldowns(){
  };
 }
 export const warmCooldowns=createCooldowns();
-export async function extract(input,{freeKeys={},only=null,fetcher=fetch,timeoutMs=12000,totalTimeoutMs=30000,cooldowns=null,now=Date.now,clock=()=>performance.now()}={}){
- const order=only?[only]:input.image?["gemini","openrouter"]:["gemini","openrouter","groq"];
+export async function extract(input,{freeKeys={},only=null,fetcher=fetch,timeoutMs=12000,totalTimeoutMs=30000,textOrder=["gemini","openrouter","groq"],cooldowns=null,now=Date.now,clock=()=>performance.now()}={}){
+ const order=only?[only]:input.image?["gemini","openrouter"]:textOrder;
  const attempts=[],deadline=clock()+totalTimeoutMs;
  for(const provider of order){
  if(!freeKeys[provider])continue;
@@ -61,7 +61,7 @@ export async function extract(input,{freeKeys={},only=null,fetcher=fetch,timeout
  try{data=await r.json();if(status===200)signal.throwIfAborted();}catch(e){data=null;failurePhase="body";diagnosticCode=timedOut(e)?"body-timeout":e?.name==="SyntaxError"?"malformed-response-json":"body-read-failed";if(status===200&&diagnosticCode!=="malformed-response-json")status=diagnosticCode==="body-timeout"?"timeout":"network-error";}
  }catch(e){status=timedOut(e)?"timeout":"network-error";failurePhase="headers";diagnosticCode=status==="timeout"?"headers-timeout":"headers-read-failed";}
  const error=data?.error;
- const attempt={provider,providerLabel:provider==='groq'?'Fast text fallback':provider,status,httpStatus,retryAfter,errorCode:clean(typeof error?.code==="number"?String(error.code):error?.code)||clean(error?.status),errorParam:clean(error?.param),durationMs:Date.now()-started,attemptTimeoutMs,failurePhase,diagnosticCode};
+ const attempt={provider,providerLabel:provider==='groq'?'Groq':provider,status,httpStatus,retryAfter,errorCode:clean(typeof error?.code==="number"?String(error.code):error?.code)||clean(error?.status),errorParam:clean(error?.param),durationMs:Date.now()-started,attemptTimeoutMs,failurePhase,diagnosticCode};
  attempts.push(attempt);cooldowns?.trip(provider,attempt,now());
  if(status===200){
  const invalid=(code,rejected=[])=>{attempt.failurePhase=attempt.failurePhase||"validation";attempt.diagnosticCode=attempt.diagnosticCode||code;return {items:[],rejected,provider,attempts,error:"invalid-provider-output"};};

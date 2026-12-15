@@ -27,17 +27,17 @@ export function renderItem(item,r){
  return {id:item.id,stem:item.stem,choices:item.choices,...r,pickedChoice:selected,letter:selected,badge:badges[r.status]||"Review",headline:r.reviewPrompt||(r.result?String(r.result.value)+" "+r.result.unit:r.reason||"Review question"),studyNote:r.conditionalBranches?.map(b=>({assumption:b.assumption,value:b.value,unit:b.unit}))||[]};
 }
 export function freeKeys(env){
- return Object.fromEntries(["gemini","openrouter","groq"].flatMap(p=>{const n=p.toUpperCase();const key=env["CLEAN_"+n+"_FREE_API_KEY"]||(p==="openrouter"?env.OPENROUTER_API_KEY:null);return env["CLEAN_"+n+"_FREE_CONFIRMED"]==="true"&&key?[[p,key]]:[];}));
+ return Object.fromEntries(["gemini","openrouter","groq"].flatMap(p=>{const n=p.toUpperCase();const key=env["CLEAN_"+n+"_FREE_API_KEY"]||env[n+"_API_KEY"];return env["CLEAN_"+n+"_FREE_CONFIRMED"]==="true"&&key?[[p,key]]:[];}));
 }
 export async function orchestrate(input,{env=process.env,reserve,fetcher=fetch,calculate=createPythonClient({env,fetcher})}={}){
  if(!calculate||env.CLEAN_SCAN_ENABLED!=="true"||env.VERCEL_ENV!=="preview"||env.VERCEL_GIT_COMMIT_REF!=="scan-clean-rebuild")return {error:"clean-preview-disabled"};
- // Gemini/Groq require separately configured and confirmed free credentials; OpenRouter is hard-coded free.
+ // Existing project credentials may be reused only with explicit Clean Scan free-tier confirmation.
  const keys=freeKeys(env);
  if(!Object.keys(keys).length)return {error:"no-confirmed-free-provider"};
  if(typeof reserve!=="function")return {error:"quota-unavailable"};
  // Each attempted provider request, including fallback, requires a reservation.
  const guardedFetch=async(url,opt)=>{opt.signal.throwIfAborted();const allowed=await reserve(opt.signal);opt.signal.throwIfAborted();if(allowed!==true)return {status:403,json:async()=>({error:{code:"quota-denied"}})};return fetcher(url,opt);};
- const e=await extract(input,{freeKeys:keys,fetcher:guardedFetch,timeoutMs:20000,totalTimeoutMs:30000,cooldowns:warmCooldowns});
+ const e=await extract(input,{freeKeys:keys,fetcher:guardedFetch,timeoutMs:20000,totalTimeoutMs:30000,textOrder:["groq","gemini","openrouter"],cooldowns:warmCooldowns});
  // Until independent OCR comparison is integrated, photo results must not be certified.
  // Bind typed source locally; never trust a client-supplied confirmation flag.
  const source=!input.image?typedSource(input.text):null;
