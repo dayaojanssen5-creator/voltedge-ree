@@ -1,0 +1,19 @@
+name: Review module regression
+on:
+  push:
+    branches: [review-modular-development]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check js/app.js && node --check js/portal-loader.js && node --check js/board-pilot.js && node --check js/scan-access.js && node --check js/unit-conversion.js && node --check js/adaptive-learning.js
+      - run: node --experimental-default-type=module --check api/solve.js
+      - run: node --test tests/review-modules.test.mjs tests/adaptive-review.test.mjs

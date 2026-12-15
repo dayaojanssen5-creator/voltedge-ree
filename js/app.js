@@ -1172,6 +1172,8 @@
     }
   ]
 };
+    for(const [subject,items] of Object.entries(globalThis.vePilotQuizBanks||{})){if(EXERCISE_QUESTION_BANK[subject])EXERCISE_QUESTION_BANK[subject].push(...items);}
+
 
     const FORMULA_ENHANCEMENTS = [
       {
@@ -2549,12 +2551,7 @@ function calculatorSymbols(value = '') {
       return 'SOLVING';
     }
 
-    function veMasteryDifficulty(item) {
-      const raw=item?.masteryDifficulty ?? item?.difficulty ?? item?.level;
-      if (raw===2 || /^(hard|advanced|difficult)$/i.test(String(raw))) return 2;
-      if (raw===1 || /^(medium|moderate|intermediate)$/i.test(String(raw))) return 1;
-      return 0;
-    }
+    function veMasteryDifficulty(item){return veAdaptiveDifficulty(item);}
 
     function veMasteryTopic(item) {
       const subject=String(item?.subject||'').toUpperCase();
@@ -2567,33 +2564,7 @@ function calculatorSymbols(value = '') {
       return prompt?'q:'+prompt:'id:'+String(item?.originalItemId||id||item?.id||'').split('__')[0];
     }
 
-    function veMasteryStates(user) {
-      const states=new Map();
-      const records=Object.entries(user?.dailyAnswers||{}).filter(([id,a])=>a&&typeof a.pickedCorrect==='boolean');
-      for(const [id,a] of records){
-        const key=veMasteryTopic(a);
-        if(!states.has(key)) states.set(key,{level:0,correct:new Set(),wrong:0,attempts:0,missed:0});
-        const s=states.get(key);s.attempts++;if(!a.pickedCorrect)s.missed++;
-      }
-      // Old records have no trustworthy answer order; use them for topic weighting,
-      // never reconstruct a consecutive streak from unordered JSONB keys.
-      const ordered=records.filter(([id,a])=>a.masteryVersion===1&&[0,1,2].includes(a.masteryDifficulty)&&Number.isFinite(Date.parse(a.answeredAt))).sort((a,b)=>Date.parse(a[1].answeredAt)-Date.parse(b[1].answeredAt)||a[0].localeCompare(b[0]));
-      for(const [id,a] of ordered){
-        const s=states.get(veMasteryTopic(a)),level=a.masteryDifficulty;
-        // A saved deck can contain lower-level review questions or questions selected
-        // before a promotion. Only current-level attempts affect progression.
-        if(level!==s.level)continue;
-        if(a.pickedCorrect){
-          s.wrong=0;
-          s.correct.add(veMasteryIdentity(a,id));
-          if(s.correct.size>=3&&s.level<2){s.level++;s.correct.clear();}
-        }else{
-          s.correct.clear();s.wrong++;
-          if(s.wrong>=2){s.level=Math.max(0,s.level-1);s.wrong=0;}
-        }
-      }
-      return states;
-    }
+    function veMasteryStates(user){return veAdaptiveProgress(Object.entries(user?.dailyAnswers||{}),veMasteryTopic,veMasteryIdentity);}
 
     function buildBalancedRandomQuiz(pool,total=50,user=null,mode='MIXED') {
       const unique=[],ids=new Set(),prompts=new Set();
@@ -2604,6 +2575,7 @@ function calculatorSymbols(value = '') {
         ids.add(id);prompts.add(prompt);unique.push(item);
       }
       const mastery=veMasteryStates(user);
+      const adaptive=veAdaptivePreference(Object.entries(user?.dailyAnswers||{}),veMasteryTopic,veMasteryIdentity);
       const {solving:targetSolving,theory:targetTheory}=veQuizQuota(mode,total);
       function select(kind,count){
         const groups=new Map();
@@ -2613,10 +2585,10 @@ function calculatorSymbols(value = '') {
           const difficulty=veMasteryDifficulty(item);
           if(difficulty>state.level)continue;
           if(!groups.has(topic))groups.set(topic,{state,items:[],used:0});
-          groups.get(topic).items.push({item,difficulty,tie:Math.random()});
+          groups.get(topic).items.push({item,difficulty,seen:adaptive.seen.has(veMasteryIdentity(item,item.id)),reinforce:adaptive.families.has(item.variantFamily),tie:Math.random()});
         }
         const available=[...groups.values()];
-        for(const group of available)group.items.sort((a,b)=>b.difficulty-a.difficulty||a.tie-b.tie);
+        for(const group of available)group.items.sort((a,b)=>Number(a.seen)-Number(b.seen)||Number(b.reinforce)-Number(a.reinforce)||b.difficulty-a.difficulty||a.tie-b.tie);
         const picked=[];
         while(picked.length<count){
           const candidates=available.filter(g=>g.items.length);
@@ -2773,7 +2745,7 @@ function calculatorSymbols(value = '') {
         user.dailyQuizMix = { solving: balanced.solvingCount, theory: balanced.theoryCount, short: balanced.short };
         user.dailyDate = getLocalDateKey();
         user.dailySubject = subj;
-        user.dailyItems = picked.map(i => ({...i, exerciseQuizMode: mode, exerciseQuizQuota: veQuizQuota(mode), masteryVersion: 1, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
+        user.dailyItems = picked.map(i => ({...i, exerciseQuizMode: mode, exerciseQuizQuota: veQuizQuota(mode), masteryVersion: 2, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
         user.dailyQuestionIds = user.dailyItems.map(i => i.id);
         user.dailyReviewedIds = [];
         await persistUserProfile(user);
@@ -2886,8 +2858,9 @@ function calculatorSymbols(value = '') {
       activeUser.dailyAnswers[itemId] = {
         chosenText,
         pickedCorrect,
-        masteryVersion: 1,
+        masteryVersion: item?.masteryVersion===1?1:2,
         masteryDifficulty: veMasteryDifficulty(item),
+        variantFamily: item?.variantFamily||null,
         answeredAt: new Date().toISOString(),
         originalItemId: item?.originalItemId || item?.id || itemId,
         question: String(item?.question || '').slice(0,12000),
@@ -3028,7 +3001,7 @@ function calculatorSymbols(value = '') {
       const mix = {solving:dailyItems.filter(i=>classifyExerciseItem(i)==='SOLVING').length,theory:dailyItems.filter(i=>classifyExerciseItem(i)==='THEORY').length};
       const deckMode=veDeckMode(dailyItems);
       const quota=dailyItems[0]?.exerciseQuizQuota || (deckMode==='MIXED'?{solving:40,theory:10}:veQuizQuota(deckMode));
-      if (dailyItems.some(i=>i.masteryVersion===1) && (mix.solving !== quota.solving || mix.theory !== quota.theory)) {
+      if (dailyItems.some(i=>[1,2].includes(i.masteryVersion)) && (mix.solving !== quota.solving || mix.theory !== quota.theory)) {
         list.insertAdjacentHTML('afterbegin', `<div class="rounded-xl border border-amber-400/35 bg-amber-400/10 px-3 py-2 text-[11px] text-amber-200">Current bank mix: ${mix.solving} solving + ${mix.theory} theoretical. Target: ${quota.solving} solving + ${quota.theory} theory. More eligible questions are needed; no duplicates.</div>`);
       }
 
