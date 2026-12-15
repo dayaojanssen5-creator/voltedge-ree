@@ -1,0 +1,46 @@
+/* Laptop and desktop only. Preserve the existing mobile typography and layout. */
+@media (min-width:1024px), (min-width:768px) and (hover:hover) and (pointer:fine) {
+  #tab-vault { --vault-body:16px; --vault-label:14px; --vault-note:13px; font-size:var(--vault-body); line-height:1.6; }
+  #tab-vault h2 { font-size:22px!important; line-height:1.3; }
+  #tab-vault #ve-vault-section-title { font-size:20px!important; line-height:1.4; }
+  #tab-vault #ve-vault-role { font-size:15px!important; line-height:1.45; }
+  #tab-vault > p, #tab-vault #vault-count-badge { font-size:var(--vault-note)!important; line-height:1.5; }
+  #tab-vault #vault-count-badge { font-family:inherit; }
+  #tab-vault #ve-vault-back button, #tab-vault .vault-cat-btn, #tab-vault .vault-type-btn, #tab-vault .guide-filter-btn { font-size:var(--vault-label)!important; line-height:1.4; min-height:36px; }
+  #tab-vault #vault-search, #tab-vault #vault-topic { font-size:15px!important; line-height:1.5; min-height:42px; }
+  #tab-vault #ve-vault-library > p, #tab-vault #ve-vault-library label { font-size:var(--vault-label)!important; line-height:1.5; }
+  #tab-vault button[onclick*="vault-search"] { font-size:14px!important; min-height:42px; }
+  #tab-vault .ve-handbook-nav > summary { font-size:16px!important; line-height:1.45; }
+  #tab-vault .ve-handbook-nav > summary span { font-size:13px!important; }
+  #tab-vault .ve-handbook-group > summary { font-size:15px!important; line-height:1.5; font-weight:600; }
+  #tab-vault .ve-handbook-entry { font-size:15px!important; line-height:1.5; padding:10px 8px; overflow-wrap:anywhere; }
+  #tab-vault .ve-handbook-pager, #tab-vault .ve-handbook-pager button { font-size:14px!important; }
+  #tab-vault #vault-list h4 { font-size:20px!important; line-height:1.4; font-weight:700; }
+  #tab-vault #vault-list [class~="text-[9px]"] { font-size:12px!important; line-height:1.4; }
+  #tab-vault #vault-list [class~="text-[10px]"] { font-size:13px!important; line-height:1.5; }
+  #tab-vault #vault-list .ve-handbook-section > summary { font-size:17px!important; line-height:1.45!important; }
+  #tab-vault #vault-list .ve-handbook-section-body,
+  #tab-vault #vault-list .ve-handbook-section-body p,
+  #tab-vault #vault-list .ve-vault-study-copy,
+  #tab-vault #vault-list .ve-solution-line,
+  #tab-vault #vault-list .ve-theory-answer,
+  #tab-vault #vault-list .ve-theory-trap,
+  #tab-vault #vault-list .ve-handbook-models p { font-size:16px!important; line-height:1.65!important; }
+  #tab-vault #vault-list .ve-vault-study-copy > strong { display:block; font-size:15px!important; line-height:1.45; margin-bottom:3px; }
+  #tab-vault #vault-list .math-sheet-box.ve-centered-formula { font-size:20px!important; line-height:1.5; max-width:100%; overflow-x:auto; }
+  #tab-vault #vault-list .ve-computation-value,
+  #tab-vault #vault-list .ve-computation-value .ve-solution-line,
+  #tab-vault #vault-list .ve-computation-existing .ve-solution-line,
+  #tab-vault #vault-list .ve-handbook-input { font-size:17px!important; line-height:1.6!important; }
+  #tab-vault #vault-list .ve-computation-label,
+  #tab-vault #vault-list .ve-solve-meta,
+  #tab-vault #vault-list .ve-vault-related-link,
+  #tab-vault #vault-list .ve-handbook-practice { font-size:15px!important; line-height:1.5; }
+  #tab-vault #vault-list .ve-handbook-section-body .ve-handbook-note,
+  #tab-vault #vault-list .ve-handbook-section-body .ve-handbook-note a,
+  #tab-vault #vault-list .ve-vault-reference,
+  #tab-vault #vault-list .ve-vault-reference :is(summary,p,a) { font-size:13px!important; line-height:1.5!important; color:#b8c6da; }
+  #tab-vault #ve-vault-menu > button strong { font-size:17px!important; line-height:1.4; }
+  #tab-vault #ve-vault-menu > button p { font-size:15px!important; line-height:1.5; }
+  #tab-vault #ve-vault-menu > details > summary { font-size:16px!important; }
+}
