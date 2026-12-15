@@ -18,10 +18,31 @@ def unit(u):
     normalized=str(u).strip().replace("Ω","Ω").replace("µ","u").replace("μ","u")
     normalized=_REGISTRY["aliases"].get(normalized,normalized)
     return normalized.replace("Ω","ohm")
+# Restricted decimal/scientific notation parser, not an expression evaluator.
+# The exponent applies to the printed coefficient precision as well as its value.
+_DECIMAL=r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)"
+_SUPER="⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻"
+_SUPER_MAP=str.maketrans(_SUPER,"0123456789+-")
+_NUMBER=rf"(?P<coefficient>{_DECIMAL})(?:(?:[eE](?P<e>[+-]?\d+))|(?:\s*[×xX*]\s*10\s*(?:\^\s*(?P<caret>[+-]?\d+)|(?P<super>[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))))?"
+def _parse_match(m):
+    coefficient=m.group("coefficient")
+    exponent=m.group("e") or m.group("caret") or (m.group("super") or "").translate(_SUPER_MAP) or "0"
+    if len(coefficient)>80 or len(exponent)>4 or abs(int(exponent))>100:raise ValueError("number-out-of-range")
+    scale=s.Integer(10)**int(exponent)
+    return s.Rational(coefficient)*scale,scale/s.Integer(10)**len(coefficient.partition(".")[2])
+def parse_number(value):
+    if isinstance(value,bool):raise ValueError("invalid-number")
+    raw=str(value).strip().replace("−","-")
+    m=re.fullmatch(_NUMBER,raw)
+    if not m:raise ValueError("invalid-number")
+    return _parse_match(m)[0]
+def physical_constant(name,target_unit=None):
+    row=_REGISTRY["constants"][name]
+    return {"value":convert(row["value"],row["unit"],target_unit or row["unit"]),"unit":target_unit or row["unit"],"exact":row["exact"],"source":row["source"]}
 def quantity(q,dim):
     symbol=unit(q["unit"]);d,k=UNITS[symbol]
     if d!=dim: raise ValueError("unit-mismatch")
-    v=s.Rational(str(q["value"]))
+    v=parse_number(q["value"])
     if not v.is_finite:raise ValueError("nonfinite")
     result=v*k+OFFSETS[symbol]
     if dim=="temperature" and result<0:raise ValueError("below-absolute-zero")
@@ -39,16 +60,18 @@ def reconcile(value, choices, target_unit):
     candidates=[]
     d,k=UNITS[unit(target_unit)]
     for c in choices:
-        m=re.fullmatch(r"\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*(.*?)\s*",c["text"])
+        m=re.fullmatch(rf"\s*{_NUMBER}\s*(?P<units>.*?)\s*",c["text"].replace("−","-"))
         if not m: continue
-        n,u=m.groups()
+        u=m.group("units")
+        try: n,printed_resolution=_parse_match(m)
+        except ValueError: continue
         try:
             cd,ck=UNITS[unit(u or target_unit)]
             if cd!=d: continue
         except KeyError: continue
-        try: v=convert(n,u or target_unit,target_unit)
+        try: v=from_base(n*ck+OFFSETS[unit(u or target_unit)],target_unit,d)
         except (ValueError,KeyError): continue
-        resolution=s.Rational(1,10**len(n.partition(".")[2]))*ck/k
+        resolution=printed_resolution*ck/k
         delta=abs(value-v)
         candidates.append((delta,c["letter"],v,resolution))
     exact=[x for x in candidates if x[0]==0]

@@ -4,7 +4,9 @@
   "references": [
     "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
     "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes",
-    "https://www.prc.gov.ph/sites/default/files/exam%20program%20september%202026%20%28electrical%29.pdf"
+    "https://www.prc.gov.ph/sites/default/files/exam%20program%20september%202026%20%28electrical%29.pdf",
+    "https://physics.nist.gov/cuu/Constants/",
+    "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes"
   ],
   "prefixes": {
     "q": -30,
@@ -71,7 +73,18 @@
     "bps": "bit/s",
     "kbps": "kbit/s",
     "Mbps": "Mbit/s",
-    "Gbps": "Gbit/s"
+    "Gbps": "Gbit/s",
+    "F·m⁻¹": "F/m",
+    "H·m⁻¹": "H/m",
+    "N/A²": "H/m",
+    "At": "A·turn",
+    "A-turn": "A·turn",
+    "C/m^2": "C/m²",
+    "C/m^3": "C/m³",
+    "N/A^2": "H/m",
+    "A*m^2": "A·m²",
+    "C*m": "C·m",
+    "V*m": "V·m"
   },
   "units": {
     "1": {
@@ -1566,6 +1579,240 @@
     "MB/s": {
       "kind": "data_rate",
       "scale": "8e6"
+    },
+    "F/m": {
+      "kind": "permittivity",
+      "scale": "1e0"
+    },
+    "pF/m": {
+      "kind": "permittivity",
+      "scale": "1e-12"
+    },
+    "nF/m": {
+      "kind": "permittivity",
+      "scale": "1e-9"
+    },
+    "uF/m": {
+      "kind": "permittivity",
+      "scale": "1e-6"
+    },
+    "mF/m": {
+      "kind": "permittivity",
+      "scale": "1e-3"
+    },
+    "kF/m": {
+      "kind": "permittivity",
+      "scale": "1e3"
+    },
+    "H/m": {
+      "kind": "permeability",
+      "scale": "1e0"
+    },
+    "pH/m": {
+      "kind": "permeability",
+      "scale": "1e-12"
+    },
+    "nH/m": {
+      "kind": "permeability",
+      "scale": "1e-9"
+    },
+    "uH/m": {
+      "kind": "permeability",
+      "scale": "1e-6"
+    },
+    "mH/m": {
+      "kind": "permeability",
+      "scale": "1e-3"
+    },
+    "kH/m": {
+      "kind": "permeability",
+      "scale": "1e3"
+    },
+    "C/m": {
+      "kind": "linear_charge_density",
+      "scale": "1e0"
+    },
+    "pC/m": {
+      "kind": "linear_charge_density",
+      "scale": "1e-12"
+    },
+    "nC/m": {
+      "kind": "linear_charge_density",
+      "scale": "1e-9"
+    },
+    "uC/m": {
+      "kind": "linear_charge_density",
+      "scale": "1e-6"
+    },
+    "mC/m": {
+      "kind": "linear_charge_density",
+      "scale": "1e-3"
+    },
+    "kC/m": {
+      "kind": "linear_charge_density",
+      "scale": "1e3"
+    },
+    "C/m²": {
+      "kind": "surface_charge_density",
+      "scale": "1e0"
+    },
+    "pC/m²": {
+      "kind": "surface_charge_density",
+      "scale": "1e-12"
+    },
+    "nC/m²": {
+      "kind": "surface_charge_density",
+      "scale": "1e-9"
+    },
+    "uC/m²": {
+      "kind": "surface_charge_density",
+      "scale": "1e-6"
+    },
+    "mC/m²": {
+      "kind": "surface_charge_density",
+      "scale": "1e-3"
+    },
+    "kC/m²": {
+      "kind": "surface_charge_density",
+      "scale": "1e3"
+    },
+    "C/m³": {
+      "kind": "volume_charge_density",
+      "scale": "1e0"
+    },
+    "pC/m³": {
+      "kind": "volume_charge_density",
+      "scale": "1e-12"
+    },
+    "nC/m³": {
+      "kind": "volume_charge_density",
+      "scale": "1e-9"
+    },
+    "uC/m³": {
+      "kind": "volume_charge_density",
+      "scale": "1e-6"
+    },
+    "mC/m³": {
+      "kind": "volume_charge_density",
+      "scale": "1e-3"
+    },
+    "kC/m³": {
+      "kind": "volume_charge_density",
+      "scale": "1e3"
+    },
+    "V·m": {
+      "kind": "electric_flux",
+      "scale": "1e0"
+    },
+    "pV·m": {
+      "kind": "electric_flux",
+      "scale": "1e-12"
+    },
+    "nV·m": {
+      "kind": "electric_flux",
+      "scale": "1e-9"
+    },
+    "uV·m": {
+      "kind": "electric_flux",
+      "scale": "1e-6"
+    },
+    "mV·m": {
+      "kind": "electric_flux",
+      "scale": "1e-3"
+    },
+    "kV·m": {
+      "kind": "electric_flux",
+      "scale": "1e3"
+    },
+    "C·m": {
+      "kind": "electric_dipole_moment",
+      "scale": "1e0"
+    },
+    "pC·m": {
+      "kind": "electric_dipole_moment",
+      "scale": "1e-12"
+    },
+    "nC·m": {
+      "kind": "electric_dipole_moment",
+      "scale": "1e-9"
+    },
+    "uC·m": {
+      "kind": "electric_dipole_moment",
+      "scale": "1e-6"
+    },
+    "mC·m": {
+      "kind": "electric_dipole_moment",
+      "scale": "1e-3"
+    },
+    "kC·m": {
+      "kind": "electric_dipole_moment",
+      "scale": "1e3"
+    },
+    "A·m²": {
+      "kind": "magnetic_dipole_moment",
+      "scale": "1e0"
+    },
+    "pA·m²": {
+      "kind": "magnetic_dipole_moment",
+      "scale": "1e-12"
+    },
+    "nA·m²": {
+      "kind": "magnetic_dipole_moment",
+      "scale": "1e-9"
+    },
+    "uA·m²": {
+      "kind": "magnetic_dipole_moment",
+      "scale": "1e-6"
+    },
+    "mA·m²": {
+      "kind": "magnetic_dipole_moment",
+      "scale": "1e-3"
+    },
+    "kA·m²": {
+      "kind": "magnetic_dipole_moment",
+      "scale": "1e3"
+    },
+    "A·turn": {
+      "kind": "magnetomotive_force",
+      "scale": "1e0"
+    }
+  },
+  "constants": {
+    "vacuum_permittivity": {
+      "symbol": "ε₀",
+      "value": "8.8541878188e-12",
+      "unit": "F/m",
+      "exact": false,
+      "source": "2022 CODATA"
+    },
+    "vacuum_permeability": {
+      "symbol": "μ₀",
+      "value": "1.25663706127e-6",
+      "unit": "H/m",
+      "exact": false,
+      "source": "2022 CODATA",
+      "studyApproximation": "4π × 10⁻⁷ H/m"
+    },
+    "speed_of_light": {
+      "symbol": "c",
+      "value": "299792458",
+      "unit": "m/s",
+      "exact": true,
+      "source": "2022 CODATA"
+    },
+    "elementary_charge": {
+      "symbol": "e",
+      "value": "1.602176634e-19",
+      "unit": "C",
+      "exact": true,
+      "source": "2022 CODATA"
+    },
+    "standard_gravity": {
+      "symbol": "g₀",
+      "value": "9.80665",
+      "unit": "m/s²",
+      "exact": true,
+      "source": "standard conventional value"
     }
   }
 }

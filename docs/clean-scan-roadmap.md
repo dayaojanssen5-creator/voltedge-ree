@@ -21,3 +21,5 @@ Keep scan-clean-rebuild isolated from automatic deployment. No manual deployment
 9. Offline regression: single, five, ten, ambiguous, incorrect choices, wrong units, missing inputs, distractors, scope overlap, provider errors and hanging transport. Measure answer accuracy, resolution, safety, reliability and processing speed. Then owner-only live tests after explicit approval.
 
 A passed offline test does not establish live accuracy or speed. Do not claim zero bugs.
+
+- Engineering Units, Scientific Notation and Physical Constants Bank: shared registry now includes electromagnetic compound units, CODATA constants with exactness metadata, and safe scientific notation parsing for Python values and choices. Student-facing Vault and source-extraction integration remain pending.
