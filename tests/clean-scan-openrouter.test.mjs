@@ -24,8 +24,15 @@ test("empty malformed and extra envelope fields fail closed",async()=>{
  for(const bad of ["","not JSON","{}",'{"items":[]}',JSON.stringify({items:[item],answer:"A"})]){
   const r=await run(async()=>reply(bad));assert.equal(r.error,"invalid-provider-output");assert.equal(r.items.length,0);
  }
+ const r=await run(async()=>({status:200,json:async()=>{throw new SyntaxError("bad JSON")}}));
+ assert.equal(r.error,"invalid-provider-output");assert.equal(r.items.length,0);
+ assert.equal(r.attempts[0].diagnosticCode,"malformed-response-json");
+});
+test("body read failure is distinguished from malformed JSON",async()=>{
  const r=await run(async()=>({status:200,json:async()=>{throw Error("bad response")}}));
- assert.equal(r.error,"invalid-provider-output");
+ assert.equal(r.error,"extraction-unavailable");assert.equal(r.items.length,0);
+ assert.equal(r.attempts[0].status,"network-error");assert.equal(r.attempts[0].httpStatus,200);
+ assert.equal(r.attempts[0].diagnosticCode,"body-read-failed");
 });
 test("429 stops without paid fallback and records numeric error",async()=>{
  let n=0;
