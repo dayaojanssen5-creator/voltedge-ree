@@ -2755,8 +2755,11 @@ function veAnswersAgree(question,a,b) {
         const data=await callSolveApi({operation:'batch',scanConsent,quickAnswer:true,batchQuestions:[{id:'recheck1',question:q.question,needsImage:q.needsImage!==false}],...(q.needsImage!==false?{imageBase64:context.originalImage.base64,mimeType:context.originalImage.mimeType}:{})});
         if(context.owner!==currentAuthUser?.id)return;
         const item=data.problems?.find(x=>x.batchId==='recheck1'); if(!item)throw new Error('No answer returned. Retry.');
+        if(veV3PreviewRequested()&&data.scanVersion!=='v3')throw new Error('V3 response missing version marker. Legacy results rejected.');
         context.question=q.question;context.image=q.needsImage!==false?context.originalImage:null;
-        const updated={...entry,...item,localSolver:false,cacheHit:false,question:q.question,quickOnly:true,previousQuickAnswer:'',veOpen:false};
+        const updated={...item,draftId:entry.draftId,photoIndex:entry.photoIndex,photoTotal:entry.photoTotal,
+          actualScanVersion:data.scanVersion||'legacy',localSolver:false,cacheHit:false,question:q.question,
+          questionNumber:getScannedQuestionNumber({question:q.question}),quickOnly:true,previousQuickAnswer:'',veOpen:false};
         await renderAutoResultCards(veResults.map(x=>x.draftId===id?updated:x),{save:false,preserveReveal:true});
       }catch(e){showToast(e.message||'Re-read failed.');}finally{veDetailBusy=false;}
     }
@@ -2769,7 +2772,8 @@ function veAnswersAgree(question,a,b) {
       return !!(entry&&(entry.actualScanVersion==='v3'||entry.scanVersion==='v3')&&entry.pythonDirect===true&&
         entry.pythonInputEvidence?.status==='source-matched'&&entry.pythonCheck?.status==='unique-match'&&
         Number.isFinite(entry.pythonCheck?.value)&&typeof entry.steps==='string'&&entry.steps.trim()&&
-        context&&!context.image&&context.question===entry.question&&!veChoiceConflict(entry.question,entry.answer));
+        context&&!context.image&&context.question===entry.question&&!veChoiceConflict(entry.question,entry.answer)&&
+        /^[A-D]/.test(entry.answer)&&entry.answer.trim()[0]===entry.pythonCheck.letter);
     }
     async function veOpenSolution(id) {
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) { showToast('Answers are still arriving. Open this solution after the active request finishes.'); return; }
