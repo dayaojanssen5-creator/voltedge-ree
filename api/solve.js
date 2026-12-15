@@ -782,25 +782,47 @@ function checkSupportedProblem(problem, detailed=false) {
 
 // A matching letter/text pair is an integrity check, not proof of engineering accuracy.
 // Do not rewrite an inconsistent AI answer to make it appear correct.
+// Answer formatting is not proof of engineering accuracy. Keep contradictory
+// calculation evidence visible; accept only a unique letter/text match.
+function veV3ChoiceMatch(choices,answer,norm){
+ if(!Array.isArray(choices)||choices.length!==4||choices.some(c=>!c||!c.text||!/^[A-D]$/.test(c.letter))||new Set(choices.map(c=>c.letter)).size!==4||new Set(choices.map(c=>norm(c.text))).size!==4)return null;
+ const m=String(answer??'').trim().match(/^([A-D])(?:[.)]\s*|\s+)(.+)$/s);
+ if(!m)return null;
+ let value=m[2].trim(),calculated=null;
+ const tail=value.match(/\s+\(calculated\s+([^\n]+)\)$/i);
+ if(tail){calculated=tail[1].trim();value=value.slice(0,tail.index).trim();}
+ const variants=[norm(value)];
+ if(value.startsWith('(')&&value.endsWith(')')){
+  let depth=0,ok=true;
+  for(let i=0;i<value.length;i++){if(value[i]==='(')depth++;if(value[i]===')')depth--;if(depth<0||(depth===0&&i<value.length-1)){ok=false;break;}}
+  if(ok&&depth===0)variants.push(norm(value.slice(1,-1)));
+ }
+ const hits=choices.filter(c=>variants.includes(norm(c.text)));
+ if(hits.length!==1||hits[0].letter!==m[1])return null;
+ if(calculated!==null){
+  const parse=t=>{
+   const n=norm(t).match(/^([+-]?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+))(?:[eE]([+-]?\d+))?\s*([A-Za-zµΩ%°][A-Za-zµΩ%°0-9·*/^+-]*|)$/u);
+   if(!n)return null;
+   const exponent=Number(n[2]||0),v=Number(n[1].replace(/,/g,'')+'e'+exponent),tol=.5*10**(exponent-(n[1].split('.')[1]||'').length);
+   if(!Number.isFinite(v)||!Number.isFinite(tol)||tol<=0||(v===0&&Number(n[1].replace(/,/g,''))!==0))return null;
+   const unit=n[3].replace(/^([kMGTmunpµ]?)(?:ohms?)$/,'$1Ω').replace(/^u(?=[A-Za-zΩ])/,'µ');
+   return {v,tol,unit};
+  };
+  const got=parse(calculated),printed=parse(hits[0].text);
+  if(!got||!printed||got.unit!==printed.unit)return null;
+  const matches=choices.filter(c=>{const p=parse(c.text);return p&&p.unit===got.unit&&Math.abs(p.v-got.v)<=p.tol+Number.EPSILON*4*Math.max(Math.abs(p.v),Math.abs(got.v));});
+  if(matches.length!==1||matches[0].letter!==m[1])return null;
+ }
+ return hits[0];
+}
 function veScanQuickChoice(problem) {
-  const q = String(problem.question || '');
-  const a = String(problem.answer || '').trim();
-  const choices = printedChoices(q);
-  const uncertain = /^(?:no (?:correct|unique|matching|exact)|cannot determine|insufficient|review required|unreadable|ambiguous)/i.test(a);
-  if (uncertain) return {...problem, reviewRequired:true};
-  if (choices.length !== 4) {
-    return /(?:^|\s)[A-D][.)]\s+/.test(q) ? {...problem,reviewRequired:true} : problem;
-  }
-  const selected = a.match(/^([A-D])(?:[.)]\s*|\s+)(.+)$/s);
-  const norm = scanChoiceNorm;
-  const choice = selected && choices.find(c=>c.letter===selected[1].toUpperCase());
-  const value = selected ? selected[2].replace(/\s+\(calculated [^\n]+\)$/i,'') : '';
-  if (!choice || norm(choice.text)!==norm(value)) {
-    const matches=choices.filter(c=>norm(c.text)===norm(value));
-    if(selected&&matches.length===1)return {...problem,answer:matches[0].letter+'. '+matches[0].text,reviewRequired:problem.reviewRequired===true,choiceLetterCorrected:true};
-    return {...problem,reviewRequired:true};
-  }
-  return problem;
+ const q=String(problem.question||''),a=String(problem.answer||'').trim(),choices=printedChoices(q);
+ if(/^(?:no (?:correct|unique|matching|exact)|cannot determine|insufficient|review required|unreadable|ambiguous)/i.test(a))return {...problem,reviewRequired:true};
+ if(choices.length!==4)return /(?:^|\s)[A-D][.)]\s+/.test(q)?{...problem,reviewRequired:true}:problem;
+ const match=veV3ChoiceMatch(choices,a,scanChoiceNorm);
+ if(!match)return {...problem,reviewRequired:true,reviewReason:'choice-or-calculation-conflict'};
+ // Preserve calculation evidence in the API payload for diagnostics.
+ return {...problem,answer:match.letter+'. '+match.text,...(a!==match.letter+'. '+match.text?{originalAnswerFormat:a}:{})};
 }
 
 function attachChoiceLetterIfMissing(problem = {}) {

@@ -2683,18 +2683,49 @@ function calculatorSymbols(value = '') {
 }
 function veScanNorm(v){return String(v||'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim().replace(/\.$/,'');}
 function veScanEqual(a,b){return veScanNorm(a)===veScanNorm(b);}
+// Answer formatting is not proof of engineering accuracy. Keep contradictory
+// calculation evidence visible; accept only a unique letter/text match.
+function veV3ChoiceMatch(choices,answer,norm){
+ if(!Array.isArray(choices)||choices.length!==4||choices.some(c=>!c||!c.text||!/^[A-D]$/.test(c.letter))||new Set(choices.map(c=>c.letter)).size!==4||new Set(choices.map(c=>norm(c.text))).size!==4)return null;
+ const m=String(answer??'').trim().match(/^([A-D])(?:[.)]\s*|\s+)(.+)$/s);
+ if(!m)return null;
+ let value=m[2].trim(),calculated=null;
+ const tail=value.match(/\s+\(calculated\s+([^\n]+)\)$/i);
+ if(tail){calculated=tail[1].trim();value=value.slice(0,tail.index).trim();}
+ const variants=[norm(value)];
+ if(value.startsWith('(')&&value.endsWith(')')){
+  let depth=0,ok=true;
+  for(let i=0;i<value.length;i++){if(value[i]==='(')depth++;if(value[i]===')')depth--;if(depth<0||(depth===0&&i<value.length-1)){ok=false;break;}}
+  if(ok&&depth===0)variants.push(norm(value.slice(1,-1)));
+ }
+ const hits=choices.filter(c=>variants.includes(norm(c.text)));
+ if(hits.length!==1||hits[0].letter!==m[1])return null;
+ if(calculated!==null){
+  const parse=t=>{
+   const n=norm(t).match(/^([+-]?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+))(?:[eE]([+-]?\d+))?\s*([A-Za-zµΩ%°][A-Za-zµΩ%°0-9·*/^+-]*|)$/u);
+   if(!n)return null;
+   const exponent=Number(n[2]||0),v=Number(n[1].replace(/,/g,'')+'e'+exponent),tol=.5*10**(exponent-(n[1].split('.')[1]||'').length);
+   if(!Number.isFinite(v)||!Number.isFinite(tol)||tol<=0||(v===0&&Number(n[1].replace(/,/g,''))!==0))return null;
+   const unit=n[3].replace(/^([kMGTmunpµ]?)(?:ohms?)$/,'$1Ω').replace(/^u(?=[A-Za-zΩ])/,'µ');
+   return {v,tol,unit};
+  };
+  const got=parse(calculated),printed=parse(hits[0].text);
+  if(!got||!printed||got.unit!==printed.unit)return null;
+  const matches=choices.filter(c=>{const p=parse(c.text);return p&&p.unit===got.unit&&Math.abs(p.v-got.v)<=p.tol+Number.EPSILON*4*Math.max(Math.abs(p.v),Math.abs(got.v));});
+  if(matches.length!==1||matches[0].letter!==m[1])return null;
+ }
+ return hits[0];
+}
 function veChoiceConflict(question,answer){
- const c=veScanChoices(question),raw=String(answer||'').trim();
+ const c=veScanChoices(question);
  if(c.length!==4)return /(?:^|\s)[A-D][.)]/.test(question);
- if(new Set(c.map(x=>veScanNorm(x.text))).size!==4)return true;
- const m=raw.match(/^([A-D])(?:[.)]\s*|\s+)(.+)$/s);
- return !m||!veScanEqual(c.find(x=>x.letter===m[1])?.text,m[2].replace(/\s+\(calculated [^\n]+\)$/i,''));
+ return !veV3ChoiceMatch(c,answer,veScanNorm);
 }
 function veAnswerIdentity(question,answer){
- const raw=String(answer||'').trim(),c=veScanChoices(question),m=raw.match(/^([A-D])(?:[.)]\s*|\s+)(.+)$/s);
- const value=m?m[2].replace(/\s+\(calculated [^\n]+\)$/i,''):raw;
- const hits=c.filter(x=>veScanEqual(x.text,value));
- if(hits.length===1&&(!m||hits[0].letter===m[1]))return {display:hits[0].letter+'. '+hits[0].text,key:'choice:'+hits[0].letter};
+ const raw=String(answer||'').trim(),c=veScanChoices(question);
+ const match=veV3ChoiceMatch(c,raw,veScanNorm);
+ if(match)return {display:match.letter+'. '+match.text,key:'choice:'+match.letter};
+ // Never turn a conflicting letter/value into a different choice.
  return {display:raw,key:veScanNorm(raw)};
 }
 function veAnswersAgree(question,a,b) {
@@ -3492,16 +3523,18 @@ function veV3SymbolCanonical(value){
 function veV3OcrEvidencePart(value){
  const source=veV3SymbolCanonical(value).replace(/^\s*(?:[vVtT][.]?\s+)?\d{1,4}[.)]\s+/,'');
  // Case-sensitive SI units and explicit compound-unit notation.
- const atom=/(?:°[CF]|[°′″%]|(?:da|[QRYZEPTGMkhdcmunpµfazyrq])?(?:Wb|Hz|VA|var|Wh|Ah|Pa|Bq|Gy|Sv|kat|mol|rad|sr|lm|lx|eV|cd|bit|V|A|W|F|H|Ω|S|T|J|N|C|K|L|l|m|s|g)|dBm|dBW|dB|rpm|rps|min|hr|h|day|turns?|bar|atm|psi|hp|BTU|btu|cal|ft|in|yd|lb)(?:\^[+-]?\d+|[23])?/u.source;
+ const atom=/(?:°[CF]|[°′″%]|(?:da|[QRYZEPTGMkhdcmunpµfazyrq])?(?:ohms?|Wb|Hz|VA|var|Wh|Ah|Pa|Bq|Gy|Sv|kat|mol|rad|sr|lm|lx|eV|cd|bit|V|A|W|F|H|Ω|S|T|J|N|C|K|L|l|m|s|g)|dBm|dBW|dB|rpm|rps|min|hr|h|day|turns?|bar|atm|psi|hp|BTU|btu|cal|ft|in|yd|lb)(?:\^[+-]?\d+|[23])?/u.source;
  const unit=atom+'(?:[ \\t]*[·⋅*/×][ \\t]*'+atom+')*';
  const mantissa=/[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)/u.source;
- const numeric=new RegExp('(?<![\\p{L}\\p{N}_.^])('+mantissa+')(?:(?:[eE]([+-]?\\d+))|(?:[ \\t]*[×x*][ \\t]*10\\^([+-]?\\d+)))?(?:[ \\t]*('+unit+')(?![\\p{L}\\p{N}_^]))?','gu');
+ const numeric=new RegExp('(?<![\\p{L}\\p{N}_.^])('+mantissa+')(?:(?:[eE]([+-]?\\d+))|(?:[ \\t]*[×xX*][ \\t]*10[ \\t]*\\^[ \\t]*([+-]?\\d+)))?(?:[ \\t]*('+unit+')(?![\\p{L}\\p{N}_^]))?','gu');
  const tokens=[...source.matchAll(numeric)].map(m=>{
    const exponent=m[2]??m[3],number=Number(m[1].replace(/,/g,'')+(exponent===undefined?'':'e'+exponent));
    const u=(m[4]||'').replace(/\s+/g,'').replace(/(?:^|(?<=[·⋅*/×]))u(?=[A-Za-zΩ])/g,'µ').replace(/[⋅×]/g,'·')
-     .replace(/(?:^|(?<=[·*/]))([A-Za-zµΩ]+)([23])(?=$|[·*/])/g,'$1^$2').replace(/\bturns?\b/g,'turns');
-   return {value:Number.isFinite(number)?number:null,unit:u};
+     .replace(/(?:^|(?<=[·*/]))([A-Za-zµΩ]+)([23])(?=$|[·*/])/g,'$1^$2').replace(/\bturns?\b/g,'turns').replace(/(^|[·*/])([QRYZEPTGMkhdcmunpµfazyrq]?)(?:ohms?)(?=$|[·*/^])/g,'$1$2Ω');
+   return {value:Number.isFinite(number)&&!(number===0&&Number(m[1].replace(/,/g,''))!==0)?number:null,unit:u};
  });
+ // Do not let a malformed or partial exponent masquerade as a valid literal.
+ if(/(?:\d|\.)[eE][+-](?!\d)|(?:\d|\.)[eE](?![\p{L}\p{N}+-])/u.test(source))tokens.push({value:null,unit:''});
  const rest=source.replace(numeric,' ');
  const symbols=[...rest.matchAll(/[\p{Script=Greek}µ]|(?:\^|_)[+-]?(?:\d+|[A-Za-z])|[∠∡∫∮∑∏√∛∜∂∇∞≤≥≠≈≡±∓×÷·⋅∥⊥∈∉∪∩⊂⊆⊃⊇∧∨¬⇒⇔→←↔⟨⟩∝∴∵∆°′″=<>/]/gu)].map(m=>m[0]);
  return {tokens,symbols};
@@ -3525,6 +3558,10 @@ function veV3OcrSignature(value){
     function veV3CompareOcrPart(local,remote){
       const a=veV3OcrEvidencePart(local),b=veV3OcrEvidencePart(remote),n=veV3CompareTokenLists(a.tokens,b.tokens);
       if(n==='conflict')return 'conflict';
+      const qualifiers=t=>[...String(t).toLowerCase().matchAll(/\b(?:not|except|leading|lagging|primary|secondary|series|parallel|increase|decrease|minimum|maximum)\b/g)].map(m=>m[0]).join('|');
+      const qa=qualifiers(local),qb=qualifiers(remote);
+      if(qa!==qb&&qa&&qb)return 'conflict';
+      if(qa!==qb)return 'incomplete';
       const same=JSON.stringify(a.symbols)===JSON.stringify(b.symbols);
       if(!same&&a.symbols.length&&b.symbols.length)return 'conflict';
       if(!same)return 'incomplete';

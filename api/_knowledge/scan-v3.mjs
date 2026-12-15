@@ -6,22 +6,55 @@ export function buildV3Prompt(quick, calculatorModel){
 }
 const norm=s=>String(s??'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim().replace(/\.$/,'');
 const limited=s=>typeof s==='string'?s.trim().slice(0,600):'';
+// Answer formatting is not proof of engineering accuracy. Keep contradictory
+// calculation evidence visible; accept only a unique letter/text match.
+function veV3ChoiceMatch(choices,answer,norm){
+ if(!Array.isArray(choices)||choices.length!==4||choices.some(c=>!c||!c.text||!/^[A-D]$/.test(c.letter))||new Set(choices.map(c=>c.letter)).size!==4||new Set(choices.map(c=>norm(c.text))).size!==4)return null;
+ const m=String(answer??'').trim().match(/^([A-D])(?:[.)]\s*|\s+)(.+)$/s);
+ if(!m)return null;
+ let value=m[2].trim(),calculated=null;
+ const tail=value.match(/\s+\(calculated\s+([^\n]+)\)$/i);
+ if(tail){calculated=tail[1].trim();value=value.slice(0,tail.index).trim();}
+ const variants=[norm(value)];
+ if(value.startsWith('(')&&value.endsWith(')')){
+  let depth=0,ok=true;
+  for(let i=0;i<value.length;i++){if(value[i]==='(')depth++;if(value[i]===')')depth--;if(depth<0||(depth===0&&i<value.length-1)){ok=false;break;}}
+  if(ok&&depth===0)variants.push(norm(value.slice(1,-1)));
+ }
+ const hits=choices.filter(c=>variants.includes(norm(c.text)));
+ if(hits.length!==1||hits[0].letter!==m[1])return null;
+ if(calculated!==null){
+  const parse=t=>{
+   const n=norm(t).match(/^([+-]?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+))(?:[eE]([+-]?\d+))?\s*([A-Za-zµΩ%°][A-Za-zµΩ%°0-9·*/^+-]*|)$/u);
+   if(!n)return null;
+   const exponent=Number(n[2]||0),v=Number(n[1].replace(/,/g,'')+'e'+exponent),tol=.5*10**(exponent-(n[1].split('.')[1]||'').length);
+   if(!Number.isFinite(v)||!Number.isFinite(tol)||tol<=0||(v===0&&Number(n[1].replace(/,/g,''))!==0))return null;
+   const unit=n[3].replace(/^([kMGTmunpµ]?)(?:ohms?)$/,'$1Ω').replace(/^u(?=[A-Za-zΩ])/,'µ');
+   return {v,tol,unit};
+  };
+  const got=parse(calculated),printed=parse(hits[0].text);
+  if(!got||!printed||got.unit!==printed.unit)return null;
+  const matches=choices.filter(c=>{const p=parse(c.text);return p&&p.unit===got.unit&&Math.abs(p.v-got.v)<=p.tol+Number.EPSILON*4*Math.max(Math.abs(p.v),Math.abs(got.v));});
+  if(matches.length!==1||matches[0].letter!==m[1])return null;
+ }
+ return hits[0];
+}
 export function finishV3Candidate(candidate,original,{choices,check}={}){
  const output={...candidate,question:original.question,scanVersion:'v3',required:limited(candidate.required),givens:limited(candidate.givens),calculationChecked:false,reviewRequired:true,verificationStatus:'unverified'};
  let opts=[];
  try{const parsed=typeof choices==='function'?choices(original.question):[];if(Array.isArray(parsed))opts=parsed;}catch{}
- const validChoices=opts.length===4&&opts.every(o=>o&&typeof o.letter==='string'&&/^[A-D]$/.test(o.letter)&&typeof o.text==='string'&&o.text.trim())&&new Set(opts.map(o=>o.letter)).size===4;
  const answer=String(candidate.answer||'').trim();
- const m=answer.match(/^([A-D])(?:[.)]\s*|\s+)(.+)$/s);
  if(!output.required||!output.givens){output.verificationStatus='interpretation-incomplete';return output;}
- if(!m||!validChoices||!opts.some(o=>o.letter===m[1]&&norm(o.text)===norm(m[2]))){output.verificationStatus='choice-unconfirmed';return output;}
- output.answer=m[1]+'. '+opts.find(o=>o.letter===m[1]).text;
+ const match=veV3ChoiceMatch(opts,answer,norm);
+ if(!match){output.verificationStatus='choice-unconfirmed';output.reviewReason='choice-or-calculation-conflict';return output;}
+ output.answer=match.letter+'. '+match.text;
+ if(output.answer!==answer)output.originalAnswerFormat=answer;
  if(original.needsImage!==false||typeof check!=='function'){output.verificationStatus='choice-consistent';return output;}
  try{
   const checked=check({...output},true);
   if(checked?.calculationChecked===true){
-   const c=String(checked.answer||'').match(/^([A-D])[.)]\s*(.+)$/s);
-   const same=c&&c[1]===m[1]&&norm(c[2].replace(/\s+\(calculated [^\n]+\)$/i,''))===norm(m[2]);
+   const c=veV3ChoiceMatch(opts,checked.answer,norm);
+   const same=c&&c.letter===match.letter;
    output.verificationStatus=same?'legacy-agreement':'legacy-disagreement';
   }else output.verificationStatus='choice-consistent';
  }catch{output.verificationStatus='check-unavailable';}
