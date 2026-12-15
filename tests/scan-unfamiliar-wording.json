@@ -1,0 +1,125 @@
+{
+  "description": "Unfamiliar wording, collected before structured adapter. Development set after use for tuning.",
+  "cases": [
+    [
+      "EE",
+      "Across a single ideal 30 Ω resistor, the DC voltage is 90 V. How much power is dissipated by the resistor?",
+      "90 W|270 W|3 W|810 W",
+      "B"
+    ],
+    [
+      "EE",
+      "A single ohmic resistor consumes 72 W with a steady current of 3 A. What is its resistance?",
+      "8 Ω|24 Ω|216 Ω|12 Ω",
+      "A"
+    ],
+    [
+      "EE",
+      "A single ideal DC resistor has a resistance of 20 Ω and a power dissipation of 180 W. Determine the current.",
+      "9 A|2 A|3 A|6 A",
+      "C"
+    ],
+    [
+      "EE",
+      "An ideal resistor dissipates 288 W when connected to 24 V DC. Determine the resistance of the resistor.",
+      "12 Ω|2 Ω|6 Ω|0.5 Ω",
+      "B"
+    ],
+    [
+      "EE",
+      "A sinusoidal series RLC circuit has R = 8 Ω, XL = 15 Ω and XC = 9 Ω. Find the impedance magnitude.",
+      "6 Ω|10 Ω|24 Ω|32 Ω",
+      "B"
+    ],
+    [
+      "EE",
+      "A balanced sinusoidal three-phase load has line voltage 400 V RMS and line current 10 A RMS at a lagging power factor of 0.75. Find total real power.",
+      "5.196 kW|3 kW|6.928 kW|4 kW",
+      "A"
+    ],
+    [
+      "EE",
+      "A battery supplies constant current of 2 A for 6 h at nominal voltage 12 V. Determine its nominal delivered energy.",
+      "72 Wh|144 Wh|24 Wh|12 Wh",
+      "B"
+    ],
+    [
+      "EE",
+      "A 200 kVA load operates at 0.8 lagging PF. A capacitor bank raises the power factor to unity without changing real power. What capacitor rating is required?",
+      "160 kvar|120 kvar|40 kvar|200 kvar",
+      "B"
+    ],
+    [
+      "EE",
+      "A steady motor has synchronous speed 1800 rpm and rotor speed 1710 rpm with air-gap power of 40 kW. Determine rotor copper loss in kW.",
+      "2 kW|38 kW|0.5 kW|4 kW",
+      "A"
+    ],
+    [
+      "ESAS",
+      "An ideal heat engine operates reversibly with reservoirs at 600 K and 240 K. What percentage of absorbed heat becomes work?",
+      "40%|80%|60%|100%",
+      "C"
+    ],
+    [
+      "ESAS",
+      "A fixed-mass stationary closed system receives 125 kJ of heat and has 35 kJ of work done on it. Find the change in internal energy.",
+      "90 kJ|160 kJ|-160 kJ|35 kJ",
+      "B"
+    ],
+    [
+      "ESAS",
+      "A steady PV panel with irradiance 800 W/m2 and area 2 m2 supplies 240 W of electrical output. Find its efficiency.",
+      "10%|15%|30%|80%",
+      "B"
+    ],
+    [
+      "ESAS",
+      "A fund accumulates by depositing 1000 pesos at the end of every year for three years with 10% effective annual interest. Find the accumulated amount immediately after the third deposit.",
+      "3000|3310|3630|3100",
+      "B"
+    ],
+    [
+      "ESAS",
+      "A round solid shaft of diameter 40 mm transmits a torque of 200 N·m. Find the maximum torsional shear stress.",
+      "7.96 MPa|15.92 MPa|31.83 MPa|50 MPa",
+      "B"
+    ],
+    [
+      "MATH",
+      "Find the determinant of the matrix [[4,7],[2,3]].",
+      "26|-2|2|12",
+      "B"
+    ],
+    [
+      "MATH",
+      "The event B has probability 0.4 and the intersection of A and B has probability 0.12. Compute P(A given B).",
+      "0.048|0.3|0.52|0.12",
+      "B"
+    ],
+    [
+      "MATH",
+      "Calculate the sum of the first six terms of the geometric sequence 2, 6, 18, ... .",
+      "364|728|730|486",
+      "B"
+    ],
+    [
+      "MATH",
+      "For f(x)=x²−13, starting at x=4, compute the next Newton approximation.",
+      "3.625|3.25|3.875|4.375",
+      "A"
+    ],
+    [
+      "MATH",
+      "Find the standard deviation of the population 1, 3, 5, 7.",
+      "2|2.2361|5|2.582",
+      "B"
+    ],
+    [
+      "MATH",
+      "The polynomial r²+8r+25=0 has complex roots. Find the positive imaginary component.",
+      "3|4|5|7",
+      "A"
+    ]
+  ]
+}
