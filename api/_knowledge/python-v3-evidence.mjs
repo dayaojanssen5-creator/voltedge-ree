@@ -81,6 +81,11 @@ function namedTurns(stem,side){
  return {values:[...new Set(values)],invalid:invalid.length>0};
 }
 function scalar(stem,key,value){
+ if(key==='beta_gain'){
+  const re=new RegExp('(?:\\b(?:current gain(?:\\s+β)?|beta|hfe)\\b|β)\\s*(?:of\\s+|=\\s*)?('+num+')(?![\\w]|[.,]\\d)','giu');
+  const found=[...stem.matchAll(re)].map(m=>number(m[1]));
+  if(found.length)return found.every(Number.isFinite)&&new Set(found).size===1&&near(found[0],value)&&!/\b(?:not|rather than|instead of)\b/i.test(stem);
+ }
  if(!['power_factor','slip','efficiency','load_fraction','beta_gain','duty_cycle','voltage_gain','strain','first_term','nth_term','common_difference','series_sum','common_ratio'].includes(key))return false;
  const re=new RegExp('(?<![\\w.,])('+num+')(?![\\w]|[.,]\\d)','gu');
  for(const m of stem.matchAll(re)){

@@ -1165,7 +1165,8 @@ export default async function handler(req, res) {
     if(requestedV3){
       const priority=needsVision ? (preferFallback ? ['groq','gemini','openrouter'] : ['gemini','groq','openrouter']) : ['groq','gemini','openrouter'];
       const avoid=targetNumber!==null&&priority.includes(req.body?.ocrAvoidProvider)?req.body.ocrAvoidProvider:null;
-      if(avoid){priority.splice(priority.indexOf(avoid),1);priority.push(avoid);}
+      // A targeted independent reread must never fall back to the original reader.
+      if(avoid)priority.splice(priority.indexOf(avoid),1);
       models=models.filter(m=>priority.includes(m.provider)&&(m.provider!=='openrouter'||m.model==='openrouter/free'))
         .sort((a,b)=>priority.indexOf(a.provider)-priority.indexOf(b.provider));
     }
@@ -1178,6 +1179,7 @@ export default async function handler(req, res) {
       models = models.filter(m => m.provider === assignedProvider || (assignedProvider === 'groq' && ['nvidia','openai'].includes(m.provider)));
     }
     if(!requestedV3&&compactDetail&&assignedProvider===undefined)models=veRankProviders(models,needsVision);
+    if (!models.length&&requestedV3&&targetNumber!==null&&req.body?.ocrAvoidProvider)return res.status(503).json({error:'No independent free OCR reader configured.',reason:'independent-reader-unavailable',attempts:[]});
     if (!models.length&&directResults.length)return directOnly();
     if (!models.length) return localChecked.length ? res.status(200).json({problems:localChecked,model:'local-calculation',scanStatus:'PARTIAL',missingIds:batch.map(q=>q.id),attempts:[]}) : res.status(503).json({error: 'No compatible AI provider configured.'});
     if (!imageBase64 && !batching && (!textPrompt || !String(textPrompt).trim())) {
@@ -1320,8 +1322,10 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     function planState(item){
       if(!item)return {done:false,reason:'missing-answer'};
       const q=batch.find(q=>q.id===item.batchId);
-      if(item.itemType==='THEORY'||q?.needsImage!==false)return {done:true};
+      if(q?.needsImage!==false)return {done:true};
       const proposed=pythonV3.pythonRequests([item],batch,printedChoices);
+      if(v3.v3NeedsInterpretationRepair(item)&&(!proposed.length||inputEvidenceV3.checkPlanEvidence(proposed[0].plan,q.question).status!=='source-matched'))return {done:false,reason:'incomplete-interpretation',issues:['letter-only-answer','missing-target-or-givens']};
+      if(item.itemType==='THEORY')return {done:true};
       // A usable quick answer is not a reason to spend another AI request just to get a plan.
       const answer=String(item.answer||'').trim();
       const hasCandidate=quick&&answer&&!/^(?:review required|cannot determine|unable|unreadable|illegible|insufficient|unknown|not enough|n\/a)\b/i.test(answer);
@@ -1556,6 +1560,12 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             if(!useV3){recoveredById.set(item.batchId,grounded);continue;}
             const next=v3PlanCandidate(grounded,original);
             if(!prior){recoveredById.set(item.batchId,next);continue;}
+            if(v3.v3NeedsInterpretationRepair(prior)){
+              const repaired=v3.mergeV3InterpretationRepair(prior,next,printedChoices(original.question));
+              const validPlan=next.itemType!=='THEORY'&&pythonV3.pythonRequests([next],[original],printedChoices).some(r=>inputEvidenceV3.checkPlanEvidence(r.plan,original.question).status==='source-matched');
+              recoveredById.set(item.batchId,validPlan?{...repaired,pythonPlan:next.pythonPlan,pythonPlanSource:next.pythonPlanSource,planIssues:[]}:repaired);
+              continue;
+            }
             // Do not erase an existing numeric candidate by relabeling it theory.
             if(next.itemType==='THEORY'&&prior.itemType!=='THEORY')continue;
             if(quick&&!String(prior.answer||'').trim()&&String(next.answer||'').trim()){recoveredById.set(item.batchId,{...next,pythonPlan:next.pythonPlan||prior.pythonPlan,pythonPlanSource:next.pythonPlanSource||prior.pythonPlanSource});continue;}
@@ -1576,7 +1586,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
               const unresolved=batch.map(q=>planState(recoveredById.get(q.id))).filter(x=>!x.done);
               attempt.unresolvedItems=unresolved.length;
               if(unresolved.length){
-                attempt.reason=unresolved.some(x=>x.reason==='plan-evidence-rejected')?'plan-evidence-rejected':unresolved.some(x=>x.reason==='no-supported-plan')?'no-supported-plan':'missing-answer';
+                attempt.reason=unresolved.some(x=>x.reason==='incomplete-interpretation')?'incomplete-interpretation':unresolved.some(x=>x.reason==='plan-evidence-rejected')?'plan-evidence-rejected':unresolved.some(x=>x.reason==='no-supported-plan')?'no-supported-plan':'missing-answer';
                 continue;
               }
             }
@@ -1637,7 +1647,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         const subject=['EE','ESAS','MATH'].includes(item.subject)?item.subject:'EE';
         const itemType=item.itemType==='THEORY'?'THEORY':'FORMULA';
         const candidate={batchId:item.batchId,subject,itemType,answer:String(item.answer||'').trim(),
-          required:item.required,givens:item.givens, ...(quick?{quickOnly:true}:{
+          required:item.required,givens:item.givens,...(item.interpretationRepairStatus?{interpretationRepairStatus:item.interpretationRepairStatus}:{}), ...(quick?{quickOnly:true}:{
             formula:sanitizeFormulaField(item.formula||'N/A'),steps:String(item.steps||'').slice(0,12000),
             keypoints:sanitizeMathProse(item.keypoints||'N/A'),shortcut:sanitizeShortcutField(item.shortcut||'N/A',itemType),
             calculator:itemType==='THEORY'?'N/A':sanitizePlainField(calculatorSymbols(item.calculator||'N/A')),distractors:[]})};

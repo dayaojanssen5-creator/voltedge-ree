@@ -131,7 +131,7 @@ const cases=[
     false
   ]
 ];
-for(const [question,answer,expected] of cases)test('choice: '+answer,()=>{assert.equal(F.veChoiceConflict(question,answer),expected);assert.equal(B.veScanQuickChoice({question,answer}).reviewRequired===true,expected);assert.equal(finishV3Candidate({answer,required:'target',givens:'source'},{question,needsImage:true},{choices:F.veScanChoices}).verificationStatus==='choice-unconfirmed',expected);});
+for(const [question,answer,expected] of cases)test('choice: '+answer,()=>{assert.equal(F.veChoiceConflict(question,answer),expected);assert.equal(B.veScanQuickChoice({question,answer}).reviewRequired===true,expected);assert.equal(finishV3Candidate({answer,required:'target',givens:'source'},{question,needsImage:true},{choices:F.veScanChoices}).verificationStatus==='choice-unconfirmed',/^[A-D][.)]?$/.test(answer.trim())?false:expected);});
 const ocr=[
   [
     "-5 A",

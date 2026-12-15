@@ -420,3 +420,6 @@ test('invalid optional Groq quantity list does not lose a usable answer',async()
  const r=await run([{provider:'groq',payload:{problems:[item]}}],{typed:true,body:{quickAnswer:true}});
  assert.equal(r.status,200);assert.equal(r.reply.problems[0].answer,'C. 24 V');assert.equal(r.reply.problems[0].answerSource,'ai');assert.equal(r.reply.pythonComputed,0);assert.equal(r.seen.length,1);
 });
+
+test('targeted reread excludes original reader even if independent free providers fail',async()=>{const r=await run([{provider:'groq',error:503},{provider:'openrouter',error:503}],{body:{targetQuestionNumber:4,ocrAvoidProvider:'gemini'}});assert.deepEqual(r.seen.map(x=>x.provider),['groq','openrouter']);assert.ok(r.status>=400);});
+test('targeted reread with only original reader returns explicit unavailable',async()=>{const r=await run([],{env:{V3_GEMINI_FREE_API_KEY:'free-gemini',V3_GROQ_FREE_API_KEY:'',OPENROUTER_API_KEY:''},body:{targetQuestionNumber:4,ocrAvoidProvider:'gemini'}});assert.equal(r.status,503);assert.equal(r.reply.reason,'independent-reader-unavailable');assert.equal(r.seen.length,0);});

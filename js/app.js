@@ -3237,12 +3237,12 @@ function veAnswersAgree(question,a,b) {
               const reread=await call({operation:'extract',targetQuestionNumber:number,imageBase64:page.image.base64,mimeType:page.image.mimeType,preferFallback:true,...(veV3PreviewRequested()&&page.readerProvider?{ocrAvoidProvider:page.readerProvider}:{})});
               ensureOwner();
               const match=reread.questions?.find(x=>x.scanStatus==='OK'&&getScannedQuestionNumber(x)===number);
-              if(match&&q.localTranscription&&veScanNorm(match.question)!==veScanNorm(q.question)){q.ocrEvidence='conflicting re-read — review original';continue;}
+              if(match&&q.localTranscription&&(veV3PreviewRequested()?veV3ReaderText(match.question)!==veV3ReaderText(q.question):veScanNorm(match.question)!==veScanNorm(q.question))){q.ocrEvidence='conflicting re-read — review original';continue;}
               if(match&&q.localTranscription){
                 if(veV3PreviewRequested()&&veV3CanRecoverOcr(q,match,page.readerProvider,reread.readerProvider)){q.ocrEvidence='two distinct AI readers agree; local OCR disagrees — review required';q.ocrRecoveryReaders=[page.readerProvider,reread.readerProvider];q.scanStatus='OK';questionErrors.delete(q.id);continue;}
-                q.ocrEvidence='AI re-read agrees; local OCR disagrees';continue;}
+                q.ocrEvidence=veV3PreviewRequested()?'independent OCR recovery unconfirmed — review original':'AI re-read agrees; local OCR disagrees';continue;}
               if(match){q.question=match.question;q.needsImage=match.needsImage!==false;q.scanStatus='OK';questionErrors.delete(q.id);}
-            }catch(e){questionErrors.set(q.id,e.message||'Targeted re-read failed');if(e.status===429||pausedReason)break;}
+            }catch(e){if(veV3PreviewRequested()&&q.localTranscription)q.ocrEvidence='independent OCR recovery unavailable — local disagreement';questionErrors.set(q.id,e.message||'Targeted re-read failed');if(e.status===429||pausedReason)break;}
           }
           page.unreadableCount=page.questions.filter(q=>q.scanStatus!=='OK').length;
         }
@@ -3605,12 +3605,16 @@ function veV3OcrSignature(value){
       }
       return incomplete?'limited comparison — incomplete local OCR':'compared';
     }
+    // Comparison only: safe typography aliases, never change source characters such as p/µ or Q/Ω.
+    function veV3ReaderText(text){
+      return veV3SymbolCanonical(text).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();
+    }
     function veV3CanRecoverOcr(q,match,firstReader,secondReader){
       return q?.ocrEvidence==='numeric disagreement'&&!!q.localTranscription&&
         !!match&&match.scanStatus==='OK'&&getScannedQuestionNumber(q)!==null&&getScannedQuestionNumber(q)===getScannedQuestionNumber(match)&&
         ['gemini','groq','openrouter'].includes(firstReader)&&['gemini','groq','openrouter'].includes(secondReader)&&firstReader!==secondReader&&
         q.needsImage===false&&match.needsImage===false&&veScanChoices(q.question).length===4&&veScanChoices(match.question).length===4&&
-        veScanNorm(q.question)===veScanNorm(match.question);
+        veV3ReaderText(q.question)===veV3ReaderText(match.question);
     }
 
     function veShowV3TextDiagnostics(data,question) {
