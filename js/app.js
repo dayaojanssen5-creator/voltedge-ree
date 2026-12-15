@@ -3673,17 +3673,33 @@ function calculatorSymbols(value = '') {
 }
 function veScanNorm(v){return String(v||'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim().replace(/\.$/,'');}
 function veScanEqual(a,b){return veScanNorm(a)===veScanNorm(b);}
+function veMatchingChoices(choices, value, norm) {
+  const raw=String(value||'').trim().replace(/\s+\(calculated [^\n]+\)$/i,'');
+  const variants=[norm(raw)];
+  // Remove only one balanced outer wrapper; keep mathematical parentheses inside.
+  if(raw.startsWith('(')&&raw.endsWith(')')){
+    let depth=0,valid=true;
+    for(let i=0;i<raw.length;i++){
+      if(raw[i]==='(')depth++;
+      if(raw[i]===')')depth--;
+      if(depth<0||(depth===0&&i<raw.length-1)){valid=false;break;}
+    }
+    if(valid&&depth===0)variants.push(norm(raw.slice(1,-1)));
+  }
+  return choices.filter(c=>variants.includes(norm(c.text)));
+}
 function veChoiceConflict(question,answer){
  const c=veScanChoices(question),raw=String(answer||'').trim();
  if(c.length!==4)return /(?:^|\s)[A-D][.)]/.test(question);
  if(new Set(c.map(x=>veScanNorm(x.text))).size!==4)return true;
  const m=raw.match(/^([A-D])(?:[.)]\s*|\s+)(.+)$/s);
- return !m||!veScanEqual(c.find(x=>x.letter===m[1])?.text,m[2].replace(/\s+\(calculated [^\n]+\)$/i,''));
+ const hits=m?veMatchingChoices(c,m[2],veScanNorm):[];
+ return hits.length!==1||hits[0].letter!==m[1];
 }
 function veAnswerIdentity(question,answer){
  const raw=String(answer||'').trim(),c=veScanChoices(question),m=raw.match(/^([A-D])(?:[.)]\s*|\s+)(.+)$/s);
  const value=m?m[2].replace(/\s+\(calculated [^\n]+\)$/i,''):raw;
- const hits=c.filter(x=>veScanEqual(x.text,value));
+ const hits=m?veMatchingChoices(c,value,veScanNorm):c.filter(x=>veScanEqual(x.text,value));
  if(hits.length===1&&(!m||hits[0].letter===m[1]))return {display:hits[0].letter+'. '+hits[0].text,key:'choice:'+hits[0].letter};
  return {display:raw,key:veScanNorm(raw)};
 }
