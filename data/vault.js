@@ -27,10 +27,12 @@ const vaultData = [
     "topic": "Transformers",
     "title": "Maximum efficiency",
     "answer": "Variable copper loss equals constant core loss.",
-    "note": "Variable copper loss equals constant core loss.",
+    "note": "For load fraction x at fixed voltage, frequency and nonzero power factor, the usual constant-core-loss and quadratic-copper-loss model gives x = sqrt(Pcore/Pcu,rated). If this exceeds the permitted load range, the maximum within that range is at its upper boundary.",
     "trap": "Assumes fixed voltage, frequency and power factor with the usual loss model.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/transformer-open-short-testing.html"
   },
   {
     "type": "THEORY",
@@ -38,10 +40,12 @@ const vaultData = [
     "topic": "Transformers",
     "title": "Open-circuit test",
     "answer": "Measures approximate core loss and excitation parameters.",
-    "note": "Measures approximate core loss and excitation parameters.",
+    "note": "At rated voltage and frequency with the other winding open, measured input power approximates core loss because no-load winding loss is small. Voltage, current and power determine the excitation branch.",
     "trap": "Usually energize LV at rated voltage; HV open.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.manit.ac.in/sites/default/files/MANUAL%20ELECTRICAL%20MACHINERY%20LAB.pdf#page=16"
   },
   {
     "type": "THEORY",
@@ -49,10 +53,12 @@ const vaultData = [
     "topic": "Transformers",
     "title": "Short-circuit test",
     "answer": "Measures series impedance and approximate copper loss at test current.",
-    "note": "Measures series impedance and approximate copper loss at test current.",
+    "note": "At reduced voltage and rated frequency, raise current to the specified test value. Input power approximates winding and load losses at that current; voltage, current and power determine equivalent series parameters.",
     "trap": "Usually short LV and apply reduced voltage to HV.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://ncerc.ac.in/downloads/dpt/mechanical-engineering/downloads/Lab%20Manuals/2015%20Regulations%20APJKTU/S5/EE335-Electrical%20_%20Electronics%20Lab.pdf#page=44"
   },
   {
     "type": "THEORY",
