@@ -5,9 +5,9 @@ const norm=t=>t.normalize("NFC").replace(/[μµ]/g,"u").replace(/Ω/g,"Ω").rep
 const read=(stem,pattern,unit)=>{
  const matches=[...stem.matchAll(new RegExp(pattern,"gi"))];
  if(matches.length!==1)return null;
- return {value:Number(matches[0][1]),unit};
+ return {value:Number(matches[0][1]),unit,evidence:matches[0][0]};
 };
-export function independentEvidence(item,plan){
+function independentlyBound(item,plan){
  const stem=norm(item.stem).split(/\n\s*[A-D][.)]/)[0];
  const r=(p,u)=>read(stem,p,u);
  let givens,target;
@@ -36,5 +36,29 @@ export function independentEvidence(item,plan){
  default:return false;
  }
  if(target!==plan.target||Object.keys(givens).length!==Object.keys(plan.givens).length)return false;
- return Object.entries(givens).every(([name,g])=>g&&plan.givens[name]&&g.value===plan.givens[name].value&&norm(g.unit)===norm(plan.givens[name].unit));
+ return Object.entries(givens).every(([name,g])=>g&&plan.givens[name]&&g.value===plan.givens[name].value&&norm(g.unit)===norm(plan.givens[name].unit))?givens:false;
+}
+
+export function independentEvidence(item,plan){return Boolean(independentlyBound(item,plan));}
+// Only repair missing/verbatim evidence for existing complete direct templates.
+// The AI must still supply the correct method target, names, values and units.
+// Never infer a role from a bare number or an answer option.
+export function recoverDirectEvidence(item){
+ if(item.type!=="numeric"||item.missingCritical.length)return item;
+ const method=item.target==="impedance"?"series_rlc":item.target==="current"?"ohms_law_current":null;
+ if(!method||new Set(item.givens.map(g=>g.name)).size!==item.givens.length)return item;
+ const plan={method,target:item.target,givens:Object.fromEntries(item.givens.map(g=>[g.name,g]))};
+ const bindings=independentlyBound(item,plan);
+ if(!bindings||Object.values(bindings).some(g=>!item.stem.includes(g.evidence)))return item;
+ const roles=[...item.roles];
+ for(const [quantity,binding] of Object.entries(bindings)){
+   const matching=roles.filter(r=>r.quantity===quantity&&r.evidence&&item.stem.includes(r.evidence));
+   if(matching.length===1)continue;
+   // Conflicting duplicate role entries stay blocked, even if their text is valid.
+   if(roles.filter(r=>r.quantity===quantity).length>1)return item;
+   const i=roles.findIndex(r=>r.quantity===quantity);
+   const role={quantity,role:quantity,evidence:binding.evidence};
+   if(i<0)roles.push(role);else roles[i]=role;
+ }
+ return {...item,roles};
 }
