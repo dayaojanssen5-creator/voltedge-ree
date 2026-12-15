@@ -16,7 +16,7 @@ const engine=(function createStructuredEngine(){
  const one=k=>kind(k).length===1?kind(k)[0]:null;
  const used=f=>Object.values(f).every(Boolean)&&new Set(Object.values(f)).size===q.length;
  const labeled=(k,re)=>{const a=kind(k).filter(x=>re.test(data.slice(Math.max(0,x.at-70),x.at)));return a.length===1?a[0]:null;};
- const pfm=oneMatch(data,/(?:power factor|\bPF)\s*(?:of|is|=|:)?\s*(\d+(?:\.\d+)?)(?![\d.])/gi)||oneMatch(data,/(\d+(?:\.\d+)?)\s+(?:lagging|leading)\s*(?:PF|power factor)/gi);
+ const pfm=oneMatch(data,/(?:power factor|\bPF)\s*(?:of|is|=|:)?\s*(\d+(?:\.\d+)?)(?!\d|\.\d)/gi)||oneMatch(data,/(\d+(?:\.\d+)?)\s+(?:lagging|leading)\s*(?:PF|power factor)/gi);
  const pf=pfm?{si:+pfm[1],evidence:pfm[0]}:null;
  const noExtra=(extra=[])=>{let v=data;const spans=[...q.map(x=>[x.at,x.end]),...extra.map(x=>[x.index,x.index+x[0].length])].sort((a,b)=>b[0]-a[0]);for(const [a,b] of spans)v=v.slice(0,a)+' '.repeat(b-a)+v.slice(b);return !/\d/.test(v);};
  const target=a=>{const v=a.filter(x=>x[1].test(ask));return v.length===1?v[0]:null;};
