@@ -32,7 +32,7 @@ export function createCooldowns(){
   check(provider,now=Date.now()){const e=entries.get(provider);if(!e)return null;if(e.until<=now){entries.delete(provider);return null;}return e;},
   trip(provider,attempt,now=Date.now()){
    const status=attempt.status;
-   const duration=status===402?Infinity:status===429?20000:status==="timeout"||status==="network-error"||status===408||(status>=500&&status<=599)?15000:0;
+   const duration=status===402?Infinity:status===429?15000:status==="timeout"||status==="network-error"||status==="invalid-provider-output"||status===408||(status>=500&&status<=599)?15000:0;
    if(!duration)return;
    const header=Number.isFinite(attempt.retryAfter)&&attempt.retryAfter>=0?attempt.retryAfter*1000:0;
    const until=Math.max(entries.get(provider)?.until||0,now+Math.max(duration,header));
@@ -44,6 +44,7 @@ export const warmCooldowns=createCooldowns();
 export async function extract(input,{freeKeys={},only=null,fetcher=fetch,timeoutMs=12000,totalTimeoutMs=30000,textOrder=["gemini","openrouter","groq"],cooldowns=null,now=Date.now,clock=()=>performance.now()}={}){
  const order=only?[only]:input.image?["gemini","openrouter"]:textOrder;
  const attempts=[],deadline=clock()+totalTimeoutMs;
+ let lastError="extraction-unavailable",lastRejected=[];
  for(const provider of order){
  if(!freeKeys[provider])continue;
  const held=cooldowns?.check(provider,now());if(held){attempts.push({provider,status:"cooldown",errorCode:held.reason,retryAfter:Number.isFinite(held.until)?Math.ceil((held.until-now())/1000):null,durationMs:0});continue;}
@@ -62,18 +63,25 @@ export async function extract(input,{freeKeys={},only=null,fetcher=fetch,timeout
  }catch(e){status=timedOut(e)?"timeout":"network-error";failurePhase="headers";diagnosticCode=status==="timeout"?"headers-timeout":"headers-read-failed";}
  const error=data?.error;
  const attempt={provider,providerLabel:provider==='groq'?'Groq':provider,status,httpStatus,retryAfter,errorCode:clean(typeof error?.code==="number"?String(error.code):error?.code)||clean(error?.status),errorParam:clean(error?.param),durationMs:Date.now()-started,attemptTimeoutMs,failurePhase,diagnosticCode};
- attempts.push(attempt);cooldowns?.trip(provider,attempt,now());
+ attempts.push(attempt);
+ lastError="extraction-unavailable";lastRejected=[];
  if(status===200){
- const invalid=(code,rejected=[])=>{attempt.failurePhase=attempt.failurePhase||"validation";attempt.diagnosticCode=attempt.diagnosticCode||code;return {items:[],rejected,provider,attempts,error:"invalid-provider-output"};};
- if(diagnosticCode)return invalid(diagnosticCode);
- let raw;try{raw=provider==="gemini"?data?.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||"").join(""):data?.choices?.[0]?.message?.content;}catch{return invalid("invalid-provider-envelope");}
- if(typeof raw!=="string"||!raw.trim())return invalid("missing-model-content");
- let parsed;try{parsed=JSON.parse(raw)}catch{return invalid("malformed-content-json");}
- let normalized;try{normalized=normalizeBatch(parsed)}catch{return invalid("invalid-envelope");}
- if(!normalized.items.length)return invalid("schema-rejected",normalized.rejected);
- return {...normalized,provider,attempts};
+   let invalidCode=diagnosticCode,raw,parsed,normalized;
+   if(!invalidCode){
+     try{raw=provider==="gemini"?data?.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||"").join(""):data?.choices?.[0]?.message?.content;}catch{invalidCode="invalid-provider-envelope";}
+     if(!invalidCode&&(typeof raw!=="string"||!raw.trim()))invalidCode="missing-model-content";
+     if(!invalidCode){try{parsed=JSON.parse(raw)}catch{invalidCode="malformed-content-json";}}
+     if(!invalidCode){try{normalized=normalizeBatch(parsed)}catch{invalidCode="invalid-envelope";}}
+     if(!invalidCode&&!normalized.items.length){invalidCode="schema-rejected";lastRejected=normalized.rejected;}
+   }
+   if(!invalidCode)return {...normalized,provider,attempts};
+   status=attempt.status="invalid-provider-output";
+   attempt.failurePhase=attempt.failurePhase||"validation";
+   attempt.diagnosticCode=invalidCode;
+   lastError="invalid-provider-output";
  }
+ cooldowns?.trip(provider,attempt,now());
  if(status!==402&&!canFallback(status))break;
  }
- return {items:[],rejected:[],attempts,error:"extraction-unavailable"};
+ return {items:[],rejected:lastRejected,attempts,error:lastError};
 }

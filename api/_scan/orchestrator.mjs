@@ -37,7 +37,7 @@ export async function orchestrate(input,{env=process.env,reserve,fetcher=fetch,c
  if(typeof reserve!=="function")return {error:"quota-unavailable"};
  // Each attempted provider request, including fallback, requires a reservation.
  const guardedFetch=async(url,opt)=>{opt.signal.throwIfAborted();const allowed=await reserve(opt.signal);opt.signal.throwIfAborted();if(allowed!==true)return {status:403,json:async()=>({error:{code:"quota-denied"}})};return fetcher(url,opt);};
- const e=await extract(input,{freeKeys:keys,fetcher:guardedFetch,timeoutMs:20000,totalTimeoutMs:30000,textOrder:["groq","gemini","openrouter"],cooldowns:warmCooldowns});
+ const e=await extract(input,{freeKeys:keys,fetcher:guardedFetch,timeoutMs:10000,totalTimeoutMs:30000,textOrder:["groq","gemini","openrouter"],cooldowns:warmCooldowns});
  // Until independent OCR comparison is integrated, photo results must not be certified.
  // Bind typed source locally; never trust a client-supplied confirmation flag.
  const source=!input.image?typedSource(input.text):null;

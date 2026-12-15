@@ -6,7 +6,7 @@ export const itemSchema=obj({id:str,stem:str,choices:list(obj({letter:str,text:s
 export const batchSchema=obj({items:list(itemSchema)});
 export const extractionInstruction="Extract and interpret only. Do not solve or select answers. Copy the complete original stem verbatim, including its printed question number; exclude printed choices from stem. Preserve original numbers, signs, symbols, printed choices and IDs. For direct series RLC impedance use target impedance and quantity names resistance, inductive_reactance, capacitive_reactance. Never invent a given. Record physical roles with source evidence. For numerical items identify target and targetUnit (use 1 for dimensionless). If unknown leave empty and record missingCritical. Do not use answer choices to infer givens or roles. Return only the schema.";
 export function groqPayload(text){return {model:"openai/gpt-oss-120b",reasoning_effort:"low",messages:[{role:"system",content:extractionInstruction},{role:"user",content:text}],response_format:{type:"json_schema",json_schema:{name:"scan_items",strict:true,schema:batchSchema}}};}
-export function canFallback(status){return status===429||status===408||(Number.isInteger(status)&&status>=500&&status<=599)||status==="timeout";}
+export function canFallback(status){return status===429||status===408||(Number.isInteger(status)&&status>=500&&status<=599)||status==="timeout"||status==="network-error"||status==="invalid-provider-output";}
 export function gate(item){
  if(!item||!item.id||!item.stem||!["numeric","theory","diagram"].includes(item.type))return {route:"review",reason:"invalid-item"};
  if(item.type!=="numeric")return {route:"study",reason:item.type};
