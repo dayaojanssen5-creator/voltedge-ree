@@ -2611,7 +2611,7 @@ function calculatorSymbols(value = '') {
         }
         if (!response.ok) {
           const err = new Error(data.error || data.message || `HTTP ${response.status}`);
-          err.status = response.status; err.attempts = data.attempts || []; err.retryAfterSeconds = data.retryAfterSeconds || 0; throw err;
+          err.status = response.status; err.attempts = data.attempts || []; err.retryAfterSeconds = data.retryAfterSeconds || 0; if(data.performanceV3)err.performanceV3=data.performanceV3; throw err;
         }
         if(data.model==='local-calculation' && Array.isArray(data.attempts) && !data.attempts.length)veHybridStat('apiLocal');
         return data;
@@ -2920,6 +2920,53 @@ function veAnswersAgree(question,a,b) {
       thumbs?.replaceChildren();
     }
 
+    // V3 owner-only, per-upload counters. Server timings are nested in client HTTP timings.
+    function veV3CreatePerformanceMonitor(now=()=>performance.now()){
+      const stages={},counts={},server={responses:0,missingResponses:0,requestMs:0,providerCalls:0,providerHeaderWaitMs:0,planSelectionMs:0,pythonRoundTripMs:0,answerVerificationMs:0,quotaReservations:0};
+      let first=null,last=null,runStart=null,active=0;
+      const valid=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
+      const round=v=>Math.round(v*10)/10;
+      const add=(name,ms)=>{if(valid(ms))stages[name]=(stages[name]||0)+ms;};
+      const count=(name)=>{counts[name]=(counts[name]||0)+1;};
+      const begin=name=>{const start=now();let finished=false;return ()=>{if(!finished){finished=true;add(name,Math.max(0,now()-start));}};};
+      const startRun=()=>{if(runStart!==null)return;runStart=now();if(first===null)first=runStart;count('runs');};
+      const finishRun=()=>{if(runStart===null)return;last=now();active+=Math.max(0,last-runStart);runStart=null;};
+      async function request(stage,fn){
+        const stop=begin(stage);count('browserRequests');let result;
+        try{result=await fn();return result;}
+        catch(err){result=err;count('failedBrowserRequests');throw err;}
+        finally{
+          stop();
+          const t=result?.performanceV3;
+          const fields=['requestMs','providerCalls','providerHeaderWaitMs','planSelectionMs','pythonRoundTripMs','answerVerificationMs','quotaReservations'];
+          if(t?.schemaVersion===1&&fields.every(k=>valid(t[k]))){server.responses++;for(const k of fields)server[k]+=t[k];}
+          else server.missingResponses++;
+        }
+      }
+      function snapshot(){
+        const end=runStart!==null?now():last,wall=first===null||end===null?0:Math.max(0,end-first);
+        const activeNow=active+(runStart===null?0:Math.max(0,end-runStart));
+        const measured=Object.values(stages).reduce((a,v)=>a+v,0);
+        return {schemaVersion:1,wallMs:round(wall),activeMs:round(activeNow),retryWaitMs:round(Math.max(0,wall-activeNow)),
+          browserStagesMs:Object.fromEntries(Object.entries(stages).map(([k,v])=>[k,round(v)])),otherActiveMs:round(Math.max(0,activeNow-measured)),
+          counts:{...counts},serverWithinRequests:Object.fromEntries(Object.entries(server).map(([k,v])=>[k,round(v)])),
+          note:'Server times are included within browser request times; do not sum them. Provider header wait is not model-only inference time. Counts are dispatches/reservations, not billed credits. Missing server timing is reported separately.'};
+      }
+      return {startRun,finishRun,begin,count,request,snapshot};
+    }
+    function veV3PerformanceText(p){
+      const s=p.browserStagesMs,c=p.counts,t=p.serverWithinRequests;
+      const ms=v=>Number.isFinite(v)?v.toFixed(1)+' ms':'Not measured';
+      return ['Total elapsed: '+(p.wallMs/1000).toFixed(2)+' s','Active processing: '+(p.activeMs/1000).toFixed(2)+' s','Between retries: '+(p.retryWaitMs/1000).toFixed(2)+' s',
+        'Image preprocessing / hash: '+ms(s.imagePreparation),'Local OCR (setup, rotations, cleanup): '+ms(s.localOcr),'AI extraction request: '+ms(s.extractionRequest),
+        'OCR comparison: '+ms(s.ocrVerification),'Targeted reread request: '+ms(s.rereadRequest),'Solve request: '+ms(s.solveRequest),'Result rendering: '+ms(s.rendering),'Other active time: '+ms(p.otherActiveMs),
+        'Browser API requests: '+(c.browserRequests||0)+' (failed '+(c.failedBrowserRequests||0)+')','Local OCR passes: '+(c.localOcrPasses||0),'Targeted rereads: '+(c.targetedRereads||0),
+        'Server breakdown (included in request times; '+t.responses+' measured, '+t.missingResponses+' missing):',
+        'Provider calls dispatched: '+(t.responses?t.providerCalls:'Unknown'),'Quota reservations accepted: '+(t.responses?t.quotaReservations:'Unknown'),'Provider response-header wait: '+ms(t.responses?t.providerHeaderWaitMs:null),
+        'Formula selection / source validation: '+ms(t.responses?t.planSelectionMs:null),'Python request round trip: '+ms(t.responses?t.pythonRoundTripMs:null),'Answer verification: '+ms(t.responses?t.answerVerificationMs:null),
+        'Server total: '+ms(t.responses?t.requestMs:null)].join('\n');
+    }
+
     async function handleImageScanAndSolve(event) {
       if(veV3PreviewRequested()&&veAccountRole!=='owner'){event.target.value='';showToast('Scan V3 preview is restricted to Owner accounts.');return;}
       if(!veCanUseEngineering()){event.target.value='';showToast('Scan is temporarily under maintenance.');return;}
@@ -2994,6 +3041,10 @@ function veAnswersAgree(question,a,b) {
       document.getElementById('auto-results-container').innerHTML = '';
       document.getElementById('new-item-prompt').value = '';
       const ownerId = currentAuthUser?.id || null;
+      const perfMonitor=veV3PreviewRequested()&&veAccountRole==='owner'?veV3CreatePerformanceMonitor():null;
+      let performanceNode=null;
+      const paintPerformance=()=>{if(performanceNode&&perfMonitor&&currentAuthUser?.id===ownerId&&veAccountRole==='owner')performanceNode.textContent=veV3PerformanceText(perfMonitor.snapshot());};
+      const measureRequest=(stage,fn)=>perfMonitor?perfMonitor.request(stage,fn):fn();
       const pages = files.map((file, i) => ({file, photo: i + 1, image: null, questions: [], extracted: false, partial: false, overLimit: false, limitUncertain: false, duplicate: false, error: ''}));
       const solved = new Map();
       const questionErrors = new Map();
@@ -3009,11 +3060,12 @@ function veAnswersAgree(question,a,b) {
       };
       const call = async payload => {
         ensureOwner();
-        try { const data = await callSolveApi({...payload, scanConsent, preferFallback:veV3PreviewRequested()?(payload.preferFallback===true):preferFallback, verifyAccuracy: true}); recordProvider(data); return data; }
+        try { const data = await measureRequest(payload.targetQuestionNumber!=null?'rereadRequest':'extractionRequest',()=>callSolveApi({...payload, scanConsent, preferFallback:veV3PreviewRequested()?(payload.preferFallback===true):preferFallback, verifyAccuracy: true})); recordProvider(data); return data; }
         catch (e) { recordProvider(e); if (scanShouldPause(e)) { pausedReason = e.message || 'AI unavailable'; rateLimited = e.status === 429; scanCooldownUntil = Date.now() + veCooldown(e); } throw e; }
       };
       const allQuestions = () => pages.flatMap(page => page.questions);
-      const display = async (final = false) => {
+      const display = async (final = false) => {const stop=perfMonitor?.begin('rendering');try{await displayInner(final);}finally{stop?.();paintPerformance();}};
+      const displayInner = async (final = false) => {
         ensureOwner();
         const ordered = sortScannedProblemsByQuestionNumber([...solved.values()].map(x=>veResults.find(y=>y.draftId===x.draftId && (!y.quickOnly || y.question!==x.question)) || x));
         // Preserve original numbering and show the transcription even if solving fails.
@@ -3033,7 +3085,8 @@ function veAnswersAgree(question,a,b) {
             const checks=allQuestions().map(q=>{const x=solved.get(q.id);return {number:getScannedQuestionNumber(q),...veV3DiagnosticChecks(q.question,x,'photo',x?.actualScanVersion,q.ocrEvidence),ocrRecoveryReaders:q.ocrRecoveryReaders||null};});
             pre.textContent=[JSON.stringify({diagnosticSummary:veV3DiagnosticSummary(checks),questionChecks:checks,photoReaders:pages.map(p=>({photo:p.photo,status:p.error?'failed':p.extracted?'read':'pending',model:p.readerModel||null,localOcrLanguages:p.image?.ocrLanguages||null,attempts:p.readerAttempts||[]}))},null,2),pre.textContent].filter(Boolean).join('\n\n');
           }
-          const copy=document.createElement('button');copy.type='button';copy.textContent='Copy diagnostics';copy.style.cssText='margin:8px 0;padding:8px 12px;border:1px solid currentColor;border-radius:8px;font-size:13px';copy.addEventListener('click',async()=>{if(currentAuthUser?.id!==ownerId||veAccountRole!=='owner')return;try{await navigator.clipboard.writeText(pre.textContent);copy.textContent='Copied!';}catch{const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Selected — copy manually';}});panel.append(copy,pre);document.getElementById('ocr-status-box')?.after(panel);
+          if(perfMonitor){const heading=document.createElement('p');heading.textContent='Scan performance monitor';heading.className='font-semibold text-sm mt-2';performanceNode=document.createElement('pre');performanceNode.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px';panel.append(heading,performanceNode);paintPerformance();}
+          const copy=document.createElement('button');copy.type='button';copy.textContent='Copy diagnostics';copy.style.cssText='margin:8px 0;padding:8px 12px;border:1px solid currentColor;border-radius:8px;font-size:13px';copy.addEventListener('click',async()=>{if(currentAuthUser?.id!==ownerId||veAccountRole!=='owner')return;const base=pre.dataset.baseDiagnostics??pre.textContent;pre.dataset.baseDiagnostics=base;const value=perfMonitor?JSON.stringify({performance:perfMonitor.snapshot()},null,2)+'\n\n'+base:base;try{await navigator.clipboard.writeText(value);copy.textContent='Copied!';}catch{pre.textContent=value;const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent='Selected — copy manually';}});panel.append(copy,pre);document.getElementById('ocr-status-box')?.after(panel);
         }
         const percent = total ? Math.min(99, Math.round(solved.size / total * 100)) : 0;
         statusText.textContent = `Solved ${solved.size}/${total} recognized questions`;
@@ -3042,11 +3095,12 @@ function veAnswersAgree(question,a,b) {
       // Independent local OCR, advisory only; never infer or shift printed numbers.
       // Use local OCR to choose orientation without guessing question numbers.
       async function vePrepareScanPhoto(file){
+        const prepStop=perfMonitor?.begin('imagePreparation');
         const url=URL.createObjectURL(file);
         let worker,timer,expired=false,ocrLanguages='eng';
         const img=new Image();
         try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});}
-        finally{URL.revokeObjectURL(url);}
+        finally{URL.revokeObjectURL(url);prepStop?.();}
         function canvasFor(angle){
           const swap=Math.abs(angle)===90;
           const scale=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight));
@@ -3056,7 +3110,9 @@ function veAnswersAgree(question,a,b) {
           ctx.translate(c.width/2,c.height/2);ctx.rotate(angle*Math.PI/180);
           ctx.filter='contrast(1.12)';ctx.drawImage(img,-w/2,-h/2,w,h);return c;
         }
-        const original=canvasFor(0);
+        const canvasStop=perfMonitor?.begin('imagePreparation');
+        let original;try{original=canvasFor(0);}finally{canvasStop?.();}
+        const ocrStop=perfMonitor?.begin('localOcr');
         let best={canvas:original,numbers:[],score:0,angle:0};
         const job=(async()=>{
           if(!window.Tesseract)await new Promise((resolve,reject)=>{
@@ -3072,6 +3128,7 @@ function veAnswersAgree(question,a,b) {
           for(const angle of angles){
             if(expired)break;
             const canvas=angle===0?original:canvasFor(angle);
+            perfMonitor?.count('localOcrPasses');
             let result=await worker.recognize(canvas);
             // Detect a central vertical whitespace gutter before attempting column OCR.
             if(angle===0&&canvas.width>=canvas.height*0.65&&!expired){
@@ -3081,7 +3138,7 @@ function veAnswersAgree(question,a,b) {
               let cut=0,lowest=1;for(let x=Math.floor(w*.43);x<w*.57;x+=3){const d=density(x);if(d<lowest){lowest=d;cut=x;}}
               if(cut&&lowest<.015&&density(Math.floor(w*.3))>.025&&density(Math.floor(w*.7))>.025){
                 const parts=[];
-                for(const [left,right] of [[0,cut],[cut,w]]){if(expired)break;const c=document.createElement('canvas');c.width=right-left;c.height=h;c.getContext('2d').drawImage(canvas,left,0,right-left,h,0,0,right-left,h);parts.push(await worker.recognize(c));}
+                for(const [left,right] of [[0,cut],[cut,w]]){if(expired)break;const c=document.createElement('canvas');c.width=right-left;c.height=h;c.getContext('2d').drawImage(canvas,left,0,right-left,h,0,0,right-left,h);perfMonitor?.count('localOcrPasses');parts.push(await worker.recognize(c));}
                 const nums=t=>[...String(t).matchAll(/^\s*(\d{1,4})[.)]\s+\S/gm)].map(m=>Number(m[1]));
                 if(parts.length===2){const a=nums(parts[0].data.text),b=nums(parts[1].data.text);if(a.length>=3&&b.length>=3&&Math.max(...a)<Math.min(...b)){result={data:{text:parts.map(p=>p.data.text).join('\n'),confidence:Math.min(...parts.map(p=>p.data.confidence))}};}}
               }
@@ -3096,20 +3153,20 @@ function veAnswersAgree(question,a,b) {
           }
         })();
         try{await Promise.race([job,new Promise(resolve=>{timer=setTimeout(()=>{expired=true;resolve()},22000)})]);}catch{}
-        finally{clearTimeout(timer);expired=true;if(worker){try{await worker.terminate()}catch{}}}
+        finally{clearTimeout(timer);expired=true;if(worker){try{await worker.terminate()}catch{}}ocrStop?.();}
         // Require affirmative OCR evidence before rotating; never assume landscape means sideways.
         if(best.angle!==0&&(best.numbers.length<3||best.score<35))best={canvas:original,numbers:[],angle:0};
-        return {base64:best.canvas.toDataURL('image/jpeg',0.91).split(',')[1],mimeType:'image/jpeg',localNumbers:best.numbers,localText:best.localText||'',localConfidence:best.confidence||0,rotation:best.angle,...(veV3PreviewRequested()?{ocrLanguages}:{})};
+        const encodeStop=perfMonitor?.begin('imagePreparation');try{return {base64:best.canvas.toDataURL('image/jpeg',0.91).split(',')[1],mimeType:'image/jpeg',localNumbers:best.numbers,localText:best.localText||'',localConfidence:best.confidence||0,rotation:best.angle,...(veV3PreviewRequested()?{ocrLanguages}:{})};}finally{encodeStop?.();}
       }
       async function extract(page) {
         if (page.extracted || page.duplicate) return;
         page.error = '';
         try {
           if (!page.image) {
-            const hash = await computeFileSha256(page.file);
+            const hashStop=perfMonitor?.begin('imagePreparation');let hash;try{hash=await computeFileSha256(page.file);}finally{hashStop?.();}
             if (hashes.has(hash)) { page.duplicate = true; return; }
             statusText.textContent='Checking photo orientation and clarity…';
-            try{page.image=await vePrepareScanPhoto(page.file);}catch{page.image=await fileToBase64(page.file,1800,0.9);}
+            try{page.image=await vePrepareScanPhoto(page.file);}catch{perfMonitor?.count('preprocessFallbacks');const stop=perfMonitor?.begin('imagePreparation');try{page.image=await fileToBase64(page.file,1800,0.9);}finally{stop?.();}}
             hashes.add(hash);
           }
           statusText.textContent = `Reading photo ${page.photo}/${pages.length}…`;
@@ -3138,6 +3195,7 @@ function veAnswersAgree(question,a,b) {
           });
           // Independent browser OCR is evidence only; never silently replace printed values.
           if(veV3PreviewRequested()){
+            const stop=perfMonitor?.begin('ocrVerification');try{
             const localBlocks=veV3LocalBlocks(page.image.localText||'',page.questions.map(q=>getScannedQuestionNumber(q)).filter(n=>n!==null));
             for(const q of page.questions){
               if(q.ocrEvidence==='reader disagreement'||q.scanStatus!=='OK')continue;
@@ -3146,6 +3204,7 @@ function veAnswersAgree(question,a,b) {
               if(q.ocrEvidence==='numeric disagreement'){q.scanStatus='UNREADABLE';q.localTranscription=local;}
               else if(q.ocrEvidence==='limited comparison — incomplete local OCR')q.localTranscription=local;
             }
+            }finally{stop?.();}
           }else{
           const localBlocks=new Map();
           const localText=page.image.localText||'';
@@ -3190,7 +3249,7 @@ function veAnswersAgree(question,a,b) {
         if (pending.some(q => q.needsImage !== false)) { payload.imageBase64 = page.image.base64; payload.mimeType = page.image.mimeType; }
         try {
           ensureOwner();
-          const data = await callSolveApi({...payload, scanConsent, verifyAccuracy:true});
+          const data = await measureRequest('solveRequest',()=>callSolveApi({...payload, scanConsent, verifyAccuracy:true}));
           ensureOwner();
           if(veV3PreviewRequested()&&data.scanVersion!=='v3')throw new Error('V3 response missing version marker. Legacy results rejected.');
           const attempt = (data.attempts || []).find(a => a.provider === provider);
@@ -3219,7 +3278,8 @@ function veAnswersAgree(question,a,b) {
           }
         }
       }
-      async function runScan() {
+      async function runScan(){perfMonitor?.startRun();try{await runScanWork();}finally{perfMonitor?.finishRun();paintPerformance();}}
+      async function runScanWork() {
         ensureOwner();
         pausedReason = ''; rateLimited = false;
         errorDetail.classList.add('hidden'); retryButton.classList.add('hidden');
@@ -3235,6 +3295,7 @@ function veAnswersAgree(question,a,b) {
             try{
               ensureOwner();
               statusText.textContent='Re-reading question '+number+' from original photo…';
+              perfMonitor?.count('targetedRereads');
               const reread=await call({operation:'extract',targetQuestionNumber:number,imageBase64:page.image.base64,mimeType:page.image.mimeType,preferFallback:true,...(veV3PreviewRequested()&&page.readerProvider?{ocrAvoidProvider:page.readerProvider}:{})});
               ensureOwner();
               const match=reread.questions?.find(x=>x.scanStatus==='OK'&&getScannedQuestionNumber(x)===number);
@@ -3666,7 +3727,8 @@ function veV3OcrSignature(value){
         pythonStatus:data.pythonStatus??null,pythonComputed:data.pythonComputed??null,
         pythonPlanned:data.pythonPlanned??null,pythonProposed:data.pythonProposed??null,
         pythonEvidenceRejected:data.pythonEvidenceRejected??null,
-        providerAttempts:(data.attempts||[]).map(({provider,status,reason})=>({provider,status,reason})),
+        performanceV3:data.performanceV3??null,
+        providerAttempts:(data.attempts||[]).map(({provider,status,reason,durationMs})=>({provider,status,reason,durationMs})),
         verificationStatus:data.problems?.[0]?.verificationStatus??null,
         pythonInputEvidence:data.problems?.[0]?.pythonInputEvidence??null,scanStatus:data.scanStatus??null};
       const json=JSON.stringify(fields,null,2);

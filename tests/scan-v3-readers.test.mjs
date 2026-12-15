@@ -423,3 +423,8 @@ test('invalid optional Groq quantity list does not lose a usable answer',async()
 
 test('targeted reread excludes original reader even if independent free providers fail',async()=>{const r=await run([{provider:'groq',error:503},{provider:'openrouter',error:503}],{body:{targetQuestionNumber:4,ocrAvoidProvider:'gemini'}});assert.deepEqual(r.seen.map(x=>x.provider),['groq','openrouter']);assert.ok(r.status>=400);});
 test('targeted reread with only original reader returns explicit unavailable',async()=>{const r=await run([],{env:{V3_GEMINI_FREE_API_KEY:'free-gemini',V3_GROQ_FREE_API_KEY:'',OPENROUTER_API_KEY:''},body:{targetQuestionNumber:4,ocrAvoidProvider:'gemini'}});assert.equal(r.status,503);assert.equal(r.reply.reason,'independent-reader-unavailable');assert.equal(r.seen.length,0);});
+
+test('V3 provider timing is reported for extraction and direct Python does not count AI dispatches',async()=>{
+ const r=await run([{provider:'gemini',payload:extract()}]);const t=r.reply.performanceV3;assert.equal(t.schemaVersion,1);assert.equal(t.providerCalls,1);assert.equal(t.quotaReservations,1);assert.ok(t.requestMs>=0);assert.ok(t.providerHeaderWaitMs>=0);assert.equal(t.pythonRoundTripMs,0);
+ const direct=await run([],{typed:true,realPython:true,body:{quickAnswer:true,batchQuestions:[{id:'t',question,needsImage:false}]}});assert.equal(direct.status,200);assert.equal(direct.reply.performanceV3.providerCalls,0);assert.equal(direct.reply.performanceV3.quotaReservations,0);assert.ok(direct.reply.performanceV3.pythonRoundTripMs>=0);assert.equal(direct.reply.pythonComputed,1);
+});

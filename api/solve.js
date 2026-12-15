@@ -937,7 +937,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const requestStarted=Date.now();
+    const requestStarted=Date.now(),performanceStarted=performance.now();
     const { imageBase64, mimeType, textPrompt, verifyAccuracy, verifiedSolution, autoLearn, calculatorModel: requestedCalculator, operation, batchQuestions, preferFallback, quickAnswer, assignedProvider, targetQuestionNumber, expectedFirstQuestionNumber, fastDetail } = req.body || {};
     const quotaUrl=(process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://lfiujwlvkwmydpvusvxa.supabase.co').trim();
     const quotaKey=(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
@@ -974,12 +974,17 @@ export default async function handler(req, res) {
     if(requestedV3&&(!ownerMethodBank||!['extract','batch'].includes(operation)))return res.status(403).json({error:'Scan V3 is restricted to authorized Owner photo extraction and batch testing.'});
     if(requestedV3&&!v3AccountConsentAllowed(account))return res.status(403).json({error:'Scan V3 account permission is missing or withdrawn. Start a new scan to confirm permission.'});
     const useV3=requestedV3&&ownerMethodBank&&operation==='batch';
+    const timing={providerCalls:0,providerHeaderWaitMs:0,planSelectionMs:0,pythonRoundTripMs:0,answerVerificationMs:0,quotaReservations:0};
+    const measuredReply=(status,body)=>res.status(status).json(requestedV3?{...body,performanceV3:{schemaVersion:1,requestMs:Math.max(0,performance.now()-performanceStarted),...timing}}:body);
+    const measureSync=(key,fn)=>{if(!requestedV3)return fn();const start=performance.now();try{return fn();}finally{timing[key]+=Math.max(0,performance.now()-start);}};
+    const measureAsync=async(key,fn)=>{if(!requestedV3)return fn();const start=performance.now();try{return await fn();}finally{timing[key]+=Math.max(0,performance.now()-start);}};
     const v3=useV3?await import('./_knowledge/scan-v3.mjs'):null;
     const pythonV3=useV3?await import('./_knowledge/python-v3-bridge.mjs'):null;
     const inputEvidenceV3=useV3?await import('./_knowledge/python-v3-evidence.mjs'):null;
     const directV3=useV3?await import('./_knowledge/v3-direct-transformer.mjs'):null;
     const sourceFallbackV3=useV3?await import('./_knowledge/v3-source-fallback.mjs'):null;
-    function v3PlanCandidate(item,q){
+    function v3PlanCandidate(item,q){return measureSync('planSelectionMs',()=>v3PlanCandidateWork(item,q));}
+    function v3PlanCandidateWork(item,q){
       if(!q||q.needsImage!==false||item.itemType==='THEORY')return item;
       // Independently grounded direct model is available for each item, not only single scans.
       const plan=directV3.directTransformerPlan(q,printedChoices);
@@ -999,7 +1004,7 @@ export default async function handler(req, res) {
     async function reserveAttempt(isScan){
       const rr=await fetch(quotaUrl+'/rest/v1/rpc/'+(req.body?.ownerTest===true?'ve_reserve_ai_test':'ve_reserve_ai'),{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_user:account.id,p_scan:isScan}),signal:AbortSignal.timeout(3000)});
       if(!rr.ok)throw new Error('AI budget service unavailable');
-      return await rr.json();
+      const reservation=await rr.json();if(requestedV3&&reservation?.ok)timing.quotaReservations++;return reservation;
     }
     // Single-item direct calculation is isolated from the provider path and uses
     // the same allowlisted bridge, source evidence and authenticated Python endpoint.
@@ -1007,17 +1012,17 @@ export default async function handler(req, res) {
       const q=batchQuestions[0];
       if(q&&typeof q.id==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(q.id)){
         const direct=directV3;
-        const plan=direct.directTransformerPlan(q,printedChoices);
+        const plan=measureSync('planSelectionMs',()=>direct.directTransformerPlan(q,printedChoices));
         if(plan){
           const proposed=pythonV3.pythonRequests([{batchId:q.id,itemType:'FORMULA',pythonPlan:plan}],[q],printedChoices);
           const screened=inputEvidenceV3.screenPythonPlans(proposed,[q]);
           if(screened.accepted.length===1){
             const started=Date.now();
-            const result=await pythonV3.pythonBatch(screened.accepted,{url:'https://'+process.env.VERCEL_URL+'/api/python-v3',secret:process.env.V3_PYTHON_SECRET,timeoutMs:2500});
-            const problem=direct.directTransformerResult(q,screened.accepted[0],screened.evidence.get(q.id),result.results.get(q.id));
+            const result=await measureAsync('pythonRoundTripMs',()=>pythonV3.pythonBatch(screened.accepted,{url:'https://'+process.env.VERCEL_URL+'/api/python-v3',secret:process.env.V3_PYTHON_SECRET,timeoutMs:2500}));
+            const problem=measureSync('answerVerificationMs',()=>direct.directTransformerResult(q,screened.accepted[0],screened.evidence.get(q.id),result.results.get(q.id)));
             if(problem){
               console.info('[solve] V3 direct ideal transformer: Python computed');
-              return res.status(200).json({problems:[problem],model:'python-v3-direct',scanVersion:'v3',scanStatus:'OK',missingIds:[],attempts:[],
+              return measuredReply(200,{problems:[problem],model:'python-v3-direct',scanVersion:'v3',scanStatus:'OK',missingIds:[],attempts:[],
                 pythonStatus:result.status,pythonDurationMs:Date.now()-started,pythonProposed:1,pythonEvidenceRejected:0,pythonPlanned:1,pythonComputed:1,pythonUnresolved:0,methodPersistence:'disabled-solve-only'});
             }
             console.info('[solve] V3 direct ideal transformer: Python did not compute',result.status);
@@ -1123,19 +1128,19 @@ export default async function handler(req, res) {
         pythonPlanDiagnostics:[...directMeta.pythonPlanDiagnostics,...(reply.pythonPlanDiagnostics||[])],methodPersistence:'disabled-solve-only'};
     }
     function directOnly(attempts=[],extra={}){
-      return res.status(200).json(withDirect({problems:[],model:'python-v3-direct',scanStatus:batch.length?'PARTIAL':'OK',attempts,pythonStatus:'available',...extra}));
+      return measuredReply(200,withDirect({problems:[],model:'python-v3-direct',scanStatus:batch.length?'PARTIAL':'OK',attempts,pythonStatus:'available',...extra}));
     }
     if(useV3&&quick&&!needsVision){
-      const candidates=batch.flatMap(q=>{
+      const candidates=measureSync('planSelectionMs',()=>batch.flatMap(q=>{
         if(q.needsImage!==false)return [];
         const plan=directV3.directTransformerPlan(q,printedChoices)||sourceFallbackV3.sourceFallbackPlan(q);
         return plan?[{batchId:q.id,itemType:'FORMULA',pythonPlan:plan}]:[];
-      });
-      const proposed=pythonV3.pythonRequests(candidates,batch,printedChoices);
-      const screened=inputEvidenceV3.screenPythonPlans(proposed,batch);
+      }));
+      const screened=measureSync('planSelectionMs',()=>inputEvidenceV3.screenPythonPlans(pythonV3.pythonRequests(candidates,batch,printedChoices),batch));
       if(screened.accepted.length){
         const start=Date.now();
-        const result=await pythonV3.pythonBatch(screened.accepted,{url:'https://'+process.env.VERCEL_URL+'/api/python-v3',secret:process.env.V3_PYTHON_SECRET,timeoutMs:2500});
+        const result=await measureAsync('pythonRoundTripMs',()=>pythonV3.pythonBatch(screened.accepted,{url:'https://'+process.env.VERCEL_URL+'/api/python-v3',secret:process.env.V3_PYTHON_SECRET,timeoutMs:2500}));
+        const verifyStart=performance.now();
         for(const record of screened.accepted){
           const computed=result.results.get(record.id),original=batch.find(q=>q.id===record.id);
           if(!Number.isFinite(computed?.value)||!original)continue;
@@ -1146,6 +1151,7 @@ export default async function handler(req, res) {
           directResults.push({...p,...detail,pythonDirect:true,verificationStatus:computed.status==='unique-match'?'python-direct-source-conditional':p.verificationStatus});
           directMeta.pythonPlanDiagnostics.push({id:record.id,source:'direct-python',status:'source-matched',issues:[]});
         }
+        timing.answerVerificationMs+=Math.max(0,performance.now()-verifyStart);
         directMeta.pythonDurationMs=Date.now()-start;
         // Failed preflight calculations stay in the regular AI batch. Do not double-count them.
         directMeta.pythonProposed=directMeta.pythonPlanned=directMeta.pythonComputed=directResults.length;
@@ -1323,7 +1329,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     function planState(item){
       if(!item)return {done:false,reason:'missing-answer'};
       if(v3PlanStates.has(item))return v3PlanStates.get(item);
-      const state=computePlanState(item);v3PlanStates.set(item,state);return state;
+      const state=measureSync('planSelectionMs',()=>computePlanState(item));v3PlanStates.set(item,state);return state;
     }
     function computePlanState(item){
       const q=batch.find(q=>q.id===item.batchId);
@@ -1393,7 +1399,8 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         let recoveredGroqOutput=null;
         const strictGroq=useV3&&quick&&isGroq&&!isGroqVision&&model==='openai/gpt-oss-120b';
         if(strictGroq)attempt.responseMode='strict-json-schema';
-        const response = await fetch(endpoint, {
+        if(requestedV3)timing.providerCalls++;
+        const response = await measureAsync('providerHeaderWaitMs',()=>fetch(endpoint, {
           method: 'POST', signal: controller.signal,
           headers: isGemini
             ? { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }
@@ -1429,7 +1436,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             ...(extracting || batching ? {max_tokens: extracting ? 8192 : quick ? (useV3?Math.min(8192,1400+pendingV3.length*560):2500) : compactDetail ? 3000 : 6144} : {}),
             response_format: { type: 'json_object' }
           })
-        });
+        }));
         const tokenHeader = response.headers.get('x-ratelimit-remaining-tokens');
         if (tokenHeader !== null && Number.isFinite(Number(tokenHeader))) attempt.remainingTokens = Number(tokenHeader);
         const resetHeader = response.headers.get('x-ratelimit-reset-tokens');
@@ -1508,7 +1515,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             q && typeof q.question === 'string' && q.question.trim()).slice(0, MAX_SCAN_QUESTIONS).map(normalizeExtractedQuestion);
           if (targetNumber !== null) {
             const match = extracted.find(q => printedNumber(q.question) === targetNumber && q.scanStatus === 'OK');
-            if (match && !incomplete) {attempt.status=200;attempt.durationMs=Date.now()-started;return res.status(200).json({questions:[match],moreQuestions:false,scanStatus:'OK',model:servedModel,...(requestedV3?{readerProvider:provider}:{}),attempts});}
+            if (match && !incomplete) {attempt.status=200;attempt.durationMs=Date.now()-started;return measuredReply(200,{questions:[match],moreQuestions:false,scanStatus:'OK',model:servedModel,...(requestedV3?{readerProvider:provider}:{}),attempts});}
             if(requestedV3)attempt.reason='target-not-read';
             attempt.status = lastStatus = 422; continue;
           }
@@ -1541,11 +1548,11 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
               const best=bestNumberingExtraction.result;
               best.questions=best.questions.map(q=>(conflictingReads.has(q.questionNumber)||(best.questions.length===1&&conflictingReads.has('single')))?{...q,scanStatus:'UNREADABLE',ocrEvidence:'reader disagreement'}:q);
               best.scanStatus='PARTIAL';
-              return res.status(200).json(best);
+              return measuredReply(200,best);
             }
             const needsReread=requestedV3 ? partial||numberingConflict&&extracted.length>1||(expectedFirst!==null&&numbers[0]!==expectedFirst) : numberingConflict;
             if(needsReread && Date.now()+5000<deadline)continue;
-            return res.status(200).json(bestNumberingExtraction.result);
+            return measuredReply(200,bestNumberingExtraction.result);
           }
           if(requestedV3)attempt.reason='no-readable-extraction';
           attempt.status = lastStatus = 422; continue;
@@ -1621,7 +1628,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         console.warn('[solve]', provider, 'request failed', lastStatus);
       } finally { clearTimeout(timer); if([401,403,429,500,502,503,504].includes(attempt.status)) await logNotice('provider',provider); attempt.durationMs = Date.now() - started; if(compactDetail && assignedProvider===undefined)veRecordProvider(provider,model,needsVision,attempt.status,attempt.durationMs); console.info('[solve]', operation || 'solve', provider, model, attempt.status, attempt.durationMs + 'ms'); }
     }
-    if (extracting && bestNumberingExtraction) return res.status(200).json(bestNumberingExtraction.result);
+    if (extracting && bestNumberingExtraction) return measuredReply(200,bestNumberingExtraction.result);
     if (!rawProblems && partialProblems) {
       rawProblems = partialProblems.map(item => ({ ...item,
         keypoints: `${item.keypoints || ''}\nScan may be incomplete. Check the original photo and rescan unclear questions.` }));
@@ -1634,20 +1641,20 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         lastStatus === 429 ? 'AI quota or rate limit reached. Try again later.' :
         [401, 403].includes(lastStatus) ? 'AI server credentials or permissions need checking.' :
         lastStatus === 504 ? 'AI provider timed out.' : lastStatus === 503 ? 'AI provider unavailable.' : 'AI returned an invalid or incomplete response.';
-      return res.status(retryAfterSeconds ? 429 : [400, 404].includes(lastStatus) ? 502 : lastStatus).json({ error: (retryAfterSeconds ? 'AI rate limit reached.' : error) + ' ' + attempts.map(a => a.provider + ': ' + (a.status || 'not completed')).join('; '), attempts, retryAfterSeconds });
+      return measuredReply(retryAfterSeconds ? 429 : [400, 404].includes(lastStatus) ? 502 : lastStatus,{ error: (retryAfterSeconds ? 'AI rate limit reached.' : error) + ' ' + attempts.map(a => a.provider + ': ' + (a.status || 'not completed')).join('; '), attempts, retryAfterSeconds });
     }
 
     if(useV3){
       const pendingMethods=[];
-      const proposedPlans=pythonV3.pythonRequests(rawProblems,batch,printedChoices);
-      const screened=inputEvidenceV3.screenPythonPlans(proposedPlans,batch);
+      const proposedPlans=measureSync('planSelectionMs',()=>pythonV3.pythonRequests(rawProblems,batch,printedChoices));
+      const screened=measureSync('planSelectionMs',()=>inputEvidenceV3.screenPythonPlans(proposedPlans,batch));
       const pythonPlanDiagnostics=rawProblems.map(item=>({id:item.batchId,source:item.pythonPlanSource||null,status:item.itemType==='THEORY'?'theory':item.pythonPlan==null&&item.interpretation==null?'missing-plan':screened.accepted.some(p=>p.id===item.batchId)?'source-matched':screened.evidence.has(item.batchId)?'source-rejected':'unsupported-plan',issues:screened.evidence.get(item.batchId)?.issues||item.planIssues||[]}));
       const plans=screened.accepted;
       const pythonUrl='https://'+process.env.VERCEL_URL+'/api/python-v3';
       const pythonStarted=Date.now();
-      const pythonResult=deadline-Date.now()>300?await pythonV3.pythonBatch(plans,{url:pythonUrl,secret:process.env.V3_PYTHON_SECRET,timeoutMs:Math.min(2500,deadline-Date.now())}):{status:'deadline-exhausted',results:new Map()};
+      const pythonResult=deadline-Date.now()>300?await measureAsync('pythonRoundTripMs',()=>pythonV3.pythonBatch(plans,{url:pythonUrl,secret:process.env.V3_PYTHON_SECRET,timeoutMs:Math.min(2500,deadline-Date.now())})):{status:'deadline-exhausted',results:new Map()};
       const pythonDurationMs=Date.now()-pythonStarted;
-      const problems=rawProblems.map(item=>{
+      const problems=measureSync('answerVerificationMs',()=>rawProblems.map(item=>{
         const original=batch.find(q=>q.id===item.batchId);
         const subject=['EE','ESAS','MATH'].includes(item.subject)?item.subject:'EE';
         const itemType=item.itemType==='THEORY'?'THEORY':'FORMULA';
@@ -1671,8 +1678,8 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
           return {...primary,answerSource:'ai',reviewRequired:true};
         }
         return {...pythonV3.applyPythonCheck(evidenced,computed),answerSource:'ai'};
-      });
-      return res.status(200).json(withDirect({problems,model:activeModel,scanVersion:'v3',scanStatus:responsePartial||problems.some(p=>/^(?:Review required|cannot determine|insufficient|unknown|not enough)/i.test(p.answer))?'PARTIAL':'OK',
+      }));
+      return measuredReply(200,withDirect({problems,model:activeModel,scanVersion:'v3',scanStatus:responsePartial||problems.some(p=>/^(?:Review required|cannot determine|insufficient|unknown|not enough)/i.test(p.answer))?'PARTIAL':'OK',
         missingIds:batch.filter(q=>!recoveredById.has(q.id)).map(q=>q.id),attempts,retryAfterSeconds,
         pendingMethods,methodPersistence:'disabled-solve-only',pythonPlanDiagnostics,pythonStatus:pythonResult.status,pythonDurationMs,pythonProposed:proposedPlans.length,pythonEvidenceRejected:proposedPlans.length-plans.length,pythonPlanned:plans.length,pythonComputed:[...pythonResult.results.values()].filter(r=>Number.isFinite(r.value)).length,pythonUnresolved:[...pythonResult.results.values()].filter(r=>!Number.isFinite(r.value)).length}));
     }
