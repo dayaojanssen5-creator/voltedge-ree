@@ -653,3 +653,6 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
   #main-app-shell #screen-container>div:first-child{width:100%;max-width:1120px;margin-inline:auto;}
   #main-app-shell #screen-container>div:first-child>:is(#tab-guide,#tab-quiz,#tab-vault,#tab-analytics,#tab-mock){width:100%;min-width:0;box-sizing:border-box;}
 }
+
+.ve-conversion-block{margin:8px 0;padding:10px 12px;border:1px solid #34516a;border-left:3px solid #ffbd19;border-radius:8px;background:#172d43;color:#e2e8f0;overflow-wrap:anywhere;line-height:1.6}.ve-conversion-block strong{display:block;color:#ffbd19;font-size:12px;margin-bottom:4px}.ve-conversion-block div{font-size:14px;font-variant-numeric:tabular-nums}
+@media(min-width:1024px){#tab-quiz .gate-subj-card p,#tab-quiz .gate-subj-card span,#tab-quiz .ve-regular-modes button small{font-size:13px;line-height:1.5}#tab-quiz .ve-regular-modes button strong{font-size:15px}#tab-quiz #exercise-questions-list button .leading-snug{font-size:15px}}

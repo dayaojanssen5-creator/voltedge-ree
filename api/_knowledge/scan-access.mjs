@@ -1,0 +1,2 @@
+export const scanRoleAllowed=function roleAllowed(rows){return Array.isArray(rows)&&rows.length===1&&rows[0]?.role==="owner";};
+export async function requireScanOwner({quotaUrl,quotaKey,account,fetcher=fetch}){try{const r=await fetcher(quotaUrl+'/rest/v1/ve_account_roles?select=role&user_id=eq.'+encodeURIComponent(account.id),{headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey},signal:AbortSignal.timeout(1500)});return r.ok&&scanRoleAllowed(await r.json());}catch{return false;}}

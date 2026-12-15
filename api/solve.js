@@ -1,3 +1,4 @@
+import {requireScanOwner} from './_knowledge/scan-access.mjs';
 function extractJsonObject(raw = '') {
   const withoutFences = String(raw)
     .replace(/^[\s\S]*?```(?:json)?\s*/i, '')
@@ -905,16 +906,8 @@ export default async function handler(req, res) {
     if(!identity.ok)return res.status(401).json({error:'Sign in again to use the AI solver.'});
     const account=await identity.json();
     if(!account.id||!account.email_confirmed_at)return res.status(403).json({error:'Verified account required.'});
-    // Owner-only experiment. Never trust a client-supplied account role.
-    // Temporary Scan maintenance: fail closed using authenticated account role.
-    if(operation==='extract'||operation==='batch'||imageBase64){
-      let allowed=false;
-      try{
-        const rr=await fetch(quotaUrl+'/rest/v1/ve_account_roles?select=role&user_id=eq.'+encodeURIComponent(account.id),{headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey},signal:AbortSignal.timeout(1500)});
-        if(rr.ok){const rows=await rr.json();allowed=Array.isArray(rows)&&rows.length===1&&['owner','beta'].includes(rows[0].role);}
-      }catch{}
-      if(!allowed)return res.status(403).json({error:'Scan is temporarily under maintenance for regular accounts.'});
-    }
+    // All requests to this endpoint are Scan operations, including typed solving.
+    if(!await requireScanOwner({quotaUrl,quotaKey,account}))return res.status(403).json({error:'Scan is temporarily under maintenance.'});
     let ownerMethodBank=false;
     if(req.body?.ownerMethodBank===true && operation!=='extract'){
       try{

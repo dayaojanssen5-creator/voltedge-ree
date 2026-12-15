@@ -20,5 +20,10 @@
       "source": "/mock-exam.html",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "review-modular-development": false
+    }
+  }
 }

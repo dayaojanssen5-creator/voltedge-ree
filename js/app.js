@@ -3151,6 +3151,7 @@ function calculatorSymbols(value = '') {
             <div class="space-y-1">
               <div class="text-[10px] font-bold uppercase text-emerald-400">Solution</div>
               <div class="math-sheet-box ve-fit-solution text-xs">
+                ${veConversionHTML(item.question)}
                 ${formatSolutionText(
                   isApplicableField(item.solution)
                     ? item.solution
@@ -3469,6 +3470,7 @@ function calculatorSymbols(value = '') {
     }
 
     function openScannerDirectly() {
+      if(!veCanScan())return showToast('Scan is temporarily under maintenance.');
       switchTab('guide');
       setGuideSubView('scan');
     }
@@ -3577,6 +3579,7 @@ function calculatorSymbols(value = '') {
 
     // Backend owns model fallback; avoid duplicate paid requests.
     async function callSolveApi(payload) {
+      if(!veCanScan())throw new Error('Scan is temporarily under maintenance.');
       const headers = { 'Content-Type': 'application/json' };
       let calculatorModel = 'auto';
       if (supabaseClient?.auth) {
@@ -3699,6 +3702,7 @@ function veAnswersAgree(question,a,b) {
       return q;
     }
     async function veRecheckChoice(id) {
+      if(!veCanScan())return;
       if(scanBatchInProgress||textSolveInProgress||veDetailBusy) return showToast('Finish the active request first.');
       const context=veQuickContext.get(id), entry=veResults.find(x=>x.draftId===id);
       if(!context||!entry||context.owner!==currentAuthUser?.id)return;
@@ -3717,6 +3721,7 @@ function veAnswersAgree(question,a,b) {
       }catch(e){showToast(e.message||'Re-read failed.');}finally{veDetailBusy=false;}
     }
     async function veOpenSolution(id) {
+      if(!veCanScan())return;
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) { showToast('Answers are still arriving. Open this solution after the active request finishes.'); return; }
       const entry = veResults.find(x => x.draftId === id);
       const context = veQuickContext.get(id);
@@ -3749,6 +3754,7 @@ function veAnswersAgree(question,a,b) {
       } finally {clearTimeout(noticeTimer);veDetailBusy=false; if(button && button.isConnected){button.disabled=false;button.textContent='Solution';}}
     }
     async function veSaveDetail(id) {
+      if(!veCanScan())return;
       if (veDetailBusy || scanBatchInProgress || textSolveInProgress) {showToast('Finish the current request first.'); return;}
       const context=veQuickContext.get(id);
       if (!context || context.owner !== currentAuthUser?.id) return;
@@ -3761,7 +3767,7 @@ function veAnswersAgree(question,a,b) {
     // One timer per account and run. Scan includes retry and cooldown waits;
     // text solve retains active processing time.
     let veSolveClock=null,veSolveClockInterval=null,veClockRoleRefresh=null;
-    function veSolveClockAllowed(kind=veSolveClock?.kind){return kind==='scan'?!!currentAuthUser?.id:typeof veCanUseEngineering==='function'&&veCanUseEngineering();}
+    function veSolveClockAllowed(kind=veSolveClock?.kind){return veCanScan();}
     function veSolveClockClear(){
       clearInterval(veSolveClockInterval);veSolveClockInterval=null;veSolveClock=null;
       document.getElementById('ve-solve-clock')?.remove();
@@ -3808,7 +3814,7 @@ function veAnswersAgree(question,a,b) {
     let scanCooldownUntil = 0;
     const scanShouldPause = error => !error?.status || [401,403,429,500,502,503,504].includes(error.status);
     async function retryPendingScan() {
-      if(!veCanUseEngineering()){showToast('Scan is temporarily under maintenance.');return;}
+      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy || !retryScanWork) return;
       if (Date.now() < scanCooldownUntil) { showToast(`AI cooldown: retry in ${Math.ceil((scanCooldownUntil-Date.now())/1000)} seconds.`); return; }
       veClearRetry();
@@ -3859,7 +3865,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     async function handleImageScanAndSolve(event) {
-      if(!veCanUseEngineering()){event.target.value='';showToast('Scan is temporarily under maintenance.');return;}
+      if(!veCanScan()){event.target.value='';showToast('Scan is temporarily under maintenance.');return;}
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) {
         showToast('A scan is already processing. Please wait for it to finish.');
         return;
@@ -4389,6 +4395,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     async function solveCurrentText() {
+      if(!veCanScan())return showToast('Scan is temporarily under maintenance.');
       if (textSolveInProgress || scanBatchInProgress || veDetailBusy) {
         showToast('A solve request is already running. Please wait.');
         return;
@@ -5133,7 +5140,7 @@ function veAnswersAgree(question,a,b) {
       window.veResetBoardPilot?.();window.veResetMockMonitor?.();
       const ownerMockSwitch=document.getElementById('ve-owner-mock-switch');if(ownerMockSwitch)ownerMockSwitch.hidden=true;
       window.veResetUserDirectory?.();
-      veAccountRole='regular';veClearLabsFormulas();veEngAccessUI();
+      veAccountRole='regular';veClearLabsFormulas();veEngAccessUI();veScanAccessUI();
       document.getElementById('ve-beta-request-panel').hidden=true;
       document.getElementById('ve-beta-request-status').textContent='';
       document.getElementById('ve-beta-request-button').disabled=true;
@@ -5149,7 +5156,7 @@ function veAnswersAgree(question,a,b) {
       veResetRole(!!preservedClock);const uid=currentAuthUser?.id;if(!uid||!supabaseClient){veClockRoleRefresh=null;veSolveClockClear();return;}
       try{const {data,error}=await supabaseClient.from('ve_account_roles').select('role').eq('user_id',uid).maybeSingle();
       if(currentAuthUser?.id!==uid)return;if(error)throw error;
-      veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veEngAccessUI();
+      veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veEngAccessUI();veScanAccessUI();
       veClockRoleRefresh=null;
       if(!veSolveClockAllowed())veSolveClockClear();else if(veSolveClock)veSolveClockPaint();
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner · Development',beta:'Beta · Experimental',regular:'Regular · Stable'}[veAccountRole]);
@@ -5287,7 +5294,8 @@ function veAnswersAgree(question,a,b) {
     function veRouteTab(){return location.pathname==='/quiz.html'?'quiz':location.pathname==='/mock-exam.html'?'mock':'home';}
     window.addEventListener('popstate',()=>{if(getActiveUser())switchTab(veRouteTab(),false);});
     function switchTab(tabName, updateRoute=true) {
-      if(tabName==='guide'&&!veCanUseEngineering()){showToast('Scan is temporarily under maintenance. Available to Owner and Beta testers only.');return;}
+      if(tabName==='scan')tabName='guide';
+      if(tabName==='guide'&&!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       if(updateRoute){const path=tabName==='quiz'?'/quiz.html':tabName==='mock'?'/mock-exam.html':'/';if(location.pathname!==path)history.pushState(null,'',path);}
       ['home', 'guide', 'quiz', 'mock', 'vault', 'analytics'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add('hidden');
@@ -5404,7 +5412,7 @@ function veAnswersAgree(question,a,b) {
 
           <div class="space-y-1">
             <div class="text-[10px] font-bold uppercase text-emerald-400">Solution Steps</div>
-            <div class="math-sheet-box ve-fit-solution text-xs">${formatSolutionText(item.steps)}</div>
+            <div class="math-sheet-box ve-fit-solution text-xs">${veConversionHTML(item.question)}${formatSolutionText(item.steps)}</div>
           </div>
 
           ${isApplicableField(item.calculator) ? `
@@ -5485,7 +5493,7 @@ function veAnswersAgree(question,a,b) {
       const calcText=guide||calc||special?.example?('<div class="ve-handbook-calc">'+(calc?'<div class="ve-computation-label">Calculator input</div><div class="ve-handbook-input">'+formatCalculatorText(calc)+'</div>':'')+(approach?'<p>'+escapeHtml(approach)+'</p>':'')+(!calc&&special?.example?'<p>'+escapeHtml(special.example)+'</p>':'')+'<div class="ve-handbook-models"><p><strong>Canon F-789SGA:</strong> '+escapeHtml(canon)+'</p><p><strong>Casio fx-570MS:</strong> '+escapeHtml(casio)+'</p></div><p class="ve-handbook-note">Exact keys require model verification.</p></div>'):'';
       return (conditions?'<div class="ve-vault-study-copy text-slate-300"><strong class="text-amber-300">'+(sharedFormula?'Where to use':'When to use')+'</strong><div>'+formatSolutionText(conditions)+'</div></div>':'')
       +veHandbookSection(sharedFormula?'Guide: Where and how to use':'How to choose and use each formula',veHandbookVisual(item),'ve-handbook-visual',sharedFormula)
-      +veHandbookSection('Worked Example · How to use', (practice?'<div class="ve-vault-study-copy"><strong class="text-amber-300">Sample question</strong><div>'+formatSolutionText(practice)+'</div></div>':'')+(how||item.workedSteps?'<div class="ve-vault-study-copy"><strong class="text-emerald-300">Computation</strong>'+veHandbookSolution(item,how)+'</div>':'')+(item.exampleStatus==='original-study-example-review-pending'?'<p class="ve-handbook-note">Original practice example · technical review pending.</p>':''),'ve-handbook-worked')
+      +veHandbookSection('Worked Example · How to use', (practice?'<div class="ve-vault-study-copy"><strong class="text-amber-300">Sample question</strong><div>'+formatSolutionText(practice)+'</div></div>':'')+(how||item.workedSteps?'<div class="ve-vault-study-copy"><strong class="text-emerald-300">Computation</strong>'+veConversionHTML(practice)+veHandbookSolution(item,how)+'</div>':'')+(item.exampleStatus==='original-study-example-review-pending'?'<p class="ve-handbook-note">Original practice example · technical review pending.</p>':''),'ve-handbook-worked')
       +veHandbookSection('Shortcut Formula',shortcut?'<div class="math-sheet-box ve-centered-formula">'+formatSolutionText(shortcut)+'</div>'+(special?.example?'<p>'+escapeHtml(special.example)+'</p>':'')+(note?'<div class="ve-vault-study-copy text-amber-300">Note: '+formatSolutionText(note)+'</div>':'')+(special?.derive?'<div class="ve-handbook-note">Derivation</div><div>'+formatSolutionText(special.derive)+'</div>':''):'','ve-handbook-shortcut')
       +veHandbookSection('Calculator Technique',calcText)
       +veHandbookSection('SOLVE Calculator Shortcut',solveHtml||(special?.solve?'<p>'+escapeHtml(special.solve)+'</p><p class="ve-guess-hint">Hint: The initial X is a starting estimate, not given data.</p><p class="ve-handbook-note">SOLVE workflow example; exact keys and mode on each model are not yet tested.</p>':''))
