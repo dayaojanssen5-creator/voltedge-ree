@@ -1,0 +1,4 @@
+'use strict';
+const veRoleCanScan=function roleCanScan(role,id){return !!id&&role==="owner";};
+function veCanScan(){return veRoleCanScan(veAccountRole,currentAuthUser?.id);}
+function veScanAccessUI(){const ok=veCanScan(),nav=document.querySelector('[data-tab="guide"]');if(nav){nav.hidden=!ok;nav.style.display=ok?'':'none';nav.classList.toggle('hidden',!ok);}const section=document.getElementById('tab-guide');if(!ok&&section&&!section.classList.contains('hidden')){section.classList.add('hidden');document.getElementById('tab-home')?.classList.remove('hidden');document.querySelectorAll('.nav-btn').forEach(btn=>btn.classList.toggle('active',btn.dataset.tab==='home'));}document.querySelectorAll('[data-ve-formula-title][onclick*="veOpenFormulaPractice"]').forEach(btn=>{btn.hidden=!ok;btn.style.display=ok?'':'none';});}

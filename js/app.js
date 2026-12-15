@@ -1315,6 +1315,7 @@
     }
 
     function veOpenFormulaPractice(title){
+      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       const entry=vaultData.find(e=>e.type==='FORMULA'&&e.title===title);if(!entry)return;
       const terms=veMethodWords(entry.title+' '+(entry.topic||''));
       const bank=(EXERCISE_QUESTION_BANK[entry.cat]||[]).filter(x=>typeof x.question==='string');
@@ -1363,7 +1364,7 @@
       const howToUse = item.howToUse || enh.howToUse || '';
       const supportedCalc = item.calc && !/^(?:n\/a|none)$/i.test(item.calc) ? String(item.calc) : '';
       const applicability = veFormulaConditionText(item,item.condition || item.note || '');
-      const practiceLink = includePractice && item.type==='FORMULA' ? '<button type="button" class="text-sky-300 text-xs font-bold" data-ve-formula-title="'+escapeHtml(item.title)+'" onclick="veOpenFormulaPractice(this.dataset.veFormulaTitle)">Find related practice →</button>' : '';
+      const practiceLink = includePractice && item.type==='FORMULA' && veCanScan() ? '<button type="button" class="text-sky-300 text-xs font-bold" data-ve-formula-title="'+escapeHtml(item.title)+'" onclick="veOpenFormulaPractice(this.dataset.veFormulaTitle)">Find related practice →</button>' : '';
 
       return `
         ${applicability ? '<details class="rounded-lg border border-slate-700 p-2 text-[11px] text-slate-300"><summary class="cursor-pointer text-amber-300">Applicability & limitations</summary><p class="mt-1">'+escapeHtml(applicability)+'</p></details>' : ''}
@@ -1414,6 +1415,7 @@
 
       if (e.altKey && e.key.toLowerCase() === 'i') {
         e.preventDefault();
+        if(!veCanScan())return;
         openScannerDirectly();
         document.getElementById('ocr-gallery-input')?.click();
         return;
@@ -3469,6 +3471,7 @@ function calculatorSymbols(value = '') {
     }
 
     function openScannerDirectly() {
+      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       switchTab('guide');
       setGuideSubView('scan');
     }
@@ -3577,6 +3580,7 @@ function calculatorSymbols(value = '') {
 
     // Backend owns model fallback; avoid duplicate paid requests.
     async function callSolveApi(payload) {
+      if(!veCanScan())throw Error('Scan is temporarily under maintenance.');
       const headers = { 'Content-Type': 'application/json' };
       let calculatorModel = 'auto';
       if (supabaseClient?.auth) {
@@ -3699,6 +3703,7 @@ function veAnswersAgree(question,a,b) {
       return q;
     }
     async function veRecheckChoice(id) {
+      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       if(scanBatchInProgress||textSolveInProgress||veDetailBusy) return showToast('Finish the active request first.');
       const context=veQuickContext.get(id), entry=veResults.find(x=>x.draftId===id);
       if(!context||!entry||context.owner!==currentAuthUser?.id)return;
@@ -3717,6 +3722,7 @@ function veAnswersAgree(question,a,b) {
       }catch(e){showToast(e.message||'Re-read failed.');}finally{veDetailBusy=false;}
     }
     async function veOpenSolution(id) {
+      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) { showToast('Answers are still arriving. Open this solution after the active request finishes.'); return; }
       const entry = veResults.find(x => x.draftId === id);
       const context = veQuickContext.get(id);
@@ -3749,6 +3755,7 @@ function veAnswersAgree(question,a,b) {
       } finally {clearTimeout(noticeTimer);veDetailBusy=false; if(button && button.isConnected){button.disabled=false;button.textContent='Solution';}}
     }
     async function veSaveDetail(id) {
+      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       if (veDetailBusy || scanBatchInProgress || textSolveInProgress) {showToast('Finish the current request first.'); return;}
       const context=veQuickContext.get(id);
       if (!context || context.owner !== currentAuthUser?.id) return;
@@ -3761,7 +3768,7 @@ function veAnswersAgree(question,a,b) {
     // One timer per account and run. Scan includes retry and cooldown waits;
     // text solve retains active processing time.
     let veSolveClock=null,veSolveClockInterval=null,veClockRoleRefresh=null;
-    function veSolveClockAllowed(kind=veSolveClock?.kind){return kind==='scan'?!!currentAuthUser?.id:typeof veCanUseEngineering==='function'&&veCanUseEngineering();}
+    function veSolveClockAllowed(kind=veSolveClock?.kind){return veCanScan();}
     function veSolveClockClear(){
       clearInterval(veSolveClockInterval);veSolveClockInterval=null;veSolveClock=null;
       document.getElementById('ve-solve-clock')?.remove();
@@ -3808,7 +3815,7 @@ function veAnswersAgree(question,a,b) {
     let scanCooldownUntil = 0;
     const scanShouldPause = error => !error?.status || [401,403,429,500,502,503,504].includes(error.status);
     async function retryPendingScan() {
-      if(!veCanUseEngineering()){showToast('Scan is temporarily under maintenance.');return;}
+      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy || !retryScanWork) return;
       if (Date.now() < scanCooldownUntil) { showToast(`AI cooldown: retry in ${Math.ceil((scanCooldownUntil-Date.now())/1000)} seconds.`); return; }
       veClearRetry();
@@ -3823,6 +3830,7 @@ function veAnswersAgree(question,a,b) {
     let veScanPhotoOverflow=null;
     let veScanPhotoFocus=null;
     function veOpenScanPhoto(){
+      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       const preview=document.getElementById('ocr-preview-img');
       const dialog=document.getElementById('ve-scan-photo-dialog');
       const photo=document.getElementById('ve-scan-photo-full');
@@ -3859,7 +3867,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     async function handleImageScanAndSolve(event) {
-      if(!veCanUseEngineering()){event.target.value='';showToast('Scan is temporarily under maintenance.');return;}
+      if(!veCanScan()){event.target.value='';showToast('Scan is temporarily under maintenance.');return;}
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) {
         showToast('A scan is already processing. Please wait for it to finish.');
         return;
@@ -4378,6 +4386,7 @@ function veAnswersAgree(question,a,b) {
       for(const k of fields){const node=el.querySelector('[data-hybrid="'+k+'"]');if(node)node.textContent=String(Number(stats[k])||0);}
     }
     function veHybridTry(question,source){
+      if(!veCanScan())return null;
       const owner=currentAuthUser?.id;if(!owner)return null;
       const key=veHybridKey(question),cache=veHybridStore('cache',owner)||[];
       const existing=Array.isArray(cache)?cache.find(x=>x.key===key):null;
@@ -4389,6 +4398,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     async function solveCurrentText() {
+      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       if (textSolveInProgress || scanBatchInProgress || veDetailBusy) {
         showToast('A solve request is already running. Please wait.');
         return;
@@ -5133,7 +5143,7 @@ function veAnswersAgree(question,a,b) {
       window.veResetBoardPilot?.();window.veResetMockMonitor?.();
       const ownerMockSwitch=document.getElementById('ve-owner-mock-switch');if(ownerMockSwitch)ownerMockSwitch.hidden=true;
       window.veResetUserDirectory?.();
-      veAccountRole='regular';veClearLabsFormulas();veEngAccessUI();
+      veAccountRole='regular';veClearLabsFormulas();veEngAccessUI();veScanAccessUI();
       document.getElementById('ve-beta-request-panel').hidden=true;
       document.getElementById('ve-beta-request-status').textContent='';
       document.getElementById('ve-beta-request-button').disabled=true;
@@ -5149,7 +5159,7 @@ function veAnswersAgree(question,a,b) {
       veResetRole(!!preservedClock);const uid=currentAuthUser?.id;if(!uid||!supabaseClient){veClockRoleRefresh=null;veSolveClockClear();return;}
       try{const {data,error}=await supabaseClient.from('ve_account_roles').select('role').eq('user_id',uid).maybeSingle();
       if(currentAuthUser?.id!==uid)return;if(error)throw error;
-      veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veEngAccessUI();
+      veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veEngAccessUI();veScanAccessUI();
       veClockRoleRefresh=null;
       if(!veSolveClockAllowed())veSolveClockClear();else if(veSolveClock)veSolveClockPaint();
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner · Development',beta:'Beta · Experimental',regular:'Regular · Stable'}[veAccountRole]);
@@ -5287,7 +5297,8 @@ function veAnswersAgree(question,a,b) {
     function veRouteTab(){return location.pathname==='/quiz.html'?'quiz':location.pathname==='/mock-exam.html'?'mock':'home';}
     window.addEventListener('popstate',()=>{if(getActiveUser())switchTab(veRouteTab(),false);});
     function switchTab(tabName, updateRoute=true) {
-      if(tabName==='guide'&&!veCanUseEngineering()){showToast('Scan is temporarily under maintenance. Available to Owner and Beta testers only.');return;}
+      if(tabName==='scan')tabName='guide';
+      if(tabName==='guide'&&!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       if(updateRoute){const path=tabName==='quiz'?'/quiz.html':tabName==='mock'?'/mock-exam.html':'/';if(location.pathname!==path)history.pushState(null,'',path);}
       ['home', 'guide', 'quiz', 'mock', 'vault', 'analytics'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add('hidden');
@@ -5490,7 +5501,7 @@ function veAnswersAgree(question,a,b) {
       +veHandbookSection('Calculator Technique',calcText)
       +veHandbookSection('SOLVE Calculator Shortcut',solveHtml||(special?.solve?'<p>'+escapeHtml(special.solve)+'</p><p class="ve-guess-hint">Hint: The initial X is a starting estimate, not given data.</p><p class="ve-handbook-note">SOLVE workflow example; exact keys and mode on each model are not yet tested.</p>':''))
       +veHandbookSection('Common Mistakes',item.trap?'<p>'+escapeHtml(item.trap)+'</p>':'')
-      +'<button type="button" class="ve-handbook-practice text-sky-300 text-xs font-bold" data-ve-formula-title="'+escapeHtml(item.title)+'" onclick="veOpenFormulaPractice(this.dataset.veFormulaTitle)">Find related practice →</button>';
+      +(veCanScan()?'<button type="button" class="ve-handbook-practice text-sky-300 text-xs font-bold" data-ve-formula-title="'+escapeHtml(item.title)+'" onclick="veOpenFormulaPractice(this.dataset.veFormulaTitle)">Find related practice →</button>':'');
     }
 
     function veVaultLibraryVisible(){
