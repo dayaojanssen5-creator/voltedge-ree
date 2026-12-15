@@ -951,9 +951,9 @@ export default async function handler(req, res) {
       if(imageBase64||operation==='extract'||req.body?.image||req.body?.hasPhotoInput||batchQuestions?.some?.(q=>q.needsImage!==false))return res.status(409).json({error:'Photo verification held pending independent OCR.'});
       if(operation!=='clean-text'||typeof textPrompt!=='string'||!textPrompt.trim()||textPrompt.length>12000)return res.status(400).json({error:'Provide one text question with printed choices.'});
       const {orchestrate}=await import('./_scan/orchestrator.mjs');
-      const result=await orchestrate({text:textPrompt},{reserve:async()=>{
+      const result=await orchestrate({text:textPrompt},{reserve:async(signal)=>{
         try{
-          const rr=await fetch(quotaUrl+'/rest/v1/rpc/ve_reserve_ai',{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_user:account.id,p_scan:true}),signal:AbortSignal.timeout(2500)});
+          const rr=await fetch(quotaUrl+'/rest/v1/rpc/ve_reserve_ai',{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_user:account.id,p_scan:true}),signal:AbortSignal.any([signal,AbortSignal.timeout(2500)])});
           if(!rr.ok)return false;
           return (await rr.json())?.ok===true;
         }catch{return false;}

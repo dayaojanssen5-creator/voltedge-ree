@@ -1,4 +1,5 @@
 {
+  "git": {"deploymentEnabled": {"scan-clean-rebuild": false}},
   "functions": {
     "api/solve.js": {
       "maxDuration": 60,

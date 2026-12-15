@@ -41,25 +41,37 @@ export function createCooldowns(){
  };
 }
 export const warmCooldowns=createCooldowns();
-export async function extract(input,{freeKeys={},only=null,fetcher=fetch,timeoutMs=12000,cooldowns=null,now=Date.now}={}){
+export async function extract(input,{freeKeys={},only=null,fetcher=fetch,timeoutMs=12000,totalTimeoutMs=30000,cooldowns=null,now=Date.now,clock=()=>performance.now()}={}){
  const order=only?[only]:input.image?["gemini","openrouter"]:["gemini","openrouter","groq"];
- const attempts=[];
+ const attempts=[],deadline=clock()+totalTimeoutMs;
  for(const provider of order){
  if(!freeKeys[provider])continue;
  const held=cooldowns?.check(provider,now());if(held){attempts.push({provider,status:"cooldown",errorCode:held.reason,retryAfter:Number.isFinite(held.until)?Math.ceil((held.until-now())/1000):null,durationMs:0});continue;}
+ const remainingMs=Math.floor(deadline-clock());
+ if(remainingMs<=0){attempts.push({provider,status:"budget-exhausted",diagnosticCode:"extraction-budget-exhausted",durationMs:0});break;}
  const req=requestFor(provider,input,freeKeys[provider]);
- const started=Date.now();
- let status,data,retryAfter=null;
- try{const r=await fetcher(req.url,{method:"POST",headers:{"Content-Type":"application/json",...req.headers},body:JSON.stringify(req.body),signal:AbortSignal.timeout(timeoutMs)});status=r.status;const h=r.headers?.get?.('retry-after');if(typeof h==='string'&&h.length<=80){if(/^\d{1,10}$/.test(h))retryAfter=Number(h);else if(Number.isFinite(Date.parse(h)))retryAfter=Math.max(0,Math.ceil((Date.parse(h)-Date.now())/1000));}try{data=await r.json()}catch{data=null}}
- catch(e){status=e?.name==="TimeoutError"||e?.name==="AbortError"?"timeout":"network-error";}
+ const started=Date.now(),attemptTimeoutMs=Math.min(timeoutMs,remainingMs);
+ let status,data,retryAfter=null,httpStatus=null,failurePhase=null,diagnosticCode=null;
+ const signal=AbortSignal.timeout(attemptTimeoutMs);
+ const timedOut=e=>signal.aborted||e?.name==="TimeoutError"||e?.name==="AbortError";
+ try{
+ const r=await fetcher(req.url,{method:"POST",headers:{"Content-Type":"application/json",...req.headers},body:JSON.stringify(req.body),signal});
+ status=httpStatus=r.status;
+ const h=r.headers?.get?.('retry-after');if(typeof h==='string'&&h.length<=80){if(/^\d{1,10}$/.test(h))retryAfter=Number(h);else if(Number.isFinite(Date.parse(h)))retryAfter=Math.max(0,Math.ceil((Date.parse(h)-Date.now())/1000));}
+ try{data=await r.json();if(status===200)signal.throwIfAborted();}catch(e){data=null;failurePhase="body";diagnosticCode=timedOut(e)?"body-timeout":e?.name==="SyntaxError"?"malformed-response-json":"body-read-failed";if(status===200&&diagnosticCode!=="malformed-response-json")status=diagnosticCode==="body-timeout"?"timeout":"network-error";}
+ }catch(e){status=timedOut(e)?"timeout":"network-error";failurePhase="headers";diagnosticCode=status==="timeout"?"headers-timeout":"headers-read-failed";}
  const error=data?.error;
- attempts.push({provider,providerLabel:provider==='groq'?'Fast text fallback':provider,status,retryAfter,errorCode:clean(typeof error?.code==="number"?String(error.code):error?.code)||clean(error?.status),errorParam:clean(error?.param),durationMs:Date.now()-started});
- cooldowns?.trip(provider,attempts[attempts.length-1],now());
+ const attempt={provider,providerLabel:provider==='groq'?'Fast text fallback':provider,status,httpStatus,retryAfter,errorCode:clean(typeof error?.code==="number"?String(error.code):error?.code)||clean(error?.status),errorParam:clean(error?.param),durationMs:Date.now()-started,attemptTimeoutMs,failurePhase,diagnosticCode};
+ attempts.push(attempt);cooldowns?.trip(provider,attempt,now());
  if(status===200){
- try{const raw=provider==="gemini"?data?.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||"").join(""):data?.choices?.[0]?.message?.content;
- const normalized=normalizeBatch(JSON.parse(raw));
- if(!normalized.items.length)return {...normalized,provider,attempts,error:"invalid-provider-output"};
- return {...normalized,provider,attempts};}catch{return {items:[],rejected:[],attempts,error:"invalid-provider-output"};}
+ const invalid=(code,rejected=[])=>{attempt.failurePhase=attempt.failurePhase||"validation";attempt.diagnosticCode=attempt.diagnosticCode||code;return {items:[],rejected,provider,attempts,error:"invalid-provider-output"};};
+ if(diagnosticCode)return invalid(diagnosticCode);
+ let raw;try{raw=provider==="gemini"?data?.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||"").join(""):data?.choices?.[0]?.message?.content;}catch{return invalid("invalid-provider-envelope");}
+ if(typeof raw!=="string"||!raw.trim())return invalid("missing-model-content");
+ let parsed;try{parsed=JSON.parse(raw)}catch{return invalid("malformed-content-json");}
+ let normalized;try{normalized=normalizeBatch(parsed)}catch{return invalid("invalid-envelope");}
+ if(!normalized.items.length)return invalid("schema-rejected",normalized.rejected);
+ return {...normalized,provider,attempts};
  }
  if(status!==402&&!canFallback(status))break;
  }
