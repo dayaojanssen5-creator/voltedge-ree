@@ -1,11 +1,21 @@
-import {batchSchema,groqPayload,extractionInstruction,canFallback} from "./contract.mjs";
+import {batchSchema,groqPayload,extractionPrompt,canFallback} from "./contract.mjs";
 const schema={type:"json_schema",json_schema:{name:"scan_items",strict:true,schema:batchSchema}};
 export function requestFor(provider,{text="",image=null},key){
  if(!key)throw new Error("missing-free-key");
  if(provider==="groq"&&!image)return {url:"https://api.groq.com/openai/v1/chat/completions",headers:{Authorization:"Bearer "+key},body:groqPayload(text)};
- if(provider==="gemini")return {url:"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",headers:{"x-goog-api-key":key},body:{systemInstruction:{parts:[{text:extractionInstruction}]},contents:[{role:"user",parts:[{text},...(image?[{inlineData:{mimeType:image.mimeType,data:image.data}}]:[])]}],generationConfig:{responseMimeType:"application/json",responseJsonSchema:batchSchema}}};
- if(provider==="openrouter")return {url:"https://openrouter.ai/api/v1/chat/completions",headers:{Authorization:"Bearer "+key},body:{model:"openrouter/free",provider:{require_parameters:true},messages:[{role:"system",content:extractionInstruction},{role:"user",content:image?[{type:"text",text},{type:"image_url",image_url:{url:"data:"+image.mimeType+";base64,"+image.data}}]:text}],response_format:schema}};
+ if(provider==="gemini")return {url:"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",headers:{"x-goog-api-key":key},body:{systemInstruction:{parts:[{text:extractionPrompt({text,image})}]},contents:[{role:"user",parts:[{text},...(image?[{inlineData:{mimeType:image.mimeType,data:image.data}}]:[])]}],generationConfig:{responseMimeType:"application/json",responseJsonSchema:batchSchema}}};
+ if(provider==="openrouter")return {url:"https://openrouter.ai/api/v1/chat/completions",headers:{Authorization:"Bearer "+key},body:{model:"openrouter/free",provider:{require_parameters:true},messages:[{role:"system",content:extractionPrompt({text,image})},{role:"user",content:image?[{type:"text",text},{type:"image_url",image_url:{url:"data:"+image.mimeType+";base64,"+image.data}}]:text}],response_format:schema}};
  throw new Error("unsupported-provider-input");
+}
+// Report only provider-supplied nonnegative integer token counts. Missing is not zero.
+const tokenCount=n=>Number.isSafeInteger(n)&&n>=0?n:null;
+export function reportedUsage(provider,data){
+ const u=provider==="gemini"?data?.usageMetadata:data?.usage;
+ if(!u||typeof u!=="object")return null;
+ const result=provider==="gemini"?{
+  inputTokens:tokenCount(u.promptTokenCount),outputTokens:tokenCount(u.candidatesTokenCount),reasoningTokens:tokenCount(u.thoughtsTokenCount),totalTokens:tokenCount(u.totalTokenCount)
+ }:{inputTokens:tokenCount(u.prompt_tokens),outputTokens:tokenCount(u.completion_tokens),reasoningTokens:tokenCount(u.completion_tokens_details?.reasoning_tokens),totalTokens:tokenCount(u.total_tokens)};
+ return Object.values(result).some(v=>v!==null)?result:null;
 }
 const clean=v=>typeof v==="string"&&/^[a-zA-Z0-9_.\-\[\]]{1,100}$/.test(v)?v:null;
 function matches(s,v){
@@ -62,7 +72,7 @@ export async function extract(input,{freeKeys={},only=null,fetcher=fetch,timeout
  try{data=await r.json();if(status===200)signal.throwIfAborted();}catch(e){data=null;failurePhase="body";diagnosticCode=timedOut(e)?"body-timeout":e?.name==="SyntaxError"?"malformed-response-json":"body-read-failed";if(status===200&&diagnosticCode!=="malformed-response-json")status=diagnosticCode==="body-timeout"?"timeout":"network-error";}
  }catch(e){status=timedOut(e)?"timeout":"network-error";failurePhase="headers";diagnosticCode=status==="timeout"?"headers-timeout":"headers-read-failed";}
  const error=data?.error;
- const attempt={provider,providerLabel:provider==='groq'?'Groq':provider,status,httpStatus,retryAfter,errorCode:clean(typeof error?.code==="number"?String(error.code):error?.code)||clean(error?.status),errorParam:clean(error?.param),durationMs:Date.now()-started,attemptTimeoutMs,failurePhase,diagnosticCode};
+ const attempt={provider,providerLabel:provider==='groq'?'Groq':provider,status,httpStatus,retryAfter,errorCode:clean(typeof error?.code==="number"?String(error.code):error?.code)||clean(error?.status),errorParam:clean(error?.param),durationMs:Date.now()-started,attemptTimeoutMs,failurePhase,diagnosticCode,usage:reportedUsage(provider,data)};
  attempts.push(attempt);
  lastError="extraction-unavailable";lastRejected=[];
  if(status===200){
