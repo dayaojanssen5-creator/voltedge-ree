@@ -937,13 +937,14 @@ export default async function handler(req, res) {
   }
 
   try {
+    const requestStarted=Date.now();
     const { imageBase64, mimeType, textPrompt, verifyAccuracy, verifiedSolution, autoLearn, calculatorModel: requestedCalculator, operation, batchQuestions, preferFallback, quickAnswer, assignedProvider, targetQuestionNumber, expectedFirstQuestionNumber, fastDetail } = req.body || {};
     const quotaUrl=(process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://lfiujwlvkwmydpvusvxa.supabase.co').trim();
     const quotaKey=(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
     const bearer=String(req.headers?.authorization||'');
     if(!/^Bearer [^ ]+$/.test(bearer))return res.status(401).json({error:'Sign in to use the AI solver.'});
     if(!quotaKey)return res.status(503).json({error:'AI budget service is not configured. Local review remains available.'});
-    const identity=await fetch(quotaUrl+'/auth/v1/user',{headers:{apikey:quotaKey,Authorization:bearer}});
+    const identity=await fetch(quotaUrl+'/auth/v1/user',{headers:{apikey:quotaKey,Authorization:bearer},signal:AbortSignal.timeout(3000)});
     if(!identity.ok)return res.status(401).json({error:'Sign in again to use the AI solver.'});
     const account=await identity.json();
     if(!account.id||!account.email_confirmed_at)return res.status(403).json({error:'Verified account required.'});
@@ -996,7 +997,7 @@ export default async function handler(req, res) {
     }
     let scanReserved=false;
     async function reserveAttempt(isScan){
-      const rr=await fetch(quotaUrl+'/rest/v1/rpc/'+(req.body?.ownerTest===true?'ve_reserve_ai_test':'ve_reserve_ai'),{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_user:account.id,p_scan:isScan})});
+      const rr=await fetch(quotaUrl+'/rest/v1/rpc/'+(req.body?.ownerTest===true?'ve_reserve_ai_test':'ve_reserve_ai'),{method:'POST',headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey,'Content-Type':'application/json'},body:JSON.stringify({p_user:account.id,p_scan:isScan}),signal:AbortSignal.timeout(3000)});
       if(!rr.ok)throw new Error('AI budget service unavailable');
       return await rr.json();
     }
@@ -1141,7 +1142,8 @@ export default async function handler(req, res) {
           const evidence=screened.evidence.get(record.id);
           const p=pythonV3.applyPythonPrimary({batchId:record.id,question:original.question,subject:'EE',itemType:'FORMULA',answer:'',scanStatus:'OK',quickOnly:true,pythonInputEvidence:evidence,required:record.plan.target,givens:Object.entries(record.plan.givens).map(([k,v])=>k.replaceAll('_',' ')+': '+v.value+' '+v.unit).join('; ')},computed,original,printedChoices);
           if(p.answerSource!=='python')continue;
-          directResults.push({...p,pythonDirect:true,verificationStatus:computed.status==='unique-match'?'python-direct-source-conditional':p.verificationStatus});
+          const detail=sourceFallbackV3.directStudyDetails(record,computed,evidence);
+          directResults.push({...p,...detail,pythonDirect:true,verificationStatus:computed.status==='unique-match'?'python-direct-source-conditional':p.verificationStatus});
           directMeta.pythonPlanDiagnostics.push({id:record.id,source:'direct-python',status:'source-matched',issues:[]});
         }
         directMeta.pythonDurationMs=Date.now()-start;
@@ -1301,7 +1303,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     // Switch models on timeout, transient HTTP failure, or unreadable output.
     // Timeout covers both response headers and body. No parallel duplicate requests.
     const timeoutMs = extracting ? 20000 : 25000;
-    const deadline = Date.now() + 52000;
+    const deadline = (requestedV3?requestStarted:Date.now()) + 52000;
     let rawProblems = null;
     let bestNumberingExtraction = null;
     let partialProblems = null;
@@ -1360,11 +1362,13 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const started = Date.now();
       if (remaining <= 0) break;
       let reservation;
-      try{reservation=await reserveAttempt(extracting && targetNumber===null && !scanReserved);}catch{await logNotice('website','budget');return res.status(503).json({error:'AI budget service unavailable. Try local review.'});}
+      try{reservation=await reserveAttempt(extracting && targetNumber===null && !scanReserved);}catch{await logNotice('website','budget');if(requestedV3){lastStatus=503;attempt.status=503;attempt.reason='budget-service-unavailable';break;}return res.status(503).json({error:'AI budget service unavailable. Try local review.'});}
       if(!reservation?.ok){lastStatus=429;attempt.status=429;break;}
       if(extracting && targetNumber===null)scanReserved=true;
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), Math.min(timeoutMs, providerBudget, models.length >= 3 ? Math.floor(48000 / models.length) : timeoutMs));
+      const remainingAfterReservation=deadline-Date.now()-(requestedV3?3000:0);
+      if(remainingAfterReservation<=0){lastStatus=504;attempt.status=504;attempt.reason='request-budget-exhausted';break;}
+      const timer = setTimeout(() => controller.abort(), Math.min(timeoutMs, providerBudget, remainingAfterReservation, models.length >= 3 ? Math.floor(48000 / models.length) : timeoutMs));
       try {
         const isGemini = provider === 'gemini';
         const isGroq = provider === 'groq';

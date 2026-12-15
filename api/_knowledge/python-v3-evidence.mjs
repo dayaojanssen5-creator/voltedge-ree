@@ -37,7 +37,11 @@ function roleMatch(stem,t,key){
  const leftText=stem.slice(Math.max(0,t.start-65),t.start),rightText=stem.slice(t.end,t.end+70);
  if(key==='original_length'&&/\bsteel rod\b/i.test(stem)&&/\b(?:with a |with )?length of\s*$/i.test(leftText))return true;
  if(key==='gravity'&&/\bgravity of\s*$/i.test(leftText))return true;
- if(key==='resistance'&&/\bseries RLC\b/i.test(stem))return /\bresistance of\s*$/i.test(leftText)&&!/reactance of\s*$/i.test(leftText);
+ if(/\bseries RLC\b/i.test(stem)){
+  if(key==='resistance')return /(?:\bresistance of|\bR\s*=)\s*$/i.test(leftText)&&!/reactance of\s*$/i.test(leftText);
+  if(key==='inductive_reactance'&&/\bXL\s*=\s*$/i.test(leftText))return true;
+  if(key==='capacitive_reactance'&&/\bXC\s*=\s*$/i.test(leftText))return true;
+ }
  if(key==='line_voltage'&&/\bbalanced delta[- ]connected\b/i.test(stem)&&/^\s*three[- ]phase supply\b/i.test(rightText))return true;
  if(key==='synchronous_rpm'&&/\bsynchronous generator\b/i.test(stem)&&/\b(?:operates|runs) at\s*$/i.test(leftText))return true;
  if(key==='upper_resistance'&&/\b(?:supplies|feeds) (?:an? )?\s*$/i.test(leftText)&&/^\s*resistor in series with\b/i.test(rightText))return true;

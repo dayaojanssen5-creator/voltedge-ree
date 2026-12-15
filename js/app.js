@@ -2760,12 +2760,23 @@ function veAnswersAgree(question,a,b) {
         await renderAutoResultCards(veResults.map(x=>x.draftId===id?updated:x),{save:false,preserveReveal:true});
       }catch(e){showToast(e.message||'Re-read failed.');}finally{veDetailBusy=false;}
     }
+    function veV3OcrOrientationReady(text,numbers,confidence){
+      if(!Number.isFinite(confidence)||confidence<82||!Array.isArray(numbers)||numbers.length<3||numbers.some((n,i)=>i>0&&n!==numbers[i-1]+1))return false;
+      const blocks=veV3LocalBlocks(text,numbers);
+      return blocks.size===numbers.length&&numbers.every(n=>typeof blocks.get(n)==='string'&&veScanChoices(blocks.get(n)).length===4);
+    }
+    function veV3CanReuseDetail(entry,context){
+      return !!(entry&&(entry.actualScanVersion==='v3'||entry.scanVersion==='v3')&&entry.pythonDirect===true&&
+        entry.pythonInputEvidence?.status==='source-matched'&&entry.pythonCheck?.status==='unique-match'&&
+        Number.isFinite(entry.pythonCheck?.value)&&typeof entry.steps==='string'&&entry.steps.trim()&&
+        context&&!context.image&&context.question===entry.question&&!veChoiceConflict(entry.question,entry.answer));
+    }
     async function veOpenSolution(id) {
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) { showToast('Answers are still arriving. Open this solution after the active request finishes.'); return; }
       const entry = veResults.find(x => x.draftId === id);
       const context = veQuickContext.get(id);
       if (!entry || !entry.quickOnly || !context || context.owner !== currentAuthUser?.id) return;
-      const reusable=!veV3PreviewRequested()&&(entry.localSolver===true||entry.calculationChecked===true)&&!!entry.steps&&!entry.reviewRequired;
+      const reusable=veV3PreviewRequested()?veV3CanReuseDetail(entry,context):(entry.localSolver===true||entry.calculationChecked===true)&&!!entry.steps&&!entry.reviewRequired;
       if(!reusable && Date.now()<scanCooldownUntil){showToast(`AI cooldown: ${Math.ceil((scanCooldownUntil-Date.now())/1000)}s remaining.`);return;}
       const scanConsent=reusable?null:await veAskScanPermission('follow-up');if(!reusable&&!scanConsent)return;
       veDetailBusy = true;
@@ -3076,7 +3087,7 @@ function veAnswersAgree(question,a,b) {
             const words=String(result.data.text||'').match(/\b(?:the|of|is|and|motor|transformer|which|what|power|current|voltage)\b/gi)||[];
             const score=numbers.length*5+Math.min(words.length,80)+Number(result.data.confidence||0)/5;
             if(score>best.score)best={canvas,numbers,score,angle,localText:String(result.data.text||''),confidence:Number(result.data.confidence||0)};
-            if(angle===0&&numbers.length>=8&&result.data.confidence>=75)break;
+            if(angle===0&&(veV3PreviewRequested()?veV3OcrOrientationReady(String(result.data.text||''),numbers,Number(result.data.confidence||0)):numbers.length>=8&&result.data.confidence>=75))break;
           }
         })();
         try{await Promise.race([job,new Promise(resolve=>{timer=setTimeout(()=>{expired=true;resolve()},22000)})]);}catch{}
@@ -3187,7 +3198,7 @@ function veAnswersAgree(question,a,b) {
             if (q && !solved.has(q.id)) {
               const draftId=`${uploadId}_${q.id}`;
               veQuickContext.set(draftId,{owner:ownerId, question:q.question, originalImage:page.image, image:q.needsImage !== false ? page.image : null});
-              solved.set(q.id, {...item, actualScanVersion:data.scanVersion||'legacy',pythonBatchInfo:{status:data.pythonStatus||null,computed:data.pythonComputed??null,planned:data.pythonPlanned??null,rejected:data.pythonEvidenceRejected??null,durationMs:data.pythonDurationMs??null}, pythonPlanDiagnostic:veV3PreviewRequested()?data.pythonPlanDiagnostics?.find(d=>d.id===q.id)||null:null,solveAttempts:veV3PreviewRequested()?data.attempts||[]:null,scanProvider:data.model||provider, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer) || (veV3PreviewRequested()&&/incomplete local OCR|local OCR disagrees/.test(q.ocrEvidence||'')), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan&&item.pythonDirect!==true}); questionErrors.delete(q.id);
+              solved.set(q.id, {...item, actualScanVersion:data.scanVersion||'legacy',pythonBatchInfo:{status:data.pythonStatus||null,computed:data.pythonComputed??null,planned:data.pythonPlanned??null,rejected:data.pythonEvidenceRejected??null,durationMs:data.pythonDurationMs??null}, pythonPlanDiagnostic:veV3PreviewRequested()?data.pythonPlanDiagnostics?.find(d=>d.id===q.id)||null:null,solveAttempts:veV3PreviewRequested()?data.attempts||[]:null,scanProvider:data.model||provider, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer) || (veV3PreviewRequested()&&/incomplete local OCR|local OCR disagrees/.test(q.ocrEvidence||'')), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
             }
           }
           for (const q of pending) if (!solved.has(q.id)) questionErrors.set(q.id, 'Incomplete AI response');
@@ -3237,7 +3248,7 @@ function veAnswersAgree(question,a,b) {
         // Initial allocation by original page position: 10 / 5 / 5.
         // Each provider is serial internally, but the three queues run concurrently.
         const tried = new Map();
-        for (let round=0; round<3; round++) {
+        for (let round=0; round<(veV3PreviewRequested()?1:3); round++) {
           const queues = Object.fromEntries(providerNames.map(p=>[p,[]]));
           for (const page of pages) {
             for (let i=0; i<page.questions.length; i++) {

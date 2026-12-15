@@ -6,6 +6,8 @@ const N='((?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?)';
 const ask='(?:find|calculate|determine|compute|what is)\\s+(?:the\\s+|its\\s+)?';
 const pattern=s=>new RegExp('^'+s+'[?.!]?$', 'i');
 const rules=[
+ [pattern('(?:a|the)\\s+series RLC circuit has\\s+R\\s*=\\s*'+N+'\\s*Ω,\\s*XL\\s*=\\s*'+N+'\\s*Ω,\\s*and\\s+XC\\s*=\\s*'+N+'\\s*Ω\\.\\s*'+ask+'(?:impedance magnitude|magnitude of (?:its|the) impedance)'),m=>p(['series_rlc_magnitude'],'impedance_magnitude',{resistance:q(n(m[1]),'Ω'),inductive_reactance:q(n(m[2]),'Ω'),capacitive_reactance:q(n(m[3]),'Ω')},'Ω')],
+ [pattern('(?:a|the)\\s+balanced three[- ]phase load draws (?:a )?line current of '+N+'\\s*A at (?:a )?line voltage of '+N+'\\s*V and '+N+'\\s*(?:(?:lagging|leading)\\s+)?power factor\\.\\s*'+ask+'(?:total )?real power'),m=>p(['three_phase_va','ac_real_power'],'real_power',{line_current:q(n(m[1]),'A'),line_voltage:q(n(m[2]),'V'),power_factor:q(n(m[3]),'1')},'kW')],
  [pattern('(?:a|the)\\s+(?:'+N+'\\s*(?:kVA|VA|MVA)\\s+)?transformer has (?:a )?full[- ]load copper loss of '+N+'\\s*(W|kW)\\.\\s*'+ask+'copper loss (?:when operating )?at '+N+'\\s*% of (?:its |the )?rated current'),m=>p(['transformer_copper_loss'],'copper_loss',{full_load_copper_loss:q(n(m[2]),m[3]),load_fraction:q(n(m[4]),'%')},m[3])],
  [pattern('(?:a|the)\\s+water turbine receives (?:a )?flow rate of '+N+'\\s*m³/s under (?:a )?net head of '+N+'\\s*m\\.\\s*If its efficiency is '+N+'\\s*%,\\s*'+ask+'mechanical output power\\.\\s*Use water density of '+N+'\\s*kg/m³ and gravity of '+N+'\\s*m/s²'),m=>p(['turbine_output'],'turbine_output_power',{flow:q(n(m[1]),'m³/s'),head:q(n(m[2]),'m'),efficiency:q(n(m[3]),'%'),density:q(n(m[4]),'kg/m³'),gravity:q(n(m[5]),'m/s²')},'kW')],
  [pattern('(?:a|the)\\s+steel rod with (?:a )?length of '+N+'\\s*m experiences (?:a )?temperature increase of '+N+'\\s*°C\\.\\s*Its coefficient of linear thermal expansion is '+N+'\\s*[×x]\\s*10⁻⁶\\s*/°C\\.\\s*'+ask+'free expansion'),m=>p(['thermal_free_expansion'],'thermal_extension',{original_length:q(n(m[1]),'m'),temperature_change:q(n(m[2]),'°C'),thermal_coefficient:q(n(m[3])*1e-6,'/°C')},'mm')],
@@ -23,9 +25,41 @@ const rules=[
 ];
 export function sourceFallbackPlan(original){
  if(original?.needsImage!==false||typeof original.question!=='string'||original.question.length>2200)return null;
- const raw=original.question,marker=raw.match(/(?:^|\n)\s*A[.)]\s+/);
- if(!marker)return null;
- const stem=raw.slice(0,marker.index).replace(/^\s*\d+[.)]\s*/,'').trim().replace(/\s+/g,' ').replace(/μ/g,'µ').replace(/[–−]/g,'-');
+ const raw=original.question;
+ const marks=[...raw.matchAll(/(?:^|\s)([A-D])[.)]\s*/g)];
+ const starts=marks.filter((m,i)=>marks.length-i===4&&marks.slice(i).map(t=>t[1]).join('')==='ABCD');
+ if(starts.length!==1)return null;
+ const stem=raw.slice(0,starts[0].index).replace(/^\s*\d+[.)]\s*/,'').trim().replace(/\s+/g,' ').replace(/μ/g,'µ').replace(/[–−]/g,'-');
  for(const [re,build] of rules){const m=stem.match(re);if(!m)continue;const result=build(m);if(Object.values(result.givens).every(g=>Number.isFinite(g.value)&&g.value>0))return result;}
  return null;
+}
+
+// A source-matched calculation may be displayed immediately, but does not certify
+// transcription, applicability or the selected answer. No fabricated intermediate values.
+export function directStudyDetails(record,computed,evidence){
+ if(evidence?.status!=='source-matched'||!Number.isFinite(computed?.value)||computed.status!=='unique-match'||computed.unit!==record?.plan?.output_unit)return {};
+ const plan=record.plan,ids=plan.relations||[];
+ const formulas={
+  series_rlc_magnitude:'Z = √(R² + (XL − XC)²)',
+  ideal_transformer_voltage:'Vs / Vp = Ns / Np',
+  three_phase_va:'S = √3 × VL × IL',
+  ac_real_power:'P = S × PF',
+  transformer_copper_loss:'Pcu = x² × Pcu,FL',
+  transformer_output:'Pout = Srated × x × PF',
+  transformer_efficiency:'η = Pout / (Pout + Pcore + Pcu)',
+  turbine_output:'Pout = ρgQHη',
+  thermal_free_expansion:'ΔL = αLΔT',
+  capacitor_energy:'E = ½CV²',
+  synchronous_speed:'Ns = 120f / p',
+  motor_slip:'s = (Ns − Nr) / Ns',
+  rotor_frequency:'fr = sf',
+  boost_ideal:'Vo = Vi / (1 − D)',
+  lossless_impedance:'Z0 = √(L′ / C′)'
+ };
+ if(!ids.length||ids.some(id=>!Object.hasOwn(formulas,id)))return {};
+ const formula=ids.map(id=>formulas[id]).join('\n');
+ const givens=Object.entries(plan.givens).map(([key,g])=>key.replaceAll('_',' ')+': '+g.value+' '+g.unit).join('; ');
+ const result=Number(computed.value.toPrecision(12))+' '+computed.unit;
+ const note='Python evaluated the registered equation(s) from source-matched inputs. Confirm the original text, physical assumptions and units; this is not independent proof of interpretation.';
+ return {formula,steps:'Given: '+givens+'\nRequired: '+plan.target.replaceAll('_',' ')+'\nCalculation: '+formula+'\nPython result: '+result+'\nVerification: '+note,keypoints:note,calculator:'N/A',shortcut:'N/A',distractors:[]};
 }
