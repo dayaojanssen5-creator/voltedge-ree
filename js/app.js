@@ -103,7 +103,7 @@
     function veDeckMode(items){return veQuizMode(items?.[0]?.exerciseQuizMode);}
     function veQuizModeLabel(mode){return ({THEORY:'Theory',SOLVING:'Solving',MIXED:'Mixed'})[veQuizMode(mode)];}
     function veQuizQuota(mode,total=50){mode=veQuizMode(mode);const solving=mode==='THEORY'?0:mode==='SOLVING'?total:total-Math.round(total*.3);return {solving,theory:total-solving};}
-    function veSyncQuizModes(){document.querySelectorAll('[data-quiz-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quizMode===selectedQuizMode)));const n=document.getElementById('ve-regular-mode-note');if(n)n.textContent=({THEORY:'50 theoretical questions',SOLVING:'50 calculation problems',MIXED:'35 solving + 15 theory'})[selectedQuizMode]+' · Solutions after answering';}
+    function veSyncQuizModes(){document.querySelectorAll('[data-quiz-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quizMode===selectedQuizMode)));const n=document.getElementById('ve-regular-mode-note');if(n)n.textContent=({THEORY:'Up to 50 theoretical questions',SOLVING:'Up to 50 calculation problems',MIXED:'Adaptive theory and solving mix'})[selectedQuizMode]+' · Solutions after answering';}
     function vePickQuizMode(mode){selectedQuizMode=veQuizMode(mode);veSyncQuizModes();syncGatePickerUI(selectedGateSubject);}
     function veConfirmQuizChange(user){const count=user?.dailyItems?.length||0;return !count||((user.dailyReviewedIds||[]).length>=count)||confirm('Replace unfinished practice set? Your answer history is retained.');}
     let exerciseDeckOpened = false;
@@ -2580,11 +2580,11 @@ function calculatorSymbols(value = '') {
       function select(kind,count){
         const groups=new Map();
         for(const item of unique){
-          if(classifyExerciseItem(item)!==kind)continue;
+          if(kind!=='MIXED'&&classifyExerciseItem(item)!==kind)continue;
           const topic=veMasteryTopic(item),state=mastery.get(topic)||{level:0,attempts:0,missed:0};
           const difficulty=veMasteryDifficulty(item);
           if(difficulty>state.level)continue;
-          if(!groups.has(topic))groups.set(topic,{state,items:[],used:0});
+          if(!groups.has(topic))groups.set(topic,{state,items:[],used:0,weight:vePRCWeight(item)});
           groups.get(topic).items.push({item,difficulty,seen:adaptive.seen.has(veMasteryIdentity(item,item.id)),reinforce:adaptive.families.has(item.variantFamily),tie:Math.random()});
         }
         const available=[...groups.values()];
@@ -2594,16 +2594,17 @@ function calculatorSymbols(value = '') {
           const candidates=available.filter(g=>g.items.length);
           if(!candidates.length)break;
           // One question per topic per round where possible; weak topics win ties.
-          const min=Math.min(...candidates.map(g=>g.used));
-          const round=candidates.filter(g=>g.used===min);
+          const min=Math.min(...candidates.map(g=>g.used/g.weight));
+          const round=candidates.filter(g=>g.used/g.weight<=min+0.05);
           const ranked=round.map(g=>({g,rank:-Math.log(Math.max(Math.random(),1e-12))/(1+3*g.state.missed/(g.state.attempts+2))})).sort((a,b)=>a.rank-b.rank);
           const group=ranked[0].g;group.used++;picked.push(group.items.shift().item);
         }
         return picked;
       }
-      const solving=select('SOLVING',targetSolving),theory=select('THEORY',targetTheory);
-      const items=pickRandomItems([...solving,...theory],total);
-      return {items,solvingCount:solving.length,theoryCount:theory.length,short:total-items.length};
+      const combined=mode==='MIXED'?select('MIXED',total):[...select('SOLVING',targetSolving),...select('THEORY',targetTheory)];
+      const items=pickRandomItems(combined,total);
+      const solvingCount=items.filter(i=>classifyExerciseItem(i)==='SOLVING').length;
+      return {items,solvingCount,theoryCount:items.length-solvingCount,short:total-items.length};
     }
 
     function pickRandomItems(arr, count = 50) {
@@ -2745,7 +2746,7 @@ function calculatorSymbols(value = '') {
         user.dailyQuizMix = { solving: balanced.solvingCount, theory: balanced.theoryCount, short: balanced.short };
         user.dailyDate = getLocalDateKey();
         user.dailySubject = subj;
-        user.dailyItems = picked.map(i => ({...i, exerciseQuizMode: mode, exerciseQuizQuota: veQuizQuota(mode), masteryVersion: 2, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
+        user.dailyItems = picked.map(i => ({...i, exerciseQuizMode: mode, exerciseQuizQuota: mode==='MIXED'?{solving:balanced.solvingCount,theory:balanced.theoryCount}:veQuizQuota(mode), masteryVersion: 2, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
         user.dailyQuestionIds = user.dailyItems.map(i => i.id);
         user.dailyReviewedIds = [];
         await persistUserProfile(user);
@@ -2954,7 +2955,7 @@ function calculatorSymbols(value = '') {
       if (countEl) countEl.textContent = `${done} / ${total} Answered`;
       if (barEl) barEl.style.width = `${pct}%`;
       if (homeEl) homeEl.textContent = `${done} / ${total}`;
-      const note=document.getElementById('ve-quiz-eval-note');if(note)note.textContent=done===50?'Evaluation saved.':'Results after 50 answers · 24-hour limit';
+      const note=document.getElementById('ve-quiz-eval-note');if(note)note.textContent=done===50?'Evaluation saved.':done===total&&total<50?'Short practice complete · Board-readiness score requires a full 50-item set.':'Results after 50 answers · 24-hour limit';
       const setHome=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
       setHome('ve-home-review-pct',`${pct}%`);setHome('ve-home-goal-count',`${Math.min(done,10)} / 10`);setHome('ve-review-subject',`${normalizeSubject(user.dailySubject || activeExerciseSubject) || 'Choose a subject'} · Exercise Quiz`);
       const reviewBar=document.getElementById('ve-home-review-bar');if(reviewBar)reviewBar.style.width=`${pct}%`;
@@ -5113,7 +5114,7 @@ function veAnswersAgree(question,a,b) {
       window.veResetBoardPilot?.();window.veResetMockMonitor?.();
       const ownerMockSwitch=document.getElementById('ve-owner-mock-switch');if(ownerMockSwitch)ownerMockSwitch.hidden=true;
       window.veResetUserDirectory?.();
-      veAccountRole='regular';veClearLabsFormulas();veEngAccessUI();veScanAccessUI();
+      veAccountRole='regular';veClearLabsFormulas();veEngAccessUI();veScanAccessUI();veOwnerBankCoverage();
       document.getElementById('ve-beta-request-panel').hidden=true;
       document.getElementById('ve-beta-request-status').textContent='';
       document.getElementById('ve-beta-request-button').disabled=true;
@@ -5129,7 +5130,7 @@ function veAnswersAgree(question,a,b) {
       veResetRole(!!preservedClock);const uid=currentAuthUser?.id;if(!uid||!supabaseClient){veClockRoleRefresh=null;veSolveClockClear();return;}
       try{const {data,error}=await supabaseClient.from('ve_account_roles').select('role').eq('user_id',uid).maybeSingle();
       if(currentAuthUser?.id!==uid)return;if(error)throw error;
-      veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veEngAccessUI();veScanAccessUI();
+      veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veEngAccessUI();veScanAccessUI();veOwnerBankCoverage();
       veClockRoleRefresh=null;
       if(!veSolveClockAllowed())veSolveClockClear();else if(veSolveClock)veSolveClockPaint();
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner · Development',beta:'Beta · Experimental',regular:'Regular · Stable'}[veAccountRole]);

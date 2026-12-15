@@ -14,6 +14,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check js/app.js && node --check js/portal-loader.js && node --check js/board-pilot.js && node --check js/scan-access.js && node --check js/unit-conversion.js && node --check js/adaptive-learning.js
+      - run: node --check js/app.js && node --check js/portal-loader.js && node --check js/board-pilot.js && node --check js/scan-access.js && node --check js/unit-conversion.js && node --check js/adaptive-learning.js && node --check js/owner-bank-dashboard.js && node --check data/prc-coverage.js
       - run: node --experimental-default-type=module --check api/solve.js
-      - run: node --test tests/review-modules.test.mjs tests/adaptive-review.test.mjs
+      - run: node --test tests/review-modules.test.mjs tests/adaptive-review.test.mjs tests/prc-coverage.test.mjs

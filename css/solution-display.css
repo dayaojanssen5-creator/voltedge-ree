@@ -1,0 +1,5 @@
+
+.ve-conversion-block{margin:8px 0;padding:10px 12px;border:1px solid #34516a;border-left:3px solid #ffbd19;border-radius:8px;background:#172d43;color:#e2e8f0;overflow-wrap:anywhere;line-height:1.6}.ve-conversion-block strong{display:block;color:#ffbd19;font-size:12px;margin-bottom:4px}.ve-conversion-block div{font-size:14px;font-variant-numeric:tabular-nums}
+@media(min-width:1024px){#tab-quiz .gate-subj-card p,#tab-quiz .gate-subj-card span,#tab-quiz .ve-regular-modes button small{font-size:13px;line-height:1.5}#tab-quiz .ve-regular-modes button strong{font-size:15px}#tab-quiz #exercise-questions-list button .leading-snug{font-size:15px}}
+
+.ve-coverage-section{border-top:1px solid #29405e;padding:10px 0}.ve-coverage-section h4{font-size:14px}.ve-coverage-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:5px 0;border-bottom:1px solid #1e3a5f}
