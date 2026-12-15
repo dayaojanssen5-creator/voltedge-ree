@@ -6,6 +6,22 @@ import sympy as s
 UNITS = {"1":("ratio",1), "%":("ratio",s.Rational(1,100)), "ohm":("resistance",1), "V":("voltage",1), "kV":("voltage",1000), "A":("current",1), "mA":("current",s.Rational(1,1000)), "uA":("current",s.Rational(1,1000000)), "W":("power",1), "kW":("power",1000), "turns":("count",1), "periods":("count",1), "PHP":("money",1), "USD":("usd",1)}
 
 UNITS.update({"mV":("voltage",s.Rational(1,1000)),"kA":("current",1000),"MW":("power",10**6),"VA":("apparent_power",1),"kVA":("apparent_power",1000),"MVA":("apparent_power",10**6),"var":("reactive_power",1),"kvar":("reactive_power",1000),"kVAR":("reactive_power",1000),"kohm":("resistance",1000),"Mohm":("resistance",10**6),"H":("inductance",1),"mH":("inductance",s.Rational(1,1000)),"uH":("inductance",s.Rational(1,10**6)),"F":("capacitance",1),"mF":("capacitance",s.Rational(1,1000)),"uF":("capacitance",s.Rational(1,10**6)),"nF":("capacitance",s.Rational(1,10**9)),"pF":("capacitance",s.Rational(1,10**12)),"Hz":("frequency",1),"kHz":("frequency",1000),"MHz":("frequency",10**6)})
+# SI prefixes are case-sensitive. Preserve physical quantity kinds even when
+# their SI dimensions coincide (e.g. energy vs torque, flux vs flux density).
+UNITS.update({
+    "J":("energy",1), "kJ":("energy",1000), "MJ":("energy",10**6),
+    "mJ":("energy",s.Rational(1,1000)), "uJ":("energy",s.Rational(1,10**6)),
+    "Wh":("energy",3600), "kWh":("energy",3600000),
+    "Wb":("magnetic_flux",1), "mWb":("magnetic_flux",s.Rational(1,1000)),
+    "uWb":("magnetic_flux",s.Rational(1,10**6)),
+    "T":("magnetic_flux_density",1), "mT":("magnetic_flux_density",s.Rational(1,1000)),
+    "uT":("magnetic_flux_density",s.Rational(1,10**6)),
+    "C":("charge",1), "mC":("charge",s.Rational(1,1000)), "uC":("charge",s.Rational(1,10**6)),
+    "cd":("luminous_intensity",1), "lm":("luminous_flux",1), "lx":("illuminance",1),
+    "lm/W":("luminous_efficacy",1),
+    "m":("length",1), "cm":("length",s.Rational(1,100)), "mm":("length",s.Rational(1,1000)),
+    "s":("time",1), "ms":("time",s.Rational(1,1000)), "us":("time",s.Rational(1,10**6)),
+})
 def unit(u):
     return str(u).strip().replace("Ω","ohm").replace("Ω","ohm").replace("µ","u").replace("μ","u")
 def quantity(q,dim):

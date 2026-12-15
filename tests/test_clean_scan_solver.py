@@ -28,4 +28,27 @@ class CleanSolver(unittest.TestCase):
         self.assertEqual(r["value"],1210)
     def test_wrong_unit(self):
         with self.assertRaises(ValueError):m.quantity(q(10,"A"),"voltage")
+    def test_si_prefixes_and_unicode(self):
+        cases=[(10,"µF","capacitance",m.s.Rational(1,100000)),
+               (10,"μF","capacitance",m.s.Rational(1,100000)),
+               (10,"uF","capacitance",m.s.Rational(1,100000)),
+               (2,"kJ","energy",2000),(2,"mJ","energy",m.s.Rational(1,500)),
+               (2,"MJ","energy",2000000),(5,"mWb","magnetic_flux",m.s.Rational(1,200)),
+               (5,"μWb","magnetic_flux",m.s.Rational(1,200000)),
+               (1,"kWh","energy",3600000),(70,"cm","length",m.s.Rational(7,10))]
+        for v,u,d,want in cases:
+            with self.subTest(unit=u):self.assertEqual(m.quantity(q(v,u),d),want)
+    def test_distinct_quantity_kinds_and_case(self):
+        for u,d in [("Wb","magnetic_flux_density"),("kJ","power"),("lm","illuminance"),("mF","inductance")]:
+            with self.subTest(unit=u): 
+                with self.assertRaises(ValueError):m.quantity(q(1,u),d)
+        with self.assertRaises(KeyError):m.quantity(q(1,"wb"),"magnetic_flux")
+    def test_capacitive_reactance_microfarads(self):
+        r=m.solve(dict(method="capacitive_reactance",target="capacitive_reactance",targetUnit="Ω",givens=dict(frequency=q(60,"Hz"),capacitance=q(10,"µF"))))
+        self.assertAlmostEqual(r["value"],265.258238486,places=7)
+    def test_equivalent_choice_units(self):
+        for value,out,choice in [(2,"kJ","2000 J"),(5,"mWb","0.005 Wb"),(10,"µF","0.01 mF")]:
+            with self.subTest(unit=out):
+                r=m.reconcile(m.s.Integer(value),[dict(letter="B",text=choice)],out)
+                self.assertEqual(r,{"status":"exact-match","letter":"B"})
 if __name__=="__main__":unittest.main()
