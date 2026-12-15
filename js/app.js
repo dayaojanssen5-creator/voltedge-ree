@@ -2589,14 +2589,19 @@ function calculatorSymbols(value = '') {
       const headers = { 'Content-Type': 'application/json' };
       let calculatorModel = 'auto';
       if (supabaseClient?.auth) {
-        const { data: { session } } = await supabaseClient.auth.getSession();
+        let sessionTimer;
+        const sessionResult = await Promise.race([
+          supabaseClient.auth.getSession(),
+          new Promise((_,reject)=>{sessionTimer=setTimeout(()=>{const e=new Error('Account session timed out. Try again.');e.status=504;reject(e);},8000);})
+        ]).finally(()=>clearTimeout(sessionTimer));
+        const { data: { session } } = sessionResult;
         if(!session?.access_token||session.user?.id!==payload.scanConsent.accountId||currentAuthUser?.id!==payload.scanConsent.accountId)throw new Error('Account changed. Start a new request.');
         headers.Authorization = `Bearer ${session.access_token}`;
         calculatorModel = normalizeCalculatorModel(session?.user?.user_metadata?.calculator_model);
       }
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 65000);
-      const notice = payload.operation ? null : setTimeout(() => showToast('Still processing. The server may switch to an alternate AI model.'), 18000);
+      const notice = payload.operation && payload.operation!=='clean-text' ? null : setTimeout(() => showToast('Still processing. The server may switch to an alternate AI model.'), 18000);
       try {
         veHybridStat('apiRequests');if(payload.operation==='extract')veHybridStat('apiExtract');
         const requestPayload={...payload};
@@ -3612,7 +3617,7 @@ function veV3OcrSignature(value){
       if(!currentAuthUser?.id||veAccountRole!=='owner'){showToast('Clean Scan is Owner-only.');return;}
       if(textSolveInProgress||scanBatchInProgress||veDetailBusy)return;
       const textPrompt=document.getElementById('new-item-prompt')?.value.trim();
-      if(!textPrompt||textPrompt.length>12000){showToast('Paste one complete question and its choices.');return;}
+      if(!textPrompt||textPrompt.length>12000){showToast('Paste up to ten numbered questions with their choices.');return;}
       const owner=currentAuthUser.id;
       const consent=await veAskScanPermission('text');if(!consent)return;
       const btn=document.getElementById('solve-text-btn');textSolveInProgress=true;if(btn)btn.disabled=true;

@@ -41,6 +41,9 @@ export async function solveItems(items,{calculate,sourceConfirmed=false}={}){
  if(selected&&(!/^[A-D]$/.test(c.letter)||item.choices.filter(x=>x.letter===c.letter).length!==1))return review("invalid-choice-letter");
  const source_binding={method_id:route.plan.method,solver_method:"forward_sympy",target:route.plan.target,target_unit:route.plan.targetUnit,bound_inputs:Object.fromEntries(Object.entries(route.plan.givens).map(([name,g])=>[name,{raw_value:g.value,unit:g.unit,role:name,evidence_status:"independently-source-matched"}]))};
  return {id,status:selected?"verified":c.status,letter:selected?c.letter:null,pythonVerified:true,result,source_binding};
- }catch{return review("item-processing-failed");}
+ }catch(error){
+ const reason=String(error?.message||"");
+ return review(/^(?:python-timeout|python-http-\d{3}|python-calculation-rejected|invalid-python-response)$/.test(reason)?reason:"item-processing-failed");
+ }
  }));
 }
