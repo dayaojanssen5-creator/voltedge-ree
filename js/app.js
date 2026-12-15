@@ -1966,7 +1966,8 @@ function calculatorSymbols(value = '') {
     function veEvaluatedAnswers(user){return Object.fromEntries(Object.entries(user?.dailyAnswers||{}).filter(([id,a])=>a?.evaluatedSet===true&&typeof a.pickedCorrect==='boolean'));}
     function veCompletedStats(user){const stats={MATH:{attempts:0,correct:0},ESAS:{attempts:0,correct:0},EE:{attempts:0,correct:0}};for(const a of Object.values(veEvaluatedAnswers(user))){if(stats[a.subject]){stats[a.subject].attempts++;if(a.pickedCorrect)stats[a.subject].correct++;}}return stats;}
     function veDeckExpired(items){if(!Array.isArray(items)||!items.length)return false;const m=String(items[0].id||'').match(/__(\d{13})_[a-z0-9]+$/);return !m||Date.now()-Number(m[1])>=86400000;}
-    function veExpireDeck(user){if(!user||!veDeckExpired(user.dailyItems))return false;user.dailyItems=[];user.dailyQuestionIds=[];user.dailyReviewedIds=[];exerciseDeckOpened=false;Object.keys(exerciseSessionChoicesCache).forEach(k=>delete exerciseSessionChoicesCache[k]);return true;}
+    function veCaptureSkipped(user){if(!user)return;user.dailyAnswers=user.dailyAnswers||{};for(const item of user.dailyItems||[]){if(user.dailyAnswers[item.id]||!item.question)continue;user.dailyAnswers[item.id]={skipped:true,pickedCorrect:null,answeredAt:new Date().toISOString(),question:item.question,subject:item.subject,topic:item.topic,originalItemId:item.originalItemId||item.id,variantFamily:item.variantFamily||null};}}
+    function veExpireDeck(user){if(!user||!veDeckExpired(user.dailyItems))return false;veCaptureSkipped(user);user.dailyItems=[];user.dailyQuestionIds=[];user.dailyReviewedIds=[];exerciseDeckOpened=false;Object.keys(exerciseSessionChoicesCache).forEach(k=>delete exerciseSessionChoicesCache[k]);return true;}
     function computeAnalyticsBreakdown(user) {
       const answers = veEvaluatedAnswers(user);
       const allKnownItems = [
@@ -2596,7 +2597,7 @@ function calculatorSymbols(value = '') {
           // One question per topic per round where possible; weak topics win ties.
           const min=Math.min(...candidates.map(g=>g.used/g.weight));
           const round=candidates.filter(g=>g.used/g.weight<=min+0.05);
-          const ranked=round.map(g=>({g,rank:-Math.log(Math.max(Math.random(),1e-12))/(1+3*g.state.missed/(g.state.attempts+2))})).sort((a,b)=>a.rank-b.rank);
+          const ranked=round.map(g=>({g,rank:-Math.log(Math.max(Math.random(),1e-12))/(1+3*g.state.missed/(g.state.attempts+2)+(adaptive.missed.has(veMasteryTopic(g.items[0].item))?1:0))})).sort((a,b)=>a.rank-b.rank);
           const group=ranked[0].g;group.used++;picked.push(group.items.shift().item);
         }
         return picked;
@@ -2742,6 +2743,7 @@ function calculatorSymbols(value = '') {
           showToast('No eligible '+veQuizModeLabel(mode).toLowerCase()+' questions for this subject yet.');
           return user;
         }
+        veCaptureSkipped(user);
         Object.keys(exerciseSessionChoicesCache).forEach(k => delete exerciseSessionChoicesCache[k]);
         user.dailyQuizMix = { solving: balanced.solvingCount, theory: balanced.theoryCount, short: balanced.short };
         user.dailyDate = getLocalDateKey();

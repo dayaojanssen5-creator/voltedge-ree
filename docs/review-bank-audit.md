@@ -8,3 +8,6 @@ Source snapshot: main 28d32ead2a2c53b9ab6ff37641f1a08fb0ef30bc. PRC reference: h
 - Vault: 200 formulas and 148 theory entries; independent verification outstanding.
 - Release targets: 500 then 1,000 original verified practice questions per subject. Keep separate mock and practice inventories. None-of-the-choices only in mock; never publish a question with no valid option.
 - The PRC 30/50/20 allocation concerns cognitive skills, not theory/solving classification. Do not treat as a mandated theory proportion. Existing topic aliases are provisional.
+
+## Mock numeric audit
+750 solving records compared using independent formula implementations across 87 normalized stem patterns. All keyed options were uniquely closest and within 2% relative error, or matched the exact derived text for interval/eigenvalue cases. This is an initial numerical pass, not full semantic, unit, precision or ambiguity certification. For example, question 1 should explicitly state whether 400 V is line-to-line. All 250 theory records still require option-by-option semantic audit. The live database was not modified.
