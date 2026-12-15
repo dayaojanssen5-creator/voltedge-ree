@@ -4049,7 +4049,7 @@ const vaultData = [
   {
     "type": "FORMULA",
     "cat": "MATH",
-    "topic": "Analytic Geometry",
+    "topic": "Analytic geometry",
     "title": "Straight Lines and Slope",
     "formula": "$$m=\\frac{y_2-y_1}{x_2-x_1},\\quad y=mx+b$$\n$$y-y_1=m(x-x_1)$$",
     "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification.",
