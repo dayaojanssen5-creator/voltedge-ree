@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {finishV3Candidate} from '../api/_knowledge/scan-v3.mjs';
 import {veV3OcrSignature} from '../api/_knowledge/v3-ocr-symbols.mjs';
+import {checkPlanEvidence} from '../api/_knowledge/python-v3-evidence.mjs';
 const f=readFileSync(new URL('../js/app.js',import.meta.url),'utf8'),b=readFileSync(new URL('../api/solve.js',import.meta.url),'utf8');
 function seg(s,a,b){const i=s.indexOf(a),j=s.indexOf(b,i);assert.ok(i>=0&&j>i);return s.slice(i,j);}
 const F=new Function(seg(f,'function veScanChoices(q)','function veAnswersAgree(')+'\nreturn {veScanChoices,veChoiceConflict,veAnswerIdentity};')();
@@ -205,3 +206,7 @@ const ocr=[
 ];
 for(const [a,b,want] of ocr)test('OCR: '+a+' / '+b,()=>{assert.equal(O.veV3CompareOcrPart(a,b),want);for(const x of [a,b])assert.equal(O.veV3OcrSignature(x),veV3OcrSignature(x));});
 test('preserve prior reviews and reject contradictory legacy calculation',()=>{const question=cases[0][0];assert.equal(B.veScanQuickChoice({question,answer:'B (15 Ω)',reviewRequired:true}).reviewRequired,true);assert.equal(finishV3Candidate({answer:'B (15 Ω)',required:'target',givens:'source'},{question,needsImage:false},{choices:F.veScanChoices,check:()=>({answer:'B. 15 Ω (calculated 21 Ω)',calculationChecked:true})}).verificationStatus,'legacy-disagreement');});
+
+const sourceFixtures=[["2 X 10 ^ -3",0.002,true],["2 X 10 ^ -3",-3,false],["1e-999",0,false],["1e-310",0,false],["2 × 10 ^ -3",0.002,true],["2 × 10 ^ -3",-3,false],["2e+",2,false],["2e+",0,false],["2 × 10 ^ - 3",3,false],["2 * 10^-3",0.002,true],["-2e-3",-0.002,true]];
+for(const [literal,value,expected] of sourceFixtures)test('source literal '+literal+' vs '+value,()=>{const plan={model:'symbolic',target:'voltage',givens:{current:{value,unit:'A'},resistance:{value:6,unit:'Ω'}},output_unit:'V'};assert.equal(checkPlanEvidence(plan,'A '+literal+' A current flows through 6 Ω. Find voltage.').status==='source-matched',expected);});
+for(const [a,b] of [['0.8 leading','0.8 lagging'],['primary voltage 240 V','secondary voltage 240 V']])test('server critical qualifier '+a,()=>{assert.notEqual(veV3OcrSignature(a),veV3OcrSignature(b));assert.equal(O.veV3OcrSignature(a),veV3OcrSignature(a));assert.equal(O.veV3OcrSignature(b),veV3OcrSignature(b));});

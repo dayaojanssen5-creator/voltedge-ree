@@ -23,7 +23,8 @@ function veV3OcrEvidencePart(value){
  if(/(?:\d|\.)[eE][+-](?!\d)|(?:\d|\.)[eE](?![\p{L}\p{N}+-])/u.test(source))tokens.push({value:null,unit:''});
  const rest=source.replace(numeric,' ');
  const symbols=[...rest.matchAll(/[\p{Script=Greek}µ]|(?:\^|_)[+-]?(?:\d+|[A-Za-z])|[∠∡∫∮∑∏√∛∜∂∇∞≤≥≠≈≡±∓×÷·⋅∥⊥∈∉∪∩⊂⊆⊃⊇∧∨¬⇒⇔→←↔⟨⟩∝∴∵∆°′″=<>/]/gu)].map(m=>m[0]);
- return {tokens,symbols};
+ const qualifiers=[...source.toLowerCase().matchAll(/\b(?:not|except|leading|lagging|primary|secondary|series|parallel|increase|decrease|minimum|maximum)\b/g)].map(m=>m[0]);
+ return {tokens,symbols,qualifiers};
 }
 function veV3OcrTokens(value){return veV3OcrEvidencePart(value).tokens;}
 function veV3OcrSignature(value){

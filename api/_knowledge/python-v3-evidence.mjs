@@ -3,13 +3,21 @@ const norm=s=>String(s??'').normalize('NFC').replace(/μ/g,'µ').replace(/[−�
 const alias={'ohm·m':'Ω·m','kg/m^3':'kg/m³','m/s^2':'m/s²',ohm:'Ω',ohms:'Ω',volts:'V',volt:'V',vrms:'V','v rms':'V',amperes:'A',ampere:'A',amps:'A','cm/sec':'cm/s','m/sec':'m/s',percent:'%',hours:'h',hour:'h',seconds:'s',second:'s',turn:'turns',pole:'poles','cm^2':'cm²','m^2':'m²','m^3/s':'m³/s',ua:'µA'};
 const canon=u=>{u=norm(u).trim().replace(/\s+/g,' ');return Object.hasOwn(alias,u.toLowerCase())?alias[u.toLowerCase()]:u;};
 const units='/°C|°C|Ω·m|kg/m³|m/s²|mH/km|H/km|µH/m|H/m|nF/km|F/km|pF/m|F/m|mm²|µF|nF|pF|F|MPa|GPa|kPa|Pa|kN|N|kg|g|phases|terms|mm|cm/sec|m/sec|V rms|Vrms|ohms|ohm|volts|volt|amperes|ampere|amps|percent|hours|hour|seconds|second|turns|turn|poles|pole|m\\^3/s|m³/s|cm\\^2|cm²|m\\^2|m²|km/h|cm/s|m/s|L/s|Mvar|kvar|var|MVA|kVA|VA|kWh|Wh|MW|kW|W|kHz|Hz|mV|kV|V|mA|µA|uA|A|MΩ|kΩ|Ω|eV|J|rpm|ms|min|s|h|cm|m|pu|%';
-const num='[+-]?(?:\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?|\\.\\d+)(?:(?:[eE][+-]?\\d+)|(?:\\s*[×x]\\s*10\\s*(?:\\^[+-]?\\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)))?';
+const num='[+-]?(?:\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?|\\.\\d+)(?:(?:[eE][+-]?\\d+)|(?:\\s*[×xX*]\\s*10\\s*(?:\\^\\s*[+-]?\\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)))?';
 const sup={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
-const number=s=>Number(s.replace(/,/g,'').replace(/[×x]\s*10\s*\^?/,'e').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g,c=>sup[c]).replace(/\s/g,''));
-const near=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-10*Math.max(Math.abs(a),Math.abs(b),1e-300);
+const number=s=>{
+ const raw=String(s).replace(/,/g,'').replace(/[×xX*]\s*10\s*\^?\s*/,'e').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g,c=>sup[c]).replace(/\s/g,'');
+ const m=raw.match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))(?:[eE]([+-]?\d+))?$/);
+ if(!m)return NaN;
+ const v=Number(raw);
+ return Number.isFinite(v)&&!(v===0&&Number(m[1])!==0)?v:NaN;
+};
+// Guard against binding the exponent alone when an OCR literal is malformed.
+const partialLiteral=(stem,start)=>/(?:[×*^]\s*[+-]?|\d\s+[xX]\s*)\s*$/.test(stem.slice(0,start));
+const near=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-10*Math.max(Math.abs(a),Math.abs(b));
 function tokens(stem){
  const re=new RegExp('(?<![\\w.,])('+num+')\\s*[- ]?\\s*('+units+')(?![\\p{L}\\d²³/])','gu');
- return [...stem.matchAll(re)].map(m=>({value:number(m[1]),unit:canon(m[2]),start:m.index,end:m.index+m[0].length}));
+ return [...stem.matchAll(re)].filter(m=>!partialLiteral(stem,m.index)).map(m=>({value:number(m[1]),unit:canon(m[2]),start:m.index,end:m.index+m[0].length})).filter(t=>Number.isFinite(t.value));
 }
 const fixed={halfwave_nonideal_avg:'dc_voltage',rotary_adjacent_voltage_ratio:'rotary_voltage_ratio',rotary_line_current_ratio:'rotary_current_ratio',electron_escape_speed:'speed',center_tap_rectifier_dc_current:'dc_current',center_tap_rectifier_piv:'piv',bridge_rectifier_piv:'piv',ohm_voltage:'voltage',ohm_current:'current',resistor_power_voltage:'power',resistor_power_current:'power'};
 const targets={speed:/\b(?:speed|velocity)\b/i,dc_current:/\b(?:dc|direct|average|mean)\s+(?:(?:load|output)\s+)?current\b/i,piv:/\b(?:peak inverse voltage|piv)\b/i,voltage:/\bvoltage\b/i,current:/\bcurrent\b/i,resistance:/\bresistance\b/i,power:/\b(?:power|wattage)\b/i,energy:/\benergy\b/i,time:/\b(?:time|duration)\b/i,primary_voltage:/\bprimary\s+(?:rms\s+)?voltage\b/i,secondary_voltage:/\bsecondary\s+(?:rms\s+)?voltage\b/i,primary_current:/\bprimary\s+current\b/i,secondary_current:/\bsecondary\s+current\b/i,primary_turns:/\bprimary\s+(?:winding\s+)?turns\b/i,secondary_turns:/\bsecondary\s+(?:winding\s+)?turns\b/i,secondary_va:/\bsecondary\s+(?:apparent power|va|kva)\b/i,synchronous_rpm:/\bsynchronous\s+speed\b/i,rotor_rpm:/\b(?:rotor|running|mechanical)\s+speed\b/i,frequency:/\bfrequency\b/i,poles:/\bpoles\b/i,slip:/\bslip\b/i,rotor_frequency:/\brotor\s+frequency\b/i,flow:/\b(?:flow rate|volumetric flow|discharge)\b/i,area:/\barea\b/i,length:/\blength\b/i,width:/\bwidth\b/i,apparent_power:/\b(?:apparent power|kva|mva)\b/i,real_power:/\b(?:real|active|true)\s+power\b/i,reactive_magnitude:/\b(?:reactive power|kvar|var)\b/i,line_voltage:/\bline(?:[- ]to[- ]line)?\s+voltage\b/i,line_current:/\bline\s+current\b/i,power_factor:/\bpower\s+factor\b/i,output_power:/\boutput\s+power\b/i,rated_va:/\b(?:rated\s+(?:apparent power|va|kva)|kva rating)\b/i,load_fraction:/\b(?:load fraction|fraction of (?:full|rated) load|percentage of (?:full|rated) load)\b/i,copper_loss:/\bcopper\s+loss(?:es)?\b/i,full_load_copper_loss:/\bfull[- ]load\s+copper\s+loss(?:es)?\b/i,efficiency:/\befficiency\b/i,core_loss:/\b(?:core|iron)\s+loss(?:es)?\b/i,airgap_power:/\bair[- ]gap\s+power\b/i,rotor_copper_loss:/\brotor\s+copper\s+loss(?:es)?\b/i,developed_power:/\b(?:developed\s+(?:mechanical\s+)?power|power\s+developed)\b/i};
@@ -63,7 +71,7 @@ function namedTurns(stem,side){
   const value=number(match[i===0?2:1]);
   const start=match.index+(i===0?match[1].length:0);
   const lead=stem.slice(Math.max(0,start-24),start);
-  if(!Number.isSafeInteger(value)||value<=0||/\b(?:not|rather than|instead of)\s*$/i.test(lead))invalid.push(value);
+  if(partialLiteral(stem,start)||!Number.isSafeInteger(value)||value<=0||/\b(?:not|rather than|instead of)\s*$/i.test(lead))invalid.push(value);
   else values.push(value);
  }
  return {values:[...new Set(values)],invalid:invalid.length>0};
@@ -72,7 +80,7 @@ function scalar(stem,key,value){
  if(!['power_factor','slip','efficiency','load_fraction','beta_gain','duty_cycle','voltage_gain','strain','first_term','nth_term','common_difference','series_sum','common_ratio'].includes(key))return false;
  const re=new RegExp('(?<![\\w.,])('+num+')(?![\\w]|[.,]\\d)','gu');
  for(const m of stem.matchAll(re)){
-  if(!near(number(m[1]),value))continue;
+  if(partialLiteral(stem,m.index)||!near(number(m[1]),value))continue;
   const end=m.index+m[0].length,after=stem.slice(end);
   if(/^\s*%/.test(after)||/^\s*(?:V|A|W|kW|kVA|Ω|Hz|rpm)\b/.test(after))continue;
   if(roleMatch(stem,{start:m.index,end},key))return true;
@@ -137,7 +145,7 @@ export function checkPlanEvidence(plan,question){
   }
   if(key==='power_factor'&&['%','1','pu'].includes(u)&&!/\b(?:not|instead of|rather than|corrected|correction)\b/i.test(stem)){
    const p=new RegExp('(?<![\\w.,])('+num+')\\s*(%)?\\s*(?:(?:lagging|leading)\\s+)?(?:power\\s+factor|pf)\\b','gi');
-   const values=[...stem.matchAll(p)].map(m=>number(m[1])/(m[2]?100:1));
+   const values=[...stem.matchAll(p)].filter(m=>!partialLiteral(stem,m.index)).map(m=>number(m[1])/(m[2]?100:1));
    if(values.length&&new Set(values).size===1&&near(values[0],u==='%'?g.value/100:g.value)){matched.push(key);continue;}
    if(values.length){issues.push('given-unconfirmed:'+key);continue;}
   }
