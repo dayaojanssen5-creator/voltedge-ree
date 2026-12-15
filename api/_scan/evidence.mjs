@@ -19,7 +19,7 @@ export function independentEvidence(item,plan){
  case "series_rlc":
  // Only certify the direct, unchanged series-RLC configuration. Compound
  // stems can modify the original reactances/resistance and need a separate plan.
- const directRlc="^\\s*(?:\\d+\\.\\s*)?A\\s+series\\s+RLC\\s+circuit\\s+has\\s+(?:R|resistance(?: of)?)\\s*=?\\s*"+n+"\\s*Ω,\\s*(?:XL|inductive reactance(?: of)?)\\s*=?\\s*"+n+"\\s*Ω,\\s*(?:and\\s+)?(?:XC|capacitive reactance(?: of)?)\\s*=?\\s*"+n+"\\s*Ω\\.\\s*(?:Determine|Calculate|Find)\\s+(?:the\\s+)?(?:impedance magnitude|magnitude of (?:its |the )?impedance)\\.\\s*$";
+ const directRlc="^\\s*(?:\\d+\\.\\s*)?A\\s+series\\s+RLC\\s+circuit\\s+has\\s+(?:a\\s+)?(?:R|resistance(?: of)?)\\s*=?\\s*"+n+"\\s*Ω,\\s*(?:XL|inductive reactance(?: of)?)\\s*=?\\s*"+n+"\\s*Ω(?:\\s*,\\s*(?:and\\s+)?|\\s+and\\s+)(?:XC|capacitive reactance(?: of)?)\\s*=?\\s*"+n+"\\s*Ω\\.\\s*(?:Determine|Calculate|Find)\\s+(?:the\\s+)?(?:impedance magnitude|magnitude of (?:its |the )?impedance)\\.\\s*$";
  if(!new RegExp(directRlc,"i").test(stem))return false;
  if(!/\bseries\s+RLC\b/i.test(stem)||!/\b(?:impedance magnitude|magnitude of (?:its |the )?impedance)\b/i.test(stem))return false;
  target="impedance";

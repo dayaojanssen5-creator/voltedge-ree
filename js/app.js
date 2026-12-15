@@ -3606,7 +3606,7 @@ function veV3OcrSignature(value){
         if(card.source_binding){const details=document.createElement('details');add(details,'summary','Inspect source binding');const pre=add(details,'pre',JSON.stringify(card.source_binding,null,2));pre.style.whiteSpace='pre-wrap';article.append(details);}
         panel.append(article);
       }
-      const diagnostics=document.createElement('details');add(diagnostics,'summary','Provider diagnostics');const pre=add(diagnostics,'pre',JSON.stringify({attempts:data.attempts,rejected:data.rejected,error:data.error},null,2));pre.style.whiteSpace='pre-wrap';panel.append(diagnostics);host.after(panel);
+      const diagnostics=document.createElement('details');add(diagnostics,'summary','Provider diagnostics');const pre=add(diagnostics,'pre',JSON.stringify({attempts:data.attempts,rejected:data.rejected,error:data.error,reviewDiagnostics:data.reviewDiagnostics},null,2));pre.style.whiteSpace='pre-wrap';panel.append(diagnostics);host.after(panel);
     }
     async function solveCleanText(){
       if(!currentAuthUser?.id||veAccountRole!=='owner'){showToast('Clean Scan is Owner-only.');return;}
