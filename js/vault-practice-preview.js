@@ -120,34 +120,65 @@
 
 
 
-    let guideSubject='EE',guideSearch='';
+
+    let guideSubject='EE',guideSearch='',guidePage=0,guideCatalogue=null,guideCatalogueSource=null,guideUid=null;
+    const GUIDE_PAGE_SIZE=16;
+    function veSmartGuideCatalogue(){
+      const index=globalThis.VE_PRACTICE_INDEX||[];
+      if(guideCatalogue&&guideCatalogueSource===index)return guideCatalogue;
+      const lookup=new Map(vaultData.filter(x=>x.type==='FORMULA'&&!veLabsFormulaItems.has(x)).map(x=>[JSON.stringify([x.cat,x.title]),x]));
+      guideCatalogue=index.map(e=>({e,formula:lookup.get(JSON.stringify([e.cat,e.title]))})).filter(x=>x.formula)
+        .sort((a,b)=>veHandbookSort(a.formula,b.formula))
+        .map(({e,formula})=>({...e,topic:veVaultTopic(formula),search:(e.title+' '+veVaultTopic(formula)).toLowerCase()}));
+      guideCatalogueSource=index;
+      return guideCatalogue;
+    }
     function veRenderSmartGuideLibrary(reset=false){
       const root=document.getElementById('ve-smart-guide-library');if(!root)return;
-      if(reset){guideSubject='EE';guideSearch='';}
-      root.replaceChildren();
+      if(guideUid!==currentAuthUser?.id){guideUid=currentAuthUser?.id;guideSubject='EE';guideSearch='';guidePage=0;root.replaceChildren();}
       if(!veCanUsePrivateFormulas()){
-        root.append(vePracticePreviewElement('p','Topic practice is currently in Owner preview. Your existing worked problems remain available in Saved Problems.'));
+        root.replaceChildren(vePracticePreviewElement('p','Topic practice is currently in Owner preview. Your existing worked problems remain available in Saved Problems.'));
         return;
       }
-      const index=globalThis.VE_PRACTICE_INDEX||[];
-      const head=vePracticePreviewElement('div',undefined);head.className='ve-smart-guide-heading';
+      // Reuse the catalogue DOM and current filters when returning to the menu.
+      if(root.querySelector('.ve-smart-guide-list'))return;
+      root.replaceChildren();
+      const index=veSmartGuideCatalogue();
+      const head=vePracticePreviewElement('div');head.className='ve-smart-guide-heading';
       head.append(vePracticePreviewElement('span','Practice solving by topic'),vePracticePreviewElement('strong',index.reduce((n,e)=>n+e.count,0)+' questions'));root.append(head);
-      const filters=vePracticePreviewElement('div',undefined);filters.className='ve-smart-guide-filters';
-      for(const cat of ['EE','MATH','ESAS']){
-        const b=vePracticePreviewButton(cat,()=>{guideSubject=cat;veRenderSmartGuideLibrary();});b.setAttribute('aria-pressed',String(cat===guideSubject));filters.append(b);
-      }root.append(filters);
-      const search=vePracticePreviewElement('input');search.type='search';search.placeholder='Search a topic…';search.setAttribute('aria-label','Search practice topics');search.value=guideSearch;search.className='ve-smart-guide-search';root.append(search);
-      const list=vePracticePreviewElement('div');list.className='ve-smart-guide-list';root.append(list);
+      const filters=vePracticePreviewElement('div');filters.className='ve-smart-guide-filters';
+      const search=vePracticePreviewElement('input');search.type='search';search.placeholder='Search a topic…';search.setAttribute('aria-label','Search practice topics');search.value=guideSearch;search.className='ve-smart-guide-search';
+      const status=vePracticePreviewElement('p');status.className='ve-smart-guide-count';status.setAttribute('aria-live','polite');
+      const list=vePracticePreviewElement('div');list.className='ve-smart-guide-list';
+      const nav=vePracticePreviewElement('div');nav.className='ve-smart-guide-nav';
+      let searchTimer;
       const render=()=>{
-        list.replaceChildren();
-        const entries=index.filter(e=>e.cat===guideSubject).map(e=>({e,formula:vaultData.find(x=>x.type==='FORMULA'&&x.cat===e.cat&&x.title===e.title)})).filter(x=>x.formula&&!veLabsFormulaItems.has(x.formula)).filter(x=>(x.e.title+' '+veVaultTopic(x.formula)).toLowerCase().includes(guideSearch.toLowerCase().trim())).sort((a,b)=>veHandbookSort(a.formula,b.formula));
-        for(const {e,formula} of entries){
+        if(!root.isConnected||!veCanUsePrivateFormulas()||guideUid!==currentAuthUser?.id)return;
+        const query=guideSearch.toLowerCase().trim();
+        const entries=index.filter(e=>e.cat===guideSubject&&e.search.includes(query));
+        const pages=Math.max(1,Math.ceil(entries.length/GUIDE_PAGE_SIZE));guidePage=Math.min(guidePage,pages-1);
+        const offset=guidePage*GUIDE_PAGE_SIZE;
+        status.textContent=entries.length?('Showing '+(offset+1)+'–'+Math.min(offset+GUIDE_PAGE_SIZE,entries.length)+' of '+entries.length+' topics'):'No matching topics';
+        const fragment=document.createDocumentFragment();
+        for(const e of entries.slice(offset,offset+GUIDE_PAGE_SIZE)){
           const b=vePracticePreviewButton('',()=>veOpenVaultPracticePreview(e.cat,e.title,b));b.className='ve-smart-guide-topic';
-          const content=vePracticePreviewElement('span');content.append(vePracticePreviewElement('strong',e.title),vePracticePreviewElement('small',veVaultTopic(formula)+' · '+e.count+' questions'));b.append(content,vePracticePreviewElement('span','›'));list.append(b);
+          const content=vePracticePreviewElement('span');content.append(vePracticePreviewElement('strong',e.title),vePracticePreviewElement('small',e.topic+' · '+e.count+' questions'));b.append(content,vePracticePreviewElement('span','›'));fragment.append(b);
         }
-        if(!entries.length)list.append(vePracticePreviewElement('p','No matching topics.'));
+        list.replaceChildren(fragment);
+        nav.hidden=pages<=1;nav.replaceChildren();
+        if(pages>1){
+          const prev=vePracticePreviewButton('← Previous',()=>{guidePage--;render();status.scrollIntoView({block:'nearest'});});
+          const next=vePracticePreviewButton('Next →',()=>{guidePage++;render();status.scrollIntoView({block:'nearest'});});
+          prev.disabled=guidePage===0;next.disabled=guidePage>=pages-1;
+          nav.append(prev,vePracticePreviewElement('span',(guidePage+1)+' / '+pages),next);
+        }
       };
-      search.addEventListener('input',()=>{guideSearch=search.value;render();});render();
+      for(const cat of ['EE','MATH','ESAS']){
+        const b=vePracticePreviewButton(cat,()=>{clearTimeout(searchTimer);guideSubject=cat;guidePage=0;for(const el of filters.children)el.setAttribute('aria-pressed',String(el.textContent===cat));render();});b.setAttribute('aria-pressed',String(cat===guideSubject));filters.append(b);
+      }
+      root.append(filters,search,status,list,nav);
+      search.addEventListener('input',()=>{guideSearch=search.value;guidePage=0;clearTimeout(searchTimer);searchTimer=setTimeout(render,100);});
+      render();
     }
     window.veRenderSmartGuideLibrary=veRenderSmartGuideLibrary;
 
