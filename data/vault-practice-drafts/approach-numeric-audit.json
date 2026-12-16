@@ -8,7 +8,9 @@
         "F51-3",
         "F51-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Rectangular-to-polar conversion versus subtracting phasors first."
     },
     {
       "entry": "MATH|Sum and Difference Identities",
@@ -16,7 +18,9 @@
         "F131-2",
         "F131-5"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Exact standard-angle evaluation versus deriving missing ratios from quadrant conditions."
     },
     {
       "entry": "EE|Kirchhoff's current and voltage laws",
@@ -24,7 +28,9 @@
         "F142-5",
         "F142-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Direct outgoing balance versus interpreting a negative assumed direction."
     },
     {
       "entry": "EE|Per-Unit Impedance Base Conversion",
@@ -32,7 +38,9 @@
         "F8-2",
         "F8-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Power-only base change versus simultaneous voltage and power base change."
     },
     {
       "entry": "EE|DC Generator EMF & Motor Back-EMF",
@@ -40,7 +48,9 @@
         "F13-2",
         "F13-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Wave versus lap winding requires different parallel-path count."
     },
     {
       "entry": "EE|Synchronous Generator Real & Reactive Power",
@@ -48,7 +58,9 @@
         "F14-4",
         "F14-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Reverse angle solution versus forward real-power calculation."
     },
     {
       "entry": "EE|Synchronous Generator Real & Reactive Power",
@@ -56,7 +68,9 @@
         "F14-5",
         "F14-3"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "revised method",
+      "reviewNote": "Revised to solve excitation from required reactive absorption."
     },
     {
       "entry": "EE|Geometric Mean Radius (GMR) & GMD",
@@ -64,7 +78,9 @@
         "F16-2",
         "F16-5"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Direct geometric mean versus sensitivity to one changed spacing."
     },
     {
       "entry": "EE|Surge Impedance & SIL (Surge Impedance Loading)",
@@ -72,7 +88,9 @@
         "F18-5",
         "F18-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Voltage-square scaling versus direct MW calculation."
     },
     {
       "entry": "EE|Illumination: Inverse Square & Cosine Law",
@@ -80,7 +98,9 @@
         "F21-4",
         "F21-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Inverse intensity design versus direct illuminance."
     },
     {
       "entry": "EE|Economic Dispatch (Equal Incremental Cost)",
@@ -88,7 +108,9 @@
         "F26-2",
         "F26-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "revised method",
+      "reviewNote": "Revised to marginal redispatch diagnosis instead of solving equal-cost allocation again."
     },
     {
       "entry": "ESAS|PEC Continuous vs. Non-Continuous Load Sizing",
@@ -96,7 +118,9 @@
         "F33-2",
         "F33-5"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Continuous-only case versus comparing mixed classifications."
     },
     {
       "entry": "ESAS|Ideal Gas Law & First Law of Thermodynamics",
@@ -104,7 +128,9 @@
         "F38-4",
         "F38-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Rigid no-work limit versus piston-cylinder work balance."
     },
     {
       "entry": "MATH|L'Hôpital's Rule for Indeterminate Limits",
@@ -112,7 +138,9 @@
         "F60-3",
         "F60-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Two differentiation steps versus standard sine limit."
     },
     {
       "entry": "MATH|Standard Integration Formulas & Integration by Parts",
@@ -120,7 +148,9 @@
         "F61-4",
         "F61-5"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Logarithm integration by parts versus repeated polynomial-exponential integration."
     },
     {
       "entry": "MATH|Standard Integration Formulas & Integration by Parts",
@@ -128,7 +158,9 @@
         "F61-4",
         "F61-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Logarithm requires treating dx as dv; original uses exponential as dv."
     },
     {
       "entry": "MATH|Differentiation Product and Quotient Rules",
@@ -136,7 +168,9 @@
         "F132-4",
         "F132-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Product plus chain versus simple product with trigonometric derivative."
     },
     {
       "entry": "MATH|Differentiation Product and Quotient Rules",
@@ -144,7 +178,9 @@
         "F132-5",
         "F132-3"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Symbolic quotient derivative versus evaluating slope at a point."
     },
     {
       "entry": "MATH|Volumes of Revolution: Disk, Washer and Shell",
@@ -152,7 +188,9 @@
         "F137-2",
         "F137-5"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Shifted rotation axis changes both radii versus rotation about x-axis."
     },
     {
       "entry": "MATH|Poisson distribution",
@@ -160,7 +198,9 @@
         "F164-2",
         "F164-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "revised method",
+      "reviewNote": "Revised to cumulative Poisson probability versus zero event."
     },
     {
       "entry": "MATH|Multinomial distribution",
@@ -168,7 +208,9 @@
         "F165-2",
         "F165-3"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Zero-count factor and factorial handling versus positive repeated category."
     },
     {
       "entry": "MATH|Pearson correlation coefficient",
@@ -176,7 +218,9 @@
         "F189-2",
         "F189-3"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "revised method",
+      "reviewNote": "Nonperfect correlation after revision versus undefined zero variance."
     },
     {
       "entry": "MATH|Pearson correlation coefficient",
@@ -184,7 +228,9 @@
         "F189-2",
         "F189-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "revised method",
+      "reviewNote": "Nonperfect correlation after revision versus perfect positive linear case."
     },
     {
       "entry": "MATH|One-way ANOVA F statistic",
@@ -192,7 +238,9 @@
         "F193-3",
         "F193-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Degrees of freedom supplied versus computed from number of groups and observations."
     },
     {
       "entry": "MATH|Newton-Raphson iteration",
@@ -200,7 +248,9 @@
         "F195-2",
         "F195-3"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Transcendental derivative versus invalid zero derivative."
     },
     {
       "entry": "MATH|Newton-Raphson iteration",
@@ -208,7 +258,9 @@
         "F195-2",
         "F195-5"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Nonzero residual iteration versus exact root stop."
     },
     {
       "entry": "MATH|Newton-Raphson iteration",
@@ -216,7 +268,9 @@
         "F195-2",
         "F195-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retain for now; further diversity review",
+      "reviewNote": "Transcendental versus polynomial derivative; may be revisited if stronger diversity desired."
     },
     {
       "entry": "MATH|Composite Simpson one-third quadrature",
@@ -224,7 +278,9 @@
         "F198-2",
         "F198-5"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Reverse middle ordinate versus direct cubic quadrature."
     },
     {
       "entry": "ESAS|Multiple motor feeder minimum ampacity",
@@ -232,7 +288,9 @@
         "F120-2",
         "F120-4"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Tied largest motor rule versus selecting unique largest."
     },
     {
       "entry": "ESAS|Solar cell conversion efficiency",
@@ -240,7 +298,9 @@
         "F178-3",
         "F178-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "revised method",
+      "reviewNote": "Revised to output loss from efficiency change, versus computing efficiency."
     },
     {
       "entry": "ESAS|Thin lens equation and signed magnification",
@@ -248,7 +308,9 @@
         "F179-2",
         "F179-5"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Diverging focal length versus converging lens with object inside focus."
     },
     {
       "entry": "ESAS|Thin lens equation and signed magnification",
@@ -256,7 +318,9 @@
         "F179-2",
         "F179-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Virtual versus real image under the same signed-distance convention."
     },
     {
       "entry": "ESAS|Thermal expansion and constrained stress",
@@ -264,7 +328,9 @@
         "F185-4",
         "F185-5"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Solve temperature at gap closure versus signed cooling contraction."
     },
     {
       "entry": "ESAS|Thermal expansion and constrained stress",
@@ -272,7 +338,9 @@
         "F185-4",
         "F185-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Solve gap closure versus free elongation."
     },
     {
       "entry": "EE|Transmission voltage regulation and efficiency",
@@ -280,7 +348,9 @@
         "F86-2",
         "F86-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "revised method",
+      "reviewNote": "Revised to infer no-load voltage rather than calculate regulation."
     },
     {
       "entry": "EE|Coulomb force and electric potential",
@@ -288,7 +358,9 @@
         "F94-2",
         "F94-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Opposite versus like charge signs; same magnitude equation but direction differs."
     },
     {
       "entry": "EE|Layered dielectric capacitor",
@@ -296,7 +368,9 @@
         "F96-1",
         "F96-3"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "revised method",
+      "reviewNote": "Revised to infer unknown dielectric permittivity from measured capacitance."
     },
     {
       "entry": "EE|Synchronous impedance test",
@@ -304,7 +378,9 @@
         "F104-2",
         "F104-3"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Wye line-to-phase voltage conversion versus delta line-to-phase current conversion."
     },
     {
       "entry": "EE|Gauss law and electric field",
@@ -312,7 +388,9 @@
         "F115-2",
         "F115-5"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Direct enclosed charge versus external-charge cancellation."
     },
     {
       "entry": "EE|Maxwell field equations",
@@ -320,7 +398,9 @@
         "F117-5",
         "F117-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "revised method",
+      "reviewNote": "Revised to solve coefficient for charge-free field."
     },
     {
       "entry": "EE|Open-delta transformer bank capacity",
@@ -328,7 +408,9 @@
         "F147-3",
         "F147-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Derating after loss of a closed-delta unit versus rating two installed units."
     },
     {
       "entry": "EE|Circuit breaker three-phase apparent interrupting power",
@@ -336,7 +418,9 @@
         "F170-3",
         "F170-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Ratio across bus voltages versus direct fault MVA."
     },
     {
       "entry": "EE|Measurement error and percentage error",
@@ -344,7 +428,9 @@
         "F171-2",
         "F171-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "revised method",
+      "reviewNote": "Revised to allowable reading interval rather than direct signed error."
     },
     {
       "entry": "EE|Negative-feedback closed-loop gain",
@@ -352,7 +438,9 @@
         "F173-2",
         "F173-4"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Complex frequency-domain division versus unity static feedback."
     },
     {
       "entry": "EE|Negative-feedback closed-loop gain",
@@ -360,7 +448,9 @@
         "F173-2",
         "F173-1"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retain for now; further diversity review",
+      "reviewNote": "Unity limit versus nonunity feedback factor; may be strengthened."
     },
     {
       "entry": "EE|Relative experimental discrepancy",
@@ -368,7 +458,9 @@
         "F175-2",
         "F175-3"
       ],
-      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+      "reason": "same normalized formula; compare target, assumptions and solution method manually",
+      "disposition": "retained with distinct condition or task",
+      "reviewNote": "Negative reference magnitude versus undefined zero reference."
     }
   ],
   "limitations": "Same formula can legitimately test a different unknown or condition; candidates are not confirmed duplicates. Numeric audit only covers listed questions; does not certify the full bank.",
@@ -1010,5 +1102,20 @@
     "reuseCandidates": 46,
     "numericChecks": 63,
     "passed": 63
+  },
+  "methodReview": {
+    "candidatePairsReviewed": 46,
+    "questionsRevised": [
+      "F14-5",
+      "F26-2",
+      "F96-3",
+      "F189-2",
+      "F164-2",
+      "F117-5",
+      "F171-2",
+      "F178-3",
+      "F86-2"
+    ],
+    "limitation": "Candidate review is targeted; no exhaustive semantic all-pairs equivalence proof. Reverse or condition-based uses count as distinct practice skills."
   }
 }
