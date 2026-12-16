@@ -1,0 +1,2829 @@
+{
+  "schemaVersion": 1,
+  "status": "question-writing phase only; solutions, independent review and integration pending",
+  "sourceVaultBlob": "e3484e87c1ddc8b29baa084e2fe423a3efa2c50b",
+  "createdDate": "2026-12-16",
+  "questionCount": 102,
+  "entries": [
+    {
+      "cat": "EE",
+      "topic": "Synchronous machines",
+      "title": "Alternator winding factors and generated EMF",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F103-2",
+          "approach": "pitch factor",
+          "question": "A winding is short-pitched by 60 electrical degrees. Find pitch factor.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1/2"
+            },
+            {
+              "key": "B",
+              "text": "√3/2"
+            },
+            {
+              "key": "C",
+              "text": "√3/3"
+            },
+            {
+              "key": "D",
+              "text": "1"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F103-3",
+          "approach": "distribution factor",
+          "question": "An alternator has two slots per pole per phase and slot angle 60 electrical degrees. Find distribution factor.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "√3/2"
+            },
+            {
+              "key": "B",
+              "text": "1/2"
+            },
+            {
+              "key": "C",
+              "text": "1"
+            },
+            {
+              "key": "D",
+              "text": "√3/3"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F103-4",
+          "approach": "reverse flux",
+          "question": "An alternator produces 444 V RMS per phase at 50 Hz, with 200 series turns and winding factor 1. Find sinusoidal peak flux per pole.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.02 Wb"
+            },
+            {
+              "key": "B",
+              "text": "0.005 Wb"
+            },
+            {
+              "key": "C",
+              "text": "0.04 Wb"
+            },
+            {
+              "key": "D",
+              "text": "0.01 Wb"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F103-5",
+          "approach": "line voltage connection",
+          "question": "An alternator generates 230 V RMS per phase in a balanced wye connection. Find line-to-line voltage.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "230 V"
+            },
+            {
+              "key": "B",
+              "text": "132.79 V"
+            },
+            {
+              "key": "C",
+              "text": "398.37 V"
+            },
+            {
+              "key": "D",
+              "text": "460 V"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Synchronous machines",
+      "title": "Synchronous impedance test",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F104-2",
+          "approach": "wye line to phase conversion",
+          "question": "A wye-connected alternator gives 416 V line-to-line open-circuit voltage and 20 A line short-circuit current at same excitation. Find synchronous impedance magnitude per phase.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12.009 Ω"
+            },
+            {
+              "key": "B",
+              "text": "20.8 Ω"
+            },
+            {
+              "key": "C",
+              "text": "6.004 Ω"
+            },
+            {
+              "key": "D",
+              "text": "36.027 Ω"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F104-3",
+          "approach": "delta conversion",
+          "question": "A delta-connected alternator gives 120 V line-to-line open-circuit voltage and 20√3 A line short-circuit current. Find phase synchronous impedance magnitude.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2√3 Ω"
+            },
+            {
+              "key": "B",
+              "text": "3 Ω"
+            },
+            {
+              "key": "C",
+              "text": "12 Ω"
+            },
+            {
+              "key": "D",
+              "text": "6 Ω"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F104-4",
+          "approach": "reverse short circuit",
+          "question": "At same excitation, phase open-circuit EMF is 180 V and synchronous impedance magnitude 15 Ω. Find phase short-circuit current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "15 A"
+            },
+            {
+              "key": "B",
+              "text": "10 A"
+            },
+            {
+              "key": "C",
+              "text": "12 A"
+            },
+            {
+              "key": "D",
+              "text": "27 A"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F104-5",
+          "approach": "resistance significance",
+          "question": "A synchronous impedance magnitude is 5 Ω and armature resistance 3 Ω. Find synchronous reactance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2 Ω"
+            },
+            {
+              "key": "B",
+              "text": "4 Ω"
+            },
+            {
+              "key": "C",
+              "text": "8 Ω"
+            },
+            {
+              "key": "D",
+              "text": "√34 Ω"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Induction motors",
+      "title": "Wye-delta starting ratios",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F105-2",
+          "approach": "starting torque ratio",
+          "question": "A delta-rated motor has direct-on-line delta starting torque 120 N·m. Estimate wye starting torque under unchanged standstill impedance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "69.28 N·m"
+            },
+            {
+              "key": "B",
+              "text": "120 N·m"
+            },
+            {
+              "key": "C",
+              "text": "360 N·m"
+            },
+            {
+              "key": "D",
+              "text": "40 N·m"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F105-3",
+          "approach": "reverse direct starting current",
+          "question": "A wye-started delta-rated motor draws 25 A line current. Estimate direct delta starting line current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "25√3 A"
+            },
+            {
+              "key": "B",
+              "text": "8.333 A"
+            },
+            {
+              "key": "C",
+              "text": "75 A"
+            },
+            {
+              "key": "D",
+              "text": "25/√3 A"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F105-4",
+          "approach": "phase voltage comparison",
+          "question": "A motor rated for delta operation at 400 V line voltage is temporarily connected in wye at same supply. Find voltage per winding.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "400 V"
+            },
+            {
+              "key": "B",
+              "text": "230.94 V"
+            },
+            {
+              "key": "C",
+              "text": "133.33 V"
+            },
+            {
+              "key": "D",
+              "text": "692.82 V"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F105-5",
+          "approach": "winding current ratio",
+          "question": "Same line voltage and identical standstill phase impedance; find wye winding current divided by delta winding current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1/√3"
+            },
+            {
+              "key": "B",
+              "text": "1/3"
+            },
+            {
+              "key": "C",
+              "text": "√3"
+            },
+            {
+              "key": "D",
+              "text": "3"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Induction motors",
+      "title": "Blocked-rotor equivalent impedance",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F106-2",
+          "approach": "reactance extraction",
+          "question": "A wye-connected motor blocked-rotor test measures 60√3 V line voltage, 10 A line current and 900 W total input. Find equivalent phase reactance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3 Ω"
+            },
+            {
+              "key": "B",
+              "text": "6 Ω"
+            },
+            {
+              "key": "C",
+              "text": "√27 Ω"
+            },
+            {
+              "key": "D",
+              "text": "√45 Ω"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F106-3",
+          "approach": "delta current conversion",
+          "question": "A delta-connected motor draws 20√3 A line current in a balanced blocked-rotor test with 2400 W total input. Find equivalent resistance per phase.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "6 Ω"
+            },
+            {
+              "key": "B",
+              "text": "2 Ω"
+            },
+            {
+              "key": "C",
+              "text": "2/3 Ω"
+            },
+            {
+              "key": "D",
+              "text": "4 Ω"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F106-4",
+          "approach": "test power factor",
+          "question": "A balanced blocked-rotor test uses phase voltage 40 V and phase current 10 A, with total real input 600 W. Find test PF.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.5"
+            },
+            {
+              "key": "B",
+              "text": "0.25"
+            },
+            {
+              "key": "C",
+              "text": "0.866"
+            },
+            {
+              "key": "D",
+              "text": "0.75"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F106-5",
+          "approach": "reverse test voltage",
+          "question": "A simplified phase impedance magnitude is 5 Ω and desired phase current is 8 A. Find required phase voltage.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.6 V"
+            },
+            {
+              "key": "B",
+              "text": "13 V"
+            },
+            {
+              "key": "C",
+              "text": "64 V"
+            },
+            {
+              "key": "D",
+              "text": "40 V"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "DC machines",
+      "title": "DC motor speed and torque",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F107-2",
+          "approach": "field weakening speed",
+          "question": "A DC motor operates at constant back EMF. Its flux falls to 80% of original value. If initial speed is 1000 rpm, find new speed.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "800 rpm"
+            },
+            {
+              "key": "B",
+              "text": "1250 rpm"
+            },
+            {
+              "key": "C",
+              "text": "1000 rpm"
+            },
+            {
+              "key": "D",
+              "text": "1562.5 rpm"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F107-3",
+          "approach": "reverse armature torque current",
+          "question": "A DC machine has torque constant 1.5 N·m/A at fixed flux. Find armature current for developed torque 45 N·m.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "30 A"
+            },
+            {
+              "key": "B",
+              "text": "67.5 A"
+            },
+            {
+              "key": "C",
+              "text": "45 A"
+            },
+            {
+              "key": "D",
+              "text": "15 A"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F107-4",
+          "approach": "back EMF and flux change",
+          "question": "Motor back EMF changes from 200 V to 180 V while flux changes from 0.02 Wb to 0.015 Wb. Initial speed is 1000 rpm. Find new speed.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "900 rpm"
+            },
+            {
+              "key": "B",
+              "text": "675 rpm"
+            },
+            {
+              "key": "C",
+              "text": "1333 rpm"
+            },
+            {
+              "key": "D",
+              "text": "1200 rpm"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F107-5",
+          "approach": "shaft versus developed torque",
+          "question": "A DC motor develops 50 N·m electromagnetic torque while rotational losses require 5 N·m. Find shaft torque.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "55 N·m"
+            },
+            {
+              "key": "B",
+              "text": "50 N·m"
+            },
+            {
+              "key": "C",
+              "text": "45 N·m"
+            },
+            {
+              "key": "D",
+              "text": "10 N·m"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "DC machines",
+      "title": "Armature winding paths and current",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F108-2",
+          "approach": "wave winding paths",
+          "question": "A six-pole duplex wave-wound DC machine carries 80 A total armature current. Find current per parallel path.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "20 A"
+            },
+            {
+              "key": "B",
+              "text": "6.667 A"
+            },
+            {
+              "key": "C",
+              "text": "40 A"
+            },
+            {
+              "key": "D",
+              "text": "13.333 A"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F108-3",
+          "approach": "reverse multiplicity",
+          "question": "A six-pole lap-wound machine has 18 parallel paths. Find winding multiplicity.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2 (duplex)"
+            },
+            {
+              "key": "B",
+              "text": "6 (sextuplex)"
+            },
+            {
+              "key": "C",
+              "text": "1 (simplex)"
+            },
+            {
+              "key": "D",
+              "text": "3 (triplex)"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "DC machines",
+      "title": "Hysteresis and eddy current loss scaling",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F109-2",
+          "approach": "flux-density scaling",
+          "question": "At fixed frequency and geometry, peak flux density doubles. With hysteresis exponent n=2, what are hysteresis and classical eddy loss factors?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2 and 4"
+            },
+            {
+              "key": "B",
+              "text": "4 and 2"
+            },
+            {
+              "key": "C",
+              "text": "2 and 2"
+            },
+            {
+              "key": "D",
+              "text": "4 and 4"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F109-3",
+          "approach": "lamination thickness",
+          "question": "At fixed frequency and flux density, lamination thickness decreases to half. Find classical eddy loss ratio new/old.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1/2"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "1/4"
+            },
+            {
+              "key": "D",
+              "text": "4"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F109-4",
+          "approach": "separate loss components",
+          "question": "At a reference frequency core hysteresis loss is 60 W and eddy loss 40 W. Frequency doubles while flux density is held constant. Find total new loss.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "200 W"
+            },
+            {
+              "key": "B",
+              "text": "280 W"
+            },
+            {
+              "key": "C",
+              "text": "400 W"
+            },
+            {
+              "key": "D",
+              "text": "220 W"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F109-5",
+          "approach": "reverse frequency identification",
+          "question": "At fixed peak flux density and lamination thickness, measured classical eddy loss increases from 25 W to 100 W. Find frequency ratio.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "4"
+            },
+            {
+              "key": "C",
+              "text": "1/2"
+            },
+            {
+              "key": "D",
+              "text": "16"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Magnetic force and coil torque",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F110-2",
+          "approach": "moving charge",
+          "question": "A particle of charge magnitude 2 μC moves at 100 m/s perpendicular to a 0.5 T magnetic field. Find force magnitude.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10 μN"
+            },
+            {
+              "key": "B",
+              "text": "200 μN"
+            },
+            {
+              "key": "C",
+              "text": "100 μN"
+            },
+            {
+              "key": "D",
+              "text": "1 μN"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F110-3",
+          "approach": "oblique conductor",
+          "question": "A 0.5 m conductor carries 6 A at 30° to a uniform 0.4 T field. Find force magnitude.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.2 N"
+            },
+            {
+              "key": "B",
+              "text": "0.6 N"
+            },
+            {
+              "key": "C",
+              "text": "0.3 N"
+            },
+            {
+              "key": "D",
+              "text": "2.4 N"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F110-4",
+          "approach": "coil torque",
+          "question": "A 50-turn coil of area 0.02 m² carries 2 A in 0.5 T field; its normal is perpendicular to field. Find torque.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1 N·m"
+            },
+            {
+              "key": "B",
+              "text": "0.5 N·m"
+            },
+            {
+              "key": "C",
+              "text": "2 N·m"
+            },
+            {
+              "key": "D",
+              "text": "0 N·m"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F110-5",
+          "approach": "zero torque orientation",
+          "question": "A current loop's magnetic moment is parallel to a uniform magnetic field. Find torque magnitude.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "NBIA"
+            },
+            {
+              "key": "B",
+              "text": "NBIA/2"
+            },
+            {
+              "key": "C",
+              "text": "2NBIA"
+            },
+            {
+              "key": "D",
+              "text": "0"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Magnetic field of wire, coil and solenoid",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F111-2",
+          "approach": "long straight wire",
+          "question": "A long wire in air carries 10 A. Find B at radius 0.05 m using μ0=4π×10⁻⁷.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "20 μT"
+            },
+            {
+              "key": "B",
+              "text": "40 μT"
+            },
+            {
+              "key": "C",
+              "text": "80 μT"
+            },
+            {
+              "key": "D",
+              "text": "4 μT"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F111-3",
+          "approach": "circular coil center",
+          "question": "A 20-turn circular air-core coil of radius 0.1 m carries 2 A. Find center B using μ0=4π×10⁻⁷.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "251.33 μT"
+            },
+            {
+              "key": "B",
+              "text": "125.66 μT"
+            },
+            {
+              "key": "C",
+              "text": "40 μT"
+            },
+            {
+              "key": "D",
+              "text": "80 μT"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F111-4",
+          "approach": "reverse solenoid turns",
+          "question": "An ideal long solenoid length 0.5 m carries 2 A. Required B=400π μT in air. Find turns.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100"
+            },
+            {
+              "key": "B",
+              "text": "500"
+            },
+            {
+              "key": "C",
+              "text": "50"
+            },
+            {
+              "key": "D",
+              "text": "250"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F111-5",
+          "approach": "permeability scaling",
+          "question": "A homogeneous linear magnetic medium replaces air, with relative permeability 20 and unchanged geometry/current. Under ideal long-solenoid model, find B ratio.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1/20"
+            },
+            {
+              "key": "B",
+              "text": "400"
+            },
+            {
+              "key": "C",
+              "text": "20"
+            },
+            {
+              "key": "D",
+              "text": "√20"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Toroid and parallel conductor force",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F112-2",
+          "approach": "toroidal field",
+          "question": "An ideal air-core toroid has 100 turns, current 2 A and mean radius 0.1 m. Using μ0=4π×10⁻⁷, find field at mean radius.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.4 mT"
+            },
+            {
+              "key": "B",
+              "text": "0.2 mT"
+            },
+            {
+              "key": "C",
+              "text": "4 mT"
+            },
+            {
+              "key": "D",
+              "text": "0.04 mT"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F112-3",
+          "approach": "opposite wire current",
+          "question": "Two long parallel wires carry equal currents in opposite directions. What is the direction of their mutual force?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Attractive"
+            },
+            {
+              "key": "B",
+              "text": "Zero for equal current"
+            },
+            {
+              "key": "C",
+              "text": "Along the wire axes"
+            },
+            {
+              "key": "D",
+              "text": "Repulsive"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F112-4",
+          "approach": "reverse separation",
+          "question": "Two long air-spaced wires each carry 10 A. Force magnitude per length is 2×10⁻⁴ N/m. Find separation.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.01 m"
+            },
+            {
+              "key": "B",
+              "text": "1 m"
+            },
+            {
+              "key": "C",
+              "text": "0.1 m"
+            },
+            {
+              "key": "D",
+              "text": "0.2 m"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F112-5",
+          "approach": "radial toroid change",
+          "question": "At fixed current, turns and permeability in ideal toroid, compare field at radius 0.15 m with field at 0.10 m.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3/2"
+            },
+            {
+              "key": "B",
+              "text": "2/3"
+            },
+            {
+              "key": "C",
+              "text": "4/9"
+            },
+            {
+              "key": "D",
+              "text": "1"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Faraday induction and motional EMF",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F113-2",
+          "approach": "flux time derivative",
+          "question": "A 50-turn coil links Φ(t)=0.01t² Wb per turn. Find signed EMF at t=2 s with reference e=−N dΦ/dt.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2 V"
+            },
+            {
+              "key": "B",
+              "text": "−1 V"
+            },
+            {
+              "key": "C",
+              "text": "−4 V"
+            },
+            {
+              "key": "D",
+              "text": "−2 V"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F113-3",
+          "approach": "motional EMF",
+          "question": "A 0.4 m conductor moves at 5 m/s perpendicular to 0.3 T field, with length along v×B. Find induced EMF magnitude.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.24 V"
+            },
+            {
+              "key": "B",
+              "text": "1.5 V"
+            },
+            {
+              "key": "C",
+              "text": "0.6 V"
+            },
+            {
+              "key": "D",
+              "text": "6 V"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F113-4",
+          "approach": "reverse speed",
+          "question": "A 0.5 m conductor in 0.4 T field produces 1 V motional EMF in perpendicular geometry. Find speed.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2 m/s"
+            },
+            {
+              "key": "B",
+              "text": "5 m/s"
+            },
+            {
+              "key": "C",
+              "text": "0.2 m/s"
+            },
+            {
+              "key": "D",
+              "text": "10 m/s"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F113-5",
+          "approach": "Lenz direction",
+          "question": "A magnetic flux directed into the page through a closed conducting loop increases. Which direction is induced magnetic field?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Out of the page"
+            },
+            {
+              "key": "B",
+              "text": "Into the page"
+            },
+            {
+              "key": "C",
+              "text": "Tangent to the loop only"
+            },
+            {
+              "key": "D",
+              "text": "No induced field"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Mutual and coupled inductance",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F114-2",
+          "approach": "series aiding",
+          "question": "Two coupled coils L1=8 mH, L2=12 mH and M=3 mH are series aiding. Find equivalent inductance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "14 mH"
+            },
+            {
+              "key": "B",
+              "text": "20 mH"
+            },
+            {
+              "key": "C",
+              "text": "26 mH"
+            },
+            {
+              "key": "D",
+              "text": "23 mH"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F114-3",
+          "approach": "series opposing",
+          "question": "Coils L1=10 mH, L2=6 mH and M=2 mH are series opposing. Find equivalent inductance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "20 mH"
+            },
+            {
+              "key": "B",
+              "text": "12 mH"
+            },
+            {
+              "key": "C",
+              "text": "16 mH"
+            },
+            {
+              "key": "D",
+              "text": "14 mH"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F114-4",
+          "approach": "reverse coupling",
+          "question": "Two coils of 4 mH and 16 mH have mutual inductance 6 mH. Find coupling coefficient.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.75"
+            },
+            {
+              "key": "B",
+              "text": "0.375"
+            },
+            {
+              "key": "C",
+              "text": "1.5"
+            },
+            {
+              "key": "D",
+              "text": "0.5"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F114-5",
+          "approach": "parallel coupling",
+          "question": "Two coils L1=6 mH, L2=6 mH, M=2 mH are connected in parallel with dotted terminals together. Find equivalent inductance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2 mH"
+            },
+            {
+              "key": "B",
+              "text": "3 mH"
+            },
+            {
+              "key": "C",
+              "text": "8 mH"
+            },
+            {
+              "key": "D",
+              "text": "4 mH"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Gauss law and electric field",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F115-2",
+          "approach": "closed surface flux",
+          "question": "A closed Gaussian surface encloses 6 nC free charge. Find net outward electric flux of D.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0 nC"
+            },
+            {
+              "key": "B",
+              "text": "6 nC"
+            },
+            {
+              "key": "C",
+              "text": "6/ε0 nC"
+            },
+            {
+              "key": "D",
+              "text": "12 nC"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F115-3",
+          "approach": "infinite sheet",
+          "question": "An isolated infinite charge sheet in vacuum has surface charge density 2ε0×100 C/m², where ε0 is vacuum permittivity. Find field magnitude on either side.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100 V/m"
+            },
+            {
+              "key": "B",
+              "text": "200 V/m"
+            },
+            {
+              "key": "C",
+              "text": "50 V/m"
+            },
+            {
+              "key": "D",
+              "text": "0 V/m"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F115-4",
+          "approach": "reverse line charge",
+          "question": "An infinite line charge in a homogeneous medium ε=10⁻¹¹ F/m produces E=100 V/m at r=0.2 m. Find charge density.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.2 nC/m"
+            },
+            {
+              "key": "B",
+              "text": "0.628 nC/m"
+            },
+            {
+              "key": "C",
+              "text": "12.57 nC/m"
+            },
+            {
+              "key": "D",
+              "text": "1.257 nC/m"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F115-5",
+          "approach": "external charges and net flux",
+          "question": "A closed Gaussian surface has no enclosed free charge but external point charges exist. Find net outward D flux.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Nonzero in all cases"
+            },
+            {
+              "key": "B",
+              "text": "Equal to total external charge"
+            },
+            {
+              "key": "C",
+              "text": "0"
+            },
+            {
+              "key": "D",
+              "text": "Undefined"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Potential gradient and Poisson equation",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F116-2",
+          "approach": "three-dimensional gradient",
+          "question": "For V=2x²+3y−4z volts, find electric field at (1,0,0).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "(−4,−3,4) V/m"
+            },
+            {
+              "key": "B",
+              "text": "(4,3,−4) V/m"
+            },
+            {
+              "key": "C",
+              "text": "(−2,−3,4) V/m"
+            },
+            {
+              "key": "D",
+              "text": "(−4,0,0) V/m"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F116-3",
+          "approach": "Poisson charge density",
+          "question": "In constant permittivity ε=2×10⁻¹¹ F/m, V=5x² volts. Find volume charge density.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "+2×10⁻¹⁰ C/m³"
+            },
+            {
+              "key": "B",
+              "text": "−1×10⁻¹⁰ C/m³"
+            },
+            {
+              "key": "C",
+              "text": "0"
+            },
+            {
+              "key": "D",
+              "text": "−2×10⁻¹⁰ C/m³"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F116-4",
+          "approach": "Laplace condition",
+          "question": "Which electrostatic potential satisfies Laplace equation everywhere in a charge-free homogeneous region?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "V=x²+y²"
+            },
+            {
+              "key": "B",
+              "text": "V=x²+z²"
+            },
+            {
+              "key": "C",
+              "text": "V=x²−y²"
+            },
+            {
+              "key": "D",
+              "text": "V=3x²"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F116-5",
+          "approach": "potential difference uniform field",
+          "question": "A uniform electric field E=20 V/m in +x direction extends from x=0 to x=3 m. Find V(3)−V(0).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "60 V"
+            },
+            {
+              "key": "B",
+              "text": "−60 V"
+            },
+            {
+              "key": "C",
+              "text": "20 V"
+            },
+            {
+              "key": "D",
+              "text": "−20 V"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Maxwell field equations",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F117-2",
+          "approach": "magnetic divergence",
+          "question": "Which vector magnetic flux density satisfies ∇·B=0?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "B=(x,y,0)"
+            },
+            {
+              "key": "B",
+              "text": "B=(0,0,z)"
+            },
+            {
+              "key": "C",
+              "text": "B=(2x,0,0)"
+            },
+            {
+              "key": "D",
+              "text": "B=(x,−y,0)"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F117-3",
+          "approach": "Faraday curl",
+          "question": "At a point, ∂B/∂t=(0,0,3) T/s. Find curl E.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "(0,0,3) V/m²"
+            },
+            {
+              "key": "B",
+              "text": "(3,0,0) V/m²"
+            },
+            {
+              "key": "C",
+              "text": "(0,0,−3) V/m²"
+            },
+            {
+              "key": "D",
+              "text": "(0,0,0) V/m²"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F117-4",
+          "approach": "displacement current term",
+          "question": "At a point Jf=(2,0,0) A/m² and ∂D/∂t=(0,3,0) A/m². Find ∇×H.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "(2,−3,0) A/m²"
+            },
+            {
+              "key": "B",
+              "text": "(2,3,0) A/m²"
+            },
+            {
+              "key": "C",
+              "text": "(0,3,0) A/m²"
+            },
+            {
+              "key": "D",
+              "text": "(5,0,0) A/m²"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F117-5",
+          "approach": "charge from divergence",
+          "question": "A medium has D=(2x,3y,−z) C/m². Find free volume charge density.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4 C/m³"
+            },
+            {
+              "key": "B",
+              "text": "6 C/m³"
+            },
+            {
+              "key": "C",
+              "text": "0 C/m³"
+            },
+            {
+              "key": "D",
+              "text": "−4 C/m³"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Wave propagation and skin depth",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F118-2",
+          "approach": "attenuation depth",
+          "question": "A field decays as e^(−αz) with α=50 Np/m. Find amplitude penetration depth to 1/e.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "50 m"
+            },
+            {
+              "key": "B",
+              "text": "0.04 m"
+            },
+            {
+              "key": "C",
+              "text": "0.02 m"
+            },
+            {
+              "key": "D",
+              "text": "0.01 m"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F118-3",
+          "approach": "phase velocity",
+          "question": "A wave has ω=2×10⁸ rad/s and β=4 rad/m. Find phase velocity.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8×10⁸ m/s"
+            },
+            {
+              "key": "B",
+              "text": "5×10⁷ m/s"
+            },
+            {
+              "key": "C",
+              "text": "2×10⁸ m/s"
+            },
+            {
+              "key": "D",
+              "text": "2×10⁷ m/s"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F118-4",
+          "approach": "complex propagation constant",
+          "question": "A wave has propagation constant γ=3+j40 per metre. Identify α and β.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "α=3 Np/m; β=40 rad/m"
+            },
+            {
+              "key": "B",
+              "text": "α=40 Np/m; β=3 rad/m"
+            },
+            {
+              "key": "C",
+              "text": "α=43 Np/m; β=0"
+            },
+            {
+              "key": "D",
+              "text": "α=0; β=43 rad/m"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F118-5",
+          "approach": "lossless limit",
+          "question": "In an ideal lossless medium with positive real μ and ε, what is attenuation constant?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "β"
+            },
+            {
+              "key": "B",
+              "text": "1/β"
+            },
+            {
+              "key": "C",
+              "text": "∞"
+            },
+            {
+              "key": "D",
+              "text": "0 Np/m"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power plant engineering",
+      "title": "Boiler horsepower and evaporation equivalent",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F126-2",
+          "approach": "steam mass flow and enthalpy",
+          "question": "Steam generator transfers heat at 2 kg/s with specific enthalpy rise 2000 kJ/kg. Find thermal output.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1000 kW"
+            },
+            {
+              "key": "B",
+              "text": "2000 kW"
+            },
+            {
+              "key": "C",
+              "text": "4000 kW"
+            },
+            {
+              "key": "D",
+              "text": "4 kW"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F126-3",
+          "approach": "reverse boiler rating",
+          "question": "A boiler is rated at 50 boiler hp; use 9.81 thermal kW per boiler hp. Find thermal rating.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "37.3 kW"
+            },
+            {
+              "key": "B",
+              "text": "490.5 kW"
+            },
+            {
+              "key": "C",
+              "text": "50 kW"
+            },
+            {
+              "key": "D",
+              "text": "981 kW"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "DC machines",
+      "title": "DC motor starting resistance",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F145-2",
+          "approach": "reverse starting current",
+          "question": "A DC motor at standstill has armature resistance 0.4 Ω and starting series resistance 3.6 Ω across 200 V. Find starting current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "500 A"
+            },
+            {
+              "key": "B",
+              "text": "55.56 A"
+            },
+            {
+              "key": "C",
+              "text": "20 A"
+            },
+            {
+              "key": "D",
+              "text": "50 A"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F145-3",
+          "approach": "no starting resistance",
+          "question": "At standstill, a DC motor has armature resistance 0.25 Ω and 100 V supply, no series resistor. Find ideal initial current after electrical transient, assuming zero back EMF.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "25 A"
+            },
+            {
+              "key": "B",
+              "text": "100 A"
+            },
+            {
+              "key": "C",
+              "text": "400 A"
+            },
+            {
+              "key": "D",
+              "text": "0.4 A"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F145-4",
+          "approach": "running resistor step",
+          "question": "A DC motor has 120 V supply, instantaneous back EMF 60 V, armature resistance 1 Ω. To limit quasi-steady armature current to 15 A, find added series resistance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "7 Ω"
+            },
+            {
+              "key": "B",
+              "text": "3 Ω"
+            },
+            {
+              "key": "C",
+              "text": "4 Ω"
+            },
+            {
+              "key": "D",
+              "text": "8 Ω"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F145-5",
+          "approach": "resistor power rating calculation",
+          "question": "At a modeled starting current of 20 A, a 4 Ω external starting resistor dissipates how much instantaneous power?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1600 W"
+            },
+            {
+              "key": "B",
+              "text": "80 W"
+            },
+            {
+              "key": "C",
+              "text": "400 W"
+            },
+            {
+              "key": "D",
+              "text": "320 W"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Transformers",
+      "title": "Transformer short-circuit test (single phase)",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F146-2",
+          "approach": "impedance extraction",
+          "question": "A single-phase short-circuit test records 20 V, 10 A and 120 W. Find referred equivalent reactance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.2 Ω"
+            },
+            {
+              "key": "B",
+              "text": "2 Ω"
+            },
+            {
+              "key": "C",
+              "text": "1.6 Ω"
+            },
+            {
+              "key": "D",
+              "text": "0.8 Ω"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F146-3",
+          "approach": "reverse copper loss",
+          "question": "A referred winding equivalent resistance is 0.8 Ω. Find modeled copper loss at test current 5 A.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4 W"
+            },
+            {
+              "key": "B",
+              "text": "20 W"
+            },
+            {
+              "key": "C",
+              "text": "25 W"
+            },
+            {
+              "key": "D",
+              "text": "0.16 W"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F146-4",
+          "approach": "percent impedance",
+          "question": "Rated winding voltage is 240 V and voltage required for rated current during short-circuit test is 12 V. Find percent impedance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "5%"
+            },
+            {
+              "key": "B",
+              "text": "20%"
+            },
+            {
+              "key": "C",
+              "text": "0.05%"
+            },
+            {
+              "key": "D",
+              "text": "50%"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F146-5",
+          "approach": "test PF",
+          "question": "A single-phase short-circuit test measures 30 V, 8 A and 144 W. Find test power factor.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.8"
+            },
+            {
+              "key": "B",
+              "text": "0.5"
+            },
+            {
+              "key": "C",
+              "text": "1"
+            },
+            {
+              "key": "D",
+              "text": "0.6"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Transformers",
+      "title": "Open-delta transformer bank capacity",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F147-2",
+          "approach": "reverse unit capacity",
+          "question": "An ideal balanced open-delta bank must supply 60√3 kVA using two equal units. Find each unit rating.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "30 kVA"
+            },
+            {
+              "key": "B",
+              "text": "60 kVA"
+            },
+            {
+              "key": "C",
+              "text": "60√3 kVA"
+            },
+            {
+              "key": "D",
+              "text": "90 kVA"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F147-3",
+          "approach": "closed to open capacity",
+          "question": "Three equal 50 kVA transformers form closed delta. One unit is removed to operate ideal open delta. Find new balanced rating.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "86.60 kVA"
+            },
+            {
+              "key": "B",
+              "text": "100 kVA"
+            },
+            {
+              "key": "C",
+              "text": "150 kVA"
+            },
+            {
+              "key": "D",
+              "text": "75 kVA"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F147-4",
+          "approach": "utilization of installed rating",
+          "question": "Two identical units rated S each form an open delta. Find balanced bank rating divided by sum of the two unit ratings.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1/√3"
+            },
+            {
+              "key": "B",
+              "text": "1"
+            },
+            {
+              "key": "C",
+              "text": "1/2"
+            },
+            {
+              "key": "D",
+              "text": "√3/2"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F147-5",
+          "approach": "loading check",
+          "question": "Two 20 kVA units form ideal balanced open delta. Which balanced load is the largest among choices within bank kVA rating?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "35 kVA"
+            },
+            {
+              "key": "B",
+              "text": "40 kVA"
+            },
+            {
+              "key": "C",
+              "text": "34 kVA"
+            },
+            {
+              "key": "D",
+              "text": "60 kVA"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electronics",
+      "title": "Ideal full-wave bridge rectifier average voltage",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F167-2",
+          "approach": "RMS output",
+          "question": "An ideal full-wave bridge with no filter receives 24√2 V peak sinusoidal input. Find RMS output voltage.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "24√2 V"
+            },
+            {
+              "key": "B",
+              "text": "24 V"
+            },
+            {
+              "key": "C",
+              "text": "48 V"
+            },
+            {
+              "key": "D",
+              "text": "12 V"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F167-3",
+          "approach": "reverse average",
+          "question": "An ideal unfiltered full-wave bridge has DC average output 20 V. Find input peak voltage.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10π V"
+            },
+            {
+              "key": "B",
+              "text": "20π V"
+            },
+            {
+              "key": "C",
+              "text": "20√2 V"
+            },
+            {
+              "key": "D",
+              "text": "40/π V"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electronic communications",
+      "title": "AM modulation index and sidebands",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F168-2",
+          "approach": "sideband frequencies",
+          "question": "Conventional AM carrier is 1000 kHz with single-tone modulation 5 kHz. Find lower and upper sideband frequencies.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "995 kHz and 1005 kHz"
+            },
+            {
+              "key": "B",
+              "text": "990 kHz and 1010 kHz"
+            },
+            {
+              "key": "C",
+              "text": "1000 kHz and 1005 kHz"
+            },
+            {
+              "key": "D",
+              "text": "5 kHz and 1000 kHz"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F168-3",
+          "approach": "bandwidth",
+          "question": "Conventional single-tone AM modulating frequency is 4 kHz. Find occupied ideal sideband span.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4 kHz"
+            },
+            {
+              "key": "B",
+              "text": "2 kHz"
+            },
+            {
+              "key": "C",
+              "text": "16 kHz"
+            },
+            {
+              "key": "D",
+              "text": "8 kHz"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F168-4",
+          "approach": "reverse envelope minimum",
+          "question": "Conventional AM has envelope maximum 9 V and modulation index 0.5. Find envelope minimum.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4.5 V"
+            },
+            {
+              "key": "B",
+              "text": "6 V"
+            },
+            {
+              "key": "C",
+              "text": "3 V"
+            },
+            {
+              "key": "D",
+              "text": "1.5 V"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F168-5",
+          "approach": "modulation percentage",
+          "question": "Conventional AM envelope extrema are 12 V and 4 V. Express modulation index as percentage.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "33.33%"
+            },
+            {
+              "key": "B",
+              "text": "50%"
+            },
+            {
+              "key": "C",
+              "text": "66.67%"
+            },
+            {
+              "key": "D",
+              "text": "75%"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Industrial electronics",
+      "title": "Ideal buck converter duty ratio",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F169-2",
+          "approach": "reverse input voltage",
+          "question": "Ideal CCM buck has duty ratio 0.3 and output 9 V. Find input voltage.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2.7 V"
+            },
+            {
+              "key": "B",
+              "text": "12 V"
+            },
+            {
+              "key": "C",
+              "text": "27 V"
+            },
+            {
+              "key": "D",
+              "text": "30 V"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F169-3",
+          "approach": "switch on-time",
+          "question": "An ideal CCM buck switches at 100 kHz with duty ratio 0.4. Find switch on-time.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10 μs"
+            },
+            {
+              "key": "B",
+              "text": "6 μs"
+            },
+            {
+              "key": "C",
+              "text": "4 μs"
+            },
+            {
+              "key": "D",
+              "text": "40 μs"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electrical apparatus and devices",
+      "title": "Circuit breaker three-phase apparent interrupting power",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F170-2",
+          "approach": "reverse symmetrical current",
+          "question": "At 10 kV line voltage, balanced symmetrical fault level is 50√3 MVA. Find RMS fault current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8.66 kA"
+            },
+            {
+              "key": "B",
+              "text": "10 kA"
+            },
+            {
+              "key": "C",
+              "text": "5 kA"
+            },
+            {
+              "key": "D",
+              "text": "2.5 kA"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F170-3",
+          "approach": "fault level comparison",
+          "question": "Two buses have same 8 kA symmetrical fault current; bus A voltage is 11 kV and bus B 22 kV. Find ratio of apparent fault powers B/A.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1/2"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "4"
+            },
+            {
+              "key": "D",
+              "text": "1"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Instrumentation",
+      "title": "Measurement error and percentage error",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F171-2",
+          "approach": "negative error",
+          "question": "Reference resistance is 50 Ω and indicated resistance 48 Ω. Find signed percentage error.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "+4%"
+            },
+            {
+              "key": "B",
+              "text": "−4%"
+            },
+            {
+              "key": "C",
+              "text": "−2%"
+            },
+            {
+              "key": "D",
+              "text": "−4.167%"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F171-3",
+          "approach": "reverse indication",
+          "question": "Reference current 20 A has signed indication error +5%. Find indicated current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "21 A"
+            },
+            {
+              "key": "B",
+              "text": "19 A"
+            },
+            {
+              "key": "C",
+              "text": "20.05 A"
+            },
+            {
+              "key": "D",
+              "text": "25 A"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Instrumentation",
+      "title": "Current transformer ratio (ideal)",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F172-2",
+          "approach": "reverse primary current",
+          "question": "An ideal 400:5 current transformer supplies 3 A secondary current. Find primary current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "240 A"
+            },
+            {
+              "key": "B",
+              "text": "150 A"
+            },
+            {
+              "key": "C",
+              "text": "666.67 A"
+            },
+            {
+              "key": "D",
+              "text": "80 A"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F172-3",
+          "approach": "turns relation",
+          "question": "An ideal CT has one primary turn and rated ratio 100:5 A. Find secondary turns.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "5"
+            },
+            {
+              "key": "B",
+              "text": "100"
+            },
+            {
+              "key": "C",
+              "text": "0.05"
+            },
+            {
+              "key": "D",
+              "text": "20"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Feedback control systems",
+      "title": "Negative-feedback closed-loop gain",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F173-2",
+          "approach": "unity feedback",
+          "question": "Forward gain is 99 with unity negative feedback. Find closed-loop gain.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "99"
+            },
+            {
+              "key": "B",
+              "text": "1"
+            },
+            {
+              "key": "C",
+              "text": "0.01"
+            },
+            {
+              "key": "D",
+              "text": "0.99"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F173-3",
+          "approach": "reverse feedback gain",
+          "question": "A real static negative-feedback system has forward gain 20 and desired closed-loop gain 4. Find feedback gain H.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.25"
+            },
+            {
+              "key": "B",
+              "text": "0.8"
+            },
+            {
+              "key": "C",
+              "text": "0.2"
+            },
+            {
+              "key": "D",
+              "text": "4"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F173-4",
+          "approach": "frequency-domain evaluation",
+          "question": "At a given frequency G=4 and H=j0.25. Find complex closed-loop gain.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2+j2"
+            },
+            {
+              "key": "B",
+              "text": "2−j2"
+            },
+            {
+              "key": "C",
+              "text": "4−j4"
+            },
+            {
+              "key": "D",
+              "text": "4+j4"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F173-5",
+          "approach": "high loop gain limit",
+          "question": "For fixed nonzero positive H and real G→∞ under stable static negative-feedback model, what does T approach?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1/H"
+            },
+            {
+              "key": "B",
+              "text": "H"
+            },
+            {
+              "key": "C",
+              "text": "0"
+            },
+            {
+              "key": "D",
+              "text": "∞"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Feedback control systems",
+      "title": "Second-order damping ratio and natural frequency",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F174-2",
+          "approach": "critical damping recognition",
+          "question": "A standard second-order denominator is s²+8s+16. Find damping ratio and classification.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "ζ=0.5; underdamped"
+            },
+            {
+              "key": "B",
+              "text": "ζ=2; overdamped"
+            },
+            {
+              "key": "C",
+              "text": "ζ=1; critically damped"
+            },
+            {
+              "key": "D",
+              "text": "ζ=0; undamped"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F174-3",
+          "approach": "reverse coefficient design",
+          "question": "Desired natural frequency 10 rad/s and damping ratio 0.2. Find standard monic denominator.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "s²+2s+10"
+            },
+            {
+              "key": "B",
+              "text": "s²+4s+100"
+            },
+            {
+              "key": "C",
+              "text": "s²+20s+100"
+            },
+            {
+              "key": "D",
+              "text": "s²+0.4s+100"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F174-4",
+          "approach": "damped oscillation frequency",
+          "question": "A standard underdamped system has ωn=10 rad/s and ζ=0.6. Find damped natural frequency.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8 rad/s"
+            },
+            {
+              "key": "B",
+              "text": "6 rad/s"
+            },
+            {
+              "key": "C",
+              "text": "10 rad/s"
+            },
+            {
+              "key": "D",
+              "text": "4 rad/s"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F174-5",
+          "approach": "overdamped classification",
+          "question": "A standard second-order denominator is s²+10s+9. Determine damping classification.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Underdamped"
+            },
+            {
+              "key": "B",
+              "text": "Critically damped"
+            },
+            {
+              "key": "C",
+              "text": "Undamped"
+            },
+            {
+              "key": "D",
+              "text": "Overdamped"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Research methods",
+      "title": "Relative experimental discrepancy",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F175-2",
+          "approach": "reference absolute magnitude",
+          "question": "Observed value −8 and accepted reference −10. Find absolute relative discrepancy.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−20%"
+            },
+            {
+              "key": "B",
+              "text": "20%"
+            },
+            {
+              "key": "C",
+              "text": "25%"
+            },
+            {
+              "key": "D",
+              "text": "2%"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F175-3",
+          "approach": "zero reference limitation",
+          "question": "Observed value is 0.02 and reference is zero. What is absolute relative discrepancy based on division by reference magnitude?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Undefined"
+            },
+            {
+              "key": "B",
+              "text": "2%"
+            },
+            {
+              "key": "C",
+              "text": "100%"
+            },
+            {
+              "key": "D",
+              "text": "0%"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Three-phase distribution transformer rated current",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F176-2",
+          "approach": "reverse rated kVA",
+          "question": "A balanced three-phase transformer supplies rated 100 A line current at 400 V line voltage. Find rated apparent power.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "69.282 kVA"
+            },
+            {
+              "key": "B",
+              "text": "40 kVA"
+            },
+            {
+              "key": "C",
+              "text": "120 kVA"
+            },
+            {
+              "key": "D",
+              "text": "23.094 kVA"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F176-3",
+          "approach": "primary current comparison",
+          "question": "An ideal balanced 11 kV/400 V three-phase transformer has rated secondary line current 275 A. Find primary rated line current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "27.5 A"
+            },
+            {
+              "key": "B",
+              "text": "7.5 A"
+            },
+            {
+              "key": "C",
+              "text": "275 A"
+            },
+            {
+              "key": "D",
+              "text": "10 A"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    }
+  ]
+}
