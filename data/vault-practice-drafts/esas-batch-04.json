@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "question-writing phase only; solutions, independent review and integration pending",
+  "status": "80 worked and internally recalculated with answer-choice review; external review and integration pending",
   "sourceVaultBlob": "e3484e87c1ddc8b29baa084e2fe423a3efa2c50b",
   "createdDate": "2026-12-16",
   "questionCount": 80,
@@ -35,12 +35,35 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "ID≥1.15 max(IR,IB)",
+          "howToApproach": "Dominant current: Select larger stipulated current.",
+          "howToUseFormula": "Select larger stipulated current.",
+          "solutionSteps": [
+            "1.15×30=34.5 A."
+          ],
+          "finalAnswer": "34.5 A",
+          "commonMistake": "Do not sum currents.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "1.15×30=34.5 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F119-3",
           "approach": "reverse allowable current",
-          "question": "Using the same stipulated 115% rule, a disconnect has 46 A rating and rated-load current 35 A. What largest branch-selection current satisfies the simplified inequality?",
+          "question": "Using a stipulated disconnect rule of at least 115% of the larger of rated-load and branch-selection currents, a disconnect has 46 A rating and rated-load current 35 A. What largest branch-selection current satisfies the simplified inequality?",
           "choices": [
             {
               "key": "A",
@@ -60,7 +83,31 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "IB,max=ID/1.15 if IR≤ID/1.15",
+          "howToApproach": "Reverse allowable current: Invert factor; verify existing rated-load current.",
+          "howToUseFormula": "Invert factor; verify existing rated-load current.",
+          "solutionSteps": [
+            "46/1.15=40 A",
+            "35≤40 A."
+          ],
+          "finalAnswer": "40 A",
+          "commonMistake": "The rated-load current must also qualify.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "46/1.15=40 A; 35≤40 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -94,12 +141,35 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "If=1.25 Imax+ΣIother",
+          "howToApproach": "Largest motor identification: Weight only largest motor.",
+          "howToUseFormula": "Weight only largest motor.",
+          "solutionSteps": [
+            "1.25×32+8+15=63 A."
+          ],
+          "finalAnswer": "63 A",
+          "commonMistake": "Do not apply 125% to all motors.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "1.25×32+8+15=63 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F120-3",
           "approach": "reverse motor size",
-          "question": "Under that simplified rule a 65 A feeder supplies motors of 12 A, 8 A and unknown largest FLC. Find its maximum FLC.",
+          "question": "Under the classroom rule of 125% of largest motor FLC plus other FLCs, a 65 A feeder supplies motors of 12 A, 8 A and unknown largest FLC. Find its maximum FLC.",
           "choices": [
             {
               "key": "A",
@@ -119,7 +189,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Imax=(If−ΣIother)/1.25",
+          "howToApproach": "Reverse motor size: Subtract other motor currents first.",
+          "howToUseFormula": "Subtract other motor currents first.",
+          "solutionSteps": [
+            "(65−12−8)/1.25=36 A."
+          ],
+          "finalAnswer": "36 A",
+          "commonMistake": "Check 36 A is largest.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "(65−12−8)/1.25=36 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F120-4",
@@ -144,7 +237,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "If=1.25 Imax+ΣIother",
+          "howToApproach": "Equal largest motors: Only one tied largest motor receives extra weighting.",
+          "howToUseFormula": "Only one tied largest motor receives extra weighting.",
+          "solutionSteps": [
+            "1.25×16+16+16=52 A."
+          ],
+          "finalAnswer": "52 A",
+          "commonMistake": "Do not weight all three by 125%.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "1.25×16+16+16=52 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F120-5",
@@ -169,7 +285,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "If=1.25 Imax+ΣIother+Inonmotor",
+          "howToApproach": "Add nonmotor load: Add stipulated nonmotor demand separately.",
+          "howToUseFormula": "Add stipulated nonmotor demand separately.",
+          "solutionSteps": [
+            "25+15+10=50 A."
+          ],
+          "finalAnswer": "50 A",
+          "commonMistake": "Nonmotor load is at 100% in this problem.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "25+15+10=50 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -203,7 +342,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Ibound=3 Imax+ΣIother",
+          "howToApproach": "Stipulated fuse multiplier: Apply stated classroom factor.",
+          "howToUseFormula": "Apply stated classroom factor.",
+          "solutionSteps": [
+            "3×20+10+8=78 A."
+          ],
+          "finalAnswer": "78 A",
+          "commonMistake": "Not a general field sizing rule.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "3×20+10+8=78 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F121-3",
@@ -228,7 +390,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Ibranch=Ibound−ΣIother",
+          "howToApproach": "Reverse branch device: Rearrange the stated bound.",
+          "howToUseFormula": "Rearrange the stated bound.",
+          "solutionSteps": [
+            "90−25=65 A."
+          ],
+          "finalAnswer": "65 A",
+          "commonMistake": "Use FLC of remaining motors, not their breaker ratings.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "90−25=65 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F121-4",
@@ -253,7 +438,31 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Ibound=largest branch device+remaining motor FLC",
+          "howToApproach": "Compare allowable branch devices: Identify branch by device size, not FLC.",
+          "howToUseFormula": "Identify branch by device size, not FLC.",
+          "solutionSteps": [
+            "Largest device is 50 A on A",
+            "add B's 30 A=80 A."
+          ],
+          "finalAnswer": "80 A",
+          "commonMistake": "Do not select largest FLC as branch device.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "Largest device is 50 A on A; add B's 30 A=80 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F121-5",
@@ -278,7 +487,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Icandidate≤Ibound",
+          "howToApproach": "Check candidate device: Compare candidates with stipulated maximum.",
+          "howToUseFormula": "Compare candidates with stipulated maximum.",
+          "solutionSteps": [
+            "Only 60 A≤75 A."
+          ],
+          "finalAnswer": "60 A",
+          "commonMistake": "Do not round an upper bound upward.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "Only 60 A≤75 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -312,7 +544,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Inameplate,max=Iallow/1.15",
+          "howToApproach": "Reverse nameplate rating: Invert given conductor multiplier.",
+          "howToUseFormula": "Invert given conductor multiplier.",
+          "solutionSteps": [
+            "69/1.15=60 A."
+          ],
+          "finalAnswer": "60 A",
+          "commonMistake": "Actual installation needs code verification.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "69/1.15=60 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F122-3",
@@ -337,7 +592,31 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "IL=S/(√3 VLL); Imin=1.15 IL",
+          "howToApproach": "Three-phase nameplate calculation: Compute rated line current first.",
+          "howToUseFormula": "Compute rated line current first.",
+          "solutionSteps": [
+            "69282/(√3×400)≈100 A",
+            "×1.15=115 A."
+          ],
+          "finalAnswer": "115 A",
+          "commonMistake": "Use three-phase total VA.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "69282/(√3×400)≈100 A; ×1.15=115 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -371,7 +650,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Ifuse,bound=3 IP",
+          "howToApproach": "Primary fuse classroom bound: Apply stipulated primary multiplier.",
+          "howToUseFormula": "Apply stipulated primary multiplier.",
+          "solutionSteps": [
+            "3×40=120 A."
+          ],
+          "finalAnswer": "120 A",
+          "commonMistake": "A classroom bound is not an installed fuse rating.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "3×40=120 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F123-3",
@@ -396,7 +698,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "ICB,bound=2.5 IS",
+          "howToApproach": "Secondary breaker classroom bound: Apply given secondary multiplier.",
+          "howToUseFormula": "Apply given secondary multiplier.",
+          "solutionSteps": [
+            "2.5×80=200 A."
+          ],
+          "finalAnswer": "200 A",
+          "commonMistake": "Do not substitute primary current.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "2.5×80=200 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F123-4",
@@ -421,7 +746,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "S=√3 VLL IL",
+          "howToApproach": "Reverse apparent rating: Compute three-phase apparent power.",
+          "howToUseFormula": "Compute three-phase apparent power.",
+          "solutionSteps": [
+            "√3×480×50=41569.2 VA=41.57 kVA."
+          ],
+          "finalAnswer": "41.57 kVA",
+          "commonMistake": "Use line-to-line voltage.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "√3×480×50=41569.2 VA=41.57 kVA.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F123-5",
@@ -446,7 +794,31 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Ifuse,bound=3 IP; ICB,bound=2.5 IS",
+          "howToApproach": "Two-side comparison: Use separate stipulated factors.",
+          "howToUseFormula": "Use separate stipulated factors.",
+          "solutionSteps": [
+            "3×30=90 A",
+            "2.5×60=150 A."
+          ],
+          "finalAnswer": "90 A primary; 150 A secondary",
+          "commonMistake": "Do not exchange factors.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "3×30=90 A; 2.5×60=150 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -480,7 +852,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Irated,max=Iallow/1.35",
+          "howToApproach": "Reverse capacitor current: Invert classroom factor.",
+          "howToUseFormula": "Invert classroom factor.",
+          "solutionSteps": [
+            "54/1.35=40 A."
+          ],
+          "finalAnswer": "40 A",
+          "commonMistake": "Do not multiply allowable ampacity.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "54/1.35=40 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F124-3",
@@ -505,7 +900,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "I=Q/(√3 VLL); Imin=1.35 I",
+          "howToApproach": "Capacitor bank current: Convert kVAR to var and apply stated factor.",
+          "howToUseFormula": "Convert kVAR to var and apply stated factor.",
+          "solutionSteps": [
+            "12000/(√3×400)=17.3205 A",
+            "×1.35=23.3827 A."
+          ],
+          "finalAnswer": "23.38 A",
+          "commonMistake": "Do not treat kVAR as watts at unity PF.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "12000/(√3×400)=17.3205 A; ×1.35=23.3827 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -539,7 +958,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Imin=1.25 ΣIstring",
+          "howToApproach": "Parallel string aggregation: Parallel currents add.",
+          "howToUseFormula": "Parallel currents add.",
+          "solutionSteps": [
+            "3×8=24 A",
+            "×1.25=30 A."
+          ],
+          "finalAnswer": "30 A",
+          "commonMistake": "Use only the specified single factor.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "3×8=24 A; ×1.25=30 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F125-3",
@@ -564,7 +1007,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Icomputed,max=Iallow/1.25",
+          "howToApproach": "Reverse current: Solve for current before factor.",
+          "howToUseFormula": "Solve for current before factor.",
+          "solutionSteps": [
+            "50/1.25=40 A."
+          ],
+          "finalAnswer": "40 A",
+          "commonMistake": "No additional factors are stipulated.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "50/1.25=40 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F125-4",
@@ -589,7 +1055,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Iadj=I×1.25²",
+          "howToApproach": "Explicit double factor: Apply the two expressly required factors successively.",
+          "howToUseFormula": "Apply the two expressly required factors successively.",
+          "solutionSteps": [
+            "16×1.25×1.25=25 A."
+          ],
+          "finalAnswer": "25 A",
+          "commonMistake": "Do not assume two factors always apply in real installations.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "16×1.25×1.25=25 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F125-5",
@@ -614,7 +1103,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Iseries=Imodule; Iadj=1.25 Iseries",
+          "howToApproach": "Series versus parallel: Series elements carry the same current.",
+          "howToUseFormula": "Series elements carry the same current.",
+          "solutionSteps": [
+            "1.25×10=12.5 A."
+          ],
+          "finalAnswer": "12.5 A",
+          "commonMistake": "Do not add series currents.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "1.25×10=12.5 A.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -648,7 +1160,31 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "tanθ=v²/(rg)",
+          "howToApproach": "Bank angle: For frictionless bank, centripetal force arises from horizontal normal component.",
+          "howToUseFormula": "For frictionless bank, centripetal force arises from horizontal normal component.",
+          "solutionSteps": [
+            "tanθ=400/(40×10)=1",
+            "θ=45°."
+          ],
+          "finalAnswer": "45°",
+          "commonMistake": "Use speed squared.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "tanθ=400/(40×10)=1; θ=45°.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F148-3",
@@ -673,7 +1209,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "ac=ω²r",
+          "howToApproach": "Angular speed: Angular speed is in rad/s.",
+          "howToUseFormula": "Angular speed is in rad/s.",
+          "solutionSteps": [
+            "4²×0.5=8 m/s²."
+          ],
+          "finalAnswer": "8 m/s²",
+          "commonMistake": "Do not use ωr (linear speed).",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "4²×0.5=8 m/s².",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F148-4",
@@ -698,7 +1257,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "v=√(acr)",
+          "howToApproach": "Reverse speed: Rearrange centripetal acceleration.",
+          "howToUseFormula": "Rearrange centripetal acceleration.",
+          "solutionSteps": [
+            "√(4×25)=10 m/s."
+          ],
+          "finalAnswer": "10 m/s",
+          "commonMistake": "Take square root.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "√(4×25)=10 m/s.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F148-5",
@@ -723,7 +1305,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "vmax=√(μs gr)",
+          "howToApproach": "Friction limited curve: Static friction provides centripetal force.",
+          "howToUseFormula": "Static friction provides centripetal force.",
+          "solutionSteps": [
+            "√(0.2×10×50)=10 m/s."
+          ],
+          "finalAnswer": "10 m/s",
+          "commonMistake": "Mass cancels.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "√(0.2×10×50)=10 m/s.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -757,7 +1362,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "U=½kx²; x=√(2U/k)",
+          "howToApproach": "Reverse compression: Use positive compression magnitude.",
+          "howToUseFormula": "Use positive compression magnitude.",
+          "solutionSteps": [
+            "√(16/400)=0.2 m."
+          ],
+          "finalAnswer": "0.2 m",
+          "commonMistake": "Include factor of two.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "√(16/400)=0.2 m.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F149-3",
@@ -782,7 +1410,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "ΔU=½k(x2²−x1²)",
+          "howToApproach": "Energy difference: Subtract energies at both positions.",
+          "howToUseFormula": "Subtract energies at both positions.",
+          "solutionSteps": [
+            "50(0.09−0.01)=4 J."
+          ],
+          "finalAnswer": "4 J",
+          "commonMistake": "Do not square the change in compression.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "50(0.09−0.01)=4 J.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -816,7 +1467,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "ε=σ/E",
+          "howToApproach": "Strain from stress modulus: Use compatible stress units.",
+          "howToUseFormula": "Use compatible stress units.",
+          "solutionSteps": [
+            "140/70000=0.002."
+          ],
+          "finalAnswer": "0.002",
+          "commonMistake": "Strain is dimensionless.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "140/70000=0.002.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F150-3",
@@ -841,7 +1515,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "ΔL=FL/(AE)",
+          "howToApproach": "Material comparison: With other variables fixed, elongation inversely scales with E.",
+          "howToUseFormula": "With other variables fixed, elongation inversely scales with E.",
+          "solutionSteps": [
+            "ΔLA/ΔLB=EB/EA=1/2."
+          ],
+          "finalAnswer": "1/2",
+          "commonMistake": "Stiffer material elongates less.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "ΔLA/ΔLB=EB/EA=1/2.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -875,7 +1572,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "τmax=4V/(3A)",
+          "howToApproach": "Circular section: Use solid circular section factor.",
+          "howToUseFormula": "Use solid circular section factor.",
+          "solutionSteps": [
+            "4×6000/(3×0.01)=800000 Pa."
+          ],
+          "finalAnswer": "0.8 MPa",
+          "commonMistake": "Do not use rectangular 1.5 factor.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "4×6000/(3×0.01)=800000 Pa.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F151-3",
@@ -900,7 +1620,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Amin=1.5V/τallow",
+          "howToApproach": "Reverse rectangular area: Use rectangular beam relation.",
+          "howToUseFormula": "Use rectangular beam relation.",
+          "solutionSteps": [
+            "1.5×12000/600000=0.03 m²."
+          ],
+          "finalAnswer": "0.03 m²",
+          "commonMistake": "Convert MPa to Pa.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "1.5×12000/600000=0.03 m².",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F151-4",
@@ -925,7 +1668,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "τrect/τcirc=(3/2)/(4/3)",
+          "howToApproach": "Section comparison: Same V/A cancels.",
+          "howToUseFormula": "Same V/A cancels.",
+          "solutionSteps": [
+            "(3/2)(3/4)=9/8."
+          ],
+          "finalAnswer": "9/8",
+          "commonMistake": "Do not reverse requested ratio.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "(3/2)(3/4)=9/8.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F151-5",
@@ -950,7 +1716,31 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "τrect(y)=3V/(2A)[1−(2y/h)²]",
+          "howToApproach": "Shear distribution: For a rectangular homogeneous elastic section, use parabolic distribution.",
+          "howToUseFormula": "For a rectangular homogeneous elastic section, use parabolic distribution.",
+          "solutionSteps": [
+            "At y=0, bracket=1",
+            "at surfaces y=±h/2, bracket=0."
+          ],
+          "finalAnswer": "At neutral axis",
+          "commonMistake": "Transverse shear is not uniform.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "At y=0, bracket=1; at surfaces y=±h/2, bracket=0.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -984,7 +1774,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "FB=ρgVdisplaced",
+          "howToApproach": "Fully submerged buoyancy: Apply Archimedes principle.",
+          "howToUseFormula": "Apply Archimedes principle.",
+          "solutionSteps": [
+            "1000×10×0.03=300 N."
+          ],
+          "finalAnswer": "300 N",
+          "commonMistake": "Use displaced volume.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "1000×10×0.03=300 N.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F152-3",
@@ -1009,7 +1822,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "ρbody/ρfluid=Vsub/Vtotal",
+          "howToApproach": "Reverse fluid density: Equate buoyancy and weight for free floating.",
+          "howToUseFormula": "Equate buoyancy and weight for free floating.",
+          "solutionSteps": [
+            "ρfluid=720/0.8=900 kg/m³."
+          ],
+          "finalAnswer": "900 kg/m³",
+          "commonMistake": "Submerged fraction is not the emerged fraction.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "ρfluid=720/0.8=900 kg/m³.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1043,7 +1879,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "P0=(A/i)/(1+i)^(k−1)",
+          "howToApproach": "Deferred perpetuity: Perpetuity value is one period before first payment.",
+          "howToUseFormula": "Perpetuity value is one period before first payment.",
+          "solutionSteps": [
+            "P2=12100/0.10=121000",
+            "P0=121000/1.1²=100000."
+          ],
+          "finalAnswer": "₱100,000",
+          "commonMistake": "Discount two periods, not three.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "P2=12100/0.10=121000; P0=121000/1.1²=100000.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F153-3",
@@ -1068,7 +1928,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "A=iP",
+          "howToApproach": "Reverse perpetual income: Perpetual withdrawal equals interest on principal.",
+          "howToUseFormula": "Perpetual withdrawal equals interest on principal.",
+          "solutionSteps": [
+            "0.06×250000=15000."
+          ],
+          "finalAnswer": "₱15,000",
+          "commonMistake": "Assumes fixed return and no depletion.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "0.06×250000=15000.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1102,7 +1985,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "P=ΣAt/(1+i)^t",
+          "howToApproach": "Due present worth: First annuity-due payment is immediate.",
+          "howToUseFormula": "First annuity-due payment is immediate.",
+          "solutionSteps": [
+            "11000+11000/1.1=21000."
+          ],
+          "finalAnswer": "₱21,000",
+          "commonMistake": "Do not discount the t=0 payment.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "11000+11000/1.1=21000.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F154-3",
@@ -1127,7 +2033,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "F=ΣAt(1+i)^(T−t)",
+          "howToApproach": "Due future worth: Compound each deposit to t=2.",
+          "howToUseFormula": "Compound each deposit to t=2.",
+          "solutionSteps": [
+            "10000(1.1²+1.1)=23100."
+          ],
+          "finalAnswer": "₱23,100",
+          "commonMistake": "First deposit earns two years.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "10000(1.1²+1.1)=23100.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F154-4",
@@ -1152,7 +2081,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Pdue=(1+i)Pordinary",
+          "howToApproach": "Ordinary comparison: Each payment occurs one period earlier.",
+          "howToUseFormula": "Each payment occurs one period earlier.",
+          "solutionSteps": [
+            "Each present-value term increases by 1+i, so ratio=1+i."
+          ],
+          "finalAnswer": "1+i",
+          "commonMistake": "The rate alone is not the factor.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "Each present-value term increases by 1+i, so ratio=1+i.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F154-5",
@@ -1177,7 +2129,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "A=F/[(1+i)²+(1+i)]",
+          "howToApproach": "Reverse installment: Both deposits earn at least one period.",
+          "howToUseFormula": "Both deposits earn at least one period.",
+          "solutionSteps": [
+            "23100/(1.21+1.1)=10000."
+          ],
+          "finalAnswer": "₱10,000",
+          "commonMistake": "Do not use ordinary annuity timing.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "23100/(1.21+1.1)=10000.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1211,7 +2186,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "A=P i(1+i)^n/[(1+i)^n−1]",
+          "howToApproach": "Capital recovery: Use capital recovery for loan repayment.",
+          "howToUseFormula": "Use capital recovery for loan repayment.",
+          "solutionSteps": [
+            "21000×0.1×1.21/(1.21−1)=12100."
+          ],
+          "finalAnswer": "₱12,100",
+          "commonMistake": "Do not use sinking fund factor.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "21000×0.1×1.21/(1.21−1)=12100.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F155-3",
@@ -1236,7 +2234,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "F=A[(1+i)^n−1]/i",
+          "howToApproach": "Reverse accumulated target: Compound equal year-end deposits.",
+          "howToUseFormula": "Compound equal year-end deposits.",
+          "solutionSteps": [
+            "10000(1.1³−1)/0.1=33100."
+          ],
+          "finalAnswer": "₱33,100",
+          "commonMistake": "No interest on last payment at valuation date.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "10000(1.1³−1)/0.1=33100.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F155-4",
@@ -1261,7 +2282,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Annual capital cost=C(1+i)−S for one year",
+          "howToApproach": "Salvage annual recovery: Bring initial cost forward and subtract end salvage.",
+          "howToUseFormula": "Bring initial cost forward and subtract end salvage.",
+          "solutionSteps": [
+            "100000×1.1−10000=100000."
+          ],
+          "finalAnswer": "₱100,000",
+          "commonMistake": "Include opportunity cost of capital.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "100000×1.1−10000=100000.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F155-5",
@@ -1286,7 +2330,31 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "A=P(A/P,i,n)",
+          "howToApproach": "Factor distinction: Match known present worth to desired annual equivalent.",
+          "howToUseFormula": "Match known present worth to desired annual equivalent.",
+          "solutionSteps": [
+            "Capital recovery factor converts P to A",
+            "A/F converts future worth."
+          ],
+          "finalAnswer": "Capital recovery factor A/P",
+          "commonMistake": "Read direction of factor notation.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "Capital recovery factor converts P to A; A/F converts future worth.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1320,7 +2388,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Q=Ah×3600",
+          "howToApproach": "Nominal charge to coulombs: One ampere-hour equals 3600 coulombs.",
+          "howToUseFormula": "One ampere-hour equals 3600 coulombs.",
+          "solutionSteps": [
+            "5×3600=18000 C."
+          ],
+          "finalAnswer": "18000 C",
+          "commonMistake": "Do not confuse charge with energy.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "5×3600=18000 C.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F177-3",
@@ -1345,7 +2436,31 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "E≈V×Ah; t=E/P",
+          "howToApproach": "Runtime estimate: Assume nominal voltage and usable energy as stipulated.",
+          "howToUseFormula": "Assume nominal voltage and usable energy as stipulated.",
+          "solutionSteps": [
+            "24×10=240 Wh",
+            "240/60=4 h."
+          ],
+          "finalAnswer": "4 h",
+          "commonMistake": "Real battery runtime varies with load and losses.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "24×10=240 Wh; 240/60=4 h.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1379,7 +2494,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "η=Pout/(GA); A=Pout/(ηG)",
+          "howToApproach": "Reverse panel area: Solve for illuminated active area.",
+          "howToUseFormula": "Solve for illuminated active area.",
+          "solutionSteps": [
+            "300/(0.2×1000)=1.5 m²."
+          ],
+          "finalAnswer": "1.5 m²",
+          "commonMistake": "Use efficiency as decimal.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "300/(0.2×1000)=1.5 m².",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F178-3",
@@ -1404,7 +2542,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "η=Pout/(GA)",
+          "howToApproach": "Efficiency change: Use new output and unchanged incident power.",
+          "howToUseFormula": "Use new output and unchanged incident power.",
+          "solutionSteps": [
+            "270/(900×2)=0.15=15%."
+          ],
+          "finalAnswer": "15%",
+          "commonMistake": "Do not use original output.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "270/(900×2)=0.15=15%.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1438,7 +2599,31 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "1/di=1/f−1/do",
+          "howToApproach": "Virtual image: Use real-is-positive lens convention.",
+          "howToUseFormula": "Use real-is-positive lens convention.",
+          "solutionSteps": [
+            "1/di=1/10−1/5=−1/10",
+            "di=−10 cm."
+          ],
+          "finalAnswer": "−10 cm",
+          "commonMistake": "Negative image distance denotes virtual image.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "1/di=1/10−1/5=−1/10; di=−10 cm.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F179-3",
@@ -1463,7 +2648,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "m=−di/do",
+          "howToApproach": "Signed magnification: Real object and real image have positive distances.",
+          "howToUseFormula": "Real object and real image have positive distances.",
+          "solutionSteps": [
+            "−30/15=−2."
+          ],
+          "finalAnswer": "−2",
+          "commonMistake": "Negative magnification indicates inversion.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "−30/15=−2.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F179-4",
@@ -1488,7 +2696,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "1/f=1/do+1/di",
+          "howToApproach": "Reverse focal length: Both distances are positive in stated convention.",
+          "howToUseFormula": "Both distances are positive in stated convention.",
+          "solutionSteps": [
+            "1/f=1/20+1/20=1/10",
+            "f=10 cm."
+          ],
+          "finalAnswer": "10 cm",
+          "commonMistake": "Do not use total object-image separation as do.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "1/f=1/20+1/20=1/10; f=10 cm.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F179-5",
@@ -1513,7 +2745,31 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "1/di=1/f−1/do",
+          "howToApproach": "Diverging lens: Diverging lens has negative focal length.",
+          "howToUseFormula": "Diverging lens has negative focal length.",
+          "solutionSteps": [
+            "−1/15−1/30=−1/10",
+            "di=−10 cm."
+          ],
+          "finalAnswer": "−10 cm",
+          "commonMistake": "Keep negative focal length.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "−1/15−1/30=−1/10; di=−10 cm.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1547,7 +2803,31 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "N=Σbi 2^i",
+          "howToApproach": "Decimal to binary: Express 45 as powers of two.",
+          "howToUseFormula": "Express 45 as powers of two.",
+          "solutionSteps": [
+            "45=32+8+4+1=2⁵+2³+2²+2⁰",
+            "bits 101101."
+          ],
+          "finalAnswer": "101101",
+          "commonMistake": "Keep zeros for unused place values.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "45=32+8+4+1=2⁵+2³+2²+2⁰; bits 101101.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F180-3",
@@ -1572,7 +2852,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Nmax=2^n−1",
+          "howToApproach": "Bit-width capacity: All eight unsigned bits are 1.",
+          "howToUseFormula": "All eight unsigned bits are 1.",
+          "solutionSteps": [
+            "2⁸−1=255."
+          ],
+          "finalAnswer": "255",
+          "commonMistake": "256 is number of possible values, including zero.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "2⁸−1=255.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1606,7 +2909,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "T=1/f",
+          "howToApproach": "Clock period: Convert MHz to Hz.",
+          "howToUseFormula": "Convert MHz to Hz.",
+          "solutionSteps": [
+            "1/(50×10⁶)=20×10⁻⁹ s."
+          ],
+          "finalAnswer": "20 ns",
+          "commonMistake": "Do not invert 50 without its prefix.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "1/(50×10⁶)=20×10⁻⁹ s.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F181-3",
@@ -1631,7 +2957,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "f=Ncycles/t",
+          "howToApproach": "Reverse frequency: Divide required cycles by available seconds.",
+          "howToUseFormula": "Divide required cycles by available seconds.",
+          "solutionSteps": [
+            "2000/(40×10⁻⁶)=50×10⁶ Hz."
+          ],
+          "finalAnswer": "50 MHz",
+          "commonMistake": "Assumes stipulated zero overhead.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "2000/(40×10⁻⁶)=50×10⁶ Hz.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1665,7 +3014,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "¬(A∨B)=¬A∧¬B",
+          "howToApproach": "De Morgan transformation: De Morgan changes OR to AND and complements both inputs.",
+          "howToUseFormula": "De Morgan changes OR to AND and complements both inputs.",
+          "solutionSteps": [
+            "Output true only when A and B are both false."
+          ],
+          "finalAnswer": "NOT A AND NOT B",
+          "commonMistake": "Complement each operand.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "Output true only when A and B are both false.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F182-3",
@@ -1690,7 +3062,31 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "A∨(A∧B)=A",
+          "howToApproach": "Absorption law: Use absorption law.",
+          "howToUseFormula": "Use absorption law.",
+          "solutionSteps": [
+            "A=0 makes expression 0",
+            "A=1 makes expression 1, regardless of B."
+          ],
+          "finalAnswer": "A",
+          "commonMistake": "A AND B is more restrictive.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "A=0 makes expression 0; A=1 makes expression 1, regardless of B.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F182-4",
@@ -1715,7 +3111,31 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "(A∧¬A)∨B=0∨B",
+          "howToApproach": "Complement and identity: Complement law gives zero for first term.",
+          "howToUseFormula": "Complement law gives zero for first term.",
+          "solutionSteps": [
+            "A AND NOT A=0",
+            "OR B gives B."
+          ],
+          "finalAnswer": "B",
+          "commonMistake": "The contradiction does not force the entire OR to zero.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "A AND NOT A=0; OR B gives B.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F182-5",
@@ -1740,7 +3160,32 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "A⊕B=(A∧¬B)∨(¬A∧B)",
+          "howToApproach": "XOR expression: Exactly one input must be true.",
+          "howToUseFormula": "Exactly one input must be true.",
+          "solutionSteps": [
+            "First term covers 10",
+            "second covers 01",
+            "both reject 00 and 11."
+          ],
+          "finalAnswer": "(A AND NOT B) OR (NOT A AND B)",
+          "commonMistake": "Ordinary OR also accepts 11.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "First term covers 10; second covers 01; both reject 00 and 11.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1774,7 +3219,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "N=log₂(span/Δ)",
+          "howToApproach": "Reverse bit depth: Convert span and step to same units.",
+          "howToUseFormula": "Convert span and step to same units.",
+          "solutionSteps": [
+            "4.096/0.001=4096=2¹²."
+          ],
+          "finalAnswer": "12 bits",
+          "commonMistake": "Use stipulated 2^N convention.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "4.096/0.001=4096=2¹².",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F183-3",
@@ -1799,7 +3267,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "emax=Δ/2",
+          "howToApproach": "Quantization error: Rounding selects nearest level away from saturation.",
+          "howToUseFormula": "Rounding selects nearest level away from saturation.",
+          "solutionSteps": [
+            "2 mV/2=1 mV."
+          ],
+          "finalAnswer": "1 mV",
+          "commonMistake": "Truncation has a different error bound.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "2 mV/2=1 mV.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1833,7 +3324,31 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "ṁ=QC",
+          "howToApproach": "Unit conversion: Convert m³/s to L/s and mg to g.",
+          "howToUseFormula": "Convert m³/s to L/s and mg to g.",
+          "solutionSteps": [
+            "0.5 m³/s=500 L/s",
+            "×20=10000 mg/s=10 g/s."
+          ],
+          "finalAnswer": "10 g/s",
+          "commonMistake": "Do not mix concentration per L with volume in m³.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "0.5 m³/s=500 L/s; ×20=10000 mg/s=10 g/s.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F184-3",
@@ -1858,7 +3373,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "C=ṁ/Q",
+          "howToApproach": "Reverse concentration: Use compatible mg/s and L/s.",
+          "howToUseFormula": "Use compatible mg/s and L/s.",
+          "solutionSteps": [
+            "120/8=15 mg/L."
+          ],
+          "finalAnswer": "15 mg/L",
+          "commonMistake": "Divide rather than multiply.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "120/8=15 mg/L.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1892,12 +3430,35 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "σ=−EαΔT",
+          "howToApproach": "Fully constrained thermal stress: Total strain is zero under full restraint.",
+          "howToUseFormula": "Total strain is zero under full restraint.",
+          "solutionSteps": [
+            "−200×10⁹×12×10⁻⁶×25=−60×10⁶ Pa."
+          ],
+          "finalAnswer": "−60 MPa",
+          "commonMistake": "Heating generates compression under full restraint.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "−200×10⁹×12×10⁻⁶×25=−60×10⁶ Pa.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F185-3",
           "approach": "reverse allowable temperature",
-          "question": "A fully restrained member has E=100 GPa and α=10×10⁻⁶/K. Allowable compressive stress magnitude 50 MPa. Find maximum temperature rise.",
+          "question": "A fully restrained linear-elastic member has E=100 GPa and α=10×10⁻⁶/K. Neglect buckling. Allowable compressive stress magnitude is 50 MPa. Find maximum temperature rise.",
           "choices": [
             {
               "key": "A",
@@ -1917,7 +3478,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "ΔTmax=σallow/(Eα)",
+          "howToApproach": "Reverse allowable temperature: Use stress magnitude for positive temperature rise.",
+          "howToUseFormula": "Use stress magnitude for positive temperature rise.",
+          "solutionSteps": [
+            "50×10⁶/(100×10⁹×10⁻⁵)=50 K."
+          ],
+          "finalAnswer": "50 K",
+          "commonMistake": "Assumes linear elasticity and no buckling.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "50×10⁶/(100×10⁹×10⁻⁵)=50 K.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F185-4",
@@ -1942,7 +3526,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "ΔL=αLΔT",
+          "howToApproach": "Thermal gap: Expansion closes gap before restraint begins.",
+          "howToUseFormula": "Expansion closes gap before restraint begins.",
+          "solutionSteps": [
+            "ΔT=0.002/(10⁻⁵×4)=50 K."
+          ],
+          "finalAnswer": "50 K",
+          "commonMistake": "Convert millimetres to metres.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "ΔT=0.002/(10⁻⁵×4)=50 K.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F185-5",
@@ -1967,7 +3574,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "ΔL=αLΔT",
+          "howToApproach": "Contraction sign: Cooling means negative temperature change.",
+          "howToUseFormula": "Cooling means negative temperature change.",
+          "solutionSteps": [
+            "20×10⁻⁶×3×(−30)=−0.0018 m=−1.8 mm."
+          ],
+          "finalAnswer": "−1.8 mm",
+          "commonMistake": "Do not drop negative sign.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "20×10⁻⁶×3×(−30)=−0.0018 m=−1.8 mm.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -2001,7 +3631,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "te=(a+4m+b)/6",
+          "howToApproach": "Asymmetric estimate: Use PERT weighted average.",
+          "howToUseFormula": "Use PERT weighted average.",
+          "solutionSteps": [
+            "(2+16+12)/6=30/6=5 days."
+          ],
+          "finalAnswer": "5 days",
+          "commonMistake": "Not simple arithmetic mean.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "(2+16+12)/6=30/6=5 days.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F186-3",
@@ -2026,7 +3679,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "variance=[(b−a)/6]²",
+          "howToApproach": "Variance: Use standard PERT approximation.",
+          "howToUseFormula": "Use standard PERT approximation.",
+          "solutionSteps": [
+            "[(15−3)/6]²=4 days²."
+          ],
+          "finalAnswer": "4 days²",
+          "commonMistake": "Standard deviation is 2 days, not variance.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "[(15−3)/6]²=4 days².",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F186-4",
@@ -2051,7 +3727,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "a=6te−4m−b",
+          "howToApproach": "Reverse optimistic estimate: Rearrange weighted average.",
+          "howToUseFormula": "Rearrange weighted average.",
+          "solutionSteps": [
+            "48−32−14=2 days."
+          ],
+          "finalAnswer": "2 days",
+          "commonMistake": "Verify a≤m≤b.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "48−32−14=2 days.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F186-5",
@@ -2076,7 +3775,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Etotal=ΣEi; Vartotal=ΣVari for independent activities",
+          "howToApproach": "Serial independent activities: Add means and independent variances.",
+          "howToUseFormula": "Add means and independent variances.",
+          "solutionSteps": [
+            "5+7=12 days",
+            "1+4=5 days²."
+          ],
+          "finalAnswer": "12 days; 5 days²",
+          "commonMistake": "Do not add standard deviations.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "5+7=12 days; 1+4=5 days².",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -2110,7 +3833,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "TF=LF−EF=LS−ES",
+          "howToApproach": "Finish-time float: Use finish times on same schedule.",
+          "howToUseFormula": "Use finish times on same schedule.",
+          "solutionSteps": [
+            "15−12=3 days."
+          ],
+          "finalAnswer": "3 days",
+          "commonMistake": "Subtract earliest from latest.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "15−12=3 days.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F187-3",
@@ -2135,7 +3881,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Critical path=max path duration",
+          "howToApproach": "Critical path identification: For fixed deterministic network, longest path controls finish.",
+          "howToUseFormula": "For fixed deterministic network, longest path controls finish.",
+          "solutionSteps": [
+            "max(11,15)=15 days."
+          ],
+          "finalAnswer": "15-day path",
+          "commonMistake": "Shortest path does not determine completion.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "max(11,15)=15 days.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F187-4",
@@ -2160,7 +3929,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "FF=min ESsuccessor−EF",
+          "howToApproach": "Free float: Use earliest immediate successor start, not latest.",
+          "howToUseFormula": "Use earliest immediate successor start, not latest.",
+          "solutionSteps": [
+            "10−8=2 days."
+          ],
+          "finalAnswer": "2 days",
+          "commonMistake": "Free float differs from total float.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "10−8=2 days.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F187-5",
@@ -2185,7 +3977,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "LS=ES+TF",
+          "howToApproach": "Reverse latest start: Rearrange start-time float relation.",
+          "howToUseFormula": "Rearrange start-time float relation.",
+          "solutionSteps": [
+            "5+4=9 days."
+          ],
+          "finalAnswer": "Day 9",
+          "commonMistake": "Use same time origin.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "5+4=9 days.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -2219,7 +4034,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "Q=ceil[(F+profit)/(p−v)]",
+          "howToApproach": "Reverse unit volume: Required contribution covers fixed cost plus target profit.",
+          "howToUseFormula": "Required contribution covers fixed cost plus target profit.",
+          "solutionSteps": [
+            "(10000+5000)/(120−70)=300 units."
+          ],
+          "finalAnswer": "300",
+          "commonMistake": "Use unit contribution, not selling price.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "(10000+5000)/(120−70)=300 units.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F188-3",
@@ -2244,9 +4082,42 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "formula": "CMratio=(p−v)/p",
+          "howToApproach": "Contribution ratio: Calculate contribution as proportion of sales.",
+          "howToUseFormula": "Calculate contribution as proportion of sales.",
+          "solutionSteps": [
+            "(200−120)/200=0.4=40%."
+          ],
+          "finalAnswer": "40%",
+          "commonMistake": "Divide by selling price, not variable cost.",
+          "verification": {
+            "method": "internal derivation and answer-option comparison",
+            "evidence": "(200−120)/200=0.4=40%.",
+            "reviewDate": "2026-12-16",
+            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     }
-  ]
+  ],
+  "solutionCount": 80,
+  "internalReviewCount": 80,
+  "reviewNotes": {
+    "corrections": [],
+    "wordingRefinements": [
+      "F119-3",
+      "F120-3",
+      "F185-3"
+    ]
+  }
 }
