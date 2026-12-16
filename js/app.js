@@ -5516,8 +5516,34 @@ function veAnswersAgree(question,a,b) {
       return '<section class="ve-vault-symbols"><h5>Symbols and units</h5><dl>'+entries.map(e=>'<div'+(String(e.meaning).length>32||String(e.symbol).length>9?' class="ve-symbol-wide"':'')+'><dt>'+escapeHtml(e.symbol)+'</dt><dd>'+escapeHtml(e.meaning)+'</dd></div>').join('')+'</dl></section>';
     }
     function veVaultReadableNotation(value){
-      const supers=Object.fromEntries([...'-+0123456789()'].map((x,i)=>[x,[...'⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹⁽⁾'][i]]));
-      return String(value??'').split(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+\$)/g).map((part,i)=>i%2?part:part.replace(/\^\(([0-9+\-−]+)\)|\^\{([0-9+\-−]+)\}|\^(-?\d+)/g,(_,a,b,c)=>[...(a!==undefined?'('+a+')':b??c).replace(/−/g,'-')].map(x=>supers[x]).join(''))).join('');
+      // Preserve exact source notation here. Numeric and symbolic exponents are
+      // formatted together by veVaultMathTextHtml; never partially consume decimals.
+      return String(value??'');
+    }
+    function veVaultMathTextHtml(value){
+      const powers=[];
+      const protectedMath=/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+\$)/g;
+      const marked=String(value??'').split(protectedMath).map((part,i)=>{
+        if(i%2)return part;
+        let result='';
+        for(let j=0;j<part.length;j++){
+          if(part[j]!=='^'){result+=part[j];continue;}
+          let end=j+1,exponent='';
+          const open=part[end];
+          if(open==='('||open==='{'){
+            const close=open==='('?')':'}';let depth=1,k=end+1;
+            for(;k<part.length&&depth;k++){if(part[k]===open)depth++;else if(part[k]===close)depth--;}
+            if(depth===0){exponent=part.slice(end+1,k-1);end=k;}
+          }else{
+            const m=part.slice(end).match(/^(?:[+\-−]?(?:\d+(?:\.\d+)?|\.\d+)|[+\-−]?[A-Za-zΑ-Ωα-ω][₀-₉ᵢₖₙₘ]*)/u);
+            if(m){exponent=m[0];end+=m[0].length;}
+          }
+          if(!exponent||/[\n<>\\^]/.test(exponent)){result+='^';continue;}
+          const token='\uE100'+powers.length+'\uE101';powers.push(exponent);result+=token;j=end-1;
+        }
+        return result;
+      }).join('');
+      return formatSolutionText(marked).replace(/\uE100(\d+)\uE101/g,(_,n)=>'<sup class="ve-written-exponent">'+escapeHtml(powers[Number(n)]??'')+'</sup>');
     }
     function veVaultCalculatorEntry(value){
       // Explicit powers work with ordinary scientific-calculator arithmetic;
@@ -5535,12 +5561,12 @@ function veAnswersAgree(question,a,b) {
 
     function veHandbookSolution(item,how){
       if(Array.isArray(item.workedSteps)&&item.workedSteps.length){
-        return '<div class="ve-handbook-computation">'+item.workedSteps.map(s=>'<div class="ve-computation-step'+(s.label==='Final answer'?' ve-computation-answer':'')+'"><div class="ve-computation-label">'+escapeHtml(s.label)+'</div><div class="ve-computation-value">'+formatSolutionText(veVaultReadableNotation(s.value))+'</div></div>').join('')+'</div>';
+        return '<div class="ve-handbook-computation">'+item.workedSteps.map(s=>'<div class="ve-computation-step'+(s.label==='Final answer'?' ve-computation-answer':'')+'"><div class="ve-computation-label">'+escapeHtml(s.label)+'</div><div class="ve-computation-value">'+veVaultMathTextHtml(s.value)+'</div></div>').join('')+'</div>';
       }
       if(!how)return '';
       const parts=String(how).split(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+\$)/g);
       const lines=parts.map((p,i)=>i%2?p:p.replace(/;\s+/g,';\n')).join('');
-      return '<div class="ve-handbook-computation ve-computation-existing">'+formatSolutionText(veVaultReadableNotation(lines))+'</div>';
+      return '<div class="ve-handbook-computation ve-computation-existing">'+veVaultMathTextHtml(lines)+'</div>';
     }
 
     // Original, static study diagrams and formula-selection cues. No network or AI calls.
