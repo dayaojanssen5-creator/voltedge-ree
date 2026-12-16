@@ -210,7 +210,12 @@
     "F142-4": {
       "mode": "EQN",
       "technique": "Enter (6,−2,12) and (−2,8,6) as simultaneous equations; verify 27/11 and 15/11 A.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "modelModes": {
+        "canon": "MODE → 5 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "casio": "MODE → MODE → MODE → 1 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F134-5": {
       "mode": "COMP",
@@ -225,7 +230,12 @@
     "F102-2": {
       "mode": "CPLX/CMPLX",
       "technique": "Calculate conjugate of (900+1200i)/120. Output 7.5−10i A.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "modelModes": {
+        "canon": "MODE → 2 (CPLX); use i for the imaginary unit.",
+        "casio": "MODE → 2 (CMPLX); use i for the imaginary unit.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F120-2": {
       "mode": "COMP",
@@ -846,29 +856,54 @@
     "F127-4": {
       "mode": "EQN",
       "technique": "Reduce to x²+x−12=0 and solve with quadratic coefficients 1,1,−12. Retain 3, reject −4 because the logarithm arguments must be positive.",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "modelModes": {
+        "canon": "MODE → 5 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "casio": "MODE → MODE → MODE → 1 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F128-2": {
       "mode": "EQN",
       "technique": "Solve 6x²−7x−3=0 using polynomial mode. Roots 3/2 and −1/3 help reconstruct (2x−3)(3x+1); preserve leading coefficient.",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "modelModes": {
+        "canon": "MODE → 5 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "casio": "MODE → MODE → MODE → 1 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F128-5": {
       "mode": "EQN",
       "technique": "Solve cubic coefficients 2,−3,−8,12 if supported. Roots −2,1.5,2 give 2(x+2)(x−1.5)(x−2).",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "modelModes": {
+        "canon": "MODE → 5 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "casio": "MODE → MODE → MODE → 1 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F129-3": {
       "mode": "EQN",
       "technique": "Simultaneous equation mode: rows (2,1,9) and (1,−3,−6). Expected x=3,y=3.",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "modelModes": {
+        "canon": "MODE → 5 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "casio": "MODE → MODE → MODE → 1 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F142-3": {
       "mode": "COMP / SOLVE",
       "technique": "Rearrange KCL to a single unknown; use the direct division (10/2+1)/(1/2+1/4).",
       "input": "(10/2+1)/(1/2+1/4)",
       "expected": "8 V",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "modelModes": {
+        "canon": "MODE → 1 (COMP); direct expression is sufficient.",
+        "casio": "MODE → 1 (COMP); direct expression is sufficient.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F143-3": {
       "mode": "COMP",
