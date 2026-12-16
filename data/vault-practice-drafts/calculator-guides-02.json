@@ -193,7 +193,7 @@
     },
     "F53-3": {
       "mode": "EQN",
-      "technique": "Quadratic polynomial: enter coefficients 2, 4, 7; inspect both complex roots if supported, otherwise use the quadratic formula.",
+      "technique": "Quadratic mode: enter coefficients 2, 4, 7. Expected roots −1 ± i√10/2. If the calculator cannot display complex roots in EQN, use the quadratic formula.",
       "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
       "modelModes": {
         "canon": "MODE → 5 (EQN); select polynomial degree or simultaneous unknown count as required.",
@@ -224,17 +224,23 @@
     "F67-2": {
       "mode": "COMP",
       "technique": "Use 8 nPr 3 = 336; positions are ordered.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "input": "8!÷5!",
+      "expected": "336"
     },
     "F67-1": {
       "mode": "COMP",
       "technique": "Use 8 nCr 3 = 56; order does not matter.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "input": "8!÷(3!×5!)",
+      "expected": "56 groups"
     },
     "F67-4": {
       "mode": "COMP",
       "technique": "Use (4 nCr 3)×0.5^4 = 0.25.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "input": "4×0.5^4",
+      "expected": "0.25"
     },
     "F61-3": {
       "mode": "COMP (RAD)",
@@ -987,12 +993,16 @@
     "F55-4": {
       "mode": "COMP",
       "technique": "Use √(21×8×7×6)=84, then divide by 21 for the inradius.",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "input": "√(21×8×7×6); Ans÷21",
+      "expected": "Area=84 m²; inradius=4 m"
     },
     "F57-3": {
       "mode": "COMP",
       "technique": "Use √(25−9)=4 for focal distance; divide by semimajor axis 5.",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "input": "√(25−9); Ans÷5",
+      "expected": "Focal distance=4; eccentricity=0.8"
     },
     "F66-5": {
       "mode": "MATRIX (if supported)",
