@@ -11,7 +11,8 @@
       "input": "18×sin(65×π/180)/sin(42×π/180)",
       "angleMode": "RAD (the input includes radian conversion)",
       "expected": "24.380 m",
-      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested."
+      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested.",
+      "usage": "direct-entry"
     },
     "F67-5": {
       "mode": "COMP",
@@ -19,7 +20,8 @@
       "input": "1-0.9^3",
       "angleMode": "not angle-dependent",
       "expected": "0.271",
-      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested."
+      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested.",
+      "usage": "direct-entry"
     },
     "F78-5": {
       "mode": "COMP",
@@ -27,7 +29,8 @@
       "input": "sqrt(14^2+6^2)×1000/200",
       "angleMode": "not angle-dependent",
       "expected": "76.16 A",
-      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested."
+      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested.",
+      "usage": "direct-entry"
     },
     "F80-3": {
       "mode": "COMP",
@@ -35,7 +38,8 @@
       "input": "(sqrt(2)×0.01×0.4^3)^(1/4)",
       "angleMode": "not angle-dependent",
       "expected": "0.1734 m",
-      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested."
+      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested.",
+      "usage": "direct-entry"
     },
     "F81-3": {
       "mode": "COMP",
@@ -62,7 +66,8 @@
           "relativeError": 6.070577813270467e-10,
           "simulatedRoot": 0.5459815003314423
         }
-      }
+      },
+      "usage": "direct-first-optional-solve"
     },
     "F85-2": {
       "mode": "COMP",
@@ -70,7 +75,8 @@
       "input": "100×sinh(1)",
       "angleMode": "not angle-dependent",
       "expected": "117.520 m",
-      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested."
+      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested.",
+      "usage": "direct-entry"
     },
     "F85-4": {
       "mode": "COMP",
@@ -78,7 +84,8 @@
       "input": "100×(cosh(0.5)-1)",
       "angleMode": "not angle-dependent",
       "expected": "12.763 m",
-      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested."
+      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested.",
+      "usage": "direct-entry"
     },
     "F88-2": {
       "mode": "COMP",
@@ -86,7 +93,8 @@
       "input": "78480/(1000×9.81×20×0.8)",
       "angleMode": "not angle-dependent",
       "expected": "0.5 m³/s",
-      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested."
+      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested.",
+      "usage": "direct-entry"
     },
     "F93-4": {
       "mode": "COMP",
@@ -94,7 +102,8 @@
       "input": "63.5×9.65×1000/(2×96500)",
       "angleMode": "not angle-dependent",
       "expected": "3.175 g",
-      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested."
+      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested.",
+      "usage": "direct-entry"
     },
     "F95-3": {
       "mode": "COMP",
@@ -102,7 +111,8 @@
       "input": "4×π×8.854×10^(-12)×0.1×10^12",
       "angleMode": "not angle-dependent",
       "expected": "11.13 pF",
-      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested."
+      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested.",
+      "usage": "direct-entry"
     },
     "F97-4": {
       "mode": "COMP",
@@ -110,7 +120,8 @@
       "input": "8.854×10^(-12)×(10^6)^2/2",
       "angleMode": "not angle-dependent",
       "expected": "4.427 Pa",
-      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested."
+      "note": "Keep full precision until the last step. This numerical expression was evaluated independently; physical calculator keys were not tested.",
+      "usage": "direct-entry"
     },
     "F92-3": {
       "solve": {
@@ -131,7 +142,14 @@
           "relativeError": 0,
           "simulatedRoot": 13.333333333333334
         }
-      }
+      },
+      "mode": "COMP",
+      "technique": "Direct rearrangement of the worked formula",
+      "input": "1÷(1÷8−1÷20)",
+      "angleMode": "not angle-dependent",
+      "expected": "40/3 Ω ≈ 13.333 Ω",
+      "note": "Take reciprocal of the conductance difference. Numerical result independently checked; physical keys not tested.",
+      "usage": "direct-first-optional-solve"
     },
     "F96-3": {
       "solve": {
@@ -152,7 +170,14 @@
           "relativeError": 4.235375039574052e-7,
           "simulatedRoot": 4.000001694150016
         }
-      }
+      },
+      "mode": "COMP",
+      "technique": "Direct rearrangement of the worked formula",
+      "input": "0.001÷(8.854×0.02÷236.1067−0.001÷2)",
+      "angleMode": "not angle-dependent",
+      "expected": "4",
+      "note": "The pico factors cancel; round the relative permittivity to the nearest integer. Numerical result independently checked; physical keys not tested.",
+      "usage": "direct-first-optional-solve"
     },
     "F84-5": {
       "solve": {
@@ -179,17 +204,21 @@
       "input": "√(8×5000×2.5/10)",
       "angleMode": "not angle-dependent",
       "expected": "100 m",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-first-optional-solve"
     },
     "F52-2": {
-      "mode": "COMP/CPLX",
-      "technique": "Find all roots analytically; use calculator to verify each cubed root, not SOLVE.",
+      "mode": "COMP (DEG)",
+      "technique": "Find the three root angles directly. In DEG, calculate 8^(1/3) and (180+360×k)/3 for k=0,1,2. Optional CPLX/CMPLX check: cube each root and verify −8; do not use SOLVE for all roots.",
       "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
       "modelModes": {
         "canon": "Use COMP for analytical calculation and CPLX only for numerical root checks.",
         "casio": "Use COMP for analytical calculation and CMPLX only for numerical root checks.",
         "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
-      }
+      },
+      "input": "8^(1/3); (180+360×0)÷3; (180+360×1)÷3; (180+360×2)÷3",
+      "expected": "2∠60°, 2∠180°, 2∠300°",
+      "usage": "verification-only"
     },
     "F53-3": {
       "mode": "EQN",
@@ -199,48 +228,57 @@
         "canon": "MODE → 5 (EQN); select polynomial degree or simultaneous unknown count as required.",
         "casio": "MODE → MODE → MODE → 1 (EQN); select polynomial degree or simultaneous unknown count as required.",
         "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
-      }
+      },
+      "expected": "x=−1±i√10/2",
+      "usage": "specialized-mode"
     },
     "F66-1": {
       "mode": "EQN",
-      "technique": "Simultaneous two-variable equations; enter rows (2,1,5) and (1,3,10). Check I₁=1 A and I₂=3 A.",
+      "technique": "Required method is Cramer's rule; calculate determinants as in the written solution. EQN is an optional check: rows (2,1,5), (1,3,10), giving I₁=1 A and I₂=3 A.",
       "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
       "modelModes": {
         "canon": "MODE → 5 (EQN); select polynomial degree or simultaneous unknown count as required.",
         "casio": "MODE → MODE → MODE → 1 (EQN); select polynomial degree or simultaneous unknown count as required.",
         "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
-      }
+      },
+      "expected": "I₁=1 A; I₂=3 A",
+      "usage": "verification-only"
     },
     "F66-2": {
-      "mode": "EQN",
-      "technique": "Enter coefficients (3,1,7) and (1,2,4). Verify x=2,y=1; use inverse-matrix method when that is specifically requested.",
+      "mode": "MATRIX / EQN check",
+      "technique": "Required method is inverse matrix: define A=[[3,1],[1,2]], B=[[7],[4]], then calculate A⁻¹B in matrix mode. Optional simultaneous EQN check with rows (3,1,7), (1,2,4).",
       "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
       "modelModes": {
-        "canon": "MODE → 5 (EQN); select polynomial degree or simultaneous unknown count as required.",
-        "casio": "MODE → MODE → MODE → 1 (EQN); select polynomial degree or simultaneous unknown count as required.",
-        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
-      }
+        "canon": "Choose MATX for the required inverse-matrix method; EQN is only a check.",
+        "casio": "MODE → MODE → MODE → 2 (MAT) for the inverse-matrix method; EQN is only a check.",
+        "note": "Manufacturer manuals describe the functions; physical key sequence not tested."
+      },
+      "expected": "x=2; y=1",
+      "usage": "verification-only"
     },
     "F67-2": {
       "mode": "COMP",
       "technique": "Use 8 nPr 3 = 336; positions are ordered.",
       "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
       "input": "8!÷5!",
-      "expected": "336"
+      "expected": "336",
+      "usage": "method-specific"
     },
     "F67-1": {
       "mode": "COMP",
       "technique": "Use 8 nCr 3 = 56; order does not matter.",
       "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
       "input": "8!÷(3!×5!)",
-      "expected": "56 groups"
+      "expected": "56 groups",
+      "usage": "method-specific"
     },
     "F67-4": {
       "mode": "COMP",
       "technique": "Use (4 nCr 3)×0.5^4 = 0.25.",
       "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
       "input": "4×0.5^4",
-      "expected": "0.25"
+      "expected": "0.25",
+      "usage": "method-specific"
     },
     "F61-3": {
       "mode": "COMP (RAD)",
@@ -250,7 +288,9 @@
         "canon": "MODE → 1 (COMP). Set RAD in SHIFT → SET-UP → 4.",
         "casio": "MODE → 1 (COMP). Press MODE until the angle unit menu appears, then select 2 (Rad).",
         "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
-      }
+      },
+      "expected": "1",
+      "usage": "verification-only"
     },
     "F51-1": {
       "mode": "CPLX/CMPLX (DEG)",
@@ -260,7 +300,9 @@
         "canon": "MODE → 2 (CPLX); use i for the imaginary unit. Set DEG in SHIFT → SET-UP → 3.",
         "casio": "MODE → 2 (CMPLX); use i for the imaginary unit. Press MODE until the angle unit menu appears, then select 1 (Deg).",
         "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
-      }
+      },
+      "expected": "5∠53.13° Ω",
+      "usage": "specialized-mode"
     },
     "F78-2": {
       "mode": "COMP",
@@ -268,7 +310,8 @@
       "input": "8000/(250×0.8)",
       "angleMode": "not angle-dependent",
       "expected": "40 A",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F78-4": {
       "mode": "COMP",
@@ -276,7 +319,8 @@
       "input": "9/(3×5)",
       "angleMode": "not angle-dependent",
       "expected": "0.6",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F79-2": {
       "mode": "COMP",
@@ -284,7 +328,8 @@
       "input": "48/(0.8×0.75)",
       "angleMode": "not angle-dependent",
       "expected": "80 A",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F79-4": {
       "mode": "COMP",
@@ -292,7 +337,8 @@
       "input": "60/(100×0.8)",
       "angleMode": "not angle-dependent",
       "expected": "0.75",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F80-2": {
       "mode": "COMP",
@@ -300,7 +346,8 @@
       "input": "∛(0.008×0.5^2)",
       "angleMode": "not angle-dependent",
       "expected": "0.1260 m",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F80-4": {
       "mode": "COMP",
@@ -308,7 +355,8 @@
       "input": "0.08^2/0.01",
       "angleMode": "not angle-dependent",
       "expected": "0.64 m",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F80-5": {
       "mode": "COMP",
@@ -316,7 +364,8 @@
       "input": "√(0.0125×0.5)",
       "angleMode": "not angle-dependent",
       "expected": "0.07906 m",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F81-2": {
       "mode": "COMP",
@@ -324,7 +373,8 @@
       "input": "2×π×50×0.001×20",
       "angleMode": "not angle-dependent",
       "expected": "6.283 Ω",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F81-4": {
       "mode": "COMP",
@@ -332,7 +382,8 @@
       "input": "-(2×10^(-7))×ln(2)×(1×10^(6))",
       "angleMode": "not angle-dependent",
       "expected": "−0.13863 mH/km",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F81-5": {
       "mode": "COMP",
@@ -340,7 +391,8 @@
       "input": "10×60/50",
       "angleMode": "not angle-dependent",
       "expected": "12 Ω",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F82-4": {
       "mode": "COMP",
@@ -348,7 +400,8 @@
       "input": "30×(1+1)",
       "angleMode": "not angle-dependent",
       "expected": "60 V",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F82-5": {
       "mode": "COMP",
@@ -356,7 +409,8 @@
       "input": "2×10/50",
       "angleMode": "not angle-dependent",
       "expected": "0.4 A",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F83-2": {
       "mode": "COMP",
@@ -364,7 +418,8 @@
       "input": "(1×10^(12))×ln(2)/(2×π×100)/(1×10^(9))",
       "angleMode": "not angle-dependent",
       "expected": "1.103 GΩ",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F83-3": {
       "mode": "COMP",
@@ -372,7 +427,8 @@
       "input": "e^(ln(3))",
       "angleMode": "not angle-dependent",
       "expected": "3",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F83-4": {
       "mode": "COMP",
@@ -380,7 +436,8 @@
       "input": "80×250/1000",
       "angleMode": "not angle-dependent",
       "expected": "20 nF",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F84-2": {
       "mode": "COMP",
@@ -388,7 +445,8 @@
       "input": "8×200^2/(8×4)/1000",
       "angleMode": "not angle-dependent",
       "expected": "10 kN",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F84-4": {
       "mode": "COMP",
@@ -396,7 +454,8 @@
       "input": "1.5^2",
       "angleMode": "not angle-dependent",
       "expected": "2.25",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F86-2": {
       "mode": "COMP",
@@ -404,7 +463,8 @@
       "input": "100×(1-0.05)",
       "angleMode": "not angle-dependent",
       "expected": "95 kV",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F86-3": {
       "mode": "COMP",
@@ -412,7 +472,8 @@
       "input": "100×11.4/12",
       "angleMode": "not angle-dependent",
       "expected": "95%",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F86-4": {
       "mode": "COMP",
@@ -420,7 +481,8 @@
       "input": "9/0.9-9",
       "angleMode": "not angle-dependent",
       "expected": "1 MW",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F87-3": {
       "mode": "COMP",
@@ -428,7 +490,8 @@
       "input": "400/(50×10)",
       "angleMode": "not angle-dependent",
       "expected": "0.8",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F88-3": {
       "mode": "COMP",
@@ -436,7 +499,8 @@
       "input": "1000×10×1×(30-5)×0.8/1000",
       "angleMode": "not angle-dependent",
       "expected": "200 kW",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F89-2": {
       "mode": "COMP",
@@ -444,7 +508,8 @@
       "input": "100×3600/9000",
       "angleMode": "not angle-dependent",
       "expected": "40%",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F89-3": {
       "mode": "COMP",
@@ -452,7 +517,8 @@
       "input": "500×8000/1000",
       "angleMode": "not angle-dependent",
       "expected": "4000 MJ",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F90-2": {
       "mode": "COMP",
@@ -460,7 +526,8 @@
       "input": "120×10+6×200",
       "angleMode": "not angle-dependent",
       "expected": "₱2400",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F90-4": {
       "mode": "COMP",
@@ -468,7 +535,8 @@
       "input": "100×(8/0.8)+5×100",
       "angleMode": "not angle-dependent",
       "expected": "₱1500",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F93-2": {
       "mode": "COMP",
@@ -476,7 +544,8 @@
       "input": "20^2×30/10",
       "angleMode": "not angle-dependent",
       "expected": "1200 J",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F94-3": {
       "mode": "COMP",
@@ -484,7 +553,8 @@
       "input": "√((9×10^(9))×(1×10^(-12))/0.9)",
       "angleMode": "not angle-dependent",
       "expected": "0.1 m",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F94-4": {
       "mode": "COMP",
@@ -492,7 +562,8 @@
       "input": "(9×10^(9))×((2×10^(-9))/0.2-(1×10^(-9))/0.1)",
       "angleMode": "not angle-dependent",
       "expected": "0 V",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F95-4": {
       "mode": "COMP",
@@ -500,7 +571,8 @@
       "input": "2×π×(1×10^(-11))×2×(1×10^(12))",
       "angleMode": "not angle-dependent",
       "expected": "125.66 pF",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F95-5": {
       "mode": "COMP",
@@ -508,7 +580,8 @@
       "input": "(8.854×10^(-12))×0.01/(88.54×10^(-12))×1000",
       "angleMode": "not angle-dependent",
       "expected": "1 mm",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F96-5": {
       "mode": "COMP",
@@ -516,7 +589,8 @@
       "input": "2/(1/3+1/6)",
       "angleMode": "not angle-dependent",
       "expected": "4",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F97-3": {
       "mode": "COMP",
@@ -524,7 +598,8 @@
       "input": "1/(1/6+1/(2+4))",
       "angleMode": "not angle-dependent",
       "expected": "3 μF",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F97-5": {
       "mode": "COMP",
@@ -532,7 +607,8 @@
       "input": "1/(1/4-1/12)",
       "angleMode": "not angle-dependent",
       "expected": "6 μF",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F98-5": {
       "mode": "COMP",
@@ -540,7 +616,8 @@
       "input": "√(5^2-3^2)",
       "angleMode": "not angle-dependent",
       "expected": "4 rad/s",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F99-5": {
       "mode": "COMP",
@@ -548,7 +625,8 @@
       "input": "2×50×π/π",
       "angleMode": "not angle-dependent",
       "expected": "100 V",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F100-2": {
       "mode": "COMP",
@@ -556,7 +634,8 @@
       "input": "100×2×cos(π/3)+20×1",
       "angleMode": "RAD; expression uses radians or explicit conversion",
       "expected": "120 W",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F100-3": {
       "mode": "COMP",
@@ -564,7 +643,8 @@
       "input": "10×2+20×3×cos(π/2)",
       "angleMode": "RAD; expression uses radians or explicit conversion",
       "expected": "20 W",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F100-4": {
       "mode": "COMP",
@@ -572,7 +652,8 @@
       "input": "350/(100×5)",
       "angleMode": "not angle-dependent",
       "expected": "0.7",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F100-5": {
       "mode": "COMP",
@@ -580,7 +661,8 @@
       "input": "√(50^2-40^2)",
       "angleMode": "not angle-dependent",
       "expected": "30 V",
-      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+      "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested.",
+      "usage": "direct-entry"
     },
     "F52-1": {
       "mode": "COMP",
@@ -588,7 +670,8 @@
       "input": "2^3×sin(3×π/6)",
       "angleMode": "RAD (the expression includes any needed angle conversion)",
       "expected": "8j",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F53-1": {
       "mode": "COMP",
@@ -596,7 +679,8 @@
       "input": "(3+√(9+16))/2",
       "angleMode": "not angle-dependent",
       "expected": "4 s",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F54-1": {
       "mode": "COMP",
@@ -604,7 +688,8 @@
       "input": "7×(2×10+6×3)/2",
       "angleMode": "not angle-dependent",
       "expected": "133 problems",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F55-1": {
       "mode": "COMP",
@@ -612,7 +697,8 @@
       "input": "√(5^2+8^2-2×5×8×cos(π/3))",
       "angleMode": "RAD (the expression includes any needed angle conversion)",
       "expected": "7 m",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F56-1": {
       "mode": "COMP",
@@ -620,7 +706,8 @@
       "input": "2×(3/5)×√(1-(3/5)^2)",
       "angleMode": "not angle-dependent",
       "expected": "24/25",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F59-1": {
       "mode": "COMP",
@@ -628,7 +715,8 @@
       "input": "6×(2×2+1)^2",
       "angleMode": "not angle-dependent",
       "expected": "150 V/s",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F65-1": {
       "mode": "COMP",
@@ -636,7 +724,8 @@
       "input": "3×2+4×(-1)",
       "angleMode": "not angle-dependent",
       "expected": "2 J",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F66-3": {
       "mode": "COMP",
@@ -644,7 +733,8 @@
       "input": "(5-1)/2",
       "angleMode": "not angle-dependent",
       "expected": "k=2",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F68-1": {
       "mode": "COMP",
@@ -652,7 +742,8 @@
       "input": "(1150-1000)/100",
       "angleMode": "not angle-dependent",
       "expected": "1.5",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F69-1": {
       "mode": "COMP",
@@ -660,7 +751,8 @@
       "input": "628/(4×π)",
       "angleMode": "not angle-dependent",
       "expected": "49.97 cd",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F70-1": {
       "mode": "COMP",
@@ -668,7 +760,8 @@
       "input": "1600/20",
       "angleMode": "not angle-dependent",
       "expected": "80 lm/W",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F70-2": {
       "mode": "COMP",
@@ -676,7 +769,8 @@
       "input": "3150/105",
       "angleMode": "not angle-dependent",
       "expected": "30 W",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F70-3": {
       "mode": "COMP",
@@ -684,7 +778,8 @@
       "input": "3600/(36+4)",
       "angleMode": "not angle-dependent",
       "expected": "90 lm/W",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F71-2": {
       "mode": "COMP",
@@ -692,7 +787,8 @@
       "input": "800/400",
       "angleMode": "not angle-dependent",
       "expected": "2 m²",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F71-3": {
       "mode": "COMP",
@@ -700,7 +796,8 @@
       "input": "50/(0.3048^2)×5",
       "angleMode": "not angle-dependent",
       "expected": "2690.98 lm",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F72-2": {
       "mode": "COMP",
@@ -708,7 +805,8 @@
       "input": "320/4^2",
       "angleMode": "not angle-dependent",
       "expected": "20 lx",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F73-1": {
       "mode": "COMP",
@@ -716,7 +814,8 @@
       "input": "70-70/√(2)",
       "angleMode": "not angle-dependent",
       "expected": "20.50 cm",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F73-2": {
       "mode": "COMP",
@@ -724,7 +823,8 @@
       "input": "2/√(4)",
       "angleMode": "not angle-dependent",
       "expected": "1 m",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F73-3": {
       "mode": "COMP",
@@ -732,7 +832,8 @@
       "input": "(90/60)^2",
       "angleMode": "not angle-dependent",
       "expected": "2.25 times",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F74-1": {
       "mode": "COMP",
@@ -740,7 +841,8 @@
       "input": "10×√(20)/(√(20)+√(40))",
       "angleMode": "not angle-dependent",
       "expected": "4.142 m from 20 cd source",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F74-3": {
       "mode": "COMP",
@@ -748,7 +850,8 @@
       "input": "100×((12-4)/4)^2",
       "angleMode": "not angle-dependent",
       "expected": "400 cd",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F76-1": {
       "mode": "COMP",
@@ -756,7 +859,8 @@
       "input": "5×0.75×(8+6)/(8×6)",
       "angleMode": "not angle-dependent",
       "expected": "1.094",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F77-1": {
       "mode": "COMP",
@@ -764,7 +868,8 @@
       "input": "0.9×0.95×0.95",
       "angleMode": "not angle-dependent",
       "expected": "0.81225",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F78-1": {
       "mode": "COMP",
@@ -772,7 +877,8 @@
       "input": "(2×3000×0.75+2×4000×0.65)/230",
       "angleMode": "not angle-dependent",
       "expected": "42.17 A",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F79-1": {
       "mode": "COMP",
@@ -780,7 +886,8 @@
       "input": "30×0.8×0.82",
       "angleMode": "not angle-dependent",
       "expected": "19.68 A",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F80-1": {
       "mode": "COMP",
@@ -788,7 +895,8 @@
       "input": "√(0.01×0.4)",
       "angleMode": "not angle-dependent",
       "expected": "0.06325 m",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F81-1": {
       "mode": "COMP",
@@ -796,7 +904,8 @@
       "input": "(2×10^(-7))×ln(400)×(1×10^(6))",
       "angleMode": "not angle-dependent",
       "expected": "1.1983 mH/km",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F82-1": {
       "mode": "COMP",
@@ -804,7 +913,8 @@
       "input": "100×(100-400)/(100+400)",
       "angleMode": "not angle-dependent",
       "expected": "−60 kV",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F82-2": {
       "mode": "COMP",
@@ -812,7 +922,8 @@
       "input": "12×(1+(150-50)/(150+50))",
       "angleMode": "not angle-dependent",
       "expected": "18 V",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F82-3": {
       "mode": "COMP",
@@ -820,7 +931,8 @@
       "input": "75×(1-0.25)/(1+0.25)",
       "angleMode": "not angle-dependent",
       "expected": "45 Ω",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F83-1": {
       "mode": "COMP",
@@ -828,7 +940,8 @@
       "input": "2×π×(8.854×10^(-12))×3/ln(20/10)×(1×10^(12))",
       "angleMode": "not angle-dependent",
       "expected": "240.8 pF/m",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F84-1": {
       "mode": "COMP",
@@ -836,7 +949,8 @@
       "input": "10×100^2/(8×10000)",
       "angleMode": "not angle-dependent",
       "expected": "1.25 m",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F86-1": {
       "mode": "COMP",
@@ -844,7 +958,8 @@
       "input": "100×(110-100)/100",
       "angleMode": "not angle-dependent",
       "expected": "10%",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F87-1": {
       "mode": "COMP",
@@ -852,7 +967,8 @@
       "input": "100×1200/(100×24)",
       "angleMode": "not angle-dependent",
       "expected": "50%",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F88-1": {
       "mode": "COMP",
@@ -860,7 +976,8 @@
       "input": "1000×9.81×2×10×0.8/1000",
       "angleMode": "not angle-dependent",
       "expected": "156.96 kW",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F89-1": {
       "mode": "COMP",
@@ -868,7 +985,8 @@
       "input": "3600/0.4",
       "angleMode": "not angle-dependent",
       "expected": "9000 kJ/kWh",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F90-1": {
       "mode": "COMP",
@@ -876,7 +994,8 @@
       "input": "100+50×20+8×300",
       "angleMode": "not angle-dependent",
       "expected": "₱3500",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F91-1": {
       "mode": "COMP",
@@ -884,7 +1003,8 @@
       "input": "10×(1+0.004×30)",
       "angleMode": "not angle-dependent",
       "expected": "11.2 Ω",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F92-1": {
       "mode": "COMP",
@@ -892,7 +1012,8 @@
       "input": "1/(1/6+1/3)",
       "angleMode": "not angle-dependent",
       "expected": "2 Ω",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F93-1": {
       "mode": "COMP",
@@ -900,7 +1021,8 @@
       "input": "2^2×5×60",
       "angleMode": "not angle-dependent",
       "expected": "1200 J",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F94-1": {
       "mode": "COMP",
@@ -908,7 +1030,8 @@
       "input": "(9×10^(9))×(1×10^(-6))×(2×10^(-6))/0.1^2",
       "angleMode": "not angle-dependent",
       "expected": "1.8 N, repulsive",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F95-1": {
       "mode": "COMP",
@@ -916,7 +1039,8 @@
       "input": "(8.854×10^(-12))×0.02/0.001×(1×10^(12))",
       "angleMode": "not angle-dependent",
       "expected": "177.08 pF",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F96-1": {
       "mode": "COMP",
@@ -924,7 +1048,8 @@
       "input": "(8.854×10^(-12))×0.01/(0.001/2+0.001/4)×(1×10^(12))",
       "angleMode": "not angle-dependent",
       "expected": "118.05 pF",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F96-2": {
       "mode": "COMP",
@@ -932,7 +1057,8 @@
       "input": "(8.854×10^(-12))×3×0.02/((265.62×10^(-12)))×1000",
       "angleMode": "not angle-dependent",
       "expected": "2 mm",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F97-1": {
       "mode": "COMP",
@@ -940,7 +1066,8 @@
       "input": "1/(1/6+1/3)",
       "angleMode": "not angle-dependent",
       "expected": "2 μF",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F98-3": {
       "mode": "COMP",
@@ -948,7 +1075,8 @@
       "input": "2×√(0.5/0.02)",
       "angleMode": "not angle-dependent",
       "expected": "10 Ω",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested.",
+      "usage": "direct-entry"
     },
     "F51-2": {
       "mode": "CMPLX (DEG)",
@@ -958,7 +1086,9 @@
         "canon": "MODE → 2 (CPLX); use i for the imaginary unit. Set DEG in SHIFT → SET-UP → 3.",
         "casio": "MODE → 2 (CMPLX); use i for the imaginary unit. Press MODE until the angle unit menu appears, then select 1 (Deg).",
         "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
-      }
+      },
+      "expected": "−56.569−j56.569 V",
+      "usage": "specialized-mode"
     },
     "F51-3": {
       "mode": "CMPLX (DEG)",
@@ -968,7 +1098,9 @@
         "canon": "MODE → 2 (CPLX); use i for the imaginary unit. Set DEG in SHIFT → SET-UP → 3.",
         "casio": "MODE → 2 (CMPLX); use i for the imaginary unit. Press MODE until the angle unit menu appears, then select 1 (Deg).",
         "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
-      }
+      },
+      "expected": "11.662∠−30.964° A",
+      "usage": "specialized-mode"
     },
     "F52-3": {
       "mode": "CMPLX (RAD)",
@@ -978,7 +1110,9 @@
         "canon": "MODE → 2 (CPLX); use i for the imaginary unit. Set RAD in SHIFT → SET-UP → 4.",
         "casio": "MODE → 2 (CMPLX); use i for the imaginary unit. Press MODE until the angle unit menu appears, then select 2 (Rad).",
         "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
-      }
+      },
+      "expected": "2.5−j4.330",
+      "usage": "specialized-mode"
     },
     "F55-3": {
       "mode": "COMP (DEG)",
@@ -988,31 +1122,37 @@
         "canon": "MODE → 1 (COMP). Set DEG in SHIFT → SET-UP → 3.",
         "casio": "MODE → 1 (COMP). Press MODE until the angle unit menu appears, then select 1 (Deg).",
         "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
-      }
+      },
+      "expected": "48.59° or 131.41°; two triangles",
+      "usage": "specialized-mode"
     },
     "F55-4": {
       "mode": "COMP",
       "technique": "Use √(21×8×7×6)=84, then divide by 21 for the inradius.",
       "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
       "input": "√(21×8×7×6); Ans÷21",
-      "expected": "Area=84 m²; inradius=4 m"
+      "expected": "Area=84 m²; inradius=4 m",
+      "usage": "method-specific"
     },
     "F57-3": {
       "mode": "COMP",
       "technique": "Use √(25−9)=4 for focal distance; divide by semimajor axis 5.",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "note": "First display c=4; second display e=0.8=4/5. The major axis is horizontal, so report both foci (±4,0). Physical keys not tested.",
       "input": "√(25−9); Ans÷5",
-      "expected": "Focal distance=4; eccentricity=0.8"
+      "expected": "Foci (±4,0); e=4/5",
+      "usage": "method-specific"
     },
     "F66-5": {
       "mode": "MATRIX (if supported)",
-      "technique": "Enter the 2×2 matrix and evaluate its inverse. Confirm [[1,−1],[−1,2]] and multiply back to identity.",
+      "technique": "Use matrix mode, define MatA as 2×2 with rows (2,1) and (1,1), then calculate MatA⁻¹. Verify MatA×MatA⁻¹=identity. For this small matrix, the determinant-and-adjugate solution may require fewer keys.",
       "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
       "modelModes": {
         "canon": "MODE → 7 (MATX); define matrix dimensions and entries.",
         "casio": "MODE → MODE → MODE → 2 (MAT); define matrix dimensions and entries.",
         "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
-      }
+      },
+      "expected": "[[1,−1],[−1,2]]",
+      "usage": "specialized-mode"
     },
     "F68-3": {
       "mode": "STAT",
@@ -1022,7 +1162,9 @@
         "canon": "MODE → 3 (STAT); select 1-variable statistics or linear regression as required.",
         "casio": "MODE → MODE → 1 (SD); enter the observations.",
         "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
-      }
+      },
+      "expected": "4",
+      "usage": "specialized-mode"
     },
     "F54-2": {
       "mode": "COMP",
@@ -1030,7 +1172,8 @@
       "input": "(37−17)÷(9−4) =; 17−3×Ans",
       "expected": "a=5, d=4",
       "angleMode": "not angle-dependent",
-      "note": "First display d=4; second display a=5 using Ans. The answer is written a=5, d=4. Arithmetic checked independently; physical keys not tested."
+      "note": "First display d=4; second display a=5 using Ans. The answer is written a=5, d=4. Arithmetic checked independently; physical keys not tested.",
+      "usage": "method-specific"
     },
     "F54-3": {
       "mode": "COMP",
@@ -1038,7 +1181,8 @@
       "input": "3×(1.5^4−1)÷(1.5−1)",
       "expected": "24.375 mV",
       "angleMode": "not angle-dependent",
-      "note": "First output is 3 mV, not 2 mV. Arithmetic checked independently; physical keys not tested."
+      "note": "First output is 3 mV, not 2 mV. Arithmetic checked independently; physical keys not tested.",
+      "usage": "method-specific"
     },
     "F54-4": {
       "mode": "COMP",
@@ -1046,7 +1190,8 @@
       "input": "4+2×4×0.6÷(1−0.6)",
       "expected": "16 m",
       "angleMode": "not angle-dependent",
-      "note": "First fall counted once, each rebound height twice. Arithmetic checked independently; physical keys not tested."
+      "note": "First fall counted once, each rebound height twice. Arithmetic checked independently; physical keys not tested.",
+      "usage": "method-specific"
     },
     "F54-5": {
       "mode": "COMP",
@@ -1054,7 +1199,8 @@
       "input": "1−12÷20",
       "expected": "r=0.4; convergent",
       "angleMode": "not angle-dependent",
-      "note": "Check |r|<1 before accepting an infinite sum. Arithmetic checked independently; physical keys not tested."
+      "note": "Check |r|<1 before accepting an infinite sum. Arithmetic checked independently; physical keys not tested.",
+      "usage": "method-specific"
     },
     "F56-2": {
       "mode": "COMP",
@@ -1062,7 +1208,8 @@
       "input": "2×(−2÷3)²−1",
       "expected": "−1/9",
       "angleMode": "not angle-dependent",
-      "note": "Keep the fraction exact where possible. Arithmetic checked independently; physical keys not tested."
+      "note": "Keep the fraction exact where possible. Arithmetic checked independently; physical keys not tested.",
+      "usage": "method-specific"
     },
     "F56-5": {
       "mode": "COMP",
@@ -1070,7 +1217,8 @@
       "input": "2×2÷(1−2²)",
       "expected": "−4/3; denominator nonzero",
       "angleMode": "not angle-dependent",
-      "note": "Check 1−tan²θ before division. Arithmetic checked independently; physical keys not tested."
+      "note": "Check 1−tan²θ before division. Arithmetic checked independently; physical keys not tested.",
+      "usage": "method-specific"
     },
     "F58-2": {
       "mode": "COMP",
@@ -1078,7 +1226,8 @@
       "input": "√((4−1)²+(6−2)²+(15−3)²)",
       "expected": "13 m",
       "angleMode": "not angle-dependent",
-      "note": "Include all three coordinates. Arithmetic checked independently; physical keys not tested."
+      "note": "Include all three coordinates. Arithmetic checked independently; physical keys not tested.",
+      "usage": "method-specific"
     },
     "F58-3": {
       "mode": "COMP",
@@ -1086,7 +1235,8 @@
       "input": "Abs(3×2+4×1−20)÷√(3²+4²)",
       "expected": "2",
       "angleMode": "not angle-dependent",
-      "note": "If Abs is inconvenient, calculate the numerator and take its positive magnitude. Arithmetic checked independently; physical keys not tested."
+      "note": "If Abs is inconvenient, calculate the numerator and take its positive magnitude. Arithmetic checked independently; physical keys not tested.",
+      "usage": "method-specific"
     },
     "F65-2": {
       "mode": "COMP",
@@ -1094,7 +1244,8 @@
       "input": "cos⁻¹(1÷√(2))",
       "expected": "45°",
       "angleMode": "DEG",
-      "note": "Set DEG; both vector magnitudes must be nonzero. Arithmetic checked independently; physical keys not tested."
+      "note": "Set DEG; both vector magnitudes must be nonzero. Arithmetic checked independently; physical keys not tested.",
+      "usage": "method-specific"
     },
     "F67-3": {
       "mode": "COMP",
@@ -1102,7 +1253,8 @@
       "input": "5!÷(2!×2!)",
       "expected": "30",
       "angleMode": "not angle-dependent",
-      "note": "Divide by factorials of repeated L and E counts. Arithmetic checked independently; physical keys not tested."
+      "note": "Divide by factorials of repeated L and E counts. Arithmetic checked independently; physical keys not tested.",
+      "usage": "method-specific"
     },
     "F71-1": {
       "mode": "COMP",
@@ -1110,7 +1262,8 @@
       "input": "1200÷4 =; Ans÷10.7639104",
       "expected": "300 lx; 27.87 fc",
       "angleMode": "not angle-dependent",
-      "note": "Reuse illuminance for lux-to-foot-candle conversion. Arithmetic independently evaluated; physical keys not tested."
+      "note": "Reuse illuminance for lux-to-foot-candle conversion. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     },
     "F72-1": {
       "mode": "COMP",
@@ -1118,7 +1271,8 @@
       "input": "100×3÷(√(3²+2²))³",
       "expected": "6.40 lx",
       "angleMode": "not angle-dependent",
-      "note": "Use perpendicular wall distance, not vertical offset. Arithmetic independently evaluated; physical keys not tested."
+      "note": "Use perpendicular wall distance, not vertical offset. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     },
     "F72-3": {
       "mode": "COMP",
@@ -1126,7 +1280,8 @@
       "input": "8×(√(4²+3²))³÷4",
       "expected": "250 cd",
       "angleMode": "not angle-dependent",
-      "note": "Invert the incidence-angle formula directly. Arithmetic independently evaluated; physical keys not tested."
+      "note": "Invert the incidence-angle formula directly. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     },
     "F75-1": {
       "mode": "COMP",
@@ -1134,7 +1289,8 @@
       "input": "75×42×16×1.2÷(20×1000×0.4×0.77)",
       "expected": "10 luminaires",
       "angleMode": "not angle-dependent",
-      "note": "Unrounded result 9.81818; round upward. Arithmetic independently evaluated; physical keys not tested."
+      "note": "Unrounded result 9.81818; round upward. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     },
     "F75-2": {
       "mode": "COMP",
@@ -1142,7 +1298,8 @@
       "input": "10×15000×0.6×0.8÷(400×1.2)",
       "expected": "150 lx",
       "angleMode": "not angle-dependent",
-      "note": "Waste factor is in the denominator for this stipulated model. Arithmetic independently evaluated; physical keys not tested."
+      "note": "Waste factor is in the denominator for this stipulated model. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     },
     "F75-3": {
       "mode": "COMP",
@@ -1150,7 +1307,8 @@
       "input": "100×100×1.2÷(5×200×0.5×0.8)",
       "expected": "30 lm/W",
       "angleMode": "not angle-dependent",
-      "note": "Combine all factors before rounding. Arithmetic independently evaluated; physical keys not tested."
+      "note": "Combine all factors before rounding. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     },
     "F79-5": {
       "mode": "COMP",
@@ -1158,7 +1316,8 @@
       "input": "50÷(0.8×0.9)",
       "expected": "70 A",
       "angleMode": "not angle-dependent",
-      "note": "Threshold is 69.444 A; select smallest qualifying listed value; classroom factors only. Arithmetic independently evaluated; physical keys not tested."
+      "note": "Threshold is 69.444 A; select smallest qualifying listed value; classroom factors only. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     },
     "F85-1": {
       "mode": "COMP",
@@ -1166,7 +1325,8 @@
       "input": "2000×((e^(0.025)−e^(−0.025))÷2)²",
       "expected": "1.25026 m",
       "angleMode": "not angle-dependent",
-      "note": "Uses cosh(u)−1=2sinh²(u/2), avoiding subtraction of nearly equal numbers. Enter e^x as the exponential function. Arithmetic independently evaluated; physical keys not tested."
+      "note": "Uses cosh(u)−1=2sinh²(u/2), avoiding subtraction of nearly equal numbers. Enter e^x as the exponential function. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     },
     "F91-2": {
       "mode": "COMP",
@@ -1174,7 +1334,8 @@
       "input": "1.72×10^(−8)×30÷0.20×10^6",
       "expected": "2.58 mm²",
       "angleMode": "not angle-dependent",
-      "note": "Square-metre to square-millimetre conversion is ×10^6. Arithmetic independently evaluated; physical keys not tested."
+      "note": "Square-metre to square-millimetre conversion is ×10^6. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     },
     "F91-3": {
       "mode": "COMP",
@@ -1182,7 +1343,8 @@
       "input": "20+(31÷25−1)÷0.0039",
       "expected": "81.538 °C",
       "angleMode": "not angle-dependent",
-      "note": "Coefficient is referenced to 20°C; use the stated linear model. Arithmetic independently evaluated; physical keys not tested."
+      "note": "Coefficient is referenced to 20°C; use the stated linear model. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     },
     "F92-2": {
       "mode": "COMP",
@@ -1190,7 +1352,8 @@
       "input": "8+1÷(1÷6+1÷12)",
       "expected": "12 Ω",
       "angleMode": "not angle-dependent",
-      "note": "Reciprocal-sum form also works for more than two parallel resistors. Arithmetic independently evaluated; physical keys not tested."
+      "note": "Reciprocal-sum form also works for more than two parallel resistors. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     },
     "F92-4": {
       "mode": "COMP",
@@ -1198,7 +1361,8 @@
       "input": "1÷(1÷(4+6)+1÷(8+12))",
       "expected": "20/3 Ω ≈ 6.667 Ω",
       "angleMode": "not angle-dependent",
-      "note": "Only remove the bridge after confirming 4/6=8/12. Arithmetic independently evaluated; physical keys not tested."
+      "note": "Only remove the bridge after confirming 4/6=8/12. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     },
     "F94-2": {
       "mode": "COMP",
@@ -1206,7 +1370,8 @@
       "input": "9×10^9×2×10^(−6)×3×10^(−6)÷0.3²",
       "expected": "0.6 N, attractive",
       "angleMode": "not angle-dependent",
-      "note": "Use magnitudes for force; opposite charge signs determine attraction. Arithmetic independently evaluated; physical keys not tested."
+      "note": "Use magnitudes for force; opposite charge signs determine attraction. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     },
     "F98-1": {
       "mode": "COMP",
@@ -1214,7 +1379,8 @@
       "input": "10÷(2×1) =; √(1÷(1×0.01)−Ans²)",
       "expected": "Underdamped; −5±j8.660 s⁻¹",
       "angleMode": "not angle-dependent",
-      "note": "First display α=5 s⁻¹; second display damped angular frequency ωd=8.660 rad/s. Write the poles as −α±jωd. Check ω₀>α before taking the square root. Arithmetic independently evaluated; physical keys not tested."
+      "note": "First display α=5 s⁻¹; second display damped angular frequency ωd=8.660 rad/s. Write the poles as −α±jωd. Check ω₀>α before taking the square root. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     },
     "F99-4": {
       "mode": "COMP",
@@ -1222,7 +1388,8 @@
       "input": "(10−2)÷2; √((10²+(−2)²)÷2)",
       "expected": "4 V average; √52 V RMS",
       "angleMode": "not angle-dependent",
-      "note": "Keep RMS separate from signed average. Arithmetic independently evaluated; physical keys not tested."
+      "note": "Keep RMS separate from signed average. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     },
     "F100-1": {
       "mode": "COMP",
@@ -1230,7 +1397,8 @@
       "input": "√(10²+30²+40²)",
       "expected": "50.99 V",
       "angleMode": "not angle-dependent",
-      "note": "DC and distinct harmonic RMS values combine by sum of squares. Arithmetic independently evaluated; physical keys not tested."
+      "note": "DC and distinct harmonic RMS values combine by sum of squares. Arithmetic independently evaluated; physical keys not tested.",
+      "usage": "direct-entry"
     }
   },
   "count": 143,

@@ -40,6 +40,45 @@
       "hardwareTestsPerformed": 0,
       "limitation": "Newton simulation is not an emulation of the physical calculators. Mode entry is manual-confirmed; full physical key sequences and hardware performance remain untested.",
       "latestCommit": "d47c100b99a42a3347632057550e4dc2e478ff70"
+    },
+    "calTechAudit": {
+      "scope": "All 545 guide IDs joined to 890 source practice records; displayed expected-answer coverage; targeted arithmetic review and method classification; no physical timing or full keypress validation.",
+      "baseCommit": "062021742279255ad4994b36d09880d1e233d377",
+      "guideCount": 545,
+      "expectedResultCoverage": 545,
+      "initialExactExpectedMatches": 489,
+      "initialDifferences": 3,
+      "initialMissingExpected": 53,
+      "directAlternativesAdded": 14,
+      "remainingSpecializedChecks": [
+        "F52-2",
+        "F66-5",
+        "F118-3",
+        "F189-2",
+        "F190-2",
+        "F160-4",
+        "F197-2",
+        "F199-2"
+      ],
+      "specializedChecksPassed": 8,
+      "usageClassifications": {
+        "direct-first-optional-solve": 41,
+        "direct-entry": 422,
+        "method-specific": 53,
+        "verification-only": 7,
+        "specialized-mode": 22
+      },
+      "sourceReferences": [
+        "https://ij.manual.canon/cal/webmanual/WebPortal/pdf/F-789SGA%20(EXP)_EN.pdf",
+        "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/calculation_calculator/calculation_modes.html",
+        "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
+      ],
+      "limitations": [
+        "Manual confirms supported modes, not every physical keypress; Canon screenshot unavailable.",
+        "Strategy classifications estimate usefulness from method structure, not timed benchmarking.",
+        "Expected fields for previously checked methods aligned to source answers; does not certify every worked solution independently.",
+        "No authenticated browser or hardware execution; production unchanged."
+      ]
     }
   },
   "theory": {

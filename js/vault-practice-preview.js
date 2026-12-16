@@ -101,11 +101,12 @@
         if(answer.answerExplanation&&answer.answerExplanation!==answer.finalAnswer)add('Answer explanation',answer.answerExplanation);
         const guide=answer.calculatorGuide;
         if(guide){
-          add('Calculator technique',[guide.mode,guide.technique,guide.angleMode,guide.note].filter(Boolean).join('\n'));
+          const usageLabel=guide.usage==='verification-only'?'Calculator check · use the required written method':guide.usage==='direct-first-optional-solve'?'Calculator technique · direct method first':guide.usage==='direct-entry'?'Calculator input · direct calculation':'Calculator technique';
+          add(usageLabel,[guide.mode,guide.technique,guide.angleMode,guide.note].filter(Boolean).join('\n'));
           if(guide.input)add('Calculator expression / sequence',veVaultCalculatorEntry(guide.input));
           if(guide.expected)add('Expected result',guide.expected);
           if(guide.modelModes){add('Calculator model modes',[guide.modelModes.canon?'Canon F-789SGA: '+guide.modelModes.canon:'',guide.modelModes.casio?'Casio fx-570MS: '+guide.modelModes.casio:'',guide.modelModes.note].filter(Boolean).join('\n'));}
-          if(guide.solve){const x=guide.solve;add('Optional SHIFT SOLVE',[x.equation,x.zeroForm?'Equivalent input (expression = 0): '+x.zeroForm:'','Initial X: '+x.initialGuess+' (starting guess only)','Expected X: '+x.expected+' '+x.unit,x.note,x.canon?'Canon F-789SGA: '+x.canon:'',x.casio?'Casio fx-570MS: '+x.casio:'',x.caution].filter(Boolean).join('\n'));}
+          if(guide.solve){const x=guide.solve;const details=vePracticePreviewElement('details');const summary=vePracticePreviewElement('summary','Optional SHIFT SOLVE · practice or verify');const content=vePracticePreviewElement('div',undefined,{whiteSpace:'pre-wrap',overflowWrap:'anywhere'});content.textContent=[x.equation,x.zeroForm?'Equivalent input (expression = 0): '+x.zeroForm:'','Initial X: '+x.initialGuess+' (starting guess only)','Expected X: '+x.expected+' '+x.unit,x.note,x.canon?'Canon F-789SGA: '+x.canon:'',x.casio?'Casio fx-570MS: '+x.casio:'',x.caution].filter(Boolean).join('\n');details.append(summary,content);panel.append(details);}
         }
         add('Common mistakes',answer.commonMistake);
         body.append(panel);typesetMath(panel);
