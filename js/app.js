@@ -105,7 +105,8 @@
     function veQuizQuota(mode,total=50){mode=veQuizMode(mode);const solving=mode==='THEORY'?0:mode==='SOLVING'?total:total-Math.round(total*.3);return {solving,theory:total-solving};}
     function veSyncQuizModes(){document.querySelectorAll('[data-quiz-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quizMode===selectedQuizMode)));const n=document.getElementById('ve-regular-mode-note');if(n)n.textContent=({THEORY:'50 theoretical questions',SOLVING:'50 calculation problems',MIXED:'35 solving + 15 theory'})[selectedQuizMode]+' · Solutions after answering';}
     function vePickQuizMode(mode){selectedQuizMode=veQuizMode(mode);veSyncQuizModes();syncGatePickerUI(selectedGateSubject);}
-    function veConfirmQuizChange(user){const count=user?.dailyItems?.length||0;return !count||((user.dailyReviewedIds||[]).length>=count)||confirm('Replace unfinished practice set? Your answer history is retained.');}
+    function veQuizAttemptActive(user){const items=user?.dailyItems;if(!Array.isArray(items)||!items.length||veDeckExpired(items))return false;return !items.every(item=>typeof user.dailyAnswers?.[item.id]?.pickedCorrect==='boolean');}
+    function veConfirmQuizChange(user){if(!veQuizAttemptActive(user))return true;showToast('Finish your current quiz before choosing another set.');return false;}
     let exerciseDeckOpened = false;
 
     const EXERCISE_QUESTION_BANK = {
@@ -2349,7 +2350,10 @@ function formatVaultFormulaText(source){
       if (!cloudRow) return localProfile;
       const cloudProfile = mapRowToProfile(cloudRow, currentAuthUser || { id: localProfile.id, email: localProfile.email });
 
-      const activeDailyItems = (localProfile.dailyItems || []).filter(Boolean);
+      // A cloud unfinished attempt takes precedence over an empty or different local deck.
+      const cloudItems=(cloudProfile.dailyItems||[]).filter(Boolean);
+      const localItems=(localProfile.dailyItems||[]).filter(Boolean);
+      const activeDailyItems=(veQuizAttemptActive(cloudProfile)&&cloudItems[0]?.id!==localItems[0]?.id?cloudItems:localItems.length&&!veDeckExpired(localItems)?localItems:cloudItems).slice();
       if(veDeckExpired(activeDailyItems))activeDailyItems.length=0;
       const validIds = new Set(activeDailyItems.map(i => i.id));
 
@@ -2401,7 +2405,7 @@ function formatVaultFormulaText(source){
         workedItems: Array.from(workedMap.values()),
         customVaultItems: Array.from(vaultMap.values()),
         dailyDate: localProfile.dailyDate || cloudProfile.dailyDate || getLocalDateKey(),
-        dailySubject: normalizeSubject(localProfile.dailySubject) || normalizeSubject(cloudProfile.dailySubject) || '',
+        dailySubject: normalizeSubject(activeDailyItems[0]?.subject) || normalizeSubject(localProfile.dailySubject) || normalizeSubject(cloudProfile.dailySubject) || '',
         dailyDifficulty: 'RANDOM',
         dailyItems: activeDailyItems,
         dailyQuestionIds: activeQuestionIds,
@@ -2743,6 +2747,14 @@ function formatVaultFormulaText(source){
 
     async function ensureExerciseQuizSet(user, forceNewSet = false, requestedMode = null) {
       if (!user) return user;
+      if(veQuizAttemptActive(user)){
+        const activeSubj=normalizeSubject(user.dailyItems[0].subject);
+        const activeMode=veDeckMode(user.dailyItems);
+        if(forceNewSet || (normalizeSubject(activeExerciseSubject)&&normalizeSubject(activeExerciseSubject)!==activeSubj) || (requestedMode&&veQuizMode(requestedMode)!==activeMode)){
+          activeExerciseSubject=activeSubj;selectedQuizMode=activeMode;user.dailySubject=activeSubj;
+          showToast('Resume the unfinished quiz before starting another set.');forceNewSet=false;requestedMode=activeMode;
+        }
+      }
       const expired=veExpireDeck(user);
       const localState = expired?null:readLocalExerciseQuizState(user);
 
@@ -2816,7 +2828,7 @@ function formatVaultFormulaText(source){
     async function reshuffleExerciseQuestions() {
       const activeUser = getActiveUser();
       if (!activeUser) return;
-      if((activeUser.dailyReviewedIds||[]).length && (activeUser.dailyReviewedIds||[]).length < (activeUser.dailyItems||[]).length && !confirm('Discard unfinished quiz progress? Mistakes remain saved.'))return;
+      if(!veConfirmQuizChange(activeUser))return;
       const subj = normalizeSubject(activeUser.dailySubject || activeExerciseSubject) || 'EE';
       activeExerciseSubject = subj;
       activeUser.dailySubject = subj;
@@ -2846,22 +2858,22 @@ function formatVaultFormulaText(source){
         return;
       }
 
+      const item=activeUser.dailyItems?.[idx];
+      if(!item||item.id!==itemId||!['A','B','C','D'].includes(chosenLetter))return;
+      const option=exerciseSessionChoicesCache[itemId]?.find(o=>o.letter===chosenLetter);
+      if(!option)return;
       const choicesContainer = document.getElementById(`exercise-choices-${idx}`);
       const feedbackEl = document.getElementById(`exercise-feedback-${idx}`);
       if (!choicesContainer) return;
 
       const buttons = choicesContainer.querySelectorAll('button');
-      let pickedCorrect = false;
-      let chosenText = '';
+      let pickedCorrect = option.isCorrect===true;
+      let chosenText = option.text;
 
       buttons.forEach(btn => {
         const letter = btn.dataset.letter;
-        const isCorrect = btn.dataset.correct === 'true';
+        const isCorrect = exerciseSessionChoicesCache[itemId]?.find(o=>o.letter===letter)?.isCorrect===true;
         btn.disabled = true;
-
-        if (letter === chosenLetter) {
-          chosenText = btn.dataset.text || '';
-        }
 
         if (isCorrect) {
           btn.className = 'w-full text-left px-3 py-2.5 rounded-xl border border-emerald-400 bg-emerald-500/20 text-emerald-200 text-xs font-semibold flex items-center justify-between gap-2';
@@ -2876,12 +2888,6 @@ function formatVaultFormulaText(source){
           btn.className = 'w-full text-left px-3 py-2.5 rounded-xl border border-[#1E3A5F]/60 bg-[#0A192F]/50 text-slate-400 text-xs flex items-center justify-between gap-2 opacity-70';
         }
       });
-
-      const candidateItems = [
-        ...(Array.isArray(activeUser?.dailyItems) ? activeUser.dailyItems : []),
-        ...(Array.isArray(activeUser?.workedItems) ? activeUser.workedItems : [])
-      ];
-      const item = candidateItems.find(i => i.id === itemId);
 
       if (feedbackEl) {
         feedbackEl.classList.remove('hidden');
@@ -2908,7 +2914,7 @@ function formatVaultFormulaText(source){
       }
 
       const subj = ['EE', 'ESAS', 'MATH'].includes(item?.subject) ? item.subject : committedSubj;
-      const isTheory = item?.itemType === 'THEORY' || (!isApplicableField(item?.formula) && !isApplicableField(item?.calculator));
+      const isTheory = classifyExerciseItem(item)==='THEORY';
 
       activeUser.dailyAnswers = activeUser.dailyAnswers || {};
       activeUser.dailyAnswers[itemId] = {
@@ -2927,7 +2933,7 @@ function formatVaultFormulaText(source){
       saveLocalExerciseQuizState(activeUser);
 
       if(!pickedCorrect) await veSaveVaultRecord('mistake',{...activeUser.dailyAnswers[itemId],id:crypto.randomUUID(),itemId,at:new Date().toISOString()}).catch(()=>{});
-      await markExerciseQuestionReviewed(itemId);
+      if(getActiveUser()?.id===activeUser.id)await markExerciseQuestionReviewed(itemId);
     }
 
     async function toggleExerciseAnswer(itemId, idx) {
@@ -2964,6 +2970,7 @@ function formatVaultFormulaText(source){
       const activeUser = getActiveUser();
       if (!activeUser) return;
       const stored = await ensureExerciseQuizSet(activeUser, false);
+      if(getActiveUser()?.id!==activeUser.id || !stored.dailyItems?.some(i=>i.id===itemId) || typeof stored.dailyAnswers?.[itemId]?.pickedCorrect!=='boolean')return;
       stored.subjectStats = activeUser.subjectStats || stored.subjectStats;
       stored.dailyAnswers = { ...(stored.dailyAnswers || {}), ...(activeUser.dailyAnswers || {}) };
       syncRatingDisplay(stored);
