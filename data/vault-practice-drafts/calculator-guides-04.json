@@ -471,7 +471,305 @@
       "angleMode": "not angle-dependent",
       "expected": "10 A",
       "note": "Evaluate in the units of the worked solution; round only at the end. Numerical expression checked; physical calculator keys not tested."
+    },
+    "F151-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "1.5×4000/0.02/(1×10^(6))",
+      "angleMode": "not angle-dependent",
+      "expected": "0.30 MPa",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F152-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "100×600/1000",
+      "angleMode": "not angle-dependent",
+      "expected": "60%",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F153-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "6000/0.05",
+      "angleMode": "not angle-dependent",
+      "expected": "₱120,000",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F155-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "2100×0.1/(1.1^2-1)",
+      "angleMode": "not angle-dependent",
+      "expected": "₱1000 per year",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F156-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "2/(1/40+1/60)",
+      "angleMode": "not angle-dependent",
+      "expected": "48 km/h",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F157-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "√((3^2+4^2)/2)",
+      "angleMode": "not angle-dependent",
+      "expected": "3.5355",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F163-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "0.12/0.30",
+      "angleMode": "not angle-dependent",
+      "expected": "0.40",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F164-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "e^(-2)",
+      "angleMode": "not angle-dependent",
+      "expected": "e⁻²≈0.1353",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F165-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "6×0.2×0.3×0.5",
+      "angleMode": "not angle-dependent",
+      "expected": "0.18",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F167-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "2×20/π",
+      "angleMode": "not angle-dependent",
+      "expected": "12.732 V",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F168-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "(8-2)/(8+2)",
+      "angleMode": "not angle-dependent",
+      "expected": "0.6 or 60%",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F171-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "100×(102-100)/100",
+      "angleMode": "not angle-dependent",
+      "expected": "+2%",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F172-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "120×5/200",
+      "angleMode": "not angle-dependent",
+      "expected": "3 A",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F173-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "12/(1+12×0.25)",
+      "angleMode": "not angle-dependent",
+      "expected": "3",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F178-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "100×240/(800×2)",
+      "angleMode": "not angle-dependent",
+      "expected": "15%",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F179-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "1/(1/10-1/30)",
+      "angleMode": "not angle-dependent",
+      "expected": "15 cm",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F181-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "1000/(20×10^(6))×(1×10^(6))",
+      "angleMode": "not angle-dependent",
+      "expected": "50 μs",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F182-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "1-(1×0)",
+      "angleMode": "not angle-dependent",
+      "expected": "1",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F185-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "(12×10^(-6))×2×50×1000",
+      "angleMode": "not angle-dependent",
+      "expected": "1.2 mm",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F188-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "100×(80-50)-1000",
+      "angleMode": "not angle-dependent",
+      "expected": "₱2000",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F189-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "4/√(2×8)",
+      "angleMode": "not angle-dependent",
+      "expected": "1",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F191-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "2.064×5/√(25)",
+      "angleMode": "not angle-dependent",
+      "expected": "2.064",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F192-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "(52-48)/(8/√(16))",
+      "angleMode": "not angle-dependent",
+      "expected": "2",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F193-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "(40/(3-1))/(24/(15-3))",
+      "angleMode": "not angle-dependent",
+      "expected": "10",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F194-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "(1+2)/2",
+      "angleMode": "not angle-dependent",
+      "expected": "Midpoint 1.5; next [1,1.5]",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F195-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "3-(3^2-10)/(2×3)",
+      "angleMode": "not angle-dependent",
+      "expected": "3.166667",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F196-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "3-5×(3-1)/(5-(-3))",
+      "angleMode": "not angle-dependent",
+      "expected": "1.75",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F197-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "1×((0+4)/2+1)",
+      "angleMode": "not angle-dependent",
+      "expected": "3",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F198-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "(0+4×1+4)/3",
+      "angleMode": "not angle-dependent",
+      "expected": "8/3",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F199-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "1+0.1×(0+1)",
+      "angleMode": "not angle-dependent",
+      "expected": "1.1",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F200-1": {
+      "mode": "COMP",
+      "technique": "Direct calculation using the worked formula",
+      "input": "10+(30-10)×(3-2)/(6-2)",
+      "angleMode": "not angle-dependent",
+      "expected": "15",
+      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+    },
+    "F160-4": {
+      "mode": "EQN (if complex roots supported)",
+      "technique": "Use characteristic polynomial λ²+1=0. If polynomial mode does not return complex roots, derive ±i analytically.",
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+    },
+    "F164-2": {
+      "mode": "COMP",
+      "technique": "Evaluate e^(−3)×(1+3+9/2), not just the probability at two.",
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+    },
+    "F165-2": {
+      "mode": "COMP",
+      "technique": "Use 4!/(2!×1!×1!)×0.5²×0.3×0.2.",
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+    },
+    "F165-3": {
+      "mode": "COMP",
+      "technique": "Use 3!/(0!×1!×2!)×0.3×0.5².",
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+    },
+    "F191-2": {
+      "mode": "COMP",
+      "technique": "Calculate margin 2.03×12/√36=4.06, then evaluate both 100−4.06 and 100+4.06.",
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+    },
+    "F193-3": {
+      "mode": "COMP",
+      "technique": "Compute the two mean squares independently, then divide (90/3)/(120/20).",
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+    },
+    "F194-3": {
+      "mode": "COMP / TABLE",
+      "technique": "Compute midpoint (1+1.5)/2, evaluate its residual x²−2, then retain the half with opposite endpoint signs. Do not use SOLVE to bypass the requested iteration.",
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+    },
+    "F197-2": {
+      "mode": "COMP",
+      "technique": "Compute each trapezoid with its own width and sum; do not assume uniform x spacing.",
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+    },
+    "F198-3": {
+      "mode": "COMP",
+      "technique": "Use (1+4×2+2×3+4×4+5)/3. Preserve alternating weights.",
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+    },
+    "F199-2": {
+      "mode": "COMP",
+      "technique": "Apply y←1.5y twice. The calculator's Ans function can repeat the multiplication; this is Euler approximation, not exact solution.",
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
     }
   },
-  "count": 55
+  "count": 96
 }
