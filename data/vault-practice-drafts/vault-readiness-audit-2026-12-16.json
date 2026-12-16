@@ -10,9 +10,10 @@
       "scope": "Internal separate arithmetic or derivation; not external certification or automated symbolic proof"
     },
     "commonMistakes": 890,
-    "legacyIndividualizedApproaches": 102,
-    "legacyApproachesPendingIndividualization": 156,
-    "clarifiedStems": 12
+    "legacyIndividualizedApproaches": 258,
+    "legacyApproachesPendingIndividualization": 0,
+    "clarifiedStems": 12,
+    "latestTeachingCommit": "58025d01574ef5df1e24bed08fa26e00816c704d"
   },
   "calculator": {
     "dedicatedGuidance": 545,
@@ -79,8 +80,8 @@
   "pending": [
     "Complete remaining theory and formula source checks; Philippine code requirements need authoritative lawful sources",
     "Physically execute model-specific calculator sequences on Canon F-789SGA and Casio fx-570MS; manual mode review and 41 SOLVE simulations complete",
-    "Individualize remaining legacy teaching guidance and audit approach diversity",
-    "Authenticated live owner and non-owner API tests; physical calculator and browser device testing"
+    "Authenticated live owner and non-owner API tests; physical calculator and browser device testing",
+    "Audit approach diversity and authenticated browser behavior; legacy question-specific approaches complete"
   ],
   "production": "not changed",
   "reconciliation": {
