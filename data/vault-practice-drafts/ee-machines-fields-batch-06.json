@@ -2949,42 +2949,42 @@
         },
         {
           "id": "F117-5",
-          "approach": "charge from divergence",
-          "question": "A medium has D=(2x,3y,−z) C/m². Find free volume charge density.",
+          "approach": "charge-free field parameter",
+          "question": "In a region of a homogeneous medium, electric flux density is D=(ax,3y,−z) C/m². If free volume charge density is zero throughout, find the constant a.",
           "choices": [
             {
               "key": "A",
-              "text": "4 C/m³"
+              "text": "−2"
             },
             {
               "key": "B",
-              "text": "6 C/m³"
+              "text": "2"
             },
             {
               "key": "C",
-              "text": "0 C/m³"
+              "text": "4"
             },
             {
               "key": "D",
-              "text": "−4 C/m³"
+              "text": "−4"
             }
           ],
           "correctChoice": "A",
           "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
-          "formula": "ρf=∇·D",
-          "howToApproach": "Charge from divergence: Take partial derivatives of corresponding vector components.",
-          "howToUseFormula": "Take partial derivatives of corresponding vector components.",
+          "formula": "ρf=∇·D=a+3−1",
+          "howToApproach": "Use Gauss law in differential form to solve an unknown coefficient.",
+          "howToUseFormula": "Use Gauss law in differential form to solve an unknown coefficient.",
           "solutionSteps": [
-            "2+3−1=4 C/m³."
+            "0=a+3−1",
+            "a=−2."
           ],
-          "finalAnswer": "4 C/m³",
-          "commonMistake": "Divergence is a scalar.",
+          "finalAnswer": "−2",
+          "commonMistake": "Charge-free means divergence zero, not D identically zero.",
           "verification": {
-            "method": "internal derivation and separate answer-option comparison",
-            "evidence": "2+3−1=4 C/m³.",
-            "reviewDate": "2026-12-16",
+            "method": "internal derivation and option comparison after method-diversity revision",
+            "evidence": "0=a+3−1; a=−2.",
             "externalReviewer": "not performed",
-            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
+            "reviewDate": "2026-12-16"
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2994,7 +2994,8 @@
             "solutionSteps",
             "finalAnswer",
             "commonMistake"
-          ]
+          ],
+          "previousQuestion": "A medium has D=(2x,3y,−z) C/m². Find free volume charge density."
         }
       ]
     },
@@ -4466,42 +4467,42 @@
       "questions": [
         {
           "id": "F171-2",
-          "approach": "negative error",
-          "question": "Reference resistance is 50 Ω and indicated resistance 48 Ω. Find signed percentage error.",
+          "approach": "tolerance interval from error bound",
+          "question": "A reference resistance is 50 Ω. The instrument specification is ±4% of the reference reading. What interval of indicated resistances satisfies that specification in this exercise?",
           "choices": [
             {
               "key": "A",
-              "text": "+4%"
+              "text": "46 Ω to 54 Ω"
             },
             {
               "key": "B",
-              "text": "−4%"
+              "text": "48 Ω to 52 Ω"
             },
             {
               "key": "C",
-              "text": "−2%"
+              "text": "48 Ω to 50 Ω"
             },
             {
               "key": "D",
-              "text": "−4.167%"
+              "text": "49.96 Ω to 50.04 Ω"
             }
           ],
           "correctChoice": "B",
           "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
-          "formula": "e%=100(measured−reference)/reference",
-          "howToApproach": "Negative error: Use signed difference.",
-          "howToUseFormula": "Use signed difference.",
+          "formula": "Rind=Rref(1±e/100)",
+          "howToApproach": "Convert the signed error bound into lower and upper indicated values.",
+          "howToUseFormula": "Convert the signed error bound into lower and upper indicated values.",
           "solutionSteps": [
-            "(48−50)/50×100=−4%."
+            "4% of 50 Ω=2 Ω",
+            "allowable interval is 50−2 to 50+2."
           ],
-          "finalAnswer": "−4%",
-          "commonMistake": "Do not divide by measured value.",
+          "finalAnswer": "48 Ω to 52 Ω",
+          "commonMistake": "±4% is not ±4 Ω.",
           "verification": {
-            "method": "internal derivation and separate answer-option comparison",
-            "evidence": "(48−50)/50×100=−4%.",
-            "reviewDate": "2026-12-16",
+            "method": "internal derivation and option comparison after method-diversity revision",
+            "evidence": "4% of 50 Ω=2 Ω; allowable interval is 50−2 to 50+2.",
             "externalReviewer": "not performed",
-            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
+            "reviewDate": "2026-12-16"
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -4511,7 +4512,8 @@
             "solutionSteps",
             "finalAnswer",
             "commonMistake"
-          ]
+          ],
+          "previousQuestion": "Reference resistance is 50 Ω and indicated resistance 48 Ω. Find signed percentage error."
         },
         {
           "id": "F171-3",
