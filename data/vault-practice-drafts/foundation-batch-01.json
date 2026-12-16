@@ -596,7 +596,7 @@
             "a=3 mV, r=1.5",
             "S₄=3(1.5⁴−1)/(1.5−1)=3+4.5+6.75+10.125."
           ],
-          "finalAnswer": "24.375 mV (sum of the four stated amplitudes)",
+          "finalAnswer": "24.375 mV",
           "choices": [
             {
               "key": "A",
@@ -633,7 +633,8 @@
             "evidence": "3+4.5+6.75+10.125=24.375 mV.",
             "reviewDate": "2026-12-16",
             "externalReviewer": "not performed"
-          }
+          },
+          "answerExplanation": "24.375 mV (sum of the four stated amplitudes)"
         },
         {
           "id": "F54-4",
@@ -807,7 +808,7 @@
             "r=√136",
             "θ=atan2(−6,10)."
           ],
-          "finalAnswer": "11.662∠-30.964° A",
+          "finalAnswer": "11.662∠−30.964° A",
           "choices": [
             {
               "key": "A",
@@ -844,7 +845,8 @@
             "evidence": "10−j6 has magnitude √136 and angle −30.964°.",
             "reviewDate": "2026-12-16",
             "externalReviewer": "not performed"
-          }
+          },
+          "answerExplanation": "11.662∠-30.964° A"
         }
       ]
     },
@@ -913,7 +915,7 @@
           "solutionSteps": [
             "5[cos(−π/3)+j sin(−π/3)]=5/2−j5√3/2."
           ],
-          "finalAnswer": "2.5−j4.330 (approximately)",
+          "finalAnswer": "2.5−j4.330",
           "choices": [
             {
               "key": "A",
@@ -950,7 +952,8 @@
             "evidence": "Real part 5/2, imaginary part −5√3/2; magnitude 5.",
             "reviewDate": "2026-12-16",
             "externalReviewer": "not performed"
-          }
+          },
+          "answerExplanation": "2.5−j4.330 (approximately)"
         },
         {
           "id": "F52-4",
@@ -1005,13 +1008,13 @@
         {
           "id": "F52-5",
           "approach": "power and periodicity",
-          "question": "Evaluate (cos 20°+j sin 20°)^18 and explain why the result is real.",
+          "question": "Evaluate (cos 20°+j sin 20°)^18. The reason the result is real will be explained in the solution.",
           "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "howToApproach": "Use De Moivre to multiply the angle by the exponent.",
           "solutionSteps": [
             "cos(18×20°)+j sin(18×20°)=cos360°+j sin360°."
           ],
-          "finalAnswer": "1 (imaginary part zero)",
+          "finalAnswer": "1",
           "choices": [
             {
               "key": "A",
@@ -1048,7 +1051,8 @@
             "evidence": "18×20°=360°; cos360°+j sin360°=1.",
             "reviewDate": "2026-12-16",
             "externalReviewer": "not performed"
-          }
+          },
+          "answerExplanation": "1 (imaginary part zero)"
         }
       ]
     },
@@ -1366,7 +1370,7 @@
         {
           "id": "F131-4",
           "approach": "phase-shift identity",
-          "question": "Rewrite 3cos x+4sin x as Rcos(x−φ), with R>0 and 0≤φ<2π.",
+          "question": "Rewrite 3cos x+4sin x as Rcos(x−φ), with R>0 and 0≤φ<2π. Round φ in radians to six decimal places.",
           "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "howToApproach": "Expand Rcos(x−φ) and match cosine and sine coefficients.",
           "solutionSteps": [
@@ -1375,7 +1379,7 @@
             "R=5",
             "φ=atan2(4,3)."
           ],
-          "finalAnswer": "5cos(x−0.927295) (φ in radians; exactly atan(4/3))",
+          "finalAnswer": "5cos(x−0.927295)",
           "choices": [
             {
               "key": "A",
@@ -1412,7 +1416,8 @@
             "evidence": "R=5, cosφ=3/5, sinφ=4/5 recover the original.",
             "reviewDate": "2026-12-16",
             "externalReviewer": "not performed"
-          }
+          },
+          "answerExplanation": "5cos(x−0.927295) (φ in radians; exactly atan(4/3))"
         },
         {
           "id": "F131-5",
@@ -3048,7 +3053,7 @@
             "−2I₁+8I₂=6",
             "solve to get I₁=108/44, I₂=60/44."
           ],
-          "finalAnswer": "I₁=27/11 A ≈ 2.455 A; I₂=15/11 A ≈ 1.364 A",
+          "finalAnswer": "I₁=27/11 A; I₂=15/11 A",
           "choices": [
             {
               "key": "A",
@@ -3085,7 +3090,8 @@
             "evidence": "6(27/11)−2(15/11)=12; −2(27/11)+8(15/11)=6.",
             "reviewDate": "2026-12-16",
             "externalReviewer": "not performed"
-          }
+          },
+          "answerExplanation": "I₁=27/11 A ≈ 2.455 A; I₂=15/11 A ≈ 1.364 A"
         },
         {
           "id": "F142-5",
@@ -4402,7 +4408,7 @@
         {
           "id": "F2-4",
           "approach": "reverse wattmeter readings",
-          "question": "A balanced three-phase inductive load absorbs 18 kW at 0.8 lagging PF. Using W₁−W₂=Q/√3 and W₁+W₂=P, determine both readings.",
+          "question": "A balanced sinusoidal three-phase inductive load absorbs 18 kW at 0.8 lagging PF. Using W₁−W₂=Q/√3 and W₁+W₂=P, determine both readings.",
           "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "howToApproach": "Convert PF to signed Q, then solve the given sum and difference equations.",
           "solutionSteps": [
