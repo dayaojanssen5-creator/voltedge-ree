@@ -44,15 +44,15 @@
   },
   "theory": {
     "total": 148,
-    "sourceCrosschecked": 127,
-    "partial": 4,
-    "unset": 17
+    "sourceCrosschecked": 147,
+    "partial": 1,
+    "unset": 0
   },
   "formulaSources": {
     "total": 200,
-    "fullyCrosschecked": 180,
-    "partial": 2,
-    "pending": 18
+    "fullyCrosschecked": 190,
+    "partial": 0,
+    "pending": 10
   },
   "tests": {
     "answerMappings": 3560,
@@ -78,7 +78,7 @@
     "physicalMobileLaptop": "not tested"
   },
   "pending": [
-    "Complete remaining theory and formula source checks; Philippine code requirements need authoritative lawful sources",
+    "11 PEC-dependent entries require authorized applicable PEC clause-level checks; general engineering reference batch complete as recorded. Do not use classroom assumptions as installation guidance.",
     "Physically execute model-specific calculator sequences on Canon F-789SGA and Casio fx-570MS; manual mode review and 41 SOLVE simulations complete",
     "Authenticated live owner and non-owner API tests; physical calculator and browser device testing",
     "Audit approach diversity and authenticated browser behavior; legacy question-specific approaches complete"
@@ -100,10 +100,28 @@
     "canonicalBranch": "vault-practice-development"
   },
   "latestSourceCheck": {
-    "commit": "31bc21c778051032057fcfac13a02fcc40a6c1ac",
-    "formulaGroups": 48,
-    "theoryEntries": 11,
-    "partialTheory": 1,
-    "scope": "Two batches of public engineering reference retrieval and independent derivations; not independent human certification or PEC compliance approval."
+    "commit": "be690d53fd2aa18e5c703ceefb2e376bb9a3886b",
+    "formulaGroups": 10,
+    "theoryEntries": 20,
+    "scope": "Retrieved public reference search results and equation derivations; not independent human certification. Prior source statuses carried forward, not rechecked."
+  },
+  "pecBlocked": {
+    "formulaGroups": 10,
+    "theoryEntries": 1,
+    "titles": [
+      "PEC Voltage Drop (Single-Phase & Three-Phase)",
+      "PEC Motor Branch Circuit Conductor & OCPD",
+      "PEC Continuous vs. Non-Continuous Load Sizing",
+      "Grounding and bonding distinctions",
+      "Hermetic motor-compressor disconnect",
+      "Multiple motor feeder minimum ampacity",
+      "Multiple motor feeder non-time-delay fuse study method",
+      "Generator conductor minimum ampacity",
+      "Supervised transformer protection classroom case",
+      "Capacitor circuit conductor minimum ampacity",
+      "Solar photovoltaic conductor sizing study rule"
+    ],
+    "catalog": "https://citulib.pinnacle.com.ph/cgi-bin/koha/opac-detail.pl?biblionumber=51354&shelfbrowse_itemnumber=52562",
+    "reason": "No authorized clause-level PEC text obtained. Classroom arithmetic is not PEC validation."
   }
 }
