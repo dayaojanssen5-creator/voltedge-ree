@@ -42,13 +42,14 @@
       for(let i=0;i<pieces.length;i++){
         const part=pieces[i];
         if(i%2){el.append(document.createTextNode(part));continue;}
+        const plain=document.createElement('span');plain.className='no-theory-clean tex2jax_ignore';el.append(plain);
         let last=0;
         for(const match of part.matchAll(powers)){
-          el.append(document.createTextNode(part.slice(last,match.index)));
-          const exp=match[1];const sup=document.createElement('sup');sup.className='ve-written-exponent';sup.textContent=/^[{(]/.test(exp)?exp.slice(1,-1):exp;el.append(sup);
+          plain.append(document.createTextNode(part.slice(last,match.index)));
+          const exp=match[1];const sup=document.createElement('sup');sup.className='ve-written-exponent';sup.textContent=/^[{(]/.test(exp)?exp.slice(1,-1):exp;plain.append(sup);
           last=match.index+match[0].length;
         }
-        el.append(document.createTextNode(part.slice(last)));
+        plain.append(document.createTextNode(part.slice(last)));
       }
     }
     function vePracticePreviewButton(text,callback){
