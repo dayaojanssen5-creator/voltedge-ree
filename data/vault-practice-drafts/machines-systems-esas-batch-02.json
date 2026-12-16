@@ -1526,42 +1526,42 @@
         },
         {
           "id": "F14-5",
-          "approach": "underexcited reactive sign",
-          "question": "A synchronous generator has E=80 V, V=100 V phase RMS, Xs=5 Ω, δ=0. Find total signed reactive output.",
+          "approach": "reverse excitation for reactive-power target",
+          "question": "A balanced cylindrical-rotor synchronous generator operates at V=100 V RMS per phase, Xs=5 Ω and δ=0, with negligible resistance. Find the internal RMS phase EMF required to absorb 1.2 kVAR from the bus (signed generator reactive output −1.2 kVAR).",
           "choices": [
             {
               "key": "A",
-              "text": "1.2 kVAR"
+              "text": "120 V"
             },
             {
               "key": "B",
-              "text": "−1.2 kVAR"
+              "text": "80 V"
             },
             {
               "key": "C",
-              "text": "−0.4 kVAR"
+              "text": "60 V"
             },
             {
               "key": "D",
-              "text": "0 kVAR"
+              "text": "100 V"
             }
           ],
           "correctChoice": "B",
           "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
-          "formula": "Q=3V(E cosδ−V)/Xs",
-          "howToApproach": "Underexcited reactive sign: Evaluate signed reactive output from generator.",
-          "howToUseFormula": "Evaluate signed reactive output from generator.",
+          "formula": "E=V+QXs/(3V) at δ=0",
+          "howToApproach": "Use signed generator reactive output and solve the excitation voltage rather than calculating Q.",
+          "howToUseFormula": "Use signed generator reactive output and solve the excitation voltage rather than calculating Q.",
           "solutionSteps": [
-            "Q=3×100(80−100)/5=−1200 var."
+            "Q=−1200 var",
+            "E=100+(−1200)×5/(3×100)=80 V."
           ],
-          "finalAnswer": "−1.2 kVAR",
-          "commonMistake": "Underexcitation gives negative reactive output here.",
+          "finalAnswer": "80 V",
+          "commonMistake": "Absorption means negative generator reactive output.",
           "verification": {
-            "method": "internal derivation and separate answer-option comparison",
-            "reviewDate": "2026-12-16",
-            "evidence": "Q=3×100(80−100)/5=−1200 var.",
+            "method": "internal derivation and option comparison after method-diversity revision",
+            "evidence": "Q=−1200 var; E=100+(−1200)×5/(3×100)=80 V.",
             "externalReviewer": "not performed",
-            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
+            "reviewDate": "2026-12-16"
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1571,7 +1571,8 @@
             "solutionSteps",
             "finalAnswer",
             "commonMistake"
-          ]
+          ],
+          "previousQuestion": "A synchronous generator has E=80 V, V=100 V phase RMS, Xs=5 Ω, δ=0. Find total signed reactive output."
         }
       ]
     },
@@ -3244,44 +3245,43 @@
       "questions": [
         {
           "id": "F26-2",
-          "approach": "equal incremental costs",
-          "question": "Two lossless generators have IC1=6+0.04P1 and IC2=8+0.02P2. For demand 100 MW and no limits, find P1 and P2.",
+          "approach": "marginal redispatch diagnosis",
+          "question": "Two lossless generators have incremental costs IC1=6+0.04P1 and IC2=8+0.02P2, with P in MW. At the current unconstrained economic dispatch they each generate 50 MW. Are these outputs economically optimal, and what is the cheaper direction for a small transfer while holding total output fixed?",
           "choices": [
             {
               "key": "A",
-              "text": "P1=50 MW; P2=50 MW"
+              "text": "Optimal; both output values equal"
             },
             {
               "key": "B",
-              "text": "P1=33.333 MW; P2=66.667 MW"
+              "text": "Not optimal; increase P2 and decrease P1"
             },
             {
               "key": "C",
-              "text": "P1=66.667 MW; P2=33.333 MW"
+              "text": "Not optimal; increase P1 and decrease P2"
             },
             {
               "key": "D",
-              "text": "P1=75 MW; P2=25 MW"
+              "text": "Optimal; both marginal costs equal"
             }
           ],
           "correctChoice": "C",
           "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
-          "formula": "IC1=IC2; P1+P2=100",
-          "howToApproach": "Equal incremental costs: Solve the equal marginal cost equations.",
-          "howToUseFormula": "Solve the equal marginal cost equations.",
+          "formula": "IC1=IC2 at interior optimum; transfer output toward smaller IC",
+          "howToApproach": "Evaluate marginal costs at the stated operating point, not a new dispatch from scratch.",
+          "howToUseFormula": "Evaluate marginal costs at the stated operating point, not a new dispatch from scratch.",
           "solutionSteps": [
-            "6+0.04P1=8+0.02(100−P1)",
-            "0.06P1=4",
-            "P1=66.667,P2=33.333 MW."
+            "IC1=6+0.04×50=8",
+            "IC2=8+0.02×50=9",
+            "transfer a small amount from generator 2 to generator 1."
           ],
-          "finalAnswer": "P1=66.667 MW; P2=33.333 MW",
-          "commonMistake": "Both generators must satisfy demand.",
+          "finalAnswer": "Not optimal; increase P1 and decrease P2",
+          "commonMistake": "Equal MW outputs do not imply equal incremental costs.",
           "verification": {
-            "method": "internal derivation and separate answer-option comparison",
-            "reviewDate": "2026-12-16",
-            "evidence": "6+0.04P1=8+0.02(100−P1); 0.06P1=4; P1=66.667,P2=33.333 MW.",
+            "method": "internal derivation and option comparison after method-diversity revision",
+            "evidence": "IC1=6+0.04×50=8; IC2=8+0.02×50=9; transfer a small amount from generator 2 to generator 1.",
             "externalReviewer": "not performed",
-            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
+            "reviewDate": "2026-12-16"
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3291,7 +3291,8 @@
             "solutionSteps",
             "finalAnswer",
             "commonMistake"
-          ]
+          ],
+          "previousQuestion": "Two lossless generators have IC1=6+0.04P1 and IC2=8+0.02P2. For demand 100 MW and no limits, find P1 and P2."
         },
         {
           "id": "F26-3",
