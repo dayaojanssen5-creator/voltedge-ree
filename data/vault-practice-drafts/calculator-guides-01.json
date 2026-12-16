@@ -1754,10 +1754,10 @@
     "F11-1": {
       "mode": "COMP",
       "technique": "Use slip fraction for rotor frequency",
-      "input": "1−1746÷(120×60÷4) =; Ans×60",
+      "input": "100×(1−1746÷(120×60÷4)); 60×(1−1746÷(120×60÷4))",
       "angleMode": "not angle-dependent",
       "expected": "3%; 1.8 Hz",
-      "note": "First result is 0.03, or 3%; do not multiply by 100 before using Ans. Numerical result independently recalculated; physical keys not tested."
+      "note": "First result is the slip in percent (3%); the second uses the original fractional slip to calculate 1.8 Hz. Physical keys not tested."
     },
     "F19-5": {
       "mode": "COMP",
