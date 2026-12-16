@@ -1030,7 +1030,7 @@
       "input": "(37−17)÷(9−4) =; 17−3×Ans",
       "expected": "a=5, d=4",
       "angleMode": "not angle-dependent",
-      "note": "First result is d=4. Arithmetic checked independently; physical keys not tested."
+      "note": "First display d=4; second display a=5 using Ans. The answer is written a=5, d=4. Arithmetic checked independently; physical keys not tested."
     },
     "F54-3": {
       "mode": "COMP",
@@ -1214,7 +1214,7 @@
       "input": "10÷(2×1) =; √(1÷(1×0.01)−Ans²)",
       "expected": "Underdamped; −5±j8.660 s⁻¹",
       "angleMode": "not angle-dependent",
-      "note": "First result α=5; check ω₀>α before taking square root. Arithmetic independently evaluated; physical keys not tested."
+      "note": "First display α=5 s⁻¹; second display damped angular frequency ωd=8.660 rad/s. Write the poles as −α±jωd. Check ω₀>α before taking the square root. Arithmetic independently evaluated; physical keys not tested."
     },
     "F99-4": {
       "mode": "COMP",
