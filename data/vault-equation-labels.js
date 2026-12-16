@@ -1,4 +1,4 @@
-/* Compact quantity labels for all Foundation topics; see original formula conditions. */
+/* Compact quantity labels for all Foundation topics, with selected equivalent rearrangements; see original formula conditions. */
 globalThis.VE_VAULT_EQUATION_LABELS = {
   "Balanced Three-Phase Power (Line Values)": [
     {
@@ -66,6 +66,10 @@ globalThis.VE_VAULT_EQUATION_LABELS = {
     {
       "label": "Turns and voltage ratio",
       "formula": "$$a = \\frac{N_1}{N_2} = \\frac{E_1}{E_2} = \\frac{I_2}{I_1}$$"
+    },
+    {
+      "label": "Secondary EMF",
+      "formula": "$$E_2=E_1\\frac{N_2}{N_1}\\quad(N_1>0)$$"
     }
   ],
   "Transformer Voltage Regulation & Efficiency": [
@@ -112,6 +116,10 @@ globalThis.VE_VAULT_EQUATION_LABELS = {
     {
       "label": "Rotor frequency",
       "formula": "$$f_r=|s|f$$"
+    },
+    {
+      "label": "Rotor speed",
+      "formula": "$$N_r=N_s(1-s)$$"
     }
   ],
   "Induction Motor Power Flow & Torque": [
@@ -254,6 +262,14 @@ globalThis.VE_VAULT_EQUATION_LABELS = {
     {
       "label": "Capacitor energy",
       "formula": "$$W_C = \\frac{1}{2} C V^2$$"
+    },
+    {
+      "label": "Capacitance · nonzero voltage",
+      "formula": "$$C=\\frac{2W_C}{V^2}$$"
+    },
+    {
+      "label": "Inductance · nonzero current",
+      "formula": "$$L=\\frac{2W_L}{I^2}$$"
     }
   ],
   "Magnetic Circuit Ohm's Law & Reluctance": [
@@ -530,6 +546,14 @@ globalThis.VE_VAULT_EQUATION_LABELS = {
     {
       "label": "Gain conversion",
       "formula": "$$\\beta = \\frac{\\alpha}{1 - \\alpha}$$"
+    },
+    {
+      "label": "Emitter current · given base current",
+      "formula": "$$I_E=(\\beta+1)I_B$$"
+    },
+    {
+      "label": "Base current · nonzero gain",
+      "formula": "$$I_B=\\frac{I_C}{\\beta}$$"
     }
   ],
   "Operational Amplifier Gain (Inverting & Non-Inverting)": [
@@ -1010,6 +1034,10 @@ globalThis.VE_VAULT_EQUATION_LABELS = {
     {
       "label": "Hydroelectric output",
       "formula": "$$P=\\rho gQH_{\\rm net}\\eta$$"
+    },
+    {
+      "label": "Required flow · H and efficiency > 0",
+      "formula": "$$Q=\\frac{P}{\\rho gH_{\\rm net}\\eta}$$"
     }
   ],
   "Thermal efficiency and heat rate": [
@@ -1036,6 +1064,10 @@ globalThis.VE_VAULT_EQUATION_LABELS = {
     {
       "label": "Resistance at temperature",
       "formula": "$$R_2=R_1[1+\\alpha_1(t_2-t_1)]$$"
+    },
+    {
+      "label": "Cross-sectional area · R > 0",
+      "formula": "$$A=\\frac{\\rho\\ell}{R}$$"
     }
   ],
   "Series and parallel resistance": [
@@ -1080,6 +1112,10 @@ globalThis.VE_VAULT_EQUATION_LABELS = {
     {
       "label": "Coaxial capacitance",
       "formula": "$$C_{\\rm coax}=\\frac{2\\pi\\epsilon\\ell}{\\ln(b/a)}$$"
+    },
+    {
+      "label": "Plate separation · C > 0",
+      "formula": "$$d=\\frac{\\epsilon A}{C_{\\rm plate}}$$"
     }
   ],
   "Layered dielectric capacitor": [
@@ -2040,6 +2076,10 @@ globalThis.VE_VAULT_EQUATION_LABELS = {
     {
       "label": "Output voltage",
       "formula": "$$V_o=DV_{\\rm in}$$"
+    },
+    {
+      "label": "Duty ratio · ideal CCM, input > 0",
+      "formula": "$$D=\\frac{V_o}{V_{\\rm in}}$$"
     }
   ],
   "Circuit breaker three-phase apparent interrupting power": [
@@ -2086,6 +2126,10 @@ globalThis.VE_VAULT_EQUATION_LABELS = {
     {
       "label": "Rated line current",
       "formula": "$$I_L=\\frac{S_{3\\phi}}{\\sqrt3 V_{LL}}$$"
+    },
+    {
+      "label": "Three-phase rating",
+      "formula": "$$S_{3\\phi}=\\sqrt3 V_{LL}I_L$$"
     }
   ],
   "Battery charge and stored energy estimate": [
@@ -2106,6 +2150,10 @@ globalThis.VE_VAULT_EQUATION_LABELS = {
     {
       "label": "Output power",
       "formula": "$$P_{\\rm out}=VI$$"
+    },
+    {
+      "label": "Output power · given efficiency",
+      "formula": "$$P_{\\rm out}=\\eta GA$$"
     }
   ],
   "Thin lens equation and signed magnification": [
