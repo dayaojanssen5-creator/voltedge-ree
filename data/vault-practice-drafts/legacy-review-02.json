@@ -1,0 +1,3972 @@
+{
+  "schemaVersion": 1,
+  "sourceVaultBlob": "e3484e87c1ddc8b29baa084e2fe423a3efa2c50b",
+  "questionCount": 76,
+  "status": "legacy examples internally recalculated and converted; external review and integration pending",
+  "entries": [
+    {
+      "cat": "MATH",
+      "topic": "Complex numbers",
+      "title": "Complex Number Polar & Rectangular Conversion",
+      "questions": [
+        {
+          "id": "F51-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An AC impedance is 3+j4 Ω. Express it in polar form.",
+          "question": "An AC impedance is 3+j4 Ω. Express it in polar form.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "5∠−53.13° Ω"
+            },
+            {
+              "key": "B",
+              "text": "5∠53.13° Ω"
+            },
+            {
+              "key": "C",
+              "text": "7∠53.13° Ω"
+            },
+            {
+              "key": "D",
+              "text": "5∠36.87° Ω"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "r=√(x²+y²); θ=atan2(y,x)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Complex Number Polar & Rectangular Conversion relationship.",
+          "howToUseFormula": "Apply r=√(x²+y²); θ=atan2(y,x) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "r=√(9+16)=5",
+            "θ=atan2(4,3)=53.130°."
+          ],
+          "finalAnswer": "5∠53.13° Ω",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "r=√(9+16)=5; θ=atan2(4,3)=53.130°.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Complex numbers",
+      "title": "De Moivre's Theorem & Euler's Formula",
+      "questions": [
+        {
+          "id": "F52-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A complex number is 2∠30°. Determine its cube in rectangular form.",
+          "question": "A complex number is 2∠30°. Determine its cube in rectangular form.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8j"
+            },
+            {
+              "key": "B",
+              "text": "8"
+            },
+            {
+              "key": "C",
+              "text": "−8j"
+            },
+            {
+              "key": "D",
+              "text": "6j"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "zⁿ=rⁿ∠nθ",
+          "howToApproach": "Identify the requested quantity and choose the appropriate De Moivre's Theorem & Euler's Formula relationship.",
+          "howToUseFormula": "Apply zⁿ=rⁿ∠nθ using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "2³=8",
+            "3×30°=90°",
+            "rectangular form 0+j8."
+          ],
+          "finalAnswer": "8j",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2³=8; 3×30°=90°; rectangular form 0+j8.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Algebra",
+      "title": "Quadratic Formula & Discriminant",
+      "questions": [
+        {
+          "id": "F53-1",
+          "origin": "original Vault example",
+          "originalQuestion": "The height of a test object above ground is h(t)=−5t²+15t+20 m, where t is seconds. At what positive time does it reach ground?",
+          "question": "The height of a test object above ground is h(t)=−5t²+15t+20 m, where t is seconds. At what positive time does it reach ground?",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−1 s"
+            },
+            {
+              "key": "B",
+              "text": "1 s"
+            },
+            {
+              "key": "C",
+              "text": "5 s"
+            },
+            {
+              "key": "D",
+              "text": "4 s"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Set h(t)=0 and factor quadratic",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Quadratic Formula & Discriminant relationship.",
+          "howToUseFormula": "Apply Set h(t)=0 and factor quadratic using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "−5t²+15t+20=0 gives t²−3t−4=(t−4)(t+1)=0",
+            "only t=4 is positive."
+          ],
+          "finalAnswer": "4 s",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "−5t²+15t+20=0 gives t²−3t−4=(t−4)(t+1)=0; only t=4 is positive.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Series",
+      "title": "Arithmetic & Geometric Progressions (AP & GP)",
+      "questions": [
+        {
+          "id": "F54-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A review schedule assigns 10 problems on day one and increases by 3 problems each day. How many problems are assigned over the first seven days?",
+          "question": "A review schedule assigns 10 problems on day one and increases by 3 problems each day. How many problems are assigned over the first seven days?",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "28 problems"
+            },
+            {
+              "key": "B",
+              "text": "112 problems"
+            },
+            {
+              "key": "C",
+              "text": "133 problems"
+            },
+            {
+              "key": "D",
+              "text": "154 problems"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "Sn=n[2a+(n−1)d]/2",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Arithmetic & Geometric Progressions (AP & GP) relationship.",
+          "howToUseFormula": "Apply Sn=n[2a+(n−1)d]/2 using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "a7=10+6×3=28",
+            "7(10+28)/2=133."
+          ],
+          "finalAnswer": "133 problems",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "a7=10+6×3=28; 7(10+28)/2=133.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Trigonometry",
+      "title": "Law of Sines, Law of Cosines & Triangle Area",
+      "questions": [
+        {
+          "id": "F55-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Two survey distances of 5 m and 8 m extend from a common point at an included angle of 60°. Find the distance between their endpoints.",
+          "question": "Two survey distances of 5 m and 8 m extend from a common point at an included angle of 60°. Find the distance between their endpoints.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "√129 m"
+            },
+            {
+              "key": "B",
+              "text": "7 m"
+            },
+            {
+              "key": "C",
+              "text": "3 m"
+            },
+            {
+              "key": "D",
+              "text": "13 m"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "c²=a²+b²−2ab cos C",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Law of Sines, Law of Cosines & Triangle Area relationship.",
+          "howToUseFormula": "Apply c²=a²+b²−2ab cos C using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "25+64−80×0.5=49",
+            "c=7 m."
+          ],
+          "finalAnswer": "7 m",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "25+64−80×0.5=49; c=7 m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Trigonometry",
+      "title": "Trigonometric Double-Angle & Half-Angle Identities",
+      "questions": [
+        {
+          "id": "F56-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A sinusoidal signal has phase angle θ in the first quadrant and sin θ=3/5. Determine sin 2θ.",
+          "question": "A sinusoidal signal has phase angle θ in the first quadrant and sin θ=3/5. Determine sin 2θ.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "24/25"
+            },
+            {
+              "key": "B",
+              "text": "7/25"
+            },
+            {
+              "key": "C",
+              "text": "12/25"
+            },
+            {
+              "key": "D",
+              "text": "3/5"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "sin2θ=2sinθcosθ",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Trigonometric Double-Angle & Half-Angle Identities relationship.",
+          "howToUseFormula": "Apply sin2θ=2sinθcosθ using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "First quadrant cosθ=4/5",
+            "2×3/5×4/5=24/25."
+          ],
+          "finalAnswer": "24/25",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "First quadrant cosθ=4/5; 2×3/5×4/5=24/25.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Analytic geometry",
+      "title": "Conic Sections: Circle, Parabola, Ellipse & Hyperbola",
+      "questions": [
+        {
+          "id": "F57-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A circular equipment clearance zone has center (3,−2) and radius 5 m. Write its equation in Cartesian coordinates measured in metres.",
+          "question": "A circular equipment clearance zone has center (3,−2) and radius 5 m. Write its equation in Cartesian coordinates measured in metres.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "(x+3)²+(y−2)²=25"
+            },
+            {
+              "key": "B",
+              "text": "(x−3)²+(y+2)²=5"
+            },
+            {
+              "key": "C",
+              "text": "(x−3)²−(y+2)²=25"
+            },
+            {
+              "key": "D",
+              "text": "(x−3)²+(y+2)²=25"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Circle: (x−h)²+(y−k)²=r²",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Conic Sections: Circle, Parabola, Ellipse & Hyperbola relationship.",
+          "howToUseFormula": "Apply Circle: (x−h)²+(y−k)²=r² using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "h=3,k=−2,r=5",
+            "substitute."
+          ],
+          "finalAnswer": "(x−3)²+(y+2)²=25",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "h=3,k=−2,r=5; substitute.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Analytic geometry",
+      "title": "Distance Between Two Points & Point-to-Line",
+      "questions": [
+        {
+          "id": "F58-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: Two survey markers have coordinates (1,2) and (7,10) metres on a horizontal plane. Find their straight-line separation.",
+          "question": "Two survey markers have coordinates (1,2) and (7,10) metres on a horizontal plane. Find their straight-line separation.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "14 m"
+            },
+            {
+              "key": "B",
+              "text": "√28 m"
+            },
+            {
+              "key": "C",
+              "text": "10 m"
+            },
+            {
+              "key": "D",
+              "text": "100 m"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "d=√[(x2−x1)²+(y2−y1)²]",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Distance Between Two Points & Point-to-Line relationship.",
+          "howToUseFormula": "Apply d=√[(x2−x1)²+(y2−y1)²] using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "√(6²+8²)=√100=10 m."
+          ],
+          "finalAnswer": "10 m",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "√(6²+8²)=√100=10 m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F58-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: Distance between (−2,3) and (4,11)?",
+          "question": "Find straight-line separation in metres between survey points (1,2,3) and (4,6,15) in three-dimensional Cartesian space.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10 m"
+            },
+            {
+              "key": "B",
+              "text": "13 m"
+            },
+            {
+              "key": "C",
+              "text": "12 m"
+            },
+            {
+              "key": "D",
+              "text": "√113 m"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "d3D=√(Δx²+Δy²+Δz²)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Distance Between Two Points & Point-to-Line relationship.",
+          "howToUseFormula": "Apply d3D=√(Δx²+Δy²+Δz²) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Coordinate differences 3,4,12",
+            "√(9+16+144)=13 m."
+          ],
+          "finalAnswer": "13 m",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Coordinate differences 3,4,12; √(9+16+144)=13 m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F58-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: Find distance from (2,1) to 3x+4y−20=0.",
+          "question": "Find perpendicular distance from point (2,1) to line 3x+4y−20=0.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "10"
+            },
+            {
+              "key": "C",
+              "text": "4"
+            },
+            {
+              "key": "D",
+              "text": "−2"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "d=magnitude(Ax0+By0+C)/√(A²+B²)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Distance Between Two Points & Point-to-Line relationship.",
+          "howToUseFormula": "Apply d=magnitude(Ax0+By0+C)/√(A²+B²) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "magnitude(6+4−20)/5=10/5=2."
+          ],
+          "finalAnswer": "2",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "magnitude(6+4−20)/5=10/5=2.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Derivatives of Common Functions & Chain Rule",
+      "questions": [
+        {
+          "id": "F59-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A voltage varies as v(t)=(2t+1)³ volts. Determine its instantaneous rate of change at t=2 s.",
+          "question": "A voltage varies as v(t)=(2t+1)³ volts. Determine its instantaneous rate of change at t=2 s.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "75 V/s"
+            },
+            {
+              "key": "B",
+              "text": "150 V/s"
+            },
+            {
+              "key": "C",
+              "text": "125 V/s"
+            },
+            {
+              "key": "D",
+              "text": "30 V/s"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "dv/dt=3(2t+1)²×2",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Derivatives of Common Functions & Chain Rule relationship.",
+          "howToUseFormula": "Apply dv/dt=3(2t+1)²×2 using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "At t=2, derivative=6×5²=150 V/s."
+          ],
+          "finalAnswer": "150 V/s",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "At t=2, derivative=6×5²=150 V/s.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "L'Hôpital's Rule for Indeterminate Limits",
+      "questions": [
+        {
+          "id": "F60-1",
+          "origin": "original Vault example",
+          "originalQuestion": "The normalized response of a system is sin x/x, where x is in radians. Find its limiting value as x approaches zero.",
+          "question": "The normalized response of a system is sin x/x, where x is in radians. Find its limiting value as x approaches zero.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1"
+            },
+            {
+              "key": "B",
+              "text": "0"
+            },
+            {
+              "key": "C",
+              "text": "∞"
+            },
+            {
+              "key": "D",
+              "text": "−1"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "L’Hôpital for 0/0",
+          "howToApproach": "Identify the requested quantity and choose the appropriate L'Hôpital's Rule for Indeterminate Limits relationship.",
+          "howToUseFormula": "Apply L’Hôpital for 0/0 using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Derivative ratio cos x/1 tends to 1 at x=0."
+          ],
+          "finalAnswer": "1",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Derivative ratio cos x/1 tends to 1 at x=0.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Standard Integration Formulas & Integration by Parts",
+      "questions": [
+        {
+          "id": "F61-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A time-dependent power is p(t)=te^t in normalized units. Find the antiderivative used to calculate energy over an interval.",
+          "question": "A time-dependent power is p(t)=te^t in normalized units. Find the antiderivative used to calculate energy over an interval.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "te^t+C"
+            },
+            {
+              "key": "B",
+              "text": "(t+1)e^t+C"
+            },
+            {
+              "key": "C",
+              "text": "t²e^t/2+C"
+            },
+            {
+              "key": "D",
+              "text": "(t−1)e^t+C"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "∫u dv=uv−∫v du",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Standard Integration Formulas & Integration by Parts relationship.",
+          "howToUseFormula": "Apply ∫u dv=uv−∫v du using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "u=t,dv=e^t dt",
+            "te^t−∫e^t dt=(t−1)e^t+C."
+          ],
+          "finalAnswer": "(t−1)e^t+C",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "u=t,dv=e^t dt; te^t−∫e^t dt=(t−1)e^t+C.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Differential equations",
+      "title": "First-Order Linear Differential Equation",
+      "questions": [
+        {
+          "id": "F62-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A normalized RC response satisfies dy/dt+2y=6 with y(0)=0. Determine y(t).",
+          "question": "A normalized RC response satisfies dy/dt+2y=6 with y(0)=0. Determine y(t).",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "y=6(1−e^(−2t))"
+            },
+            {
+              "key": "B",
+              "text": "y=3e^(−2t)"
+            },
+            {
+              "key": "C",
+              "text": "y=3(1−e^(−2t))"
+            },
+            {
+              "key": "D",
+              "text": "y=3(1−e^(2t))"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "IF=e^(2t); (IF y)′=6IF",
+          "howToApproach": "Identify the requested quantity and choose the appropriate First-Order Linear Differential Equation relationship.",
+          "howToUseFormula": "Apply IF=e^(2t); (IF y)′=6IF using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Integrate e^(2t)y=3e^(2t)+C",
+            "y(0)=0 gives C=−3."
+          ],
+          "finalAnswer": "y=3(1−e^(−2t))",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Integrate e^(2t)y=3e^(2t)+C; y(0)=0 gives C=−3.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Differential equations",
+      "title": "Second-Order Homogeneous Linear ODE (Constant Coeff.)",
+      "questions": [
+        {
+          "id": "F63-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A free system response satisfies y″+5y′+6y=0. Find the general solution.",
+          "question": "A free system response satisfies y″+5y′+6y=0. Find the general solution.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "y=C₁e^(2t)+C₂e^(3t)"
+            },
+            {
+              "key": "B",
+              "text": "y=C₁e^(−2t)+C₂e^(−3t)"
+            },
+            {
+              "key": "C",
+              "text": "y=(C₁+C₂t)e^(−2t)"
+            },
+            {
+              "key": "D",
+              "text": "y=C₁cos2t+C₂sin3t"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "r²+5r+6=0",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Second-Order Homogeneous Linear ODE (Constant Coeff.) relationship.",
+          "howToUseFormula": "Apply r²+5r+6=0 using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Factor (r+2)(r+3)=0",
+            "distinct roots −2,−3 give two exponential terms."
+          ],
+          "finalAnswer": "y=C₁e^(−2t)+C₂e^(−3t)",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Factor (r+2)(r+3)=0; distinct roots −2,−3 give two exponential terms.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F63-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: Solve y″+4y′+4y=0.",
+          "question": "Find the general solution of y″+4y′+4y=0.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "y=(C₁+C₂t)e^(−2t)"
+            },
+            {
+              "key": "B",
+              "text": "y=C₁e^(−2t)+C₂e^(−4t)"
+            },
+            {
+              "key": "C",
+              "text": "y=(C₁+C₂t)e^(2t)"
+            },
+            {
+              "key": "D",
+              "text": "y=C₁cos2t+C₂sin2t"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Repeated root: y=(C₁+C₂t)e^(rt)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Second-Order Homogeneous Linear ODE (Constant Coeff.) relationship.",
+          "howToUseFormula": "Apply Repeated root: y=(C₁+C₂t)e^(rt) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "(r+2)²=0",
+            "r=−2."
+          ],
+          "finalAnswer": "y=(C₁+C₂t)e^(−2t)",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "(r+2)²=0; r=−2.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F63-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: Solve y″+2y′+5y=0 with y(0)=1 and y′(0)=0.",
+          "question": "Solve y″+2y′+5y=0 with y(0)=1 and y′(0)=0.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "y=e^(−t)cos2t"
+            },
+            {
+              "key": "B",
+              "text": "y=e^t(cos2t−0.5sin2t)"
+            },
+            {
+              "key": "C",
+              "text": "y=e^(−t)(cos2t−0.5sin2t)"
+            },
+            {
+              "key": "D",
+              "text": "y=e^(−t)(cos2t+0.5sin2t)"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "r=−1±2j; y=e^(−t)(A cos2t+B sin2t)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Second-Order Homogeneous Linear ODE (Constant Coeff.) relationship.",
+          "howToUseFormula": "Apply r=−1±2j; y=e^(−t)(A cos2t+B sin2t) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "y(0)=A=1",
+            "y′(0)=−A+2B=0",
+            "B=0.5."
+          ],
+          "finalAnswer": "y=e^(−t)(cos2t+0.5sin2t)",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "y(0)=A=1; y′(0)=−A+2B=0; B=0.5.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Transforms",
+      "title": "Laplace Transform Table (Board Exam Essentials)",
+      "questions": [
+        {
+          "id": "F64-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A decaying normalized transient is f(t)=4e^(−3t) for t≥0. Find its unilateral Laplace transform.",
+          "question": "A decaying normalized transient is f(t)=4e^(−3t) for t≥0. Find its unilateral Laplace transform.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4/(s+3)"
+            },
+            {
+              "key": "B",
+              "text": "4/(s−3)"
+            },
+            {
+              "key": "C",
+              "text": "3/(s+4)"
+            },
+            {
+              "key": "D",
+              "text": "4/s³"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "L{Ae^(−at)}=A/(s+a)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Laplace Transform Table (Board Exam Essentials) relationship.",
+          "howToUseFormula": "Apply L{Ae^(−at)}=A/(s+a) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Integrate 4e^(−(s+3)t) from 0 to ∞",
+            "result 4/(s+3), Re(s)>−3."
+          ],
+          "finalAnswer": "4/(s+3)",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Integrate 4e^(−(s+3)t) from 0 to ∞; result 4/(s+3), Re(s)>−3.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F64-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: Find L{3t²}.",
+          "question": "Find unilateral Laplace transform of f(t)=3t² for t≥0.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3/s²"
+            },
+            {
+              "key": "B",
+              "text": "2/s³"
+            },
+            {
+              "key": "C",
+              "text": "6/s²"
+            },
+            {
+              "key": "D",
+              "text": "6/s³"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "L{tⁿ}=n!/s^(n+1)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Laplace Transform Table (Board Exam Essentials) relationship.",
+          "howToUseFormula": "Apply L{tⁿ}=n!/s^(n+1) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "3×2!/s³=6/s³, Re(s)>0."
+          ],
+          "finalAnswer": "6/s³",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "3×2!/s³=6/s³, Re(s)>0.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F64-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: Find L{2e^(−4t)+3sin(5t)}.",
+          "question": "Find unilateral Laplace transform of f(t)=2e^(−4t)+3sin(5t), t≥0.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2/(s−4)+15/(s²+25)"
+            },
+            {
+              "key": "B",
+              "text": "2/(s+4)+3s/(s²+25)"
+            },
+            {
+              "key": "C",
+              "text": "2/(s+4)+15/(s²+25)"
+            },
+            {
+              "key": "D",
+              "text": "2/s+15/(s²−25)"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "L{e^(−at)}=1/(s+a); L{sin bt}=b/(s²+b²)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Laplace Transform Table (Board Exam Essentials) relationship.",
+          "howToUseFormula": "Apply L{e^(−at)}=1/(s+a); L{sin bt}=b/(s²+b²) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "By linearity, 2/(s+4)+3×5/(s²+25), Re(s)>0."
+          ],
+          "finalAnswer": "2/(s+4)+15/(s²+25)",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "By linearity, 2/(s+4)+3×5/(s²+25), Re(s)>0.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Linear algebra",
+      "title": "Vector Dot Product & Cross Product",
+      "questions": [
+        {
+          "id": "F65-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A constant force F=(3,4,0) N moves an object through displacement d=(2,−1,0) m. Find the work done.",
+          "question": "A constant force F=(3,4,0) N moves an object through displacement d=(2,−1,0) m. Find the work done.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10 J"
+            },
+            {
+              "key": "B",
+              "text": "−2 J"
+            },
+            {
+              "key": "C",
+              "text": "14 J"
+            },
+            {
+              "key": "D",
+              "text": "2 J"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "W=F·d",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Vector Dot Product & Cross Product relationship.",
+          "howToUseFormula": "Apply W=F·d using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "3×2+4×(−1)+0=2 J."
+          ],
+          "finalAnswer": "2 J",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "3×2+4×(−1)+0=2 J.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Linear algebra",
+      "title": "Matrices: 2×2 Determinant, Inverse & Cramer's Rule",
+      "questions": [
+        {
+          "id": "F66-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: Two mesh-current equations are 2I₁+I₂=5 and I₁+3I₂=10, with currents in amperes. Solve by Cramer's rule.",
+          "question": "Two mesh-current equations are 2I₁+I₂=5 and I₁+3I₂=10, with currents in amperes. Solve by Cramer's rule.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "I₁=3 A; I₂=1 A"
+            },
+            {
+              "key": "B",
+              "text": "I₁=2 A; I₂=1 A"
+            },
+            {
+              "key": "C",
+              "text": "I₁=1 A; I₂=3 A"
+            },
+            {
+              "key": "D",
+              "text": "I₁=1 A; I₂=2 A"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "I1=D1/D; I2=D2/D",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Matrices: 2×2 Determinant, Inverse & Cramer's Rule relationship.",
+          "howToUseFormula": "Apply I1=D1/D; I2=D2/D using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "D=6−1=5",
+            "D1=15−10=5",
+            "D2=20−5=15",
+            "currents 1 and 3 A."
+          ],
+          "finalAnswer": "I₁=1 A; I₂=3 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "D=6−1=5; D1=15−10=5; D2=20−5=15; currents 1 and 3 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F66-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: Solve 3x+y=7, x+2y=4.",
+          "question": "Solve 3x+y=7 and x+2y=4 using the inverse-matrix method.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "x=1; y=2"
+            },
+            {
+              "key": "B",
+              "text": "x=2; y=1"
+            },
+            {
+              "key": "C",
+              "text": "x=7; y=4"
+            },
+            {
+              "key": "D",
+              "text": "x=3; y=−2"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "X=A⁻¹b",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Matrices: 2×2 Determinant, Inverse & Cramer's Rule relationship.",
+          "howToUseFormula": "Apply X=A⁻¹b using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "A=[[3,1],[1,2]]",
+            "inverse=(1/5)[[2,−1],[−1,3]]",
+            "multiply by (7,4) gives (10/5,5/5)=(2,1)."
+          ],
+          "finalAnswer": "x=2; y=1",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "A=[[3,1],[1,2]]; inverse=(1/5)[[2,−1],[−1,3]]; multiply by (7,4) gives (10/5,5/5)=(2,1).",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F66-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: Solve kx+y=5, x+2y=4 given x=2 and y=1.",
+          "question": "Find k if the simultaneous equations kx+y=5 and x+2y=4 have the solution x=2, y=1.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "k=2"
+            },
+            {
+              "key": "B",
+              "text": "k=3"
+            },
+            {
+              "key": "C",
+              "text": "k=1"
+            },
+            {
+              "key": "D",
+              "text": "k=5/2"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Substitute given solution into parameter equation",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Matrices: 2×2 Determinant, Inverse & Cramer's Rule relationship.",
+          "howToUseFormula": "Apply Substitute given solution into parameter equation using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "2k+1=5",
+            "k=2",
+            "determinant 2×2−1=3≠0."
+          ],
+          "finalAnswer": "k=2",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2k+1=5; k=2; determinant 2×2−1=3≠0.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Probability",
+      "title": "Permutations, Combinations & Binomial Probability",
+      "questions": [
+        {
+          "id": "F67-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A batch has eight distinct test units. How many different groups of three units can be selected when order does not matter?",
+          "question": "A batch has eight distinct test units. How many different groups of three units can be selected when order does not matter?",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "336 groups"
+            },
+            {
+              "key": "B",
+              "text": "56 groups"
+            },
+            {
+              "key": "C",
+              "text": "512 groups"
+            },
+            {
+              "key": "D",
+              "text": "24 groups"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "C(n,r)=n!/[r!(n−r)!]",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Permutations, Combinations & Binomial Probability relationship.",
+          "howToUseFormula": "Apply C(n,r)=n!/[r!(n−r)!] using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "8×7×6/(3×2×1)=56."
+          ],
+          "finalAnswer": "56 groups",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "8×7×6/(3×2×1)=56.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Statistics",
+      "title": "Normal Distribution Z-Score & Sample Variance",
+      "questions": [
+        {
+          "id": "F68-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A normally distributed component lifetime has mean 1000 hours and standard deviation 100 hours. Find the z-score of an observed lifetime of 1150 hours.",
+          "question": "A normally distributed component lifetime has mean 1000 hours and standard deviation 100 hours. Find the z-score of an observed lifetime of 1150 hours.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.5"
+            },
+            {
+              "key": "B",
+              "text": "−1.5"
+            },
+            {
+              "key": "C",
+              "text": "0.15"
+            },
+            {
+              "key": "D",
+              "text": "15"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "z=(x−μ)/σ",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Normal Distribution Z-Score & Sample Variance relationship.",
+          "howToUseFormula": "Apply z=(x−μ)/σ using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "(1150−1000)/100=1.5."
+          ],
+          "finalAnswer": "1.5",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "(1150−1000)/100=1.5.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Luminous flux and solid angle",
+      "questions": [
+        {
+          "id": "F69-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An isotropic point source emits 628 lm uniformly in all directions. Find its mean spherical candlepower.",
+          "question": "An isotropic point source emits 628 lm uniformly in all directions. Find its mean spherical candlepower.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "99.95 cd"
+            },
+            {
+              "key": "B",
+              "text": "628 cd"
+            },
+            {
+              "key": "C",
+              "text": "199.90 cd"
+            },
+            {
+              "key": "D",
+              "text": "49.97 cd"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "MSCP=Φ/(4π)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Luminous flux and solid angle relationship.",
+          "howToUseFormula": "Apply MSCP=Φ/(4π) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "628/(4π)=49.97465 cd."
+          ],
+          "finalAnswer": "49.97 cd",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "628/(4π)=49.97465 cd.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Luminous efficacy",
+      "questions": [
+        {
+          "id": "F70-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A lamp consumes 20 W and produces 1600 lumens. Determine its luminous efficacy.",
+          "question": "A lamp consumes 20 W and produces 1600 lumens. Determine its luminous efficacy.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.0125 lm/W"
+            },
+            {
+              "key": "B",
+              "text": "100 lm/W"
+            },
+            {
+              "key": "C",
+              "text": "80 lm/W"
+            },
+            {
+              "key": "D",
+              "text": "32,000 lm/W"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "K=Φ/P",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Luminous efficacy relationship.",
+          "howToUseFormula": "Apply K=Φ/P using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "1600/20=80 lm/W."
+          ],
+          "finalAnswer": "80 lm/W",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1600/20=80 lm/W.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F70-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Reverse practice: A luminaire delivers 3150 lm at 105 lm/W. Find input power.",
+          "question": "A luminaire delivers 3150 lm at 105 lm/W. Find input power.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "300 W"
+            },
+            {
+              "key": "B",
+              "text": "30 W"
+            },
+            {
+              "key": "C",
+              "text": "105 W"
+            },
+            {
+              "key": "D",
+              "text": "33.075 W"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "P=Φ/K",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Luminous efficacy relationship.",
+          "howToUseFormula": "Apply P=Φ/K using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "3150/105=30 W."
+          ],
+          "finalAnswer": "30 W",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "3150/105=30 W.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F70-3",
+          "origin": "original Vault example",
+          "originalQuestion": "System practice: A 36 W lamp delivers 3600 lm and its driver consumes an additional 4 W. Find system efficacy.",
+          "question": "A 36 W lamp delivers 3600 lm and its driver consumes an additional 4 W. Find system efficacy.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "90 lm/W"
+            },
+            {
+              "key": "B",
+              "text": "100 lm/W"
+            },
+            {
+              "key": "C",
+              "text": "112.5 lm/W"
+            },
+            {
+              "key": "D",
+              "text": "80 lm/W"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Ksystem=Φ/(Plamp+Pdriver)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Luminous efficacy relationship.",
+          "howToUseFormula": "Apply Ksystem=Φ/(Plamp+Pdriver) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "3600/(36+4)=90 lm/W."
+          ],
+          "finalAnswer": "90 lm/W",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "3600/(36+4)=90 lm/W.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Illuminance and unit conversion",
+      "questions": [
+        {
+          "id": "F71-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A workbench receives 1200 lm uniformly over an area of 4 m². Find illuminance in lux and foot-candles.",
+          "question": "A workbench receives 1200 lm uniformly over an area of 4 m². Find illuminance in lux and foot-candles.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "300 lx; 32.29 fc"
+            },
+            {
+              "key": "B",
+              "text": "300 lx; 27.87 fc"
+            },
+            {
+              "key": "C",
+              "text": "75 lx; 6.97 fc"
+            },
+            {
+              "key": "D",
+              "text": "1200 lx; 111.48 fc"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "E=Φ/A; Efc=Elx/10.7639104",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Illuminance and unit conversion relationship.",
+          "howToUseFormula": "Apply E=Φ/A; Efc=Elx/10.7639104 using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "1200/4=300 lx",
+            "/10.7639104=27.8709 fc."
+          ],
+          "finalAnswer": "300 lx; 27.87 fc",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1200/4=300 lx; /10.7639104=27.8709 fc.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F71-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: 800 lm uniformly reaches 2 m². Find illuminance.",
+          "question": "A surface uniformly receives 800 lm and has illuminance 400 lx. Find illuminated area.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2 m²"
+            },
+            {
+              "key": "B",
+              "text": "0.5 m²"
+            },
+            {
+              "key": "C",
+              "text": "4 m²"
+            },
+            {
+              "key": "D",
+              "text": "8 m²"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "A=Φ/E",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Illuminance and unit conversion relationship.",
+          "howToUseFormula": "Apply A=Φ/E using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "800/400=2 m²."
+          ],
+          "finalAnswer": "2 m²",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "800/400=2 m².",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F71-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: A 5 m² surface needs 50 fc. Find uniform incident flux.",
+          "question": "A 5 m² surface needs 50 fc. Find uniform incident flux.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "250 lm"
+            },
+            {
+              "key": "B",
+              "text": "23.23 lm"
+            },
+            {
+              "key": "C",
+              "text": "538.20 lm"
+            },
+            {
+              "key": "D",
+              "text": "2690.98 lm"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Φ=Efc×10.7639104×A",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Illuminance and unit conversion relationship.",
+          "howToUseFormula": "Apply Φ=Efc×10.7639104×A using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "50×10.7639104×5=2690.978 lm."
+          ],
+          "finalAnswer": "2690.98 lm",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "50×10.7639104×5=2690.978 lm.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Vertical surface illuminance",
+      "questions": [
+        {
+          "id": "F72-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A point light with intensity 100 cd toward a wall point is 3 m horizontally from the wall and 2 m above the point. Find illuminance on the wall.",
+          "question": "A point light has intensity 100 cd toward a wall point. The source is 3 m perpendicular to a vertical wall and 2 m above the target point, with no sideways offset. Find wall illuminance.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "6.40 lx"
+            },
+            {
+              "key": "B",
+              "text": "7.69 lx"
+            },
+            {
+              "key": "C",
+              "text": "11.11 lx"
+            },
+            {
+              "key": "D",
+              "text": "2.13 lx"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Ev=I x/d³; d=√(x²+y²)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Vertical surface illuminance relationship.",
+          "howToUseFormula": "Apply Ev=I x/d³; d=√(x²+y²) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "d=√13",
+            "Ev=100×3/(√13)³=6.40039 lx."
+          ],
+          "finalAnswer": "6.40 lx",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "d=√13; Ev=100×3/(√13)³=6.40039 lx.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F72-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: A wall point is 4 m directly in front of a 320 cd source. Find E.",
+          "question": "A point source of 320 cd intensity toward a point on a vertical wall is 4 m away along the wall normal. Find illuminance.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "80 lx"
+            },
+            {
+              "key": "B",
+              "text": "5 lx"
+            },
+            {
+              "key": "C",
+              "text": "1280 lx"
+            },
+            {
+              "key": "D",
+              "text": "20 lx"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "E=I/d² at normal incidence",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Vertical surface illuminance relationship.",
+          "howToUseFormula": "Apply E=I/d² at normal incidence using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "320/4²=20 lx."
+          ],
+          "finalAnswer": "20 lx",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "320/4²=20 lx.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F72-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: A source 250 cd is 4 m horizontal and 3 m vertically offset from the wall point. Find E.",
+          "question": "A point source is 4 m perpendicular from a vertical wall and 3 m vertically offset from a target point. It produces 8 lx at that point. Find luminous intensity toward the target.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "200 cd"
+            },
+            {
+              "key": "B",
+              "text": "125 cd"
+            },
+            {
+              "key": "C",
+              "text": "250 cd"
+            },
+            {
+              "key": "D",
+              "text": "500 cd"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "I=E d³/x for wall",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Vertical surface illuminance relationship.",
+          "howToUseFormula": "Apply I=E d³/x for wall using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "d=√(4²+3²)=5 m",
+            "I=8×125/4=250 cd."
+          ],
+          "finalAnswer": "250 cd",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "d=√(4²+3²)=5 m; I=8×125/4=250 cd.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Lamp displacement for changed illumination",
+      "questions": [
+        {
+          "id": "F73-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A point lamp is 70 cm above a work surface directly beneath it. How far closer must it move to double illuminance if intensity stays constant?",
+          "question": "A point lamp is 70 cm above a work surface directly beneath it. How far closer must it move to double illuminance if intensity stays constant?",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "49.50 cm"
+            },
+            {
+              "key": "B",
+              "text": "35.00 cm"
+            },
+            {
+              "key": "C",
+              "text": "9.50 cm"
+            },
+            {
+              "key": "D",
+              "text": "20.50 cm"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "d2=d1/√(E2/E1); movement=d1−d2",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Lamp displacement for changed illumination relationship.",
+          "howToUseFormula": "Apply d2=d1/√(E2/E1); movement=d1−d2 using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "70−70/√2=20.5025 cm."
+          ],
+          "finalAnswer": "20.50 cm",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "70−70/√2=20.5025 cm.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F73-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: A lamp is 2 m away; increase E fourfold. Find new distance.",
+          "question": "A point lamp is 2 m from a surface point along the surface normal. At unchanged intensity, what new distance produces four times its original illuminance?",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.5 m"
+            },
+            {
+              "key": "B",
+              "text": "4 m"
+            },
+            {
+              "key": "C",
+              "text": "1 m"
+            },
+            {
+              "key": "D",
+              "text": "8 m"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "d2=d1/√(E2/E1)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Lamp displacement for changed illumination relationship.",
+          "howToUseFormula": "Apply d2=d1/√(E2/E1) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "2/√4=1 m."
+          ],
+          "finalAnswer": "1 m",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2/√4=1 m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F73-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: A lamp is 90 cm away. To triple E, find distance moved toward target.",
+          "question": "A point source moves from 90 cm to 60 cm away from a target along the surface normal. Intensity stays constant. By what factor does target illuminance increase?",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.5 times"
+            },
+            {
+              "key": "B",
+              "text": "2.25 times"
+            },
+            {
+              "key": "C",
+              "text": "0.667 times"
+            },
+            {
+              "key": "D",
+              "text": "0.444 times"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "E2/E1=(d1/d2)²",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Lamp displacement for changed illumination relationship.",
+          "howToUseFormula": "Apply E2/E1=(d1/d2)² using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "(90/60)²=2.25."
+          ],
+          "finalAnswer": "2.25 times",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "(90/60)²=2.25.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Equal illuminance between two sources",
+      "questions": [
+        {
+          "id": "F74-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: Two point sources of 20 cd and 40 cd face each other across 10 m. Where along the line is their individual illuminance equal, measured from the 20 cd source?",
+          "question": "Two point sources of intensity 20 cd and 40 cd toward an intervening target face each other along a 10 m line. Find the target position along the line where individual normal-incidence illuminances are equal, measured from the 20 cd source.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "5.858 m from 20 cd source"
+            },
+            {
+              "key": "B",
+              "text": "5 m from 20 cd source"
+            },
+            {
+              "key": "C",
+              "text": "4.142 m from 20 cd source"
+            },
+            {
+              "key": "D",
+              "text": "3.333 m from 20 cd source"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "x=L√I1/(√I1+√I2)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Equal illuminance between two sources relationship.",
+          "howToUseFormula": "Apply x=L√I1/(√I1+√I2) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "10√20/(√20+√40)=4.14214 m."
+          ],
+          "finalAnswer": "4.142 m from 20 cd source",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "10√20/(√20+√40)=4.14214 m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F74-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: Two equally intense lights are 8 m apart. Find equal-illuminance position.",
+          "question": "Two equally intense point lights face each other 8 m apart. Where between them are their individual normal-incidence illuminances equal?",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2 m from either light"
+            },
+            {
+              "key": "B",
+              "text": "4 m from either light"
+            },
+            {
+              "key": "C",
+              "text": "8 m from either light"
+            },
+            {
+              "key": "D",
+              "text": "1 m from either light"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "I/x²=I/(L−x)²",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Equal illuminance between two sources relationship.",
+          "howToUseFormula": "Apply I/x²=I/(L−x)² using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "For positive distances between equal sources, x=L−x",
+            "x=4 m."
+          ],
+          "finalAnswer": "4 m from either light",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "For positive distances between equal sources, x=L−x; x=4 m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F74-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: Lights of 100 cd and 400 cd are 12 m apart. Find distance from 100 cd light for equal individual illuminance.",
+          "question": "Two point lights face each other 12 m apart. The first has intensity 100 cd toward a target 4 m from it between the lights. What intensity must the second have toward the target for equal individual illuminance?",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "400 cd"
+            },
+            {
+              "key": "B",
+              "text": "200 cd"
+            },
+            {
+              "key": "C",
+              "text": "100 cd"
+            },
+            {
+              "key": "D",
+              "text": "800 cd"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "I2=I1[(L−x)/x]²",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Equal illuminance between two sources relationship.",
+          "howToUseFormula": "Apply I2=I1[(L−x)/x]² using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "100×[(12−4)/4]²=400 cd."
+          ],
+          "finalAnswer": "400 cd",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "100×[(12−4)/4]²=400 cd.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Floodlighting lumen estimate",
+      "questions": [
+        {
+          "id": "F75-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 42 m by 16 m area needs 75 lx. Use waste factor 1.2, efficacy 20 lm/W, 1000 W per lamp, one lamp per luminaire, CU=0.4 and MF=0.77. Estimate whole luminaires.",
+          "question": "A 42 m by 16 m area needs 75 lx. Use waste factor 1.2, efficacy 20 lm/W, 1000 W per lamp, one lamp per luminaire, CU=0.4 and MF=0.77. Estimate whole luminaires.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "9 luminaires"
+            },
+            {
+              "key": "B",
+              "text": "10 luminaires"
+            },
+            {
+              "key": "C",
+              "text": "8 luminaires"
+            },
+            {
+              "key": "D",
+              "text": "20 luminaires"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "N=ceil(EA Wf/[K P n CU MF])",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Floodlighting lumen estimate relationship.",
+          "howToUseFormula": "Apply N=ceil(EA Wf/[K P n CU MF]) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "75×42×16×1.2/(20×1000×1×0.4×0.77)=9.81818",
+            "round upward."
+          ],
+          "finalAnswer": "10 luminaires",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "75×42×16×1.2/(20×1000×1×0.4×0.77)=9.81818; round upward.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Cavity ratio and mounting height",
+      "questions": [
+        {
+          "id": "F76-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An 8 m by 6 m room has a room cavity height of 0.75 m between luminaire and work plane. Find room cavity ratio.",
+          "question": "An 8 m by 6 m room has a room cavity height of 0.75 m between luminaire and work plane. Find room cavity ratio.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.094"
+            },
+            {
+              "key": "B",
+              "text": "0.219"
+            },
+            {
+              "key": "C",
+              "text": "2.188"
+            },
+            {
+              "key": "D",
+              "text": "5.333"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "CR=5hc(L+W)/(LW)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Cavity ratio and mounting height relationship.",
+          "howToUseFormula": "Apply CR=5hc(L+W)/(LW) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "5×0.75×14/48=1.09375."
+          ],
+          "finalAnswer": "1.094",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "5×0.75×14/48=1.09375.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Spacing and maintenance factors",
+      "questions": [
+        {
+          "id": "F77-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A lighting layout has lamp lumen depreciation 0.9, luminaire dirt depreciation 0.95, room surface dirt depreciation 0.95, and lamp survival factor 1. Find maintenance factor.",
+          "question": "A lighting layout has lamp lumen depreciation 0.9, luminaire dirt depreciation 0.95, room surface dirt depreciation 0.95, and lamp survival factor 1. Find maintenance factor.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.855"
+            },
+            {
+              "key": "B",
+              "text": "0.9025"
+            },
+            {
+              "key": "C",
+              "text": "0.90"
+            },
+            {
+              "key": "D",
+              "text": "0.81225"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "MF=LLD×LDD×RSDD×LBO",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Spacing and maintenance factors relationship.",
+          "howToUseFormula": "Apply MF=LLD×LDD×RSDD×LBO using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "0.9×0.95×0.95×1=0.81225."
+          ],
+          "finalAnswer": "0.81225",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "0.9×0.95×0.95×1=0.81225.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electrical wiring design",
+      "title": "Grouped demand and current",
+      "questions": [
+        {
+          "id": "F78-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 230 V single-phase unity-PF load group contains two 3 kW units at demand factor 0.75 and two 4 kW units at 0.65. Estimate total demand current.",
+          "question": "A 230 V single-phase unity-PF load group contains two 3 kW units at demand factor 0.75 and two 4 kW units at 0.65. Estimate total demand current.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "60.87 A"
+            },
+            {
+              "key": "B",
+              "text": "21.09 A"
+            },
+            {
+              "key": "C",
+              "text": "42.17 A"
+            },
+            {
+              "key": "D",
+              "text": "30.43 A"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "MD=ΣnP DF; I=MD/(V PF)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Grouped demand and current relationship.",
+          "howToUseFormula": "Apply MD=ΣnP DF; I=MD/(V PF) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "MD=4500+5200=9700 W",
+            "9700/230=42.1739 A."
+          ],
+          "finalAnswer": "42.17 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "MD=4500+5200=9700 W; 9700/230=42.1739 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electrical wiring design",
+      "title": "Corrected conductor ampacity",
+      "questions": [
+        {
+          "id": "F79-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A classroom conductor selection uses a 30 A base ampacity with derating factors 0.80 and 0.82. Find corrected ampacity.",
+          "question": "A classroom conductor selection uses a 30 A base ampacity with derating factors 0.80 and 0.82. Find corrected ampacity.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "24.60 A"
+            },
+            {
+              "key": "B",
+              "text": "19.68 A"
+            },
+            {
+              "key": "C",
+              "text": "36.59 A"
+            },
+            {
+              "key": "D",
+              "text": "45.73 A"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "Iz=Ibase DF CF",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Corrected conductor ampacity relationship.",
+          "howToUseFormula": "Apply Iz=Ibase DF CF using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "30×0.80×0.82=19.68 A."
+          ],
+          "finalAnswer": "19.68 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "30×0.80×0.82=19.68 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Bundled conductor equivalent GMR",
+      "questions": [
+        {
+          "id": "F80-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A two-subconductor bundle has individual GMR 0.01 m and spacing 0.4 m. Find equivalent bundle GMR.",
+          "question": "A two-subconductor bundle has individual GMR 0.01 m and spacing 0.4 m. Find equivalent bundle GMR.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.06325 m"
+            },
+            {
+              "key": "B",
+              "text": "0.004 m"
+            },
+            {
+              "key": "C",
+              "text": "0.205 m"
+            },
+            {
+              "key": "D",
+              "text": "0.4 m"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Ds2=√(Ds d)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Bundled conductor equivalent GMR relationship.",
+          "howToUseFormula": "Apply Ds2=√(Ds d) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "√(0.01×0.4)=0.0632456 m."
+          ],
+          "finalAnswer": "0.06325 m",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "√(0.01×0.4)=0.0632456 m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Line inductance and reactance",
+      "questions": [
+        {
+          "id": "F81-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A transposed three-phase line has GMD 4 m and GMR 0.01 m. Find inductance per phase per kilometre.",
+          "question": "A transposed three-phase line has GMD 4 m and GMR 0.01 m. Find inductance per phase per kilometre.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.1198 mH/km"
+            },
+            {
+              "key": "B",
+              "text": "0.0000011983 mH/km"
+            },
+            {
+              "key": "C",
+              "text": "2.0000 mH/km"
+            },
+            {
+              "key": "D",
+              "text": "1.1983 mH/km"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "L=2×10⁻⁷ ln(Dm/Ds) H/m",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Line inductance and reactance relationship.",
+          "howToUseFormula": "Apply L=2×10⁻⁷ ln(Dm/Ds) H/m using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "2×10⁻⁷ ln400=1.19829×10⁻⁶ H/m=1.19829 mH/km."
+          ],
+          "finalAnswer": "1.1983 mH/km",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2×10⁻⁷ ln400=1.19829×10⁻⁶ H/m=1.19829 mH/km.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Travelling wave reflection",
+      "questions": [
+        {
+          "id": "F82-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A 100 kV incident voltage wave reaches a 100 Ω termination on a lossless line of surge impedance 400 Ω. Find the reflected voltage.",
+          "question": "A 100 kV incident voltage wave reaches a 100 Ω termination on a lossless line of surge impedance 400 Ω. Find the reflected voltage.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "+60 kV"
+            },
+            {
+              "key": "B",
+              "text": "40 kV"
+            },
+            {
+              "key": "C",
+              "text": "−60 kV"
+            },
+            {
+              "key": "D",
+              "text": "−100 kV"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "Γ=(ZL−Zc)/(ZL+Zc); Vr=ΓVi",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Travelling wave reflection relationship.",
+          "howToUseFormula": "Apply Γ=(ZL−Zc)/(ZL+Zc); Vr=ΓVi using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "(100−400)/(100+400)=−0.6",
+            "×100=−60 kV."
+          ],
+          "finalAnswer": "−60 kV",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "(100−400)/(100+400)=−0.6; ×100=−60 kV.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F82-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: A 50 Ω line terminates in 150 Ω. Incident voltage is 12 V. Find reflected voltage.",
+          "question": "A 50 Ω lossless line terminates in a 150 Ω resistance. An incident voltage wave of 12 V arrives at the load. Find total terminal voltage immediately upon arrival.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "6 V"
+            },
+            {
+              "key": "B",
+              "text": "18 V"
+            },
+            {
+              "key": "C",
+              "text": "12 V"
+            },
+            {
+              "key": "D",
+              "text": "24 V"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "Vload=Vi(1+Γ)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Travelling wave reflection relationship.",
+          "howToUseFormula": "Apply Vload=Vi(1+Γ) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Γ=(150−50)/(150+50)=0.5",
+            "Vload=12×1.5=18 V."
+          ],
+          "finalAnswer": "18 V",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Γ=(150−50)/(150+50)=0.5; Vload=12×1.5=18 V.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F82-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: A 75 Ω line has voltage reflection coefficient −0.25. Find resistive termination.",
+          "question": "A 75 Ω line has voltage reflection coefficient −0.25. Find resistive termination.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "45 Ω"
+            },
+            {
+              "key": "B",
+              "text": "125 Ω"
+            },
+            {
+              "key": "C",
+              "text": "56.25 Ω"
+            },
+            {
+              "key": "D",
+              "text": "93.75 Ω"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "ZL=Zc(1+Γ)/(1−Γ)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Travelling wave reflection relationship.",
+          "howToUseFormula": "Apply ZL=Zc(1+Γ)/(1−Γ) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "75(0.75)/(1.25)=45 Ω."
+          ],
+          "finalAnswer": "45 Ω",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "75(0.75)/(1.25)=45 Ω.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Underground cable insulation and capacitance",
+      "questions": [
+        {
+          "id": "F83-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A coaxial cable has relative permittivity 3, outer conductor inner radius 20 mm and inner conductor radius 10 mm. Find capacitance per metre, using ε₀=8.854×10⁻¹² F/m.",
+          "question": "A coaxial cable has relative permittivity 3, outer conductor inner radius 20 mm and inner conductor radius 10 mm. Find capacitance per metre, using ε₀=8.854×10⁻¹² F/m.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "80.3 pF/m"
+            },
+            {
+              "key": "B",
+              "text": "240.8 pF/m"
+            },
+            {
+              "key": "C",
+              "text": "166.9 pF/m"
+            },
+            {
+              "key": "D",
+              "text": "481.6 pF/m"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "C′=2πε0 εr/ln(b/a)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Underground cable insulation and capacitance relationship.",
+          "howToUseFormula": "Apply C′=2πε0 εr/ln(b/a) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "2π×8.854×10⁻¹²×3/ln2=2.4078×10⁻¹⁰ F/m."
+          ],
+          "finalAnswer": "240.8 pF/m",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2π×8.854×10⁻¹²×3/ln2=2.4078×10⁻¹⁰ F/m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Level-support sag and tension",
+      "questions": [
+        {
+          "id": "F84-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An overhead conductor spans 100 m between level supports, with uniform weight 10 N/m and horizontal tension 10 kN. Estimate parabolic midspan sag.",
+          "question": "An overhead conductor spans 100 m between level supports, with uniform weight 10 N/m and horizontal tension 10 kN. Estimate parabolic midspan sag.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.25 m"
+            },
+            {
+              "key": "B",
+              "text": "2.50 m"
+            },
+            {
+              "key": "C",
+              "text": "0.625 m"
+            },
+            {
+              "key": "D",
+              "text": "12.5 m"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "y=wℓ²/(8H)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Level-support sag and tension relationship.",
+          "howToUseFormula": "Apply y=wℓ²/(8H) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "10×100²/(8×10000)=1.25 m."
+          ],
+          "finalAnswer": "1.25 m",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "10×100²/(8×10000)=1.25 m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Exact catenary sag and length",
+      "questions": [
+        {
+          "id": "F85-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A cable of weight 10 N/m per cable length spans 100 m between level supports with horizontal tension 10 kN. Determine exact catenary sag.",
+          "question": "A cable of weight 10 N/m per actual cable length spans 100 m between level supports with horizontal tension 10 kN. Determine exact catenary sag in metres, to five decimal places.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.25000 m"
+            },
+            {
+              "key": "B",
+              "text": "2.50052 m"
+            },
+            {
+              "key": "C",
+              "text": "0.62513 m"
+            },
+            {
+              "key": "D",
+              "text": "1.25026 m"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "y=(H/w)[cosh(wℓ/(2H))−1]",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Exact catenary sag and length relationship.",
+          "howToUseFormula": "Apply y=(H/w)[cosh(wℓ/(2H))−1] using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "a=1000 m",
+            "u=0.05",
+            "1000(cosh0.05−1)=1.25026044 m."
+          ],
+          "finalAnswer": "1.25026 m",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "a=1000 m; u=0.05; 1000(cosh0.05−1)=1.25026044 m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Transmission voltage regulation and efficiency",
+      "questions": [
+        {
+          "id": "F86-1",
+          "origin": "original Vault example",
+          "originalQuestion": "At unchanged sending conditions, a line's receiving-end voltage is 110 kV at no load and 100 kV at full load. Find voltage regulation.",
+          "question": "At unchanged sending conditions, a line's receiving-end voltage is 110 kV at no load and 100 kV at full load. Find voltage regulation.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−10%"
+            },
+            {
+              "key": "B",
+              "text": "9.09%"
+            },
+            {
+              "key": "C",
+              "text": "10%"
+            },
+            {
+              "key": "D",
+              "text": "110%"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "VR%=(VNL−VFL)/VFL×100",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Transmission voltage regulation and efficiency relationship.",
+          "howToUseFormula": "Apply VR%=(VNL−VFL)/VFL×100 using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "(110−100)/100×100=10%."
+          ],
+          "finalAnswer": "10%",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "(110−100)/100×100=10%.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power plant engineering",
+      "title": "Capacity, utilization and plant use factors",
+      "questions": [
+        {
+          "id": "F87-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A generating unit rated 100 MW delivers 1200 MWh over a 24-hour day. Find capacity factor.",
+          "question": "A generating unit rated 100 MW delivers 1200 MWh over a 24-hour day. Find capacity factor.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100%"
+            },
+            {
+              "key": "B",
+              "text": "50%"
+            },
+            {
+              "key": "C",
+              "text": "25%"
+            },
+            {
+              "key": "D",
+              "text": "80%"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "CF=E/(KT)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Capacity, utilization and plant use factors relationship.",
+          "howToUseFormula": "Apply CF=E/(KT) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "1200/(100×24)=0.5."
+          ],
+          "finalAnswer": "50%",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1200/(100×24)=0.5.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power plant engineering",
+      "title": "Hydroelectric power",
+      "questions": [
+        {
+          "id": "F88-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A small hydro station has net head 10 m, flow 2 m³/s and overall efficiency 80%. Using water density 1000 kg/m³ and g=9.81 m/s², find electrical output.",
+          "question": "A small hydro station has net head 10 m, flow 2 m³/s and overall efficiency 80%. Using water density 1000 kg/m³ and g=9.81 m/s², find electrical output.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "156.96 kW"
+            },
+            {
+              "key": "B",
+              "text": "196.20 kW"
+            },
+            {
+              "key": "C",
+              "text": "78.48 kW"
+            },
+            {
+              "key": "D",
+              "text": "15.696 kW"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "P=ρgQHnetη",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Hydroelectric power relationship.",
+          "howToUseFormula": "Apply P=ρgQHnetη using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "1000×9.81×2×10×0.8=156960 W."
+          ],
+          "finalAnswer": "156.96 kW",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1000×9.81×2×10×0.8=156960 W.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power plant engineering",
+      "title": "Thermal efficiency and heat rate",
+      "questions": [
+        {
+          "id": "F89-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A thermal generating station converts 40% of its fuel heat input into net electric output. Find heat rate in kJ/kWh.",
+          "question": "A thermal generating station converts 40% of its fuel heat input into net electric output. Find heat rate in kJ/kWh.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1440 kJ/kWh"
+            },
+            {
+              "key": "B",
+              "text": "3600 kJ/kWh"
+            },
+            {
+              "key": "C",
+              "text": "14400 kJ/kWh"
+            },
+            {
+              "key": "D",
+              "text": "9000 kJ/kWh"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "HR=3600/η",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Thermal efficiency and heat rate relationship.",
+          "howToUseFormula": "Apply HR=3600/η using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "3600/0.40=9000."
+          ],
+          "finalAnswer": "9000 kJ/kWh",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "3600/0.40=9000.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power plant engineering",
+      "title": "Two-part and three-part tariffs",
+      "questions": [
+        {
+          "id": "F90-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A hypothetical utility bill contains a ₱100 fixed fee, ₱50/kW demand charge and ₱8/kWh energy charge. Find the charge for 20 kW maximum demand and 300 kWh consumption, excluding taxes.",
+          "question": "A hypothetical utility bill contains a ₱100 fixed fee, ₱50/kW demand charge and ₱8/kWh energy charge. Find the charge for 20 kW maximum demand and 300 kWh consumption, excluding taxes.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱3400"
+            },
+            {
+              "key": "B",
+              "text": "₱2500"
+            },
+            {
+              "key": "C",
+              "text": "₱3500"
+            },
+            {
+              "key": "D",
+              "text": "₱1100"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "C=C0+cd MD+ce E",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Two-part and three-part tariffs relationship.",
+          "howToUseFormula": "Apply C=C0+cd MD+ce E using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "100+50×20+8×300=3500."
+          ],
+          "finalAnswer": "₱3500",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "100+50×20+8×300=3500.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Conductor resistance and temperature",
+      "questions": [
+        {
+          "id": "F91-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 10 Ω wire at the reference temperature has α=0.004/°C. Find its resistance after a 30°C rise.",
+          "question": "A 10 Ω wire at the reference temperature has α=0.004/°C. Find its resistance after a 30°C rise.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8.8 Ω"
+            },
+            {
+              "key": "B",
+              "text": "11.2 Ω"
+            },
+            {
+              "key": "C",
+              "text": "10.12 Ω"
+            },
+            {
+              "key": "D",
+              "text": "12.0 Ω"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "R=R0(1+αΔT)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Conductor resistance and temperature relationship.",
+          "howToUseFormula": "Apply R=R0(1+αΔT) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "10(1+0.004×30)=11.2."
+          ],
+          "finalAnswer": "11.2 Ω",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "10(1+0.004×30)=11.2.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Series and parallel resistance",
+      "questions": [
+        {
+          "id": "F92-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Find the equivalent resistance of 6 Ω and 3 Ω in parallel.",
+          "question": "Find the equivalent resistance of 6 Ω and 3 Ω in parallel.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2 Ω"
+            },
+            {
+              "key": "B",
+              "text": "9 Ω"
+            },
+            {
+              "key": "C",
+              "text": "4.5 Ω"
+            },
+            {
+              "key": "D",
+              "text": "18 Ω"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Rp=R1R2/(R1+R2)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Series and parallel resistance relationship.",
+          "howToUseFormula": "Apply Rp=R1R2/(R1+R2) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "6×3/9=2."
+          ],
+          "finalAnswer": "2 Ω",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "6×3/9=2.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Joule heating and electrolysis",
+      "questions": [
+        {
+          "id": "F93-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 5 Ω heating resistor carries a steady 2 A for one minute. Determine the electrical energy converted to heat.",
+          "question": "A 5 Ω heating resistor carries a steady 2 A for one minute. Determine the electrical energy converted to heat.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "600 J"
+            },
+            {
+              "key": "B",
+              "text": "20 J"
+            },
+            {
+              "key": "C",
+              "text": "2400 J"
+            },
+            {
+              "key": "D",
+              "text": "1200 J"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "W=I²Rt",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Joule heating and electrolysis relationship.",
+          "howToUseFormula": "Apply W=I²Rt using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "2²×5×60=1200."
+          ],
+          "finalAnswer": "1200 J",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2²×5×60=1200.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electrostatics",
+      "title": "Coulomb force and electric potential",
+      "questions": [
+        {
+          "id": "F94-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Two positive point charges of 1 μC and 2 μC are 0.1 m apart in vacuum. Approximate the electrostatic force using k=9×10⁹ N·m²/C².",
+          "question": "Two positive point charges of 1 μC and 2 μC are 0.1 m apart in vacuum. Approximate the electrostatic force using k=9×10⁹ N·m²/C².",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.8 N, attractive"
+            },
+            {
+              "key": "B",
+              "text": "0.18 N, repulsive"
+            },
+            {
+              "key": "C",
+              "text": "1.8 N, repulsive"
+            },
+            {
+              "key": "D",
+              "text": "18 N, repulsive"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "F=k magnitude(q1q2)/r²",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Coulomb force and electric potential relationship.",
+          "howToUseFormula": "Apply F=k magnitude(q1q2)/r² using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "9×10⁹×10⁻⁶×2×10⁻⁶/(0.1²)=1.8 N",
+            "like signs repel."
+          ],
+          "finalAnswer": "1.8 N, repulsive",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "9×10⁹×10⁻⁶×2×10⁻⁶/(0.1²)=1.8 N; like signs repel.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electrostatics",
+      "title": "Capacitance geometry",
+      "questions": [
+        {
+          "id": "F95-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An ideal air-filled parallel-plate capacitor has area 0.02 m² and spacing 1 mm. Neglect fringing and use ε₀=8.854×10⁻¹² F/m. Find capacitance.",
+          "question": "An ideal air-filled parallel-plate capacitor has area 0.02 m² and spacing 1 mm. Neglect fringing and use ε₀=8.854×10⁻¹² F/m. Find capacitance.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "17.708 pF"
+            },
+            {
+              "key": "B",
+              "text": "177.08 pF"
+            },
+            {
+              "key": "C",
+              "text": "8.854 pF"
+            },
+            {
+              "key": "D",
+              "text": "1770.8 pF"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "C=ε0 A/d",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Capacitance geometry relationship.",
+          "howToUseFormula": "Apply C=ε0 A/d using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "8.854×10⁻¹²×0.02/0.001=177.08 pF."
+          ],
+          "finalAnswer": "177.08 pF",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "8.854×10⁻¹²×0.02/0.001=177.08 pF.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electrostatics",
+      "title": "Layered dielectric capacitor",
+      "questions": [
+        {
+          "id": "F96-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A capacitor of plate area 0.01 m² has two dielectric layers stacked along the field, each 1 mm thick, with relative permittivities 2 and 4. Neglect fringing. Find capacitance.",
+          "question": "A capacitor of plate area 0.01 m² has two dielectric layers stacked along the field, each 1 mm thick, with relative permittivities 2 and 4. Neglect fringing. Find capacitance.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "118.05 pF"
+            },
+            {
+              "key": "B",
+              "text": "88.54 pF"
+            },
+            {
+              "key": "C",
+              "text": "265.62 pF"
+            },
+            {
+              "key": "D",
+              "text": "59.03 pF"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "C=ε0 A/(Σdi/εri)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Layered dielectric capacitor relationship.",
+          "howToUseFormula": "Apply C=ε0 A/(Σdi/εri) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "8.854×10⁻¹²×0.01/(0.001/2+0.001/4)=118.053 pF."
+          ],
+          "finalAnswer": "118.05 pF",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "8.854×10⁻¹²×0.01/(0.001/2+0.001/4)=118.053 pF.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F96-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: Area 0.02 m², thickness 2 mm, relative permittivity 3. Find capacitance.",
+          "question": "A homogeneous dielectric-filled parallel-plate capacitor has area 0.02 m², relative permittivity 3 and capacitance 265.62 pF. Neglect fringing; use ε0=8.854×10⁻¹² F/m. Find plate spacing.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1 mm"
+            },
+            {
+              "key": "B",
+              "text": "4 mm"
+            },
+            {
+              "key": "C",
+              "text": "0.5 mm"
+            },
+            {
+              "key": "D",
+              "text": "2 mm"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "d=ε0 εr A/C",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Layered dielectric capacitor relationship.",
+          "howToUseFormula": "Apply d=ε0 εr A/C using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "8.854×10⁻¹²×3×0.02/(265.62×10⁻¹²)=0.002 m."
+          ],
+          "finalAnswer": "2 mm",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "8.854×10⁻¹²×3×0.02/(265.62×10⁻¹²)=0.002 m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F96-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: Two layers each 2 mm thick, εr=2 and 6, area 0.03 m². Find capacitance.",
+          "question": "Two dielectric layers each 2 mm thick with εr=2 and 6 are stacked along the field between parallel plates of area 0.03 m². Neglect fringing, ε0=8.854×10⁻¹² F/m. Find capacitance.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "398.430 pF"
+            },
+            {
+              "key": "B",
+              "text": "132.810 pF"
+            },
+            {
+              "key": "C",
+              "text": "199.215 pF"
+            },
+            {
+              "key": "D",
+              "text": "66.405 pF"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "C=ε0 A/(Σdi/εri)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Layered dielectric capacitor relationship.",
+          "howToUseFormula": "Apply C=ε0 A/(Σdi/εri) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "8.854×10⁻¹²×0.03/(0.002/2+0.002/6)=199.215 pF."
+          ],
+          "finalAnswer": "199.215 pF",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "8.854×10⁻¹²×0.03/(0.002/2+0.002/6)=199.215 pF.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electrostatics",
+      "title": "Capacitor combinations and pressure",
+      "questions": [
+        {
+          "id": "F97-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 6 μF and a 3 μF ideal capacitor are connected in series. Find equivalent capacitance.",
+          "question": "A 6 μF and a 3 μF ideal capacitor are connected in series. Find equivalent capacitance.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "9 μF"
+            },
+            {
+              "key": "B",
+              "text": "3 μF"
+            },
+            {
+              "key": "C",
+              "text": "4.5 μF"
+            },
+            {
+              "key": "D",
+              "text": "2 μF"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Cs=(1/C1+1/C2)⁻¹",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Capacitor combinations and pressure relationship.",
+          "howToUseFormula": "Apply Cs=(1/C1+1/C2)⁻¹ using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "(1/6+1/3)⁻¹=2 μF."
+          ],
+          "finalAnswer": "2 μF",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "(1/6+1/3)⁻¹=2 μF.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Series RLC transient damping",
+      "questions": [
+        {
+          "id": "F98-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A source-free series RLC circuit contains 10 Ω, 1 H and 0.01 F. Classify the transient damping and find its characteristic roots.",
+          "question": "A source-free series RLC circuit contains 10 Ω, 1 H and 0.01 F. Classify the transient damping and find its characteristic roots.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Overdamped; −5±8.660 s⁻¹"
+            },
+            {
+              "key": "B",
+              "text": "Critical; −5 repeated s⁻¹"
+            },
+            {
+              "key": "C",
+              "text": "Underdamped; −5±j8.660 s⁻¹"
+            },
+            {
+              "key": "D",
+              "text": "Underdamped; −10±j5 s⁻¹"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "α=R/(2L); ω0=1/√LC; s=−α±√(α²−ω0²)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Series RLC transient damping relationship.",
+          "howToUseFormula": "Apply α=R/(2L); ω0=1/√LC; s=−α±√(α²−ω0²) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "α=5",
+            "ω0=10",
+            "α<ω0",
+            "roots=−5±j√75."
+          ],
+          "finalAnswer": "Underdamped; −5±j8.660 s⁻¹",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "α=5; ω0=10; α<ω0; roots=−5±j√75.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F98-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: R=4 Ω, L=1 H, C=0.25 F; classify damping.",
+          "question": "A source-free series RLC circuit has R=4 Ω, L=1 H and C=0.25 F. Classify damping.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Underdamped"
+            },
+            {
+              "key": "B",
+              "text": "Critically damped"
+            },
+            {
+              "key": "C",
+              "text": "Overdamped"
+            },
+            {
+              "key": "D",
+              "text": "Undamped"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "α=R/(2L); ω0=1/√LC",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Series RLC transient damping relationship.",
+          "howToUseFormula": "Apply α=R/(2L); ω0=1/√LC using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "α=4/2=2",
+            "ω0=1/√0.25=2",
+            "equal."
+          ],
+          "finalAnswer": "Critically damped",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "α=4/2=2; ω0=1/√0.25=2; equal.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F98-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: L=0.5 H and C=0.02 F; find resistance for critical damping.",
+          "question": "For a source-free series RLC circuit with L=0.5 H and C=0.02 F, find resistance for critical damping.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10 Ω"
+            },
+            {
+              "key": "B",
+              "text": "5 Ω"
+            },
+            {
+              "key": "C",
+              "text": "25 Ω"
+            },
+            {
+              "key": "D",
+              "text": "20 Ω"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Rcritical=2√(L/C)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Series RLC transient damping relationship.",
+          "howToUseFormula": "Apply Rcritical=2√(L/C) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "2√(0.5/0.02)=10."
+          ],
+          "finalAnswer": "10 Ω",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2√(0.5/0.02)=10.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Waveform RMS and average",
+      "questions": [
+        {
+          "id": "F99-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A 100 V peak sinusoid is applied to a resistor. Find RMS voltage and signed full-cycle average.",
+          "question": "A 100 V peak sinusoid is applied to a resistor. Find RMS voltage and signed full-cycle average.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100 V RMS; 0 V average"
+            },
+            {
+              "key": "B",
+              "text": "70.71 V RMS; 0 V average"
+            },
+            {
+              "key": "C",
+              "text": "70.71 V RMS; 63.66 V average"
+            },
+            {
+              "key": "D",
+              "text": "50 V RMS; 0 V average"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "Vrms=Vm/√2; signed sinusoidal mean=0",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Waveform RMS and average relationship.",
+          "howToUseFormula": "Apply Vrms=Vm/√2; signed sinusoidal mean=0 using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "100/√2=70.7107",
+            "positive and negative halves cancel."
+          ],
+          "finalAnswer": "70.71 V RMS; 0 V average",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "100/√2=70.7107; positive and negative halves cancel.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F99-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: A square wave switches equally between +12 and −12 V. Find RMS and mean.",
+          "question": "A periodic square wave switches equally between +12 V and −12 V. Find RMS and signed full-period mean.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12 V RMS; 0 V mean"
+            },
+            {
+              "key": "B",
+              "text": "0 V RMS; 0 V mean"
+            },
+            {
+              "key": "C",
+              "text": "8.49 V RMS; 0 V mean"
+            },
+            {
+              "key": "D",
+              "text": "12 V RMS; 12 V mean"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Vrms=√(Σwi Vi²); Vmean=Σwi Vi",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Waveform RMS and average relationship.",
+          "howToUseFormula": "Apply Vrms=√(Σwi Vi²); Vmean=Σwi Vi using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Mean square=(144+144)/2=144",
+            "mean=(12−12)/2=0."
+          ],
+          "finalAnswer": "12 V RMS; 0 V mean",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Mean square=(144+144)/2=144; mean=(12−12)/2=0.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F99-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: A rectangular pulse is 20 V during 25% of each period and zero otherwise. Find RMS and average.",
+          "question": "A periodic rectangular pulse equals 20 V during 25% of each period and zero otherwise. Find RMS and signed full-period mean.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "5 V RMS; 10 V mean"
+            },
+            {
+              "key": "B",
+              "text": "20 V RMS; 5 V mean"
+            },
+            {
+              "key": "C",
+              "text": "5 V RMS; 5 V mean"
+            },
+            {
+              "key": "D",
+              "text": "10 V RMS; 5 V mean"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Vrms=Vm√D; Vmean=Vm D",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Waveform RMS and average relationship.",
+          "howToUseFormula": "Apply Vrms=Vm√D; Vmean=Vm D using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "20√0.25=10",
+            "20×0.25=5."
+          ],
+          "finalAnswer": "10 V RMS; 5 V mean",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "20√0.25=10; 20×0.25=5.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Harmonic RMS and real power",
+      "questions": [
+        {
+          "id": "F100-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A periodic voltage has 10 V DC, a 30 V RMS fundamental and a 40 V RMS third harmonic. Find total RMS voltage over a full period.",
+          "question": "A periodic voltage has 10 V DC, a 30 V RMS fundamental and a 40 V RMS third harmonic. Find total RMS voltage over a full period.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "50.99 V"
+            },
+            {
+              "key": "B",
+              "text": "80 V"
+            },
+            {
+              "key": "C",
+              "text": "50 V"
+            },
+            {
+              "key": "D",
+              "text": "40 V"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Vrms=√(V0²+V1²+V3²)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Harmonic RMS and real power relationship.",
+          "howToUseFormula": "Apply Vrms=√(V0²+V1²+V3²) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "√(100+900+1600)=√2600=50.9902."
+          ],
+          "finalAnswer": "50.99 V",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "√(100+900+1600)=√2600=50.9902.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    }
+  ]
+}
