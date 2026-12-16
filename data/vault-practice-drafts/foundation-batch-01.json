@@ -1,0 +1,858 @@
+{
+  "schemaVersion": 1,
+  "status": "questions-only; not integrated into Vault; independent solution and approach review pending",
+  "sourceVaultBlob": "e3484e87c1ddc8b29baa084e2fe423a3efa2c50b",
+  "createdDate": "2026-12-16",
+  "questionCount": 98,
+  "entries": [
+    {
+      "cat": "MATH",
+      "topic": "Algebra",
+      "title": "Exponent, Radical and Logarithm Laws",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F127-2",
+          "approach": "negative exponents",
+          "question": "Simplify (3x⁻²y³)²/(9x⁻⁵y), assuming x and y are nonzero.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F127-3",
+          "approach": "radical rationalization",
+          "question": "Rationalize the denominator of 6/(√5−√2) and simplify.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F127-4",
+          "approach": "logarithmic equation with domain",
+          "question": "Solve log₁₀(x−1)+log₁₀(x+2)=1. Reject any roots outside the logarithm domain.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F127-5",
+          "approach": "exponential equation",
+          "question": "Solve 4^(x+1)=8^(2x−1) by expressing both sides with a common base.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Algebra",
+      "title": "Factoring and Inequality Rules",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F128-2",
+          "approach": "quadratic factoring",
+          "question": "Factor 6x²−7x−3 completely over the integers.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F128-3",
+          "approach": "rational inequality",
+          "question": "Solve (x−2)/(x+3)≥0 using a sign chart and interval notation.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F128-4",
+          "approach": "absolute-value bounds",
+          "question": "Find all real x satisfying |3x−4|<8.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F128-5",
+          "approach": "factoring by grouping",
+          "question": "Factor 2x³−3x²−8x+12 and determine its real zeros.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Algebra",
+      "title": "Quadratic Formula & Discriminant",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F53-2",
+          "approach": "discriminant parameter",
+          "question": "For what real values of k does x²−6x+k=0 have two distinct real roots?",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F53-3",
+          "approach": "complex roots",
+          "question": "Solve 2x²+4x+7=0 and express both roots in a+bi form.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Series",
+      "title": "Arithmetic & Geometric Progressions (AP & GP)",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F54-2",
+          "approach": "reverse AP parameters",
+          "question": "The fourth term of an arithmetic progression is 17 and its ninth term is 37. Find the first term and common difference.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F54-3",
+          "approach": "finite GP",
+          "question": "An ideal amplifier cascade multiplies a signal amplitude by 1.5 at each stage. Starting with 2 mV before stage one, find the sum of the output amplitudes from the first four stages.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F54-4",
+          "approach": "infinite GP",
+          "question": "A bouncing ball initially falls 4 m and rebounds to 60% of its preceding fall height every time. Find the total vertical distance traveled if it eventually comes to rest.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F54-5",
+          "approach": "convergence and parameter",
+          "question": "An infinite geometric series has first term 12 and sum 20. Determine its common ratio and check convergence.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Complex numbers",
+      "title": "Complex Number Polar & Rectangular Conversion",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F51-2",
+          "approach": "polar to rectangular",
+          "question": "A voltage phasor is 80∠−135° V. Express it in rectangular form.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F51-3",
+          "approach": "phasor subtraction",
+          "question": "Subtract 6∠90° A from 10∠0° A and express the resulting phasor in polar form.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Complex numbers",
+      "title": "De Moivre's Theorem & Euler's Formula",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F52-2",
+          "approach": "complex roots",
+          "question": "Find all three cube roots of −8 and express them in polar form with arguments in [0°,360°).",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F52-3",
+          "approach": "Euler conversion",
+          "question": "Convert 5e^(−jπ/3) to rectangular form.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F52-4",
+          "approach": "complex logarithm",
+          "question": "Find the principal complex logarithm of −3+0j using principal argument in (−π,π].",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F52-5",
+          "approach": "power and periodicity",
+          "question": "Evaluate (cos 20°+j sin 20°)^18 and explain why the result is real.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Trigonometry",
+      "title": "Right Triangle and Fundamental Trigonometric Identities",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F130-2",
+          "approach": "inverse trigonometry",
+          "question": "A cable rises 6 m over a horizontal distance of 14 m. Find its inclination above the horizontal.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F130-3",
+          "approach": "reciprocal functions",
+          "question": "If tan θ=−7/24 and θ lies in quadrant II, determine sec θ and csc θ.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F130-4",
+          "approach": "identity reduction",
+          "question": "Simplify (1−cos²θ)/sin θ wherever the original expression is defined.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F130-5",
+          "approach": "height from angle of depression",
+          "question": "From a platform 18 m above level ground, a surveyor observes a ground marker at a 32° angle of depression. Find the horizontal distance to the marker.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Trigonometry",
+      "title": "Sum and Difference Identities",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F131-2",
+          "approach": "cosine difference",
+          "question": "Find the exact value of cos 15° using standard angles.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F131-3",
+          "approach": "tangent sum",
+          "question": "Evaluate tan 105° exactly using the tangent addition formula.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F131-4",
+          "approach": "phase-shift identity",
+          "question": "Rewrite 3cos x+4sin x as Rcos(x−φ), with R>0 and 0≤φ<2π.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F131-5",
+          "approach": "phase difference from components",
+          "question": "Angles A and B are acute, with sin A=3/5 and cos B=5/13. Find cos(A−B).",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Trigonometry",
+      "title": "Trigonometric Double-Angle & Half-Angle Identities",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F56-2",
+          "approach": "cosine double angle",
+          "question": "If cos θ=−2/3, find cos 2θ without determining θ.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F56-3",
+          "approach": "signed half angle",
+          "question": "Given θ=240°, evaluate sin(θ/2) and cos(θ/2) using half-angle identities with the correct signs.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F56-4",
+          "approach": "power reduction",
+          "question": "Rewrite sin²x cos²x as an expression involving only a constant and cos 4x.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F56-5",
+          "approach": "tangent double angle",
+          "question": "If tan θ=2, determine tan 2θ and state whether the double-angle denominator is zero.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Trigonometry",
+      "title": "Law of Sines, Law of Cosines & Triangle Area",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F55-2",
+          "approach": "law of sines",
+          "question": "In a triangle, A=42°, B=65° and side a=18 m. Determine side b.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F55-3",
+          "approach": "SSA ambiguity",
+          "question": "For A=30°, a=8 m and b=12 m, find all possible values of B and determine how many nondegenerate triangles exist.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F55-4",
+          "approach": "area and inradius",
+          "question": "A triangular lot has sides 13 m, 14 m and 15 m. Compute its area and inradius.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F55-5",
+          "approach": "circumradius",
+          "question": "A triangle has sides 9 m and 12 m enclosing a right angle. Determine its circumradius.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Analytic geometry",
+      "title": "Straight Lines and Slope",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F129-2",
+          "approach": "perpendicular line",
+          "question": "Find the equation of the line through (−2,5) perpendicular to 3x−2y=8.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F129-3",
+          "approach": "intersection",
+          "question": "Determine the intersection of the lines 2x+y=9 and x−3y=−6.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Analytic geometry",
+      "title": "Conic Sections: Circle, Parabola, Ellipse & Hyperbola",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F57-2",
+          "approach": "parabola focus and directrix",
+          "question": "For (y−2)²=12(x+1), find the vertex, focus and directrix.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F57-3",
+          "approach": "ellipse eccentricity",
+          "question": "For x²/25+y²/9=1, find its foci and eccentricity.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F57-4",
+          "approach": "hyperbola asymptotes",
+          "question": "Find the asymptotes and vertices of (x−2)²/16−(y+1)²/9=1.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F57-5",
+          "approach": "identify conic by completing squares",
+          "question": "Convert 4x²+9y²−16x+18y−11=0 to standard form and identify the conic and its center.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Ohm's law and basic DC power",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F139-2",
+          "approach": "reverse resistance",
+          "question": "A resistive heater connected to 120 V DC dissipates 600 W. Find its operating resistance.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F139-3",
+          "approach": "current from power",
+          "question": "A resistor rated for 18 W has resistance 8 Ω. What is the maximum steady DC current allowed by that power rating?",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F139-4",
+          "approach": "voltage requirement",
+          "question": "A 5 Ω resistor must carry 2.4 A in a DC test. Determine the required voltage.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F139-5",
+          "approach": "electrical energy",
+          "question": "A 24 V DC resistor draws 0.75 A continuously for 45 minutes. Determine its energy consumption in Wh and joules.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Voltage divider (unloaded)",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F140-2",
+          "approach": "design resistor ratio",
+          "question": "Design an unloaded two-resistor divider from 15 V to 6 V with 4 kΩ as the lower resistor. Find the upper resistance.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F140-3",
+          "approach": "voltage referenced to upper rail",
+          "question": "A 20 V source feeds an unloaded divider with 2 kΩ from its positive terminal to the midpoint and 3 kΩ from midpoint to its negative terminal. Find the voltage of the midpoint relative to the positive terminal.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Current divider (two parallel resistors)",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F141-2",
+          "approach": "reverse branch resistance",
+          "question": "A total of 15 A enters two parallel resistors. The known 6 Ω branch carries 5 A. Find the other branch resistance.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F141-3",
+          "approach": "current share from conductance",
+          "question": "A 9 A current enters parallel branches of 0.2 S and 0.4 S. Find each branch current using conductance ratios.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Conductor resistance and temperature",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F91-2",
+          "approach": "geometry design",
+          "question": "A copper conductor has resistivity 1.72×10⁻⁸ Ω·m at the stated operating temperature and length 30 m. Find the cross-sectional area required for resistance 0.20 Ω.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F91-3",
+          "approach": "reverse temperature",
+          "question": "A coil has 25 Ω resistance at 20°C and temperature coefficient 0.0039/°C referenced to 20°C. At what temperature does its resistance reach 31 Ω under the linear model?",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Series and parallel resistance",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F92-2",
+          "approach": "series-parallel reduction",
+          "question": "An 8 Ω resistor is in series with a parallel combination of 6 Ω and 12 Ω. Find input resistance.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F92-3",
+          "approach": "unknown parallel resistor",
+          "question": "A 20 Ω resistor is paralleled with an unknown resistor to produce 8 Ω equivalent resistance. Find the unknown.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F92-4",
+          "approach": "bridge recognition",
+          "question": "Four resistors form the sides of a diamond: top-left 4 Ω, bottom-left 6 Ω, top-right 8 Ω, bottom-right 12 Ω. A 5 Ω resistor connects the two midpoints. Find resistance between the top and bottom nodes.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F92-5",
+          "approach": "faulted branch",
+          "question": "Three 12 Ω resistors are in parallel across an ideal voltage source. One branch becomes open. Find the percentage change in equivalent resistance.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Kirchhoff's current and voltage laws",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F142-2",
+          "approach": "single-loop KVL",
+          "question": "A single clockwise loop contains a 24 V rise, a 6 V opposing rise (a 6 V drop in the clockwise direction), and series resistors 3 Ω and 6 Ω. Find clockwise current.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F142-3",
+          "approach": "node voltage KCL",
+          "question": "A node connects through 2 Ω to a fixed 10 V node, through 4 Ω to ground, and receives 1 A from an ideal current source directed from ground into the node. Find its voltage.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F142-4",
+          "approach": "coupled mesh equations",
+          "question": "Two clockwise meshes share a 2 Ω resistor. The left mesh has an independent 4 Ω resistor and a 12 V source rise clockwise; the right mesh has an independent 6 Ω resistor and a 6 V source rise clockwise. Determine both mesh currents.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F142-5",
+          "approach": "sign convention diagnosis",
+          "question": "At a node, 2 A enters and 5 A leaves. An unknown current is defined as leaving the node. Find its signed value and actual direction.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Millman's theorem (parallel voltage-source branches)",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F143-2",
+          "approach": "opposed sources",
+          "question": "A node connects to ground through two source-resistor branches: one fixed +12 V source node through 4 Ω, and one fixed −6 V source node through 2 Ω. Find the unloaded node voltage.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F143-3",
+          "approach": "loaded Millman network",
+          "question": "A node connects to fixed +18 V through 3 Ω, fixed +9 V through 6 Ω, and ground through a 9 Ω load. Find the node voltage and load current.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F143-4",
+          "approach": "reverse source voltage",
+          "question": "A common node has voltage 8 V with branches connected to +12 V through 4 Ω, an unknown fixed voltage through 2 Ω, and ground through 8 Ω. Find the unknown fixed voltage.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F143-5",
+          "approach": "mixed source types",
+          "question": "A node connects to +10 V through 5 Ω and to ground through 10 Ω. A 1 A source injects current from ground into the node. Determine the node voltage.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Thevenin and Norton source equivalence",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F166-2",
+          "approach": "Thevenin voltage by divider",
+          "question": "A 30 V ideal source feeds 5 Ω in series with 10 Ω to ground; the output port is the midpoint and ground. Determine its Thevenin equivalent.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F166-3",
+          "approach": "Norton conversion and loaded current",
+          "question": "A Thevenin equivalent of 16 V with 4 Ω series resistance supplies an 8 Ω load. Convert it to Norton form and calculate load current.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F166-4",
+          "approach": "dependent-source test",
+          "question": "A one-port contains a 6 Ω resistor in parallel with a dependent current source directed from the port node to ground with current v/12 A, where v is port voltage in volts. With no independent sources, apply a 1 V test voltage and find Thevenin resistance.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F166-5",
+          "approach": "reverse load design",
+          "question": "A Norton source of 3 A in parallel with 12 Ω must supply exactly 1 A to a resistive load connected across its terminals. Find the load resistance.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Energy Stored in Inductor & Capacitor",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F24-2",
+          "approach": "capacitor energy",
+          "question": "A 470 μF capacitor is charged to 48 V. Determine stored electric energy.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F24-3",
+          "approach": "energy-based reverse sizing",
+          "question": "A 0.08 H inductor must store no more than 0.64 J. Determine its maximum current magnitude.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Magnetic flux and flux density",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F144-2",
+          "approach": "oblique field flux",
+          "question": "A uniform 0.6 T field makes a 60° angle with the normal to a flat 0.025 m² surface. Determine magnetic flux through the surface.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F144-3",
+          "approach": "reverse flux density",
+          "question": "A 400 mm² core cross section carries 0.32 mWb uniformly and normally. Determine flux density in teslas.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Delta-Wye & Wye-Delta Impedance Transform",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F19-2",
+          "approach": "unbalanced delta to wye",
+          "question": "A delta has R_AB=6 Ω, R_BC=9 Ω and R_CA=18 Ω. Find the three equivalent star resistances to nodes A, B and C.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F19-3",
+          "approach": "unbalanced wye to delta",
+          "question": "A wye has arms R_A=2 Ω, R_B=3 Ω and R_C=6 Ω. Find the equivalent delta branch resistances.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F19-4",
+          "approach": "complex impedance transform",
+          "question": "A balanced wye-connected load has impedance 4+j3 Ω in each phase. Find its equivalent delta branch impedance.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F19-5",
+          "approach": "terminal equivalence check",
+          "question": "A delta has resistances R_AB=12 Ω, R_BC=6 Ω and R_CA=6 Ω. Convert to wye and verify the equivalent resistance between A and B with terminal C open using both networks.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Complex AC power",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F102-2",
+          "approach": "complex power to current",
+          "question": "A single-phase load absorbs 900+j1200 VA at 120∠0° V RMS. Determine its current phasor.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F102-3",
+          "approach": "capacitive sign",
+          "question": "A single-phase load draws 8∠45° A from a 230∠0° V RMS source. Find real and reactive power and identify whether the power factor leads or lags.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F102-4",
+          "approach": "aggregate loads",
+          "question": "A 2 kW load at 0.8 lagging power factor and a 1 kW load at 0.8 leading power factor operate in parallel. Determine combined complex power and overall power factor.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F102-5",
+          "approach": "power from impedance",
+          "question": "A load with impedance 10−j5 Ω is supplied by 100 V RMS. Find its real power, signed reactive power and apparent power.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Balanced Three-Phase Power (Line Values)",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F1-4",
+          "approach": "leading reactive power",
+          "question": "A balanced three-phase load absorbs 18 kW at 0.6 leading power factor. Determine signed total reactive power and apparent power.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F1-5",
+          "approach": "delta phase-to-line application",
+          "question": "A balanced delta load has 30 Ω pure resistance per branch and a 240 V line-to-line RMS supply. Determine branch current, line current and total real power.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Two-Wattmeter Method (Power & Angle)",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F2-2",
+          "approach": "negative wattmeter reading",
+          "question": "A balanced three-wire load gives signed wattmeter readings +8 kW and −2 kW. Determine total real power and power-factor magnitude.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F2-3",
+          "approach": "zero reading boundary",
+          "question": "For a balanced sinusoidal three-phase inductive load with one wattmeter reading 5 kW and the other zero, determine power factor and total power.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F2-4",
+          "approach": "reverse wattmeter readings",
+          "question": "A balanced three-phase inductive load absorbs 18 kW at 0.8 lagging PF. Using W₁−W₂=Q/√3 and W₁+W₂=P, determine both readings.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F2-5",
+          "approach": "unbalanced limitations",
+          "question": "An unbalanced three-wire load gives signed readings of 4 kW and 7 kW. What total real power can be determined, and why is the balanced-load power-factor formula not generally applicable?",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Power Factor Correction Capacitor kVAR",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F3-2",
+          "approach": "partial correction",
+          "question": "A 45 kW inductive load operates at 0.70 lagging PF. Find the capacitor-bank kVAR needed to reach 0.95 lagging PF.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F3-3",
+          "approach": "delta capacitance",
+          "question": "An ideal balanced delta-connected 12 kVAR capacitor bank operates at 400 V line-to-line and 60 Hz. Determine capacitance per branch.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F3-4",
+          "approach": "wye capacitance",
+          "question": "A balanced ideal wye capacitor bank has 30 μF per phase and operates at 230 V line-to-line, 60 Hz. Find total capacitive kVAR.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F3-5",
+          "approach": "overcorrection",
+          "question": "A 10 kW load absorbs 6 kVAR inductive reactive power. An 8 kVAR capacitor bank is connected in parallel. Find the resulting signed reactive power and overall PF, including leading or lagging.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Series RLC Resonance & Quality Factor",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F4-2",
+          "approach": "reverse capacitance",
+          "question": "A series RLC network with L=50 mH must resonate at 400 Hz. Find the required capacitance.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F4-3",
+          "approach": "bandwidth from Q",
+          "question": "A series RLC circuit resonates at 2 kHz and has Q=20. Find its half-power bandwidth.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F4-4",
+          "approach": "resonant current and voltage magnification",
+          "question": "An ideal series RLC circuit has R=5 Ω, L=0.1 H and resonates at angular frequency 200 rad/s. It is fed by 10 V RMS at resonance. Find current and the RMS inductor voltage.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F4-5",
+          "approach": "off-resonance behavior",
+          "question": "A series RLC circuit has R=12 Ω, L=40 mH and C=100 μF. At 100 Hz, determine whether the net reactance is inductive or capacitive and compute the magnitude of impedance.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Maximum Power Transfer Theorem (AC & DC)",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F5-2",
+          "approach": "DC maximum transfer",
+          "question": "An 18 V DC Thevenin source has 3 Ω internal resistance. Determine the resistive load for maximum power and the maximum power.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F5-3",
+          "approach": "resistive-only AC constraint",
+          "question": "A 20 V RMS Thevenin source has impedance 3+j4 Ω. If the adjustable load must be purely resistive, determine the optimum load resistance and maximum average load power.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F5-4",
+          "approach": "reverse internal resistance",
+          "question": "A 12 V DC Thevenin source delivers a maximum of 9 W to an adjustable resistance. Find its internal resistance.",
+          "status": "draft-solution-pending"
+        },
+        {
+          "id": "F5-5",
+          "approach": "efficiency tradeoff",
+          "question": "A 24 V DC Thevenin source with 4 Ω internal resistance supplies a 12 Ω load. Compute load power and transfer efficiency, and compare them with operation at the maximum-power load.",
+          "status": "draft-solution-pending"
+        }
+      ]
+    }
+  ]
+}
