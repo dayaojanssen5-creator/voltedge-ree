@@ -54,9 +54,14 @@
       vePracticePreviewState=state;
       dialog.addEventListener('cancel',e=>{e.preventDefault();veClosePracticePreview();});
       try{dialog.showModal();}catch{veClosePracticePreview();return;}
-      try{const result=await vePracticePreviewRequest(state,'start');if(!Array.isArray(result.questions)||![3,5].includes(result.questions.length))throw Error('Unexpected question count.');
-        state.questions=result.questions;veRenderVaultPracticePreview(state);
-      }catch(e){if(state===vePracticePreviewState)body.textContent=e.message;}
+      const load=async()=>{
+        if(state!==vePracticePreviewState||state.busy)return;
+        state.busy=true;body.textContent='Loading questions…';
+        try{const result=await vePracticePreviewRequest(state,'start');if(!Array.isArray(result.questions)||![3,5].includes(result.questions.length))throw Error('Unexpected question count.');
+          state.questions=result.questions;state.busy=false;veRenderVaultPracticePreview(state);
+        }catch(e){if(state===vePracticePreviewState){state.busy=false;body.replaceChildren(vePracticePreviewElement('p',e.message),vePracticePreviewButton('Retry loading questions',load));}}
+      };
+      await load();
     }
     function veRenderVaultPracticePreview(state){
       if(state!==vePracticePreviewState||!veCanUsePrivateFormulas()||state.uid!==currentAuthUser?.id){veClosePracticePreview();return;}
@@ -164,7 +169,7 @@
         const query=guideSearch.toLowerCase().trim();
         const matching=index.filter(e=>e.cat===guideSubject&&e.search.includes(query));
         const categories=new Map();for(const e of matching){if(!categories.has(e.topic))categories.set(e.topic,[]);categories.get(e.topic).push(e);}
-        if(!guideCategory){list.replaceChildren();nav.hidden=true;status.textContent=categories.size+' categories · '+matching.length+' topics';for(const [name,items] of categories){const b=vePracticePreviewButton('',()=>{guideCategory=name;guidePage=0;guideSearch='';search.value='';render();});b.className='ve-smart-guide-topic';const content=vePracticePreviewElement('span');content.append(vePracticePreviewElement('strong',name),vePracticePreviewElement('small',items.length+' topics · '+items.reduce((n,e)=>n+e.count,0)+' questions'));b.append(content,vePracticePreviewElement('span','›'));list.append(b);}if(!categories.size)list.append(vePracticePreviewElement('p','No matching categories.'));return;}
+        if(!guideCategory){list.replaceChildren();nav.hidden=true;status.textContent=categories.size+' categories · '+matching.length+' topics';for(const [name,items] of categories){const b=vePracticePreviewButton('',()=>{guideCategory=name;guidePage=0;render();});b.className='ve-smart-guide-topic';const content=vePracticePreviewElement('span');content.append(vePracticePreviewElement('strong',name),vePracticePreviewElement('small',items.length+' topics'));b.append(content,vePracticePreviewElement('span','›'));list.append(b);}if(!categories.size)list.append(vePracticePreviewElement('p','No matching categories.'));return;}
         const entries=matching.filter(e=>e.topic===guideCategory);
         const pages=Math.max(1,Math.ceil(entries.length/GUIDE_PAGE_SIZE));guidePage=Math.min(guidePage,pages-1);
         const offset=guidePage*GUIDE_PAGE_SIZE;
@@ -172,9 +177,9 @@
         const fragment=document.createDocumentFragment();
         for(const e of entries.slice(offset,offset+GUIDE_PAGE_SIZE)){
           const b=vePracticePreviewButton('',()=>veOpenVaultPracticePreview(e.cat,e.title,b));b.className='ve-smart-guide-topic';
-          const content=vePracticePreviewElement('span');content.append(vePracticePreviewElement('strong',e.title),vePracticePreviewElement('small',e.count+' practice questions'));b.append(content,vePracticePreviewElement('span','›'));fragment.append(b);
+          const content=vePracticePreviewElement('span');content.append(vePracticePreviewElement('strong',e.title));b.append(content,vePracticePreviewElement('span','›'));fragment.append(b);
         }
-        const categoryBack=vePracticePreviewButton('← Back to categories · '+guideCategory,()=>{guideCategory='';guideSearch='';search.value='';guidePage=0;render();});categoryBack.className='ve-smart-guide-category-back';fragment.prepend(categoryBack);
+        const categoryBack=vePracticePreviewButton('← Back to categories · '+guideCategory,()=>{guideCategory='';guidePage=0;render();});categoryBack.className='ve-smart-guide-category-back';fragment.prepend(categoryBack);
         list.replaceChildren(fragment);
         nav.hidden=pages<=1;nav.replaceChildren();
         if(pages>1){
@@ -188,7 +193,7 @@
         const b=vePracticePreviewButton(cat,()=>{clearTimeout(searchTimer);guideSubject=cat;guideCategory='';guideSearch='';search.value='';guidePage=0;for(const el of filters.children)el.setAttribute('aria-pressed',String(el.textContent===cat));render();});b.setAttribute('aria-pressed',String(cat===guideSubject));filters.append(b);
       }
       root.append(filters,search,status,list,nav);
-      search.addEventListener('input',()=>{guideSearch=search.value;guidePage=0;clearTimeout(searchTimer);searchTimer=setTimeout(render,100);});
+      search.addEventListener('input',()=>{guideSearch=search.value;guideCategory='';guidePage=0;clearTimeout(searchTimer);searchTimer=setTimeout(render,100);});
       render();
     }
     window.veRenderSmartGuideLibrary=veRenderSmartGuideLibrary;
