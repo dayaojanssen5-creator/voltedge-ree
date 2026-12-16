@@ -129,3 +129,10 @@
 #ve-vault-return-topic[hidden]{display:none!important}
 @media(min-width:1024px){#vault-list .ve-vault-symbols dl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}}
 @media(max-width:520px){.ve-vault-symbols{padding:9px 10px}.ve-vault-symbols dl>div{grid-template-columns:minmax(48px,auto) minmax(0,1fr);gap:8px;font-size:14px;line-height:1.5}#ve-vault-return-topic{min-height:44px}}
+
+/* Align the library total with the Vault cards, below the title. */
+#tab-vault #ve-vault-summary-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin:6px 0 8px}
+#tab-vault #ve-vault-summary-row #ve-vault-review-notice{margin:0;min-width:0;flex:1;font-size:12px!important}
+#tab-vault #ve-vault-summary-row #vault-count-badge{position:static;display:inline-flex;flex:0 0 auto;margin-left:auto;padding:4px 8px;white-space:nowrap;font-size:12px!important;line-height:1.35}
+#tab-vault[data-vault-view]:not([data-vault-view="MENU"]) #ve-vault-summary-row{display:none!important}
+@media(max-width:480px){#tab-vault #ve-vault-summary-row{flex-wrap:wrap;gap:4px 8px}#tab-vault #ve-vault-summary-row #ve-vault-review-notice{flex:1 1 160px}#tab-vault #ve-vault-summary-row #vault-count-badge{margin-left:auto}}
