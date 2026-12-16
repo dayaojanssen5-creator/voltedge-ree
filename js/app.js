@@ -5379,7 +5379,7 @@ function veAnswersAgree(question,a,b) {
                            'text-amber-400 bg-amber-400/15';
 
         const card = document.createElement('div');
-        card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-2.5';
+        card.className = 've-vault-reader-card bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-2.5';
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
@@ -5502,8 +5502,9 @@ function veAnswersAgree(question,a,b) {
       +veHandbookSection('Calculator Technique',calcText)
       +veHandbookSection('SOLVE Calculator Shortcut',solveHtml||(special?.solve?'<p>'+escapeHtml(special.solve)+'</p><p class="ve-guess-hint">Hint: The initial X is a starting estimate, not given data.</p><p class="ve-handbook-note">SOLVE workflow example; exact keys and mode on each model are not yet tested.</p>':''))
       +veHandbookSection('Common Mistakes',item.trap?'<p>'+escapeHtml(item.trap)+'</p>':'')
-      +(sharedFormula&&veCanUsePrivateFormulas()?'<button type="button" class="ve-handbook-practice text-emerald-300 text-xs font-bold" data-ve-practice-cat="'+escapeHtml(item.cat)+'" data-ve-practice-title="'+escapeHtml(item.title)+'" onclick="veOpenVaultPracticePreview(this.dataset.vePracticeCat,this.dataset.vePracticeTitle)">Practice questions · Owner preview →</button>':'')
-       +(veCanScan()?'<button type="button" class="ve-handbook-practice text-sky-300 text-xs font-bold" data-ve-formula-title="'+escapeHtml(item.title)+'" onclick="veOpenFormulaPractice(this.dataset.veFormulaTitle)">Find related practice →</button>':'');
+      +((sharedFormula&&veCanUsePrivateFormulas()||veCanScan())?'<div class="ve-vault-practice-actions">':'')
+      +(sharedFormula&&veCanUsePrivateFormulas()?'<button type="button" class="ve-handbook-practice ve-handbook-practice-primary font-bold" data-ve-practice-cat="'+escapeHtml(item.cat)+'" data-ve-practice-title="'+escapeHtml(item.title)+'" onclick="veOpenVaultPracticePreview(this.dataset.vePracticeCat,this.dataset.vePracticeTitle)">Practice questions (Owner preview) →</button>':'')
+       +(veCanScan()?'<button type="button" class="ve-handbook-practice text-sky-300 font-bold" data-ve-formula-title="'+escapeHtml(item.title)+'" onclick="veOpenFormulaPractice(this.dataset.veFormulaTitle)">Find related practice (Scan) →</button>':'')+((sharedFormula&&veCanUsePrivateFormulas()||veCanScan())?'</div>':'');
     }
 
     function veVaultLibraryVisible(){
@@ -5784,6 +5785,14 @@ function veAnswersAgree(question,a,b) {
       const guides = document.getElementById('guide-solutions-panel');
       const mistakes = document.getElementById('ve-vault-mistakes');
       const isMenu = view === 'MENU';
+      const vaultRoot=document.getElementById('tab-vault');
+      if(vaultRoot)vaultRoot.dataset.vaultView=view;
+      for(const id of ['ve-vault-exam-topics','ve-vault-header','ve-vault-review-notice']){
+        const el=document.getElementById(id);if(el)el.hidden=!isMenu;
+      }
+      const ethics=document.getElementById('ve-vault-ethics');
+      if(ethics)ethics.hidden=!['THEORY','KNOWLEDGE'].includes(view);
+
       const isGuide = view === 'GUIDES' || view === 'SAVED';
       const isLibrary = ['FORMULA','THEORY','KNOWLEDGE','LABS'].includes(view);
       activeVaultScope=view==='LABS'?'labs':(view==='THEORY'||view==='KNOWLEDGE')?'knowledge':'foundation';
