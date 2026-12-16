@@ -5352,7 +5352,8 @@ function veAnswersAgree(question,a,b) {
     const veStudyPages=['quiz','mock','vault'];
     const veStudyIdleMs=90000,veStudyBucketMs=10000;
     let veStudyLastActivity=0,veStudyOwner=null;
-    function veStudyDate(ms){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));}
+    const veStudyDateFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'});
+    function veStudyDate(ms){return veStudyDateFormatter.format(new Date(ms));}
     function veStudyEligible({uid,owner,visible,focused,page,lastActivity,now}){
       return !!uid&&uid===owner&&visible&&focused&&veStudyPages.includes(page)&&now>=lastActivity&&now-lastActivity<=veStudyIdleMs;
     }
@@ -5360,17 +5361,20 @@ function veAnswersAgree(question,a,b) {
       try{const values=JSON.parse(localStorage.getItem('ve-study-v1:'+uid+':'+day)||'[]');return new Set(Array.isArray(values)?values.filter(n=>Number.isInteger(n)&&n>=0):[]);}catch{return new Set();}
     }
     function veStudyRecord(uid,now){
-      const day=veStudyDate(now),buckets=veStudyRead(uid,day);buckets.add(Math.floor(now/veStudyBucketMs));
+      const day=veStudyDate(now),buckets=veStudyRead(uid,day),bucket=Math.floor(now/veStudyBucketMs);
+      if(buckets.has(bucket))return;
+      buckets.add(bucket);
       try{localStorage.setItem('ve-study-v1:'+uid+':'+day,JSON.stringify([...buckets]));}catch{}
     }
     function veDailyStudyAnswers(user,now=Date.now()){
-      const today=veStudyDate(now);
-      return Object.values(user?.dailyAnswers||{}).filter(a=>typeof a?.pickedCorrect==='boolean'&&Number.isFinite(Date.parse(a.answeredAt))&&veStudyDate(Date.parse(a.answeredAt))===today).length;
+      // Philippine civil time is UTC+08:00; compare timestamps once, without formatting every answer.
+      const dayMs=86400000,offset=28800000,start=Math.floor((now+offset)/dayMs)*dayMs-offset,end=start+dayMs;
+      let count=0;for(const a of Object.values(user?.dailyAnswers||{})){if(typeof a?.pickedCorrect!=='boolean')continue;const at=Date.parse(a.answeredAt);if(at>=start&&at<end)count++;}return count;
     }
     function veRenderStudyTime(user){
       const el=document.getElementById('ve-study-today');if(!el||!user?.id)return;
       const seconds=veStudyRead(user.id,veStudyDate(Date.now())).size*10;
-      el.textContent=Math.floor(seconds/60)+' min '+seconds%60+' sec';
+      const label=Math.floor(seconds/60)+' min '+seconds%60+' sec';if(el.textContent!==label)el.textContent=label;
     }
     function veStudyInteraction(){
       const uid=getActiveUser()?.id||null;
@@ -5380,11 +5384,13 @@ function veAnswersAgree(question,a,b) {
     document.addEventListener('visibilitychange',()=>{veStudyLastActivity=0;});
     window.addEventListener('blur',()=>{veStudyLastActivity=0;});
     setInterval(()=>{
-      const user=getActiveUser(),now=Date.now();
-      if(!user?.id)return;
-      const page=veStudyPages.find(p=>!document.getElementById('tab-'+p)?.classList.contains('hidden')&&document.getElementById('tab-'+p));
-      if(veStudyEligible({uid:user.id,owner:veStudyOwner,visible:!document.hidden,focused:document.hasFocus(),page,lastActivity:veStudyLastActivity,now}))veStudyRecord(user.id,now);
-      if(!document.getElementById('tab-analytics')?.classList.contains('hidden'))veRenderStudyTime(user);
+      if(document.hidden||!document.hasFocus())return;
+      const user=getActiveUser(),now=Date.now();if(!user?.id)return;
+      if(user.id===veStudyOwner&&now>=veStudyLastActivity&&now-veStudyLastActivity<=veStudyIdleMs){
+        const page=veStudyPages.find(p=>{const el=document.getElementById('tab-'+p);return el&&!el.classList.contains('hidden');});
+        if(veStudyEligible({uid:user.id,owner:veStudyOwner,visible:true,focused:true,page,lastActivity:veStudyLastActivity,now}))veStudyRecord(user.id,now);
+      }
+      const analytics=document.getElementById('tab-analytics');if(analytics&&!analytics.classList.contains('hidden'))veRenderStudyTime(user);
     },veStudyBucketMs);
     function veRouteTab(){return location.pathname==='/quiz.html'?'quiz':location.pathname==='/mock-exam.html'?'mock':'home';}
     window.addEventListener('popstate',()=>{if(getActiveUser())switchTab(veRouteTab(),false);});
