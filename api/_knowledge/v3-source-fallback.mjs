@@ -77,6 +77,13 @@ export function directStudyDetails(record,computed,evidence){
  const formula=ids.map(id=>formulas[id]).join('\n');
  const givens=Object.entries(plan.givens).map(([key,g])=>key.replaceAll('_',' ')+': '+g.value+' '+g.unit).join('; ');
  const result=Number(computed.value.toPrecision(12))+' '+computed.unit;
+ const sourceValue=k=>{const g=plan.givens[k];return g?g.value+' '+g.unit:null;};
+ const target=plan.target;
+ let substitution='';
+ if(ids.length===1&&ids[0]==='series_lc_resonance')substitution=target==='resonant_frequency'?'fr = 1 / (2π√(('+sourceValue('inductance')+') × ('+sourceValue('capacitance')+')))':target==='inductance'?'L = 1 / (4π² × ('+sourceValue('resonant_frequency')+')² × ('+sourceValue('capacitance')+'))':'';
+ if(ids.length===1&&ids[0]==='ellipse_focal_distance')substitution=target==='focal_distance'?'c = √(('+sourceValue('semimajor_axis')+')² − ('+sourceValue('semiminor_axis')+')²)':target==='semiminor_axis'?'b = √(('+sourceValue('semimajor_axis')+')² − ('+sourceValue('focal_distance')+')²)':'';
+ if(ids.length===1&&ids[0]==='hydrostatic_gauge_pressure')substitution=target==='gauge_pressure'?'Pg = ('+sourceValue('density')+') × ('+sourceValue('gravity')+') × ('+sourceValue('depth')+')':target==='depth'?'h = ('+sourceValue('gauge_pressure')+') / (('+sourceValue('density')+') × ('+sourceValue('gravity')+'))':'';
+
  const note='Python evaluated the registered equation(s) from source-matched inputs. Confirm the original text, physical assumptions and units; this is not independent proof of interpretation.';
- return {formula,steps:'Given: '+givens+'\nRequired: '+plan.target.replaceAll('_',' ')+'\nCalculation: '+formula+'\nPython result: '+result+'\nVerification: '+note,keypoints:note,calculator:'N/A',shortcut:'N/A',distractors:[]};
+ return {formula,steps:'Given: '+givens+'\nRequired: '+plan.target.replaceAll('_',' ')+'\nCalculation: '+formula+(substitution?'\nSubstitution (convert units consistently): '+substitution:'')+'\nPython result: '+result+'\nVerification: '+note,keypoints:note,calculator:'N/A',shortcut:'N/A',distractors:[]};
 }

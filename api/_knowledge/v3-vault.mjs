@@ -8,11 +8,12 @@ const literal=(raw,prefix)=>{const start=raw.indexOf(prefix);if(start<0)throw Er
 export async function loadV3VaultCatalog(root=process.cwd()){
  try{
   const read=async path=>{const raw=await readFile(join(root,path),'utf8');if(Buffer.byteLength(raw)>4_000_000)throw Error('oversize source');return raw;};
-  const entries=literal(await read('data/vault.js'),'const vaultData = ');
-  const links=JSON.parse(await read('api/_knowledge/v3-vault-links.json'));
+  const [vaultText,linkText,...guideTexts]=await Promise.all([read('data/vault.js'),read('api/_knowledge/v3-vault-links.json'),...CATS.map(cat=>read('data/formula-guides/'+cat.toLowerCase()+'.js'))]);
+  const entries=literal(vaultText,'const vaultData = ');
+  const links=JSON.parse(linkText);
   if(!Array.isArray(entries)||!entries.length||entries.some(e=>!e||!CATS.includes(e.cat)||!['FORMULA','THEORY'].includes(e.type)||typeof e.title!=='string')||!links||Array.isArray(links)||typeof links!=='object'||Object.values(links).some(t=>typeof t!=='string'))throw Error('invalid Vault schema');
   const guides={};
-  for(const cat of CATS){guides[cat]=literal(await read('data/formula-guides/'+cat.toLowerCase()+'.js'),'(globalThis.VE_FORMULA_STUDY ||= {})["'+cat+'"] = ');if(!guides[cat]||Array.isArray(guides[cat])||typeof guides[cat]!=='object'||Object.values(guides[cat]).some(x=>typeof x!=='string'))throw Error('invalid guide schema');}
+  for(const [i,cat] of CATS.entries()){guides[cat]=literal(guideTexts[i],'(globalThis.VE_FORMULA_STUDY ||= {})["'+cat+'"] = ');if(!guides[cat]||Array.isArray(guides[cat])||typeof guides[cat]!=='object'||Object.values(guides[cat]).some(x=>typeof x!=='string'))throw Error('invalid guide schema');}
   const refs=entries.filter(e=>!Object.keys(e).some(k=>ACCESS.test(k))).map(e=>({title:e.title,topic:e.topic||e.cat,formula:e.type==='FORMULA'?String(e.formula||''):'',note:String(e.type==='THEORY'?e.answer||e.note||'':e.note||''),condition:String(e.condition||e.note||''),verification:e.formulaVerification||'',usage:e.type==='FORMULA'?String(guides[e.cat][e.title]||''):'',trap:String(e.trap||''),type:e.type,cat:e.cat})).map(e=>({...e,referenceRequired:!isOwnerStudyReference(e)}));
   const formulaTitles=new Set(refs.filter(e=>e.type==='FORMULA').map(e=>e.title));
   return {status:'available',references:refs,links,formulaCount:refs.filter(e=>e.type==='FORMULA').length,theoryCount:refs.filter(e=>e.type==='THEORY').length,linkedFormulaCount:new Set(Object.values(links).filter(t=>formulaTitles.has(t))).size,linkedModelCount:Object.values(links).filter(t=>formulaTitles.has(t)).length};
@@ -20,6 +21,9 @@ export async function loadV3VaultCatalog(root=process.cwd()){
 }
 // Candidate recognition uses the stem and requested quantity, never the options.
 const CUES=[
+ [/\bseries RLC\b/i,/\b(?:resonant frequency|resonates|resonance)\b/i,['series_lc_resonance']],
+ [/\bellipse\b/i,/\b(?:focus|focal|semiminor|semimajor)\b/i,['ellipse_focal_distance']],
+ [/\b(?:static liquid|hydrostatic)\b/i,/\b(?:gauge pressure|depth)\b/i,['hydrostatic_gauge_pressure']],
  [/\bseries RLC\b/i,/\bimpedance\b/i,['series_rlc_magnitude']],
  [/\b(?:DC|direct current)\b.*\bshunt motor\b/i,/\b(?:back[- ]?emf|armature current|field current)\b/i,['shunt_armature_current','shunt_back_emf']],
  [/\b(?:series|divider)\b/i,/\b(?:parallel.*load|load.*parallel|loaded divider)\b/i,['loaded_divider']],

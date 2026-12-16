@@ -950,14 +950,19 @@ export default async function handler(req, res) {
     if(!account.id||!account.email_confirmed_at)return res.status(403).json({error:'Verified account required.'});
     if(!scanConsentAllowed(req.body,account.id))return res.status(403).json({error:'Permission is missing, expired or does not match this account. Start a new request to continue.'});
     if(autoLearn===true||verifiedSolution!=null)return res.status(403).json({error:'Shared learning from submitted questions is not enabled.'});
+    // A single authenticated role lookup per request. Never cache across users or requests.
+    let accountRolePromise;
+    const getAccountRole=()=>accountRolePromise??=(async()=>{
+      try{
+        const rr=await fetch(quotaUrl+'/rest/v1/ve_account_roles?select=role&user_id=eq.'+encodeURIComponent(account.id),{headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey},signal:AbortSignal.timeout(1500)});
+        if(rr.ok){const rows=await rr.json();if(Array.isArray(rows)&&rows.length===1&&typeof rows[0].role==='string')return rows[0].role;}
+      }catch{}
+      return null;
+    })();
     // Owner-only experiment. Never trust a client-supplied account role.
     // Temporary Scan maintenance: fail closed using authenticated account role.
     if(operation==='extract'||operation==='batch'||imageBase64){
-      let allowed=false;
-      try{
-        const rr=await fetch(quotaUrl+'/rest/v1/ve_account_roles?select=role&user_id=eq.'+encodeURIComponent(account.id),{headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey},signal:AbortSignal.timeout(1500)});
-        if(rr.ok){const rows=await rr.json();allowed=Array.isArray(rows)&&rows.length===1&&['owner','beta'].includes(rows[0].role);}
-      }catch{}
+      const allowed=['owner','beta'].includes(await getAccountRole());
       if(!allowed)return res.status(403).json({error:'Scan is temporarily under maintenance for regular accounts.'});
     }
     const requestedV3=req.body?.scanVersion==='v3';
@@ -966,10 +971,7 @@ export default async function handler(req, res) {
     if(requestedV3&&!v3PreviewEnabled(process.env))return res.status(403).json({error:'Scan V3 preview is disabled or not configured.'});
     let ownerMethodBank=false;
     if(requestedV3||(req.body?.ownerMethodBank===true && operation!=='extract')){
-      try{
-        const rr=await fetch(quotaUrl+'/rest/v1/ve_account_roles?select=role&user_id=eq.'+encodeURIComponent(account.id),{headers:{apikey:quotaKey,Authorization:'Bearer '+quotaKey},signal:AbortSignal.timeout(1500)});
-        if(rr.ok){const rows=await rr.json();ownerMethodBank=Array.isArray(rows)&&rows.length===1&&rows[0].role==='owner';}
-      }catch{}
+      ownerMethodBank=(await getAccountRole())==='owner';
     }
     if(requestedV3&&(!ownerMethodBank||!['extract','batch'].includes(operation)))return res.status(403).json({error:'Scan V3 is restricted to authorized Owner photo extraction and batch testing.'});
     if(requestedV3&&!v3AccountConsentAllowed(account))return res.status(403).json({error:'Scan V3 account permission is missing or withdrawn. Start a new scan to confirm permission.'});

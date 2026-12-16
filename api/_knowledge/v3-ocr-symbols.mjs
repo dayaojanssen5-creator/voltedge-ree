@@ -30,14 +30,23 @@ function veV3OcrEvidencePart(value){
  const labels=[...source.matchAll(/(?<![\p{L}\p{N}_])([A-Za-z](?:_[A-Za-z0-9]+|[A-Za-z0-9]{0,4})?)\s*(?==)/gu)].map(m=>'label:'+m[1]);
  const operators=[...source.matchAll(/(?<=\d)[+-](?=\d)/g)].map(m=>'operator:'+m[0]);
  symbols.push(...labels,...operators);
- const qualifiers=[...source.toLowerCase().matchAll(/\b(?:peak[- ]to[- ]peak|normally\s+(?:open|closed)|(?:in|out of)\s+phase|(?:line|phase)\s+(?:voltage|current)|not|except|leading|lagging|primary|secondary|series|parallel|increase|decrease|minimum|maximum|ac|dc|rms|peak)\b/g)].map(m=>m[0].replace(/\s+/g,' '));
+ const qualifiers=[...source.toLowerCase().matchAll(/\b(?:peak[- ]to[- ]peak|normally\s+(?:open|closed)|(?:in|out of)\s+phase|(?:line|phase)\s+(?:voltage|current)|not|except|leading|lagging|primary|secondary|series|parallel|increase|decrease|minimum|maximum|gauge|absolute|atmospheric|pressurized|semimajor|semiminor|ac|dc|rms|peak)\b/g)].map(m=>m[0].replace(/\s+/g,' '));
  return {tokens,symbols,qualifiers};
 }
 function veV3OcrTokens(value){return veV3OcrEvidencePart(value).tokens;}
+// Locate a complete A-D suffix, not a unit such as "5 A." in the stem.
+function veV3OcrSections(value){
+ const s=veV3SymbolCanonical(value),marks=[...s.matchAll(/(?:^|\s)([A-D])[.)]\s*/g)];
+ const tail=marks.slice(-4);
+ if(tail.length===4&&tail.map(x=>x[1]).join('')==='ABCD'){
+  const parts=[s.slice(0,tail[0].index),...tail.map((m,i)=>s.slice(m.index+m[0].length,tail[i+1]?.index??s.length))];
+  if(parts.every(x=>x.trim()))return parts;
+ }
+ return [s];
+}
 function veV3OcrSignature(value){
- const s=veV3SymbolCanonical(value),sections=s.split(/(?:^|\s)([A-D])[.)]\s*/);
- if(sections.length===9&&[sections[1],sections[3],sections[5],sections[7]].join('')==='ABCD')return JSON.stringify([veV3OcrEvidencePart(sections[0]),...[2,4,6,8].map(i=>veV3OcrEvidencePart(sections[i]))]);
- return JSON.stringify(veV3OcrEvidencePart(s));
+ const parts=veV3OcrSections(value);
+ return JSON.stringify(parts.length===5?parts.map(veV3OcrEvidencePart):veV3OcrEvidencePart(parts[0]));
 }
 
 export {veV3OcrSignature};

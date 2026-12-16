@@ -146,6 +146,8 @@ def calculate_symbolic(plan):
                 values.update(resolved)
                 derived.extend({'quantity':k,'value_si':v,'relation':'bjt_gain+bjt_kcl'} for k,v in resolved.items())
     if target not in values or set(dims)-set(values): raise MissingData(set(dims)-set(values))
+    if 'ellipse_focal_distance' in ids and not (0 < values['focal_distance'] < values['semimajor_axis'] and 0 < values['semiminor_axis'] < values['semimajor_axis']):
+        raise ValueError('invalid ellipse geometry')
     # Validate every selected equation, including redundant constraints, against its term scale.
     for expr in expressions:
         terms=[float(t.subs({symbols[k]:values[k] for k in dims})) for t in sp.Add.make_args(expr)]
