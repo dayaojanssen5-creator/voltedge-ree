@@ -172,7 +172,12 @@ const vaultData = [
     "note": "Mechanically rectifies generated armature EMF at brushes.",
     "trap": "Slip rings do not perform rectification.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/11%3A_DC_%28commutator%29_and_permanent_magnet_machines/11.01%3A_Introduction",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/11%3A_DC_%28commutator%29_and_permanent_magnet_machines/11.01%3A_Introduction",
+    "sourceAuditScope": "Commutator switches coil connections relative to brushes; rectifies internally alternating generated voltage.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -190,11 +195,16 @@ const vaultData = [
     "cat": "EE",
     "topic": "DC machines",
     "title": "Shunt motor field weakening",
-    "answer": "Reducing flux generally increases speed at fixed armature voltage.",
+    "answer": "Reducing flux generally raises speed at comparable armature voltage and resistive drop, within the motor's safe operating limits.",
     "note": "Reducing flux generally increases speed at fixed armature voltage.",
     "trap": "Do not open the field circuit while running.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/11%3A_DC_%28commutator%29_and_permanent_magnet_machines/11.01%3A_Introduction",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/11%3A_DC_%28commutator%29_and_permanent_magnet_machines/11.01%3A_Introduction",
+    "sourceAuditScope": "Speed relationship from armature voltage, resistive drop and flux; restricted to comparable armature drop and stable operation.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -238,7 +248,12 @@ const vaultData = [
     "note": "Torque is proportional to flux times armature current.",
     "trap": "Current alone is proportional to torque only at constant flux.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/11%3A_DC_%28commutator%29_and_permanent_magnet_machines/11.01%3A_Introduction",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/11%3A_DC_%28commutator%29_and_permanent_magnet_machines/11.01%3A_Introduction",
+    "sourceAuditScope": "Machine torque relation under fixed geometry and field model.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -260,7 +275,12 @@ const vaultData = [
     "note": "Slip equals one at standstill.",
     "trap": "Zero slip occurs at synchronous speed.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.02%3A_Operation-_Energy_Balance",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.02%3A_Operation-_Energy_Balance",
+    "sourceAuditScope": "Slip definition evaluated at zero rotor speed.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -271,7 +291,12 @@ const vaultData = [
     "note": "Torque is approximately proportional to slip near synchronous speed.",
     "trap": "Not valid across the entire torque-speed curve.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.02%3A_Operation-_Energy_Balance",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.02%3A_Operation-_Energy_Balance",
+    "sourceAuditScope": "Equivalent-circuit torque expression linearized as slip approaches zero.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -282,7 +307,12 @@ const vaultData = [
     "note": "Approximately proportional to applied voltage squared at fixed frequency and parameters.",
     "trap": "A 20% voltage drop gives a 36% torque reduction.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.02%3A_Operation-_Energy_Balance",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.02%3A_Operation-_Energy_Balance",
+    "sourceAuditScope": "Fixed-frequency linear equivalent circuit torque scales with voltage squared.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -315,18 +345,28 @@ const vaultData = [
     "note": "At zero slip, induced rotor EMF and induction torque vanish.",
     "trap": "Normal loaded motoring requires positive slip.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.02%3A_Operation-_Energy_Balance",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.02%3A_Operation-_Energy_Balance",
+    "sourceAuditScope": "Induction-machine torque vanishes at zero slip in steady ideal operation.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
     "cat": "EE",
     "topic": "Induction motors",
     "title": "Rotor frequency",
-    "answer": "Rotor electrical frequency equals slip times supply frequency.",
+    "answer": "Rotor electrical frequency magnitude is |s| times supply frequency; for ordinary positive-slip motoring it is sf.",
     "note": "Rotor electrical frequency equals slip times supply frequency.",
     "trap": "At standstill it equals supply frequency.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.02%3A_Operation-_Energy_Balance",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.02%3A_Operation-_Energy_Balance",
+    "sourceAuditScope": "Rotor slip-frequency relation; magnitude for negative slip.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -370,7 +410,12 @@ const vaultData = [
     "note": "Over-excited motor generally draws leading current and supplies reactive power.",
     "trap": "A synchronous condenser runs with no useful mechanical load.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/09%3A_Synchronous_machine_and_winding_models/9.09%3A_Normal_Operation",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/09%3A_Synchronous_machine_and_winding_models/9.09%3A_Normal_Operation",
+    "sourceAuditScope": "Reactive output of synchronous machine depends on excitation; overexcited motor provides vars under usual operating conditions.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -414,7 +459,12 @@ const vaultData = [
     "note": "Maximum steady torque before loss of synchronism.",
     "trap": "For ideal cylindrical rotor, maximum power occurs at 90 electrical degrees; saliency changes this.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/09%3A_Synchronous_machine_and_winding_models/9.09%3A_Normal_Operation",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/09%3A_Synchronous_machine_and_winding_models/9.09%3A_Normal_Operation",
+    "sourceAuditScope": "Steady-state torque-angle stability limit; not the transient or pull-in limit.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -484,7 +534,12 @@ const vaultData = [
     "note": "Linear two-terminal network can be represented by voltage source and series impedance.",
     "trap": "Keep dependent sources active when finding impedance.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_%28Fiore%29/05%3A_Analysis_Theorems_and_Techniques/5.4%3A_Thevenin%27s_and_Nortons_Theorems",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_%28Fiore%29/05%3A_Analysis_Theorems_and_Techniques/5.4%3A_Thevenin%27s_and_Nortons_Theorems",
+    "sourceAuditScope": "Linear one-port voltage-source and series impedance model.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -735,11 +790,16 @@ const vaultData = [
     "cat": "MATH",
     "topic": "Transforms",
     "title": "Laplace final value theorem",
-    "answer": "Final value may be found from limit of sF(s) as s approaches zero.",
+    "answer": "For an admissible transform with a finite steady-state limit, lim(t→∞)f(t)=lim(s→0)sF(s). For rational transforms, all poles of sF(s) must lie in the open left half-plane after cancellation.",
     "note": "Final value may be found from limit of sF(s) as s approaches zero.",
-    "trap": "All poles of sF(s) must lie in open left half-plane for standard rational case.",
+    "trap": "Do not use for sustained oscillation or an unstable response.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_%28Hallauer%29/15%3A_Input-Error_Operations/15.03%3A_Derivation_of_the_Final-Value_Theorem",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_%28Hallauer%29/15%3A_Input-Error_Operations/15.03%3A_Derivation_of_the_Final-Value_Theorem",
+    "sourceAuditScope": "Final-value relation with valid finite limit and stable poles of sF(s) for rational transforms.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -765,7 +825,12 @@ const vaultData = [
     "note": "Consistency requires equal coefficient and augmented ranks.",
     "trap": "Unique solution also requires rank equal to unknown count.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://math.libretexts.org/Bookshelves/Linear_Algebra/Introduction_to_Matrix_Algebra_%28Kaw%29/01%3A_Chapters/1.05%3A_System_of_Equations",
+    "sourceAuditReference": "https://math.libretexts.org/Bookshelves/Linear_Algebra/Introduction_to_Matrix_Algebra_%28Kaw%29/01%3A_Chapters/1.05%3A_System_of_Equations",
+    "sourceAuditScope": "Consistency criterion for coefficient and augmented matrices.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -913,7 +978,12 @@ const vaultData = [
     "note": "Grounding connects to earth; bonding establishes electrical continuity between conductive parts.",
     "trap": "Earth alone is not a reliable fault-clearing path.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.electrical-installation.org/enwiki/Earthing_connections",
+    "sourceAuditReference": "https://www.electrical-installation.org/enwiki/Earthing_connections",
+    "sourceAuditScope": "General earthing and equipotential bonding principles; not verification of specific PEC clauses.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -924,7 +994,12 @@ const vaultData = [
     "note": "Protects conductors and equipment against excessive current.",
     "trap": "Sizing depends on applicable PEC provisions and exceptions.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.electrical-installation.org/enwiki/Residential_electrical_installation_-_Periodic_control",
+    "sourceAuditReference": "https://www.electrical-installation.org/enwiki/Residential_electrical_installation_-_Periodic_control",
+    "sourceAuditScope": "General overload and short-circuit protective-device purpose; not local sizing certification.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -953,11 +1028,16 @@ const vaultData = [
     "cat": "ESAS",
     "topic": "Electrical safety",
     "title": "Isolation",
-    "answer": "Disconnecting and verifying absence of voltage reduces electrical exposure.",
+    "answer": "Qualified persons isolate all energy sources, apply appropriate lockout/tagout, address stored energy and verify absence of voltage before treating equipment as deenergized.",
     "note": "Disconnecting and verifying absence of voltage reduces electrical exposure.",
     "trap": "A switch position alone does not prove de-energization.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+    "sourceAuditReference": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+    "sourceAuditScope": "General deenergization, lockout and qualified-person voltage verification; US reference, not Philippine legal authority.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -3570,7 +3650,12 @@ const vaultData = [
     "note": "Open termination reflects voltage positively; short reflects negatively; matched termination has no reflection.",
     "trap": "Current reflection has opposite sign under incident-current reference.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Electromagnetic_Field_Theory%3A_A_Problem_Solving_Approach_%28Zahn%29/08%3A_Guided_Electromagnetic_Waves/8.02%3A_Transmission_Line_Transient_Waves",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Electromagnetic_Field_Theory%3A_A_Problem_Solving_Approach_%28Zahn%29/08%3A_Guided_Electromagnetic_Waves/8.02%3A_Transmission_Line_Transient_Waves",
+    "sourceAuditScope": "Reflection coefficient limits at open, short and matched termination.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -3603,7 +3688,12 @@ const vaultData = [
     "note": "Pelton is generally high-head impulse; Francis typically medium-head reaction; Kaplan low-head high-flow reaction.",
     "trap": "Site conditions determine selection; photovoltaic conversion is not chemical.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.energy.gov/cmei/water/types-hydropower-turbines",
+    "sourceAuditReference": "https://www.energy.gov/cmei/water/types-hydropower-turbines",
+    "sourceAuditScope": "Impulse versus reaction and broad head/flow selection; no rigid head cutoffs.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -3658,7 +3748,12 @@ const vaultData = [
     "note": "Ideal voltage source has zero internal resistance; ideal current source infinite. Linear superposition applies to voltage/current.",
     "trap": "Keep dependent sources active; do not superpose power directly.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_%28Fiore%29/05%3A_Analysis_Theorems_and_Techniques/5.7%3A_Summary",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_%28Fiore%29/05%3A_Analysis_Theorems_and_Techniques/5.7%3A_Summary",
+    "sourceAuditScope": "Ideal source internal impedance and linear response superposition, not power.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -3669,7 +3764,15 @@ const vaultData = [
     "note": "Inductor current and capacitor voltage are continuous at ordinary switching; one time constant completes 63.2% of the total first-order change.",
     "trap": "Ideal impulses are exceptions; initial energy need not be zero.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "sourceAuditAdditionalReferences": [
+      "https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits"
+    ],
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits",
+    "sourceAuditReference": "https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits",
+    "sourceAuditScope": "RL exponential response; RC companion reference records capacitor voltage behavior.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -3702,7 +3805,12 @@ const vaultData = [
     "note": "Outer cage favors starting with higher resistance and lower leakage reactance; inner cage favors efficient running.",
     "trap": "Actual characteristics depend on design.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.03%3A_Squirrel_Cage_Machine_Model",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.03%3A_Squirrel_Cage_Machine_Model",
+    "sourceAuditScope": "Double-cage model explains high-resistance low-leakage outer cage and efficient inner cage.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -3779,7 +3887,12 @@ const vaultData = [
     "note": "Motor converted power is back EMF times armature current; generator converted power is generated EMF times armature current.",
     "trap": "Converted power differs from shaft and terminal power due to losses.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/11%3A_DC_%28commutator%29_and_permanent_magnet_machines/11.01%3A_Introduction",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/11%3A_DC_%28commutator%29_and_permanent_magnet_machines/11.01%3A_Introduction",
+    "sourceAuditScope": "Electromechanical converted power is internal EMF multiplied by armature current.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
