@@ -38,3 +38,46 @@
 #ve-vault-notation p,#ve-vault-convert p,#ve-vault-notation label,#ve-vault-convert label,#ve-vault-engineering label{font-size:15px!important;line-height:1.5}
 @media(max-width:359px){#ve-vault-menu{grid-template-columns:minmax(0,1fr)}#ve-vault-menu>details{grid-column:1}#ve-vault-header{align-items:flex-start}}
 @media(min-width:1024px){#ve-vault-menu>button{min-height:100px;padding:16px!important}#ve-vault-menu>button>strong{font-size:17px!important}#ve-vault-menu>button>p{font-size:15px!important}#vault-list .ve-vault-reader-card{padding:20px!important}#vault-list .ve-vault-practice-actions{grid-template-columns:repeat(2,minmax(0,1fr))}#vault-list .ve-vault-practice-actions>button:only-child{grid-column:1/-1}}
+
+/* Compact, low-distraction reader controls; preserve readable study content. */
+#tab-vault[data-vault-view]:not([data-vault-view="MENU"]) #ve-vault-exam-topics,
+#tab-vault[data-vault-view]:not([data-vault-view="MENU"]) #ve-vault-header,
+#tab-vault[data-vault-view]:not([data-vault-view="MENU"]) #ve-vault-review-notice{display:none!important}
+#ve-vault-back{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+#ve-vault-back>button{min-height:36px;font-size:13px!important;padding:6px 10px}
+#ve-vault-back h3{font-size:18px!important;line-height:1.35!important}
+#ve-vault-topic-controls{gap:8px}
+#ve-vault-match-count{font-size:13px;line-height:1.4;color:#cbd5e1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#ve-vault-topic-controls label{font-size:13px}
+#ve-vault-topic-controls button{font-size:13px;min-height:40px}
+#ve-vault-study-references{font-size:13px;line-height:1.5;color:#aebed0;margin-top:8px;padding:2px 0}
+#ve-vault-study-references summary{cursor:pointer;width:fit-content;padding:5px 0}
+#ve-vault-study-references summary:focus-visible{outline:2px solid #fbbf24;outline-offset:3px}
+#ve-vault-study-references .ve-vault-reference-body{padding:6px 0 2px;display:grid;gap:6px}
+#ve-vault-study-references p,#ve-vault-study-references a{font-size:13px!important;line-height:1.5}
+#ve-vault-library .vault-cat-btn{font-size:13px;line-height:1.4;padding:6px 10px}
+@media(min-width:1024px){
+  #tab-vault{font-size:15px}
+  #ve-vault-menu>button{min-height:84px;padding:12px!important}
+  #ve-vault-menu>button>strong{font-size:16px!important}
+  #vault-list .ve-vault-reader-card{padding:16px!important}
+  #vault-list .ve-vault-study-copy,#vault-list .ve-solution-line,#vault-list .ve-theory-answer,#vault-list .ve-theory-trap{font-size:15px!important}
+}
+@media(max-width:600px){
+  #ve-vault-back>button{min-height:44px}
+  #ve-vault-match-count{flex:0 0 100%}
+  #ve-vault-topic-controls label{flex:0 0 auto}
+  #ve-vault-topic-controls select{min-width:0}
+  #ve-vault-topic-controls button{min-height:44px}
+}
+
+/* Vault-only math: keep every equation visible, wrap safe groups, scroll indivisible wide expressions locally. */
+#tab-vault #vault-list .math-sheet-box.ve-centered-formula{box-sizing:border-box;max-width:100%;min-width:0;overflow-x:auto;background:#F8FAFC;color:#0F172A;border-left:3px solid #FFB703;font-size:clamp(15px,2.2vw,18px)!important;line-height:1.5;padding:10px 14px}
+#tab-vault #vault-list .ve-centered-formula > div{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#tab-vault #vault-list .ve-vault-formula-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;min-width:0;max-width:100%}
+#tab-vault #vault-list .ve-vault-formula-piece{flex:0 1 auto;min-width:0;max-width:100%;overflow-x:auto}
+#tab-vault #vault-list .ve-vault-formula-row .ve-standalone-equation{min-width:0;max-width:100%;overflow-x:auto}
+#tab-vault #vault-list .ve-vault-formula-row mjx-container[jax="SVG"]{min-width:0;max-width:100%!important;overflow-x:auto;overflow-y:hidden}
+#tab-vault #vault-list .ve-vault-formula-row mjx-container > svg{max-width:none!important}
+#tab-vault #vault-list .ve-calculator-input{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:480px){#tab-vault #vault-list .math-sheet-box.ve-centered-formula{padding:8px 10px;font-size:16px!important}#tab-vault #vault-list .ve-vault-formula-row{gap:2px 10px}}
