@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-16",
+  "status": "internal content review complete; not production approved",
+  "questionCount": 890,
+  "subjectCounts": {
+    "MATH": 232,
+    "EE": 453,
+    "ESAS": 205
+  },
+  "formulaEntries": 200,
+  "targetDistribution": {
+    "three": 55,
+    "five": 145
+  },
+  "uniqueIds": 890,
+  "uniqueExactNormalizedStems": 890,
+  "structuralFailures": [],
+  "coverageFailures": [],
+  "workedSolutions": 890,
+  "internalReviewRecorded": 890,
+  "commonMistakes": 632,
+  "legacyReplacements": 22,
+  "legacyClarifications": 53,
+  "batches": [
+    {
+      "file": "foundation-batch-01.json",
+      "count": 98,
+      "blob": "e7df8e3ac20547b673515438b1ed891baefa1a91"
+    },
+    {
+      "file": "machines-systems-esas-batch-02.json",
+      "count": 146,
+      "blob": "b076a3ec4c3ebe16861444f954be6d5855ab1eb5"
+    },
+    {
+      "file": "mathematics-batch-03.json",
+      "count": 122,
+      "blob": "8ae483d517d1034e4db3c768cc828309a6354fe7"
+    },
+    {
+      "file": "esas-batch-04.json",
+      "count": 80,
+      "blob": "47729f3d228a3a21d195b99914c235580ef5a53b"
+    },
+    {
+      "file": "ee-lines-circuits-batch-05.json",
+      "count": 84,
+      "blob": "fb524d3eb2227c90ec827818ae0d1f804245c94d"
+    },
+    {
+      "file": "ee-machines-fields-batch-06.json",
+      "count": 102,
+      "blob": "1cbad3d1e9544ff6a4cd47c90631385460c6ecc0"
+    },
+    {
+      "file": "legacy-review-01.json",
+      "count": 74,
+      "blob": "0b262af2233ab208f46cefcd875fcce696bddf24"
+    },
+    {
+      "file": "legacy-review-02.json",
+      "count": 76,
+      "blob": "f64fdd1c2fc468c6e024f0970bc4a817743c177e"
+    },
+    {
+      "file": "legacy-review-03.json",
+      "count": 58,
+      "blob": "fb38df64f4f94be3152c7540ad4c301980fecfa8"
+    },
+    {
+      "file": "legacy-review-04.json",
+      "count": 50,
+      "blob": "ab01bc6f5586bf55ecff3b423d3137082ed29b0a"
+    }
+  ],
+  "limitations": [
+    "Internal derivations and human-readable option comparisons are not independent external expert certification or full automated solver testing.",
+    "No exhaustive semantic duplicate or PRC syllabus coverage certification; exact normalized stems and IDs are unique.",
+    "PEC examples use explicitly stipulated classroom arithmetic, not verified installation rules.",
+    "Legacy examples need more individualized approach guidance and common mistakes; per-question calculator shortcuts and SHIFT SOLVE applicability remain pending.",
+    "No production integration, public deployment, browser QA or external review performed."
+  ]
+}
