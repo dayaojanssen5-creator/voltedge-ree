@@ -1963,11 +1963,21 @@ function calculatorSymbols(value = '') {
 
     function veEvaluatedAnswers(user){return Object.fromEntries(Object.entries(user?.dailyAnswers||{}).filter(([id,a])=>a?.evaluatedSet===true&&typeof a.pickedCorrect==='boolean'));}
     function veCompletedStats(user){const stats={MATH:{attempts:0,correct:0},ESAS:{attempts:0,correct:0},EE:{attempts:0,correct:0}};for(const a of Object.values(veEvaluatedAnswers(user))){if(stats[a.subject]){stats[a.subject].attempts++;if(a.pickedCorrect)stats[a.subject].correct++;}}return stats;}
-    function veHasUnfinishedCloudQuiz(items, answers) {
+    function veQuizOpenedAt(items) {
+      const m = String(items?.[0]?.id || '').match(/__(\d{13})_[a-z0-9]+$/);
+      return m ? Number(m[1]) : null;
+    }
+    function veHasUnfinishedCloudQuiz(items, answers, now = Date.now()) {
+      const opened = veQuizOpenedAt(items);
       return Array.isArray(items) && String(items[0]?.quizLockVersion) === '1' &&
+        (opened === null || now - opened < 86400000) &&
         items.some(item => typeof answers?.[item?.id]?.pickedCorrect !== 'boolean');
     }
-    function veDeckExpired(items, answers){if(veHasUnfinishedCloudQuiz(items,answers))return false;if(!Array.isArray(items)||!items.length)return false;const m=String(items[0].id||'').match(/__(\d{13})_[a-z0-9]+$/);return !m||Date.now()-Number(m[1])>=86400000;}
+    function veDeckExpired(items, answers, now = Date.now()) {
+      if (!Array.isArray(items) || !items.length || veHasUnfinishedCloudQuiz(items, answers, now)) return false;
+      const opened = veQuizOpenedAt(items);
+      return opened === null || now - opened >= 86400000;
+    }
     function veExpireDeck(user){if(!user||!veDeckExpired(user.dailyItems,user.dailyAnswers))return false;user.dailyItems=[];user.dailyQuestionIds=[];user.dailyReviewedIds=[];exerciseDeckOpened=false;Object.keys(exerciseSessionChoicesCache).forEach(k=>delete exerciseSessionChoicesCache[k]);return true;}
     function computeAnalyticsBreakdown(user) {
       const answers = veEvaluatedAnswers(user);
@@ -2820,7 +2830,8 @@ function calculatorSymbols(value = '') {
         user.dailyQuizMix = { solving: balanced.solvingCount, theory: balanced.theoryCount, short: balanced.short };
         user.dailyDate = getLocalDateKey();
         user.dailySubject = subj;
-        user.dailyItems = picked.map(i => ({...i, exerciseQuizMode: mode, exerciseQuizQuota: veQuizQuota(mode), masteryVersion: 1, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
+        const openedAt = Date.now();
+        user.dailyItems = picked.map(i => ({...i, ...(picked.length === 50 ? { quizLockVersion: 1 } : {}), exerciseQuizMode: mode, exerciseQuizQuota: veQuizQuota(mode), masteryVersion: 1, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${openedAt}_${Math.random().toString(36).slice(2,8)}`}));
         user.dailyQuestionIds = user.dailyItems.map(i => i.id);
         user.dailyReviewedIds = [];
         await persistUserProfile(user);
