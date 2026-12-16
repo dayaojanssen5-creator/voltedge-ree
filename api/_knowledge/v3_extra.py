@@ -8,7 +8,15 @@ EXTRA_UNITS.update({'Ω·m':('resistivity',1),'kg/m³':('density',1),'m/s²':('a
 EXTRA_UNITS.update({'°C':('temperature_difference',1),'/°C':('thermal_coefficient',1)})
 
 EXTRA_UNITS.update({'H':('inductance',1),'mH':('inductance',1e-3),'µH':('inductance',1e-6)})
+EXTRA_UNITS.update({'mJ':('energy',1e-3),'K':('absolute_temperature',1),'N·m':('torque',1),'kN·m':('torque',1000)})
 EXTRA_RELATIONS = {
+ 'inductor_energy':('linear_inductor',{'magnetic_energy':'energy','inductance':'inductance','current':'current'},lambda x:2*x['magnetic_energy']-x['inductance']*x['current']**2),
+ 'per_unit_base_conversion':('per_unit_conversion',{'old_impedance_pu':'fraction','new_impedance_pu':'fraction','old_base_voltage':'voltage','new_base_voltage':'voltage','old_base_va':'apparent_power','new_base_va':'apparent_power'},lambda x:x['new_impedance_pu']*x['new_base_voltage']**2*x['old_base_va']-x['old_impedance_pu']*x['old_base_voltage']**2*x['new_base_va']),
+ 'hyperbola_focal_distance':('hyperbola_geometry',{'hyperbola_focus':'length','transverse_semiaxis':'length','conjugate_semiaxis':'length'},lambda x:x['hyperbola_focus']**2-x['transverse_semiaxis']**2-x['conjugate_semiaxis']**2),
+ 'conditional_probability':('conditional_probability',{'conditional_probability':'fraction','conditioning_probability':'fraction','joint_probability':'fraction'},lambda x:x['conditional_probability']*x['conditioning_probability']-x['joint_probability']),
+ 'carnot_efficiency':('carnot_engine',{'carnot_efficiency':'fraction','hot_temperature':'absolute_temperature','cold_temperature':'absolute_temperature'},lambda x:x['carnot_efficiency']*x['hot_temperature']-x['hot_temperature']+x['cold_temperature']),
+ 'shaft_power':('rotating_shaft',{'shaft_power':'power','shaft_torque':'torque','shaft_speed':'rpm'},lambda x:x['shaft_power']-2*math.pi*x['shaft_speed']*x['shaft_torque']/60),
+
  'series_lc_resonance':('series_lc_resonance',{'resonant_frequency':'frequency','inductance':'inductance','capacitance':'capacitance'},lambda x:4*math.pi**2*x['resonant_frequency']**2*x['inductance']*x['capacitance']-1),
  'ellipse_focal_distance':('ellipse_geometry',{'focal_distance':'length','semimajor_axis':'length','semiminor_axis':'length'},lambda x:x['focal_distance']**2-x['semimajor_axis']**2+x['semiminor_axis']**2),
  'hydrostatic_gauge_pressure':('hydrostatic_gauge',{'gauge_pressure':'stress','density':'density','gravity':'acceleration','depth':'length'},lambda x:x['gauge_pressure']-x['density']*x['gravity']*x['depth']),

@@ -4,6 +4,12 @@ export const PYTHON_GUIDANCE='When an exact supported model applies, supply pyth
 const TRIAL2_GUIDANCE=" Additional registered methods (positive quantities; preserve the precise given roles): series_rlc_magnitude(impedance_magnitude,resistance,inductive_reactance,capacitive_reactance), sinusoidal series RLC magnitude only; shunt_armature_current(armature_current,line_current,field_current) + shunt_back_emf(back_emf,terminal_voltage,armature_current,armature_resistance), DC shunt motor only, neglect brush drop only if unstated; loaded_divider(load_voltage,source_voltage,upper_resistance,lower_resistance,load_resistance), single source and two series resistors with one load across lower resistor only; delta_resistive_current(line_current,line_voltage,phase_resistance), balanced purely resistive delta; two_wire_loop(loop_resistance,resistivity,one_way_length,conductor_area), two equal DC wires and one-way length, not total length; pump_input(shaft_input_power,density,gravity,flow,head,efficiency), pump shaft input = hydraulic output / efficiency, NOT turbine output. gp_sum(series_sum,first_term,common_ratio,term_count), finite positive GP, 2–100 terms, ratio not 1, target series_sum only. Units Ω, Ω·m, kg/m³, m/s², m, mm², m³/s, kW, terms, 1. Do not use a computed intermediate as a given; select synchronous_speed to solve generator pole count or transformer_copper_loss for current fraction; express a written fraction like two-thirds as 0.6666666666666666 unit 1. ";
 const MODELS=new Set(['halfwave_nonideal_avg','rotary_adjacent_voltage_ratio','rotary_line_current_ratio','symbolic','electron_escape_speed','center_tap_rectifier_dc_current','center_tap_rectifier_piv','bridge_rectifier_piv','ohm_voltage','ohm_current','resistor_power_voltage','resistor_power_current']);
 const SYMBOLIC_FAMILIES=[
+ {"inductor_energy":["magnetic_energy","inductance","current"]},
+ {"per_unit_base_conversion":["old_impedance_pu","new_impedance_pu","old_base_voltage","new_base_voltage","old_base_va","new_base_va"]},
+ {"hyperbola_focal_distance":["hyperbola_focus","transverse_semiaxis","conjugate_semiaxis"]},
+ {"conditional_probability":["conditional_probability","conditioning_probability","joint_probability"]},
+ {"carnot_efficiency":["carnot_efficiency","hot_temperature","cold_temperature"]},
+ {"shaft_power":["shaft_power","shaft_torque","shaft_speed"]},
  {series_lc_resonance:['resonant_frequency','inductance','capacitance']},
  {ellipse_focal_distance:['focal_distance','semimajor_axis','semiminor_axis']},
  {hydrostatic_gauge_pressure:['gauge_pressure','density','gravity','depth']},
@@ -143,8 +149,9 @@ export function resolveV3Interpretation(item,q,choices,checkEvidence){
  // Explicit relation IDs may be repaired only through the same bounded, source-grounded selector.
  const rows=registeredChains(normalized).flatMap(plan=>pythonRequests([{...item,pythonPlan:plan}],[q],choices));
  if(!rows.length)return {issues:['no-compatible-registered-chain']};
- const accepted=rows.filter(r=>checkEvidence(r.plan,q.question).status==='source-matched');
- if(!accepted.length)return {issues:[...new Set(rows.flatMap(r=>checkEvidence(r.plan,q.question).issues))].slice(0,12)};
+ const evaluated=rows.map(r=>({row:r,evidence:checkEvidence(r.plan,q.question)}));
+ const accepted=evaluated.filter(x=>x.evidence.status==='source-matched').map(x=>x.row);
+ if(!accepted.length)return {issues:[...new Set(evaluated.flatMap(x=>x.evidence.issues||[]))].slice(0,12)};
  const min=Math.min(...accepted.map(r=>r.plan.relations.length));
  const shortest=accepted.filter(r=>r.plan.relations.length===min);
  if(shortest.length!==1)return {issues:['ambiguous-registered-chain']};

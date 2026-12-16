@@ -277,8 +277,8 @@ test('V3 catalog uses actual linked formulas and applicability, not worked examp
  const {loadV3VaultCatalog,v3VaultCandidates,v3VaultGuidance}=await import('../api/_knowledge/v3-vault.mjs');
  const catalog=await loadV3VaultCatalog();
  assert.equal(catalog.status,'available');
- assert.equal(catalog.linkedModelCount,60);
- assert.equal(Object.keys(catalog.links).length,60);
+ assert.equal(catalog.linkedModelCount,66);
+ assert.equal(Object.keys(catalog.links).length,66);
  const rows=[
   ['A series RLC circuit. Determine impedance magnitude.','series_rlc_magnitude'],
   ['A DC shunt motor draws current. Determine back EMF.','shunt_back_emf'],
@@ -346,7 +346,7 @@ test('AI failure returns completed direct Python results and missing IDs',async(
 test('all 223 authorized formulas are discoverable; unsupported entries remain reference-only',async()=>{
  const {loadV3VaultCatalog,v3VaultCandidates,v3VaultGuidance}=await import('../api/_knowledge/v3-vault.mjs');
  const c=await loadV3VaultCatalog();
- assert.equal(c.formulaCount,223);assert.equal(c.theoryCount,156);assert.equal(c.linkedFormulaCount,36);
+ assert.equal(c.formulaCount,223);assert.equal(c.theoryCount,156);assert.equal(c.linkedFormulaCount,40);
  const formulas=c.references.filter(e=>e.type==='FORMULA');
  for(const e of formulas){
   const matches=v3VaultCandidates(e.title,c);
@@ -361,7 +361,7 @@ test('all 223 authorized formulas are discoverable; unsupported entries remain r
   }
  }
  assert.equal(formulas.filter(e=>e.referenceRequired).length,12);
- console.log('V3_COMPLETE_VAULT_ACCESS 223/223; 36 linked titles; 12 reference-required');
+ console.log('V3_COMPLETE_VAULT_ACCESS 223/223; 40 linked titles; 12 reference-required');
 });
 
 test('quick AI answers with optional null plans do not trigger another provider',async()=>{

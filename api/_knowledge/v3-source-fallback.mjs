@@ -46,6 +46,12 @@ export function directStudyDetails(record,computed,evidence){
  if(evidence?.status!=='source-matched'||!Number.isFinite(computed?.value)||computed.status!=='unique-match'||computed.unit!==record?.plan?.output_unit)return {};
  const plan=record.plan,ids=plan.relations||[];
  const formulas={
+  inductor_energy:'W = ½LI²',
+  per_unit_base_conversion:'Znew = Zold × (Vold / Vnew)² × (Snew / Sold)',
+  hyperbola_focal_distance:'c = √(a² + b²)',
+  conditional_probability:'P(A|B) = P(A∩B) / P(B)',
+  carnot_efficiency:'η = 1 − TL / TH',
+  shaft_power:'P = 2πNT / 60',
   series_lc_resonance:'fr = 1 / (2π√(LC))',
   ellipse_focal_distance:'c = √(a² − b²)',
   hydrostatic_gauge_pressure:'Pg = ρgh',
@@ -80,6 +86,12 @@ export function directStudyDetails(record,computed,evidence){
  const sourceValue=k=>{const g=plan.givens[k];return g?g.value+' '+g.unit:null;};
  const target=plan.target;
  let substitution='';
+ if(ids.length===1&&ids[0]==='inductor_energy')substitution=target==='magnetic_energy'?'W = ½ × ('+sourceValue('inductance')+') × ('+sourceValue('current')+')²':target==='inductance'?'L = 2 × ('+sourceValue('magnetic_energy')+') / ('+sourceValue('current')+')²':'';
+ if(ids.length===1&&ids[0]==='per_unit_base_conversion')substitution='Znew = ('+sourceValue('old_impedance_pu')+') × (('+sourceValue('old_base_voltage')+') / ('+sourceValue('new_base_voltage')+'))² × (('+sourceValue('new_base_va')+') / ('+sourceValue('old_base_va')+'))';
+ if(ids.length===1&&ids[0]==='hyperbola_focal_distance')substitution='c = √(('+sourceValue('transverse_semiaxis')+')² + ('+sourceValue('conjugate_semiaxis')+')²)';
+ if(ids.length===1&&ids[0]==='conditional_probability')substitution='P(A|B) = ('+sourceValue('joint_probability')+') / ('+sourceValue('conditioning_probability')+')';
+ if(ids.length===1&&ids[0]==='carnot_efficiency')substitution='η = 1 − ('+sourceValue('cold_temperature')+') / ('+sourceValue('hot_temperature')+')';
+ if(ids.length===1&&ids[0]==='shaft_power')substitution='P = 2π × ('+sourceValue('shaft_speed')+') × ('+sourceValue('shaft_torque')+') / 60';
  if(ids.length===1&&ids[0]==='series_lc_resonance')substitution=target==='resonant_frequency'?'fr = 1 / (2π√(('+sourceValue('inductance')+') × ('+sourceValue('capacitance')+')))':target==='inductance'?'L = 1 / (4π² × ('+sourceValue('resonant_frequency')+')² × ('+sourceValue('capacitance')+'))':'';
  if(ids.length===1&&ids[0]==='ellipse_focal_distance')substitution=target==='focal_distance'?'c = √(('+sourceValue('semimajor_axis')+')² − ('+sourceValue('semiminor_axis')+')²)':target==='semiminor_axis'?'b = √(('+sourceValue('semimajor_axis')+')² − ('+sourceValue('focal_distance')+')²)':'';
  if(ids.length===1&&ids[0]==='hydrostatic_gauge_pressure')substitution=target==='gauge_pressure'?'Pg = ('+sourceValue('density')+') × ('+sourceValue('gravity')+') × ('+sourceValue('depth')+')':target==='depth'?'h = ('+sourceValue('gauge_pressure')+') / (('+sourceValue('density')+') × ('+sourceValue('gravity')+'))':'';

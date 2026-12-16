@@ -21,6 +21,12 @@ export async function loadV3VaultCatalog(root=process.cwd()){
 }
 // Candidate recognition uses the stem and requested quantity, never the options.
 const CUES=[
+ [/\blinear inductor\b/i,/\b(?:energy|inductance)\b/i,['inductor_energy']],
+ [/\bper-unit\b/i,/\b(?:impedance|base)\b/i,['per_unit_base_conversion']],
+ [/\bhyperbola\b/i,/\b(?:focus|focal)\b/i,['hyperbola_focal_distance']],
+ [/\bconditional probability\b|P\(A given B\)/i,/\b(?:probability|percent)\b/i,['conditional_probability']],
+ [/\bCarnot\b/i,/\befficiency\b/i,['carnot_efficiency']],
+ [/\brotating shaft\b/i,/\b(?:shaft power|mechanical power)\b/i,['shaft_power']],
  [/\bseries RLC\b/i,/\b(?:resonant frequency|resonates|resonance)\b/i,['series_lc_resonance']],
  [/\bellipse\b/i,/\b(?:focus|focal|semiminor|semimajor)\b/i,['ellipse_focal_distance']],
  [/\b(?:static liquid|hydrostatic)\b/i,/\b(?:gauge pressure|depth)\b/i,['hydrostatic_gauge_pressure']],
