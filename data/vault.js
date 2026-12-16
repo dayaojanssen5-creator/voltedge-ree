@@ -24,7 +24,12 @@ const vaultData = [
     "note": "Insulated steel laminations reduce eddy current losses.",
     "trap": "They do not eliminate hysteresis.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/13-5-eddy-currents",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://openstax.org/books/university-physics-volume-2/pages/13-5-eddy-currents",
+    "sourceAuditScope": "Interrupting conductive paths reduces eddy currents; application to laminated transformer cores; no assertion of zero hysteresis."
   },
   {
     "type": "THEORY",
@@ -876,7 +881,12 @@ const vaultData = [
     "note": "New Electrical Engineering Law of the Philippines.",
     "trap": "RA 7920, Section 1. Source: https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditScope": "Section 1: statutory short title confirmed."
   },
   {
     "type": "THEORY",
@@ -884,10 +894,15 @@ const vaultData = [
     "topic": "Engineering law",
     "title": "Signing and sealing",
     "answer": "RA 7920 Section 31(a) gives PEEs sole authority to seal electrical plans; Section 34 addresses preparation, supervision, signature and seal requirements.",
-    "note": "RA 7920 Section 31(a) gives PEEs sole authority to seal electrical plans; Section 34 addresses preparation, supervision, signature and seal requirements.",
+    "note": "Under RA 7920 Sections 31(a) and 34, electrical plans must be prepared by or under the responsible charge of a PEE, who signs and seals them; installation supervision may be performed by the appropriately authorized professional under the Act.",
     "trap": "See Sections 31(a), 33–34 for scope and conditions. Source: https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditScope": "Sections 31(a), 34: PEE sealing and responsible charge; installation supervision is a distinct requirement."
   },
   {
     "type": "THEORY",
@@ -3784,7 +3799,12 @@ const vaultData = [
     "note": "Induced EMF acts to oppose the change in linked flux; coupled coil polarity follows dot convention.",
     "trap": "Opposition is to flux change, not necessarily existing flux.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "partially-source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
+    "sourceAuditScope": "Faraday-Lenz sign; dot convention portion not independently sourced in this pass."
   },
   {
     "type": "THEORY",
@@ -3795,7 +3815,12 @@ const vaultData = [
     "note": "Linear reluctance uses permeability and geometry; magnetic energy density is B²/(2μ) for linear medium.",
     "trap": "Saturation and hysteresis invalidate constant-permeability assumptions.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "partially-source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/14-3-energy-in-a-magnetic-field",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://openstax.org/books/university-physics-volume-2/pages/14-3-energy-in-a-magnetic-field",
+    "sourceAuditScope": "Linear magnetic energy density; constant-permeability restriction. Reluctance portion not independently sourced in this pass."
   },
   {
     "type": "THEORY",
@@ -3818,7 +3843,12 @@ const vaultData = [
     "trap": "Distinguish theft (RA 7832) from obstruction (RA 11361).",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra1994/ra_7832_1994.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra1994/ra_7832_1994.html",
+    "sourceAuditScope": "Sections 1–3: pilferage and theft of transmission lines/materials."
   },
   {
     "cat": "ESAS",
@@ -3830,7 +3860,12 @@ const vaultData = [
     "trap": "Qualifications and learning outcomes, not energy conservation.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra2018/ra_10968_2018.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra2018/ra_10968_2018.html",
+    "sourceAuditScope": "PQF institutionalization and national coordinating council."
   },
   {
     "cat": "ESAS",
@@ -3842,7 +3877,12 @@ const vaultData = [
     "trap": "Distinguish energy efficiency from renewable energy development under RA 9513.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra2019/ra_11285_2019.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra2019/ra_11285_2019.html",
+    "sourceAuditScope": "Energy efficiency framework, designated establishments and incentives; no thresholds asserted."
   },
   {
     "cat": "ESAS",
@@ -3854,7 +3894,12 @@ const vaultData = [
     "trap": "Section 5 requires corridor clearances consistent with the current PEC.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra2019/ra_11361_2019.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra2019/ra_11361_2019.html",
+    "sourceAuditScope": "Sections 2–5: policy, power line definitions and corridor requirements."
   },
   {
     "cat": "ESAS",
@@ -3866,7 +3911,12 @@ const vaultData = [
     "trap": "Distinguish from RA 11285 and RA 11361.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra2019/ra_11371_2019.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra2019/ra_11371_2019.html",
+    "sourceAuditScope": "Title and Sections 1–2: Malampaya allocation and minimization of stranded-cost/debt charges."
   },
   {
     "type": "FORMULA",
@@ -3969,7 +4019,12 @@ const vaultData = [
     "trap": "Do not confuse implementation with making rules.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditScope": "Section 4: executive/administrative, including supervision and regulation."
   },
   {
     "cat": "ESAS",
@@ -3981,7 +4036,12 @@ const vaultData = [
     "trap": "Administrative decisions are subject to applicable appeal procedures.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditScope": "Section 4 and Section 29: investigations and disciplinary authority; notice and hearing."
   },
   {
     "cat": "ESAS",
@@ -3993,7 +4053,12 @@ const vaultData = [
     "trap": "Distinguish rule-making from enforcement and investigation.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditScope": "Section 4 explicitly identifies rule-making."
   },
   {
     "cat": "ESAS",
@@ -4005,7 +4070,12 @@ const vaultData = [
     "trap": "Do not confuse this with RA 7920.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra2000/ra_8981_2000.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra2000/ra_8981_2000.html",
+    "sourceAuditScope": "Section 1 statutory short title."
   },
   {
     "cat": "ESAS",
@@ -4017,7 +4087,12 @@ const vaultData = [
     "trap": "Power plant design is separately defined in Section 2(d).",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditScope": "Section 2(f); distinction from power plant design in Section 2(d)."
   },
   {
     "cat": "ESAS",
@@ -4029,7 +4104,12 @@ const vaultData = [
     "trap": "Penalty is not in Article VI.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditScope": "Section 40 is penalty clause; Article VI contains Sections 43–45."
   },
   {
     "cat": "ESAS",
@@ -4041,7 +4121,12 @@ const vaultData = [
     "trap": "Reciprocity does not by itself replace licensing or permit requirements.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditScope": "Section 38: reciprocal rights on same basis; not blanket authorization."
   },
   {
     "cat": "ESAS",
@@ -4053,7 +4138,12 @@ const vaultData = [
     "trap": "Section 37 is specialty; Section 38 is reciprocity.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditScope": "Section 37: PEE qualification, association recommendation, Commission approval."
   },
   {
     "cat": "ESAS",
@@ -4062,22 +4152,32 @@ const vaultData = [
     "title": "PRBEE acronym",
     "answer": "Professional Regulatory Board of Electrical Engineering.",
     "note": "Source: PRC official terminology, https://prc.gov.ph/node/4589 (checked 2026-12-10).",
-    "trap": "Distinguish the regulatory board from PRC itself.",
+    "trap": "Distinguish the regulatory board from PRC; official documents may use varying abbreviations.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://prc.gov.ph/article/prc-pays-tribute-late-chairman-professional-regulatory-board-electrical-engineering",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://prc.gov.ph/article/prc-pays-tribute-late-chairman-professional-regulatory-board-electrical-engineering",
+    "sourceAuditScope": "Official PRC full board name confirmed; acronym can vary in PRC documents."
   },
   {
     "cat": "ESAS",
     "type": "THEORY",
     "topic": "Professional ethics",
     "title": "Disciplinary grounds — RA 7920 Section 29",
-    "answer": "Signing or sealing work neither prepared by the engineer nor performed under immediate supervision can be grounds for discipline.",
+    "answer": "A PEE may face discipline for signing and sealing work not prepared by the PEE or performed under immediate supervision, subject to statutory notice and hearing.",
     "note": "Source: RA 7920, Section 29, https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3041. Philippine statutory or agency source checked.",
     "trap": "Fraud in obtaining registration is separately a disciplinary ground. Signing or sealing requires compliance with statutory supervision requirements.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "sourceAuditScope": "Section 29(a): improper PEE signing and sealing; notice and hearing required."
   },
   {
     "cat": "ESAS",
@@ -4089,7 +4189,12 @@ const vaultData = [
     "trap": "Do not confuse proclamation number with RA 7920.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/executive/proc/proc2011/proc_193_2011.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/executive/proc/proc2011/proc_193_2011.html",
+    "sourceAuditScope": "Proclamation 193 (2011): May annually."
   },
   {
     "cat": "ESAS",
@@ -4101,31 +4206,46 @@ const vaultData = [
     "trap": "Sector, not System; Corporation, not Commission.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra2001/ra_9136_2001.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra2001/ra_9136_2001.html",
+    "sourceAuditScope": "Section 4(oo), Section 49: statutory name."
   },
   {
     "cat": "ESAS",
     "type": "THEORY",
     "topic": "EE laws",
     "title": "SPUG — missionary electrification",
-    "answer": "Small Power Utilities Group of NPC; serves areas not connected to main grids.",
+    "answer": "NPC's Small Power Utilities Group performs missionary electrification for areas not connected to the transmission system.",
     "note": "Source: RA 9136 Section 70; https://spug.napocor.gov.ph/index.php/transparency/mandate-and-functions. Philippine statutory or agency source checked.",
     "trap": "Small Power Utilities Group, not System Power Users Group.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra2001/ra_9136_2001.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra2001/ra_9136_2001.html",
+    "sourceAuditScope": "Section 70: NPC missionary electrification outside the transmission system."
   },
   {
     "cat": "ESAS",
     "type": "THEORY",
     "topic": "Power industry standards",
     "title": "Supplier of Last Resort (SoLR)",
-    "answer": "ERC-designated supplier provides last-resort supply when a retail customer loses its supplier.",
+    "answer": "A Supplier of Last Resort supplies eligible contestable customers who suddenly lose their retail electricity supplier.",
     "note": "Source: ERC, https://erc.gov.ph/SectorPage/Supply. Philippine statutory or agency source checked.",
     "trap": "Check eligibility and applicable retail rules.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.erc.gov.ph/SectorPage/Supply/2026/27",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://www.erc.gov.ph/SectorPage/Supply/2026/27",
+    "sourceAuditScope": "ERC supply page: contestable customers suddenly without RES; specific eligibility subject to applicable rules."
   },
   {
     "cat": "ESAS",
@@ -4137,7 +4257,12 @@ const vaultData = [
     "trap": "Distinguish the lines from the complete system, which includes substations and associated facilities.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra2019/ra_11361_2019.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra2019/ra_11361_2019.html",
+    "sourceAuditScope": "Section 4(u) contrasted with Section 4(v)."
   },
   {
     "cat": "ESAS",
@@ -4149,7 +4274,12 @@ const vaultData = [
     "trap": "The corridor includes land beneath and surrounding airspace. Actual clearance dimensions depend on applicable PEC rules; do not invent a universal distance.",
     "formula": "",
     "calc": "",
-    "sourceStatus": "statute-source-checked"
+    "sourceStatus": "statute-source-checked",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://lawphil.net/statutes/repacts/ra2019/ra_11361_2019.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://lawphil.net/statutes/repacts/ra2019/ra_11361_2019.html",
+    "sourceAuditScope": "Section 5: BEE determines, DOE approves, in accordance with current PEC."
   },
   {
     "type": "FORMULA",
