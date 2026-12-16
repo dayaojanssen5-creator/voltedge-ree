@@ -3511,38 +3511,41 @@
           "id": "F96-3",
           "origin": "original Vault example",
           "originalQuestion": "Advanced / reverse: Two layers each 2 mm thick, εr=2 and 6, area 0.03 m². Find capacitance.",
-          "question": "Two dielectric layers each 2 mm thick with εr=2 and 6 are stacked along the field between parallel plates of area 0.03 m². Neglect fringing, ε0=8.854×10⁻¹² F/m. Find capacitance.",
+          "question": "A parallel-plate capacitor of area 0.02 m² has two stacked layers normal to the field. Each has thickness 1 mm. The first has εr=2. The measured capacitance is 236.1067 pF. With ε0=8.854×10⁻¹² F/m and negligible fringing, find the relative permittivity of the second layer (nearest integer).",
           "revision": "clarified standalone assumptions",
           "choices": [
             {
               "key": "A",
-              "text": "398.430 pF"
+              "text": "2"
             },
             {
               "key": "B",
-              "text": "132.810 pF"
+              "text": "6"
             },
             {
               "key": "C",
-              "text": "199.215 pF"
+              "text": "4"
             },
             {
               "key": "D",
-              "text": "66.405 pF"
+              "text": "8"
             }
           ],
           "correctChoice": "C",
-          "formula": "C=ε0 A/(Σdi/εri)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Layered dielectric capacitor relationship.",
-          "howToUseFormula": "Apply C=ε0 A/(Σdi/εri) using the stated conditions; see substitution below.",
+          "formula": "C=ε0 A/(d1/εr1+d2/εr2)",
+          "howToApproach": "Find equivalent electric thickness from measured capacitance, subtract the known layer, then invert.",
+          "howToUseFormula": "Find equivalent electric thickness from measured capacitance, subtract the known layer, then invert.",
           "solutionSteps": [
-            "8.854×10⁻¹²×0.03/(0.002/2+0.002/6)=199.215 pF."
+            "ε0 A/C≈0.00075 m",
+            "d2/εr2≈0.00075−0.001/2=0.00025 m",
+            "εr2≈0.001/0.00025=4."
           ],
-          "finalAnswer": "199.215 pF",
+          "finalAnswer": "4",
           "verification": {
-            "method": "internal recalculation and comparison to answer options",
-            "evidence": "8.854×10⁻¹²×0.03/(0.002/2+0.002/6)=199.215 pF.",
-            "externalReviewer": "not performed"
+            "method": "internal derivation and option comparison after method-diversity revision",
+            "evidence": "ε0 A/C≈0.00075 m; d2/εr2≈0.00075−0.001/2=0.00025 m; εr2≈0.001/0.00025=4.",
+            "externalReviewer": "not performed",
+            "reviewDate": "2026-12-16"
           },
           "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "revealAfterSelection": [
@@ -3551,8 +3554,12 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "previousQuestion": "Two dielectric layers each 2 mm thick with εr=2 and 6 are stacked along the field between parallel plates of area 0.03 m². Neglect fringing, ε0=8.854×10⁻¹² F/m. Find capacitance.",
+          "approach": "reverse unknown dielectric permittivity",
+          "commonMistake": "Stacked dielectrics require reciprocal permittivity weighting."
         }
       ]
     },
