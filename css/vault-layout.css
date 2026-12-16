@@ -261,3 +261,33 @@
 .ve-vault-practice-dialog .ve-practice-solve-details summary{min-height:44px;padding:10px 0;cursor:pointer;color:#9bc8ff;font-weight:600;font-size:14px;line-height:1.4}
 .ve-vault-practice-dialog .ve-practice-solve-details[open]>div{padding:0 0 10px}
 @media(max-width:420px){.ve-vault-practice-dialog .ve-practice-header{flex-wrap:wrap;gap:4px!important}.ve-vault-practice-dialog .ve-practice-header h2{font-size:17px!important}.ve-vault-practice-dialog .ve-practice-solution{padding:10px!important}.ve-vault-practice-dialog .ve-practice-topic-label{flex:1 1 100%}}
+
+
+/* Final Vault readability: stable cards, readable controls and narrow-screen math. */
+#ve-vault-menu .ve-vault-menu-grid>button>strong{font-size:15px!important;line-height:1.4}
+#ve-vault-menu .ve-vault-menu-grid>button>p{font-size:13px!important;line-height:1.45}
+#ve-vault-menu .ve-vault-menu-grid>button>span{font-size:12px!important;line-height:1.4}
+#ve-vault-menu .ve-vault-menu-group>h3,#ve-smart-guide-library .ve-smart-guide-count{font-size:13px;line-height:1.45}
+#ve-vault-catalogue .ve-vault-catalogue-item strong,#ve-smart-guide-library .ve-smart-guide-topic strong{font-size:15px;line-height:1.4}
+#ve-smart-guide-library .ve-smart-guide-filters button,#ve-vault-back>button{min-height:44px}
+#ve-smart-guide-library .ve-smart-guide-search{box-sizing:border-box;font-size:16px}
+#tab-vault #vault-list .ve-equation-expression{font-size:clamp(16px,1.6vw,18px);line-height:1.55}
+#tab-vault #vault-list .ve-formula-overview>*{min-width:0;max-width:100%}
+#tab-vault #vault-list .ve-formula-overview .ve-vault-symbols dl>div{font-size:14px;line-height:1.5}
+.ve-vault-practice-dialog .ve-practice-question,.ve-vault-practice-dialog .ve-practice-choice-value{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.ve-vault-practice-dialog .ve-practice-question mjx-container,.ve-vault-practice-dialog .ve-practice-choice-value mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.ve-vault-practice-dialog .ve-practice-header h2{min-width:0;overflow-wrap:anywhere}
+.ve-vault-practice-dialog .ve-practice-back{max-width:100%}
+.ve-vault-practice-dialog .ve-written-exponent,#tab-vault .ve-written-exponent{font-size:.78em;vertical-align:super;line-height:0}
+@media(max-width:420px){
+ #tab-vault #vault-list .ve-labeled-equation{grid-template-columns:minmax(0,1fr);gap:2px;padding:7px 3px}
+ #tab-vault #vault-list .ve-equation-expression{text-align:left}
+ #tab-vault #vault-list .ve-formula-overview .ve-vault-symbols dl{grid-template-columns:minmax(0,1fr)}
+ .ve-vault-practice-dialog .ve-practice-header{display:grid!important;grid-template-columns:minmax(0,1fr);align-items:start}
+ .ve-vault-practice-dialog .ve-practice-header .ve-practice-back{justify-self:start}
+}
+@media(min-width:1024px){
+ #ve-vault-menu .ve-vault-menu-grid>button>strong{font-size:16px!important}
+ #ve-vault-menu .ve-vault-menu-grid>button>p{font-size:14px!important}
+ #ve-vault-menu .ve-vault-menu-grid>button{min-height:76px}
+}
