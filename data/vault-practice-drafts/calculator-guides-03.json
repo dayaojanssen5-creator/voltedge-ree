@@ -844,7 +844,154 @@
       "mode": "COMP",
       "technique": "Evaluate 20√3≈34.641 kVA; choose the largest listed rating not exceeding the limit, not the nearest choice.",
       "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+    },
+    "F102-1": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "120×5×cos(30); 120×5×sin(30)",
+      "expected": "519.62+j300 VA",
+      "angleMode": "DEG",
+      "note": "DEG; conjugate current changes −30° to +30°. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F102-3": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "230×8×cos(45)÷1000; −230×8×sin(45)÷1000",
+      "expected": "P=1.301 kW; Q=−1.301 kVAR; PF=0.7071 leading",
+      "angleMode": "DEG",
+      "note": "DEG; leading current yields negative Q. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F102-4": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "(2−1)×√(1−0.8²)÷0.8 =; 3÷√(3²+Ans²)",
+      "expected": "3+j0.75 kVA; PF=0.9701 lagging",
+      "angleMode": "not angle-dependent",
+      "note": "First result net Q=0.75 kVAR; retain its sign. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F102-5": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "100²÷(10²+5²) =; Ans×10; recompute current squared then Ans×(−5); √(800²+400²)",
+      "expected": "P=800 W; Q=−400 var; |S|=894.427 VA",
+      "angleMode": "not angle-dependent",
+      "note": "Reuse current squared; capacitive reactance gives negative Q. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F106-2": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "√((60÷10)²−(900÷(3×10²))²)",
+      "expected": "√27 Ω",
+      "angleMode": "not angle-dependent",
+      "note": "Use phase voltage and phase current; three-phase input divides by three. Arithmetic independently evaluated; physical keys not tested."
     }
   },
-  "count": 103
+  "count": 108,
+  "eligibilityReviews": {
+    "F102-1": {
+      "status": "guide-added",
+      "reason": "DEG; conjugate current changes −30° to +30°."
+    },
+    "F102-3": {
+      "status": "guide-added",
+      "reason": "DEG; leading current yields negative Q."
+    },
+    "F102-4": {
+      "status": "guide-added",
+      "reason": "First result net Q=0.75 kVAR; retain its sign."
+    },
+    "F102-5": {
+      "status": "guide-added",
+      "reason": "Reuse current squared; capacitive reactance gives negative Q."
+    },
+    "F106-2": {
+      "status": "guide-added",
+      "reason": "Use phase voltage and phase current; three-phase input divides by three."
+    },
+    "F101-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "At resonance only resistive source current or simple Q scaling."
+    },
+    "F101-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "At resonance only resistive source current or simple Q scaling."
+    },
+    "F103-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact special-angle trigonometric value; retain radical."
+    },
+    "F103-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact special-angle trigonometric value; retain radical."
+    },
+    "F104-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single phase voltage/impedance division."
+    },
+    "F105-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use exact wye-delta starting ratio under stated assumptions."
+    },
+    "F105-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use exact wye-delta starting ratio under stated assumptions."
+    },
+    "F105-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use exact wye-delta starting ratio under stated assumptions."
+    },
+    "F105-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use exact wye-delta starting ratio under stated assumptions."
+    },
+    "F106-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "One phase voltage product."
+    },
+    "F107-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple inverse flux ratio, torque constant division, or loss subtraction."
+    },
+    "F107-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple inverse flux ratio, torque constant division, or loss subtraction."
+    },
+    "F107-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple inverse flux ratio, torque constant division, or loss subtraction."
+    },
+    "F108-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct parallel-path division."
+    },
+    "F108-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct parallel-path division."
+    },
+    "F109-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact loss scaling from frequency, flux or thickness ratios."
+    },
+    "F109-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact loss scaling from frequency, flux or thickness ratios."
+    },
+    "F109-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact loss scaling from frequency, flux or thickness ratios."
+    },
+    "F110-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Parallel vectors have zero torque."
+    },
+    "F111-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct relative permeability scaling."
+    },
+    "F112-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Conceptual magnetic force direction."
+    }
+  },
+  "eligibilityReviewCount": 26
 }
