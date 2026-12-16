@@ -1,0 +1,1259 @@
+{
+  "date": "2026-12-16",
+  "method": "Separate explicit derivations and conceptual reviews with answer-key comparison; not a machine-verified symbolic proof or external expert review.",
+  "counts": {
+    "attempted": 156,
+    "pass": 156,
+    "review": 0
+  },
+  "results": [
+    {
+      "id": "F127-2",
+      "independentlyDerivedAnswer": "xy⁵",
+      "storedAnswer": "xy⁵",
+      "evidence": "Exponent vector after squaring is (−4,6); subtract denominator (−5,1) to get (1,5); coefficients cancel.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F127-3",
+      "independentlyDerivedAnswer": "2(√5+√2)",
+      "storedAnswer": "2(√5+√2)",
+      "evidence": "Multiply proposed result by √5−√2; result 2(5−2)=6.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F127-4",
+      "independentlyDerivedAnswer": "x=3",
+      "storedAnswer": "x=3",
+      "evidence": "Domain x>1; product equation x²+x−12=0 factors (x−3)(x+4); only 3 lies in domain.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F127-5",
+      "independentlyDerivedAnswer": "x=5/4",
+      "storedAnswer": "x=5/4",
+      "evidence": "Log base 2 gives 2x+2=6x−3; solve 4x=5.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F128-2",
+      "independentlyDerivedAnswer": "(3x+1)(2x−3)",
+      "storedAnswer": "(3x+1)(2x−3)",
+      "evidence": "Expansion 6x²+(2−9)x−3 matches all coefficients.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F128-3",
+      "independentlyDerivedAnswer": "(−∞,−3) ∪ [2,∞)",
+      "storedAnswer": "(−∞,−3) ∪ [2,∞)",
+      "evidence": "Signs of ratio on three intervals are positive, negative, positive. Denominator zero excluded, numerator zero included.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F128-4",
+      "independentlyDerivedAnswer": "−4/3<x<4",
+      "storedAnswer": "−4/3<x<4",
+      "evidence": "−8<3x−4<8 leads to −4<3x<12; strict endpoints excluded.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F128-5",
+      "independentlyDerivedAnswer": "(2x−3)(x−2)(x+2); zeros −2, 3/2, 2",
+      "storedAnswer": "(2x−3)(x−2)(x+2); zeros −2, 3/2, 2",
+      "evidence": "Expand (2x−3)(x²−4); all three linear factors vanish at listed roots.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F53-2",
+      "independentlyDerivedAnswer": "k<9",
+      "storedAnswer": "k<9",
+      "evidence": "Discriminant 36−4k must be strictly positive, not zero.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F53-3",
+      "independentlyDerivedAnswer": "x=−1±i√10/2",
+      "storedAnswer": "x=−1±i√10/2",
+      "evidence": "Divide by two and complete square: (x+1)²=−5/2; both conjugate roots.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F52-2",
+      "independentlyDerivedAnswer": "2∠60°, 2∠180°, 2∠300°",
+      "storedAnswer": "2∠60°, 2∠180°, 2∠300°",
+      "evidence": "Cube each magnitude and triple each angle: 8∠180°, 8∠540°, 8∠900° all equal −8.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F52-4",
+      "independentlyDerivedAnswer": "ln 3+jπ",
+      "storedAnswer": "ln 3+jπ",
+      "evidence": "Exponential recovers 3(cosπ+j sinπ)=−3; +π is in specified argument interval.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F130-4",
+      "independentlyDerivedAnswer": "sinθ, with θ≠kπ for integer k",
+      "storedAnswer": "sinθ, with θ≠kπ for integer k",
+      "evidence": "Multiply by original nonzero denominator to recover sin²θ=1−cos²θ.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F56-4",
+      "independentlyDerivedAnswer": "(1−cos4x)/8",
+      "storedAnswer": "(1−cos4x)/8",
+      "evidence": "Use cos4x=1−2sin²2x and sin²2x=4sin²x cos²x.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F129-2",
+      "independentlyDerivedAnswer": "2x+3y=11",
+      "storedAnswer": "2x+3y=11",
+      "evidence": "At (−2,5), left side is 11; slope −2/3 multiplied by original 3/2 is −1.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F129-3",
+      "independentlyDerivedAnswer": "(3,3)",
+      "storedAnswer": "(3,3)",
+      "evidence": "Substitution gives 6+3=9 and 3−9=−6; determinant nonzero.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F57-2",
+      "independentlyDerivedAnswer": "Vertex (−1,2); focus (2,2); directrix x=−4",
+      "storedAnswer": "Vertex (−1,2); focus (2,2); directrix x=−4",
+      "evidence": "Equate distances to focus and line, square and simplify: (y−2)²=12(x+1).",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F57-3",
+      "independentlyDerivedAnswer": "Foci (±4,0); e=4/5",
+      "storedAnswer": "Foci (±4,0); e=4/5",
+      "evidence": "At major endpoint x=5, sum focal distances is 1+9=10; minor endpoint (0,3) gives each distance 5. Eccentricity 4/5.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F57-4",
+      "independentlyDerivedAnswer": "Vertices (−2,−1),(6,−1); asymptotes y+1=±3(x−2)/4",
+      "storedAnswer": "Vertices (−2,−1),(6,−1); asymptotes y+1=±3(x−2)/4",
+      "evidence": "At y=−1, x−2=±4. Set homogeneous quadratic terms equal to get slope ±3/4.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F57-5",
+      "independentlyDerivedAnswer": "(x−2)²/9+(y+1)²/4=1; ellipse centered at (2,−1)",
+      "storedAnswer": "(x−2)²/9+(y+1)²/4=1; ellipse centered at (2,−1)",
+      "evidence": "Multiply by 36 and expand: 4x²+9y²−16x+18y+25=36.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F2-5",
+      "independentlyDerivedAnswer": "11 kW; PF cannot generally be inferred from these readings alone",
+      "storedAnswer": "11 kW; PF cannot generally be inferred from these readings alone",
+      "evidence": "Blondel sum 4+7; unbalanced phase currents/voltages do not share one displacement angle.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F10-4",
+      "independentlyDerivedAnswer": "−j6 pu",
+      "storedAnswer": "−j6 pu",
+      "evidence": "Inverse sequence transform first row [1,1,1] adds three currents −j2.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F11-5",
+      "independentlyDerivedAnswer": "50 Hz; 1",
+      "storedAnswer": "50 Hz; 1",
+      "evidence": "Rotor stationary relative to stator frame, rotating field passes rotor at full electrical supply frequency.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F15-5",
+      "independentlyDerivedAnswer": "j9.5 Ω",
+      "storedAnswer": "j9.5 Ω",
+      "evidence": "ZY=−0.2; B=j10×0.95=j9.5.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F16-5",
+      "independentlyDerivedAnswer": "∛2",
+      "storedAnswer": "∛2",
+      "evidence": "Ratio of distance products is two, so ratio of cube roots is cube root two.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F20-2",
+      "independentlyDerivedAnswer": "0",
+      "storedAnswer": "0",
+      "evidence": "Real components 1−1/2−1/2 cancel and imaginary components oppose.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F20-3",
+      "independentlyDerivedAnswer": "100∠−120° V",
+      "storedAnswer": "100∠−120° V",
+      "evidence": "Positive ABC sequence b occurs 120 electrical degrees after a, a²Va.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F20-5",
+      "independentlyDerivedAnswer": "20∠120° A",
+      "storedAnswer": "20∠120° A",
+      "evidence": "Negative ACB sequence reverses b angle relative to positive sequence, aIa.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F22-4",
+      "independentlyDerivedAnswer": "2/3",
+      "storedAnswer": "2/3",
+      "evidence": "Only LLF changes; new/old=0.6/0.9.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F26-2",
+      "independentlyDerivedAnswer": "Not optimal; increase P1 and decrease P2",
+      "storedAnswer": "Not optimal; increase P1 and decrease P2",
+      "evidence": "Moving a small MW from 2 to 1 changes marginal cost by 8−9=−1 cost unit per MW, lowering cost.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F26-3",
+      "independentlyDerivedAnswer": "P1=70 MW; P2=30 MW",
+      "storedAnswer": "P1=70 MW; P2=30 MW",
+      "evidence": "For any feasible P1≤70, IC1≤5.4 while IC2≥8.6; increasing P1 lowers cost until bound.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F26-5",
+      "independentlyDerivedAnswer": "Generator 1, lower incremental cost",
+      "storedAnswer": "Generator 1, lower incremental cost",
+      "evidence": "An infinitesimal change adds marginal cost 12 versus 16; lower is unit 1.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F28-2",
+      "independentlyDerivedAnswer": "1/3",
+      "storedAnswer": "1/3",
+      "evidence": "Diffusion depth scales as conductivity to power −1/2, so sqrt(1/9).",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F29-5",
+      "independentlyDerivedAnswer": "120/100 V design",
+      "storedAnswer": "120/100 V design",
+      "evidence": "Rating multipliers are 120/20=6 versus 240/140≈1.714.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F30-4",
+      "independentlyDerivedAnswer": "I0=0; I2=−I1",
+      "storedAnswer": "I0=0; I2=−I1",
+      "evidence": "Ground current zero implies zero sequence zero; phase-a current zero implies I1+I2=0.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F30-5",
+      "independentlyDerivedAnswer": "j0.3 pu",
+      "storedAnswer": "j0.3 pu",
+      "evidence": "Given line current determines series reactance 0.4 pu; subtract X1=0.1.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F32-5",
+      "independentlyDerivedAnswer": "30 A conductor; 60 A breaker",
+      "storedAnswer": "30 A conductor; 60 A breaker",
+      "evidence": "Stipulated arithmetic: 24+6=30; 2.5×24=60.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F33-5",
+      "independentlyDerivedAnswer": "A by 2.5 A",
+      "storedAnswer": "A by 2.5 A",
+      "evidence": "Both totals 25 A; extra continuous-load contributions are 5 A versus 2.5 A.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F44-5",
+      "independentlyDerivedAnswer": "1.2×10⁻⁴ m³",
+      "storedAnswer": "1.2×10⁻⁴ m³",
+      "evidence": "12,000 N·m divided by 100,000,000 N/m² gives 0.00012 m³.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F48-5",
+      "independentlyDerivedAnswer": "10 mA predicted; 4.8 mA limited; saturation expected",
+      "storedAnswer": "10 mA predicted; 4.8 mA limited; saturation expected",
+      "evidence": "Active demand 100×0.1=10 mA exceeds collector load limit 4.8 V/1 kΩ.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F59-2",
+      "independentlyDerivedAnswer": "6x cos(3x²)",
+      "storedAnswer": "6x cos(3x²)",
+      "evidence": "Differential dy=cos(u)du and du=6x dx.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F59-3",
+      "independentlyDerivedAnswer": "2x/(1+x²)",
+      "storedAnswer": "2x/(1+x²)",
+      "evidence": "Differentiate log via its differential d ln u=du/u with u=1+x².",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F60-2",
+      "independentlyDerivedAnswer": "0",
+      "storedAnswer": "0",
+      "evidence": "Derivative ratio of ln x and x is 1/x, tending to zero under L'Hôpital conditions.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F61-2",
+      "independentlyDerivedAnswer": "x³+2ln x+C",
+      "storedAnswer": "x³+2ln x+C",
+      "evidence": "Differentiate proposed antiderivative to obtain 3x²+2/x.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F61-4",
+      "independentlyDerivedAnswer": "x ln x−x+C",
+      "storedAnswer": "x ln x−x+C",
+      "evidence": "Derivative is ln x+1−1=ln x.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F61-5",
+      "independentlyDerivedAnswer": "e^x(x²−2x+2)+C",
+      "storedAnswer": "e^x(x²−2x+2)+C",
+      "evidence": "Derivative is e^x[(x²−2x+2)+(2x−2)]=x²e^x.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F62-2",
+      "independentlyDerivedAnswer": "y=x−1/x",
+      "storedAnswer": "y=x−1/x",
+      "evidence": "Substitute derivative 1+1/x² and y/x=1−1/x²; sum=2 and y(1)=0.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F62-3",
+      "independentlyDerivedAnswer": "y=(t+2)e^(−t)",
+      "storedAnswer": "y=(t+2)e^(−t)",
+      "evidence": "Derivative −(t+1)e^(−t), sum with y equals e^(−t); initial value 2.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F63-4",
+      "independentlyDerivedAnswer": "y=e^t−e^(−t)",
+      "storedAnswer": "y=e^t−e^(−t)",
+      "evidence": "Second derivative equals y; initial value zero and first derivative 2.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F63-5",
+      "independentlyDerivedAnswer": "y=(2+7t)e^(−3t)",
+      "storedAnswer": "y=(2+7t)e^(−3t)",
+      "evidence": "Applying (D+3) twice gives zero; y(0)=2 and derivative 7−6=1.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F64-4",
+      "independentlyDerivedAnswer": "e^(−2s)/s",
+      "storedAnswer": "e^(−2s)/s",
+      "evidence": "Integrate e^(−st) from t=2 to infinity for real s>0.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F64-5",
+      "independentlyDerivedAnswer": "(e^(−t)−e^(−3t))/2",
+      "storedAnswer": "(e^(−t)−e^(−3t))/2",
+      "evidence": "Forward transform is 1/2[(s+1)⁻¹−(s+3)⁻¹]=1/[(s+1)(s+3)].",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F66-5",
+      "independentlyDerivedAnswer": "[[1,−1],[−1,2]]",
+      "storedAnswer": "[[1,−1],[−1,2]]",
+      "evidence": "Matrix multiplication yields [[1,0],[0,1]].",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F132-4",
+      "independentlyDerivedAnswer": "e^(2x)(1+2x)",
+      "storedAnswer": "e^(2x)(1+2x)",
+      "evidence": "Product differential e^(2x)dx+2xe^(2x)dx.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F132-5",
+      "independentlyDerivedAnswer": "(x cos x−sin x)/x²",
+      "storedAnswer": "(x cos x−sin x)/x²",
+      "evidence": "Differentiate x·y=sin x to obtain y+x y′=cos x, then isolate y′.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F133-2",
+      "independentlyDerivedAnswer": "0 local max; 2 local min",
+      "storedAnswer": "0 local max; 2 local min",
+      "evidence": "First derivative 3x(x−2) changes + to − at 0 and − to + at 2.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F133-3",
+      "independentlyDerivedAnswer": "stationary inflection point",
+      "storedAnswer": "stationary inflection point",
+      "evidence": "Derivative vanishes at zero but stays nonnegative on both sides; curvature changes sign.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F134-4",
+      "independentlyDerivedAnswer": "e^(3x+1)/3+C",
+      "storedAnswer": "e^(3x+1)/3+C",
+      "evidence": "Differentiate candidate: factor 3 cancels denominator 3.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F135-4",
+      "independentlyDerivedAnswer": "1/x−1/(x+1)−1/(x+1)²",
+      "storedAnswer": "1/x−1/(x+1)−1/(x+1)²",
+      "evidence": "Common numerator (x+1)²−x(x+1)−x simplifies to 1.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F135-5",
+      "independentlyDerivedAnswer": "arcsin(x/3)+C",
+      "storedAnswer": "arcsin(x/3)+C",
+      "evidence": "Derivative (1/3)/sqrt(1−x²/9)=1/sqrt(9−x²) on stated domain.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F138-2",
+      "independentlyDerivedAnswer": "diverges to infinity",
+      "storedAnswer": "diverges to infinity",
+      "evidence": "Integral to b equals ln b, unbounded as b increases.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F138-5",
+      "independentlyDerivedAnswer": "No; separate one-sided integrals diverge",
+      "storedAnswer": "No; separate one-sided integrals diverge",
+      "evidence": "Integrals approach negative and positive infinity individually; principal value is not ordinary integral.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F158-3",
+      "independentlyDerivedAnswer": "infinite (zero curvature)",
+      "storedAnswer": "infinite (zero curvature)",
+      "evidence": "Second derivative zero, so curvature zero and reciprocal curvature unbounded.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F160-4",
+      "independentlyDerivedAnswer": "i and −i",
+      "storedAnswer": "i and −i",
+      "evidence": "Characteristic determinant λ²+1=0 gives conjugate imaginary roots.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F162-5",
+      "independentlyDerivedAnswer": "F=(2x,2y,2z)",
+      "storedAnswer": "F=(2x,2y,2z)",
+      "evidence": "Each component depends only on matching coordinate, so all mixed derivatives zero. Other listed rotational fields have curl magnitude 2.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F189-3",
+      "independentlyDerivedAnswer": "undefined",
+      "storedAnswer": "undefined",
+      "evidence": "Centered x is identically zero, so correlation denominator is zero.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F191-5",
+      "independentlyDerivedAnswer": "About 95% of repeated intervals cover the fixed population mean",
+      "storedAnswer": "About 95% of repeated intervals cover the fixed population mean",
+      "evidence": "Frequentist coverage concerns repeated random intervals, not a random fixed parameter or observations.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F192-4",
+      "independentlyDerivedAnswer": "reject H₀",
+      "storedAnswer": "reject H₀",
+      "evidence": "Absolute statistic 2.7 lies beyond given critical boundary 2.1.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F193-5",
+      "independentlyDerivedAnswer": "At least one population mean differs; follow-up is needed to identify pairs",
+      "storedAnswer": "At least one population mean differs; follow-up is needed to identify pairs",
+      "evidence": "Omnibus null is all means equal; rejection gives evidence against equality without pair identification.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F194-2",
+      "independentlyDerivedAnswer": "[2,4]",
+      "storedAnswer": "[2,4]",
+      "evidence": "Endpoint function values are −5 and 7; other choices have same-sign endpoints.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F194-5",
+      "independentlyDerivedAnswer": "Stop; midpoint is an exact root",
+      "storedAnswer": "Stop; midpoint is an exact root",
+      "evidence": "Midpoint 3 makes f=0 exactly.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F195-3",
+      "independentlyDerivedAnswer": "f′(0)=0",
+      "storedAnswer": "f′(0)=0",
+      "evidence": "Derivative 3x² is zero but residual −1 is nonzero, making Newton quotient undefined.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F196-3",
+      "independentlyDerivedAnswer": "undefined because f(x1)=f(x0)",
+      "storedAnswer": "undefined because f(x1)=f(x0)",
+      "evidence": "Both function values equal 2, so secant denominator is zero.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F197-5",
+      "independentlyDerivedAnswer": "overestimate",
+      "storedAnswer": "overestimate",
+      "evidence": "Strictly convex curve lies below its chord inside each interval; integrate positive chord-minus-curve difference.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F198-4",
+      "independentlyDerivedAnswer": "6",
+      "storedAnswer": "6",
+      "evidence": "Simpson one-third uses two equal intervals per panel; only 6 is even.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F121-5",
+      "independentlyDerivedAnswer": "60 A",
+      "storedAnswer": "60 A",
+      "evidence": "Only 60 is less than or equal to 75; other choices exceed stipulated bound.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F123-5",
+      "independentlyDerivedAnswer": "90 A primary; 150 A secondary",
+      "storedAnswer": "90 A primary; 150 A secondary",
+      "evidence": "Apply given 3×30 and 2.5×60 independently.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F150-3",
+      "independentlyDerivedAnswer": "1/2",
+      "storedAnswer": "1/2",
+      "evidence": "Same force, length and area cancel from axial compliance ratio; modulus doubles, elongation halves.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F151-4",
+      "independentlyDerivedAnswer": "9/8",
+      "storedAnswer": "9/8",
+      "evidence": "Ratio of shape factors (3/2)/(4/3)=9/8.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F151-5",
+      "independentlyDerivedAnswer": "At neutral axis",
+      "storedAnswer": "At neutral axis",
+      "evidence": "For rectangle, shear stress proportional to 1−4y²/h²; maximum at y=0.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F154-4",
+      "independentlyDerivedAnswer": "1+i",
+      "storedAnswer": "1+i",
+      "evidence": "Each annuity-due payment is discounted one less period than ordinary payment.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F155-5",
+      "independentlyDerivedAnswer": "Capital recovery factor A/P",
+      "storedAnswer": "Capital recovery factor A/P",
+      "evidence": "A/P maps present value P to equal periodic A, unlike A/F.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F180-2",
+      "independentlyDerivedAnswer": "101101",
+      "storedAnswer": "101101",
+      "evidence": "32+8+4+1=45, giving binary weights at positions 5,3,2,0.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F182-2",
+      "independentlyDerivedAnswer": "NOT A AND NOT B",
+      "storedAnswer": "NOT A AND NOT B",
+      "evidence": "Complement of OR true only for input pair 00.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F182-3",
+      "independentlyDerivedAnswer": "A",
+      "storedAnswer": "A",
+      "evidence": "If A=0 both terms false; if A=1 output always true.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F182-4",
+      "independentlyDerivedAnswer": "B",
+      "storedAnswer": "B",
+      "evidence": "A and its complement never simultaneously true; zero OR B=B.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F182-5",
+      "independentlyDerivedAnswer": "(A AND NOT B) OR (NOT A AND B)",
+      "storedAnswer": "(A AND NOT B) OR (NOT A AND B)",
+      "evidence": "Truth table 00→0,01→1,10→1,11→0.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F186-5",
+      "independentlyDerivedAnswer": "12 days; 5 days²",
+      "storedAnswer": "12 days; 5 days²",
+      "evidence": "Expected times sum; independence sets covariance zero, so variances sum.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F187-3",
+      "independentlyDerivedAnswer": "15-day path",
+      "storedAnswer": "15-day path",
+      "evidence": "Longest precedence path determines duration under stated assumptions.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F187-5",
+      "independentlyDerivedAnswer": "Day 9",
+      "storedAnswer": "Day 9",
+      "evidence": "Total float is latest start minus earliest start; add 4 to 5.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F69-2",
+      "independentlyDerivedAnswer": "60 lm",
+      "storedAnswer": "60 lm",
+      "evidence": "Integrate constant 120 cd over 0.5 sr.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F69-3",
+      "independentlyDerivedAnswer": "200 cd",
+      "storedAnswer": "200 cd",
+      "evidence": "Mean intensity is 400π divided by hemisphere solid angle 2π.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F75-2",
+      "independentlyDerivedAnswer": "150 lx",
+      "storedAnswer": "150 lx",
+      "evidence": "Net maintained flux 150000×0.48/1.2=60000 lm; divide by 400 m².",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F75-3",
+      "independentlyDerivedAnswer": "30 lm/W",
+      "storedAnswer": "30 lm/W",
+      "evidence": "Required initial flux 100×100×1.2/.4=30000 lm; input 1000 W.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F76-2",
+      "independentlyDerivedAnswer": "2.2 m",
+      "storedAnswer": "2.2 m",
+      "evidence": "Luminaire plane at 3.0 m, workplane at 0.8 m; separation 2.2 m.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F76-3",
+      "independentlyDerivedAnswer": "2 m",
+      "storedAnswer": "2 m",
+      "evidence": "Room cavity ratio 5h(10+5)/(10×5)=1.5h; target 3 gives 2.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F77-2",
+      "independentlyDerivedAnswer": "3 m",
+      "storedAnswer": "3 m",
+      "evidence": "Spacing limit 1.2×2.5.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F77-3",
+      "independentlyDerivedAnswer": "0.6",
+      "storedAnswer": "0.6",
+      "evidence": "Utilization ratio 6000/10000.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F79-5",
+      "independentlyDerivedAnswer": "70 A",
+      "storedAnswer": "70 A",
+      "evidence": "Corrected ampacities 39.6,43.2,50.4,57.6; smallest meeting 50 is base 70.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F85-3",
+      "independentlyDerivedAnswer": "Exact sag is larger",
+      "storedAnswer": "Exact sag is larger",
+      "evidence": "For positive u, cosh u−1=u²/2 plus strictly positive higher terms.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F90-5",
+      "independentlyDerivedAnswer": "₱8/kWh",
+      "storedAnswer": "₱8/kWh",
+      "evidence": "Average total bill divided by energy 2400/300=8.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F94-2",
+      "independentlyDerivedAnswer": "0.6 N, attractive",
+      "storedAnswer": "0.6 N, attractive",
+      "evidence": "Force magnitude 9e9×6e−12/.09=0.6; opposite signs attract.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F94-5",
+      "independentlyDerivedAnswer": "1/4",
+      "storedAnswer": "1/4",
+      "evidence": "Permittivity rises fourfold; inverse permittivity force scales to quarter.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F98-4",
+      "independentlyDerivedAnswer": "−1 and −4 s⁻¹",
+      "storedAnswer": "−1 and −4 s⁻¹",
+      "evidence": "Characteristic polynomial r²+5r+4 factors (r+1)(r+4).",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F99-4",
+      "independentlyDerivedAnswer": "4 V average; √52 V RMS",
+      "storedAnswer": "4 V average; √52 V RMS",
+      "evidence": "Average (10−2)/2=4; mean-square (100+4)/2=52.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F103-2",
+      "independentlyDerivedAnswer": "√3/2",
+      "storedAnswer": "√3/2",
+      "evidence": "Coil short-pitch by 60° reduces resultant by cos30°.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F103-3",
+      "independentlyDerivedAnswer": "√3/2",
+      "storedAnswer": "√3/2",
+      "evidence": "Two unit EMFs separated by 60° have resultant magnitude 2cos30°; divide by two.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F105-5",
+      "independentlyDerivedAnswer": "1/√3",
+      "storedAnswer": "1/√3",
+      "evidence": "Same impedance, winding voltages VL/√3 versus VL.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F106-2",
+      "independentlyDerivedAnswer": "√27 Ω",
+      "storedAnswer": "√27 Ω",
+      "evidence": "Phase voltage 60 V; phase impedance 6 Ω; resistance 3 Ω; X²=36−9.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F109-2",
+      "independentlyDerivedAnswer": "4 and 4",
+      "storedAnswer": "4 and 4",
+      "evidence": "At fixed frequency, both specified B exponents equal two, so doubling B quadruples each loss.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F109-3",
+      "independentlyDerivedAnswer": "1/4",
+      "storedAnswer": "1/4",
+      "evidence": "Classical eddy loss proportional to lamination thickness squared.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F110-5",
+      "independentlyDerivedAnswer": "0",
+      "storedAnswer": "0",
+      "evidence": "Torque vector m×B is zero for parallel vectors.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F111-5",
+      "independentlyDerivedAnswer": "20",
+      "storedAnswer": "20",
+      "evidence": "Ampere-turns per length unchanged; linear field flux density scales directly with permeability.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F112-3",
+      "independentlyDerivedAnswer": "Repulsive",
+      "storedAnswer": "Repulsive",
+      "evidence": "Field of one wire at other gives magnetic force away from first for opposite currents.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F112-5",
+      "independentlyDerivedAnswer": "2/3",
+      "storedAnswer": "2/3",
+      "evidence": "Ideal toroid field inversely proportional to radius; 0.10/0.15.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F113-5",
+      "independentlyDerivedAnswer": "Out of the page",
+      "storedAnswer": "Out of the page",
+      "evidence": "Induced field opposes increase of flux into page.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F115-2",
+      "independentlyDerivedAnswer": "6 nC",
+      "storedAnswer": "6 nC",
+      "evidence": "Gauss integral for D equals enclosed free charge, not charge divided by permittivity.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F115-5",
+      "independentlyDerivedAnswer": "0",
+      "storedAnswer": "0",
+      "evidence": "Enclosed free charge zero, so net displacement flux zero even with external field.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F116-2",
+      "independentlyDerivedAnswer": "(−4,−3,4) V/m",
+      "storedAnswer": "(−4,−3,4) V/m",
+      "evidence": "Gradient at point is (4,3,−4); electric field is negative gradient.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F116-3",
+      "independentlyDerivedAnswer": "−2×10⁻¹⁰ C/m³",
+      "storedAnswer": "−2×10⁻¹⁰ C/m³",
+      "evidence": "Second derivative of 5x² is 10; charge density −ε×10.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F116-4",
+      "independentlyDerivedAnswer": "V=x²−y²",
+      "storedAnswer": "V=x²−y²",
+      "evidence": "Laplacian 2−2=0; other quadratic choices have positive Laplacian.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F117-2",
+      "independentlyDerivedAnswer": "B=(x,−y,0)",
+      "storedAnswer": "B=(x,−y,0)",
+      "evidence": "Divergence 1−1+0=0; remaining choices have nonzero divergence.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F117-3",
+      "independentlyDerivedAnswer": "(0,0,−3) V/m²",
+      "storedAnswer": "(0,0,−3) V/m²",
+      "evidence": "Maxwell-Faraday curl equals negative time derivative of B.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F117-4",
+      "independentlyDerivedAnswer": "(2,3,0) A/m²",
+      "storedAnswer": "(2,3,0) A/m²",
+      "evidence": "Ampère-Maxwell law adds conduction and displacement current densities componentwise.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F118-3",
+      "independentlyDerivedAnswer": "5×10⁷ m/s",
+      "storedAnswer": "5×10⁷ m/s",
+      "evidence": "Constant phase ωt−βz gives speed ω/β=2e8/4.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F118-4",
+      "independentlyDerivedAnswer": "α=3 Np/m; β=40 rad/m",
+      "storedAnswer": "α=3 Np/m; β=40 rad/m",
+      "evidence": "Amplitude attenuation coefficient is real part; phase propagation coefficient is imaginary part.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F118-5",
+      "independentlyDerivedAnswer": "0 Np/m",
+      "storedAnswer": "0 Np/m",
+      "evidence": "With zero loss and positive real μ,ε, propagation constant purely imaginary.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F147-4",
+      "independentlyDerivedAnswer": "√3/2",
+      "storedAnswer": "√3/2",
+      "evidence": "Bank rating √3 S divided by installed 2S.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F147-5",
+      "independentlyDerivedAnswer": "34 kVA",
+      "storedAnswer": "34 kVA",
+      "evidence": "Bank limit 20√3≈34.641 kVA; only 34 does not exceed limit.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F167-3",
+      "independentlyDerivedAnswer": "10π V",
+      "storedAnswer": "10π V",
+      "evidence": "Mean full-wave sine =2Vm/π; Vm=20π/2.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F168-2",
+      "independentlyDerivedAnswer": "995 kHz and 1005 kHz",
+      "storedAnswer": "995 kHz and 1005 kHz",
+      "evidence": "Product modulation generates fc−fm and fc+fm.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F171-2",
+      "independentlyDerivedAnswer": "48 Ω to 52 Ω",
+      "storedAnswer": "48 Ω to 52 Ω",
+      "evidence": "Tolerance magnitude 0.04×50=2; bounds 50±2.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F173-4",
+      "independentlyDerivedAnswer": "2−j2",
+      "storedAnswer": "2−j2",
+      "evidence": "Multiply proposed answer by 1+j: (2−j2)(1+j)=4.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F173-5",
+      "independentlyDerivedAnswer": "1/H",
+      "storedAnswer": "1/H",
+      "evidence": "Divide gain expression by G in numerator and denominator; limit of 1/G zero.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F174-2",
+      "independentlyDerivedAnswer": "ζ=1; critically damped",
+      "storedAnswer": "ζ=1; critically damped",
+      "evidence": "Polynomial (s+4)² has repeated negative real pole; ζ=8/(2×4)=1.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F174-3",
+      "independentlyDerivedAnswer": "s²+4s+100",
+      "storedAnswer": "s²+4s+100",
+      "evidence": "Match 2ζωn=4 and ωn²=100.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F174-5",
+      "independentlyDerivedAnswer": "Overdamped",
+      "storedAnswer": "Overdamped",
+      "evidence": "Roots −1 and −9 are distinct real negative; ζ=10/6>1.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F175-3",
+      "independentlyDerivedAnswer": "Undefined",
+      "storedAnswer": "Undefined",
+      "evidence": "Relative error formula divides by magnitude of reference zero.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F57-1",
+      "independentlyDerivedAnswer": "(x−3)²+(y+2)²=25",
+      "storedAnswer": "(x−3)²+(y+2)²=25",
+      "evidence": "Squared distance from center equals radius squared; (8,−2) and (3,3) satisfy.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F60-1",
+      "independentlyDerivedAnswer": "1",
+      "storedAnswer": "1",
+      "evidence": "Sine Taylor expansion sin x=x−x³/6+⋯ yields ratio approaching one.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F61-1",
+      "independentlyDerivedAnswer": "(t−1)e^t+C",
+      "storedAnswer": "(t−1)e^t+C",
+      "evidence": "Derivative of product is e^t(t−1)+e^t=te^t.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F62-1",
+      "independentlyDerivedAnswer": "y=3(1−e^(−2t))",
+      "storedAnswer": "y=3(1−e^(−2t))",
+      "evidence": "Derivative 6e^(−2t) plus twice y gives 6; y(0)=0.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F63-1",
+      "independentlyDerivedAnswer": "y=C₁e^(−2t)+C₂e^(−3t)",
+      "storedAnswer": "y=C₁e^(−2t)+C₂e^(−3t)",
+      "evidence": "Both roots satisfy r²+5r+6=0; independent exponentials span general solution.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F63-2",
+      "independentlyDerivedAnswer": "y=(C₁+C₂t)e^(−2t)",
+      "storedAnswer": "y=(C₁+C₂t)e^(−2t)",
+      "evidence": "Operator (D+2)² annihilates both e^(−2t) and te^(−2t).",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F63-3",
+      "independentlyDerivedAnswer": "y=e^(−t)(cos2t+0.5sin2t)",
+      "storedAnswer": "y=e^(−t)(cos2t+0.5sin2t)",
+      "evidence": "Set y=e^(−t)u; equation becomes u″+4u=0; initial y=1 and y′=−1+1=0.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F64-1",
+      "independentlyDerivedAnswer": "4/(s+3)",
+      "storedAnswer": "4/(s+3)",
+      "evidence": "Direct integral 4e^(−(s+3)t) from zero to infinity; convergence Re(s)>−3.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F64-2",
+      "independentlyDerivedAnswer": "6/s³",
+      "storedAnswer": "6/s³",
+      "evidence": "Integrate by parts twice for ∫3t²e^(−st)dt: 3×2/s³.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F64-3",
+      "independentlyDerivedAnswer": "2/(s+4)+15/(s²+25)",
+      "storedAnswer": "2/(s+4)+15/(s²+25)",
+      "evidence": "Direct transforms of exponential and sine add; sine numerator amplitude times angular frequency=15.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F98-2",
+      "independentlyDerivedAnswer": "Critically damped",
+      "storedAnswer": "Critically damped",
+      "evidence": "Characteristic polynomial r²+4r+4=(r+2)² has repeated real negative root.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F128-1",
+      "independentlyDerivedAnswer": "(x−5)(x+5); x>−4",
+      "storedAnswer": "(x−5)(x+5); x>−4",
+      "evidence": "Factor expansion yields x²−25; divide inequality by −2, reversing sign.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F132-1",
+      "independentlyDerivedAnswer": "2x sin x+x²cos x",
+      "storedAnswer": "2x sin x+x²cos x",
+      "evidence": "Product differential 2x sin x dx+x² cos x dx.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F132-2",
+      "independentlyDerivedAnswer": "6x cos x−6x²sin x−x³cos x",
+      "storedAnswer": "6x cos x−6x²sin x−x³cos x",
+      "evidence": "Second derivative via product rule twice: (6x)cos x+2(3x²)(−sin x)+x³(−cos x).",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F134-1",
+      "independentlyDerivedAnswer": "(x²+3)³/3+C",
+      "storedAnswer": "(x²+3)³/3+C",
+      "evidence": "Derivative cube gives 3(x²+3)²×2x/3.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F134-2",
+      "independentlyDerivedAnswer": "−(1+x²)⁻¹+C",
+      "storedAnswer": "−(1+x²)⁻¹+C",
+      "evidence": "Derivative negative reciprocal equals +2x/(1+x²)².",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F135-1",
+      "independentlyDerivedAnswer": "−1/[2(x−1)]+1/[2(x−3)]",
+      "storedAnswer": "−1/[2(x−1)]+1/[2(x−3)]",
+      "evidence": "Common numerator [−(x−3)+(x−1)]/2=1.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    },
+    {
+      "id": "F135-2",
+      "independentlyDerivedAnswer": "1+2/(x−2)",
+      "storedAnswer": "1+2/(x−2)",
+      "evidence": "Multiply by x−2 to recover x; domain excludes x=2.",
+      "method": "separate derivation, identity, boundary-condition, or conceptual option comparison",
+      "status": "pass"
+    }
+  ]
+}
