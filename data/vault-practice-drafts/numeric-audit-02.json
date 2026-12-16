@@ -1,0 +1,2505 @@
+{
+  "date": "2026-12-16",
+  "method": "Fresh authored arithmetic expressions evaluated in V8 against saved option, rounding tolerance based on displayed decimal precision; no use of stored solution expressions. Numeric component only, not independent expert certification. Classroom code factors treated as assumptions.",
+  "counts": {
+    "attempted": 277,
+    "pass": 277,
+    "mismatch": 0,
+    "unsupported": 0
+  },
+  "results": [
+    {
+      "id": "F7-5",
+      "expression": "100*(240-230)/230",
+      "computed": 4.3478260869565215,
+      "option": "4.35%",
+      "expected": 4.35,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F8-3",
+      "expression": "2/(20**2/100)",
+      "computed": 0.5,
+      "option": "0.50 pu",
+      "expected": 0.5,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F8-4",
+      "expression": "30*11/33",
+      "computed": 10,
+      "option": "10 kV",
+      "expected": 10,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F9-2",
+      "expression": "50/.25",
+      "computed": 200,
+      "option": "200 MVA",
+      "expected": 200,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F9-3",
+      "expression": "1/hypot(.06,.08)",
+      "computed": 10,
+      "option": "10 pu",
+      "expected": 10,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F10-5",
+      "expression": "(.1+.1+.1)/(.1+.1+.4)",
+      "computed": 0.5,
+      "option": "0.5",
+      "expected": 0.5,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F11-2",
+      "expression": "120*50/1000",
+      "computed": 6,
+      "option": "6",
+      "expected": 6,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F11-4",
+      "expression": "100*(1800-1836)/1800",
+      "computed": -2,
+      "option": "−2%",
+      "expected": -2,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F12-2",
+      "expression": "18-1.2",
+      "computed": 16.8,
+      "option": "16.8 kW",
+      "expected": 16.8,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F12-4",
+      "expression": "100*.6/(.6+14.4)",
+      "computed": 4,
+      "option": "4%",
+      "expected": 4,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F12-5",
+      "expression": "100*((25-1)*.95-.8)/25",
+      "computed": 87.99999999999999,
+      "option": "88%",
+      "expected": 88,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F13-3",
+      "expression": "220-20*.5",
+      "computed": 210,
+      "option": "210 V",
+      "expected": 210,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F13-4",
+      "expression": "250-40*.2",
+      "computed": 242,
+      "option": "242 V",
+      "expected": 242,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F13-5",
+      "expression": "900*240/180",
+      "computed": 1200,
+      "option": "1200 rpm",
+      "expected": 1200,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F14-5",
+      "expression": "100-1200*5/(3*100)",
+      "computed": 80,
+      "option": "80 V",
+      "expected": 80,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F15-2",
+      "expression": "1-20*.01/2",
+      "computed": 0.9,
+      "option": "0.9",
+      "expected": 0.9,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F15-3",
+      "expression": "(2*2-1)/3",
+      "computed": 1,
+      "option": "1 S",
+      "expected": 1,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F15-4",
+      "expression": "(120-100)/4",
+      "computed": 5,
+      "option": "5 A",
+      "expected": 5,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F16-2",
+      "expression": "cbrt(2*4*8)",
+      "computed": 4,
+      "option": "4 m",
+      "expected": 4,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F16-3",
+      "expression": "7.788/.7788",
+      "computed": 10,
+      "option": "10 mm",
+      "expected": 10,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F16-4",
+      "expression": "sqrt(4)",
+      "computed": 2,
+      "option": "2",
+      "expected": 2,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F17-2",
+      "expression": ".0556/log(4/.02)",
+      "computed": 0.010493897619467169,
+      "option": "0.01049 μF/km",
+      "expected": 0.01049,
+      "tolerance": 0.000005000010000000001,
+      "status": "pass"
+    },
+    {
+      "id": "F17-5",
+      "expression": "2*PI*60*2e-6*50000**2/1e6",
+      "computed": 1.8849555921538756,
+      "option": "1.885 MVAR",
+      "expected": 1.885,
+      "tolerance": 0.000500001,
+      "status": "pass"
+    },
+    {
+      "id": "F18-5",
+      "expression": "(150/100)**2",
+      "computed": 2.25,
+      "option": "2.25",
+      "expected": 2.25,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F20-4",
+      "expression": "(6+3+0)/3",
+      "computed": 3,
+      "option": "3 A",
+      "expected": 3,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F21-4",
+      "expression": "150*2**2",
+      "computed": 600,
+      "option": "600 cd",
+      "expected": 600,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F21-5",
+      "expression": "80+45",
+      "computed": 125,
+      "option": "125 lx",
+      "expected": 125,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F22-2",
+      "expression": "60*400/(10*.8*.75)",
+      "computed": 4000,
+      "option": "4000 lm",
+      "expected": 4000,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F22-5",
+      "expression": "ceil(15000/(3200*.7*.8))",
+      "computed": 9,
+      "option": "9",
+      "expected": 9,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F23-4",
+      "expression": "12/.5",
+      "computed": 24,
+      "option": "24 A/s",
+      "expected": 24,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F23-5",
+      "expression": "10+(2-10)*exp(-.1/.1)",
+      "computed": 7.056964470628461,
+      "option": "7.057 A",
+      "expected": 7.057,
+      "tolerance": 0.000500001,
+      "status": "pass"
+    },
+    {
+      "id": "F25-3",
+      "expression": "800/(100000+300000)*1000",
+      "computed": 2,
+      "option": "2 mWb",
+      "expected": 2,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F25-4",
+      "expression": ".0015*400000/2",
+      "computed": 300,
+      "option": "300",
+      "expected": 300,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F25-5",
+      "expression": "100000/(100000+900000)",
+      "computed": 0.1,
+      "option": "0.1",
+      "expected": 0.1,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F26-4",
+      "expression": "(8-5)/.03+(8-7)/.01",
+      "computed": 200,
+      "option": "200 MW",
+      "expected": 200,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F27-2",
+      "expression": "(30+40+50)/80",
+      "computed": 1.5,
+      "option": "1.5",
+      "expected": 1.5,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F27-4",
+      "expression": "45/.6",
+      "computed": 75,
+      "option": "75 kW",
+      "expected": 75,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F27-5",
+      "expression": "240/1.6",
+      "computed": 150,
+      "option": "150 kW",
+      "expected": 150,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F28-3",
+      "expression": "4**2",
+      "computed": 16,
+      "option": "16",
+      "expected": 16,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F29-3",
+      "expression": "48000/240",
+      "computed": 200,
+      "option": "200 A",
+      "expected": 200,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F29-4",
+      "expression": "24000/200-24000/240",
+      "computed": 20,
+      "option": "20 A",
+      "expected": 20,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F31-3",
+      "expression": "2*12*30*100/3",
+      "computed": 24000,
+      "option": "24000 cmil",
+      "expected": 24000,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F31-4",
+      "expression": "100*4.6/230",
+      "computed": 1.9999999999999998,
+      "option": "2%",
+      "expected": 2,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F31-5",
+      "expression": "2.4*12000/(2*12*20)",
+      "computed": 60,
+      "option": "60 ft",
+      "expected": 60,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F32-2",
+      "expression": "32*1.25",
+      "computed": 40,
+      "option": "40 A",
+      "expected": 40,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F32-3",
+      "expression": "18*2.5",
+      "computed": 45,
+      "option": "45 A",
+      "expected": 45,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F32-4",
+      "expression": "50/1.25",
+      "computed": 40,
+      "option": "40 A",
+      "expected": 40,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F33-2",
+      "expression": "24*1.25",
+      "computed": 30,
+      "option": "30 A",
+      "expected": 30,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F33-3",
+      "expression": "(40-10)/1.25",
+      "computed": 24,
+      "option": "24 A",
+      "expected": 24,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F33-4",
+      "expression": "12*.25",
+      "computed": 3,
+      "option": "3 A",
+      "expected": 3,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F34-5",
+      "expression": "100*(sqrt(24200/20000)-1)",
+      "computed": 10.000000000000009,
+      "option": "10%",
+      "expected": 10,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F35-3",
+      "expression": "33100*.1/(1.1**3-1)",
+      "computed": 9999.999999999987,
+      "option": "₱10,000",
+      "expected": 10000,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F35-4",
+      "expression": "6*2000",
+      "computed": 12000,
+      "option": "₱12,000",
+      "expected": 12000,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F36-2",
+      "expression": "100000-4*(100000-10000)/6",
+      "computed": 40000,
+      "option": "₱40,000",
+      "expected": 40000,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F36-4",
+      "expression": "100*(1-sqrt(64000/100000))",
+      "computed": 19.999999999999996,
+      "option": "20%",
+      "expected": 20,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F36-5",
+      "expression": "min(18000*.25,18000-15000)",
+      "computed": 3000,
+      "option": "₱3,000",
+      "expected": 3000,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F37-2",
+      "expression": "120+80000/1000",
+      "computed": 200,
+      "option": "₱200",
+      "expected": 200,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F37-3",
+      "expression": "ceil((40000+15000)/(250-150))",
+      "computed": 550,
+      "option": "550",
+      "expected": 550,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F38-2",
+      "expression": "2*8.314*300/100000",
+      "computed": 0.049884,
+      "option": "0.049884 m³",
+      "expected": 0.049884,
+      "tolerance": 5.00001e-7,
+      "status": "pass"
+    },
+    {
+      "id": "F38-3",
+      "expression": "-80+120",
+      "computed": 40,
+      "option": "40 kJ",
+      "expected": 40,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F38-4",
+      "expression": "75-0",
+      "computed": 75,
+      "option": "75 kJ",
+      "expected": 75,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F39-2",
+      "expression": "150*(.5-.2)",
+      "computed": 45,
+      "option": "45 kJ",
+      "expected": 45,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F39-5",
+      "expression": "(100*.2-400*.1)/(1-2)",
+      "computed": 20,
+      "option": "20 kJ",
+      "expected": 20,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F40-2",
+      "expression": "270/(300-270)",
+      "computed": 9,
+      "option": "9",
+      "expected": 9,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F40-3",
+      "expression": "320/(320-280)",
+      "computed": 8,
+      "option": "8",
+      "expected": 8,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F40-4",
+      "expression": "750*(1-.4)",
+      "computed": 450,
+      "option": "450 K",
+      "expected": 450,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F40-5",
+      "expression": "900*(1-400/600)",
+      "computed": 300.00000000000006,
+      "option": "300 kJ",
+      "expected": 300,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F41-4",
+      "expression": "1000*9.81*5/1000",
+      "computed": 49.05,
+      "option": "49.05 kPa",
+      "expected": 49.05,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F42-2",
+      "expression": ".05*.02/1e-6",
+      "computed": 1000.0000000000001,
+      "option": "1000",
+      "expected": 1000,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F42-3",
+      "expression": "64/1600",
+      "computed": 0.04,
+      "option": "0.04",
+      "expected": 0.04,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F42-5",
+      "expression": "1000*9.81*4/1000",
+      "computed": 39.24,
+      "option": "39.24 kPa",
+      "expected": 39.24,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F43-2",
+      "expression": "60000/300",
+      "computed": 200,
+      "option": "200 MPa",
+      "expected": 200,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F43-3",
+      "expression": ".9/1500",
+      "computed": 0.0006000000000000001,
+      "option": "0.0006",
+      "expected": 0.0006,
+      "tolerance": 0.0000500001,
+      "status": "pass"
+    },
+    {
+      "id": "F43-4",
+      "expression": "120*250/1000",
+      "computed": 30,
+      "option": "30 kN",
+      "expected": 30,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F43-5",
+      "expression": "150/.00075/1000",
+      "computed": 200,
+      "option": "200 GPa",
+      "expected": 200,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F44-4",
+      "expression": "6000*.04/8e-6/1e6",
+      "computed": 30,
+      "option": "30 MPa",
+      "expected": 30,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F45-4",
+      "expression": "2*15/10",
+      "computed": 3,
+      "option": "3 s",
+      "expected": 3,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F45-5",
+      "expression": "8*sqrt(2*20/10)",
+      "computed": 16,
+      "option": "16 m",
+      "expected": 16,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F46-2",
+      "expression": ".5*4*5**2",
+      "computed": 50,
+      "option": "50 J",
+      "expected": 50,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F46-3",
+      "expression": ".2*(-15-10)",
+      "computed": -5,
+      "option": "−5 N·s",
+      "expected": -5,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F46-4",
+      "expression": ".5*5*6**2/15",
+      "computed": 6,
+      "option": "6 m",
+      "expected": 6,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F46-5",
+      "expression": "2*6/(2+4)",
+      "computed": 2,
+      "option": "2 m/s",
+      "expected": 2,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F47-2",
+      "expression": "5.85/58.5/.5",
+      "computed": 0.19999999999999998,
+      "option": "0.2 mol/L",
+      "expected": 0.2,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F47-3",
+      "expression": "18/180/.2",
+      "computed": 0.5,
+      "option": "0.5 mol/kg",
+      "expected": 0.5,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F47-5",
+      "expression": ".25*.4*74.5",
+      "computed": 7.45,
+      "option": "7.45 g",
+      "expected": 7.45,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F48-4",
+      "expression": "49/50",
+      "computed": 0.98,
+      "option": "0.98",
+      "expected": 0.98,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F49-4",
+      "expression": "-1.8",
+      "computed": -1.8,
+      "option": "−1.8 V",
+      "expected": -1.8,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F49-5",
+      "expression": "max(-5,min(5,-10*.8))",
+      "computed": -5,
+      "option": "−5 V",
+      "expected": -5,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F50-2",
+      "expression": "10**(20/10)",
+      "computed": 100,
+      "option": "100",
+      "expected": 100,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F50-4",
+      "expression": "2**(6/2)-1",
+      "computed": 7,
+      "option": "7",
+      "expected": 7,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F50-5",
+      "expression": "12-5",
+      "computed": 7,
+      "option": "7 dB",
+      "expected": 7,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F119-2",
+      "expression": "1.15*max(30,26)",
+      "computed": 34.5,
+      "option": "34.5 A",
+      "expected": 34.5,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F119-3",
+      "expression": "46/1.15",
+      "computed": 40,
+      "option": "40 A",
+      "expected": 40,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F120-2",
+      "expression": "1.25*32+8+15",
+      "computed": 63,
+      "option": "63 A",
+      "expected": 63,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F120-3",
+      "expression": "(65-12-8)/1.25",
+      "computed": 36,
+      "option": "36 A",
+      "expected": 36,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F120-4",
+      "expression": "1.25*16+16+16",
+      "computed": 52,
+      "option": "52 A",
+      "expected": 52,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F120-5",
+      "expression": "1.25*20+15+10",
+      "computed": 50,
+      "option": "50 A",
+      "expected": 50,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F121-2",
+      "expression": "3*20+10+8",
+      "computed": 78,
+      "option": "78 A",
+      "expected": 78,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F121-3",
+      "expression": "90-25",
+      "computed": 65,
+      "option": "65 A",
+      "expected": 65,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F121-4",
+      "expression": "50+30",
+      "computed": 80,
+      "option": "80 A",
+      "expected": 80,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F122-2",
+      "expression": "69/1.15",
+      "computed": 60.00000000000001,
+      "option": "60 A",
+      "expected": 60,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F122-3",
+      "expression": "69282/(sqrt(3)*400)*1.15",
+      "computed": 114.99994638123749,
+      "option": "115 A",
+      "expected": 115,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F123-2",
+      "expression": "3*40",
+      "computed": 120,
+      "option": "120 A",
+      "expected": 120,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F123-3",
+      "expression": "2.5*80",
+      "computed": 200,
+      "option": "200 A",
+      "expected": 200,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F123-4",
+      "expression": "sqrt(3)*480*50/1000",
+      "computed": 41.56921938165305,
+      "option": "41.57 kVA",
+      "expected": 41.57,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F124-2",
+      "expression": "54/1.35",
+      "computed": 40,
+      "option": "40 A",
+      "expected": 40,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F125-2",
+      "expression": "1.25*3*8",
+      "computed": 30,
+      "option": "30 A",
+      "expected": 30,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F125-3",
+      "expression": "50/1.25",
+      "computed": 40,
+      "option": "40 A",
+      "expected": 40,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F125-4",
+      "expression": "16*1.25**2",
+      "computed": 25,
+      "option": "25 A",
+      "expected": 25,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F125-5",
+      "expression": "10*1.25",
+      "computed": 12.5,
+      "option": "12.5 A",
+      "expected": 12.5,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F148-2",
+      "expression": "atan(20**2/(40*10))*180/PI",
+      "computed": 45,
+      "option": "45°",
+      "expected": 45,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F148-3",
+      "expression": "4**2*.5",
+      "computed": 8,
+      "option": "8 m/s²",
+      "expected": 8,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F148-4",
+      "expression": "sqrt(4*25)",
+      "computed": 10,
+      "option": "10 m/s",
+      "expected": 10,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F148-5",
+      "expression": "sqrt(.2*10*50)",
+      "computed": 10,
+      "option": "10 m/s",
+      "expected": 10,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F149-2",
+      "expression": "sqrt(2*8/400)",
+      "computed": 0.2,
+      "option": "0.2 m",
+      "expected": 0.2,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F149-3",
+      "expression": "100/2*(.3**2-.1**2)",
+      "computed": 3.9999999999999996,
+      "option": "4 J",
+      "expected": 4,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F150-2",
+      "expression": "140/70000",
+      "computed": 0.002,
+      "option": "0.002",
+      "expected": 0.002,
+      "tolerance": 0.000500001,
+      "status": "pass"
+    },
+    {
+      "id": "F151-2",
+      "expression": "4*6000/(3*.01)/1e6",
+      "computed": 0.8,
+      "option": "0.8 MPa",
+      "expected": 0.8,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F151-3",
+      "expression": "1.5*12000/(.6*1e6)",
+      "computed": 0.03,
+      "option": "0.03 m²",
+      "expected": 0.03,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F152-2",
+      "expression": "1000*10*.03",
+      "computed": 300,
+      "option": "300 N",
+      "expected": 300,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F152-3",
+      "expression": "720/.8",
+      "computed": 900,
+      "option": "900 kg/m³",
+      "expected": 900,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F153-3",
+      "expression": "250000*.06",
+      "computed": 15000,
+      "option": "₱15,000",
+      "expected": 15000,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F154-2",
+      "expression": "11000+11000/1.1",
+      "computed": 21000,
+      "option": "₱21,000",
+      "expected": 21000,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F154-3",
+      "expression": "10000*(1.1**2+1.1)",
+      "computed": 23100.000000000004,
+      "option": "₱23,100",
+      "expected": 23100,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F154-5",
+      "expression": "23100/(1.1**2+1.1)",
+      "computed": 9999.999999999998,
+      "option": "₱10,000",
+      "expected": 10000,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F155-2",
+      "expression": "21000*.1*1.1**2/(1.1**2-1)",
+      "computed": 12099.99999999999,
+      "option": "₱12,100",
+      "expected": 12100,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F155-3",
+      "expression": "10000*(1.1**3-1)/.1",
+      "computed": 33100.00000000004,
+      "option": "₱33,100",
+      "expected": 33100,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F155-4",
+      "expression": "100000*1.1-10000",
+      "computed": 100000.00000000001,
+      "option": "₱100,000",
+      "expected": 100000,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F177-2",
+      "expression": "5*3600",
+      "computed": 18000,
+      "option": "18000 C",
+      "expected": 18000,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F177-3",
+      "expression": "24*10/60",
+      "computed": 4,
+      "option": "4 h",
+      "expected": 4,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F178-2",
+      "expression": "300/(.2*1000)",
+      "computed": 1.5,
+      "option": "1.5 m²",
+      "expected": 1.5,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F178-3",
+      "expression": "2*900*(.2-.15)",
+      "computed": 90.00000000000003,
+      "option": "90 W",
+      "expected": 90,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F179-2",
+      "expression": "1/(1/10-1/5)",
+      "computed": -10,
+      "option": "−10 cm",
+      "expected": -10,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F179-3",
+      "expression": "-30/15",
+      "computed": -2,
+      "option": "−2",
+      "expected": -2,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F179-4",
+      "expression": "1/(1/20+1/20)",
+      "computed": 10,
+      "option": "10 cm",
+      "expected": 10,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F179-5",
+      "expression": "1/(-1/15-1/30)",
+      "computed": -10,
+      "option": "−10 cm",
+      "expected": -10,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F180-3",
+      "expression": "2**8-1",
+      "computed": 255,
+      "option": "255",
+      "expected": 255,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F181-2",
+      "expression": "1/(50e6)*1e9",
+      "computed": 20,
+      "option": "20 ns",
+      "expected": 20,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F181-3",
+      "expression": "2000/(40e-6)/1e6",
+      "computed": 49.99999999999999,
+      "option": "50 MHz",
+      "expected": 50,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F183-2",
+      "expression": "log2(4.096/.001)",
+      "computed": 12,
+      "option": "12 bits",
+      "expected": 12,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F183-3",
+      "expression": "2/2",
+      "computed": 1,
+      "option": "1 mV",
+      "expected": 1,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F184-2",
+      "expression": ".5*1000*20/1000",
+      "computed": 10,
+      "option": "10 g/s",
+      "expected": 10,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F184-3",
+      "expression": "120/8",
+      "computed": 15,
+      "option": "15 mg/L",
+      "expected": 15,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F185-3",
+      "expression": "50e6/(100e9*10e-6)",
+      "computed": 49.99999999999999,
+      "option": "50 K",
+      "expected": 50,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F185-4",
+      "expression": ".002/(10e-6*4)",
+      "computed": 50,
+      "option": "50 K",
+      "expected": 50,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F185-5",
+      "expression": "20e-6*3*(-30)*1000",
+      "computed": -1.8000000000000003,
+      "option": "−1.8 mm",
+      "expected": -1.8,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F186-2",
+      "expression": "(2+4*4+12)/6",
+      "computed": 5,
+      "option": "5 days",
+      "expected": 5,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F186-3",
+      "expression": "((15-3)/6)**2",
+      "computed": 4,
+      "option": "4 days²",
+      "expected": 4,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F186-4",
+      "expression": "6*8-4*8-14",
+      "computed": 2,
+      "option": "2 days",
+      "expected": 2,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F187-2",
+      "expression": "15-12",
+      "computed": 3,
+      "option": "3 days",
+      "expected": 3,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F187-4",
+      "expression": "10-8",
+      "computed": 2,
+      "option": "2 days",
+      "expected": 2,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F188-2",
+      "expression": "ceil((10000+5000)/(120-70))",
+      "computed": 300,
+      "option": "300",
+      "expected": 300,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F188-3",
+      "expression": "100*(200-120)/200",
+      "computed": 40,
+      "option": "40%",
+      "expected": 40,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F78-2",
+      "expression": "8000/(250*.8)",
+      "computed": 40,
+      "option": "40 A",
+      "expected": 40,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F78-3",
+      "expression": "4600/230",
+      "computed": 20,
+      "option": "20 A",
+      "expected": 20,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F78-4",
+      "expression": "9/(3*5)",
+      "computed": 0.6,
+      "option": "0.6",
+      "expected": 0.6,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F79-2",
+      "expression": "48/(.8*.75)",
+      "computed": 79.99999999999999,
+      "option": "80 A",
+      "expected": 80,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F79-3",
+      "expression": "50*.86",
+      "computed": 43,
+      "option": "43 A",
+      "expected": 43,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F79-4",
+      "expression": "60/(100*.8)",
+      "computed": 0.75,
+      "option": "0.75",
+      "expected": 0.75,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F80-2",
+      "expression": "cbrt(.008*.5**2)",
+      "computed": 0.12599210498948732,
+      "option": "0.1260 m",
+      "expected": 0.126,
+      "tolerance": 0.0000500001,
+      "status": "pass"
+    },
+    {
+      "id": "F80-4",
+      "expression": ".08**2/.01",
+      "computed": 0.64,
+      "option": "0.64 m",
+      "expected": 0.64,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F80-5",
+      "expression": "sqrt(.0125*.5)",
+      "computed": 0.07905694150420949,
+      "option": "0.07906 m",
+      "expected": 0.07906,
+      "tolerance": 0.000005000010000000001,
+      "status": "pass"
+    },
+    {
+      "id": "F81-2",
+      "expression": "2*PI*50*.001*20",
+      "computed": 6.283185307179586,
+      "option": "6.283 Ω",
+      "expected": 6.283,
+      "tolerance": 0.000500001,
+      "status": "pass"
+    },
+    {
+      "id": "F81-4",
+      "expression": "-2e-7*log(2)*1e6",
+      "computed": -0.13862943611198905,
+      "option": "−0.13863 mH/km",
+      "expected": -0.13863,
+      "tolerance": 0.000005000010000000001,
+      "status": "pass"
+    },
+    {
+      "id": "F81-5",
+      "expression": "10*60/50",
+      "computed": 12,
+      "option": "12 Ω",
+      "expected": 12,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F82-4",
+      "expression": "30*(1+1)",
+      "computed": 60,
+      "option": "60 V",
+      "expected": 60,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F82-5",
+      "expression": "2*10/50",
+      "computed": 0.4,
+      "option": "0.4 A",
+      "expected": 0.4,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F83-2",
+      "expression": "1e12*log(2)/(2*PI*100)/1e9",
+      "computed": 1.103178000763258,
+      "option": "1.103 GΩ",
+      "expected": 1.103,
+      "tolerance": 0.000500001,
+      "status": "pass"
+    },
+    {
+      "id": "F83-3",
+      "expression": "exp(log(3))",
+      "computed": 3.0000000000000004,
+      "option": "3",
+      "expected": 3,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F83-4",
+      "expression": "80*250/1000",
+      "computed": 20,
+      "option": "20 nF",
+      "expected": 20,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F83-5",
+      "expression": ".2+3*.1",
+      "computed": 0.5,
+      "option": "0.5 μF/km",
+      "expected": 0.5,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F84-2",
+      "expression": "8*200**2/(8*4)/1000",
+      "computed": 10,
+      "option": "10 kN",
+      "expected": 10,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F84-3",
+      "expression": "hypot(12,5)",
+      "computed": 13,
+      "option": "13 kN",
+      "expected": 13,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F84-4",
+      "expression": "1.5**2",
+      "computed": 2.25,
+      "option": "2.25",
+      "expected": 2.25,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F84-5",
+      "expression": "sqrt(8*5000*2.5/10)",
+      "computed": 100,
+      "option": "100 m",
+      "expected": 100,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F85-5",
+      "expression": "5*cosh(log(2))",
+      "computed": 6.25,
+      "option": "6.25 kN",
+      "expected": 6.25,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F86-2",
+      "expression": "100*(1-.05)",
+      "computed": 95,
+      "option": "95 kV",
+      "expected": 95,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F86-3",
+      "expression": "100*11.4/12",
+      "computed": 95,
+      "option": "95%",
+      "expected": 95,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F86-4",
+      "expression": "9/.9-9",
+      "computed": 1,
+      "option": "1 MW",
+      "expected": 1,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F86-5",
+      "expression": "120/.96",
+      "computed": 125,
+      "option": "125 kV",
+      "expected": 125,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F87-2",
+      "expression": "60/80",
+      "computed": 0.75,
+      "option": "0.75",
+      "expected": 0.75,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F87-3",
+      "expression": "400/(50*10)",
+      "computed": 0.8,
+      "option": "0.8",
+      "expected": 0.8,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F87-4",
+      "expression": "18/24",
+      "computed": 0.75,
+      "option": "0.75",
+      "expected": 0.75,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F87-5",
+      "expression": ".8*.75",
+      "computed": 0.6000000000000001,
+      "option": "0.6",
+      "expected": 0.6,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F88-3",
+      "expression": "1000*10*1*(30-5)*.8/1000",
+      "computed": 200,
+      "option": "200 kW",
+      "expected": 200,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F89-2",
+      "expression": "100*3600/9000",
+      "computed": 40,
+      "option": "40%",
+      "expected": 40,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F89-3",
+      "expression": "500*8000/1000",
+      "computed": 4000,
+      "option": "4000 MJ",
+      "expected": 4000,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F90-2",
+      "expression": "120*10+6*200",
+      "computed": 2400,
+      "option": "₱2400",
+      "expected": 2400,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F90-3",
+      "expression": "(3500-100-600)/7",
+      "computed": 400,
+      "option": "400 kWh",
+      "expected": 400,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F90-4",
+      "expression": "100*(8/.8)+5*100",
+      "computed": 1500,
+      "option": "₱1500",
+      "expected": 1500,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F93-2",
+      "expression": "20**2*30/10",
+      "computed": 1200,
+      "option": "1200 J",
+      "expected": 1200,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F93-3",
+      "expression": "3000/50",
+      "computed": 60,
+      "option": "60 s",
+      "expected": 60,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F93-5",
+      "expression": "10*.8",
+      "computed": 8,
+      "option": "8 g",
+      "expected": 8,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F94-3",
+      "expression": "sqrt(9e9*1e-12/.9)",
+      "computed": 0.09999999999999999,
+      "option": "0.1 m",
+      "expected": 0.1,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F94-4",
+      "expression": "9e9*(2e-9/.2-1e-9/.1)",
+      "computed": 0,
+      "option": "0 V",
+      "expected": 0,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F95-2",
+      "expression": "100*5",
+      "computed": 500,
+      "option": "500 pF",
+      "expected": 500,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F95-4",
+      "expression": "2*PI*1e-11*2*1e12",
+      "computed": 125.66370614359172,
+      "option": "125.66 pF",
+      "expected": 125.66,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F95-5",
+      "expression": "8.854e-12*.01/88.54e-12*1000",
+      "computed": 1,
+      "option": "1 mm",
+      "expected": 1,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F96-4",
+      "expression": "(2+6)/2",
+      "computed": 4,
+      "option": "4",
+      "expected": 4,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F96-5",
+      "expression": "2/(1/3+1/6)",
+      "computed": 4,
+      "option": "4",
+      "expected": 4,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F97-2",
+      "expression": "2+4+6",
+      "computed": 12,
+      "option": "12 μF",
+      "expected": 12,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F97-3",
+      "expression": "1/(1/6+1/(2+4))",
+      "computed": 3,
+      "option": "3 μF",
+      "expected": 3,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F97-5",
+      "expression": "1/(1/4-1/12)",
+      "computed": 5.999999999999999,
+      "option": "6 μF",
+      "expected": 6,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F98-5",
+      "expression": "sqrt(5**2-3**2)",
+      "computed": 4,
+      "option": "4 rad/s",
+      "expected": 4,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F99-5",
+      "expression": "2*50*PI/PI",
+      "computed": 100,
+      "option": "100 V",
+      "expected": 100,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F100-2",
+      "expression": "100*2*cos(PI/3)+20*1",
+      "computed": 120.00000000000003,
+      "option": "120 W",
+      "expected": 120,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F100-3",
+      "expression": "10*2+20*3*cos(PI/2)",
+      "computed": 20.000000000000004,
+      "option": "20 W",
+      "expected": 20,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F100-4",
+      "expression": "350/(100*5)",
+      "computed": 0.7,
+      "option": "0.7",
+      "expected": 0.7,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F100-5",
+      "expression": "sqrt(50**2-40**2)",
+      "computed": 30,
+      "option": "30 V",
+      "expected": 30,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F101-2",
+      "expression": "1/sqrt(.1*10e-6)",
+      "computed": 1000,
+      "option": "1000 rad/s",
+      "expected": 1000,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F101-3",
+      "expression": "10*sqrt(.04/100e-6)",
+      "computed": 200,
+      "option": "200 Ω",
+      "expected": 200,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F101-4",
+      "expression": "100/200",
+      "computed": 0.5,
+      "option": "0.5 A",
+      "expected": 0.5,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F101-5",
+      "expression": "2",
+      "computed": 2,
+      "option": "2",
+      "expected": 2,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F103-4",
+      "expression": "444/(4.44*50*200)",
+      "computed": 0.009999999999999998,
+      "option": "0.01 Wb",
+      "expected": 0.01,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F104-3",
+      "expression": "120/(20*sqrt(3)/sqrt(3))",
+      "computed": 6,
+      "option": "6 Ω",
+      "expected": 6,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F104-4",
+      "expression": "180/15",
+      "computed": 12,
+      "option": "12 A",
+      "expected": 12,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F104-5",
+      "expression": "sqrt(5**2-3**2)",
+      "computed": 4,
+      "option": "4 Ω",
+      "expected": 4,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F105-2",
+      "expression": "120/3",
+      "computed": 40,
+      "option": "40 N·m",
+      "expected": 40,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F105-3",
+      "expression": "25*3",
+      "computed": 75,
+      "option": "75 A",
+      "expected": 75,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F105-4",
+      "expression": "400/sqrt(3)",
+      "computed": 230.94010767585033,
+      "option": "230.94 V",
+      "expected": 230.94,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F106-3",
+      "expression": "2400/(3*20**2)",
+      "computed": 2,
+      "option": "2 Ω",
+      "expected": 2,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F106-4",
+      "expression": "600/(3*40*10)",
+      "computed": 0.5,
+      "option": "0.5",
+      "expected": 0.5,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F106-5",
+      "expression": "5*8",
+      "computed": 40,
+      "option": "40 V",
+      "expected": 40,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F107-2",
+      "expression": "1000/.8",
+      "computed": 1250,
+      "option": "1250 rpm",
+      "expected": 1250,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F107-3",
+      "expression": "45/1.5",
+      "computed": 30,
+      "option": "30 A",
+      "expected": 30,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F107-4",
+      "expression": "1000*(180/200)*(.02/.015)",
+      "computed": 1200.0000000000002,
+      "option": "1200 rpm",
+      "expected": 1200,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F107-5",
+      "expression": "50-5",
+      "computed": 45,
+      "option": "45 N·m",
+      "expected": 45,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F108-2",
+      "expression": "80/(2*2)",
+      "computed": 20,
+      "option": "20 A",
+      "expected": 20,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F108-3",
+      "expression": "18/6",
+      "computed": 3,
+      "option": "3 (triplex)",
+      "expected": 3,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F109-4",
+      "expression": "60*2+40*2**2",
+      "computed": 280,
+      "option": "280 W",
+      "expected": 280,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F109-5",
+      "expression": "sqrt(100/25)",
+      "computed": 2,
+      "option": "2",
+      "expected": 2,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F110-2",
+      "expression": "2e-6*100*.5*1e6",
+      "computed": 99.99999999999999,
+      "option": "100 μN",
+      "expected": 100,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F110-3",
+      "expression": ".5*6*.4*sin(PI/6)",
+      "computed": 0.6,
+      "option": "0.6 N",
+      "expected": 0.6,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F110-4",
+      "expression": "50*.02*2*.5",
+      "computed": 1,
+      "option": "1 N·m",
+      "expected": 1,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F111-2",
+      "expression": "4*PI*1e-7*10/(2*PI*.05)*1e6",
+      "computed": 40,
+      "option": "40 μT",
+      "expected": 40,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F111-4",
+      "expression": "400*PI*1e-6*.5/(4*PI*1e-7*2)",
+      "computed": 250,
+      "option": "250",
+      "expected": 250,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F112-2",
+      "expression": "4*PI*1e-7*100*2/(2*PI*.1)*1000",
+      "computed": 0.4000000000000001,
+      "option": "0.4 mT",
+      "expected": 0.4,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F112-4",
+      "expression": "4*PI*1e-7*10*10/(2*PI*2e-4)",
+      "computed": 0.10000000000000002,
+      "option": "0.1 m",
+      "expected": 0.1,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F113-2",
+      "expression": "-50*.02*2",
+      "computed": -2,
+      "option": "−2 V",
+      "expected": -2,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F113-3",
+      "expression": ".4*5*.3",
+      "computed": 0.6,
+      "option": "0.6 V",
+      "expected": 0.6,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F113-4",
+      "expression": "1/(.5*.4)",
+      "computed": 5,
+      "option": "5 m/s",
+      "expected": 5,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F114-2",
+      "expression": "8+12+2*3",
+      "computed": 26,
+      "option": "26 mH",
+      "expected": 26,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F114-3",
+      "expression": "10+6-2*2",
+      "computed": 12,
+      "option": "12 mH",
+      "expected": 12,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F114-4",
+      "expression": "6/sqrt(4*16)",
+      "computed": 0.75,
+      "option": "0.75",
+      "expected": 0.75,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F114-5",
+      "expression": "(6*6-2**2)/(6+6-2*2)",
+      "computed": 4,
+      "option": "4 mH",
+      "expected": 4,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F115-3",
+      "expression": "2*100/2",
+      "computed": 100,
+      "option": "100 V/m",
+      "expected": 100,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F116-5",
+      "expression": "-20*3",
+      "computed": -60,
+      "option": "−60 V",
+      "expected": -60,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F117-5",
+      "expression": "-(3-1)",
+      "computed": -2,
+      "option": "−2",
+      "expected": -2,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F118-2",
+      "expression": "1/50",
+      "computed": 0.02,
+      "option": "0.02 m",
+      "expected": 0.02,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F126-2",
+      "expression": "2*2000",
+      "computed": 4000,
+      "option": "4000 kW",
+      "expected": 4000,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F126-3",
+      "expression": "50*9.81",
+      "computed": 490.5,
+      "option": "490.5 kW",
+      "expected": 490.5,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F145-2",
+      "expression": "200/(.4+3.6)",
+      "computed": 50,
+      "option": "50 A",
+      "expected": 50,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F145-3",
+      "expression": "100/.25",
+      "computed": 400,
+      "option": "400 A",
+      "expected": 400,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F145-4",
+      "expression": "(120-60)/15-1",
+      "computed": 3,
+      "option": "3 Ω",
+      "expected": 3,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F145-5",
+      "expression": "20**2*4",
+      "computed": 1600,
+      "option": "1600 W",
+      "expected": 1600,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F146-3",
+      "expression": "5**2*.8",
+      "computed": 20,
+      "option": "20 W",
+      "expected": 20,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F146-4",
+      "expression": "100*12/240",
+      "computed": 5,
+      "option": "5%",
+      "expected": 5,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F146-5",
+      "expression": "144/(30*8)",
+      "computed": 0.6,
+      "option": "0.6",
+      "expected": 0.6,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F147-2",
+      "expression": "60*sqrt(3)/sqrt(3)",
+      "computed": 60,
+      "option": "60 kVA",
+      "expected": 60,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F147-3",
+      "expression": "50*sqrt(3)",
+      "computed": 86.60254037844386,
+      "option": "86.60 kVA",
+      "expected": 86.6,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F167-2",
+      "expression": "24*sqrt(2)/sqrt(2)",
+      "computed": 24,
+      "option": "24 V",
+      "expected": 24,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F168-3",
+      "expression": "2*4",
+      "computed": 8,
+      "option": "8 kHz",
+      "expected": 8,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F168-4",
+      "expression": "9*(1-.5)/(1+.5)",
+      "computed": 3,
+      "option": "3 V",
+      "expected": 3,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F168-5",
+      "expression": "100*(12-4)/(12+4)",
+      "computed": 50,
+      "option": "50%",
+      "expected": 50,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F169-2",
+      "expression": "9/.3",
+      "computed": 30,
+      "option": "30 V",
+      "expected": 30,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F169-3",
+      "expression": ".4/100000*1e6",
+      "computed": 4,
+      "option": "4 μs",
+      "expected": 4,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F170-2",
+      "expression": "50*sqrt(3)/(sqrt(3)*10)",
+      "computed": 5,
+      "option": "5 kA",
+      "expected": 5,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F170-3",
+      "expression": "22/11",
+      "computed": 2,
+      "option": "2",
+      "expected": 2,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F171-3",
+      "expression": "20*1.05",
+      "computed": 21,
+      "option": "21 A",
+      "expected": 21,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F172-2",
+      "expression": "400/5*3",
+      "computed": 240,
+      "option": "240 A",
+      "expected": 240,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F172-3",
+      "expression": "100/5",
+      "computed": 20,
+      "option": "20",
+      "expected": 20,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F173-2",
+      "expression": "99/(1+99)",
+      "computed": 0.99,
+      "option": "0.99",
+      "expected": 0.99,
+      "tolerance": 0.00500001,
+      "status": "pass"
+    },
+    {
+      "id": "F173-3",
+      "expression": "(20/4-1)/20",
+      "computed": 0.2,
+      "option": "0.2",
+      "expected": 0.2,
+      "tolerance": 0.050000100000000006,
+      "status": "pass"
+    },
+    {
+      "id": "F174-4",
+      "expression": "10*sqrt(1-.6**2)",
+      "computed": 8,
+      "option": "8 rad/s",
+      "expected": 8,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F175-2",
+      "expression": "100*abs(-8-(-10))/abs(-10)",
+      "computed": 20,
+      "option": "20%",
+      "expected": 20,
+      "tolerance": 0.001,
+      "status": "pass"
+    },
+    {
+      "id": "F176-2",
+      "expression": "sqrt(3)*400*100/1000",
+      "computed": 69.28203230275508,
+      "option": "69.282 kVA",
+      "expected": 69.282,
+      "tolerance": 0.000500001,
+      "status": "pass"
+    },
+    {
+      "id": "F176-3",
+      "expression": "275*400/11000",
+      "computed": 10,
+      "option": "10 A",
+      "expected": 10,
+      "tolerance": 0.001,
+      "status": "pass"
+    }
+  ]
+}
