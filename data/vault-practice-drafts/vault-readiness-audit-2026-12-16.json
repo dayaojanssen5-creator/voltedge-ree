@@ -161,6 +161,134 @@
       "Solar photovoltaic conductor sizing study rule"
     ],
     "catalog": "https://citulib.pinnacle.com.ph/cgi-bin/koha/opac-detail.pl?biblionumber=51354&shelfbrowse_itemnumber=52562",
-    "reason": "No authorized clause-level PEC text obtained. Classroom arithmetic is not PEC validation."
+    "reason": "No authorized clause-level PEC text obtained. Classroom arithmetic is not PEC validation.",
+    "supplementalReview": {
+      "date": "2026-12-16",
+      "scope": "Original classroom examples and general engineering concepts reviewed; source scope explicitly distinguishes US NEC, Philippine project-specific specifications and official PEC. No unauthorized full code copies used. No official clause-level PEC status promoted.",
+      "officialAccess": "DepEd learning resource references IIEE-hosted PEC; that link could not be retrieved. DPWH PDF text was accessible but page screenshot retrieval failed.",
+      "accessReferences": [
+        "https://www.deped.gov.ph/wp-content/uploads/SHS_GS_Q1_LE7.pdf#page=21",
+        "https://www.foi.gov.ph/requests/philippine-electrical-code-erc-592630892066/"
+      ],
+      "records": [
+        {
+          "title": "PEC Voltage Drop (Single-Phase & Three-Phase)",
+          "candidateArticle": "2.10 / 2.15",
+          "assessment": "General resistive voltage-drop derivation and 2/√3 geometry factors supported. The simplified expression assumes unity power factor or a purely resistive circuit; use consistent one-way length and conductor resistance units. PEC limits not verified.",
+          "references": [
+            "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions"
+          ],
+          "officialPECVerified": false
+        },
+        {
+          "title": "PEC Motor Branch Circuit Conductor & OCPD",
+          "candidateArticle": "4.30",
+          "assessment": "Manufacturer tables based on US NEC support the general single-motor 125% conductor approach; the 250% inverse-time breaker factor and PEC-specific exceptions not certified by this review.",
+          "references": [
+            "https://productinfo.se.com/nadigest/viewer/5c51d645347bdf0001f1f280/5cc31f1ed6593c0001b9fce6/Master/Motor%20Protection%20Selection%20Tables%20%28CPT%29_0000054404.xml"
+          ],
+          "officialPECVerified": false
+        },
+        {
+          "title": "PEC Continuous vs. Non-Continuous Load Sizing",
+          "candidateArticle": "2.10 / 2.15",
+          "assessment": "Schneider NEC reference supports the branch conductor arithmetic; local DOF project specification is context-specific and not proof of general PEC requirements.",
+          "references": [
+            "https://productinfo.se.com/na-std-ref/5c0fee4b347bdf0001de4d55/Conductor%20Ampacity%20Tables/English/Data%20Bulletin%20-%20Conductor%20Ampacity%20Tables%20%28bookmap%29_0000264293.ditamap/%24/NEC210.19ConductorsMinimumAmpacityA-F20BBAC1",
+            "https://www.dof.gov.ph/wp-content/uploads/2021/11/PBD-for-8th-Floor-Renovation-EDPC-BACSEC-11-26-2021-rev.pdf#page=104"
+          ],
+          "officialPECVerified": false
+        },
+        {
+          "title": "Hermetic motor-compressor disconnect",
+          "candidateArticle": "4.40",
+          "assessment": "US NEC technical trade reference corroborates 115% of the greater stated current for a single compressor and additional selection requirements. Not a PEC clause check.",
+          "references": [
+            "https://www.ecmweb.com/maintenance-repair-operations/motors/article/21255893/nec-air-conditioning-and-refrigerating-equipment-part-2"
+          ],
+          "officialPECVerified": false
+        },
+        {
+          "title": "Multiple motor feeder minimum ampacity",
+          "candidateArticle": "4.30",
+          "assessment": "DPWH DO 27 s.2018 Item 1726.3.3.4 corroborates the largest-motor factor in the specific context of pumping-station control panel conductors, not all motor feeders. Manufacturer NEC handbook provides additional general comparison.",
+          "references": [
+            "https://www.dpwh.gov.ph/DPWH/sites/default/files/issuances/DO_027_s2018.pdf",
+            "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/technical-literature/bus-ele-br-3002-spd-2017.pdf#page=210"
+          ],
+          "officialPECVerified": false
+        },
+        {
+          "title": "Multiple motor feeder non-time-delay fuse study method",
+          "candidateArticle": "4.30",
+          "assessment": "Manufacturer NEC handbook discusses branch protective device plus other motor currents and separate non-time-delay fuse cases. No universal 3× rule established for PEC.",
+          "references": [
+            "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/technical-literature/bus-ele-br-3002-spd-2017.pdf#page=123"
+          ],
+          "officialPECVerified": false
+        },
+        {
+          "title": "Generator conductor minimum ampacity",
+          "candidateArticle": "4.45",
+          "assessment": "US NEC trade reference supports 115% for conductors from generator output to first OCPD in the stated scope; PEC exceptions and applicability unverified.",
+          "references": [
+            "https://www.ecmweb.com/national-electrical-code/code-basics/article/21273030/nec-requirements-for-generators"
+          ],
+          "officialPECVerified": false
+        },
+        {
+          "title": "Supervised transformer protection classroom case",
+          "candidateArticle": "4.50",
+          "assessment": "Three-phase rated-current formula supported by engineering reference. 300% primary fuse and 250% secondary breaker are classroom assumptions only, not verified PEC protection limits.",
+          "references": [
+            "https://www.electrical-installation.org/enwiki/Choice_of_transformer_rating"
+          ],
+          "officialPECVerified": false
+        },
+        {
+          "title": "Capacitor circuit conductor minimum ampacity",
+          "candidateArticle": "4.60",
+          "assessment": "Eaton application paper corroborates 135% in US NEC context; not official PEC evidence.",
+          "references": [
+            "https://www.eaton.com/content/dam/eaton/markets/experience-centers/technical-datasheets/Capacitor-Application-Issues.pdf#page=4"
+          ],
+          "officialPECVerified": false
+        },
+        {
+          "title": "Solar photovoltaic conductor sizing study rule",
+          "candidateArticle": "6.90",
+          "assessment": "University of Maryland Extension confirms 125% of previously computed maximum continuous current in US NEC context; source current calculation and other corrections must also be considered. Not verified PEC sizing.",
+          "references": [
+            "https://www.extension.umd.edu/resource/working-solar-wiring-and-fusing-eb-2023-0676"
+          ],
+          "officialPECVerified": false
+        },
+        {
+          "title": "Grounding and bonding distinctions",
+          "candidateArticle": "1.1 / 2.50",
+          "assessment": "DPWH DO 88 s.2017 sections 1109.3.1.4 and 1109.3.1.5 distinguish continuity bonding and connections to earth electrodes; US OSHA definitions and fault-current-path guidance corroborate concepts. Exact PEC definitions and sizing tables remain unverified.",
+          "references": [
+            "https://www.dpwh.gov.ph/dpwh/sites/default/files/issuances/DO_088_s2017.pdf",
+            "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.399",
+            "https://obis.osha.gov/dte/library/electrical/electrical.html"
+          ],
+          "officialPECVerified": false
+        }
+      ],
+      "classroomExampleChecks": {
+        "voltageDrop": 2.4,
+        "motorBranchConductor": 25,
+        "motorBranchBreaker": 50,
+        "continuousLoad": 25,
+        "compressor": 27.599999999999998,
+        "motorFeeder": 45,
+        "feederFuse": 75,
+        "generator": 46,
+        "transformerPrimary": 72.16878364870323,
+        "transformerSecondary": 144.33756729740645,
+        "capacitor": 27,
+        "pv": 20
+      }
+    }
   }
 }
