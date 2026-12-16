@@ -10,7 +10,10 @@ const vaultData = [
     "formula": "",
     "calc": "",
     "theoryVerification": "source-crosschecked",
-    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers"
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers",
+    "sourceAuditScope": "Induction and changing flux confirmed."
   },
   {
     "type": "THEORY",
@@ -84,7 +87,10 @@ const vaultData = [
     "formula": "",
     "calc": "",
     "theoryVerification": "source-crosschecked",
-    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers"
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers",
+    "sourceAuditScope": "Ideal coupling and negligible losses confirmed; infinite permeability is an ideal limiting assumption."
   },
   {
     "type": "THEORY",
@@ -635,7 +641,10 @@ const vaultData = [
     "formula": "",
     "calc": "",
     "theoryVerification": "source-crosschecked",
-    "theoryVerificationReference": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem"
+    "theoryVerificationReference": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem",
+    "sourceAuditScope": "All three hypotheses and interior stationary point confirmed."
   },
   {
     "type": "THEORY",
@@ -998,7 +1007,10 @@ const vaultData = [
     "formula": "",
     "calc": "",
     "theoryVerification": "source-crosschecked",
-    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-1/pages/14-summary"
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "sourceAuditScope": "Steady mass conservation and incompressible volume flow confirmed."
   },
   {
     "type": "THEORY",
@@ -1011,7 +1023,10 @@ const vaultData = [
     "formula": "",
     "calc": "",
     "theoryVerification": "source-crosschecked",
-    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-1/pages/14-6-bernoullis-equation"
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-1/pages/14-6-bernoullis-equation",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "sourceAuditScope": "Lossless pressure, kinetic and elevation balance confirmed."
   },
   {
     "type": "THEORY",
@@ -1274,7 +1289,10 @@ const vaultData = [
         "value": "Vₛ = 60 V RMS"
       }
     ],
-    "exampleStatus": "original-example-recalculated-2026-12-16"
+    "exampleStatus": "original-example-recalculated-2026-12-16",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers",
+    "sourceAuditScope": "Faraday equation and ideal turns ratio confirmed; sinusoidal RMS factor derived as 2π/√2."
   },
   {
     "type": "FORMULA",
@@ -1906,19 +1924,21 @@ const vaultData = [
     "cat": "ESAS",
     "title": "Fluid Mechanics: Continuity & Bernoulli Equation",
     "formula": "$$Q = A_1 v_1 = A_2 v_2, \\quad \\frac{P_1}{\\gamma} + \\frac{v_1^2}{2g} + z_1 = \\frac{P_2}{\\gamma} + \\frac{v_2^2}{2g} + z_2 + h_L$$",
-    "calc": "g = 9.81 m/s²; Specific weight of water γ = 9.81 kN/m³ (62.4 lb/ft³)",
-    "note": "Hydrostatic pressure P = ρ g h = γ h. Steady incompressible flow without branch flow; Bernoulli expression shown includes losses but no pump or turbine head. Add these terms when present. Reference: Suggested textbook for further verification: Çengel & Cimbala, Fluid Mechanics.",
+    "calc": "Use SI units; rearrange for unknown pressure or speed. Check head terms are all metres.",
+    "note": "Hydrostatic pressure P = ρ g h = γ h. Steady incompressible flow without branch flow; Bernoulli expression shown includes losses but no pump or turbine head. Add these terms when present. Reference: Suggested textbook for further verification: Çengel & Cimbala, Fluid Mechanics. Continuity and lossless Bernoulli checked against section 14 summary; divide by density times gravity and add dissipated mechanical head for the extended equation. Assume uniform velocity profiles or kinetic-energy correction factors of one.",
     "topic": "Fluids",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
     "reviewReference": "Suggested textbook for further verification: Çengel & Cimbala, Fluid Mechanics",
-    "formulaVerification": "partial-source-check",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
-    "formulaEvidenceScope": "Continuity and Bernoulli framework; loss-extended equation needs separate source.",
-    "practiceQ": "Water enters a full pipe of cross-sectional area 0.04 m² at 2 m/s and exits a narrower section of area 0.01 m². Find the exit speed for steady incompressible flow.",
-    "howToUse": "Q=0.04×2=0.08 m³/s; v₂=0.08/0.01=8 m/s.",
-    "exampleStatus": "original-study-example-review-pending",
-    "trap": "Include pump/turbine head separately when present; Bernoulli assumptions matter."
+    "formulaEvidenceScope": "Continuity and lossless Bernoulli checked against section 14 summary; divide by density times gravity and add dissipated mechanical head for the extended equation. Assume uniform velocity profiles or kinetic-energy correction factors of one.",
+    "practiceQ": "Basic: Water enters a full pipe of cross-sectional area 0.04 m² at 2 m/s and exits a narrower section of area 0.01 m². Find the exit speed for steady incompressible flow.\n\nIntermediate: A pipe carries 0.03 m³/s through area 0.015 m². Find mean speed.\n\nAdvanced / reverse: Water flows horizontally at equal speeds with head loss 3 m. Find pressure drop for density 1000 kg/m³ and g=9.81 m/s².",
+    "howToUse": "Basic: Q=0.04×2=0.08 m³/s; v₂=0.08/0.01=8 m/s.\n\nIntermediate: v=0.03/0.015=2 m/s.\n\nAdvanced / reverse: Δp=ρghL=29.43 kPa.",
+    "exampleStatus": "original-example-recalculated-2026-12-16",
+    "trap": "Include pump/turbine head separately when present; Bernoulli assumptions matter.",
+    "sourceAuditDate": "2026-12-16",
+    "sourceLicenseNote": "Reference consulted for factual equations only; OpenStax CC BY-NC-SA and separate AI-use restrictions; no textbook content downloaded or incorporated."
   },
   {
     "type": "FORMULA",
@@ -1994,7 +2014,10 @@ const vaultData = [
     "practiceQ": "Basic: A projectile is launched at 20 m/s at 30° above level ground and lands at its launch elevation. Ignore drag and use g=9.81 m/s². Find maximum height above launch point.\n\nIntermediate: Launch at 10 m/s vertically upward; g=9.81 m/s². Find height above launch.\n\nAdvanced / reverse: At 30° on level ground, find launch speed for a 40 m range; g=9.81 m/s².",
     "howToUse": "Basic: H=20² sin²30°/(2×9.81)=5.097 m.\n\nIntermediate: H=100/19.62=5.097 m.\n\nAdvanced / reverse: v=√(40×9.81/sin60°)=21.286 m/s (approximately).",
     "exampleStatus": "original-example-recalculated-2026-12-16",
-    "trap": "Equal launch/landing elevations required for range and total-time shortcut."
+    "trap": "Equal launch/landing elevations required for range and total-time shortcut.",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+    "sourceAuditScope": "Height and range confirmed; time follows vertical displacement zero; original and reverse examples recalculated."
   },
   {
     "type": "FORMULA",
@@ -2982,16 +3005,18 @@ const vaultData = [
     "topic": "Electrostatics",
     "title": "Layered dielectric capacitor",
     "formula": "$$C=\\frac{\\epsilon_0 A}{\\sum_i d_i/\\epsilon_{ri}}$$",
-    "note": "Layers stacked normal to electric field; side-by-side regions instead add capacitances.",
-    "calc": "8.854E−12 × 0.01 ÷ (0.001/2+0.001/4) = 118.05 pF",
-    "formulaVerification": "partial-source-check",
-    "formulaVerificationDate": "2026-12-10",
+    "note": "Layers stacked normal to electric field; side-by-side regions instead add capacitances. Derived by series combination of ideal parallel plate layers using C_i=ε0 εri A/di. Neglect fringing; linear dielectrics and no free interface charge.",
+    "calc": "Enter thickness in metres and use parentheses around the full sum; convert F to pF by multiplying by 10¹².",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/8-key-equations",
-    "formulaEvidenceScope": "Series capacitor model; stacked dielectric formula is a derivation.",
-    "practiceQ": "A capacitor of plate area 0.01 m² has two dielectric layers stacked along the field, each 1 mm thick, with relative permittivities 2 and 4. Neglect fringing. Find capacitance.",
-    "howToUse": "C=8.854×10⁻¹²×0.01/(0.001/2+0.001/4)=118.05 pF.",
-    "exampleStatus": "original-study-example-review-pending",
-    "trap": "Layers are in series along field; side-by-side dielectrics need parallel model."
+    "formulaEvidenceScope": "Derived by series combination of ideal parallel plate layers using C_i=ε0 εri A/di. Neglect fringing; linear dielectrics and no free interface charge.",
+    "practiceQ": "Basic: A capacitor of plate area 0.01 m² has two dielectric layers stacked along the field, each 1 mm thick, with relative permittivities 2 and 4. Neglect fringing. Find capacitance.\n\nIntermediate: Area 0.02 m², thickness 2 mm, relative permittivity 3. Find capacitance.\n\nAdvanced / reverse: Two layers each 2 mm thick, εr=2 and 6, area 0.03 m². Find capacitance.",
+    "howToUse": "Basic: C=8.854×10⁻¹²×0.01/(0.001/2+0.001/4)=118.05 pF.\n\nIntermediate: C=8.854×10⁻¹²×3×0.02/0.002=265.62 pF.\n\nAdvanced / reverse: C=8.854×10⁻¹²×0.03/(0.002/2+0.002/6)=199.215 pF.",
+    "exampleStatus": "original-example-recalculated-2026-12-16",
+    "trap": "Layers are in series along field; side-by-side dielectrics need parallel model.",
+    "sourceAuditDate": "2026-12-16",
+    "sourceLicenseNote": "Reference consulted for factual equations only; OpenStax CC BY-NC-SA and separate AI-use restrictions; no textbook content downloaded or incorporated."
   },
   {
     "type": "FORMULA",
