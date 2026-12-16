@@ -85,22 +85,28 @@
         function add(label,value){
           if(!value)return;
           const box=vePracticePreviewElement('div',undefined,{overflowWrap:'anywhere'});
-          box.append(vePracticePreviewElement('strong',label,{fontSize:'14px',color:'#9bc8ff',display:'block',marginBottom:'3px'}),vePracticePreviewElement('div',value,{whiteSpace:'pre-wrap'}));panel.append(box);
+          const content=vePracticePreviewElement('div',undefined,{whiteSpace:'pre-wrap'});content.textContent=String(value);
+          if(['Formula used','Step-by-step solution','Final answer'].includes(label))content.innerHTML=formatSolutionText(veVaultReadableNotation(value));
+          box.append(vePracticePreviewElement('strong',label,{fontSize:'14px',color:'#9bc8ff',display:'block',marginBottom:'3px'}),content);panel.append(box);
         }
         add('How to approach',answer.howToApproach);
         add('Formula used',answer.formula);
+        const definitions=globalThis.VE_FORMULA_SYMBOLS?.[state.title];
+        if(Array.isArray(definitions)&&definitions.length){const glossary=vePracticePreviewElement('details');glossary.className='ve-vault-symbols';const summary=vePracticePreviewElement('summary','Topic symbols and units');const dl=document.createElement('dl');for(const item of definitions){const row=document.createElement('div');row.append(vePracticePreviewElement('dt',item.symbol),vePracticePreviewElement('dd',item.meaning));dl.append(row);}glossary.append(summary,dl);panel.append(glossary);}
         add('How to use the formula',answer.howToUseFormula);
         add('Step-by-step solution',answer.solutionSteps.map((step,i)=>(i+1)+'. '+step).join('\n'));
         add('Final answer',answer.finalAnswer);
         if(answer.answerExplanation&&answer.answerExplanation!==answer.finalAnswer)add('Answer explanation',answer.answerExplanation);
         const guide=answer.calculatorGuide;
         if(guide){
-          add('Calculator technique',[guide.mode,guide.technique,guide.input?'Input: '+guide.input:'',guide.angleMode,guide.note].filter(Boolean).join('\n'));
+          add('Calculator technique',[guide.mode,guide.technique,guide.angleMode,guide.note].filter(Boolean).join('\n'));
+          if(guide.input)add('Calculator expression / sequence',veVaultCalculatorEntry(guide.input));
+          if(guide.expected)add('Expected result',guide.expected);
           if(guide.modelModes){add('Calculator model modes',[guide.modelModes.canon?'Canon F-789SGA: '+guide.modelModes.canon:'',guide.modelModes.casio?'Casio fx-570MS: '+guide.modelModes.casio:'',guide.modelModes.note].filter(Boolean).join('\n'));}
           if(guide.solve){const x=guide.solve;add('Optional SHIFT SOLVE',[x.equation,x.zeroForm?'Equivalent input (expression = 0): '+x.zeroForm:'','Initial X: '+x.initialGuess+' (starting guess only)','Expected X: '+x.expected+' '+x.unit,x.note,x.canon?'Canon F-789SGA: '+x.canon:'',x.casio?'Casio fx-570MS: '+x.casio:'',x.caution].filter(Boolean).join('\n'));}
         }
         add('Common mistakes',answer.commonMistake);
-        body.append(panel);
+        body.append(panel);typesetMath(panel);
       }
       const nav=vePracticePreviewElement('div',undefined,{display:'flex',gap:'8px'});
       const prev=vePracticePreviewButton('Previous',()=>{if(state.index>0&&!state.busy){state.index--;veRenderVaultPracticePreview(state);}});
