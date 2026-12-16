@@ -1272,7 +1272,7 @@
           "id": "F173-1",
           "origin": "original Vault example",
           "originalQuestion": "Forward gain 12 and feedback gain 0.25. Find closed-loop gain.",
-          "question": "Forward gain 12 and feedback gain 0.25. Find closed-loop gain.",
+          "question": "A negative-feedback system has forward gain 12 and feedback gain 0.25. Find closed-loop gain.",
           "revision": "retained",
           "choices": [
             {
@@ -2480,7 +2480,7 @@
           "id": "F194-1",
           "origin": "original Vault example",
           "originalQuestion": "For f(x)=x²−2 on [1,2], find first midpoint and next bracket.",
-          "question": "For f(x)=x²−2 on [1,2], find first midpoint and next bracket.",
+          "question": "For f(x)=x²−2 on [1,2], perform one bisection iteration and give the midpoint and next bracket.",
           "revision": "retained",
           "choices": [
             {
@@ -2539,7 +2539,7 @@
           "id": "F195-1",
           "origin": "original Vault example",
           "originalQuestion": "For f(x)=x²−10, start at x0=3. Find next estimate.",
-          "question": "For f(x)=x²−10, start at x0=3. Find next estimate.",
+          "question": "For f(x)=x²−10, start at x0=3. Find the next Newton–Raphson estimate.",
           "revision": "retained",
           "choices": [
             {
@@ -2597,7 +2597,7 @@
           "id": "F196-1",
           "origin": "original Vault example",
           "originalQuestion": "For f(x)=x²−4 use x0=1, x1=3. Find x2.",
-          "question": "For f(x)=x²−4 use x0=1, x1=3. Find x2.",
+          "question": "For f(x)=x²−4 use x0=1, x1=3. Find x2 using the secant method.",
           "revision": "retained",
           "choices": [
             {
@@ -2655,7 +2655,7 @@
           "id": "F197-1",
           "origin": "original Vault example",
           "originalQuestion": "Approximate integral of x² from 0 to 2 using n=2.",
-          "question": "Approximate integral of x² from 0 to 2 using n=2.",
+          "question": "Approximate the integral of x² from 0 to 2 using the composite trapezoidal rule with n=2 equal subintervals.",
           "revision": "retained",
           "choices": [
             {
@@ -2714,7 +2714,7 @@
           "id": "F198-1",
           "origin": "original Vault example",
           "originalQuestion": "Integrate x² from 0 to 2 with n=2.",
-          "question": "Integrate x² from 0 to 2 with n=2.",
+          "question": "Approximate the integral of x² from 0 to 2 using Simpson's 1/3 rule with n=2 equal subintervals.",
           "revision": "retained",
           "choices": [
             {
@@ -2772,7 +2772,7 @@
           "id": "F199-1",
           "origin": "original Vault example",
           "originalQuestion": "For y′=x+y, y(0)=1, use h=0.1 to estimate y(0.1).",
-          "question": "For y′=x+y, y(0)=1, use h=0.1 to estimate y(0.1).",
+          "question": "For y′=x+y, y(0)=1, use explicit Euler's method with h=0.1 to estimate y(0.1).",
           "revision": "retained",
           "choices": [
             {
