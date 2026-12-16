@@ -5164,6 +5164,7 @@ function veAnswersAgree(question,a,b) {
     function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'Beta / Owner':'🔒 Beta access';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
     function veResetRole(preserveClock=false){
       veClosePracticePreview();
+      document.getElementById('ve-smart-guide-library')?.replaceChildren();
       document.getElementById('ve-scan-diagnostics')?.remove();
       if(!preserveClock){veClockRoleRefresh=null;veSolveClockClear();}else document.getElementById('ve-solve-clock')?.remove();
       const hybrid=document.getElementById('ve-hybrid-stats');if(hybrid){hybrid.open=false;hybrid.querySelectorAll('[data-hybrid]').forEach(e=>e.textContent='0');}
@@ -5867,7 +5868,9 @@ function veAnswersAgree(question,a,b) {
       if(ethics)ethics.hidden=!['THEORY','KNOWLEDGE'].includes(view);
       const references=document.getElementById('ve-vault-study-references');if(references)references.open=false;
 
-      const isGuide = view === 'GUIDES' || view === 'SAVED';
+      const smartGuidePreview=view==='GUIDES'&&veCanUsePrivateFormulas();
+      const isGuide = (view === 'GUIDES' && !smartGuidePreview) || view === 'SAVED';
+      document.getElementById('ve-smart-guide-library')?.classList.toggle('hidden',!smartGuidePreview);
       const isLibrary = ['FORMULA','THEORY','KNOWLEDGE','LABS'].includes(view);
       activeVaultScope=view==='LABS'?'labs':(view==='THEORY'||view==='KNOWLEDGE')?'knowledge':'foundation';
       veHandbookSelected='';veHandbookContext='';
@@ -5891,7 +5894,9 @@ function veAnswersAgree(question,a,b) {
         }
         return;
       }
-      if (isGuide) {
+      if (smartGuidePreview) {
+        veRenderSmartGuideLibrary(true);
+      } else if (isGuide) {
         const u=getActiveUser();
         if(u) renderWorkedSolutions(u);
       } else if (view === 'ENGINEERING') {
