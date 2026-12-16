@@ -24,11 +24,47 @@
     if(!detailPromise)detailPromise=Promise.all(detailSources.map(loadScript)).then(()=>{detailReady=true;}).catch(err=>{detailPromise=null;throw err;});
     return detailPromise;
   };
+  // Owner practice UI and catalogue are not needed on Home or by regular accounts.
+  let practicePromise=null,practiceGeneration=0;
+  const ensurePractice=()=>{
+    if(!practicePromise)practicePromise=loadScript('/data/vault-practice-index.js?v=1')
+      .then(()=>loadScript('/js/vault-practice-preview.js?v=performance-2'))
+      .catch(err=>{practicePromise=null;throw err;});
+    return practicePromise;
+  };
+  const activeVault=()=>{const root=document.getElementById('tab-vault');return root&&!root.classList.contains('hidden')?root:null;};
+  const stillOwner=uid=>!!uid&&currentAuthUser?.id===uid&&veCanUsePrivateFormulas();
+  window.veClosePracticePreview=()=>{practiceGeneration++;};
+  window.veRenderSmartGuideLibrary=function lazyGuides(reset=false){
+    const root=document.getElementById('ve-smart-guide-library'),uid=currentAuthUser?.id;
+    if(!root||!stillOwner(uid)||activeVault()?.dataset.vaultView!=='GUIDES')return;
+    const generation=practiceGeneration;
+    const current=()=>generation===practiceGeneration&&stillOwner(uid)&&activeVault()?.dataset.vaultView==='GUIDES'&&root.isConnected&&!root.classList.contains('hidden');
+    const status=document.createElement('p');status.setAttribute('role','status');status.className='text-sm text-slate-300';status.textContent='Loading Smart Guides…';root.replaceChildren(status);
+    ensurePractice().then(()=>{
+      if(current()&&window.veRenderSmartGuideLibrary!==lazyGuides)window.veRenderSmartGuideLibrary(reset);
+    }).catch(()=>{
+      if(!current())return;
+      status.textContent='Could not load Smart Guides. ';
+      const retry=document.createElement('button');retry.type='button';retry.className='underline text-amber-300';retry.textContent='Retry';retry.onclick=()=>window.veRenderSmartGuideLibrary(reset);status.append(retry);
+    });
+  };
+  window.veOpenVaultPracticePreview=function lazyPractice(cat,title,trigger=document.activeElement){
+    const uid=currentAuthUser?.id,view=activeVault()?.dataset.vaultView;
+    if(!stillOwner(uid)||!view||!['EE','ESAS','MATH'].includes(cat))return;
+    const generation=++practiceGeneration;
+    const current=()=>generation===practiceGeneration&&stillOwner(uid)&&activeVault()?.dataset.vaultView===view&&(!trigger||trigger.isConnected);
+    trigger?.setAttribute('aria-busy','true');
+    return ensurePractice().then(()=>{
+      if(current()&&window.veOpenVaultPracticePreview!==lazyPractice)return window.veOpenVaultPracticePreview(cat,title,trigger);
+    }).catch(()=>{if(current())showToast('Could not load practice. Please try again.');})
+      .finally(()=>trigger?.removeAttribute('aria-busy'));
+  };
   try{
     const views=await Promise.all(['/views/quiz.html?v=owner-mock-1','/views/mock-exam.html?v=quiz-reopen-1'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('View unavailable');return r.text();}));
     for(let i=0;i<views.length;i++){const t=document.createElement('template');t.innerHTML=views[i].trim();const expected=i?'tab-mock':'tab-quiz';if(t.content.firstElementChild?.id!==expected)throw Error('Invalid view');document.getElementById(i?'ve-mock-mount':'ve-quiz-mount').replaceWith(t.content);}
     // App initialization depends on these scripts; preserve execution order.
-    const core=['/js/formula-guide-renderer.js?v=persistent-timer-1','/data/vault.js?v=reader-5','/data/vault-practice-index.js?v=1','/js/scan-access.js?v=owner-scan-lock-1','/js/vault-practice-preview.js?v=performance-2','/js/app.js?v=performance-2','/js/owner-users.js','/js/board-pilot.js?v=quiz-reopen-1','/js/mock-monitor.js?v=owner-mock-1'];
+    const core=['/js/formula-guide-renderer.js?v=persistent-timer-1','/data/vault.js?v=reader-5','/js/scan-access.js?v=owner-scan-lock-1','/js/app.js?v=performance-2','/js/owner-users.js','/js/board-pilot.js?v=quiz-reopen-1','/js/mock-monitor.js?v=owner-mock-1'];
     // Downloads may overlap; app still starts only after all required definitions are available.
     for(const src of core)await loadScript(src);
     setInterval(()=>{const u=getActiveUser();if(u&&veExpireDeck(u)){persistUserProfile(u).catch(()=>{});renderExerciseQuestions(u);}},30000);
