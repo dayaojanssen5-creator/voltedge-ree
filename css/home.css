@@ -99,3 +99,40 @@
   #tab-home>[data-ve-mock-monitor]:not([hidden]) {grid-column:1/-1;grid-row:auto;}
   #tab-home>[data-ve-mock-monitor][hidden] {display:none!important;}
 }
+
+/* Compact Home actions: keep controls readable, not full-card banners. */
+#tab-home .ve-home-card.ve-review,
+#tab-home > .ve-home-card[data-ve-mock-monitor]:not([hidden]) {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;align-content:start;gap:3px 10px;
+  padding:10px 12px;border-radius:12px;min-height:0;
+}
+#tab-home .ve-review > .ve-home-kicker,
+#tab-home > [data-ve-mock-monitor] > .ve-home-kicker {grid-column:1/-1;font-size:11px;line-height:1.3}
+#tab-home .ve-review > h3,
+#tab-home > [data-ve-mock-monitor] > h3 {grid-column:1;font-size:15px;line-height:1.3;margin:0!important}
+#tab-home .ve-review > p,
+#tab-home > [data-ve-mock-monitor] > p {grid-column:1;font-size:12px;line-height:1.35;margin:0}
+#tab-home .ve-review > .ve-home-track {grid-column:1;margin:3px 0 0!important;height:5px}
+#tab-home .ve-review > .ve-home-top {grid-column:1;line-height:1.3;font-size:12px}
+#tab-home .ve-review > .ve-resume,
+#tab-home > [data-ve-mock-monitor] > .ve-resume {
+  grid-column:2;grid-row:2/5;align-self:center;justify-self:end;
+  width:auto;max-width:100%;min-width:0;min-height:44px;
+  margin:0;padding:7px 12px;font-size:13px;line-height:1.25;white-space:normal;
+}
+#tab-home > [data-ve-mock-monitor][hidden] {display:none!important}
+@media(min-width:1024px){
+  #tab-home:not(.hidden):has(> [data-ve-mock-monitor]:not([hidden])) {
+    grid-template-areas:"count ready" "stats goal" "topics topics" "review mock"!important;
+  }
+  #tab-home > [data-ve-mock-monitor]:not([hidden]) {grid-area:mock;grid-column:auto;grid-row:auto}
+  #tab-home .ve-home-card.ve-review,
+  #tab-home > .ve-home-card[data-ve-mock-monitor]:not([hidden]) {padding:10px 12px;align-self:start}
+}
+@media(max-width:420px){
+  #tab-home .ve-home-card.ve-review,
+  #tab-home > .ve-home-card[data-ve-mock-monitor]:not([hidden]) {grid-template-columns:minmax(0,1fr);padding:10px;gap:3px}
+  #tab-home .ve-review > .ve-resume,
+  #tab-home > [data-ve-mock-monitor] > .ve-resume {grid-column:1;grid-row:auto;justify-self:start;margin-top:4px}
+}
