@@ -2521,41 +2521,43 @@
         },
         {
           "id": "F178-3",
-          "approach": "efficiency change",
-          "question": "A 2 m² panel receives 900 W/m². Output falls from 360 W to 270 W. Find new conversion efficiency.",
+          "approach": "output loss from efficiency change",
+          "question": "A 2 m² PV panel receives 900 W/m² irradiance. Conversion efficiency falls from 20% to 15%, with unchanged incident power. Find the decrease in electrical output.",
           "choices": [
             {
               "key": "A",
-              "text": "20%"
+              "text": "270 W"
             },
             {
               "key": "B",
-              "text": "15%"
+              "text": "90 W"
             },
             {
               "key": "C",
-              "text": "25%"
+              "text": "360 W"
             },
             {
               "key": "D",
-              "text": "30%"
+              "text": "5 W"
             }
           ],
           "correctChoice": "B",
           "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
-          "formula": "η=Pout/(GA)",
-          "howToApproach": "Efficiency change: Use new output and unchanged incident power.",
-          "howToUseFormula": "Use new output and unchanged incident power.",
+          "formula": "ΔP=GA(ηold−ηnew)",
+          "howToApproach": "Compute incident power once and multiply by the change in efficiency.",
+          "howToUseFormula": "Compute incident power once and multiply by the change in efficiency.",
           "solutionSteps": [
-            "270/(900×2)=0.15=15%."
+            "Pin=900×2=1800 W",
+            "Δη=0.20−0.15=0.05",
+            "ΔP=1800×0.05=90 W."
           ],
-          "finalAnswer": "15%",
-          "commonMistake": "Do not use original output.",
+          "finalAnswer": "90 W",
+          "commonMistake": "A five-percentage-point drop is not a 5% reduction of the old output.",
           "verification": {
-            "method": "internal derivation and answer-option comparison",
-            "evidence": "270/(900×2)=0.15=15%.",
-            "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed; PEC classroom multipliers not code-certified"
+            "method": "internal derivation and option comparison after method-diversity revision",
+            "evidence": "Pin=900×2=1800 W; Δη=0.20−0.15=0.05; ΔP=1800×0.05=90 W.",
+            "externalReviewer": "not performed",
+            "reviewDate": "2026-12-16"
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2565,7 +2567,8 @@
             "solutionSteps",
             "finalAnswer",
             "commonMistake"
-          ]
+          ],
+          "previousQuestion": "A 2 m² panel receives 900 W/m². Output falls from 360 W to 270 W. Find new conversion efficiency."
         }
       ]
     },
