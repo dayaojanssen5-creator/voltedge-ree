@@ -35,8 +35,8 @@
           ],
           "correctChoice": "D",
           "formula": "S=√3 VLL IL; P=S PF; Q=S√(1−PF²)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use S=√3 VLL IL; P=S PF; Q=S√(1−PF²) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Calculate apparent power from RMS line quantities first, then split into real and positive inductive reactive power.",
+          "howToUseFormula": "Use RMS line values, not phase values; true PF differs from displacement PF with harmonics. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "S=√3×400×20/1000=13.8564",
             "P=0.8S=11.0851",
@@ -55,8 +55,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Do not substitute line voltage directly for phase voltage in the three-phase phase-value formula.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F1-2",
@@ -84,8 +87,8 @@
           ],
           "correctChoice": "C",
           "formula": "PF=P/(√3 VLL IL)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use PF=P/(√3 VLL IL) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Calculate three-phase apparent power before dividing real power by it; keep both quantities in the same units.",
+          "howToUseFormula": "Use RMS line values, not phase values; true PF differs from displacement PF with harmonics. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "P=5.54256 kW",
             "S=√3×400×10/1000=6.9282 kVA",
@@ -104,8 +107,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use apparent power in kVA, not reactive power in kVAR, as the denominator for PF.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F1-3",
@@ -133,8 +139,8 @@
           ],
           "correctChoice": "B",
           "formula": "I=P/(√3 VLL PF)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use I=P/(√3 VLL PF) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Rearrange the total real-power equation for line current, using watts and the given lagging PF.",
+          "howToUseFormula": "Use RMS line values, not phase values; true PF differs from displacement PF with harmonics. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "12000/(√3×230×0.8)=37.6533 A."
           ],
@@ -151,8 +157,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Do not omit √3 or the power factor when solving for line current.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -187,8 +196,8 @@
           ],
           "correctChoice": "C",
           "formula": "P=W1+W2; PF=1/√(1+3[(W1−W2)/P]²)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use P=W1+W2; PF=1/√(1+3[(W1−W2)/P]²) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Two-Wattmeter Method (Power & Angle) model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Keep signed readings; swapping wattmeter labels reverses angle sign. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "P=16 kW",
             "difference=8 kW",
@@ -207,8 +216,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Keep signed readings; swapping wattmeter labels reverses angle sign.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -243,8 +255,8 @@
           ],
           "correctChoice": "B",
           "formula": "Qc=P(tanθ1−tanθ2)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Qc=P(tanθ1−tanθ2) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Power Factor Correction Capacitor kVAR model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Use real kW and signed angles; divide bank kvar among capacitors before converting to capacitance. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "tanθ1=0.6/0.8=0.75",
             "target tanθ2=0",
@@ -263,8 +275,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use real kW and signed angles; divide bank kvar among capacitors before converting to capacitance.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -299,8 +314,8 @@
           ],
           "correctChoice": "A",
           "formula": "fr=1/(2π√LC); Q=2πfr L/R",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use fr=1/(2π√LC); Q=2πfr L/R with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Series RLC Resonance & Quality Factor model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Use farads, not microfarads directly. Series Q is not the parallel RLC Q expression. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "LC=0.1×0.0001=10⁻⁵",
             "fr=50.329 Hz",
@@ -319,8 +334,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use farads, not microfarads directly. Series Q is not the parallel RLC Q expression.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -355,8 +373,8 @@
           ],
           "correctChoice": "D",
           "formula": "ZL=Zth*; Pmax=Vth,rms²/(4Rth)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use ZL=Zth*; Pmax=Vth,rms²/(4Rth) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Maximum Power Transfer Theorem (AC & DC) model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Conjugate the whole impedance, not just resistance; use RMS voltage. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Match conjugate to cancel reactance",
             "Pmax=24²/(4×6)=24 W."
@@ -374,8 +392,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Conjugate the whole impedance, not just resistance; use RMS voltage.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -410,8 +431,8 @@
           ],
           "correctChoice": "C",
           "formula": "Vs=Vp Ns/Np",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Vs=Vp Ns/Np with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Compare primary and secondary turns to obtain the voltage ratio.",
+          "howToUseFormula": "The inverse current ratio assumes ideal power transfer; do not confuse turns ratio direction. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "240×200/800=60 V."
           ],
@@ -428,8 +449,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "The inverse current ratio assumes ideal power transfer; do not confuse turns ratio direction.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F6-2",
@@ -457,8 +481,8 @@
           ],
           "correctChoice": "B",
           "formula": "E=4.44 f N Φmax",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use E=4.44 f N Φmax with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Use peak sinusoidal flux and turns to compute RMS induced voltage.",
+          "howToUseFormula": "The inverse current ratio assumes ideal power transfer; do not confuse turns ratio direction. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "4.44×60×100×0.01=266.4 V."
           ],
@@ -475,8 +499,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "The 4.44 constant uses sinusoidal peak flux and RMS EMF, not RMS flux.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F6-3",
@@ -504,8 +531,8 @@
           ],
           "correctChoice": "A",
           "formula": "Ip=Is Vs/Vp",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Ip=Is Vs/Vp with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Use equal ideal apparent power on both windings to infer the primary current.",
+          "howToUseFormula": "The inverse current ratio assumes ideal power transfer; do not confuse turns ratio direction. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "5×24/240=0.5 A."
           ],
@@ -522,8 +549,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Current ratio is inverse to voltage ratio only for the ideal model.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -558,8 +588,8 @@
           ],
           "correctChoice": "B",
           "formula": "η=Pout/(Pout+Pcore+Pcu)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use η=Pout/(Pout+Pcore+Pcu) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Transformer Voltage Regulation & Efficiency model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Leading PF reverses the reactance term; copper loss scales with load squared. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Pout=10000×0.8=8000 W",
             "η=8000/8300=0.963855."
@@ -577,8 +607,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Leading PF reverses the reactance term; copper loss scales with load squared.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -613,8 +646,8 @@
           ],
           "correctChoice": "A",
           "formula": "Zpu,new=Zpu,old(Snew/Sold)(Vold/Vnew)²",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Zpu,new=Zpu,old(Snew/Sold)(Vold/Vnew)² with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Per-Unit Impedance Base Conversion model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Voltage base ratio is squared and reversed relative to MVA ratio. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "0.08×25/10=0.2 since voltage base unchanged."
           ],
@@ -631,8 +664,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Voltage base ratio is squared and reversed relative to MVA ratio.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -667,8 +703,8 @@
           ],
           "correctChoice": "D",
           "formula": "If,pu=1/Xpu; Ibase=Sbase/(√3 VLL)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use If,pu=1/Xpu; Ibase=Sbase/(√3 VLL) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Symmetrical Three-Phase Fault Current model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Use positive-sequence impedance and consistent bases; not a peak current. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "100000/(√3×13.8)=4183.698 A",
             "×5=20.9185 kA."
@@ -686,8 +722,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use positive-sequence impedance and consistent bases; not a peak current.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -722,8 +761,8 @@
           ],
           "correctChoice": "C",
           "formula": "Ia=3Vf/(Z1+Z2+Z0)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Ia=3Vf/(Z1+Z2+Z0) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Connect all three sequence impedances in series for a bolted ground fault, then multiply the sequence current by three.",
+          "howToUseFormula": "Include three times fault impedance; use phase voltage, not line voltage. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "3/(j0.5)=−j6",
             "magnitude 6 pu."
@@ -741,8 +780,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Include three times fault impedance; use phase voltage, not line voltage.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F10-2",
@@ -770,8 +812,8 @@
           ],
           "correctChoice": "B",
           "formula": "Z0=3Vf/Ia−Z1−Z2",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Z0=3Vf/Ia−Z1−Z2 with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Use the given complex fault current to infer total sequence impedance, then subtract known sequence impedances.",
+          "howToUseFormula": "Include three times fault impedance; use phase voltage, not line voltage. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "3/(−j5)=j0.6",
             "subtract j0.1+j0.1=j0.2",
@@ -790,8 +832,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Divide phasors with their signs intact; the requested impedance is imaginary, not a scalar magnitude.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F10-3",
@@ -819,8 +864,8 @@
           ],
           "correctChoice": "A",
           "formula": "Ia=3Vf/(Z1+Z2+Z0+3Zf)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Ia=3Vf/(Z1+Z2+Z0+3Zf) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Include the fault-path resistance three times before taking the complex denominator magnitude.",
+          "howToUseFormula": "Include three times fault impedance; use phase voltage, not line voltage. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Denominator 0.6+j0.6",
             "magnitude=3/√0.72=3.53553."
@@ -838,8 +883,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Include three times fault impedance; use phase voltage, not line voltage.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -874,8 +922,8 @@
           ],
           "correctChoice": "B",
           "formula": "Ns=120f/P; s=(Ns−Nr)/Ns; fr=sf",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Ns=120f/P; s=(Ns−Nr)/Ns; fr=sf with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Synchronous Speed & Induction Motor Slip model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Use pole count, not pole pairs; slip is a fraction, not percent. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Ns=1800",
             "s=54/1800=0.03",
@@ -894,8 +942,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use pole count, not pole pairs; slip is a fraction, not percent.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -930,8 +981,8 @@
           ],
           "correctChoice": "A",
           "formula": "Pcu=sPag; Pdev=(1−s)Pag",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Pcu=sPag; Pdev=(1−s)Pag with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Induction Motor Power Flow & Torque model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Use air-gap power with synchronous speed in torque; shaft output subtracts mechanical losses. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "0.04×20=0.8",
             "0.96×20=19.2 kW."
@@ -949,8 +1000,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use air-gap power with synchronous speed in torque; shaft output subtracts mechanical losses.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -985,8 +1039,8 @@
           ],
           "correctChoice": "D",
           "formula": "Eg=PΦZN/(60a)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Eg=PΦZN/(60a) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the DC Generator EMF & Motor Back-EMF model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Distinguish motor back EMF from generator terminal voltage; use conductors, not turns. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Simplex lap a=4",
             "4×0.02×600×1200/(60×4)=240."
@@ -1004,8 +1058,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Distinguish motor back EMF from generator terminal voltage; use conductors, not turns.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1040,8 +1097,8 @@
           ],
           "correctChoice": "C",
           "formula": "P=3EV sinδ/Xs",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use P=3EV sinδ/Xs with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Use phase voltage and power angle to calculate total real power.",
+          "howToUseFormula": "Use phase voltages, multiply by three only for balanced total; neglect armature resistance. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "3×120×120×0.5/6=3600 W."
           ],
@@ -1058,8 +1115,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use phase voltages, multiply by three only for balanced total; neglect armature resistance.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F14-2",
@@ -1087,8 +1147,8 @@
           ],
           "correctChoice": "B",
           "formula": "Pmax=3EV/Xs",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Pmax=3EV/Xs with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Find the ideal upper bound by maximizing the sine of torque angle.",
+          "howToUseFormula": "Use phase voltages, multiply by three only for balanced total; neglect armature resistance. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "At ideal power-angle maximum sinδ=1",
             "3×100²/5=6000 W."
@@ -1106,8 +1166,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "The mathematical maximum at 90° is not a recommended operating point.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F14-3",
@@ -1135,8 +1198,8 @@
           ],
           "correctChoice": "A",
           "formula": "Q=3V(E cosδ−V)/Xs",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Q=3V(E cosδ−V)/Xs with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Evaluate generator reactive output from excitation and terminal voltage at zero torque angle.",
+          "howToUseFormula": "Use phase voltages, multiply by three only for balanced total; neglect armature resistance. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "3×100(150−100)/5=3000 var exported."
           ],
@@ -1153,8 +1216,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use phase voltages, multiply by three only for balanced total; neglect armature resistance.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -1189,8 +1255,8 @@
           ],
           "correctChoice": "B",
           "formula": "Vs=Vr+ZIr",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Vs=Vr+ZIr with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Transmission Line ABCD Parameters model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use phasors and consistent current direction; determinant unity assumes reciprocity. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "100+(2+j3)×10=120+j30 V."
           ],
@@ -1207,8 +1273,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use phasors and consistent current direction; determinant unity assumes reciprocity.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1243,8 +1312,8 @@
           ],
           "correctChoice": "A",
           "formula": "Ds=0.7788r; Dm=(Dab Dbc Dca)^(1/3)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Ds=0.7788r; Dm=(Dab Dbc Dca)^(1/3) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Geometric Mean Radius (GMR) & GMD model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "GMR is not physical radius for capacitance; match distance units. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "0.7788×0.01=0.007788",
             "cube root 27=3."
@@ -1262,8 +1331,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "GMR is not physical radius for capacitance; match distance units.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1298,8 +1370,8 @@
           ],
           "correctChoice": "D",
           "formula": "Cn=0.0556/ln(Dm/r)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Cn=0.0556/ln(Dm/r) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Transmission Line Capacitance to Neutral model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use natural log and physical radius; keep F/m and μF/km separate. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "0.0556/ln400=0.009280 μF/km."
           ],
@@ -1316,8 +1388,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use natural log and physical radius; keep F/m and μF/km separate.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1352,8 +1427,8 @@
           ],
           "correctChoice": "C",
           "formula": "SIL=VLL²/Zc",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use SIL=VLL²/Zc with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Use line voltage squared and characteristic impedance to calculate natural power loading.",
+          "howToUseFormula": "Use line-line kV for three-phase SIL; L and C need same length basis. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "230²/400=132.25 MW."
           ],
@@ -1370,8 +1445,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use line-line kV for three-phase SIL; L and C need same length basis.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F18-2",
@@ -1399,8 +1477,8 @@
           ],
           "correctChoice": "B",
           "formula": "I=SIL/(√3 VLL)=VLL/(√3 Zc)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use I=SIL/(√3 VLL)=VLL/(√3 Zc) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Recover RMS line current at surge impedance loading using the phase voltage.",
+          "howToUseFormula": "Use line-line kV for three-phase SIL; L and C need same length basis. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "115000/(√3×250)=265.581 A."
           ],
@@ -1417,8 +1495,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "SIL uses three-phase total power; line current still requires √3 times line voltage.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F18-3",
@@ -1446,8 +1527,8 @@
           ],
           "correctChoice": "A",
           "formula": "Zc=VLL²/SIL",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Zc=VLL²/SIL with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Rearrange natural loading to solve for characteristic impedance.",
+          "howToUseFormula": "Use line-line kV for three-phase SIL; L and C need same length basis. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "230²/100=529 Ω."
           ],
@@ -1464,8 +1545,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use line-line kV for three-phase SIL; L and C need same length basis.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -1500,8 +1584,8 @@
           ],
           "correctChoice": "B",
           "formula": "RY=RΔ/3",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use RY=RΔ/3 with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Delta-Wye & Wye-Delta Impedance Transform model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Match each star arm to its adjacent delta branches and opposite denominator on reversal. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "18/3=6 Ω."
           ],
@@ -1518,8 +1602,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Match each star arm to its adjacent delta branches and opposite denominator on reversal.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1554,8 +1641,8 @@
           ],
           "correctChoice": "A",
           "formula": "a=cos120°+j sin120°",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use a=cos120°+j sin120° with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Symmetrical Components Operator \"a\" model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Rotation sequence depends on sign convention; use exact sin120° when precision matters. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "10(−1/2+j√3/2)=−5+j8.660."
           ],
@@ -1572,8 +1659,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Rotation sequence depends on sign convention; use exact sin120° when precision matters.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1608,8 +1698,8 @@
           ],
           "correctChoice": "D",
           "formula": "E=I/d² at normal incidence",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use E=I/d² at normal incidence with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "At normal incidence use inverse-square illuminance directly.",
+          "howToUseFormula": "Angle is measured to surface normal, not the surface; use slant distance. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "500/25=20 lx."
           ],
@@ -1626,8 +1716,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Angle is measured to surface normal, not the surface; use slant distance.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F21-2",
@@ -1655,8 +1748,8 @@
           ],
           "correctChoice": "C",
           "formula": "E=I cosθ/d²",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use E=I cosθ/d² with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Account for oblique incidence with the cosine of the angle to the surface normal.",
+          "howToUseFormula": "Angle is measured to surface normal, not the surface; use slant distance. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "200×cos60°/4²=6.25 lx."
           ],
@@ -1673,8 +1766,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Angle is measured to surface normal, not the surface; use slant distance.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F21-3",
@@ -1702,8 +1798,8 @@
           ],
           "correctChoice": "B",
           "formula": "E=Ih/d³ for horizontal surface",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use E=Ih/d³ for horizontal surface with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Calculate the slant distance from horizontal offset and height before applying the cosine correction.",
+          "howToUseFormula": "Angle is measured to surface normal, not the surface; use slant distance. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "d=√(3²+4²)=5 m",
             "E=300×3/125=7.2 lx."
@@ -1721,8 +1817,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use slant distance for inverse-square attenuation and vertical height only for the cosine factor.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -1757,8 +1856,8 @@
           ],
           "correctChoice": "C",
           "formula": "N=ceil(EA/[F CU LLF])",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use N=ceil(EA/[F CU LLF]) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Lumen Method (Indoor Lighting Design) model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Divide by lamps per fixture only if using lumens per lamp; round up. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "12000/(3000×0.6×0.8)=8.3333",
             "round up to 9."
@@ -1776,8 +1875,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Divide by lamps per fixture only if using lumens per lamp; round up.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1812,8 +1914,8 @@
           ],
           "correctChoice": "B",
           "formula": "τ=RC",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use τ=RC with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the RC & RL First-Order Transient Response model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use post-switch equivalent resistance seen by storage element; initial state may not be zero. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2000×50×10⁻⁶=0.1 s."
           ],
@@ -1830,8 +1932,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use post-switch equivalent resistance seen by storage element; initial state may not be zero.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1866,8 +1971,8 @@
           ],
           "correctChoice": "A",
           "formula": "W=½LI²",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use W=½LI² with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Energy Stored in Inductor & Capacitor model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Convert mH and μF; current or voltage is squared. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "0.5×0.2×25=2.5 J."
           ],
@@ -1884,8 +1989,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Convert mH and μF; current or voltage is squared.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1920,8 +2028,8 @@
           ],
           "correctChoice": "D",
           "formula": "Φ=NI/ℜ",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Φ=NI/ℜ with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Magnetic Circuit Ohm's Law & Reluctance model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Air gaps can dominate reluctance; constant permeability assumes linear material. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "400/200000=0.002 Wb."
           ],
@@ -1938,8 +2046,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Air gaps can dominate reluctance; constant permeability assumes linear material.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1974,8 +2085,8 @@
           ],
           "correctChoice": "C",
           "formula": "IC1=IC2; P1+P2=100",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use IC1=IC2; P1+P2=100 with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Economic Dispatch (Equal Incremental Cost) model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Equal incremental cost alone ignores losses and generator limits. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "10+0.02P1=8+0.04(100−P1)",
             "P1=2/0.06",
@@ -1994,8 +2105,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Equal incremental cost alone ignores losses and generator limits.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2030,8 +2144,8 @@
           ],
           "correctChoice": "B",
           "formula": "LF=E/(T MD); DF=MD/connected load",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use LF=E/(T MD); DF=MD/connected load with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Load Factor, Demand Factor & Diversity Factor model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Average, coincident peak and connected load are different denominators. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "720/(24×50)=0.6",
             "50/100=0.5."
@@ -2049,8 +2163,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Average, coincident peak and connected load are different denominators.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2085,8 +2202,8 @@
           ],
           "correctChoice": "A",
           "formula": "δ∝1/√f in good-conductor approximation",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use δ∝1/√f in good-conductor approximation with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Skin Effect & DC-to-AC Resistance Ratio model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Skin depth alone does not give AC-to-DC resistance ratio. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "√(50/200)=0.5."
           ],
@@ -2103,8 +2220,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Skin depth alone does not give AC-to-DC resistance ratio.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2139,8 +2259,8 @@
           ],
           "correctChoice": "D",
           "formula": "Sauto=Stwo Vhigh/Vseries",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Sauto=Stwo Vhigh/Vseries with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Autotransformer Rating Advantage model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use the actual shared and series winding ratings; equal terminal voltages make the ideal ratio singular. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "10×240/(240−200)=60 kVA."
           ],
@@ -2157,8 +2277,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use the actual shared and series winding ratings; equal terminal voltages make the ideal ratio singular.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2193,8 +2316,8 @@
           ],
           "correctChoice": "C",
           "formula": "If,line=√3 Vf/magnitude(Z1+Z2)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use If,line=√3 Vf/magnitude(Z1+Z2) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Calculate the positive/negative-sequence series denominator and multiply the sequence current magnitude by √3.",
+          "howToUseFormula": "Line fault uses positive and negative sequences, not zero sequence; check phasor signs. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "√3/0.4=4.33013 pu."
           ],
@@ -2211,8 +2334,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Line fault uses positive and negative sequences, not zero sequence; check phasor signs.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F30-2",
@@ -2240,8 +2366,8 @@
           ],
           "correctChoice": "B",
           "formula": "I1=Vf/(Z1+Z2); I2=−I1",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use I1=Vf/(Z1+Z2); I2=−I1 with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Use phase-a reference sequence phasors: zero sequence vanishes and negative sequence is opposite positive sequence.",
+          "howToUseFormula": "Line fault uses positive and negative sequences, not zero sequence; check phasor signs. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "1/(j0.2)=−j5",
             "I2=+j5."
@@ -2259,8 +2385,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Do not interchange sequence phasors with actual faulted-phase currents.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F30-3",
@@ -2288,8 +2417,8 @@
           ],
           "correctChoice": "A",
           "formula": "If,line=√3 Vf/magnitude(Z1+Z2+Zf)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use If,line=√3 Vf/magnitude(Z1+Z2+Zf) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Include the specified impedance between faulted lines once, then take the resulting phasor magnitude.",
+          "howToUseFormula": "Line fault uses positive and negative sequences, not zero sequence; check phasor signs. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "√3/√(0.2²+0.5²)=3.21634."
           ],
@@ -2306,8 +2435,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Line fault uses positive and negative sequences, not zero sequence; check phasor signs.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2342,8 +2474,8 @@
           ],
           "correctChoice": "B",
           "formula": "VD=2KIL/CM",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use VD=2KIL/CM with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the PEC Voltage Drop (Single-Phase & Three-Phase) model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use one-way length and matching K units; approximation neglects reactance. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2×12×20×50/10000=2.4 V."
           ],
@@ -2360,8 +2492,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use one-way length and matching K units; approximation neglects reactance.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2396,8 +2531,8 @@
           ],
           "correctChoice": "A",
           "formula": "Icond=1.25 FLC; Ibound=2.5 FLC (stipulated)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Icond=1.25 FLC; Ibound=2.5 FLC (stipulated) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the PEC Motor Branch Circuit Conductor & OCPD model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Do not confuse conductor minimum with protective-device maximum; confirm official code. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "1.25×20=25",
             "2.5×20=50."
@@ -2415,8 +2550,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Do not confuse conductor minimum with protective-device maximum; confirm official code.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2451,8 +2589,8 @@
           ],
           "correctChoice": "D",
           "formula": "Imin=1.25 Ic+Inc (stipulated)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Imin=1.25 Ic+Inc (stipulated) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the PEC Continuous vs. Non-Continuous Load Sizing model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Do not apply multiplier to all loads indiscriminately; verify code and exceptions. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1.25×16+5=25 A."
           ],
@@ -2469,8 +2607,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Do not apply multiplier to all loads indiscriminately; verify code and exceptions.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2505,8 +2646,8 @@
           ],
           "correctChoice": "C",
           "formula": "F=P(1+i)^n",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use F=P(1+i)^n with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Use the effective periodic growth factor raised to the number of years.",
+          "howToUseFormula": "Match interest rate to compounding periods; percent must be decimal. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "10000×1.05³=11576.25."
           ],
@@ -2523,8 +2664,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Match interest rate to compounding periods; percent must be decimal.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F34-2",
@@ -2552,8 +2696,8 @@
           ],
           "correctChoice": "B",
           "formula": "ieff=(1+j/m)^m−1",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use ieff=(1+j/m)^m−1 with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Convert nominal annual rate to quarterly rate, compound four periods and subtract one.",
+          "howToUseFormula": "Match interest rate to compounding periods; percent must be decimal. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "(1+0.04/4)^4−1=0.04060401."
           ],
@@ -2570,8 +2714,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Nominal annual rate is not the effective annual rate.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F34-3",
@@ -2599,8 +2746,8 @@
           ],
           "correctChoice": "A",
           "formula": "P=Fe^(−rt)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use P=Fe^(−rt) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Discount the future value using the continuous exponential factor rather than discrete compounding.",
+          "howToUseFormula": "Match interest rate to compounding periods; percent must be decimal. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "10000e^(−0.05×3)=8607.0798."
           ],
@@ -2617,8 +2764,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Do not use discrete compounding when the problem expressly states continuous compounding.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2653,8 +2803,8 @@
           ],
           "correctChoice": "B",
           "formula": "F=A[(1+i)^n−1]/i",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use F=A[(1+i)^n−1]/i with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Uniform Series (Annuity) Present & Future Worth model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Ordinary annuity pays at period end; beginning payments need annuity-due factor. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "5000(1.331−1)/0.1=16550."
           ],
@@ -2671,8 +2821,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Ordinary annuity pays at period end; beginning payments need annuity-due factor.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2707,8 +2860,8 @@
           ],
           "correctChoice": "A",
           "formula": "D=(C−S)/n",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use D=(C−S)/n with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Straight-Line & Declining Balance Depreciation model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Depreciation cannot reduce book value below applicable salvage floor. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "(120000−20000)/5=20000."
           ],
@@ -2725,8 +2878,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Depreciation cannot reduce book value below applicable salvage floor.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2761,8 +2917,8 @@
           ],
           "correctChoice": "D",
           "formula": "QBE=F/(p−v)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use QBE=F/(p−v) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Break-Even Point (Engineering Economy) model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Contribution margin must be positive; round units up if indivisible. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "60000/(500−300)=300."
           ],
@@ -2779,8 +2935,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Contribution margin must be positive; round units up if indivisible.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2815,8 +2974,8 @@
           ],
           "correctChoice": "C",
           "formula": "ΔU=Q−Wby",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use ΔU=Q−Wby with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Ideal Gas Law & First Law of Thermodynamics model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use absolute pressure and kelvin; first-law sign convention matters. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "300−120=180 kJ."
           ],
@@ -2833,8 +2992,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use absolute pressure and kelvin; first-law sign convention matters.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2869,8 +3031,8 @@
           ],
           "correctChoice": "B",
           "formula": "W=P1V1 ln(V2/V1)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use W=P1V1 ln(V2/V1) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Polytropic, Isothermal & Adiabatic Processes model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "n=1 requires logarithmic work; adiabatic exponent equals gamma only under appropriate conditions. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "200×0.1×ln2=13.8629 kJ."
           ],
@@ -2887,8 +3049,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "n=1 requires logarithmic work; adiabatic exponent equals gamma only under appropriate conditions.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2923,8 +3088,8 @@
           ],
           "correctChoice": "A",
           "formula": "ηCarnot=1−Tc/Th",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use ηCarnot=1−Tc/Th with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Carnot Heat Engine & Refrigerator COP model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use kelvin, not Celsius; refrigerator and heat-pump COP differ. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1−300/600=0.5."
           ],
@@ -2941,8 +3106,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use kelvin, not Celsius; refrigerator and heat-pump COP differ.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2977,8 +3145,8 @@
           ],
           "correctChoice": "D",
           "formula": "A1v1=A2v2",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use A1v1=A2v2 with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Use conservation of volume flow between the two cross sections.",
+          "howToUseFormula": "Include pump/turbine head separately when present; Bernoulli assumptions matter. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "0.04×2/0.01=8 m/s."
           ],
@@ -2995,8 +3163,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Include pump/turbine head separately when present; Bernoulli assumptions matter.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F41-2",
@@ -3024,8 +3195,8 @@
           ],
           "correctChoice": "C",
           "formula": "A=Q/v",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use A=Q/v with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Invert the volume-flow relation to find pipe area.",
+          "howToUseFormula": "Include pump/turbine head separately when present; Bernoulli assumptions matter. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "0.03/2=0.015 m²."
           ],
@@ -3042,8 +3213,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Include pump/turbine head separately when present; Bernoulli assumptions matter.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F41-3",
@@ -3071,8 +3245,8 @@
           ],
           "correctChoice": "B",
           "formula": "Δp=ρg hL",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Δp=ρg hL with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Convert friction head into equivalent pressure loss using liquid density and gravity.",
+          "howToUseFormula": "Include pump/turbine head separately when present; Bernoulli assumptions matter. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1000×9.81×3=29430 Pa."
           ],
@@ -3089,8 +3263,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Pressure loss equals ρgh only in the stated equivalent-head relationship.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3125,8 +3302,8 @@
           ],
           "correctChoice": "C",
           "formula": "hf=fD(L/D)v²/(2g)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use hf=fD(L/D)v²/(2g) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Darcy-Weisbach Pipe Head Loss & Reynolds Number model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use Darcy, not Fanning friction factor; dynamic and kinematic viscosity differ. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "0.02×500×4/19.62=2.03874 m."
           ],
@@ -3143,8 +3320,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use Darcy, not Fanning friction factor; dynamic and kinematic viscosity differ.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3179,8 +3359,8 @@
           ],
           "correctChoice": "B",
           "formula": "ΔL=FL/(AE)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use ΔL=FL/(AE) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Strength of Materials: Axial Stress, Strain & Hooke's Law model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use consistent cross-sectional units and linear-elastic assumptions. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "40000×2/(400×10⁻⁶×200×10⁹)=0.001 m."
           ],
@@ -3197,8 +3377,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use consistent cross-sectional units and linear-elastic assumptions.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3233,8 +3416,8 @@
           ],
           "correctChoice": "A",
           "formula": "τmax=16T/(πd³)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use τmax=16T/(πd³) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Torsion in Circular Shafts & Beam Bending Stress model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use polar J for torsion and area I for bending; twist in radians. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "16×100/(π×0.04³)=7.95775×10⁶ Pa."
           ],
@@ -3251,8 +3434,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use polar J for torsion and area I for bending; twist in radians.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3287,8 +3473,8 @@
           ],
           "correctChoice": "D",
           "formula": "H=v0²sin²θ/(2g)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use H=v0²sin²θ/(2g) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Resolve initial velocity vertically; at the highest point the vertical speed is zero.",
+          "howToUseFormula": "Equal launch/landing elevations required for range and total-time shortcut. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "400×0.25/(19.62)=5.09684 m."
           ],
@@ -3305,8 +3491,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Equal launch/landing elevations required for range and total-time shortcut.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F45-2",
@@ -3334,8 +3523,8 @@
           ],
           "correctChoice": "C",
           "formula": "v²=v0²−2gΔh",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use v²=v0²−2gΔh with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Use mechanical energy conservation to obtain the speed at a specified elevation.",
+          "howToUseFormula": "Equal launch/landing elevations required for range and total-time shortcut. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "400−2×10×10=200",
             "speed=√200=14.142 m/s."
@@ -3353,8 +3542,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use total speed from energy, not vertical velocity alone.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F45-3",
@@ -3382,8 +3574,8 @@
           ],
           "correctChoice": "B",
           "formula": "v=√(Rg/sin2θ)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use v=√(Rg/sin2θ) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Invert the equal-elevation projectile range relation for launch speed.",
+          "howToUseFormula": "Equal launch/landing elevations required for range and total-time shortcut. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "√(40×9.81/sin60°)=21.28625 m/s."
           ],
@@ -3400,8 +3592,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Equal launch/landing elevations required for range and total-time shortcut.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3436,8 +3631,8 @@
           ],
           "correctChoice": "C",
           "formula": "Favg=m(v−u)/Δt",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Favg=m(v−u)/Δt with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Work, Kinetic Energy & Impulse-Momentum model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Impulse uses net force averaged over time; energy and momentum are distinct. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2(7−3)/2=4 N."
           ],
@@ -3454,8 +3649,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Impulse uses net force averaged over time; energy and momentum are distinct.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3490,8 +3688,8 @@
           ],
           "correctChoice": "B",
           "formula": "M1V1=M2V2",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use M1V1=M2V2 with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Chemistry: Molarity, Molality & Dilution model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Molarity uses solution volume; molality uses solvent mass; pH depends on activity. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "V1=0.2×250/1.0=50 mL."
           ],
@@ -3508,8 +3706,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Molarity uses solution volume; molality uses solvent mass; pH depends on activity.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3544,8 +3745,8 @@
           ],
           "correctChoice": "A",
           "formula": "IC=βIB; IE=IC+IB",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use IC=βIB; IE=IC+IB with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Use active-region current gain and add base current to collector current for emitter current.",
+          "howToUseFormula": "Gain relationships assume active region; saturation invalidates simple beta model. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "100×0.04=4 mA",
             "IE=4+0.04=4.04 mA."
@@ -3563,8 +3764,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Gain relationships assume active region; saturation invalidates simple beta model.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F48-2",
@@ -3592,8 +3796,8 @@
           ],
           "correctChoice": "D",
           "formula": "β=IC/IB",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use β=IC/IB with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Use collector-to-base current ratio after converting both to identical units.",
+          "howToUseFormula": "Gain relationships assume active region; saturation invalidates simple beta model. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "IC=2 mA",
             "IB=0.025 mA",
@@ -3612,8 +3816,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Gain relationships assume active region; saturation invalidates simple beta model.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F48-3",
@@ -3641,8 +3848,8 @@
           ],
           "correctChoice": "C",
           "formula": "IC=αIE; IB=IE−IC; β=IC/IB",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use IC=αIE; IB=IE−IC; β=IC/IB with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Find collector current from alpha and emitter current, then use the remaining base current to compute beta.",
+          "howToUseFormula": "Gain relationships assume active region; saturation invalidates simple beta model. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "IC=0.98×5=4.9 mA",
             "IB=0.1 mA",
@@ -3661,8 +3868,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Alpha is IC/IE, while beta is IC/IB.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3697,8 +3907,8 @@
           ],
           "correctChoice": "D",
           "formula": "Vo=−Rf/Rin×Vin",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Vo=−Rf/Rin×Vin with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Identify the inverting configuration and calculate the signed output from resistor ratio.",
+          "howToUseFormula": "Identify input terminal and output limits; ideal gain assumes negative feedback. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "−50/10×0.4=−2 V."
           ],
@@ -3715,8 +3925,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Identify input terminal and output limits; ideal gain assumes negative feedback.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F49-2",
@@ -3744,8 +3957,8 @@
           ],
           "correctChoice": "C",
           "formula": "Vo=(1+Rf/Rg)Vin",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Vo=(1+Rf/Rg)Vin with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Use the noninverting gain including its unity term.",
+          "howToUseFormula": "Identify input terminal and output limits; ideal gain assumes negative feedback. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "(1+30/10)×0.25=1 V."
           ],
@@ -3762,8 +3975,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Identify input terminal and output limits; ideal gain assumes negative feedback.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F49-3",
@@ -3791,8 +4007,8 @@
           ],
           "correctChoice": "B",
           "formula": "Rf=−Vo Rin/Vin",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use Rf=−Vo Rin/Vin with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Invert the signed gain relation to choose a feedback resistance for the required output.",
+          "howToUseFormula": "Identify input terminal and output limits; ideal gain assumes negative feedback. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "−(−3.2)×5/0.4=40 kΩ."
           ],
@@ -3809,8 +4025,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Do not treat the negative gain as a negative physical resistance.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3845,8 +4064,8 @@
           ],
           "correctChoice": "C",
           "formula": "C=B log₂(1+SNR)",
-          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
-          "howToUseFormula": "Use C=B log₂(1+SNR) with the given values; the substitution below demonstrates the application.",
+          "howToApproach": "Apply the Shannon-Hartley Channel Capacity & Decibels model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Convert SNR dB to linear before capacity; voltage dB assumes equal impedances. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "3000 log₂16=12000 bit/s."
           ],
@@ -3863,8 +4082,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Convert SNR dB to linear before capacity; voltage dB assumes equal impedances.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     }
