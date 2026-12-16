@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "question-writing phase only; solutions, independent review and integration pending",
+  "status": "122 mathematics questions now have worked solutions, formula guidance and internal answer recalculation; independent option review and integration pending",
   "sourceVaultBlob": "e3484e87c1ddc8b29baa084e2fe423a3efa2c50b",
   "createdDate": "2026-12-16",
   "questionCount": 122,
@@ -35,7 +35,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "(sin u)′=cos u·u′",
+          "howToApproach": "Identify the inside function u=3x².",
+          "howToUseFormula": "Identify the inside function u=3x². Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "Differentiate u: u′=6x",
+            "multiply by cos u."
+          ],
+          "finalAnswer": "6x cos(3x²)",
+          "commonMistake": "Do not omit the inner derivative.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F59-3",
@@ -60,7 +83,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "(ln u)′=u′/u",
+          "howToApproach": "Treat 1+x² as one positive argument.",
+          "howToUseFormula": "Treat 1+x² as one positive argument. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "u′=2x",
+            "divide by u=1+x²."
+          ],
+          "finalAnswer": "2x/(1+x²)",
+          "commonMistake": "The derivative of ln u is not 1/u alone when u depends on x.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F59-4",
@@ -85,7 +131,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "(e^(at))′=ae^(at)",
+          "howToApproach": "Differentiate the current before inserting time.",
+          "howToUseFormula": "Differentiate the current before inserting time. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "di/dt=−16e^(−2t)",
+            "at t=0, e⁰=1."
+          ],
+          "finalAnswer": "−16 A/s",
+          "commonMistake": "The negative sign means current is falling.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F59-5",
@@ -110,7 +179,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "2x+2y y′=0",
+          "howToApproach": "Differentiate both sides with respect to x, treating y as dependent.",
+          "howToUseFormula": "Differentiate both sides with respect to x, treating y as dependent. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "y′=−x/y",
+            "at (3,4), y′=−3/4."
+          ],
+          "finalAnswer": "−3/4",
+          "commonMistake": "Include y′ when differentiating y².",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -144,7 +236,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "lim f/g=lim f′/g′ for applicable ∞/∞ form",
+          "howToApproach": "Recognize ∞/∞ and differentiate numerator and denominator separately.",
+          "howToUseFormula": "Recognize ∞/∞ and differentiate numerator and denominator separately. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "ln x/x → (1/x)/1",
+            "limit of 1/x as x→∞ is zero."
+          ],
+          "finalAnswer": "0",
+          "commonMistake": "Do not differentiate the original quotient using the quotient rule.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F60-3",
@@ -169,7 +284,32 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "L’Hôpital for 0/0",
+          "howToApproach": "Both numerator and denominator vanish; repeat once if needed.",
+          "howToUseFormula": "Both numerator and denominator vanish; repeat once if needed. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "First derivative ratio=(e^x−1)/(2x)",
+            "still 0/0",
+            "second ratio=e^x/2",
+            "at x=0 gives 1/2."
+          ],
+          "finalAnswer": "1/2",
+          "commonMistake": "One application does not resolve the indeterminate form.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -203,7 +343,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "∫xⁿdx=x^(n+1)/(n+1)+C; ∫dx/x=ln|x|+C",
+          "howToApproach": "Separate the polynomial and reciprocal terms.",
+          "howToUseFormula": "Separate the polynomial and reciprocal terms. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "∫3x²dx=x³",
+            "∫2/x dx=2ln x since x>0."
+          ],
+          "finalAnswer": "x³+2ln x+C",
+          "commonMistake": "The power rule excludes exponent −1.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F61-3",
@@ -228,7 +391,29 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "∫cos x dx=sin x",
+          "howToApproach": "Evaluate the antiderivative at both endpoints in radians.",
+          "howToUseFormula": "Evaluate the antiderivative at both endpoints in radians. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "sin(π/2)−sin0=1−0."
+          ],
+          "finalAnswer": "1",
+          "commonMistake": "Use radians and subtract the lower endpoint.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F61-4",
@@ -253,7 +438,31 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "∫u dv=uv−∫v du",
+          "howToApproach": "Take u=ln x, dv=dx.",
+          "howToUseFormula": "Take u=ln x, dv=dx. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "du=dx/x",
+            "v=x",
+            "∫ln x dx=x ln x−∫1 dx."
+          ],
+          "finalAnswer": "x ln x−x+C",
+          "commonMistake": "Do not omit the −x term or constant.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F61-5",
@@ -278,7 +487,31 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "∫u dv=uv−∫v du",
+          "howToApproach": "Use polynomial as u; integrate by parts twice.",
+          "howToUseFormula": "Use polynomial as u; integrate by parts twice. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "∫x²e^x dx=x²e^x−2∫xe^x dx",
+            "∫xe^x dx=xe^x−e^x",
+            "substitute and factor."
+          ],
+          "finalAnswer": "e^x(x²−2x+2)+C",
+          "commonMistake": "Keep the alternating signs and the second factor of 2.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -312,7 +545,32 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "IF=e^(∫P dx); (IF·y)′=IF·Q",
+          "howToApproach": "For x>0, integrating factor is x.",
+          "howToUseFormula": "For x>0, integrating factor is x. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "(xy)′=2x",
+            "xy=x²+C",
+            "y=x+C/x",
+            "y(1)=0 ⇒ C=−1."
+          ],
+          "finalAnswer": "y=x−1/x",
+          "commonMistake": "Apply the initial condition after integrating.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F62-3",
@@ -337,7 +595,31 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "IF=e^(∫P dt)",
+          "howToApproach": "Use e^t to convert the left side to a product derivative.",
+          "howToUseFormula": "Use e^t to convert the left side to a product derivative. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "(e^t y)′=1",
+            "e^t y=t+C",
+            "y(0)=2 ⇒ C=2."
+          ],
+          "finalAnswer": "y=(t+2)e^(−t)",
+          "commonMistake": "The forcing term is not a homogeneous solution.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -371,7 +653,32 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Characteristic equation r²−1=0",
+          "howToApproach": "Use distinct roots r=±1 and both initial conditions.",
+          "howToUseFormula": "Use distinct roots r=±1 and both initial conditions. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "y=Ae^t+Be^(−t)",
+            "A+B=0",
+            "A−B=2",
+            "A=1,B=−1."
+          ],
+          "finalAnswer": "y=e^t−e^(−t)",
+          "commonMistake": "The derivative of e^(−t) introduces a negative sign.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F63-5",
@@ -396,7 +703,31 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Repeated root: y=(A+Bt)e^(rt)",
+          "howToApproach": "Solve (r+3)²=0 and apply initial data.",
+          "howToUseFormula": "Solve (r+3)²=0 and apply initial data. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "y=(A+Bt)e^(−3t)",
+            "A=2",
+            "y′(0)=B−3A=1 ⇒ B=7."
+          ],
+          "finalAnswer": "y=(2+7t)e^(−3t)",
+          "commonMistake": "Repeated roots need the independent t e^(rt) term.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -430,7 +761,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "L{u(t−a)}=e^(−as)/s, Re(s)>0",
+          "howToApproach": "A delayed unit step is zero until t=2.",
+          "howToUseFormula": "A delayed unit step is zero until t=2. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "Integrate e^(−st) from 2 to ∞",
+            "the result is e^(−2s)/s."
+          ],
+          "finalAnswer": "e^(−2s)/s",
+          "commonMistake": "A delay uses a negative exponent, not s+2.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F64-5",
@@ -455,7 +809,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "1/[(s+a)(s+b)]=[1/(s+a)−1/(s+b)]/(b−a)",
+          "howToApproach": "Decompose into two simple poles.",
+          "howToUseFormula": "Decompose into two simple poles. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "A=1/2, B=−1/2",
+            "inverse transform of 1/(s+a) is e^(−at)."
+          ],
+          "finalAnswer": "(e^(−t)−e^(−3t))/2",
+          "commonMistake": "Preserve the factor 1/2 and minus sign.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -489,7 +866,32 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "cosθ=(u·v)/(|u||v|)",
+          "howToApproach": "Use the dot product and both vector magnitudes.",
+          "howToUseFormula": "Use the dot product and both vector magnitudes. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "u·v=1",
+            "|u|=1",
+            "|v|=√2",
+            "θ=arccos(1/√2)."
+          ],
+          "finalAnswer": "45°",
+          "commonMistake": "Do not use unnormalized dot product as cosine.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F65-3",
@@ -514,7 +916,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "u×v=(u_yv_z−u_zv_y,u_zv_x−u_xv_z,u_xv_y−u_yv_x)",
+          "howToApproach": "Use right-hand orientation or component formula.",
+          "howToUseFormula": "Use right-hand orientation or component formula. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "First two components zero",
+            "z=2×3−0=6."
+          ],
+          "finalAnswer": "(0,0,6)",
+          "commonMistake": "Reversing operand order reverses the sign.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F65-4",
@@ -539,7 +964,31 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "comp_v u=(u·v)/|v|",
+          "howToApproach": "Use scalar projection, not vector projection.",
+          "howToUseFormula": "Use scalar projection, not vector projection. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "u·v=8",
+            "|v|=2",
+            "8/2=4."
+          ],
+          "finalAnswer": "4",
+          "commonMistake": "Do not divide by |v|² for the scalar projection.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F65-5",
@@ -564,7 +1013,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Area=|u×v|/2",
+          "howToApproach": "Cross product gives parallelogram area, then halve.",
+          "howToUseFormula": "Cross product gives parallelogram area, then halve. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "u×v=(0,0,20)",
+            "triangle area=20/2."
+          ],
+          "finalAnswer": "10 square units",
+          "commonMistake": "Do not report the full parallelogram area.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -598,7 +1070,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "det[[a,b],[c,d]]=ad−bc",
+          "howToApproach": "A singular matrix has zero determinant.",
+          "howToUseFormula": "A singular matrix has zero determinant. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "6k−2×3=0",
+            "6k=6."
+          ],
+          "finalAnswer": "1",
+          "commonMistake": "Use subtraction of diagonal products.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F66-5",
@@ -623,7 +1118,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "A⁻¹=(1/det A)[[d,−b],[−c,a]]",
+          "howToApproach": "Calculate determinant and adjugate.",
+          "howToUseFormula": "Calculate determinant and adjugate. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "det=2−1=1",
+            "interchange diagonals and negate off-diagonal entries."
+          ],
+          "finalAnswer": "[[1,−1],[−1,2]]",
+          "commonMistake": "Verify by multiplying to obtain the identity matrix.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -657,7 +1175,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "P(n,r)=n!/(n−r)!",
+          "howToApproach": "Positions are distinct, so order matters.",
+          "howToUseFormula": "Positions are distinct, so order matters. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "8 choices, then 7, then 6",
+            "product=336."
+          ],
+          "finalAnswer": "336",
+          "commonMistake": "Do not divide by 3! as in combinations.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F67-3",
@@ -682,7 +1223,29 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "n!/(n₁!n₂!⋯)",
+          "howToApproach": "Count repeated letters L and E, each appearing twice.",
+          "howToUseFormula": "Count repeated letters L and E, each appearing twice. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "5!/(2!2!)=120/4=30."
+          ],
+          "finalAnswer": "30",
+          "commonMistake": "Divide for each repeated letter group.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F67-4",
@@ -707,7 +1270,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "P(X=k)=C(n,k)p^k(1−p)^(n−k)",
+          "howToApproach": "Use the binomial model for exactly three successes.",
+          "howToUseFormula": "Use the binomial model for exactly three successes. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "C(4,3)=4",
+            "(0.5)^3(0.5)=1/16",
+            "4/16=0.25."
+          ],
+          "finalAnswer": "0.25",
+          "commonMistake": "Exactly three is not at least three.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F67-5",
@@ -732,7 +1319,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "P(at least one)=1−P(none)",
+          "howToApproach": "Use complement and independent survival probabilities.",
+          "howToUseFormula": "Use complement and independent survival probabilities. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "P(none)=0.9³=0.729",
+            "complement=0.271."
+          ],
+          "finalAnswer": "0.271",
+          "commonMistake": "Do not sum the three failure probabilities directly.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -766,7 +1376,29 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "z=(x−μ)/σ ⇒ x=μ+zσ",
+          "howToApproach": "Translate z into distance from mean.",
+          "howToUseFormula": "Translate z into distance from mean. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "x=50+(−1.5)(8)=50−12."
+          ],
+          "finalAnswer": "38",
+          "commonMistake": "Negative z means below the mean.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F68-3",
@@ -791,7 +1423,32 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "s²=Σ(x−x̄)²/(n−1)",
+          "howToApproach": "Use sample rather than population variance.",
+          "howToUseFormula": "Use sample rather than population variance. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "Mean=4",
+            "squared deviations=4,0,4",
+            "sum 8",
+            "divide by 2."
+          ],
+          "finalAnswer": "4",
+          "commonMistake": "The sample denominator is n−1.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F68-4",
@@ -816,7 +1473,29 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "P(Z>z)=1−Φ(z)",
+          "howToApproach": "The supplied CDF is the area to the left.",
+          "howToUseFormula": "The supplied CDF is the area to the left. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "1−0.8413=0.1587."
+          ],
+          "finalAnswer": "0.1587",
+          "commonMistake": "Do not confuse the right tail with the CDF.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F68-5",
@@ -841,7 +1520,29 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "P(−z<Z<z)=2Φ(z)−1",
+          "howToApproach": "Use symmetry of the standard normal distribution.",
+          "howToUseFormula": "Use symmetry of the standard normal distribution. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "2(0.9772)−1=0.9544."
+          ],
+          "finalAnswer": "0.9544",
+          "commonMistake": "Subtract both tails, not just one.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -875,7 +1576,31 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "(uv)′=u′v+uv′",
+          "howToApproach": "Use product rule, plus chain rule for the exponential.",
+          "howToUseFormula": "Use product rule, plus chain rule for the exponential. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "u=x,u′=1",
+            "v=e^(2x),v′=2e^(2x)",
+            "sum and factor."
+          ],
+          "finalAnswer": "e^(2x)(1+2x)",
+          "commonMistake": "Include both product terms.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F132-5",
@@ -900,7 +1625,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "(u/v)′=(u′v−uv′)/v²",
+          "howToApproach": "Take u=sin x and v=x.",
+          "howToUseFormula": "Take u=sin x and v=x. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "u′=cos x, v′=1",
+            "substitute into quotient rule."
+          ],
+          "finalAnswer": "(x cos x−sin x)/x²",
+          "commonMistake": "Keep numerator order and square the denominator.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -934,7 +1682,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "f′=0; f″<0 max, f″>0 min",
+          "howToApproach": "Find stationary points and test concavity.",
+          "howToUseFormula": "Find stationary points and test concavity. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "f′=3x(x−2)",
+            "f″=6x−6",
+            "f″(0)=−6, f″(2)=6."
+          ],
+          "finalAnswer": "0 local max; 2 local min",
+          "commonMistake": "Do not swap concave-up and concave-down classifications.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F133-3",
@@ -959,7 +1731,31 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "f′=3x²; f″=6x",
+          "howToApproach": "When second derivative vanishes, examine sign changes.",
+          "howToUseFormula": "When second derivative vanishes, examine sign changes. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "f′(0)=0",
+            "f″ changes from negative to positive across zero",
+            "f is increasing on both sides."
+          ],
+          "finalAnswer": "stationary inflection point",
+          "commonMistake": "A zero second derivative alone does not classify a stationary point.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F133-4",
@@ -984,7 +1780,33 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Test endpoints and interior stationary points",
+          "howToApproach": "Find f′=2x−4 and evaluate all candidates.",
+          "howToUseFormula": "Find f′=2x−4 and evaluate all candidates. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "x=2",
+            "f(0)=1",
+            "f(2)=−3",
+            "f(3)=−2",
+            "largest is 1."
+          ],
+          "finalAnswer": "1 at x=0",
+          "commonMistake": "Closed intervals require endpoint testing.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F133-5",
@@ -1009,7 +1831,31 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "A=x(20−x)",
+          "howToApproach": "Express one side using perimeter and maximize area.",
+          "howToUseFormula": "Express one side using perimeter and maximize area. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "A′=20−2x=0 ⇒ x=10",
+            "A″=−2",
+            "other side=10."
+          ],
+          "finalAnswer": "10 m by 10 m",
+          "commonMistake": "The sum of adjacent sides is half the perimeter.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1043,7 +1889,29 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "∫e^u du=e^u+C",
+          "howToApproach": "Let u=3x+1, du=3dx.",
+          "howToUseFormula": "Let u=3x+1, du=3dx. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "∫e^(3x+1)dx=(1/3)∫e^u du."
+          ],
+          "finalAnswer": "e^(3x+1)/3+C",
+          "commonMistake": "Divide by the inner derivative.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F134-5",
@@ -1068,7 +1936,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "∫u^(1/2)du=(2/3)u^(3/2)",
+          "howToApproach": "Let u=1+3x², du=6x dx and transform limits.",
+          "howToUseFormula": "Let u=1+3x², du=6x dx and transform limits. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "u ranges 1 to 4",
+            "evaluate (2/3)[4^(3/2)−1]=(2/3)(8−1)."
+          ],
+          "finalAnswer": "14/3",
+          "commonMistake": "Change the integration limits when substituting.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1102,7 +1993,32 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "1/[x(x+1)²]=A/x+B/(x+1)+C/(x+1)²",
+          "howToApproach": "Include both powers for the repeated linear factor.",
+          "howToUseFormula": "Include both powers for the repeated linear factor. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "1=A(x+1)²+Bx(x+1)+Cx",
+            "x=0 ⇒ A=1",
+            "x=−1 ⇒ C=−1",
+            "x² coefficient ⇒ B=−1."
+          ],
+          "finalAnswer": "1/x−1/(x+1)−1/(x+1)²",
+          "commonMistake": "Do not omit the simple (x+1) term.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F135-5",
@@ -1127,7 +2043,31 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "∫dx/√(a²−x²)=arcsin(x/a)+C",
+          "howToApproach": "Use the standard inverse-sine form or substitute x=3sinθ.",
+          "howToUseFormula": "Use the standard inverse-sine form or substitute x=3sinθ. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "a=3",
+            "dx=3cosθ dθ and radical=3cosθ on principal range",
+            "integrate dθ."
+          ],
+          "finalAnswer": "arcsin(x/3)+C",
+          "commonMistake": "Use arcsine, not arctangent; |x|<3.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1161,7 +2101,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "favg=(1/(b−a))∫ₐᵇ f(x)dx",
+          "howToApproach": "Find total integral, then divide by interval length.",
+          "howToUseFormula": "Find total integral, then divide by interval length. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "Integral of x² from 0 to 3 is 27/3=9",
+            "divide by 3."
+          ],
+          "finalAnswer": "3",
+          "commonMistake": "The average is not the integral itself.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F136-5",
@@ -1186,7 +2149,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "A=∫(upper−lower)dx",
+          "howToApproach": "Find intersections with the x-axis first.",
+          "howToUseFormula": "Find intersections with the x-axis first. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "4−x²=0 ⇒ x=±2",
+            "integrate [4x−x³/3] from −2 to 2."
+          ],
+          "finalAnswer": "32/3",
+          "commonMistake": "Use both intersections; the region is nonnegative there.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1220,7 +2206,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "V=π∫(R²−r²)dx",
+          "howToApproach": "Use washers because the region has an inner radius.",
+          "howToUseFormula": "Use washers because the region has an inner radius. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "R=3,r=1",
+            "cross-section=π(9−1)=8π",
+            "multiply by length 2."
+          ],
+          "finalAnswer": "16π",
+          "commonMistake": "Subtract squared radii, not the radii before squaring.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F137-3",
@@ -1245,7 +2255,29 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "V=2π∫ radius·height dx",
+          "howToApproach": "Use vertical cylindrical shells around the y-axis.",
+          "howToUseFormula": "Use vertical cylindrical shells around the y-axis. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "V=2π∫₀⁴ x(4−x)dx=2π[2x²−x³/3]₀⁴=64π/3."
+          ],
+          "finalAnswer": "64π/3",
+          "commonMistake": "Shell radius is x, height is 4−x.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F137-4",
@@ -1270,7 +2302,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "V=π∫R(y)²dy",
+          "howToApproach": "Use horizontal disks about the y-axis.",
+          "howToUseFormula": "Use horizontal disks about the y-axis. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "R=√y",
+            "V=π∫₀⁴ y dy=π(16/2)."
+          ],
+          "finalAnswer": "8π",
+          "commonMistake": "Square the radius √y, not y again.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F137-5",
@@ -1295,7 +2350,31 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "V=π∫(R²−r²)dx",
+          "howToApproach": "Measure radii from the shifted axis y=−1.",
+          "howToUseFormula": "Measure radii from the shifted axis y=−1. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "R=2−(−1)=3",
+            "r=1−(−1)=2",
+            "V=π(9−4)×3."
+          ],
+          "finalAnswer": "15π",
+          "commonMistake": "Distances are from the rotation axis, not the x-axis.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1329,7 +2408,29 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "∫₁^b dx/x=ln b",
+          "howToApproach": "Replace infinite upper limit by finite b then take limit.",
+          "howToUseFormula": "Replace infinite upper limit by finite b then take limit. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "lim b→∞ ln b=∞."
+          ],
+          "finalAnswer": "diverges to infinity",
+          "commonMistake": "The integrand tending to zero does not imply convergence.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F138-3",
@@ -1354,7 +2455,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "∫x^(−1/2)dx=2√x",
+          "howToApproach": "Treat x=0 as an improper endpoint.",
+          "howToUseFormula": "Treat x=0 as an improper endpoint. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "∫ε¹ x^(−1/2)dx=2−2√ε",
+            "limit ε→0+ gives 2."
+          ],
+          "finalAnswer": "2",
+          "commonMistake": "The integrand is undefined at zero, but the integral converges.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F138-4",
@@ -1379,7 +2503,29 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "∫3e^(−2x)dx=−(3/2)e^(−2x)",
+          "howToApproach": "Evaluate from zero to finite b, then send b to infinity.",
+          "howToUseFormula": "Evaluate from zero to finite b, then send b to infinity. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "(3/2)(1−e^(−2b))→3/2."
+          ],
+          "finalAnswer": "3/2",
+          "commonMistake": "Keep the negative antiderivative sign.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F138-5",
@@ -1404,7 +2550,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Split at an interior singularity and test each one-sided integral",
+          "howToApproach": "Use independent limits at zero on each side.",
+          "howToUseFormula": "Use independent limits at zero on each side. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "∫₋₁^−ε 1/x dx=ln ε→−∞",
+            "∫ε¹ 1/x dx=−ln ε→∞."
+          ],
+          "finalAnswer": "No; separate one-sided integrals diverge",
+          "commonMistake": "A symmetric principal value of zero is not ordinary convergence.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1438,7 +2607,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "vavg=2v₁v₂/(v₁+v₂)",
+          "howToApproach": "Equal distances imply harmonic, not arithmetic, mean.",
+          "howToUseFormula": "Equal distances imply harmonic, not arithmetic, mean. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "48(60+v₂)=120v₂",
+            "2880=72v₂."
+          ],
+          "finalAnswer": "40 km/h",
+          "commonMistake": "The equal-distance condition is essential.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F156-3",
@@ -1463,7 +2655,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "vavg=total distance/total time",
+          "howToApproach": "Use general definition for unequal distances.",
+          "howToUseFormula": "Use general definition for unequal distances. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "Total distance=90 km",
+            "times 30/30=1 h and 60/60=1 h",
+            "90/2."
+          ],
+          "finalAnswer": "45 km/h",
+          "commonMistake": "Do not use the equal-distance shortcut.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1497,7 +2713,29 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Vrms=√(Σ wᵢVᵢ²)",
+          "howToApproach": "Weight squared values by fraction of period.",
+          "howToUseFormula": "Weight squared values by fraction of period. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "Mean square=0.75(2²)+0.25(6²)=3+9=12."
+          ],
+          "finalAnswer": "√12 V",
+          "commonMistake": "Do not take weighted arithmetic average.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F157-3",
@@ -1522,7 +2760,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "RMS²=(3²+x²)/2",
+          "howToApproach": "Square both sides, then solve for nonnegative x.",
+          "howToUseFormula": "Square both sides, then solve for nonnegative x. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "25=(9+x²)/2 ⇒ x²=41",
+            "x≥0."
+          ],
+          "finalAnswer": "√41",
+          "commonMistake": "Without the nonnegative condition there would be two roots.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1556,7 +2817,31 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "R=(1+y′²)^(3/2)/|y″|",
+          "howToApproach": "Evaluate first and second derivative at x=1.",
+          "howToUseFormula": "Evaluate first and second derivative at x=1. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "y′=2x=2",
+            "y″=2",
+            "R=5^(3/2)/2."
+          ],
+          "finalAnswer": "5√5/2",
+          "commonMistake": "The radius is reciprocal curvature, not curvature itself.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F158-3",
@@ -1581,7 +2866,31 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "κ=|y″|/(1+y′²)^(3/2)",
+          "howToApproach": "A straight line has constant slope.",
+          "howToUseFormula": "A straight line has constant slope. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "y′=3",
+            "y″=0 ⇒ κ=0",
+            "radius unbounded."
+          ],
+          "finalAnswer": "infinite (zero curvature)",
+          "commonMistake": "Zero curvature is not zero radius.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1615,7 +2924,31 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "T−Ta=(T₀−Ta)e^(−kt)",
+          "howToApproach": "Use excess temperature above ambient.",
+          "howToUseFormula": "Use excess temperature above ambient. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "50−20=60e^(−0.1t)",
+            "e^(−0.1t)=1/2",
+            "t=10 ln2."
+          ],
+          "finalAnswer": "10 ln 2 min",
+          "commonMistake": "Do not halve absolute Celsius temperature.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F159-3",
@@ -1640,7 +2973,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "k=−ln[(T−Ta)/(T₀−Ta)]/t",
+          "howToApproach": "Use the ratio of temperature differences.",
+          "howToUseFormula": "Use the ratio of temperature differences. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "40/80=1/2=e^(−5k)",
+            "k=ln2/5."
+          ],
+          "finalAnswer": "ln 2/5 min⁻¹",
+          "commonMistake": "Use minutes consistently.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1674,7 +3030,31 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "det(A−λI)=0",
+          "howToApproach": "Calculate characteristic polynomial.",
+          "howToUseFormula": "Calculate characteristic polynomial. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "(2−λ)²−1=0",
+            "2−λ=±1",
+            "λ=1 or 3."
+          ],
+          "finalAnswer": "1 and 3",
+          "commonMistake": "Off-diagonal entries affect nontriangular eigenvalues.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F160-3",
@@ -1699,7 +3079,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Triangular matrix eigenvalues equal its diagonal entries",
+          "howToApproach": "Recognize upper triangular structure.",
+          "howToUseFormula": "Recognize upper triangular structure. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "det(A−λI)=(4−λ)(−2−λ)",
+            "set to zero."
+          ],
+          "finalAnswer": "4 and −2",
+          "commonMistake": "The 8 above the diagonal is not an eigenvalue.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F160-4",
@@ -1724,7 +3127,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "det(A−λI)=λ²+1=0",
+          "howToApproach": "Compute determinant and allow complex roots.",
+          "howToUseFormula": "Compute determinant and allow complex roots. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "(−λ)(−λ)−(−1)(1)=λ²+1",
+            "λ²=−1."
+          ],
+          "finalAnswer": "i and −i",
+          "commonMistake": "Real matrices can have complex eigenvalues.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F160-5",
@@ -1749,7 +3175,29 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "λ²−tr(A)λ+det(A)=0",
+          "howToApproach": "Trace is sum and determinant is product of eigenvalues.",
+          "howToUseFormula": "Trace is sum and determinant is product of eigenvalues. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "λ²−7λ+12=(λ−3)(λ−4)."
+          ],
+          "finalAnswer": "3 and 4",
+          "commonMistake": "Check both sum and product.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1783,7 +3231,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "∇f=(∂f/∂x,∂f/∂y)",
+          "howToApproach": "Take partial derivatives before evaluation.",
+          "howToUseFormula": "Take partial derivatives before evaluation. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "fx=2xy",
+            "fy=x²+6y",
+            "at (2,1): 4 and 10."
+          ],
+          "finalAnswer": "(4,10)",
+          "commonMistake": "Treat the other variable as constant in each partial derivative.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F161-3",
@@ -1808,7 +3280,31 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "D_u f=∇f·(v/|v|)",
+          "howToApproach": "Normalize the given direction first.",
+          "howToUseFormula": "Normalize the given direction first. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "∇f=(3,4)",
+            "unit direction=(3/5,4/5)",
+            "dot=9/5+16/5."
+          ],
+          "finalAnswer": "5",
+          "commonMistake": "Do not dot with a nonunit vector.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F161-4",
@@ -1833,7 +3329,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Maximum D_u f=|∇f|",
+          "howToApproach": "Maximum increase occurs along gradient direction.",
+          "howToUseFormula": "Maximum increase occurs along gradient direction. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "Gradient at (3,4) is (6,8)",
+            "magnitude=√(36+64)."
+          ],
+          "finalAnswer": "10",
+          "commonMistake": "Do not add gradient components directly.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F161-5",
@@ -1858,7 +3377,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "D_u f=∇f·u",
+          "howToApproach": "Use supplied unit vector.",
+          "howToUseFormula": "Use supplied unit vector. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "Gradient=(1,2)",
+            "dot=(2−2)/√5=0."
+          ],
+          "finalAnswer": "0",
+          "commonMistake": "An orthogonal direction has zero first-order change.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -1892,7 +3434,31 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "(∇×F)z=∂Fy/∂x−∂Fx/∂y",
+          "howToApproach": "Only z-component is nonzero for this planar field.",
+          "howToUseFormula": "Only z-component is nonzero for this planar field. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "∂Fy/∂x=1",
+            "∂Fx/∂y=−1",
+            "difference=2."
+          ],
+          "finalAnswer": "(0,0,2)",
+          "commonMistake": "Order of partial derivatives determines the sign.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F162-3",
@@ -1917,7 +3483,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "∇·F=∂Fx/∂x+∂Fy/∂y+∂Fz/∂z",
+          "howToApproach": "Divergence is scalar; evaluate after differentiating.",
+          "howToUseFormula": "Divergence is scalar; evaluate after differentiating. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "2x+2y+2z",
+            "at (1,2,3) gives 2+4+6."
+          ],
+          "finalAnswer": "12",
+          "commonMistake": "Do not substitute coordinates before differentiating.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F162-4",
@@ -1942,7 +3531,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Solenoidal condition ∇·F=0",
+          "howToApproach": "Find divergence as a function of a.",
+          "howToUseFormula": "Find divergence as a function of a. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "a+2−5=a−3",
+            "set zero."
+          ],
+          "finalAnswer": "3",
+          "commonMistake": "Solenoidal refers to divergence, not curl.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F162-5",
@@ -1967,7 +3579,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Irrotational condition ∇×F=0",
+          "howToApproach": "Check cross-partial differences for each field.",
+          "howToUseFormula": "Check cross-partial differences for each field. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "For F=(2x,2y,2z), all cross partials vanish",
+            "the other fields each have a nonzero curl component."
+          ],
+          "finalAnswer": "F=(2x,2y,2z)",
+          "commonMistake": "Zero divergence is a different condition.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -2001,7 +3636,29 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "P(A∩B)=P(A|B)P(B)",
+          "howToApproach": "Multiply conditional probability by conditioning event probability.",
+          "howToUseFormula": "Multiply conditional probability by conditioning event probability. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "0.25×0.4=0.10."
+          ],
+          "finalAnswer": "0.10",
+          "commonMistake": "Do not divide or add the probabilities.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F163-3",
@@ -2026,7 +3683,29 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "P(A∩B)=P(A)P(B) for independence",
+          "howToApproach": "Independence makes conditional probability equal to marginal.",
+          "howToUseFormula": "Independence makes conditional probability equal to marginal. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "0.3×0.6=0.18."
+          ],
+          "finalAnswer": "0.18",
+          "commonMistake": "Independent events are not mutually exclusive.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F163-4",
@@ -2051,7 +3730,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "P(M₂|D)=P(D|M₂)P(M₂)/P(D)",
+          "howToApproach": "Calculate the total defect probability using both machines.",
+          "howToUseFormula": "Calculate the total defect probability using both machines. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "P(D)=0.6(0.02)+0.4(0.05)=0.032",
+            "numerator=0.020",
+            "0.020/0.032."
+          ],
+          "finalAnswer": "0.625",
+          "commonMistake": "Do not confuse P(D|M₂) with P(M₂|D).",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F163-5",
@@ -2076,7 +3779,31 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "P(D₁∩D₂)=P(D₁)P(D₂|D₁)",
+          "howToApproach": "After a defective first draw, update both counts.",
+          "howToUseFormula": "After a defective first draw, update both counts. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "First probability 3/8",
+            "second 2/7",
+            "product=6/56."
+          ],
+          "finalAnswer": "3/28",
+          "commonMistake": "Without replacement, the second draw is not independent.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -2110,7 +3837,29 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "P(X=k)=e^(−λ)λ^k/k!",
+          "howToApproach": "Use λ=3 for the same interval and k=2.",
+          "howToUseFormula": "Use λ=3 for the same interval and k=2. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "e^(−3)×3²/2!=(9/2)e^(−3)."
+          ],
+          "finalAnswer": "(9/2)e^(−3)",
+          "commonMistake": "Include the factorial.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F164-3",
@@ -2135,7 +3884,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "P(X≥1)=1−e^(−λ)",
+          "howToApproach": "Scale rate to the stated time interval.",
+          "howToUseFormula": "Scale rate to the stated time interval. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "λ=4×(15/60)=1",
+            "P(0)=e^(−1)",
+            "complement."
+          ],
+          "finalAnswer": "1−e^(−1)",
+          "commonMistake": "The mean is per 15 minutes, not per hour.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -2169,7 +3942,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "P=n!/(∏nᵢ!)∏pᵢ^nᵢ",
+          "howToApproach": "Count repeated category outcomes with multinomial coefficient.",
+          "howToUseFormula": "Count repeated category outcomes with multinomial coefficient. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "4!/(2!1!1!)=12",
+            "product=0.5²×0.3×0.2=0.015",
+            "12×0.015."
+          ],
+          "finalAnswer": "0.18",
+          "commonMistake": "The coefficient accounts for all orders.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F165-3",
@@ -2194,7 +3991,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "P=n!/(∏nᵢ!)∏pᵢ^nᵢ",
+          "howToApproach": "A zero count contributes 0!=1 and p⁰=1.",
+          "howToUseFormula": "A zero count contributes 0!=1 and p⁰=1. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "3!/(0!1!2!)=3",
+            "3×0.3×0.5²=0.225."
+          ],
+          "finalAnswer": "0.225",
+          "commonMistake": "Zero occurrences do not make the probability zero.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F165-4",
@@ -2219,7 +4039,29 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "E[Nᵢ]=npᵢ",
+          "howToApproach": "A category count is the sum of its Bernoulli indicators.",
+          "howToUseFormula": "A category count is the sum of its Bernoulli indicators. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "20×0.35=7."
+          ],
+          "finalAnswer": "7",
+          "commonMistake": "Expected count is not probability or variance.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F165-5",
@@ -2244,7 +4086,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "P(Nᵢ=0)=(1−pᵢ)^n",
+          "howToApproach": "Aggregate all other categories into one outcome.",
+          "howToUseFormula": "Aggregate all other categories into one outcome. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "Other-category probability 0.6",
+            "five independent trials give 0.6⁵."
+          ],
+          "finalAnswer": "0.6⁵",
+          "commonMistake": "Use the complement of the chosen category probability.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -2278,7 +4143,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "r=Sxy/√(Sxx Syy)",
+          "howToApproach": "Recognize exact descending linear relation y=10−2x.",
+          "howToUseFormula": "Recognize exact descending linear relation y=10−2x. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "Every centered y is −2 times centered x",
+            "numerator=−2Sxx, denominator=2Sxx."
+          ],
+          "finalAnswer": "−1",
+          "commonMistake": "A negative slope gives negative perfect correlation.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F189-3",
@@ -2303,7 +4191,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "r=Sxy/√(Sxx Syy)",
+          "howToApproach": "Check for nonzero variation before division.",
+          "howToUseFormula": "Check for nonzero variation before division. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "All x=2 ⇒ Sxx=0",
+            "denominator zero."
+          ],
+          "finalAnswer": "undefined",
+          "commonMistake": "Undefined correlation is not zero correlation.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -2337,7 +4248,32 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "b=Σ(x−x̄)(y−ȳ)/Σ(x−x̄)²; a=ȳ−bx̄",
+          "howToApproach": "Compute means and centered sums.",
+          "howToUseFormula": "Compute means and centered sums. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "x̄=1,ȳ=8/3",
+            "Sxx=2,Sxy=4",
+            "b=2",
+            "a=8/3−2=2/3."
+          ],
+          "finalAnswer": "y=2x+2/3",
+          "commonMistake": "Fit least squares rather than forcing the line through every point.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F190-3",
@@ -2362,7 +4298,29 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "ŷ=a+bx",
+          "howToApproach": "Insert x into the fitted prediction equation.",
+          "howToUseFormula": "Insert x into the fitted prediction equation. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "12+0.8(15)=12+12."
+          ],
+          "finalAnswer": "24",
+          "commonMistake": "Prediction is not a guaranteed observed value.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F190-4",
@@ -2387,7 +4345,29 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "b=Sxy/Sxx",
+          "howToApproach": "Use the signed cross-deviation sum.",
+          "howToUseFormula": "Use the signed cross-deviation sum. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "−30/20=−1.5."
+          ],
+          "finalAnswer": "−1.5",
+          "commonMistake": "Do not take absolute value or invert the ratio.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F190-5",
@@ -2412,7 +4392,29 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "a=ȳ−bx̄",
+          "howToApproach": "A least-squares line with intercept passes through the sample means.",
+          "howToUseFormula": "A least-squares line with intercept passes through the sample means. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "15−2.5(4)=5."
+          ],
+          "finalAnswer": "5",
+          "commonMistake": "Use subtraction, not addition.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -2446,7 +4448,31 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "CI=x̄±t* s/√n",
+          "howToApproach": "Use given critical multiplier and standard error.",
+          "howToUseFormula": "Use given critical multiplier and standard error. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "SE=12/6=2",
+            "margin=2.03×2=4.06",
+            "endpoints 100±4.06."
+          ],
+          "finalAnswer": "[95.94,104.06]",
+          "commonMistake": "Divide by √n, not n.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F191-3",
@@ -2471,7 +4497,29 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Margin=t*s/√n",
+          "howToApproach": "With s and multiplier held fixed, compare inverse square roots.",
+          "howToUseFormula": "With s and multiplier held fixed, compare inverse square roots. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "New/old=√25/√100=5/10."
+          ],
+          "finalAnswer": "1/2",
+          "commonMistake": "Quadrupling n halves the margin under stipulated conditions.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F191-4",
@@ -2496,7 +4544,29 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Margin=t*·SE",
+          "howToApproach": "Rearrange to isolate standard error.",
+          "howToUseFormula": "Rearrange to isolate standard error. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "SE=3.6/2.4=1.5."
+          ],
+          "finalAnswer": "1.5",
+          "commonMistake": "Do not multiply margin by the critical value.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F191-5",
@@ -2521,7 +4591,29 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Coverage probability Pμ(μ∈CI(X))=0.95",
+          "howToApproach": "Interpret confidence as repeated-sampling coverage of a fixed parameter.",
+          "howToUseFormula": "Interpret confidence as repeated-sampling coverage of a fixed parameter. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "Under the model, the procedure covers the true mean in about 95% of repeated samples."
+          ],
+          "finalAnswer": "About 95% of repeated intervals cover the fixed population mean",
+          "commonMistake": "Do not interpret a fixed realized interval as containing 95% of individual observations.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -2555,7 +4647,31 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "t=(x̄−μ₀)/(s/√n)",
+          "howToApproach": "Compute signed difference and standard error.",
+          "howToUseFormula": "Compute signed difference and standard error. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "SE=5/5=1",
+            "difference=18−20=−2",
+            "t=−2/1."
+          ],
+          "finalAnswer": "−2",
+          "commonMistake": "Retain the sign of the mean difference.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F192-3",
@@ -2580,7 +4696,29 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "df=n−1",
+          "howToApproach": "One mean is estimated from the sample.",
+          "howToUseFormula": "One mean is estimated from the sample. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "18−1=17."
+          ],
+          "finalAnswer": "17",
+          "commonMistake": "Do not use n or n−2.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F192-4",
@@ -2605,7 +4743,29 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Reject H₀ when |t|>tcritical for given two-sided test",
+          "howToApproach": "Compare absolute statistic to positive threshold.",
+          "howToUseFormula": "Compare absolute statistic to positive threshold. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "2.7>2.1 ⇒ reject the null at stated significance level."
+          ],
+          "finalAnswer": "reject H₀",
+          "commonMistake": "Rejection is not proof that a specific alternative value is true.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F192-5",
@@ -2630,7 +4790,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "x̄=μ₀+t·s/√n",
+          "howToApproach": "Rearrange the one-sample statistic.",
+          "howToUseFormula": "Rearrange the one-sample statistic. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "SE=4/4=1",
+            "x̄=10+(−1.5)(1)."
+          ],
+          "finalAnswer": "8.5",
+          "commonMistake": "A negative statistic places x̄ below μ₀.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -2664,7 +4847,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "dfB=k−1; dfW=N−k",
+          "howToApproach": "Use group count and total observations.",
+          "howToUseFormula": "Use group count and total observations. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "4−1=3",
+            "24−4=20",
+            "sum=23=N−1."
+          ],
+          "finalAnswer": "3 and 20",
+          "commonMistake": "Do not use N−1 for within-group df.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F193-3",
@@ -2689,7 +4896,31 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "F=(SSB/dfB)/(SSW/dfW)",
+          "howToApproach": "Find both mean squares before dividing.",
+          "howToUseFormula": "Find both mean squares before dividing. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "MSB=90/3=30",
+            "MSW=120/20=6",
+            "F=30/6."
+          ],
+          "finalAnswer": "5",
+          "commonMistake": "Do not divide raw sums of squares directly.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F193-4",
@@ -2714,7 +4945,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "SSB=F·MSW·dfB",
+          "howToApproach": "Rearrange from F=MSB/MSW.",
+          "howToUseFormula": "Rearrange from F=MSB/MSW. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "MSB=4×3=12",
+            "SSB=12×2=24."
+          ],
+          "finalAnswer": "24",
+          "commonMistake": "Multiply mean square by the between-group df.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F193-5",
@@ -2739,7 +4993,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "H₀: μ₁=⋯=μₖ",
+          "howToApproach": "An omnibus test addresses equality of all means.",
+          "howToUseFormula": "An omnibus test addresses equality of all means. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "Rejecting equality supports evidence that at least one mean differs",
+            "pairwise follow-up identifies where."
+          ],
+          "finalAnswer": "At least one population mean differs; follow-up is needed to identify pairs",
+          "commonMistake": "Do not infer that every pair is different.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -2773,7 +5050,32 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Valid strict bracket: f(a)f(b)<0 for continuous f",
+          "howToApproach": "Evaluate both endpoints for each candidate interval.",
+          "howToUseFormula": "Evaluate both endpoints for each candidate interval. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "f(2)=−5",
+            "f(4)=7",
+            "product negative",
+            "other listed intervals do not straddle a sign change."
+          ],
+          "finalAnswer": "[2,4]",
+          "commonMistake": "An interval containing only negative or positive endpoint values is not a strict sign-change bracket.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F194-3",
@@ -2798,7 +5100,32 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "m=(a+b)/2; retain opposite-sign half",
+          "howToApproach": "Evaluate midpoint sign and compare to endpoints.",
+          "howToUseFormula": "Evaluate midpoint sign and compare to endpoints. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "m=1.25",
+            "f(m)=1.5625−2<0",
+            "f(1.5)=0.25>0",
+            "retain right half."
+          ],
+          "finalAnswer": "1.25; [1.25,1.5]",
+          "commonMistake": "Do not keep the half solely based on smaller x.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F194-4",
@@ -2823,7 +5150,29 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Width after n halvings=(b−a)/2ⁿ",
+          "howToApproach": "Each completed bisection halves the bracket.",
+          "howToUseFormula": "Each completed bisection halves the bracket. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "8/2⁴=8/16=0.5."
+          ],
+          "finalAnswer": "0.5",
+          "commonMistake": "Do not confuse bracket width with midpoint error bound (half-width).",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F194-5",
@@ -2848,7 +5197,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "If f(m)=0, m is a root",
+          "howToApproach": "Evaluate the first midpoint before selecting a half.",
+          "howToUseFormula": "Evaluate the first midpoint before selecting a half. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "m=(1+5)/2=3",
+            "f(3)=0",
+            "stop."
+          ],
+          "finalAnswer": "Stop; midpoint is an exact root",
+          "commonMistake": "Do not continue indefinitely after finding an exact root.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -2882,7 +5255,31 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "xnext=x−f(x)/f′(x)",
+          "howToApproach": "Use radians and compute f′=−sin x−1.",
+          "howToUseFormula": "Use radians and compute f′=−sin x−1. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "f(0)=1",
+            "f′(0)=−1",
+            "x₁=0−1/(−1)=1."
+          ],
+          "finalAnswer": "1",
+          "commonMistake": "Differentiate −x as −1.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F195-3",
@@ -2907,7 +5304,31 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "xnext=x−f(x)/f′(x)",
+          "howToApproach": "Check derivative at starting point.",
+          "howToUseFormula": "Check derivative at starting point. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "f′(x)=3x²",
+            "f′(0)=0 while f(0)=−1",
+            "division by zero."
+          ],
+          "finalAnswer": "f′(0)=0",
+          "commonMistake": "A zero derivative is not a root condition.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F195-4",
@@ -2932,7 +5353,29 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "xnext=(x+2/x)/2 for x²−2",
+          "howToApproach": "Apply Newton formula at x=3/2.",
+          "howToUseFormula": "Apply Newton formula at x=3/2. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "(3/2+4/3)/2=(9/6+8/6)/2=17/12."
+          ],
+          "finalAnswer": "17/12",
+          "commonMistake": "Use the current iterate, not initial bracket endpoints.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F195-5",
@@ -2957,7 +5400,31 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "xnext=x−f(x)/f′(x)",
+          "howToApproach": "Evaluate function first to check for an exact root.",
+          "howToUseFormula": "Evaluate function first to check for an exact root. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "f(2)=0",
+            "f′(2)=4",
+            "update=2−0/4=2."
+          ],
+          "finalAnswer": "2; already a root",
+          "commonMistake": "Zero residual means the root is already found.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -2991,7 +5458,31 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "x₂=x₁−f(x₁)(x₁−x₀)/(f(x₁)−f(x₀))",
+          "howToApproach": "Compute the two function values and use the secant line.",
+          "howToUseFormula": "Compute the two function values and use the secant line. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "f(0)=−6",
+            "f(4)=6",
+            "x₂=4−6(4)/12=2."
+          ],
+          "finalAnswer": "2",
+          "commonMistake": "The denominator is the difference of function values.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F196-3",
@@ -3016,7 +5507,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Secant denominator f(x₁)−f(x₀)",
+          "howToApproach": "Check denominator before computing update.",
+          "howToUseFormula": "Check denominator before computing update. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "f(−1)=2 and f(1)=2",
+            "denominator=0."
+          ],
+          "finalAnswer": "undefined because f(x1)=f(x0)",
+          "commonMistake": "Distinct x values do not guarantee distinct function values.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -3050,7 +5564,31 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "T=Σ Δxᵢ(fᵢ+fᵢ₊₁)/2",
+          "howToApproach": "Use separate interval widths for irregular spacing.",
+          "howToUseFormula": "Use separate interval widths for irregular spacing. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "First width=1: area=(1+3)/2=2",
+            "second width=2: area=2(3+5)/2=8",
+            "total 10."
+          ],
+          "finalAnswer": "10",
+          "commonMistake": "Do not use a single spacing for unequal intervals.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F197-3",
@@ -3075,7 +5613,29 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "T=h[(f₀+fₙ)/2+Σ interior f]",
+          "howToApproach": "Uniform h=2 with points 0,2,4.",
+          "howToUseFormula": "Uniform h=2 with points 0,2,4. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "T=2[(0+4)/2+2]=8."
+          ],
+          "finalAnswer": "8",
+          "commonMistake": "Endpoint weights are half the interior weight.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F197-4",
@@ -3100,7 +5660,29 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "T=h[(f₀+f₂)/2+f₁]",
+          "howToApproach": "Use h=1 and solve for unknown middle sample.",
+          "howToUseFormula": "Use h=1 and solve for unknown middle sample. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "8=(2+4)/2+f₁=3+f₁."
+          ],
+          "finalAnswer": "5",
+          "commonMistake": "Do not weight the middle sample by one-half.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F197-5",
@@ -3125,7 +5707,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Convex graph lies below chords on each nonzero interval",
+          "howToApproach": "Compare trapezoid area with exact area geometrically.",
+          "howToUseFormula": "Compare trapezoid area with exact area geometrically. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "Every trapezoid integrates its linear chord",
+            "strict convexity makes chord greater in the interior."
+          ],
+          "finalAnswer": "overestimate",
+          "commonMistake": "The error direction reverses for concave functions.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -3159,7 +5764,30 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "S=(h/3)(f₀+4f₁+f₂)",
+          "howToApproach": "Use h=1; x=0,1,2.",
+          "howToUseFormula": "Use h=1; x=0,1,2. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "(0+4×1+8)/3=12/3=4",
+            "antiderivative x⁴/4 also gives 4."
+          ],
+          "finalAnswer": "4",
+          "commonMistake": "Simpson is exact for cubic polynomials with valid spacing.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F198-3",
@@ -3184,7 +5812,29 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "S=(h/3)(f₀+4f₁+2f₂+4f₃+f₄)",
+          "howToApproach": "Apply alternating weights 4 and 2 to interior samples.",
+          "howToUseFormula": "Apply alternating weights 4 and 2 to interior samples. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "(1+8+6+16+5)/3=36/3."
+          ],
+          "finalAnswer": "12",
+          "commonMistake": "Do not use weight 4 for every interior sample.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F198-4",
@@ -3209,7 +5859,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Composite Simpson 1/3 requires even n≥2",
+          "howToApproach": "Select an even subinterval count from the choices.",
+          "howToUseFormula": "Select an even subinterval count from the choices. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "6 is even and at least 2",
+            "5,3,1 are odd."
+          ],
+          "finalAnswer": "6",
+          "commonMistake": "n counts subintervals, not sample points.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F198-5",
@@ -3234,7 +5907,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "S=(h/3)(f₀+4f₁+f₂)",
+          "howToApproach": "Rearrange one Simpson panel with h=1.",
+          "howToUseFormula": "Rearrange one Simpson panel with h=1. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "30=2+4f₁+4",
+            "4f₁=24."
+          ],
+          "finalAnswer": "6",
+          "commonMistake": "Multiply integral by 3 before isolating f₁.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -3268,7 +5964,30 @@
             }
           ],
           "correctChoice": "B",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "yₖ₊₁=yₖ+h f(xₖ,yₖ)",
+          "howToApproach": "Here f=y; multiply by 1+h per step.",
+          "howToUseFormula": "Here f=y; multiply by 1+h per step. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "y₁=1+0.5(1)=1.5",
+            "y₂=1.5+0.5(1.5)=2.25."
+          ],
+          "finalAnswer": "2.25",
+          "commonMistake": "Update the current y at each step.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F199-3",
@@ -3293,7 +6012,30 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "y₁=y₀+h(−2y₀)",
+          "howToApproach": "Compute derivative from the starting state.",
+          "howToUseFormula": "Compute derivative from the starting state. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "f(0,4)=−8",
+            "y₁=4+0.1(−8)=3.2."
+          ],
+          "finalAnswer": "3.2",
+          "commonMistake": "Keep negative derivative sign.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F199-4",
@@ -3318,7 +6060,30 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "y₁=y₀+h f(x₀,y₀)",
+          "howToApproach": "Use derivative at x=1, not endpoint x=1.2.",
+          "howToUseFormula": "Use derivative at x=1, not endpoint x=1.2. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "f=1²=1",
+            "y₁=2+0.2×1."
+          ],
+          "finalAnswer": "2.2",
+          "commonMistake": "Explicit Euler evaluates at the left endpoint.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F199-5",
@@ -3343,7 +6108,31 @@
             }
           ],
           "correctChoice": "C",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "Amplification factor g=1−10h; stability requires |g|<1 for decay",
+          "howToApproach": "Check absolute value of the update factor.",
+          "howToUseFormula": "Check absolute value of the update factor. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "g=1−10(0.3)=−2",
+            "|g|=2",
+            "oscillating magnitude grows."
+          ],
+          "finalAnswer": "No; factor −2 has magnitude >1",
+          "commonMistake": "Negative sign alone does not mean stable.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     },
@@ -3377,7 +6166,29 @@
             }
           ],
           "correctChoice": "A",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "x=x₀+(x₁−x₀)(y−y₀)/(y₁−y₀)",
+          "howToApproach": "Invert the linear interpolation using distinct y values.",
+          "howToUseFormula": "Invert the linear interpolation using distinct y values. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "x=0+4(25−10)/(30−10)=4(15/20)=3."
+          ],
+          "finalAnswer": "3",
+          "commonMistake": "Use the fraction of the y interval to determine x.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         },
         {
           "id": "F200-3",
@@ -3402,9 +6213,34 @@
             }
           ],
           "correctChoice": "D",
-          "status": "question-and-options-drafted; answer and solution verification pending"
+          "status": "worked-and-internally-recalculated; independent option review pending",
+          "formula": "y=y₀+(y₁−y₀)(x−x₀)/(x₁−x₀)",
+          "howToApproach": "Keep the signed difference for decreasing data.",
+          "howToUseFormula": "Keep the signed difference for decreasing data. Apply the stated relationship using the variables and conditions given in the question.",
+          "solutionSteps": [
+            "y=20+(8−20)(7−5)/(9−5)=20−12(1/2)."
+          ],
+          "finalAnswer": "14",
+          "commonMistake": "The slope is negative, so y must decrease.",
+          "verification": {
+            "method": "internal mathematical derivation and answer-key review",
+            "evidence": "The solution was derived from the question and compared with the stored answer; distractor uniqueness and external review are not yet certified.",
+            "reviewDate": "2026-12-16"
+          },
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer",
+            "commonMistake"
+          ]
         }
       ]
     }
-  ]
+  ],
+  "solutionCount": 122,
+  "internalRecalculationCount": 122,
+  "reviewNotes": []
 }
