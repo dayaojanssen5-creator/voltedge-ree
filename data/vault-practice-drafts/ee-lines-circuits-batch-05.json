@@ -1,0 +1,2343 @@
+{
+  "schemaVersion": 1,
+  "status": "question-writing phase only; solutions, independent review and integration pending",
+  "sourceVaultBlob": "e3484e87c1ddc8b29baa084e2fe423a3efa2c50b",
+  "createdDate": "2026-12-16",
+  "questionCount": 84,
+  "entries": [
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Luminous flux and solid angle",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F69-2",
+          "approach": "solid angle flux",
+          "question": "A source emits constant intensity 120 cd over a cone of solid angle 0.5 sr. Find emitted flux in the cone.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "240 lm"
+            },
+            {
+              "key": "B",
+              "text": "120 lm"
+            },
+            {
+              "key": "C",
+              "text": "30 lm"
+            },
+            {
+              "key": "D",
+              "text": "60 lm"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F69-3",
+          "approach": "hemisphere mean intensity",
+          "question": "A source emits 400π lm into its downward hemisphere. Find mean hemispherical candlepower.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100 cd"
+            },
+            {
+              "key": "B",
+              "text": "400 cd"
+            },
+            {
+              "key": "C",
+              "text": "200 cd"
+            },
+            {
+              "key": "D",
+              "text": "800 cd"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Floodlighting lumen estimate",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F75-2",
+          "approach": "reverse illuminance",
+          "question": "Ten floodlights each produce 15,000 lm. Area is 400 m², CU=0.6, MF=0.8, stipulated waste factor=1.2. Find maintained illuminance under the given lumen model.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "180 lx"
+            },
+            {
+              "key": "B",
+              "text": "150 lx"
+            },
+            {
+              "key": "C",
+              "text": "225 lx"
+            },
+            {
+              "key": "D",
+              "text": "300 lx"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F75-3",
+          "approach": "reverse lamp efficacy",
+          "question": "A 100 m² area requires 100 lx from five 200 W lamps, CU=0.5, MF=0.8 and waste factor=1.2. Find required lamp efficacy.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "30 lm/W"
+            },
+            {
+              "key": "B",
+              "text": "25 lm/W"
+            },
+            {
+              "key": "C",
+              "text": "12 lm/W"
+            },
+            {
+              "key": "D",
+              "text": "48 lm/W"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Cavity ratio and mounting height",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F76-2",
+          "approach": "height decomposition",
+          "question": "Ceiling height is 3.5 m, ceiling-to-luminaire distance 0.5 m and workplane height 0.8 m. Find room cavity height.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2.2 m"
+            },
+            {
+              "key": "B",
+              "text": "3.0 m"
+            },
+            {
+              "key": "C",
+              "text": "2.7 m"
+            },
+            {
+              "key": "D",
+              "text": "1.3 m"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F76-3",
+          "approach": "reverse cavity design",
+          "question": "A 10 m by 5 m room has target room cavity ratio 3. Find cavity height.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1 m"
+            },
+            {
+              "key": "B",
+              "text": "3 m"
+            },
+            {
+              "key": "C",
+              "text": "4 m"
+            },
+            {
+              "key": "D",
+              "text": "2 m"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Spacing and maintenance factors",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F77-2",
+          "approach": "maximum spacing",
+          "question": "A luminaire has allowable spacing-to-mounting-height ratio 1.2 and mounting height above workplane 2.5 m. Find maximum spacing.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2.083 m"
+            },
+            {
+              "key": "B",
+              "text": "1.2 m"
+            },
+            {
+              "key": "C",
+              "text": "4.8 m"
+            },
+            {
+              "key": "D",
+              "text": "3 m"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F77-3",
+          "approach": "utilization factor",
+          "question": "Workplane receives 6000 lm from reference emitted flux 10000 lm. Find utilization factor.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.4"
+            },
+            {
+              "key": "B",
+              "text": "1.667"
+            },
+            {
+              "key": "C",
+              "text": "0.6"
+            },
+            {
+              "key": "D",
+              "text": "0.06"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electrical wiring design",
+      "title": "Grouped demand and current",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F78-2",
+          "approach": "nonunity PF",
+          "question": "A single-phase load group has calculated real demand 8 kW at 0.8 PF and 250 V. Find demand current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "32 A"
+            },
+            {
+              "key": "B",
+              "text": "25.6 A"
+            },
+            {
+              "key": "C",
+              "text": "40 A"
+            },
+            {
+              "key": "D",
+              "text": "50 A"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F78-3",
+          "approach": "VA demand basis",
+          "question": "A 230 V single-phase group has apparent demand 4.6 kVA. Find current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "26.45 A"
+            },
+            {
+              "key": "B",
+              "text": "20 A"
+            },
+            {
+              "key": "C",
+              "text": "10 A"
+            },
+            {
+              "key": "D",
+              "text": "40 A"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F78-4",
+          "approach": "reverse demand factor",
+          "question": "Three identical 5 kW loads produce calculated group demand 9 kW. Find their common demand factor.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.6"
+            },
+            {
+              "key": "B",
+              "text": "0.4"
+            },
+            {
+              "key": "C",
+              "text": "1.667"
+            },
+            {
+              "key": "D",
+              "text": "0.9"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F78-5",
+          "approach": "aggregate with distinct PF",
+          "question": "A single-phase 200 V supply serves 6 kW at unity PF and 8 kW at 0.8 lagging PF. Find combined demand current from total complex power.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "80 A"
+            },
+            {
+              "key": "B",
+              "text": "70 A"
+            },
+            {
+              "key": "C",
+              "text": "87.5 A"
+            },
+            {
+              "key": "D",
+              "text": "76.16 A"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electrical wiring design",
+      "title": "Corrected conductor ampacity",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F79-2",
+          "approach": "reverse base ampacity",
+          "question": "A classroom selection requires corrected ampacity 48 A after factors 0.8 and 0.75. Find required base ampacity.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "28.8 A"
+            },
+            {
+              "key": "B",
+              "text": "80 A"
+            },
+            {
+              "key": "C",
+              "text": "64 A"
+            },
+            {
+              "key": "D",
+              "text": "60 A"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F79-3",
+          "approach": "single factor",
+          "question": "A base ampacity of 50 A is corrected by an ambient factor of 0.86 only. Find resulting ampacity.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "43 A"
+            },
+            {
+              "key": "B",
+              "text": "58.14 A"
+            },
+            {
+              "key": "C",
+              "text": "36 A"
+            },
+            {
+              "key": "D",
+              "text": "50 A"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F79-4",
+          "approach": "reverse grouping factor",
+          "question": "A 100 A base ampacity with ambient factor 0.8 must yield at least 60 A. Find minimum grouping factor.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.48"
+            },
+            {
+              "key": "B",
+              "text": "0.6"
+            },
+            {
+              "key": "C",
+              "text": "0.8"
+            },
+            {
+              "key": "D",
+              "text": "0.75"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F79-5",
+          "approach": "candidate selection",
+          "question": "For stipulated factors 0.8 and 0.9, required corrected ampacity is 50 A. Candidate base ampacities are 55, 60, 70 and 80 A. Choose smallest qualifying value.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "55 A"
+            },
+            {
+              "key": "B",
+              "text": "60 A"
+            },
+            {
+              "key": "C",
+              "text": "70 A"
+            },
+            {
+              "key": "D",
+              "text": "80 A"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Bundled conductor equivalent GMR",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F80-2",
+          "approach": "three subconductors",
+          "question": "An equilateral three-subconductor bundle has individual GMR 0.008 m and spacing 0.5 m. Find bundle GMR.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.1260 m"
+            },
+            {
+              "key": "B",
+              "text": "0.0632 m"
+            },
+            {
+              "key": "C",
+              "text": "0.0020 m"
+            },
+            {
+              "key": "D",
+              "text": "0.5000 m"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F80-3",
+          "approach": "square four bundle",
+          "question": "Four subconductors occupy a square of side 0.4 m; individual GMR is 0.01 m. Find equivalent bundle GMR.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.0632 m"
+            },
+            {
+              "key": "B",
+              "text": "0.1414 m"
+            },
+            {
+              "key": "C",
+              "text": "0.2050 m"
+            },
+            {
+              "key": "D",
+              "text": "0.1737 m"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F80-4",
+          "approach": "reverse spacing",
+          "question": "A two-wire bundle has equivalent GMR 0.08 m and individual GMR 0.01 m. Find subconductor spacing.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.8 m"
+            },
+            {
+              "key": "B",
+              "text": "0.08 m"
+            },
+            {
+              "key": "C",
+              "text": "0.64 m"
+            },
+            {
+              "key": "D",
+              "text": "0.0064 m"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F80-5",
+          "approach": "capacitance radius distinction",
+          "question": "A two-wire bundle has physical subconductor radius 0.0125 m, GMR 0.009735 m and spacing 0.5 m. Find equivalent radius for capacitance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.06977 m"
+            },
+            {
+              "key": "B",
+              "text": "0.07906 m"
+            },
+            {
+              "key": "C",
+              "text": "0.25625 m"
+            },
+            {
+              "key": "D",
+              "text": "0.00625 m"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Line inductance and reactance",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F81-2",
+          "approach": "reactance from inductance",
+          "question": "A line has per-phase inductance 1 mH/km and length 20 km at 50 Hz. Find per-phase reactance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.314 Ω"
+            },
+            {
+              "key": "B",
+              "text": "0.020 Ω"
+            },
+            {
+              "key": "C",
+              "text": "62.83 Ω"
+            },
+            {
+              "key": "D",
+              "text": "6.283 Ω"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F81-3",
+          "approach": "reverse geometry",
+          "question": "A transposed line has inductance 0.8 mH/km per phase and GMR 0.01 m. Using L=2×10⁻⁷ ln(Dm/Ds) H/m, find Dm.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4 m"
+            },
+            {
+              "key": "B",
+              "text": "0.0400 m"
+            },
+            {
+              "key": "C",
+              "text": "0.5460 m"
+            },
+            {
+              "key": "D",
+              "text": "1.484 m"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F81-4",
+          "approach": "GMR change",
+          "question": "Doubling GMR at fixed GMD changes per-phase inductance per kilometre by how much?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "+0.13863 mH/km"
+            },
+            {
+              "key": "B",
+              "text": "−0.13863 mH/km"
+            },
+            {
+              "key": "C",
+              "text": "−0.2 mH/km"
+            },
+            {
+              "key": "D",
+              "text": "+0.2 mH/km"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F81-5",
+          "approach": "frequency scaling",
+          "question": "At fixed geometry and length, line reactance is 10 Ω at 50 Hz. Find reactance at 60 Hz assuming unchanged inductance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12 Ω"
+            },
+            {
+              "key": "B",
+              "text": "8.333 Ω"
+            },
+            {
+              "key": "C",
+              "text": "10 Ω"
+            },
+            {
+              "key": "D",
+              "text": "14.4 Ω"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Travelling wave reflection",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F82-4",
+          "approach": "open termination",
+          "question": "An ideal lossless line ends in an open circuit. Incident voltage wave is +30 V. Find terminal voltage immediately upon arrival.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "30 V"
+            },
+            {
+              "key": "B",
+              "text": "0 V"
+            },
+            {
+              "key": "C",
+              "text": "60 V"
+            },
+            {
+              "key": "D",
+              "text": "−30 V"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F82-5",
+          "approach": "short circuit current",
+          "question": "A 50 Ω lossless line is short terminated. A +10 V incident wave arrives. Find terminal current along incident direction immediately after arrival.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.2 A"
+            },
+            {
+              "key": "B",
+              "text": "0.4 A"
+            },
+            {
+              "key": "C",
+              "text": "0 A"
+            },
+            {
+              "key": "D",
+              "text": "−0.4 A"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Underground cable insulation and capacitance",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F83-2",
+          "approach": "radial insulation resistance",
+          "question": "A 100 m coaxial cable has homogeneous insulation resistivity 10¹² Ω·m, inner radius 5 mm and outer radius 10 mm. Find radial leakage resistance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "110.3 GΩ"
+            },
+            {
+              "key": "B",
+              "text": "1.103 GΩ"
+            },
+            {
+              "key": "C",
+              "text": "0.1103 GΩ"
+            },
+            {
+              "key": "D",
+              "text": "6.283 GΩ"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F83-3",
+          "approach": "reverse geometry",
+          "question": "A coaxial cable capacitance per metre is 2πε/ln 3. Find ratio of outer to inner conductor radii.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3"
+            },
+            {
+              "key": "B",
+              "text": "ln 3"
+            },
+            {
+              "key": "C",
+              "text": "1/3"
+            },
+            {
+              "key": "D",
+              "text": "e³"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F83-4",
+          "approach": "length effect",
+          "question": "A coaxial cable has 80 pF/m capacitance. Find total capacitance of 250 m.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.32 nF"
+            },
+            {
+              "key": "B",
+              "text": "200 nF"
+            },
+            {
+              "key": "C",
+              "text": "2 nF"
+            },
+            {
+              "key": "D",
+              "text": "20 nF"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F83-5",
+          "approach": "three-core equivalent",
+          "question": "For a symmetric three-core belted cable model, Cs=0.2 μF/km and Cc=0.1 μF/km. Find Cn=Cs+3Cc.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.3 μF/km"
+            },
+            {
+              "key": "B",
+              "text": "0.8 μF/km"
+            },
+            {
+              "key": "C",
+              "text": "0.5 μF/km"
+            },
+            {
+              "key": "D",
+              "text": "0.7 μF/km"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Level-support sag and tension",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F84-2",
+          "approach": "reverse horizontal tension",
+          "question": "A level 200 m span weighs 8 N/m horizontal length. Desired parabolic sag is 4 m. Find horizontal tension.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10 kN"
+            },
+            {
+              "key": "B",
+              "text": "20 kN"
+            },
+            {
+              "key": "C",
+              "text": "5 kN"
+            },
+            {
+              "key": "D",
+              "text": "40 kN"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F84-3",
+          "approach": "support tension",
+          "question": "A level span has horizontal tension 12 kN and vertical force at each support 5 kN. Find resultant support tension.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "17 kN"
+            },
+            {
+              "key": "B",
+              "text": "7 kN"
+            },
+            {
+              "key": "C",
+              "text": "60 kN"
+            },
+            {
+              "key": "D",
+              "text": "13 kN"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F84-4",
+          "approach": "span scaling",
+          "question": "For fixed weight and horizontal tension, increasing span by factor 1.5 changes parabolic sag by what factor?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.5"
+            },
+            {
+              "key": "B",
+              "text": "3"
+            },
+            {
+              "key": "C",
+              "text": "2.25"
+            },
+            {
+              "key": "D",
+              "text": "0.667"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F84-5",
+          "approach": "reverse span",
+          "question": "A level conductor has w=10 N/m, H=5000 N and allowable parabolic sag 2.5 m. Find span.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "50 m"
+            },
+            {
+              "key": "B",
+              "text": "100 m"
+            },
+            {
+              "key": "C",
+              "text": "125 m"
+            },
+            {
+              "key": "D",
+              "text": "200 m"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Exact catenary sag and length",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F85-2",
+          "approach": "exact length",
+          "question": "A level catenary has H/w=50 m and span 100 m. Find exact cable length using 2(H/w)sinh(span/[2H/w]).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100 m"
+            },
+            {
+              "key": "B",
+              "text": "154.308 m"
+            },
+            {
+              "key": "C",
+              "text": "108.060 m"
+            },
+            {
+              "key": "D",
+              "text": "117.520 m"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F85-3",
+          "approach": "sag comparison",
+          "question": "For the same positive span, weight parameter and horizontal tension, how does exact catenary sag compare with parabolic approximation?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Exact sag is smaller"
+            },
+            {
+              "key": "B",
+              "text": "Always equal"
+            },
+            {
+              "key": "C",
+              "text": "Exact sag is larger"
+            },
+            {
+              "key": "D",
+              "text": "Exact sag is zero"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F85-4",
+          "approach": "reverse sag parameter",
+          "question": "A level catenary has H/w=100 m and wℓ/(2H)=0.5. Find sag.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "50 m"
+            },
+            {
+              "key": "B",
+              "text": "12.763 m"
+            },
+            {
+              "key": "C",
+              "text": "25.526 m"
+            },
+            {
+              "key": "D",
+              "text": "10 m"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F85-5",
+          "approach": "support tension exact",
+          "question": "A level catenary has H=5 kN and wℓ/(2H)=ln 2. Using support tension H cosh(wℓ/2H), find resultant.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "6.25 kN"
+            },
+            {
+              "key": "B",
+              "text": "10 kN"
+            },
+            {
+              "key": "C",
+              "text": "3.75 kN"
+            },
+            {
+              "key": "D",
+              "text": "5 kN"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Transmission voltage regulation and efficiency",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F86-2",
+          "approach": "negative voltage regulation",
+          "question": "At fixed sending voltage, receiving voltage is 95 kV no load and 100 kV full load. Find regulation.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "+5%"
+            },
+            {
+              "key": "B",
+              "text": "−5.263%"
+            },
+            {
+              "key": "C",
+              "text": "−5%"
+            },
+            {
+              "key": "D",
+              "text": "+5.263%"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F86-3",
+          "approach": "real power efficiency",
+          "question": "Sending real power is 12 MW and receiving real power is 11.4 MW. Find efficiency.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "5%"
+            },
+            {
+              "key": "B",
+              "text": "95%"
+            },
+            {
+              "key": "C",
+              "text": "105.26%"
+            },
+            {
+              "key": "D",
+              "text": "90%"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F86-4",
+          "approach": "reverse power loss",
+          "question": "A line delivers 9 MW at 90% efficiency. Find real power loss.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1 MW"
+            },
+            {
+              "key": "B",
+              "text": "0.9 MW"
+            },
+            {
+              "key": "C",
+              "text": "9 MW"
+            },
+            {
+              "key": "D",
+              "text": "10 MW"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F86-5",
+          "approach": "no-load ABCD voltage",
+          "question": "An ABCD model has sending voltage magnitude 120 kV and A=0.96 real. At zero receiving current, find receiving voltage magnitude.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "115.2 kV"
+            },
+            {
+              "key": "B",
+              "text": "120 kV"
+            },
+            {
+              "key": "C",
+              "text": "100 kV"
+            },
+            {
+              "key": "D",
+              "text": "125 kV"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power plant engineering",
+      "title": "Capacity, utilization and plant use factors",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F87-2",
+          "approach": "utilization factor",
+          "question": "A plant rated 80 MW reaches 60 MW maximum demand. Find utilization factor.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.333"
+            },
+            {
+              "key": "B",
+              "text": "0.75"
+            },
+            {
+              "key": "C",
+              "text": "0.25"
+            },
+            {
+              "key": "D",
+              "text": "0.60"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F87-3",
+          "approach": "plant use factor",
+          "question": "A 50 MW plant operates 10 h and generates 400 MWh. Find plant use factor.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.8"
+            },
+            {
+              "key": "B",
+              "text": "0.333"
+            },
+            {
+              "key": "C",
+              "text": "0.5"
+            },
+            {
+              "key": "D",
+              "text": "1.25"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F87-4",
+          "approach": "operating factor",
+          "question": "Over a 24 h day a generating plant operates 18 h. Find operating factor.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.333"
+            },
+            {
+              "key": "B",
+              "text": "0.25"
+            },
+            {
+              "key": "C",
+              "text": "0.18"
+            },
+            {
+              "key": "D",
+              "text": "0.75"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F87-5",
+          "approach": "factor identity",
+          "question": "Plant use factor is 0.8 and operating factor 0.75. Find capacity factor.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.8"
+            },
+            {
+              "key": "B",
+              "text": "0.9375"
+            },
+            {
+              "key": "C",
+              "text": "0.6"
+            },
+            {
+              "key": "D",
+              "text": "1.55"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power plant engineering",
+      "title": "Hydroelectric power",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F88-2",
+          "approach": "reverse flow",
+          "question": "A hydroelectric turbine delivers 78.48 kW at net head 20 m and efficiency 0.8, with water density 1000 kg/m³ and g=9.81. Find flow.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.5 m³/s"
+            },
+            {
+              "key": "B",
+              "text": "2 m³/s"
+            },
+            {
+              "key": "C",
+              "text": "0.4 m³/s"
+            },
+            {
+              "key": "D",
+              "text": "1 m³/s"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F88-3",
+          "approach": "gross versus net head",
+          "question": "Gross head is 30 m and head loss 5 m. Flow is 1 m³/s and efficiency 0.8. With ρ=1000 and g=10, find electrical output.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "240 kW"
+            },
+            {
+              "key": "B",
+              "text": "250 kW"
+            },
+            {
+              "key": "C",
+              "text": "40 kW"
+            },
+            {
+              "key": "D",
+              "text": "200 kW"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power plant engineering",
+      "title": "Thermal efficiency and heat rate",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F89-2",
+          "approach": "reverse heat rate",
+          "question": "A station has net heat rate 9000 kJ/kWh. Find net thermal efficiency.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "25%"
+            },
+            {
+              "key": "B",
+              "text": "90%"
+            },
+            {
+              "key": "C",
+              "text": "60%"
+            },
+            {
+              "key": "D",
+              "text": "40%"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F89-3",
+          "approach": "fuel heat input",
+          "question": "A station produces 500 kWh at heat rate 8000 kJ/kWh. Find heat input in MJ.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4 MJ"
+            },
+            {
+              "key": "B",
+              "text": "400 MJ"
+            },
+            {
+              "key": "C",
+              "text": "4000 MJ"
+            },
+            {
+              "key": "D",
+              "text": "8000 MJ"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power plant engineering",
+      "title": "Two-part and three-part tariffs",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F90-2",
+          "approach": "two-part energy charge",
+          "question": "A hypothetical tariff charges ₱120/kW demand and ₱6/kWh energy. Demand=10 kW, use=200 kWh. Find charge.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱1200"
+            },
+            {
+              "key": "B",
+              "text": "₱1320"
+            },
+            {
+              "key": "C",
+              "text": "₱2400"
+            },
+            {
+              "key": "D",
+              "text": "₱3600"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F90-3",
+          "approach": "reverse energy use",
+          "question": "Bill is ₱3500 with fixed ₱100, demand charge ₱600 and energy rate ₱7/kWh. Find energy use.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "500 kWh"
+            },
+            {
+              "key": "B",
+              "text": "400 kWh"
+            },
+            {
+              "key": "C",
+              "text": "485.7 kWh"
+            },
+            {
+              "key": "D",
+              "text": "300 kWh"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F90-4",
+          "approach": "kVA demand basis",
+          "question": "A stipulated tariff charges ₱100/kVA of maximum apparent demand plus ₱5/kWh. Peak real demand is 8 kW at PF 0.8 and consumption 100 kWh. Find bill.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱1500"
+            },
+            {
+              "key": "B",
+              "text": "₱1300"
+            },
+            {
+              "key": "C",
+              "text": "₱1000"
+            },
+            {
+              "key": "D",
+              "text": "₱2100"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F90-5",
+          "approach": "effective unit cost",
+          "question": "A hypothetical tariff bill is ₱2400 for 300 kWh, including fixed and demand charges. Find average billed cost per kWh.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱0.125/kWh"
+            },
+            {
+              "key": "B",
+              "text": "₱12/kWh"
+            },
+            {
+              "key": "C",
+              "text": "₱6/kWh"
+            },
+            {
+              "key": "D",
+              "text": "₱8/kWh"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Joule heating and electrolysis",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F93-2",
+          "approach": "voltage based heating",
+          "question": "A 10 Ω resistor is connected to 20 V DC for 30 s. Find generated heat.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "600 J"
+            },
+            {
+              "key": "B",
+              "text": "2400 J"
+            },
+            {
+              "key": "C",
+              "text": "400 J"
+            },
+            {
+              "key": "D",
+              "text": "1200 J"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F93-3",
+          "approach": "reverse heating time",
+          "question": "A resistor dissipates 50 W steadily. How long to produce 3 kJ?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "150 s"
+            },
+            {
+              "key": "B",
+              "text": "30 s"
+            },
+            {
+              "key": "C",
+              "text": "60 s"
+            },
+            {
+              "key": "D",
+              "text": "600 s"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F93-4",
+          "approach": "electrolysis mass",
+          "question": "Copper deposition uses constant 9.65 A for 1000 s, M=63.5 g/mol, n=2, F=96500 C/mol and 100% current efficiency. Find deposited mass.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "6.35 g"
+            },
+            {
+              "key": "B",
+              "text": "3.175 g"
+            },
+            {
+              "key": "C",
+              "text": "0.3175 g"
+            },
+            {
+              "key": "D",
+              "text": "31.75 g"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F93-5",
+          "approach": "current efficiency",
+          "question": "An electrolytic process would deposit 10 g at 100% current efficiency. At 80% efficiency with all else unchanged, find deposited mass.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8 g"
+            },
+            {
+              "key": "B",
+              "text": "12.5 g"
+            },
+            {
+              "key": "C",
+              "text": "2 g"
+            },
+            {
+              "key": "D",
+              "text": "10 g"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electrostatics",
+      "title": "Coulomb force and electric potential",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F94-2",
+          "approach": "attractive force",
+          "question": "Charges +2 μC and −3 μC are separated by 0.3 m in vacuum. With k=9×10⁹, find force magnitude and nature.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.6 N, repulsive"
+            },
+            {
+              "key": "B",
+              "text": "0.18 N, attractive"
+            },
+            {
+              "key": "C",
+              "text": "0.6 N, attractive"
+            },
+            {
+              "key": "D",
+              "text": "6 N, attractive"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F94-3",
+          "approach": "reverse charge separation",
+          "question": "Two +1 μC charges exert 0.9 N force in vacuum. With k=9×10⁹, find separation.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.01 m"
+            },
+            {
+              "key": "B",
+              "text": "0.1 m"
+            },
+            {
+              "key": "C",
+              "text": "0.2 m"
+            },
+            {
+              "key": "D",
+              "text": "1 m"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F94-4",
+          "approach": "potential superposition",
+          "question": "A point lies 0.2 m from +2 nC and 0.1 m from −1 nC. Using k=9×10⁹ and zero at infinity, find potential.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0 V"
+            },
+            {
+              "key": "B",
+              "text": "180 V"
+            },
+            {
+              "key": "C",
+              "text": "90 V"
+            },
+            {
+              "key": "D",
+              "text": "−90 V"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F94-5",
+          "approach": "dielectric medium",
+          "question": "At fixed charge separation, replacing vacuum with a homogeneous linear dielectric εr=4 changes electrostatic force by what factor?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4"
+            },
+            {
+              "key": "B",
+              "text": "1/2"
+            },
+            {
+              "key": "C",
+              "text": "2"
+            },
+            {
+              "key": "D",
+              "text": "1/4"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electrostatics",
+      "title": "Capacitance geometry",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F95-2",
+          "approach": "dielectric plate design",
+          "question": "A capacitor has air capacitance 100 pF. Its entire gap is filled by εr=5 dielectric without geometry change. Find capacitance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "20 pF"
+            },
+            {
+              "key": "B",
+              "text": "500 pF"
+            },
+            {
+              "key": "C",
+              "text": "100 pF"
+            },
+            {
+              "key": "D",
+              "text": "250 pF"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F95-3",
+          "approach": "isolated sphere",
+          "question": "An isolated conducting sphere of radius 0.1 m is in vacuum. Using ε0=8.854×10⁻¹² F/m, find capacitance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "11.13 pF"
+            },
+            {
+              "key": "B",
+              "text": "111.3 pF"
+            },
+            {
+              "key": "C",
+              "text": "1.113 pF"
+            },
+            {
+              "key": "D",
+              "text": "8.854 pF"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F95-4",
+          "approach": "coax capacitance geometry",
+          "question": "A coaxial capacitor has length 2 m, ε=10⁻¹¹ F/m and b/a=e. Find capacitance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "20 pF"
+            },
+            {
+              "key": "B",
+              "text": "62.83 pF"
+            },
+            {
+              "key": "C",
+              "text": "40 pF"
+            },
+            {
+              "key": "D",
+              "text": "125.66 pF"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F95-5",
+          "approach": "reverse plate spacing",
+          "question": "Air capacitor area is 0.01 m² and C=88.54 pF; ε0=8.854×10⁻¹². Find ideal plate spacing.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.1 mm"
+            },
+            {
+              "key": "B",
+              "text": "10 mm"
+            },
+            {
+              "key": "C",
+              "text": "1 mm"
+            },
+            {
+              "key": "D",
+              "text": "0.5 mm"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electrostatics",
+      "title": "Layered dielectric capacitor",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F96-4",
+          "approach": "side-by-side regions",
+          "question": "Two side-by-side dielectric regions fill equal halves of plate area with εr=2 and 6; thickness unchanged. Find effective relative permittivity.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4"
+            },
+            {
+              "key": "B",
+              "text": "3"
+            },
+            {
+              "key": "C",
+              "text": "8"
+            },
+            {
+              "key": "D",
+              "text": "12"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F96-5",
+          "approach": "reverse effective series permittivity",
+          "question": "Two layers normal to field have equal thickness and relative permittivities 3 and 6. Find effective relative permittivity of whole stack.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4.5"
+            },
+            {
+              "key": "B",
+              "text": "9"
+            },
+            {
+              "key": "C",
+              "text": "2"
+            },
+            {
+              "key": "D",
+              "text": "4"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electrostatics",
+      "title": "Capacitor combinations and pressure",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F97-2",
+          "approach": "parallel capacitance",
+          "question": "Ideal capacitors 2, 4 and 6 μF are connected in parallel. Find equivalent.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.091 μF"
+            },
+            {
+              "key": "B",
+              "text": "2 μF"
+            },
+            {
+              "key": "C",
+              "text": "24 μF"
+            },
+            {
+              "key": "D",
+              "text": "12 μF"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F97-3",
+          "approach": "mixed combination",
+          "question": "A 6 μF capacitor is in series with parallel 2 and 4 μF capacitors. Find equivalent.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12 μF"
+            },
+            {
+              "key": "B",
+              "text": "6 μF"
+            },
+            {
+              "key": "C",
+              "text": "3 μF"
+            },
+            {
+              "key": "D",
+              "text": "2 μF"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F97-4",
+          "approach": "electric pressure",
+          "question": "An ideal air capacitor has uniform field 10⁶ V/m. Using ε0=8.854×10⁻¹², find electrostatic pressure εE²/2.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8.854 Pa"
+            },
+            {
+              "key": "B",
+              "text": "4.427 Pa"
+            },
+            {
+              "key": "C",
+              "text": "0.004427 Pa"
+            },
+            {
+              "key": "D",
+              "text": "44.27 Pa"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F97-5",
+          "approach": "reverse series capacitance",
+          "question": "A 12 μF capacitor in series with an unknown has equivalent 4 μF. Find unknown.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "6 μF"
+            },
+            {
+              "key": "B",
+              "text": "8 μF"
+            },
+            {
+              "key": "C",
+              "text": "16 μF"
+            },
+            {
+              "key": "D",
+              "text": "3 μF"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Series RLC transient damping",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F98-4",
+          "approach": "overdamped roots",
+          "question": "A source-free series RLC has L=1 H, R=5 Ω, C=0.25 F. Find characteristic roots.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−2 and −3 s⁻¹"
+            },
+            {
+              "key": "B",
+              "text": "−2.5±j2 s⁻¹"
+            },
+            {
+              "key": "C",
+              "text": "−1 and −4 s⁻¹"
+            },
+            {
+              "key": "D",
+              "text": "−5 and 0 s⁻¹"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F98-5",
+          "approach": "damped frequency",
+          "question": "A source-free series RLC has α=3 s⁻¹ and ω0=5 rad/s. Find damped angular frequency.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2 rad/s"
+            },
+            {
+              "key": "B",
+              "text": "4 rad/s"
+            },
+            {
+              "key": "C",
+              "text": "8 rad/s"
+            },
+            {
+              "key": "D",
+              "text": "√34 rad/s"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Waveform RMS and average",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F99-4",
+          "approach": "offset waveform",
+          "question": "A waveform is 10 V for half the period and −2 V for half. Find signed average and RMS.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "6 V average; 6 V RMS"
+            },
+            {
+              "key": "B",
+              "text": "4 V average; √52 V RMS"
+            },
+            {
+              "key": "C",
+              "text": "4 V average; 4 V RMS"
+            },
+            {
+              "key": "D",
+              "text": "0 V average; √52 V RMS"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F99-5",
+          "approach": "rectified sine average",
+          "question": "A full-wave rectified sine has peak 50π V. Find average.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100 V"
+            },
+            {
+              "key": "B",
+              "text": "50 V"
+            },
+            {
+              "key": "C",
+              "text": "50π/√2 V"
+            },
+            {
+              "key": "D",
+              "text": "0 V"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Harmonic RMS and real power",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F100-2",
+          "approach": "orthogonal real power",
+          "question": "Fundamental RMS voltage/current are 100 V and 2 A at angle 60°; third harmonic values are 20 V and 1 A in phase. Find total real power.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "120 W"
+            },
+            {
+              "key": "B",
+              "text": "220 W"
+            },
+            {
+              "key": "C",
+              "text": "100 W"
+            },
+            {
+              "key": "D",
+              "text": "110 W"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F100-3",
+          "approach": "DC real power",
+          "question": "A periodic signal has DC voltage 10 V, DC current 2 A, plus sinusoidal components 20 V and 3 A RMS in quadrature. Find average real power.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "80 W"
+            },
+            {
+              "key": "B",
+              "text": "60 W"
+            },
+            {
+              "key": "C",
+              "text": "0 W"
+            },
+            {
+              "key": "D",
+              "text": "20 W"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F100-4",
+          "approach": "true PF with harmonics",
+          "question": "Vrms=100 V, Irms=5 A and measured real power 350 W. Find true power factor.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.35"
+            },
+            {
+              "key": "B",
+              "text": "1.429"
+            },
+            {
+              "key": "C",
+              "text": "0.7"
+            },
+            {
+              "key": "D",
+              "text": "0.5"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F100-5",
+          "approach": "reverse harmonic component",
+          "question": "Total RMS voltage 50 V consists only of 40 V RMS fundamental and third harmonic. Find third harmonic RMS.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10 V"
+            },
+            {
+              "key": "B",
+              "text": "30 V"
+            },
+            {
+              "key": "C",
+              "text": "90 V"
+            },
+            {
+              "key": "D",
+              "text": "√10 V"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Parallel resonance quality factor",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F101-2",
+          "approach": "parallel resonant frequency",
+          "question": "Ideal parallel RLC has L=0.1 H and C=10 μF. Find resonant angular frequency.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100 rad/s"
+            },
+            {
+              "key": "B",
+              "text": "10000 rad/s"
+            },
+            {
+              "key": "C",
+              "text": "1 rad/s"
+            },
+            {
+              "key": "D",
+              "text": "1000 rad/s"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F101-3",
+          "approach": "reverse parallel resistance",
+          "question": "Ideal parallel RLC has L=0.04 H, C=100 μF and Q=10. Find R.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.5 Ω"
+            },
+            {
+              "key": "B",
+              "text": "20 Ω"
+            },
+            {
+              "key": "C",
+              "text": "200 Ω"
+            },
+            {
+              "key": "D",
+              "text": "500 Ω"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F101-4",
+          "approach": "resonant source current",
+          "question": "A parallel ideal RLC at resonance has R=200 Ω and applied 100 V RMS. Find source current magnitude.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2 A"
+            },
+            {
+              "key": "B",
+              "text": "0.5 A"
+            },
+            {
+              "key": "C",
+              "text": "0 A"
+            },
+            {
+              "key": "D",
+              "text": "1 A"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F101-5",
+          "approach": "Q scaling",
+          "question": "At fixed L and C, doubling parallel resistance changes ideal parallel Q by what factor?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "0.5"
+            },
+            {
+              "key": "C",
+              "text": "4"
+            },
+            {
+              "key": "D",
+              "text": "1"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    }
+  ]
+}
