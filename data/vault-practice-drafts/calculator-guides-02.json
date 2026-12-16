@@ -1005,9 +1005,137 @@
       "expected": "30",
       "angleMode": "not angle-dependent",
       "note": "Divide by factorials of repeated L and E counts. Arithmetic checked independently; physical keys not tested."
+    },
+    "F71-1": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "1200÷4 =; Ans÷10.7639104",
+      "expected": "300 lx; 27.87 fc",
+      "angleMode": "not angle-dependent",
+      "note": "Reuse illuminance for lux-to-foot-candle conversion. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F72-1": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "100×3÷(√(3²+2²))³",
+      "expected": "6.40 lx",
+      "angleMode": "not angle-dependent",
+      "note": "Use perpendicular wall distance, not vertical offset. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F72-3": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "8×(√(4²+3²))³÷4",
+      "expected": "250 cd",
+      "angleMode": "not angle-dependent",
+      "note": "Invert the incidence-angle formula directly. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F75-1": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "75×42×16×1.2÷(20×1000×0.4×0.77)",
+      "expected": "10 luminaires",
+      "angleMode": "not angle-dependent",
+      "note": "Unrounded result 9.81818; round upward. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F75-2": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "10×15000×0.6×0.8÷(400×1.2)",
+      "expected": "150 lx",
+      "angleMode": "not angle-dependent",
+      "note": "Waste factor is in the denominator for this stipulated model. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F75-3": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "100×100×1.2÷(5×200×0.5×0.8)",
+      "expected": "30 lm/W",
+      "angleMode": "not angle-dependent",
+      "note": "Combine all factors before rounding. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F79-5": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "50÷(0.8×0.9)",
+      "expected": "70 A",
+      "angleMode": "not angle-dependent",
+      "note": "Threshold is 69.444 A; select smallest qualifying listed value; classroom factors only. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F85-1": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "2000×((e^(0.025)−e^(−0.025))÷2)²",
+      "expected": "1.25026 m",
+      "angleMode": "not angle-dependent",
+      "note": "Uses cosh(u)−1=2sinh²(u/2), avoiding subtraction of nearly equal numbers. Enter e^x as the exponential function. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F91-2": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "1.72×10^(−8)×30÷0.20×10^6",
+      "expected": "2.58 mm²",
+      "angleMode": "not angle-dependent",
+      "note": "Square-metre to square-millimetre conversion is ×10^6. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F91-3": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "20+(31÷25−1)÷0.0039",
+      "expected": "81.538 °C",
+      "angleMode": "not angle-dependent",
+      "note": "Coefficient is referenced to 20°C; use the stated linear model. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F92-2": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "8+1÷(1÷6+1÷12)",
+      "expected": "12 Ω",
+      "angleMode": "not angle-dependent",
+      "note": "Reciprocal-sum form also works for more than two parallel resistors. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F92-4": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "1÷(1÷(4+6)+1÷(8+12))",
+      "expected": "20/3 Ω ≈ 6.667 Ω",
+      "angleMode": "not angle-dependent",
+      "note": "Only remove the bridge after confirming 4/6=8/12. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F94-2": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "9×10^9×2×10^(−6)×3×10^(−6)÷0.3²",
+      "expected": "0.6 N, attractive",
+      "angleMode": "not angle-dependent",
+      "note": "Use magnitudes for force; opposite charge signs determine attraction. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F98-1": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "10÷(2×1) =; √(1÷(1×0.01)−Ans²)",
+      "expected": "Underdamped; −5±j8.660 s⁻¹",
+      "angleMode": "not angle-dependent",
+      "note": "First result α=5; check ω₀>α before taking square root. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F99-4": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "(10−2)÷2; √((10²+(−2)²)÷2)",
+      "expected": "4 V average; √52 V RMS",
+      "angleMode": "not angle-dependent",
+      "note": "Keep RMS separate from signed average. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F100-1": {
+      "mode": "COMP",
+      "technique": "Direct compact calculator expression",
+      "input": "√(10²+30²+40²)",
+      "expected": "50.99 V",
+      "angleMode": "not angle-dependent",
+      "note": "DC and distinct harmonic RMS values combine by sum of squares. Arithmetic independently evaluated; physical keys not tested."
     }
   },
-  "count": 127,
+  "count": 143,
   "eligibilityReviews": {
     "F54-2": {
       "status": "guide-added",
@@ -1208,7 +1336,203 @@
     "F68-2": {
       "status": "no-dedicated-shortcut-needed",
       "reason": "One multiply and add in the reverse z-score equation."
+    },
+    "F71-1": {
+      "status": "guide-added",
+      "reason": "Reuse illuminance for lux-to-foot-candle conversion."
+    },
+    "F72-1": {
+      "status": "guide-added",
+      "reason": "Use perpendicular wall distance, not vertical offset."
+    },
+    "F72-3": {
+      "status": "guide-added",
+      "reason": "Invert the incidence-angle formula directly."
+    },
+    "F75-1": {
+      "status": "guide-added",
+      "reason": "Unrounded result 9.81818; round upward."
+    },
+    "F75-2": {
+      "status": "guide-added",
+      "reason": "Waste factor is in the denominator for this stipulated model."
+    },
+    "F75-3": {
+      "status": "guide-added",
+      "reason": "Combine all factors before rounding."
+    },
+    "F79-5": {
+      "status": "guide-added",
+      "reason": "Threshold is 69.444 A; select smallest qualifying listed value; classroom factors only."
+    },
+    "F85-1": {
+      "status": "guide-added",
+      "reason": "Uses cosh(u)−1=2sinh²(u/2), avoiding subtraction of nearly equal numbers. Enter e^x as the exponential function."
+    },
+    "F91-2": {
+      "status": "guide-added",
+      "reason": "Square-metre to square-millimetre conversion is ×10^6."
+    },
+    "F91-3": {
+      "status": "guide-added",
+      "reason": "Coefficient is referenced to 20°C; use the stated linear model."
+    },
+    "F92-2": {
+      "status": "guide-added",
+      "reason": "Reciprocal-sum form also works for more than two parallel resistors."
+    },
+    "F92-4": {
+      "status": "guide-added",
+      "reason": "Only remove the bridge after confirming 4/6=8/12."
+    },
+    "F94-2": {
+      "status": "guide-added",
+      "reason": "Use magnitudes for force; opposite charge signs determine attraction."
+    },
+    "F98-1": {
+      "status": "guide-added",
+      "reason": "First result α=5; check ω₀>α before taking square root."
+    },
+    "F99-4": {
+      "status": "guide-added",
+      "reason": "Keep RMS separate from signed average."
+    },
+    "F100-1": {
+      "status": "guide-added",
+      "reason": "DC and distinct harmonic RMS values combine by sum of squares."
+    },
+    "F68-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct normal-tail complement or symmetry using provided CDF."
+    },
+    "F68-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct normal-tail complement or symmetry using provided CDF."
+    },
+    "F69-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single product or cancel π exactly."
+    },
+    "F69-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single product or cancel π exactly."
+    },
+    "F74-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Equal intensity and symmetrical spacing put equality at midpoint."
+    },
+    "F76-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple cavity-height subtraction or rearrangement."
+    },
+    "F76-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple cavity-height subtraction or rearrangement."
+    },
+    "F77-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single spacing multiplier or utilization ratio."
+    },
+    "F77-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single spacing multiplier or utilization ratio."
+    },
+    "F78-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single kVA-to-current division."
+    },
+    "F79-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single stipulated derating factor."
+    },
+    "F83-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single linear combination of capacitances."
+    },
+    "F84-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Recognize the 5-12-13 right triangle."
+    },
+    "F85-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical series comparison; numerical sampling cannot prove it for all positive arguments."
+    },
+    "F85-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact identity cosh(ln 2)=(2+1/2)/2 makes special mode unnecessary."
+    },
+    "F86-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single division at no load."
+    },
+    "F87-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple plant factor ratio or product."
+    },
+    "F87-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple plant factor ratio or product."
+    },
+    "F87-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple plant factor ratio or product."
+    },
+    "F90-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple tariff subtraction/division or average cost."
+    },
+    "F90-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple tariff subtraction/division or average cost."
+    },
+    "F92-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use identical parallel resistors R/n; simple ratio."
+    },
+    "F93-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single energy/time or efficiency operation."
+    },
+    "F93-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single energy/time or efficiency operation."
+    },
+    "F94-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact inverse dielectric factor or direct multiplication/mean."
+    },
+    "F95-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact inverse dielectric factor or direct multiplication/mean."
+    },
+    "F96-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact inverse dielectric factor or direct multiplication/mean."
+    },
+    "F97-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Parallel capacitances add directly."
+    },
+    "F98-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Compare α and ω₀ directly; simple exact values."
+    },
+    "F98-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Characteristic quadratic factors into two small integers; exact roots faster."
+    },
+    "F99-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Recognize sinusoidal RMS relation, symmetry or simple duty fraction."
+    },
+    "F99-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Recognize sinusoidal RMS relation, symmetry or simple duty fraction."
+    },
+    "F99-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Recognize sinusoidal RMS relation, symmetry or simple duty fraction."
     }
   },
-  "eligibilityReviewCount": 50
+  "eligibilityReviewCount": 99
 }
