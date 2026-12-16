@@ -1,0 +1,3123 @@
+{
+  "schemaVersion": 1,
+  "sourceVaultBlob": "e3484e87c1ddc8b29baa084e2fe423a3efa2c50b",
+  "questionCount": 58,
+  "status": "legacy examples internally recalculated and converted; external review and integration pending",
+  "entries": [
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Parallel resonance quality factor",
+      "questions": [
+        {
+          "id": "F101-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An ideal parallel RLC circuit has R=1000 Ω, L=0.01 H and C=1 μF. Find its quality factor.",
+          "question": "An ideal parallel RLC circuit has R=1000 Ω, L=0.01 H and C=1 μF. Find its quality factor.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.1"
+            },
+            {
+              "key": "B",
+              "text": "100"
+            },
+            {
+              "key": "C",
+              "text": "1"
+            },
+            {
+              "key": "D",
+              "text": "10"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Q=R√(C/L) for ideal parallel RLC",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Parallel resonance quality factor relationship.",
+          "howToUseFormula": "Apply Q=R√(C/L) for ideal parallel RLC using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "1000√(10⁻⁶/0.01)=10."
+          ],
+          "finalAnswer": "10",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1000√(10⁻⁶/0.01)=10.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Complex AC power",
+      "questions": [
+        {
+          "id": "F102-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A load has V=120∠0° V rms, I=5∠−30° A rms. Find complex power.",
+          "question": "A load has V=120∠0° V rms, I=5∠−30° A rms. Find complex power.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "519.62−j300 VA"
+            },
+            {
+              "key": "B",
+              "text": "300+j519.62 VA"
+            },
+            {
+              "key": "C",
+              "text": "519.62+j300 VA"
+            },
+            {
+              "key": "D",
+              "text": "600+j0 VA"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "S=VI*",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Complex AC power relationship.",
+          "howToUseFormula": "Apply S=VI* using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "S=120∠0°×5∠30°=600∠30°",
+            "P=600cos30°=519.615",
+            "Q=600sin30°=300."
+          ],
+          "finalAnswer": "519.62+j300 VA",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "S=120∠0°×5∠30°=600∠30°; P=600cos30°=519.615; Q=600sin30°=300.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Synchronous machines",
+      "title": "Alternator winding factors and generated EMF",
+      "questions": [
+        {
+          "id": "F103-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 60 Hz alternator has 100 series turns per phase, 0.02 Wb sinusoidal flux per pole, pitch factor 0.95 and distribution factor 0.96. Find RMS generated phase voltage.",
+          "question": "A 60 Hz alternator has 100 series turns per phase, 0.02 Wb sinusoidal flux per pole, pitch factor 0.95 and distribution factor 0.96. Find RMS generated phase voltage.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "532.80 V"
+            },
+            {
+              "key": "B",
+              "text": "485.91 V"
+            },
+            {
+              "key": "C",
+              "text": "461.38 V"
+            },
+            {
+              "key": "D",
+              "text": "841.63 V"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "Eφ=4.44 f Φ T Kp Kd",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Alternator winding factors and generated EMF relationship.",
+          "howToUseFormula": "Apply Eφ=4.44 f Φ T Kp Kd using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "4.44×60×0.02×100×0.95×0.96=485.9136 V."
+          ],
+          "finalAnswer": "485.91 V",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "4.44×60×0.02×100×0.95×0.96=485.9136 V.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Synchronous machines",
+      "title": "Synchronous impedance test",
+      "questions": [
+        {
+          "id": "F104-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An alternator's open-circuit phase voltage is 120 V and short-circuit phase current is 10 A at the same field current. Phase armature resistance is 2 Ω. Find synchronous reactance using the synchronous-impedance method.",
+          "question": "An alternator's open-circuit phase voltage is 120 V and short-circuit phase current is 10 A at the same field current. Phase armature resistance is 2 Ω. Find synchronous reactance using the synchronous-impedance method.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "11.83 Ω"
+            },
+            {
+              "key": "B",
+              "text": "12 Ω"
+            },
+            {
+              "key": "C",
+              "text": "10 Ω"
+            },
+            {
+              "key": "D",
+              "text": "12.17 Ω"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Zs=EOC,φ/ISC,φ; Xs=√(Zs²−Ra²)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Synchronous impedance test relationship.",
+          "howToUseFormula": "Apply Zs=EOC,φ/ISC,φ; Xs=√(Zs²−Ra²) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Zs=120/10=12 Ω",
+            "Xs=√(144−4)=√140=11.8322 Ω."
+          ],
+          "finalAnswer": "11.83 Ω",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Zs=120/10=12 Ω; Xs=√(144−4)=√140=11.8322 Ω.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Induction motors",
+      "title": "Wye-delta starting ratios",
+      "questions": [
+        {
+          "id": "F105-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A delta-rated induction motor draws 90 A line current during direct-on-line starting. Estimate wye starting line current at the same supply voltage and standstill impedance.",
+          "question": "A delta-rated motor draws 90 A line current during direct delta starting. At the same supply voltage and unchanged standstill winding impedance, estimate line current in wye starting.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "51.96 A"
+            },
+            {
+              "key": "B",
+              "text": "90 A"
+            },
+            {
+              "key": "C",
+              "text": "270 A"
+            },
+            {
+              "key": "D",
+              "text": "30 A"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "IL,Y≈IL,Δ/3",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Wye-delta starting ratios relationship.",
+          "howToUseFormula": "Apply IL,Y≈IL,Δ/3 using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "90/3=30 A."
+          ],
+          "finalAnswer": "30 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "90/3=30 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Induction motors",
+      "title": "Blocked-rotor equivalent impedance",
+      "questions": [
+        {
+          "id": "F106-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A balanced three-phase blocked-rotor test draws 10 A per phase with total input power 900 W. Find equivalent series resistance per phase, using the simplified test model.",
+          "question": "A balanced three-phase blocked-rotor test draws 10 A per phase with total input power 900 W. Find equivalent series resistance per phase, using the simplified test model.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "9 Ω"
+            },
+            {
+              "key": "B",
+              "text": "0.3 Ω"
+            },
+            {
+              "key": "C",
+              "text": "3 Ω"
+            },
+            {
+              "key": "D",
+              "text": "30 Ω"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "Re=PBR/(3Iφ²)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Blocked-rotor equivalent impedance relationship.",
+          "howToUseFormula": "Apply Re=PBR/(3Iφ²) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "900/(3×100)=3 Ω."
+          ],
+          "finalAnswer": "3 Ω",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "900/(3×100)=3 Ω.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "DC machines",
+      "title": "DC motor speed and torque",
+      "questions": [
+        {
+          "id": "F107-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 4-pole DC motor has 400 armature conductors, four parallel paths, flux 0.02 Wb per pole and 10 A armature current. Find developed torque.",
+          "question": "A 4-pole DC motor has 400 armature conductors, four parallel paths, flux 0.02 Wb per pole and 10 A armature current. Find developed torque.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "50.93 N·m"
+            },
+            {
+              "key": "B",
+              "text": "12.73 N·m"
+            },
+            {
+              "key": "C",
+              "text": "80 N·m"
+            },
+            {
+              "key": "D",
+              "text": "6.37 N·m"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "T=PZΦIa/(2πa)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate DC motor speed and torque relationship.",
+          "howToUseFormula": "Apply T=PZΦIa/(2πa) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "4×400×0.02×10/(2π×4)=80/(2π)=12.7324 N·m."
+          ],
+          "finalAnswer": "12.73 N·m",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "4×400×0.02×10/(2π×4)=80/(2π)=12.7324 N·m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "DC machines",
+      "title": "Armature winding paths and current",
+      "questions": [
+        {
+          "id": "F108-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A four-pole simplex lap-wound DC machine carries 40 A armature current. Assuming equal division, find current in each parallel path.",
+          "question": "A four-pole simplex lap-wound DC machine carries 40 A armature current. Assuming equal division, find current in each parallel path.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10 A"
+            },
+            {
+              "key": "B",
+              "text": "20 A"
+            },
+            {
+              "key": "C",
+              "text": "40 A"
+            },
+            {
+              "key": "D",
+              "text": "160 A"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "a=mP for lap winding; Ipath=Ia/a",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Armature winding paths and current relationship.",
+          "howToUseFormula": "Apply a=mP for lap winding; Ipath=Ia/a using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Simplex m=1",
+            "a=4",
+            "40/4=10 A."
+          ],
+          "finalAnswer": "10 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Simplex m=1; a=4; 40/4=10 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "DC machines",
+      "title": "Hysteresis and eddy current loss scaling",
+      "questions": [
+        {
+          "id": "F109-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A magnetic core operates at unchanged peak flux density and lamination thickness. Frequency doubles from 50 Hz to 100 Hz. Estimate the change in hysteresis and classical eddy-current losses.",
+          "question": "Under classical hysteresis and eddy-current scaling with all material and geometry factors fixed, frequency doubles from 50 to 100 Hz while peak flux density remains constant. Find each loss multiplier.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Hysteresis ×4; eddy ×2"
+            },
+            {
+              "key": "B",
+              "text": "Both ×2"
+            },
+            {
+              "key": "C",
+              "text": "Both ×4"
+            },
+            {
+              "key": "D",
+              "text": "Hysteresis ×2; eddy ×4"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Ph∝f; Pe∝f² at fixed Bm,t",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Hysteresis and eddy current loss scaling relationship.",
+          "howToUseFormula": "Apply Ph∝f; Pe∝f² at fixed Bm,t using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "f2/f1=2",
+            "hysteresis ratio=2",
+            "eddy ratio=2²=4."
+          ],
+          "finalAnswer": "Hysteresis ×2; eddy ×4",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "f2/f1=2; hysteresis ratio=2; eddy ratio=2²=4.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Magnetic force and coil torque",
+      "questions": [
+        {
+          "id": "F110-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A straight 0.2 m conductor carries 4 A perpendicular to a uniform 0.5 T magnetic field. Find the magnetic force magnitude.",
+          "question": "A straight 0.2 m conductor carries 4 A perpendicular to a uniform 0.5 T magnetic field. Find the magnetic force magnitude.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.8 N"
+            },
+            {
+              "key": "B",
+              "text": "2 N"
+            },
+            {
+              "key": "C",
+              "text": "0.4 N"
+            },
+            {
+              "key": "D",
+              "text": "0 N"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "F=BIl sinθ",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Magnetic force and coil torque relationship.",
+          "howToUseFormula": "Apply F=BIl sinθ using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "0.5×4×0.2×sin90°=0.4 N."
+          ],
+          "finalAnswer": "0.4 N",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "0.5×4×0.2×sin90°=0.4 N.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Magnetic field of wire, coil and solenoid",
+      "questions": [
+        {
+          "id": "F111-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An ideal long air-core solenoid has 100 turns over 0.5 m and carries 2 A. Estimate magnetic flux density inside, using μ₀=4π×10⁻⁷ H/m.",
+          "question": "An ideal long air-core solenoid has 100 turns over 0.5 m and carries 2 A. Estimate magnetic flux density inside, using μ₀=4π×10⁻⁷ H/m.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.0503 mT"
+            },
+            {
+              "key": "B",
+              "text": "0.503 mT"
+            },
+            {
+              "key": "C",
+              "text": "5.03 mT"
+            },
+            {
+              "key": "D",
+              "text": "0.251 mT"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "B=μ0 NI/ℓ",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Magnetic field of wire, coil and solenoid relationship.",
+          "howToUseFormula": "Apply B=μ0 NI/ℓ using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "4π×10⁻⁷×100×2/0.5=5.02655×10⁻⁴ T."
+          ],
+          "finalAnswer": "0.503 mT",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "4π×10⁻⁷×100×2/0.5=5.02655×10⁻⁴ T.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Toroid and parallel conductor force",
+      "questions": [
+        {
+          "id": "F112-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Two long parallel wires in air carry 10 A and 20 A in the same direction, 0.1 m apart. Find force per unit length.",
+          "question": "Two long parallel wires in air carry 10 A and 20 A in the same direction, 0.1 m apart. Find force per unit length.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.0004 N/m, attractive"
+            },
+            {
+              "key": "B",
+              "text": "0.0004 N/m, repulsive"
+            },
+            {
+              "key": "C",
+              "text": "0.004 N/m, attractive"
+            },
+            {
+              "key": "D",
+              "text": "0.00004 N/m, attractive"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "F/ℓ=μ0 I1I2/(2πd)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Toroid and parallel conductor force relationship.",
+          "howToUseFormula": "Apply F/ℓ=μ0 I1I2/(2πd) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "2×10⁻⁷×10×20/0.1=0.0004 N/m",
+            "same-direction currents attract."
+          ],
+          "finalAnswer": "0.0004 N/m, attractive",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2×10⁻⁷×10×20/0.1=0.0004 N/m; same-direction currents attract.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Faraday induction and motional EMF",
+      "questions": [
+        {
+          "id": "F113-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 200-turn coil experiences a uniform flux decrease of 0.003 Wb per turn over 0.1 s. Find the average induced EMF magnitude.",
+          "question": "A 200-turn coil experiences a uniform flux decrease of 0.003 Wb per turn over 0.1 s. Find the average induced EMF magnitude.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.6 V"
+            },
+            {
+              "key": "B",
+              "text": "60 V"
+            },
+            {
+              "key": "C",
+              "text": "0.006 V"
+            },
+            {
+              "key": "D",
+              "text": "6 V"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Average EMF magnitude=N magnitude(ΔΦ)/Δt",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Faraday induction and motional EMF relationship.",
+          "howToUseFormula": "Apply Average EMF magnitude=N magnitude(ΔΦ)/Δt using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "200×0.003/0.1=6 V."
+          ],
+          "finalAnswer": "6 V",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "200×0.003/0.1=6 V.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Mutual and coupled inductance",
+      "questions": [
+        {
+          "id": "F114-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Two coupled inductors have self-inductances of 4 mH and 9 mH and coupling coefficient 0.5. Find mutual inductance.",
+          "question": "Two coupled inductors have self-inductances of 4 mH and 9 mH and coupling coefficient 0.5. Find mutual inductance.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "6 mH"
+            },
+            {
+              "key": "B",
+              "text": "18 mH"
+            },
+            {
+              "key": "C",
+              "text": "3 mH"
+            },
+            {
+              "key": "D",
+              "text": "1.5 mH"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "M=k√(L1L2)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Mutual and coupled inductance relationship.",
+          "howToUseFormula": "Apply M=k√(L1L2) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "0.5√(4×9)=0.5×6=3 mH."
+          ],
+          "finalAnswer": "3 mH",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "0.5√(4×9)=0.5×6=3 mH.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Gauss law and electric field",
+      "questions": [
+        {
+          "id": "F115-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An ideal infinitely long line charge in vacuum has charge density 1 nC/m. Find electric-field magnitude 0.1 m from the line, using ε₀=8.854×10⁻¹² F/m.",
+          "question": "An ideal infinitely long line charge in vacuum has charge density 1 nC/m. Find electric-field magnitude 0.1 m from the line, using ε₀=8.854×10⁻¹² F/m.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "17.98 V/m"
+            },
+            {
+              "key": "B",
+              "text": "179.75 V/m"
+            },
+            {
+              "key": "C",
+              "text": "359.51 V/m"
+            },
+            {
+              "key": "D",
+              "text": "1797.55 V/m"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "E=λ/(2πε0r)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Gauss law and electric field relationship.",
+          "howToUseFormula": "Apply E=λ/(2πε0r) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "10⁻⁹/(2π×8.854×10⁻¹²×0.1)=179.75485 V/m."
+          ],
+          "finalAnswer": "179.75 V/m",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "10⁻⁹/(2π×8.854×10⁻¹²×0.1)=179.75485 V/m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Potential gradient and Poisson equation",
+      "questions": [
+        {
+          "id": "F116-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An electrostatic potential varies only with x according to V=3x² volts, with x in metres. Find the x component of electric field at x=2 m.",
+          "question": "An electrostatic potential varies only with x according to V=3x² volts, with x in metres. Find the x component of electric field at x=2 m.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−12 V/m"
+            },
+            {
+              "key": "B",
+              "text": "+12 V/m"
+            },
+            {
+              "key": "C",
+              "text": "−6 V/m"
+            },
+            {
+              "key": "D",
+              "text": "−3 V/m"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Ex=−dV/dx",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Potential gradient and Poisson equation relationship.",
+          "howToUseFormula": "Apply Ex=−dV/dx using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "d(3x²)/dx=6x",
+            "at x=2, Ex=−12 V/m."
+          ],
+          "finalAnswer": "−12 V/m",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "d(3x²)/dx=6x; at x=2, Ex=−12 V/m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Maxwell field equations",
+      "questions": [
+        {
+          "id": "F117-1",
+          "origin": "original Vault example",
+          "originalQuestion": "In a region of a linear medium, the electric flux density is D=(4x,0,0) C/m² with x in metres. Determine the free volume charge density.",
+          "question": "In a region of a linear medium, the electric flux density is D=(4x,0,0) C/m² with x in metres. Determine the free volume charge density.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0 C/m³"
+            },
+            {
+              "key": "B",
+              "text": "8 C/m³"
+            },
+            {
+              "key": "C",
+              "text": "−4 C/m³"
+            },
+            {
+              "key": "D",
+              "text": "4 C/m³"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "ρf=∇·D",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Maxwell field equations relationship.",
+          "howToUseFormula": "Apply ρf=∇·D using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "∂(4x)/∂x=4",
+            "other components zero."
+          ],
+          "finalAnswer": "4 C/m³",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "∂(4x)/∂x=4; other components zero.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Wave propagation and skin depth",
+      "questions": [
+        {
+          "id": "F118-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A sinusoidal travelling wave has phase constant β=20 rad/m. Find its wavelength.",
+          "question": "A sinusoidal travelling wave has phase constant β=20 rad/m. Find its wavelength.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.05 m"
+            },
+            {
+              "key": "B",
+              "text": "3.1416 m"
+            },
+            {
+              "key": "C",
+              "text": "0.31416 m"
+            },
+            {
+              "key": "D",
+              "text": "125.66 m"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "λ=2π/β",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Wave propagation and skin depth relationship.",
+          "howToUseFormula": "Apply λ=2π/β using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "2π/20=0.314159 m."
+          ],
+          "finalAnswer": "0.31416 m",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2π/20=0.314159 m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "PEC formulas",
+      "title": "Hermetic motor-compressor disconnect",
+      "questions": [
+        {
+          "id": "F119-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Assuming the stated classroom rule, rated-load current is 20 A and branch-selection current is 24 A. Find computed disconnect current.",
+          "question": "For a classroom exercise, assume minimum disconnect current is 115% of the larger of rated-load current and branch-selection current. These are 20 A and 24 A. Find computed minimum.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "23 A"
+            },
+            {
+              "key": "B",
+              "text": "27.6 A"
+            },
+            {
+              "key": "C",
+              "text": "24 A"
+            },
+            {
+              "key": "D",
+              "text": "50.6 A"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "ID,min=1.15 max(IR,IB) (stipulated)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Hermetic motor-compressor disconnect relationship.",
+          "howToUseFormula": "Apply ID,min=1.15 max(IR,IB) (stipulated) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "max(20,24)=24 A",
+            "1.15×24=27.6 A."
+          ],
+          "finalAnswer": "27.6 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "max(20,24)=24 A; 1.15×24=27.6 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "PEC formulas",
+      "title": "Multiple motor feeder minimum ampacity",
+      "questions": [
+        {
+          "id": "F120-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Under the stated classroom rule, three motors draw FLC of 20, 12 and 8 A. Find feeder minimum.",
+          "question": "For a classroom exercise, minimum feeder ampacity is 125% of the largest motor FLC plus the other FLCs. Motor currents are 20,12 and 8 A. Find computed minimum.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "45 A"
+            },
+            {
+              "key": "B",
+              "text": "50 A"
+            },
+            {
+              "key": "C",
+              "text": "40 A"
+            },
+            {
+              "key": "D",
+              "text": "55 A"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "If,min=1.25 Imax+ΣIother (stipulated)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Multiple motor feeder minimum ampacity relationship.",
+          "howToUseFormula": "Apply If,min=1.25 Imax+ΣIother (stipulated) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "1.25×20+12+8=45 A."
+          ],
+          "finalAnswer": "45 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1.25×20+12+8=45 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "PEC formulas",
+      "title": "Multiple motor feeder non-time-delay fuse study method",
+      "questions": [
+        {
+          "id": "F121-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Assume the applicable largest permitted branch protective device is 60 A, and other motor FLCs are 10 A and 5 A. Find the classroom feeder protection bound.",
+          "question": "In a stipulated classroom model, feeder protective-device upper bound equals the largest permitted branch protective-device rating plus remaining motor FLCs. Those values are 60 A, 10 A and 5 A. Find the bound.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "60 A"
+            },
+            {
+              "key": "B",
+              "text": "90 A"
+            },
+            {
+              "key": "C",
+              "text": "65 A"
+            },
+            {
+              "key": "D",
+              "text": "75 A"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Ibound=Ilargest branch+ΣIother (stipulated)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Multiple motor feeder non-time-delay fuse study method relationship.",
+          "howToUseFormula": "Apply Ibound=Ilargest branch+ΣIother (stipulated) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "60+10+5=75 A."
+          ],
+          "finalAnswer": "75 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "60+10+5=75 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "PEC formulas",
+      "title": "Generator conductor minimum ampacity",
+      "questions": [
+        {
+          "id": "F122-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Assuming the stated classroom multiplier, generator nameplate current is 40 A. Find computed conductor minimum.",
+          "question": "A stipulated classroom generator conductor factor is 115% of nameplate current. Current is 40 A. Find computed minimum.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "40 A"
+            },
+            {
+              "key": "B",
+              "text": "34.78 A"
+            },
+            {
+              "key": "C",
+              "text": "46 A"
+            },
+            {
+              "key": "D",
+              "text": "50 A"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "Imin=1.15 Inameplate (stipulated)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Generator conductor minimum ampacity relationship.",
+          "howToUseFormula": "Apply Imin=1.15 Inameplate (stipulated) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "1.15×40=46 A."
+          ],
+          "finalAnswer": "46 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1.15×40=46 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "PEC formulas",
+      "title": "Supervised transformer protection classroom case",
+      "questions": [
+        {
+          "id": "F123-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A classroom three-phase transformer has rating 60 kVA and voltages 480/240 V. Find line currents only.",
+          "question": "A balanced three-phase transformer is rated 60 kVA with line voltages 480/240 V. Find rated primary and secondary line currents only.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Ip=125 A; Is=250 A"
+            },
+            {
+              "key": "B",
+              "text": "Ip=72.17 A; Is=144.34 A"
+            },
+            {
+              "key": "C",
+              "text": "Ip=144.34 A; Is=72.17 A"
+            },
+            {
+              "key": "D",
+              "text": "Ip=41.67 A; Is=83.33 A"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "IL=S3φ/(√3 VLL)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Supervised transformer protection classroom case relationship.",
+          "howToUseFormula": "Apply IL=S3φ/(√3 VLL) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "60000/(√3×480)=72.1688 A",
+            "secondary=60000/(√3×240)=144.3376 A."
+          ],
+          "finalAnswer": "Ip=72.17 A; Is=144.34 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "60000/(√3×480)=72.1688 A; secondary=60000/(√3×240)=144.3376 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "PEC formulas",
+      "title": "Capacitor circuit conductor minimum ampacity",
+      "questions": [
+        {
+          "id": "F124-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Under the stated classroom rule, rated capacitor current is 20 A. Find computed conductor minimum.",
+          "question": "A classroom capacitor conductor model stipulates minimum ampacity of 135% rated capacitor current. Rated current is 20 A. Find minimum.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "27 A"
+            },
+            {
+              "key": "B",
+              "text": "25 A"
+            },
+            {
+              "key": "C",
+              "text": "20 A"
+            },
+            {
+              "key": "D",
+              "text": "14.81 A"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Imin=1.35 Irated (stipulated)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Capacitor circuit conductor minimum ampacity relationship.",
+          "howToUseFormula": "Apply Imin=1.35 Irated (stipulated) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "1.35×20=27 A."
+          ],
+          "finalAnswer": "27 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1.35×20=27 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "PEC formulas",
+      "title": "Solar photovoltaic conductor sizing study rule",
+      "questions": [
+        {
+          "id": "F125-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Assuming the single 125% classroom factor applies to a computed current of 16 A, find the adjusted current.",
+          "question": "A classroom PV sizing exercise stipulates a single 125% factor on computed current 16 A. Find adjusted current.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "16 A"
+            },
+            {
+              "key": "B",
+              "text": "25 A"
+            },
+            {
+              "key": "C",
+              "text": "12.8 A"
+            },
+            {
+              "key": "D",
+              "text": "20 A"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Iadj=1.25 Icomputed (stipulated)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Solar photovoltaic conductor sizing study rule relationship.",
+          "howToUseFormula": "Apply Iadj=1.25 Icomputed (stipulated) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "1.25×16=20 A."
+          ],
+          "finalAnswer": "20 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1.25×16=20 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power plant engineering",
+      "title": "Boiler horsepower and evaporation equivalent",
+      "questions": [
+        {
+          "id": "F126-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A boiler transfers 981 kW of heat to water and steam. Estimate its boiler horsepower.",
+          "question": "A boiler transfers 981 kW of heat to water and steam. Estimate its boiler horsepower.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1315 boiler hp"
+            },
+            {
+              "key": "B",
+              "text": "981 boiler hp"
+            },
+            {
+              "key": "C",
+              "text": "100 boiler hp"
+            },
+            {
+              "key": "D",
+              "text": "9.81 boiler hp"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "Boiler hp≈Pthermal/9.81 kW",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Boiler horsepower and evaporation equivalent relationship.",
+          "howToUseFormula": "Apply Boiler hp≈Pthermal/9.81 kW using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "981/9.81=100."
+          ],
+          "finalAnswer": "100 boiler hp",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "981/9.81=100.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Algebra",
+      "title": "Exponent, Radical and Logarithm Laws",
+      "questions": [
+        {
+          "id": "F127-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Simplify 2³×2⁴ and evaluate log₁₀(1000/10).",
+          "question": "Simplify 2³×2⁴ and evaluate log₁₀(1000/10).",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "64; 2"
+            },
+            {
+              "key": "B",
+              "text": "128; 2"
+            },
+            {
+              "key": "C",
+              "text": "128; 10"
+            },
+            {
+              "key": "D",
+              "text": "128; 100"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "a^m a^n=a^(m+n); log10(100)=2",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Exponent, Radical and Logarithm Laws relationship.",
+          "howToUseFormula": "Apply a^m a^n=a^(m+n); log10(100)=2 using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "2^(3+4)=2⁷=128",
+            "1000/10=100",
+            "log10(100)=2."
+          ],
+          "finalAnswer": "128; 2",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2^(3+4)=2⁷=128; 1000/10=100; log10(100)=2.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Algebra",
+      "title": "Factoring and Inequality Rules",
+      "questions": [
+        {
+          "id": "F128-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Factor x²−25 and solve −2x<8.",
+          "question": "Factor x²−25 and solve −2x<8.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "(x−5)(x+5); x>−4"
+            },
+            {
+              "key": "B",
+              "text": "(x−5)²; x>−4"
+            },
+            {
+              "key": "C",
+              "text": "(x−5)(x+5); x<−4"
+            },
+            {
+              "key": "D",
+              "text": "(x−25)(x+1); x>4"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "x²−a²=(x−a)(x+a); multiplying by negative reverses inequality",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Factoring and Inequality Rules relationship.",
+          "howToUseFormula": "Apply x²−a²=(x−a)(x+a); multiplying by negative reverses inequality using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "x²−25=(x−5)(x+5)",
+            "−2x<8 ⇒ x>−4."
+          ],
+          "finalAnswer": "(x−5)(x+5); x>−4",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "x²−25=(x−5)(x+5); −2x<8 ⇒ x>−4.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Analytic geometry",
+      "title": "Straight Lines and Slope",
+      "questions": [
+        {
+          "id": "F129-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Find the line through (1,3) and (3,7).",
+          "question": "Find the line through (1,3) and (3,7).",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "y=2x−1"
+            },
+            {
+              "key": "B",
+              "text": "y=x+2"
+            },
+            {
+              "key": "C",
+              "text": "y=−2x+5"
+            },
+            {
+              "key": "D",
+              "text": "y=2x+1"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "m=(y2−y1)/(x2−x1); y−y1=m(x−x1)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Straight Lines and Slope relationship.",
+          "howToUseFormula": "Apply m=(y2−y1)/(x2−x1); y−y1=m(x−x1) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "m=4/2=2",
+            "y−3=2(x−1)",
+            "y=2x+1."
+          ],
+          "finalAnswer": "y=2x+1",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "m=4/2=2; y−3=2(x−1); y=2x+1.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Trigonometry",
+      "title": "Right Triangle and Fundamental Trigonometric Identities",
+      "questions": [
+        {
+          "id": "F130-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A right triangle has opposite side 5 and adjacent side 12. Find sin θ.",
+          "question": "A right triangle has opposite side 5 and adjacent side 12. Find sin θ.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12/13"
+            },
+            {
+              "key": "B",
+              "text": "5/12"
+            },
+            {
+              "key": "C",
+              "text": "5/13"
+            },
+            {
+              "key": "D",
+              "text": "13/5"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "sinθ=opposite/hypotenuse",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Right Triangle and Fundamental Trigonometric Identities relationship.",
+          "howToUseFormula": "Apply sinθ=opposite/hypotenuse using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Hypotenuse=√(25+144)=13",
+            "sinθ=5/13."
+          ],
+          "finalAnswer": "5/13",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Hypotenuse=√(25+144)=13; sinθ=5/13.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Trigonometry",
+      "title": "Sum and Difference Identities",
+      "questions": [
+        {
+          "id": "F131-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Find sin 75° using an angle-sum identity.",
+          "question": "Find sin 75° using an angle-sum identity.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "(√6−√2)/4"
+            },
+            {
+              "key": "B",
+              "text": "(√6+√2)/4"
+            },
+            {
+              "key": "C",
+              "text": "(√3+1)/4"
+            },
+            {
+              "key": "D",
+              "text": "(√6+√2)/2"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "sin(A+B)=sinA cosB+cosA sinB",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Sum and Difference Identities relationship.",
+          "howToUseFormula": "Apply sin(A+B)=sinA cosB+cosA sinB using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "sin75°=sin45°cos30°+cos45°sin30°=(√6+√2)/4."
+          ],
+          "finalAnswer": "(√6+√2)/4",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "sin75°=sin45°cos30°+cos45°sin30°=(√6+√2)/4.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Differentiation Product and Quotient Rules",
+      "questions": [
+        {
+          "id": "F132-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: Differentiate f(x)=x²sin x.",
+          "question": "Differentiate f(x)=x²sin x.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2x sin x+x²cos x"
+            },
+            {
+              "key": "B",
+              "text": "2x cos x+x²sin x"
+            },
+            {
+              "key": "C",
+              "text": "x²cos x"
+            },
+            {
+              "key": "D",
+              "text": "2x sin x−x²cos x"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "(uv)′=u′v+uv′",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Differentiation Product and Quotient Rules relationship.",
+          "howToUseFormula": "Apply (uv)′=u′v+uv′ using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "u=x²,u′=2x,v=sin x,v′=cos x",
+            "add the two products."
+          ],
+          "finalAnswer": "2x sin x+x²cos x",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "u=x²,u′=2x,v=sin x,v′=cos x; add the two products.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F132-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: Differentiate x³cos x.",
+          "question": "Find the second derivative of f(x)=x³cos x.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3x²cos x−x³sin x"
+            },
+            {
+              "key": "B",
+              "text": "6x cos x+6x²sin x−x³cos x"
+            },
+            {
+              "key": "C",
+              "text": "6x cos x−3x²sin x"
+            },
+            {
+              "key": "D",
+              "text": "6x cos x−6x²sin x−x³cos x"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "(uv)′=u′v+uv′, applied twice",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Differentiation Product and Quotient Rules relationship.",
+          "howToUseFormula": "Apply (uv)′=u′v+uv′, applied twice using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "First derivative=3x²cos x−x³sin x",
+            "differentiate each term: 6x cos x−3x²sin x−3x²sin x−x³cos x."
+          ],
+          "finalAnswer": "6x cos x−6x²sin x−x³cos x",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "First derivative=3x²cos x−x³sin x; differentiate each term: 6x cos x−3x²sin x−3x²sin x−x³cos x.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F132-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: Find the slope of y=(x²+1)/(x−1) at x=2.",
+          "question": "Find the slope of y=(x²+1)/(x−1) at x=2.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1"
+            },
+            {
+              "key": "B",
+              "text": "4"
+            },
+            {
+              "key": "C",
+              "text": "−1"
+            },
+            {
+              "key": "D",
+              "text": "0"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "(u/v)′=(u′v−uv′)/v²",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Differentiation Product and Quotient Rules relationship.",
+          "howToUseFormula": "Apply (u/v)′=(u′v−uv′)/v² using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "At x=2: [(4)(1)−5]/1²=−1."
+          ],
+          "finalAnswer": "−1",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "At x=2: [(4)(1)−5]/1²=−1.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Critical Points, Extrema and Inflection Points",
+      "questions": [
+        {
+          "id": "F133-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Classify the stationary point of f(x)=x²−6x+4.",
+          "question": "Classify the stationary point of f(x)=x²−6x+4.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Maximum at (3,−5)"
+            },
+            {
+              "key": "B",
+              "text": "Minimum at (−3,−5)"
+            },
+            {
+              "key": "C",
+              "text": "Inflection at (3,−5)"
+            },
+            {
+              "key": "D",
+              "text": "Minimum at (3,−5)"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "f′=0 and f″>0 for strict local minimum",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Critical Points, Extrema and Inflection Points relationship.",
+          "howToUseFormula": "Apply f′=0 and f″>0 for strict local minimum using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "f′=2x−6=0 ⇒ x=3",
+            "f″=2",
+            "f(3)=9−18+4=−5."
+          ],
+          "finalAnswer": "Minimum at (3,−5)",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "f′=2x−6=0 ⇒ x=3; f″=2; f(3)=9−18+4=−5.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Basic Antiderivatives and U-Substitution",
+      "questions": [
+        {
+          "id": "F134-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: Integrate 2x(x²+3)² dx.",
+          "question": "Integrate 2x(x²+3)² dx.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "(x²+3)³+C"
+            },
+            {
+              "key": "B",
+              "text": "2(x²+3)³/3+C"
+            },
+            {
+              "key": "C",
+              "text": "(x²+3)³/3+C"
+            },
+            {
+              "key": "D",
+              "text": "(x²+3)²+C"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "u=x²+3; ∫u² du=u³/3+C",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Basic Antiderivatives and U-Substitution relationship.",
+          "howToUseFormula": "Apply u=x²+3; ∫u² du=u³/3+C using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "du=2x dx",
+            "substitute and integrate u²."
+          ],
+          "finalAnswer": "(x²+3)³/3+C",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "du=2x dx; substitute and integrate u².",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F134-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: Integrate 6x(x²+1)² dx.",
+          "question": "Evaluate ∫2x/(1+x²)² dx.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "(1+x²)⁻¹+C"
+            },
+            {
+              "key": "B",
+              "text": "−(1+x²)⁻¹+C"
+            },
+            {
+              "key": "C",
+              "text": "ln(1+x²)+C"
+            },
+            {
+              "key": "D",
+              "text": "−2(1+x²)⁻¹+C"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "u=1+x²; ∫u⁻²du=−u⁻¹+C",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Basic Antiderivatives and U-Substitution relationship.",
+          "howToUseFormula": "Apply u=1+x²; ∫u⁻²du=−u⁻¹+C using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "du=2x dx",
+            "integral becomes ∫u⁻² du."
+          ],
+          "finalAnswer": "−(1+x²)⁻¹+C",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "du=2x dx; integral becomes ∫u⁻² du.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F134-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: Evaluate ∫₀² 2x/(x²+1) dx.",
+          "question": "Evaluate ∫₀² 2x/(x²+1) dx.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "ln5"
+            },
+            {
+              "key": "B",
+              "text": "ln4"
+            },
+            {
+              "key": "C",
+              "text": "ln2"
+            },
+            {
+              "key": "D",
+              "text": "5"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "u=x²+1; ∫du/u=ln u",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Basic Antiderivatives and U-Substitution relationship.",
+          "howToUseFormula": "Apply u=x²+1; ∫du/u=ln u using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Bounds u=1 to 5",
+            "ln5−ln1=ln5≈1.60944."
+          ],
+          "finalAnswer": "ln5",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Bounds u=1 to 5; ln5−ln1=ln5≈1.60944.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Trigonometric Substitution and Partial Fractions",
+      "questions": [
+        {
+          "id": "F135-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: Decompose 1/[(x−1)(x−3)] into partial fractions.",
+          "question": "Decompose 1/[(x−1)(x−3)] into partial fractions.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1/[2(x−1)]−1/[2(x−3)]"
+            },
+            {
+              "key": "B",
+              "text": "−1/[2(x−1)]+1/[2(x−3)]"
+            },
+            {
+              "key": "C",
+              "text": "1/(x−1)+1/(x−3)"
+            },
+            {
+              "key": "D",
+              "text": "1/[2(x−1)]+1/[2(x−3)]"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "1=A(x−3)+B(x−1)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Trigonometric Substitution and Partial Fractions relationship.",
+          "howToUseFormula": "Apply 1=A(x−3)+B(x−1) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "x=1 ⇒ A=−1/2",
+            "x=3 ⇒ B=1/2."
+          ],
+          "finalAnswer": "−1/[2(x−1)]+1/[2(x−3)]",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "x=1 ⇒ A=−1/2; x=3 ⇒ B=1/2.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F135-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: Decompose 1/[(x−2)(x+1)].",
+          "question": "Use polynomial division to decompose the improper rational expression x/(x−2) into a polynomial and proper rational fraction.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1+2/(x−2)"
+            },
+            {
+              "key": "B",
+              "text": "1−2/(x−2)"
+            },
+            {
+              "key": "C",
+              "text": "1/(x−2)"
+            },
+            {
+              "key": "D",
+              "text": "x+2/(x−2)"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Divide numerator by denominator",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Trigonometric Substitution and Partial Fractions relationship.",
+          "howToUseFormula": "Apply Divide numerator by denominator using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "x=(x−2)+2",
+            "x/(x−2)=1+2/(x−2), x≠2."
+          ],
+          "finalAnswer": "1+2/(x−2)",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "x=(x−2)+2; x/(x−2)=1+2/(x−2), x≠2.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F135-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: Evaluate ∫₀¹ dx/(4+x²).",
+          "question": "Evaluate ∫₀¹ dx/(4+x²).",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "arctan(½)"
+            },
+            {
+              "key": "B",
+              "text": "½ arctan(2)"
+            },
+            {
+              "key": "C",
+              "text": "ln5/4"
+            },
+            {
+              "key": "D",
+              "text": "½ arctan(½)"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "∫dx/(a²+x²)=(1/a)arctan(x/a)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Trigonometric Substitution and Partial Fractions relationship.",
+          "howToUseFormula": "Apply ∫dx/(a²+x²)=(1/a)arctan(x/a) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "a=2",
+            "evaluate ½[arctan(1/2)−arctan0]."
+          ],
+          "finalAnswer": "½ arctan(½)",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "a=2; evaluate ½[arctan(1/2)−arctan0].",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Area Between Curves and Average Function Value",
+      "questions": [
+        {
+          "id": "F136-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: Find area between y=2x and y=x² over 0≤x≤2.",
+          "question": "Find area between y=2x and y=x² over 0≤x≤2.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4/3"
+            },
+            {
+              "key": "B",
+              "text": "8/3"
+            },
+            {
+              "key": "C",
+              "text": "2/3"
+            },
+            {
+              "key": "D",
+              "text": "4"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "A=∫(ytop−ybottom)dx",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Area Between Curves and Average Function Value relationship.",
+          "howToUseFormula": "Apply A=∫(ytop−ybottom)dx using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "∫₀²(2x−x²)dx=[x²−x³/3]₀²=4−8/3=4/3."
+          ],
+          "finalAnswer": "4/3",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "∫₀²(2x−x²)dx=[x²−x³/3]₀²=4−8/3=4/3.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F136-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: Find area between y=x and y=x² on [0,1].",
+          "question": "Find area enclosed by x=y²/2, x=2 and y=0 in the first quadrant, using horizontal strips.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2/3"
+            },
+            {
+              "key": "B",
+              "text": "4/3"
+            },
+            {
+              "key": "C",
+              "text": "2"
+            },
+            {
+              "key": "D",
+              "text": "8/3"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "A=∫(xright−xleft)dy",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Area Between Curves and Average Function Value relationship.",
+          "howToUseFormula": "Apply A=∫(xright−xleft)dy using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "∫₀²(2−y²/2)dy=[2y−y³/6]₀²=4−8/6=8/3."
+          ],
+          "finalAnswer": "8/3",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "∫₀²(2−y²/2)dy=[2y−y³/6]₀²=4−8/6=8/3.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F136-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: Find area between y=x and y=x³ on [−1,1].",
+          "question": "Find the total geometric area between y=x and y=x³ on [−1,1].",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0"
+            },
+            {
+              "key": "B",
+              "text": "1/4"
+            },
+            {
+              "key": "C",
+              "text": "1/2"
+            },
+            {
+              "key": "D",
+              "text": "1"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "A=∫ magnitude(y1−y2) dx",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Area Between Curves and Average Function Value relationship.",
+          "howToUseFormula": "Apply A=∫ magnitude(y1−y2) dx using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Split at 0",
+            "by symmetry 2∫₀¹(x−x³)dx=2(1/2−1/4)=1/2."
+          ],
+          "finalAnswer": "1/2",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Split at 0; by symmetry 2∫₀¹(x−x³)dx=2(1/2−1/4)=1/2.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Volumes of Revolution: Disk, Washer and Shell",
+      "questions": [
+        {
+          "id": "F137-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Rotate y=x, 0≤x≤2, around the x-axis. Find volume.",
+          "question": "Rotate the region bounded by y=x, y=0 and x=2 for 0≤x≤2 about the x-axis. Find volume.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4π"
+            },
+            {
+              "key": "B",
+              "text": "2π"
+            },
+            {
+              "key": "C",
+              "text": "16π/3"
+            },
+            {
+              "key": "D",
+              "text": "8π/3"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "V=π∫r²dx",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Volumes of Revolution: Disk, Washer and Shell relationship.",
+          "howToUseFormula": "Apply V=π∫r²dx using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "π∫₀²x²dx=π×8/3."
+          ],
+          "finalAnswer": "8π/3",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "π∫₀²x²dx=π×8/3.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Improper Integrals",
+      "questions": [
+        {
+          "id": "F138-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Evaluate integral of 1/x² from 1 to infinity.",
+          "question": "Evaluate integral of 1/x² from 1 to infinity.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "∞"
+            },
+            {
+              "key": "B",
+              "text": "0"
+            },
+            {
+              "key": "C",
+              "text": "1"
+            },
+            {
+              "key": "D",
+              "text": "2"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "∫₁^b x⁻²dx=[−1/x]₁ᵇ",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Improper Integrals relationship.",
+          "howToUseFormula": "Apply ∫₁^b x⁻²dx=[−1/x]₁ᵇ using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "1−1/b tends to 1 as b→∞."
+          ],
+          "finalAnswer": "1",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1−1/b tends to 1 as b→∞.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Ohm's law and basic DC power",
+      "questions": [
+        {
+          "id": "F139-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 15 Ω DC resistor has 30 V across it. Find current and power.",
+          "question": "A 15 Ω DC resistor has 30 V across it. Find current and power.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.5 A; 15 W"
+            },
+            {
+              "key": "B",
+              "text": "2 A; 60 W"
+            },
+            {
+              "key": "C",
+              "text": "2 A; 30 W"
+            },
+            {
+              "key": "D",
+              "text": "30 A; 450 W"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "I=V/R; P=VI",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Ohm's law and basic DC power relationship.",
+          "howToUseFormula": "Apply I=V/R; P=VI using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "30/15=2 A",
+            "30×2=60 W."
+          ],
+          "finalAnswer": "2 A; 60 W",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "30/15=2 A; 30×2=60 W.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Voltage divider (unloaded)",
+      "questions": [
+        {
+          "id": "F140-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 24 V source supplies series resistors 3 Ω and 9 Ω. Find unloaded voltage across 9 Ω.",
+          "question": "A 24 V source supplies series resistors 3 Ω and 9 Ω. Find unloaded voltage across 9 Ω.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "18 V"
+            },
+            {
+              "key": "B",
+              "text": "6 V"
+            },
+            {
+              "key": "C",
+              "text": "8 V"
+            },
+            {
+              "key": "D",
+              "text": "24 V"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Vout=Vs Rtarget/(R1+R2)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Voltage divider (unloaded) relationship.",
+          "howToUseFormula": "Apply Vout=Vs Rtarget/(R1+R2) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "24×9/(3+9)=18 V."
+          ],
+          "finalAnswer": "18 V",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "24×9/(3+9)=18 V.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Current divider (two parallel resistors)",
+      "questions": [
+        {
+          "id": "F141-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 12 A current divides between parallel 4 Ω and 8 Ω resistors. Find current in the 4 Ω branch.",
+          "question": "A 12 A current divides between parallel 4 Ω and 8 Ω resistors. Find current in the 4 Ω branch.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4 A"
+            },
+            {
+              "key": "B",
+              "text": "6 A"
+            },
+            {
+              "key": "C",
+              "text": "12 A"
+            },
+            {
+              "key": "D",
+              "text": "8 A"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "I4=Itotal Rother/(R4+Rother)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Current divider (two parallel resistors) relationship.",
+          "howToUseFormula": "Apply I4=Itotal Rother/(R4+Rother) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "12×8/(4+8)=8 A."
+          ],
+          "finalAnswer": "8 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "12×8/(4+8)=8 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Kirchhoff's current and voltage laws",
+      "questions": [
+        {
+          "id": "F142-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A node receives 7 A and 3 A; one outgoing branch carries 4 A. Find the other outgoing current.",
+          "question": "A node receives 7 A and 3 A; one outgoing branch carries 4 A. Find the other outgoing current.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "14 A outgoing"
+            },
+            {
+              "key": "B",
+              "text": "4 A outgoing"
+            },
+            {
+              "key": "C",
+              "text": "6 A outgoing"
+            },
+            {
+              "key": "D",
+              "text": "6 A incoming"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "ΣIin=ΣIout",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Kirchhoff's current and voltage laws relationship.",
+          "howToUseFormula": "Apply ΣIin=ΣIout using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "7+3=4+I",
+            "I=6 A outgoing."
+          ],
+          "finalAnswer": "6 A outgoing",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "7+3=4+I; I=6 A outgoing.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Millman's theorem (parallel voltage-source branches)",
+      "questions": [
+        {
+          "id": "F143-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Two parallel branches have same-polarity 12 V and 6 V sources, each with 3 Ω series resistance. Find unloaded common-node voltage.",
+          "question": "Two parallel branches have same-polarity 12 V and 6 V sources, each with 3 Ω series resistance. Find unloaded common-node voltage.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "18 V"
+            },
+            {
+              "key": "B",
+              "text": "9 V"
+            },
+            {
+              "key": "C",
+              "text": "6 V"
+            },
+            {
+              "key": "D",
+              "text": "3 V"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "V=Σ(Ei/Ri)/Σ(1/Ri)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Millman's theorem (parallel voltage-source branches) relationship.",
+          "howToUseFormula": "Apply V=Σ(Ei/Ri)/Σ(1/Ri) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Numerator=12/3+6/3=6 A",
+            "conductance=2/3 S",
+            "V=9 V."
+          ],
+          "finalAnswer": "9 V",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Numerator=12/3+6/3=6 A; conductance=2/3 S; V=9 V.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Magnetic flux and flux density",
+      "questions": [
+        {
+          "id": "F144-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A uniform 0.4 T field passes normally through an area of 0.03 m². Find flux.",
+          "question": "A uniform 0.4 T field passes normally through an area of 0.03 m². Find flux.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.012 Wb"
+            },
+            {
+              "key": "B",
+              "text": "0.12 Wb"
+            },
+            {
+              "key": "C",
+              "text": "0.0012 Wb"
+            },
+            {
+              "key": "D",
+              "text": "13.33 Wb"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Φ=BAcosθ",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Magnetic flux and flux density relationship.",
+          "howToUseFormula": "Apply Φ=BAcosθ using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Normal field gives cosθ=1",
+            "0.4×0.03=0.012 Wb."
+          ],
+          "finalAnswer": "0.012 Wb",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Normal field gives cosθ=1; 0.4×0.03=0.012 Wb.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "DC machines",
+      "title": "DC motor starting resistance",
+      "questions": [
+        {
+          "id": "F145-1",
+          "origin": "original Vault example",
+          "originalQuestion": "For an ideal DC motor model with 120 V supply, 0.5 Ω armature resistance and maximum starting current 20 A, find series starting resistance.",
+          "question": "An idealized DC motor has 120 V supply and 0.5 Ω armature resistance. With zero back EMF, what external starting resistance limits quasi-steady armature current to 20 A? Neglect inductive transients.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "6 Ω"
+            },
+            {
+              "key": "B",
+              "text": "0.5 Ω"
+            },
+            {
+              "key": "C",
+              "text": "11.5 Ω"
+            },
+            {
+              "key": "D",
+              "text": "5.5 Ω"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Rs=V/Ilimit−Ra",
+          "howToApproach": "Identify the requested quantity and choose the appropriate DC motor starting resistance relationship.",
+          "howToUseFormula": "Apply Rs=V/Ilimit−Ra using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "At zero back EMF, quasi-steady total resistance=120/20=6 Ω",
+            "subtract 0.5 Ω."
+          ],
+          "finalAnswer": "5.5 Ω",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "At zero back EMF, quasi-steady total resistance=120/20=6 Ω; subtract 0.5 Ω.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Transformers",
+      "title": "Transformer short-circuit test (single phase)",
+      "questions": [
+        {
+          "id": "F146-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A single-phase transformer short-circuit test gives 10 V, 5 A and 30 W. Find referred R, Z and X.",
+          "question": "A single-phase transformer short-circuit test gives 10 V, 5 A and 30 W. Find referred R, Z and X.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "R=2 Ω; Z=1.2 Ω; X=1.6 Ω"
+            },
+            {
+              "key": "B",
+              "text": "R=1.2 Ω; Z=2 Ω; X=0.8 Ω"
+            },
+            {
+              "key": "C",
+              "text": "R=1.2 Ω; Z=2 Ω; X=1.6 Ω"
+            },
+            {
+              "key": "D",
+              "text": "R=6 Ω; Z=2 Ω; X=4 Ω"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "R=P/I²; Z=V/I; X=√(Z²−R²)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Transformer short-circuit test (single phase) relationship.",
+          "howToUseFormula": "Apply R=P/I²; Z=V/I; X=√(Z²−R²) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "30/25=1.2",
+            "10/5=2",
+            "√(4−1.44)=1.6 Ω."
+          ],
+          "finalAnswer": "R=1.2 Ω; Z=2 Ω; X=1.6 Ω",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "30/25=1.2; 10/5=2; √(4−1.44)=1.6 Ω.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Transformers",
+      "title": "Open-delta transformer bank capacity",
+      "questions": [
+        {
+          "id": "F147-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Two identical 25 kVA units form an ideal balanced open-delta bank. Find bank rating.",
+          "question": "Two identical 25 kVA units form an ideal balanced open-delta bank. Find bank rating.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "50 kVA"
+            },
+            {
+              "key": "B",
+              "text": "43.30 kVA"
+            },
+            {
+              "key": "C",
+              "text": "75 kVA"
+            },
+            {
+              "key": "D",
+              "text": "25 kVA"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "Sopen=√3 Sunit",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Open-delta transformer bank capacity relationship.",
+          "howToUseFormula": "Apply Sopen=√3 Sunit using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "√3×25=43.3013 kVA."
+          ],
+          "finalAnswer": "43.30 kVA",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "√3×25=43.3013 kVA.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Mechanics",
+      "title": "Circular motion and frictionless banking",
+      "questions": [
+        {
+          "id": "F148-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 2 kg object travels at 6 m/s around a circle of radius 3 m. Find inward acceleration and net force.",
+          "question": "A 2 kg object travels at 6 m/s around a circle of radius 3 m. Find inward acceleration and net force.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12 m/s²; 24 N inward"
+            },
+            {
+              "key": "B",
+              "text": "12 m/s²; 6 N inward"
+            },
+            {
+              "key": "C",
+              "text": "2 m/s²; 4 N inward"
+            },
+            {
+              "key": "D",
+              "text": "36 m/s²; 72 N inward"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "ac=v²/r; F=mac",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Circular motion and frictionless banking relationship.",
+          "howToUseFormula": "Apply ac=v²/r; F=mac using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "36/3=12 m/s²",
+            "2×12=24 N."
+          ],
+          "finalAnswer": "12 m/s²; 24 N inward",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "36/3=12 m/s²; 2×12=24 N.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Mechanics",
+      "title": "Linear spring energy",
+      "questions": [
+        {
+          "id": "F149-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A linear spring has k=200 N/m and compression 0.1 m. Find force magnitude and stored energy.",
+          "question": "A linear spring has k=200 N/m and compression 0.1 m. Find force magnitude and stored energy.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "20 N; 2 J"
+            },
+            {
+              "key": "B",
+              "text": "2 N; 1 J"
+            },
+            {
+              "key": "C",
+              "text": "200 N; 10 J"
+            },
+            {
+              "key": "D",
+              "text": "20 N; 1 J"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "F=kx; U=½kx²",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Linear spring energy relationship.",
+          "howToUseFormula": "Apply F=kx; U=½kx² using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "200×0.1=20 N",
+            "0.5×200×0.01=1 J."
+          ],
+          "finalAnswer": "20 N; 1 J",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "200×0.1=20 N; 0.5×200×0.01=1 J.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Materials",
+      "title": "Young's modulus in linear elasticity",
+      "questions": [
+        {
+          "id": "F150-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A linear elastic specimen has stress 100 MPa and strain 0.0005. Find Young modulus.",
+          "question": "A linear elastic specimen has stress 100 MPa and strain 0.0005. Find Young modulus.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "20 GPa"
+            },
+            {
+              "key": "B",
+              "text": "50 GPa"
+            },
+            {
+              "key": "C",
+              "text": "200 GPa"
+            },
+            {
+              "key": "D",
+              "text": "2 GPa"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "E=σ/ε",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Young's modulus in linear elasticity relationship.",
+          "howToUseFormula": "Apply E=σ/ε using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "100 MPa/0.0005=200000 MPa=200 GPa."
+          ],
+          "finalAnswer": "200 GPa",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "100 MPa/0.0005=200000 MPa=200 GPa.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    }
+  ]
+}
