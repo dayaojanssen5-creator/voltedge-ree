@@ -1616,12 +1616,16 @@
     "F19-2": {
       "mode": "COMP",
       "technique": "Store total delta resistance 33 in memory if supported. Compute 6×18/33, 6×9/33 and 18×9/33 for A,B,C arms.",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "input": "6×18÷33; 6×9÷33; 18×9÷33",
+      "expected": "RA=36/11 Ω; RB=18/11 Ω; RC=54/11 Ω"
     },
     "F19-3": {
       "mode": "COMP",
       "technique": "Compute pairwise sum 2×3+3×6+6×2=36; divide by opposite arms 6,2,3 to obtain 6,18,12 Ω.",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "input": "(2×3+3×6+6×2)÷6; (2×3+3×6+6×2)÷2; (2×3+3×6+6×2)÷3",
+      "expected": "RAB=6 Ω; RBC=18 Ω; RCA=12 Ω"
     },
     "F1-1": {
       "mode": "COMP",
