@@ -5468,6 +5468,7 @@ function veAnswersAgree(question,a,b) {
     let veHandbookSelected='',veHandbookContext='';
     const veVaultRelatedHistory=[];
     function veVaultRelatedBackHtml(){return veVaultRelatedHistory.length?'<button type="button" class="ve-vault-related-back" onclick="veBackVaultRelated()">← Back to previous topic</button>':'';}
+    function veSyncVaultReturnButton(){const root=document.getElementById('ve-vault-back');if(!root)return;let b=document.getElementById('ve-vault-return-topic');if(!b){b=document.createElement('button');b.id='ve-vault-return-topic';b.type='button';b.className='ve-vault-related-back';b.textContent='← Previous topic';b.onclick=veBackVaultRelated;root.insertBefore(b,root.querySelector('h3'));}b.hidden=!veVaultRelatedHistory.length;}
     const VE_HANDBOOK_GROUPS={
       EE:[
         ['Electric Circuits 1','Circuits'],['Electric Circuits 2'],['Electric Circuits 3'],['Electromagnetics','Electrostatics','Electromagnetics'],['Electrical Machines 1','Transformers','DC machines'],['Electrical Machines 2','Induction motors','Synchronous machines'],['Electrical Apparatus and Devices','Electrical apparatus and devices'],['Electronics and Industrial Electronics','Electronics','Industrial electronics','Electronic communications'],['Electric Instruments','Instrumentation'],['Feedback Control Systems','Feedback control systems'],['Power Plant and Substation Engineering','Power plant engineering','Substation design'],['Power Systems and Distribution','Power systems'],['Electrical System and Illumination Design','Electrical wiring design','Illumination'],['Research Methods','Research methods']],
@@ -5822,6 +5823,7 @@ function veAnswersAgree(question,a,b) {
     }
     function veVaultView(view, returnFocus = false, preserveRelatedHistory = false) {
       if(!preserveRelatedHistory)veVaultRelatedHistory.length=0;
+      veSyncVaultReturnButton();
       const labels = {LABS:'VoltLabs Formulas',FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', KNOWLEDGE:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & Unit Conversions', ENGINEERING:'Engineering Calculator'};
       if(view==='LABS'&&!veCanUsePrivateFormulas()){showToast('This formula collection is private.');return;}
       if(view==='ENGINEERING'&&!veCanUseEngineering()){showToast('Engineering Calculator is available to beta and owner accounts.');return;}
@@ -6068,7 +6070,7 @@ function veAnswersAgree(question,a,b) {
       const list=document.getElementById('vault-list');
       if(!veVaultResults.length)return;
       const start=Math.max(0,Math.min(position,veVaultResults.length-1)),end=start+1;
-      const selected=veVaultResults[start];veHandbookSelected=veHandbookKey(selected);veHandbookRemember(selected);
+      const selected=veVaultResults[start];veHandbookSelected=veHandbookKey(selected);veHandbookRemember(selected);veSyncVaultReturnButton();
       try{window.MathJax?.typesetClear?.([list]);}catch{}list.replaceChildren();
       const batch=document.createElement('div');
       batch.className='space-y-3';
