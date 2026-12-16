@@ -1762,10 +1762,10 @@
     "F19-5": {
       "mode": "COMP",
       "technique": "Reuse the delta resistance sum as a denominator",
-      "input": "12×6÷(12+6+6); 6×6÷(12+6+6); 12×(6+6)÷(12+6+6)",
+      "input": "12 × 6 ÷ 24; 12 × 6 ÷ 24; 6 × 6 ÷ 24; 3 + 3; 12 × (6 + 6) ÷ (12 + 6 + 6)",
       "angleMode": "not angle-dependent",
       "expected": "RA=3 Ω, RB=3 Ω, RC=1.5 Ω; both give 6 Ω",
-      "note": "RA and RB each use the 12 Ω branch; the open-C wye check is RA+RB. Numerical result independently recalculated; physical keys not tested."
+      "note": "Compute the three wye arms in A, B, C order, then verify the two A–B equivalent resistances. Physical keypress testing remains pending."
     },
     "F20-1": {
       "mode": "COMP",
