@@ -90,7 +90,8 @@
         const guide=answer.calculatorGuide;
         if(guide){
           add('Calculator technique',[guide.mode,guide.technique,guide.input?'Input: '+guide.input:'',guide.angleMode,guide.note].filter(Boolean).join('\n'));
-          if(guide.solve){const x=guide.solve;add('Optional SHIFT SOLVE',[x.equation,'Initial X: '+x.initialGuess+' (starting guess only)','Expected X: '+x.expected+' '+x.unit,x.note,x.canon,x.casio,x.caution].filter(Boolean).join('\n'));}
+          if(guide.modelModes){add('Calculator model modes',[guide.modelModes.canon?'Canon F-789SGA: '+guide.modelModes.canon:'',guide.modelModes.casio?'Casio fx-570MS: '+guide.modelModes.casio:'',guide.modelModes.note].filter(Boolean).join('\n'));}
+          if(guide.solve){const x=guide.solve;add('Optional SHIFT SOLVE',[x.equation,x.zeroForm?'Equivalent input (expression = 0): '+x.zeroForm:'','Initial X: '+x.initialGuess+' (starting guess only)','Expected X: '+x.expected+' '+x.unit,x.note,x.canon?'Canon F-789SGA: '+x.canon:'',x.casio?'Casio fx-570MS: '+x.casio:'',x.caution].filter(Boolean).join('\n'));}
         }
         add('Common mistakes',answer.commonMistake);
         body.append(panel);
