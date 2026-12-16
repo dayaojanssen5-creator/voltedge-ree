@@ -2268,15 +2268,12 @@ function formatVaultFormulaText(source){
       user.subjectStats=veCompletedStats(user);
       const W = { MATH: 0.25, ESAS: 0.30, EE: 0.45 };
       const ids = { MATH: 'math', ESAS: 'esas', EE: 'ee' };
-      let num = 0;
-      let den = 0;
-      let total = 0;
+      // Display individual results even while overall coverage is incomplete.
 
       Object.keys(W).forEach(k => {
         const st = user.subjectStats?.[k] || { attempts: 0, correct: 0 };
         const attempts = Number(st.attempts || 0);
         const pct = attempts > 0 ? computeSubjectRating(st) : null;
-        total += attempts;
         user[ids[k] + 'Pct'] = pct ?? 0;
 
         const labelEl = document.getElementById(ids[k] + '-pct-label');
@@ -2284,10 +2281,6 @@ function formatVaultFormulaText(source){
         if (labelEl) labelEl.textContent = pct == null ? '—' : `${pct}%`;
         if (barEl) barEl.style.width = `${pct ?? 0}%`;
 
-        if (pct != null) {
-          num += W[k] * pct;
-          den += W[k];
-        }
       });
 
       const readiness=veReadinessEstimate(user.subjectStats);
@@ -3041,9 +3034,10 @@ function formatVaultFormulaText(source){
       if (homeEl) homeEl.textContent = `${done} / ${total}`;
       const note=document.getElementById('ve-quiz-eval-note');if(note){const complete=validIds.length>0&&done===validIds.length;const correct=validIds.filter(id=>user.dailyAnswers?.[id]?.pickedCorrect===true).length;note.textContent=complete?(validIds.length===50?'Evaluation complete · '+correct+' / '+done:'Practice complete · '+correct+' / '+done+' · Not included in readiness evaluation'):(dailyItems.length&&dailyItems.length<50?'Short practice set · Full 50-item evaluation unavailable · 24-hour limit':'Results after 50 answers · 24-hour limit');}
       const setHome=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
-      setHome('ve-home-review-pct',`${pct}%`);setHome('ve-home-goal-count',`${Math.min(done,10)} / 10`);setHome('ve-review-subject',`${normalizeSubject(user.dailySubject || activeExerciseSubject) || 'Choose a subject'} · Exercise Quiz`);
+      const todayAnswered=veDailyStudyAnswers(user);
+      setHome('ve-home-review-pct',`${pct}%`);setHome('ve-home-goal-count',`${Math.min(todayAnswered,10)} / 10`);setHome('ve-review-subject',`${normalizeSubject(user.dailySubject || activeExerciseSubject) || 'Choose a subject'} · Exercise Quiz`);
       const reviewBar=document.getElementById('ve-home-review-bar');if(reviewBar)reviewBar.style.width=`${pct}%`;
-      const goalBar=document.getElementById('ve-home-goal-bar');if(goalBar)goalBar.style.width=`${Math.min(done*10,100)}%`;
+      const goalBar=document.getElementById('ve-home-goal-bar');if(goalBar)goalBar.style.width=`${Math.min(todayAnswered*10,100)}%`;
     }
 
     function renderExerciseQuestions(user) {
@@ -5368,6 +5362,10 @@ function veAnswersAgree(question,a,b) {
     function veStudyRecord(uid,now){
       const day=veStudyDate(now),buckets=veStudyRead(uid,day);buckets.add(Math.floor(now/veStudyBucketMs));
       try{localStorage.setItem('ve-study-v1:'+uid+':'+day,JSON.stringify([...buckets]));}catch{}
+    }
+    function veDailyStudyAnswers(user,now=Date.now()){
+      const today=veStudyDate(now);
+      return Object.values(user?.dailyAnswers||{}).filter(a=>typeof a?.pickedCorrect==='boolean'&&Number.isFinite(Date.parse(a.answeredAt))&&veStudyDate(Date.parse(a.answeredAt))===today).length;
     }
     function veRenderStudyTime(user){
       const el=document.getElementById('ve-study-today');if(!el||!user?.id)return;
