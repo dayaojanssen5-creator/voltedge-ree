@@ -1626,9 +1626,9 @@
     "F1-1": {
       "mode": "COMP",
       "technique": "Reuse apparent power with Ans",
-      "input": "√(3)×400×20÷1000 =; Ans×0.8 =; recompute S, then Ans×√(1−0.8²)",
+      "input": "√(3)×400×20÷1000 =; Ans×0.8 =; √(3)×400×20÷1000×√(1−0.8²)",
       "angleMode": "not angle-dependent",
-      "expected": "P=11.085 kW; Q=8.314 kVAR; S=13.856 kVA",
+      "expected": "S=13.856 kVA; P=11.085 kW; Q=8.314 kVAR",
       "note": "Use the unrounded S; Ans changes after each calculation. Numerical result independently recalculated; physical keys not tested."
     },
     "F1-4": {
@@ -1650,7 +1650,7 @@
     "F2-1": {
       "mode": "COMP",
       "technique": "Power factor without angle conversion",
-      "input": "1÷√(1+3×((12−4)÷(12+4))²)",
+      "input": "12+4; 1÷√(1+3×((12−4)÷(12+4))²)",
       "angleMode": "not angle-dependent",
       "expected": "16 kW; PF=0.756",
       "note": "Add signed readings for real power. Numerical result independently recalculated; physical keys not tested."
@@ -1658,7 +1658,7 @@
     "F2-2": {
       "mode": "COMP",
       "technique": "Power factor without angle conversion",
-      "input": "1÷√(1+3×((8−(−2))÷(8+(−2)))²)",
+      "input": "8+(−2); 1÷√(1+3×((8−(−2))÷(8+(−2)))²)",
       "angleMode": "not angle-dependent",
       "expected": "6 kW; PF=0.3273",
       "note": "Retain the negative wattmeter sign in both sum and difference. Numerical result independently recalculated; physical keys not tested."
@@ -1730,7 +1730,7 @@
     "F5-5": {
       "mode": "COMP",
       "technique": "Reusable load-power expression",
-      "input": "(24÷(4+12))²×12; 100×12÷(4+12); repeat replacing 12 by 4",
+      "input": "(24÷(4+12))²×12; 100×12÷(4+12); (24÷(4+4))²×4; 100×4÷(4+4)",
       "angleMode": "not angle-dependent",
       "expected": "12 Ω: 27 W and 75%; matched 4 Ω: 36 W and 50%",
       "note": "Keep Rth fixed when comparing the two loads. Numerical result independently recalculated; physical keys not tested."
