@@ -35,8 +35,8 @@
           ],
           "correctChoice": "B",
           "formula": "r=√(x²+y²); θ=atan2(y,x)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Complex Number Polar & Rectangular Conversion relationship.",
-          "howToUseFormula": "Apply r=√(x²+y²); θ=atan2(y,x) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Complex Number Polar & Rectangular Conversion model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Use atan2 or quadrant correction; zero complex number has no defined angle. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "r=√(9+16)=5",
             "θ=atan2(4,3)=53.130°."
@@ -54,8 +54,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use atan2 or quadrant correction; zero complex number has no defined angle.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -90,8 +93,8 @@
           ],
           "correctChoice": "A",
           "formula": "zⁿ=rⁿ∠nθ",
-          "howToApproach": "Identify the requested quantity and choose the appropriate De Moivre's Theorem & Euler's Formula relationship.",
-          "howToUseFormula": "Apply zⁿ=rⁿ∠nθ using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the De Moivre's Theorem & Euler's Formula model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Euler exponential uses radians; fractional complex powers require branch handling. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "2³=8",
             "3×30°=90°",
@@ -110,8 +113,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Euler exponential uses radians; fractional complex powers require branch handling.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -146,8 +152,8 @@
           ],
           "correctChoice": "D",
           "formula": "Set h(t)=0 and factor quadratic",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Quadratic Formula & Discriminant relationship.",
-          "howToUseFormula": "Apply Set h(t)=0 and factor quadratic using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Quadratic Formula & Discriminant model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Require a≠0; keep both roots unless domain excludes one. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "−5t²+15t+20=0 gives t²−3t−4=(t−4)(t+1)=0",
             "only t=4 is positive."
@@ -165,8 +171,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Require a≠0; keep both roots unless domain excludes one.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -201,8 +210,8 @@
           ],
           "correctChoice": "C",
           "formula": "Sn=n[2a+(n−1)d]/2",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Arithmetic & Geometric Progressions (AP & GP) relationship.",
-          "howToUseFormula": "Apply Sn=n[2a+(n−1)d]/2 using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Arithmetic & Geometric Progressions (AP & GP) model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Infinite geometric sum requires |r|<1; r=1 needs separate finite sum. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "a7=10+6×3=28",
             "7(10+28)/2=133."
@@ -220,8 +229,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Infinite geometric sum requires |r|<1; r=1 needs separate finite sum.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -256,8 +268,8 @@
           ],
           "correctChoice": "B",
           "formula": "c²=a²+b²−2ab cos C",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Law of Sines, Law of Cosines & Triangle Area relationship.",
-          "howToUseFormula": "Apply c²=a²+b²−2ab cos C using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Law of Sines, Law of Cosines & Triangle Area model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "SSA sine-law case may have two solutions; check triangle inequalities. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "25+64−80×0.5=49",
             "c=7 m."
@@ -275,8 +287,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "SSA sine-law case may have two solutions; check triangle inequalities.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -311,8 +326,8 @@
           ],
           "correctChoice": "A",
           "formula": "sin2θ=2sinθcosθ",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Trigonometric Double-Angle & Half-Angle Identities relationship.",
-          "howToUseFormula": "Apply sin2θ=2sinθcosθ using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Trigonometric Double-Angle & Half-Angle Identities model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Half-angle square root sign depends on quadrant. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "First quadrant cosθ=4/5",
             "2×3/5×4/5=24/25."
@@ -330,8 +345,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Half-angle square root sign depends on quadrant.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -366,8 +384,8 @@
           ],
           "correctChoice": "D",
           "formula": "Circle: (x−h)²+(y−k)²=r²",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Conic Sections: Circle, Parabola, Ellipse & Hyperbola relationship.",
-          "howToUseFormula": "Apply Circle: (x−h)²+(y−k)²=r² using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Conic Sections: Circle, Parabola, Ellipse & Hyperbola model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Ellipse c²=a²−b² assumes a is semimajor; hyperbola uses sum. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "h=3,k=−2,r=5",
             "substitute."
@@ -385,8 +403,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Ellipse c²=a²−b² assumes a is semimajor; hyperbola uses sum.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -421,8 +442,8 @@
           ],
           "correctChoice": "C",
           "formula": "d=√[(x2−x1)²+(y2−y1)²]",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Distance Between Two Points & Point-to-Line relationship.",
-          "howToUseFormula": "Apply d=√[(x2−x1)²+(y2−y1)²] using the stated conditions; see substitution below.",
+          "howToApproach": "Subtract planar coordinates and use the Euclidean distance.",
+          "howToUseFormula": "Point-line distance requires nonzero normal vector; absolute value matters. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "√(6²+8²)=√100=10 m."
           ],
@@ -439,8 +460,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Point-line distance requires nonzero normal vector; absolute value matters.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F58-2",
@@ -468,8 +492,8 @@
           ],
           "correctChoice": "B",
           "formula": "d3D=√(Δx²+Δy²+Δz²)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Distance Between Two Points & Point-to-Line relationship.",
-          "howToUseFormula": "Apply d3D=√(Δx²+Δy²+Δz²) using the stated conditions; see substitution below.",
+          "howToApproach": "Include all three coordinate differences in the spatial distance.",
+          "howToUseFormula": "Point-line distance requires nonzero normal vector; absolute value matters. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Coordinate differences 3,4,12",
             "√(9+16+144)=13 m."
@@ -487,8 +511,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Point-line distance requires nonzero normal vector; absolute value matters.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F58-3",
@@ -516,8 +543,8 @@
           ],
           "correctChoice": "A",
           "formula": "d=magnitude(Ax0+By0+C)/√(A²+B²)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Distance Between Two Points & Point-to-Line relationship.",
-          "howToUseFormula": "Apply d=magnitude(Ax0+By0+C)/√(A²+B²) using the stated conditions; see substitution below.",
+          "howToApproach": "Use the perpendicular distance to a line rather than the separation to an arbitrary point on it.",
+          "howToUseFormula": "Point-line distance requires nonzero normal vector; absolute value matters. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "magnitude(6+4−20)/5=10/5=2."
           ],
@@ -534,8 +561,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use the absolute value of the line expression; a geometric distance cannot be negative.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -570,8 +600,8 @@
           ],
           "correctChoice": "B",
           "formula": "dv/dt=3(2t+1)²×2",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Derivatives of Common Functions & Chain Rule relationship.",
-          "howToUseFormula": "Apply dv/dt=3(2t+1)²×2 using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Derivatives of Common Functions & Chain Rule model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Include inner derivative; real log requires positive argument. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "At t=2, derivative=6×5²=150 V/s."
           ],
@@ -588,8 +618,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Include inner derivative; real log requires positive argument.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -624,8 +657,8 @@
           ],
           "correctChoice": "A",
           "formula": "L’Hôpital for 0/0",
-          "howToApproach": "Identify the requested quantity and choose the appropriate L'Hôpital's Rule for Indeterminate Limits relationship.",
-          "howToUseFormula": "Apply L’Hôpital for 0/0 using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the L'Hôpital's Rule for Indeterminate Limits model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Apply only to valid indeterminate ratio and satisfy theorem hypotheses. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "Derivative ratio cos x/1 tends to 1 at x=0."
           ],
@@ -642,8 +675,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Apply only to valid indeterminate ratio and satisfy theorem hypotheses.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -678,8 +714,8 @@
           ],
           "correctChoice": "D",
           "formula": "∫u dv=uv−∫v du",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Standard Integration Formulas & Integration by Parts relationship.",
-          "howToUseFormula": "Apply ∫u dv=uv−∫v du using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Standard Integration Formulas & Integration by Parts model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Choose u,dv to simplify; include integration constant. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "u=t,dv=e^t dt",
             "te^t−∫e^t dt=(t−1)e^t+C."
@@ -697,8 +733,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Choose u,dv to simplify; include integration constant.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -733,8 +772,8 @@
           ],
           "correctChoice": "C",
           "formula": "IF=e^(2t); (IF y)′=6IF",
-          "howToApproach": "Identify the requested quantity and choose the appropriate First-Order Linear Differential Equation relationship.",
-          "howToUseFormula": "Apply IF=e^(2t); (IF y)′=6IF using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the First-Order Linear Differential Equation model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Write in standard linear form first and apply initial condition after integration. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Integrate e^(2t)y=3e^(2t)+C",
             "y(0)=0 gives C=−3."
@@ -752,8 +791,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Write in standard linear form first and apply initial condition after integration.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -788,8 +830,8 @@
           ],
           "correctChoice": "B",
           "formula": "r²+5r+6=0",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Second-Order Homogeneous Linear ODE (Constant Coeff.) relationship.",
-          "howToUseFormula": "Apply r²+5r+6=0 using the stated conditions; see substitution below.",
+          "howToApproach": "Factor the characteristic polynomial into distinct real roots.",
+          "howToUseFormula": "Repeated roots need x multiplier; complex roots give sine/cosine pair. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Factor (r+2)(r+3)=0",
             "distinct roots −2,−3 give two exponential terms."
@@ -807,8 +849,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Repeated roots need x multiplier; complex roots give sine/cosine pair.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F63-2",
@@ -836,8 +881,8 @@
           ],
           "correctChoice": "A",
           "formula": "Repeated root: y=(C₁+C₂t)e^(rt)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Second-Order Homogeneous Linear ODE (Constant Coeff.) relationship.",
-          "howToUseFormula": "Apply Repeated root: y=(C₁+C₂t)e^(rt) using the stated conditions; see substitution below.",
+          "howToApproach": "Recognize a repeated characteristic root and include the independent t times exponential term.",
+          "howToUseFormula": "Repeated roots need x multiplier; complex roots give sine/cosine pair. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "(r+2)²=0",
             "r=−2."
@@ -855,8 +900,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Repeated roots need x multiplier; complex roots give sine/cosine pair.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F63-3",
@@ -884,8 +932,8 @@
           ],
           "correctChoice": "D",
           "formula": "r=−1±2j; y=e^(−t)(A cos2t+B sin2t)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Second-Order Homogeneous Linear ODE (Constant Coeff.) relationship.",
-          "howToUseFormula": "Apply r=−1±2j; y=e^(−t)(A cos2t+B sin2t) using the stated conditions; see substitution below.",
+          "howToApproach": "Use the decaying sine/cosine pair and apply both initial conditions to determine the coefficients.",
+          "howToUseFormula": "Repeated roots need x multiplier; complex roots give sine/cosine pair. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "y(0)=A=1",
             "y′(0)=−A+2B=0",
@@ -904,8 +952,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Differentiate the exponential envelope as well as the sine/cosine factors when applying the initial derivative.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -940,8 +991,8 @@
           ],
           "correctChoice": "A",
           "formula": "L{Ae^(−at)}=A/(s+a)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Laplace Transform Table (Board Exam Essentials) relationship.",
-          "howToUseFormula": "Apply L{Ae^(−at)}=A/(s+a) using the stated conditions; see substitution below.",
+          "howToApproach": "Use the exponential Laplace pair and shift the denominator by the decay constant.",
+          "howToUseFormula": "Observe convergence region and nonnegative integer factorial restriction. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Integrate 4e^(−(s+3)t) from 0 to ∞",
             "result 4/(s+3), Re(s)>−3."
@@ -959,8 +1010,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Observe convergence region and nonnegative integer factorial restriction.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F64-2",
@@ -988,8 +1042,8 @@
           ],
           "correctChoice": "D",
           "formula": "L{tⁿ}=n!/s^(n+1)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Laplace Transform Table (Board Exam Essentials) relationship.",
-          "howToUseFormula": "Apply L{tⁿ}=n!/s^(n+1) using the stated conditions; see substitution below.",
+          "howToApproach": "Use the factorial transform of a polynomial term.",
+          "howToUseFormula": "Observe convergence region and nonnegative integer factorial restriction. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "3×2!/s³=6/s³, Re(s)>0."
           ],
@@ -1006,8 +1060,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Observe convergence region and nonnegative integer factorial restriction.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F64-3",
@@ -1035,8 +1092,8 @@
           ],
           "correctChoice": "C",
           "formula": "L{e^(−at)}=1/(s+a); L{sin bt}=b/(s²+b²)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Laplace Transform Table (Board Exam Essentials) relationship.",
-          "howToUseFormula": "Apply L{e^(−at)}=1/(s+a); L{sin bt}=b/(s²+b²) using the stated conditions; see substitution below.",
+          "howToApproach": "Use linearity to transform the exponential and sinusoidal terms separately.",
+          "howToUseFormula": "Observe convergence region and nonnegative integer factorial restriction. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "By linearity, 2/(s+4)+3×5/(s²+25), Re(s)>0."
           ],
@@ -1053,8 +1110,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Observe convergence region and nonnegative integer factorial restriction.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -1089,8 +1149,8 @@
           ],
           "correctChoice": "D",
           "formula": "W=F·d",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Vector Dot Product & Cross Product relationship.",
-          "howToUseFormula": "Apply W=F·d using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Vector Dot Product & Cross Product model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Dot gives scalar; cross product is ordered vector with right-hand orientation. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "3×2+4×(−1)+0=2 J."
           ],
@@ -1107,8 +1167,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Dot gives scalar; cross product is ordered vector with right-hand orientation.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1143,8 +1206,8 @@
           ],
           "correctChoice": "C",
           "formula": "I1=D1/D; I2=D2/D",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Matrices: 2×2 Determinant, Inverse & Cramer's Rule relationship.",
-          "howToUseFormula": "Apply I1=D1/D; I2=D2/D using the stated conditions; see substitution below.",
+          "howToApproach": "Use Cramer's rule for the two circuit-current unknowns and verify the determinant is nonzero.",
+          "howToUseFormula": "Inverse and Cramer require nonzero determinant. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "D=6−1=5",
             "D1=15−10=5",
@@ -1164,8 +1227,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Inverse and Cramer require nonzero determinant.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F66-2",
@@ -1193,8 +1259,8 @@
           ],
           "correctChoice": "B",
           "formula": "X=A⁻¹b",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Matrices: 2×2 Determinant, Inverse & Cramer's Rule relationship.",
-          "howToUseFormula": "Apply X=A⁻¹b using the stated conditions; see substitution below.",
+          "howToApproach": "Construct the inverse coefficient matrix and multiply it by the right-hand vector.",
+          "howToUseFormula": "Inverse and Cramer require nonzero determinant. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "A=[[3,1],[1,2]]",
             "inverse=(1/5)[[2,−1],[−1,3]]",
@@ -1213,8 +1279,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Inverse and Cramer require nonzero determinant.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F66-3",
@@ -1242,8 +1311,8 @@
           ],
           "correctChoice": "A",
           "formula": "Substitute given solution into parameter equation",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Matrices: 2×2 Determinant, Inverse & Cramer's Rule relationship.",
-          "howToUseFormula": "Apply Substitute given solution into parameter equation using the stated conditions; see substitution below.",
+          "howToApproach": "Substitute the given solution into the parameterized equation and verify consistency.",
+          "howToUseFormula": "Inverse and Cramer require nonzero determinant. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "2k+1=5",
             "k=2",
@@ -1262,8 +1331,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Check both equations after finding the parameter.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -1298,8 +1370,8 @@
           ],
           "correctChoice": "B",
           "formula": "C(n,r)=n!/[r!(n−r)!]",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Permutations, Combinations & Binomial Probability relationship.",
-          "howToUseFormula": "Apply C(n,r)=n!/[r!(n−r)!] using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Permutations, Combinations & Binomial Probability model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Order matters for permutations; binomial needs fixed independent trials. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "8×7×6/(3×2×1)=56."
           ],
@@ -1316,8 +1388,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Order matters for permutations; binomial needs fixed independent trials.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1352,8 +1427,8 @@
           ],
           "correctChoice": "A",
           "formula": "z=(x−μ)/σ",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Normal Distribution Z-Score & Sample Variance relationship.",
-          "howToUseFormula": "Apply z=(x−μ)/σ using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Normal Distribution Z-Score & Sample Variance model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use n−1 for sample variance; population Z uses population standard deviation. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "(1150−1000)/100=1.5."
           ],
@@ -1370,8 +1445,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use n−1 for sample variance; population Z uses population standard deviation.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1406,8 +1484,8 @@
           ],
           "correctChoice": "D",
           "formula": "MSCP=Φ/(4π)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Luminous flux and solid angle relationship.",
-          "howToUseFormula": "Apply MSCP=Φ/(4π) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Luminous flux and solid angle model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use steradians, not degrees; 2π and 4π represent different solid angles. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "628/(4π)=49.97465 cd."
           ],
@@ -1424,8 +1502,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use steradians, not degrees; 2π and 4π represent different solid angles.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1460,8 +1541,8 @@
           ],
           "correctChoice": "C",
           "formula": "K=Φ/P",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Luminous efficacy relationship.",
-          "howToUseFormula": "Apply K=Φ/P using the stated conditions; see substitution below.",
+          "howToApproach": "Divide emitted luminous flux by input power.",
+          "howToUseFormula": "Use input electrical watts, not lamp rating if system power differs. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1600/20=80 lm/W."
           ],
@@ -1478,8 +1559,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use input electrical watts, not lamp rating if system power differs.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F70-2",
@@ -1507,8 +1591,8 @@
           ],
           "correctChoice": "B",
           "formula": "P=Φ/K",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Luminous efficacy relationship.",
-          "howToUseFormula": "Apply P=Φ/K using the stated conditions; see substitution below.",
+          "howToApproach": "Rearrange efficacy to find the needed input power.",
+          "howToUseFormula": "Use input electrical watts, not lamp rating if system power differs. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "3150/105=30 W."
           ],
@@ -1525,8 +1609,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use input electrical watts, not lamp rating if system power differs.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F70-3",
@@ -1554,8 +1641,8 @@
           ],
           "correctChoice": "A",
           "formula": "Ksystem=Φ/(Plamp+Pdriver)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Luminous efficacy relationship.",
-          "howToUseFormula": "Apply Ksystem=Φ/(Plamp+Pdriver) using the stated conditions; see substitution below.",
+          "howToApproach": "Include driver consumption when computing whole-system efficacy.",
+          "howToUseFormula": "Use input electrical watts, not lamp rating if system power differs. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "3600/(36+4)=90 lm/W."
           ],
@@ -1572,8 +1659,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Do not omit driver losses from system electrical input power.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -1608,8 +1698,8 @@
           ],
           "correctChoice": "B",
           "formula": "E=Φ/A; Efc=Elx/10.7639104",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Illuminance and unit conversion relationship.",
-          "howToUseFormula": "Apply E=Φ/A; Efc=Elx/10.7639104 using the stated conditions; see substitution below.",
+          "howToApproach": "Calculate lux from received lumens and convert using the area-based foot-candle factor.",
+          "howToUseFormula": "Use received lumens, not emitted lumens; distinguish lux and foot-candles. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "1200/4=300 lx",
             "/10.7639104=27.8709 fc."
@@ -1627,8 +1717,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "One foot-candle equals approximately 10.764 lux, so lux is divided by this factor.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F71-2",
@@ -1656,8 +1749,8 @@
           ],
           "correctChoice": "A",
           "formula": "A=Φ/E",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Illuminance and unit conversion relationship.",
-          "howToUseFormula": "Apply A=Φ/E using the stated conditions; see substitution below.",
+          "howToApproach": "Rearrange average illuminance for illuminated area.",
+          "howToUseFormula": "Use received lumens, not emitted lumens; distinguish lux and foot-candles. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "800/400=2 m²."
           ],
@@ -1674,8 +1767,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use received lumens, not emitted lumens; distinguish lux and foot-candles.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F71-3",
@@ -1703,8 +1799,8 @@
           ],
           "correctChoice": "D",
           "formula": "Φ=Efc×10.7639104×A",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Illuminance and unit conversion relationship.",
-          "howToUseFormula": "Apply Φ=Efc×10.7639104×A using the stated conditions; see substitution below.",
+          "howToApproach": "Convert the specified foot-candles to lux before recovering total received flux.",
+          "howToUseFormula": "Use received lumens, not emitted lumens; distinguish lux and foot-candles. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "50×10.7639104×5=2690.978 lm."
           ],
@@ -1721,8 +1817,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use received lumens, not emitted lumens; distinguish lux and foot-candles.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -1757,8 +1856,8 @@
           ],
           "correctChoice": "A",
           "formula": "Ev=I x/d³; d=√(x²+y²)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Vertical surface illuminance relationship.",
-          "howToUseFormula": "Apply Ev=I x/d³; d=√(x²+y²) using the stated conditions; see substitution below.",
+          "howToApproach": "Find slant distance and the angle to the wall normal from the offsets.",
+          "howToUseFormula": "Use perpendicular offset to wall and slant distance; not horizontal-plane formula. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "d=√13",
             "Ev=100×3/(√13)³=6.40039 lx."
@@ -1776,8 +1875,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use perpendicular offset to wall and slant distance; not horizontal-plane formula.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F72-2",
@@ -1805,8 +1907,8 @@
           ],
           "correctChoice": "D",
           "formula": "E=I/d² at normal incidence",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Vertical surface illuminance relationship.",
-          "howToUseFormula": "Apply E=I/d² at normal incidence using the stated conditions; see substitution below.",
+          "howToApproach": "At normal incidence the cosine factor is unity.",
+          "howToUseFormula": "Use perpendicular offset to wall and slant distance; not horizontal-plane formula. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "320/4²=20 lx."
           ],
@@ -1823,8 +1925,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use perpendicular offset to wall and slant distance; not horizontal-plane formula.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F72-3",
@@ -1852,8 +1957,8 @@
           ],
           "correctChoice": "C",
           "formula": "I=E d³/x for wall",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Vertical surface illuminance relationship.",
-          "howToUseFormula": "Apply I=E d³/x for wall using the stated conditions; see substitution below.",
+          "howToApproach": "Rearrange the oblique-wall illuminance relation to infer source intensity.",
+          "howToUseFormula": "Use perpendicular offset to wall and slant distance; not horizontal-plane formula. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "d=√(4²+3²)=5 m",
             "I=8×125/4=250 cd."
@@ -1871,8 +1976,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use the perpendicular wall offset, not the vertical offset, in the cosine factor.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -1907,8 +2015,8 @@
           ],
           "correctChoice": "D",
           "formula": "d2=d1/√(E2/E1); movement=d1−d2",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Lamp displacement for changed illumination relationship.",
-          "howToUseFormula": "Apply d2=d1/√(E2/E1); movement=d1−d2 using the stated conditions; see substitution below.",
+          "howToApproach": "Compute the new distance from the specified illumination ratio, then subtract it from the starting distance.",
+          "howToUseFormula": "Inverse-square scaling assumes unchanged incidence angle and intensity. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "70−70/√2=20.5025 cm."
           ],
@@ -1925,8 +2033,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "The new distance is not the distance the lamp moves.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F73-2",
@@ -1954,8 +2065,8 @@
           ],
           "correctChoice": "C",
           "formula": "d2=d1/√(E2/E1)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Lamp displacement for changed illumination relationship.",
-          "howToUseFormula": "Apply d2=d1/√(E2/E1) using the stated conditions; see substitution below.",
+          "howToApproach": "Find the new distance directly from the square-root illumination ratio.",
+          "howToUseFormula": "Inverse-square scaling assumes unchanged incidence angle and intensity. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2/√4=1 m."
           ],
@@ -1972,8 +2083,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Inverse-square scaling assumes unchanged incidence angle and intensity.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F73-3",
@@ -2001,8 +2115,8 @@
           ],
           "correctChoice": "B",
           "formula": "E2/E1=(d1/d2)²",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Lamp displacement for changed illumination relationship.",
-          "howToUseFormula": "Apply E2/E1=(d1/d2)² using the stated conditions; see substitution below.",
+          "howToApproach": "Use the inverse-square ratio to compare the two distances.",
+          "howToUseFormula": "Inverse-square scaling assumes unchanged incidence angle and intensity. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "(90/60)²=2.25."
           ],
@@ -2019,8 +2133,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Inverse-square scaling assumes unchanged incidence angle and intensity.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2055,8 +2172,8 @@
           ],
           "correctChoice": "C",
           "formula": "x=L√I1/(√I1+√I2)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Equal illuminance between two sources relationship.",
-          "howToUseFormula": "Apply x=L√I1/(√I1+√I2) using the stated conditions; see substitution below.",
+          "howToApproach": "Set the two individual normal-incidence illuminances equal and solve for distance from the specified source.",
+          "howToUseFormula": "Use square roots of intensities and distance measured from source 1. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "10√20/(√20+√40)=4.14214 m."
           ],
@@ -2073,8 +2190,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use square roots of intensities and distance measured from source 1.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F74-2",
@@ -2102,8 +2222,8 @@
           ],
           "correctChoice": "B",
           "formula": "I/x²=I/(L−x)²",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Equal illuminance between two sources relationship.",
-          "howToUseFormula": "Apply I/x²=I/(L−x)² using the stated conditions; see substitution below.",
+          "howToApproach": "Use symmetry for two equal intensities along their connecting line.",
+          "howToUseFormula": "Use square roots of intensities and distance measured from source 1. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "For positive distances between equal sources, x=L−x",
             "x=4 m."
@@ -2121,8 +2241,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use square roots of intensities and distance measured from source 1.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F74-3",
@@ -2150,8 +2273,8 @@
           ],
           "correctChoice": "A",
           "formula": "I2=I1[(L−x)/x]²",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Equal illuminance between two sources relationship.",
-          "howToUseFormula": "Apply I2=I1[(L−x)/x]² using the stated conditions; see substitution below.",
+          "howToApproach": "Use the known location and first intensity to determine the second intensity.",
+          "howToUseFormula": "Use square roots of intensities and distance measured from source 1. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "100×[(12−4)/4]²=400 cd."
           ],
@@ -2168,8 +2291,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "The second source is L−x from the target, not x.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2204,8 +2330,8 @@
           ],
           "correctChoice": "B",
           "formula": "N=ceil(EA Wf/[K P n CU MF])",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Floodlighting lumen estimate relationship.",
-          "howToUseFormula": "Apply N=ceil(EA Wf/[K P n CU MF]) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Floodlighting lumen estimate model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Do not count lamp efficacy or maintenance factor twice; round fixtures up. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "75×42×16×1.2/(20×1000×1×0.4×0.77)=9.81818",
             "round upward."
@@ -2223,8 +2349,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Do not count lamp efficacy or maintenance factor twice; round fixtures up.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2259,8 +2388,8 @@
           ],
           "correctChoice": "A",
           "formula": "CR=5hc(L+W)/(LW)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Cavity ratio and mounting height relationship.",
-          "howToUseFormula": "Apply CR=5hc(L+W)/(LW) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Cavity ratio and mounting height model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use cavity height, not room height automatically; keep all lengths consistent. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "5×0.75×14/48=1.09375."
           ],
@@ -2277,8 +2406,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use cavity height, not room height automatically; keep all lengths consistent.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2313,8 +2445,8 @@
           ],
           "correctChoice": "D",
           "formula": "MF=LLD×LDD×RSDD×LBO",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Spacing and maintenance factors relationship.",
-          "howToUseFormula": "Apply MF=LLD×LDD×RSDD×LBO using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Spacing and maintenance factors model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Multiply decimal loss factors; spacing ratio is not absolute spacing. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "0.9×0.95×0.95×1=0.81225."
           ],
@@ -2331,8 +2463,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Multiply decimal loss factors; spacing ratio is not absolute spacing.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2367,8 +2502,8 @@
           ],
           "correctChoice": "C",
           "formula": "MD=ΣnP DF; I=MD/(V PF)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Grouped demand and current relationship.",
-          "howToUseFormula": "Apply MD=ΣnP DF; I=MD/(V PF) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Grouped demand and current model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Current formula shown is single-phase; balanced three-phase needs √3 and line voltage. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "MD=4500+5200=9700 W",
             "9700/230=42.1739 A."
@@ -2386,8 +2521,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Current formula shown is single-phase; balanced three-phase needs √3 and line voltage.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2422,8 +2560,8 @@
           ],
           "correctChoice": "B",
           "formula": "Iz=Ibase DF CF",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Corrected conductor ampacity relationship.",
-          "howToUseFormula": "Apply Iz=Ibase DF CF using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Corrected conductor ampacity model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Correction factors reduce allowable ampacity; divide required current by their product. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "30×0.80×0.82=19.68 A."
           ],
@@ -2440,8 +2578,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Correction factors reduce allowable ampacity; divide required current by their product.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2476,8 +2617,8 @@
           ],
           "correctChoice": "A",
           "formula": "Ds2=√(Ds d)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Bundled conductor equivalent GMR relationship.",
-          "howToUseFormula": "Apply Ds2=√(Ds d) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Bundled conductor equivalent GMR model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use sub-conductor GMR and correct bundle geometry; not physical radius. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "√(0.01×0.4)=0.0632456 m."
           ],
@@ -2494,8 +2635,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use sub-conductor GMR and correct bundle geometry; not physical radius.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2530,8 +2674,8 @@
           ],
           "correctChoice": "D",
           "formula": "L=2×10⁻⁷ ln(Dm/Ds) H/m",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Line inductance and reactance relationship.",
-          "howToUseFormula": "Apply L=2×10⁻⁷ ln(Dm/Ds) H/m using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Line inductance and reactance model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Convert line length to meters for H/m; use natural log. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2×10⁻⁷ ln400=1.19829×10⁻⁶ H/m=1.19829 mH/km."
           ],
@@ -2548,8 +2692,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Convert line length to meters for H/m; use natural log.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2584,8 +2731,8 @@
           ],
           "correctChoice": "C",
           "formula": "Γ=(ZL−Zc)/(ZL+Zc); Vr=ΓVi",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Travelling wave reflection relationship.",
-          "howToUseFormula": "Apply Γ=(ZL−Zc)/(ZL+Zc); Vr=ΓVi using the stated conditions; see substitution below.",
+          "howToApproach": "Calculate the voltage reflection coefficient and multiply the incident wave by it.",
+          "howToUseFormula": "Voltage and current reflection have opposite coefficient signs. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "(100−400)/(100+400)=−0.6",
             "×100=−60 kV."
@@ -2603,8 +2750,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Voltage and current reflection have opposite coefficient signs.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F82-2",
@@ -2632,8 +2782,8 @@
           ],
           "correctChoice": "B",
           "formula": "Vload=Vi(1+Γ)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Travelling wave reflection relationship.",
-          "howToUseFormula": "Apply Vload=Vi(1+Γ) using the stated conditions; see substitution below.",
+          "howToApproach": "Add incident and reflected voltage at the receiving termination.",
+          "howToUseFormula": "Voltage and current reflection have opposite coefficient signs. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Γ=(150−50)/(150+50)=0.5",
             "Vload=12×1.5=18 V."
@@ -2651,8 +2801,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "The total terminal voltage includes both waves; the reflected voltage alone is not the answer.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F82-3",
@@ -2680,8 +2833,8 @@
           ],
           "correctChoice": "A",
           "formula": "ZL=Zc(1+Γ)/(1−Γ)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Travelling wave reflection relationship.",
-          "howToUseFormula": "Apply ZL=Zc(1+Γ)/(1−Γ) using the stated conditions; see substitution below.",
+          "howToApproach": "Invert the reflection coefficient equation to recover load impedance.",
+          "howToUseFormula": "Voltage and current reflection have opposite coefficient signs. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "75(0.75)/(1.25)=45 Ω."
           ],
@@ -2698,8 +2851,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Voltage and current reflection have opposite coefficient signs.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2734,8 +2890,8 @@
           ],
           "correctChoice": "B",
           "formula": "C′=2πε0 εr/ln(b/a)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Underground cable insulation and capacitance relationship.",
-          "howToUseFormula": "Apply C′=2πε0 εr/ln(b/a) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Underground cable insulation and capacitance model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Insulation resistance is radial; capacitance per length differs from total. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2π×8.854×10⁻¹²×3/ln2=2.4078×10⁻¹⁰ F/m."
           ],
@@ -2752,8 +2908,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Insulation resistance is radial; capacitance per length differs from total.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2788,8 +2947,8 @@
           ],
           "correctChoice": "A",
           "formula": "y=wℓ²/(8H)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Level-support sag and tension relationship.",
-          "howToUseFormula": "Apply y=wℓ²/(8H) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Level-support sag and tension model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use horizontal tension, not support tension, in the parabolic sag formula. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "10×100²/(8×10000)=1.25 m."
           ],
@@ -2806,8 +2965,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use horizontal tension, not support tension, in the parabolic sag formula.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2842,8 +3004,8 @@
           ],
           "correctChoice": "D",
           "formula": "y=(H/w)[cosh(wℓ/(2H))−1]",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Exact catenary sag and length relationship.",
-          "howToUseFormula": "Apply y=(H/w)[cosh(wℓ/(2H))−1] using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Exact catenary sag and length model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Use cosh/sinh, not ordinary cosine/sine; valid for level supports. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "a=1000 m",
             "u=0.05",
@@ -2862,8 +3024,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use cosh/sinh, not ordinary cosine/sine; valid for level supports.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2898,8 +3063,8 @@
           ],
           "correctChoice": "C",
           "formula": "VR%=(VNL−VFL)/VFL×100",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Transmission voltage regulation and efficiency relationship.",
-          "howToUseFormula": "Apply VR%=(VNL−VFL)/VFL×100 using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Transmission voltage regulation and efficiency model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Compare voltage magnitudes and receiving/sending real power, not kVA. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "(110−100)/100×100=10%."
           ],
@@ -2916,8 +3081,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Compare voltage magnitudes and receiving/sending real power, not kVA.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2952,8 +3120,8 @@
           ],
           "correctChoice": "B",
           "formula": "CF=E/(KT)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Capacity, utilization and plant use factors relationship.",
-          "howToUseFormula": "Apply CF=E/(KT) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Capacity, utilization and plant use factors model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use hours consistent with energy units; operating time differs from total period. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1200/(100×24)=0.5."
           ],
@@ -2970,8 +3138,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use hours consistent with energy units; operating time differs from total period.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3006,8 +3177,8 @@
           ],
           "correctChoice": "A",
           "formula": "P=ρgQHnetη",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Hydroelectric power relationship.",
-          "howToUseFormula": "Apply P=ρgQHnetη using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Hydroelectric power model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use net head after losses; flow in m³/s, efficiency as decimal. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1000×9.81×2×10×0.8=156960 W."
           ],
@@ -3024,8 +3195,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use net head after losses; flow in m³/s, efficiency as decimal.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3060,8 +3234,8 @@
           ],
           "correctChoice": "D",
           "formula": "HR=3600/η",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Thermal efficiency and heat rate relationship.",
-          "howToUseFormula": "Apply HR=3600/η using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Thermal efficiency and heat rate model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Heat rate uses fractional efficiency, not percent; kJ/kWh differs from Btu/kWh. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "3600/0.40=9000."
           ],
@@ -3078,8 +3252,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Heat rate uses fractional efficiency, not percent; kJ/kWh differs from Btu/kWh.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3114,8 +3291,8 @@
           ],
           "correctChoice": "C",
           "formula": "C=C0+cd MD+ce E",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Two-part and three-part tariffs relationship.",
-          "howToUseFormula": "Apply C=C0+cd MD+ce E using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Two-part and three-part tariffs model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Demand charge uses maximum demand, energy charge uses kWh. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "100+50×20+8×300=3500."
           ],
@@ -3132,8 +3309,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Demand charge uses maximum demand, energy charge uses kWh.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3168,8 +3348,8 @@
           ],
           "correctChoice": "B",
           "formula": "R=R0(1+αΔT)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Conductor resistance and temperature relationship.",
-          "howToUseFormula": "Apply R=R0(1+αΔT) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Conductor resistance and temperature model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use the temperature coefficient at the stated reference temperature, and convert area units to m² when using resistivity. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "10(1+0.004×30)=11.2."
           ],
@@ -3186,8 +3366,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use the temperature coefficient at the stated reference temperature, and convert area units to m² when using resistivity.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3222,8 +3405,8 @@
           ],
           "correctChoice": "A",
           "formula": "Rp=R1R2/(R1+R2)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Series and parallel resistance relationship.",
-          "howToUseFormula": "Apply Rp=R1R2/(R1+R2) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Series and parallel resistance model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Parallel equivalent of positive resistors is smaller than the smallest branch. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "6×3/9=2."
           ],
@@ -3240,8 +3423,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Parallel equivalent of positive resistors is smaller than the smallest branch.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3276,8 +3462,8 @@
           ],
           "correctChoice": "D",
           "formula": "W=I²Rt",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Joule heating and electrolysis relationship.",
-          "howToUseFormula": "Apply W=I²Rt using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Joule heating and electrolysis model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use seconds and amperes; electrolysis needs correct electron count and current efficiency assumption. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2²×5×60=1200."
           ],
@@ -3294,8 +3480,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use seconds and amperes; electrolysis needs correct electron count and current efficiency assumption.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3330,8 +3519,8 @@
           ],
           "correctChoice": "C",
           "formula": "F=k magnitude(q1q2)/r²",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Coulomb force and electric potential relationship.",
-          "howToUseFormula": "Apply F=k magnitude(q1q2)/r² using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Coulomb force and electric potential model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Force magnitude is unsigned; potential retains charge sign. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "9×10⁹×10⁻⁶×2×10⁻⁶/(0.1²)=1.8 N",
             "like signs repel."
@@ -3349,8 +3538,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Force magnitude is unsigned; potential retains charge sign.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3385,8 +3577,8 @@
           ],
           "correctChoice": "B",
           "formula": "C=ε0 A/d",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Capacitance geometry relationship.",
-          "howToUseFormula": "Apply C=ε0 A/d using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Capacitance geometry model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use absolute permittivity; isolated sphere formula is not spherical capacitor pair. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "8.854×10⁻¹²×0.02/0.001=177.08 pF."
           ],
@@ -3403,8 +3595,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use absolute permittivity; isolated sphere formula is not spherical capacitor pair.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3439,8 +3634,8 @@
           ],
           "correctChoice": "A",
           "formula": "C=ε0 A/(Σdi/εri)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Layered dielectric capacitor relationship.",
-          "howToUseFormula": "Apply C=ε0 A/(Σdi/εri) using the stated conditions; see substitution below.",
+          "howToApproach": "Treat stacked dielectric layers as series capacitances using equivalent electrical thickness.",
+          "howToUseFormula": "Layers are in series along field; side-by-side dielectrics need parallel model. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "8.854×10⁻¹²×0.01/(0.001/2+0.001/4)=118.053 pF."
           ],
@@ -3457,8 +3652,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Layers are in series along field; side-by-side dielectrics need parallel model.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F96-2",
@@ -3486,8 +3684,8 @@
           ],
           "correctChoice": "D",
           "formula": "d=ε0 εr A/C",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Layered dielectric capacitor relationship.",
-          "howToUseFormula": "Apply d=ε0 εr A/C using the stated conditions; see substitution below.",
+          "howToApproach": "Rearrange the homogeneous parallel-plate formula for physical spacing.",
+          "howToUseFormula": "Layers are in series along field; side-by-side dielectrics need parallel model. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "8.854×10⁻¹²×3×0.02/(265.62×10⁻¹²)=0.002 m."
           ],
@@ -3504,8 +3702,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Layers are in series along field; side-by-side dielectrics need parallel model.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F96-3",
@@ -3533,8 +3734,8 @@
           ],
           "correctChoice": "C",
           "formula": "C=ε0 A/(d1/εr1+d2/εr2)",
-          "howToApproach": "Find equivalent electric thickness from measured capacitance, subtract the known layer, then invert.",
-          "howToUseFormula": "Find equivalent electric thickness from measured capacitance, subtract the known layer, then invert.",
+          "howToApproach": "Recover equivalent electrical thickness from the measured capacitance, then solve the unknown permittivity.",
+          "howToUseFormula": "Layers are in series along field; side-by-side dielectrics need parallel model. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "ε0 A/C≈0.00075 m",
             "d2/εr2≈0.00075−0.001/2=0.00025 m",
@@ -3559,7 +3760,8 @@
           ],
           "previousQuestion": "Two dielectric layers each 2 mm thick with εr=2 and 6 are stacked along the field between parallel plates of area 0.03 m². Neglect fringing, ε0=8.854×10⁻¹² F/m. Find capacitance.",
           "approach": "reverse unknown dielectric permittivity",
-          "commonMistake": "Stacked dielectrics require reciprocal permittivity weighting."
+          "commonMistake": "Solve the reciprocal electrical-thickness relation; do not average the permittivities.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3594,8 +3796,8 @@
           ],
           "correctChoice": "D",
           "formula": "Cs=(1/C1+1/C2)⁻¹",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Capacitor combinations and pressure relationship.",
-          "howToUseFormula": "Apply Cs=(1/C1+1/C2)⁻¹ using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Capacitor combinations and pressure model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Capacitance series sum is reciprocal; pressure assumes applicable electrostatic geometry. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "(1/6+1/3)⁻¹=2 μF."
           ],
@@ -3612,8 +3814,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Capacitance series sum is reciprocal; pressure assumes applicable electrostatic geometry.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3648,8 +3853,8 @@
           ],
           "correctChoice": "C",
           "formula": "α=R/(2L); ω0=1/√LC; s=−α±√(α²−ω0²)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Series RLC transient damping relationship.",
-          "howToUseFormula": "Apply α=R/(2L); ω0=1/√LC; s=−α±√(α²−ω0²) using the stated conditions; see substitution below.",
+          "howToApproach": "Calculate damping coefficient and undamped frequency, compare them, and find characteristic roots.",
+          "howToUseFormula": "Compare α with ω₀, not frequency in Hz. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "α=5",
             "ω0=10",
@@ -3669,8 +3874,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Compare α with ω₀, not frequency in Hz.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F98-2",
@@ -3698,8 +3906,8 @@
           ],
           "correctChoice": "B",
           "formula": "α=R/(2L); ω0=1/√LC",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Series RLC transient damping relationship.",
-          "howToUseFormula": "Apply α=R/(2L); ω0=1/√LC using the stated conditions; see substitution below.",
+          "howToApproach": "Classify damping by comparing the two frequency parameters.",
+          "howToUseFormula": "Compare α with ω₀, not frequency in Hz. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "α=4/2=2",
             "ω0=1/√0.25=2",
@@ -3718,8 +3926,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Critical damping means α=ω₀, not α=0.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F98-3",
@@ -3747,8 +3958,8 @@
           ],
           "correctChoice": "A",
           "formula": "Rcritical=2√(L/C)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Series RLC transient damping relationship.",
-          "howToUseFormula": "Apply Rcritical=2√(L/C) using the stated conditions; see substitution below.",
+          "howToApproach": "Set damping coefficient equal to natural frequency and solve the critical resistance.",
+          "howToUseFormula": "Compare α with ω₀, not frequency in Hz. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2√(0.5/0.02)=10."
           ],
@@ -3765,8 +3976,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Compare α with ω₀, not frequency in Hz.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3801,8 +4015,8 @@
           ],
           "correctChoice": "B",
           "formula": "Vrms=Vm/√2; signed sinusoidal mean=0",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Waveform RMS and average relationship.",
-          "howToUseFormula": "Apply Vrms=Vm/√2; signed sinusoidal mean=0 using the stated conditions; see substitution below.",
+          "howToApproach": "For a pure sine wave distinguish signed cycle average from RMS.",
+          "howToUseFormula": "Peak, RMS, signed mean and rectified mean are different quantities. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "100/√2=70.7107",
             "positive and negative halves cancel."
@@ -3820,8 +4034,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Peak, RMS, signed mean and rectified mean are different quantities.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F99-2",
@@ -3849,8 +4066,8 @@
           ],
           "correctChoice": "A",
           "formula": "Vrms=√(Σwi Vi²); Vmean=Σwi Vi",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Waveform RMS and average relationship.",
-          "howToUseFormula": "Apply Vrms=√(Σwi Vi²); Vmean=Σwi Vi using the stated conditions; see substitution below.",
+          "howToApproach": "For a symmetric bipolar square wave compute average from signed levels and RMS from squared levels.",
+          "howToUseFormula": "Peak, RMS, signed mean and rectified mean are different quantities. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Mean square=(144+144)/2=144",
             "mean=(12−12)/2=0."
@@ -3868,8 +4085,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Zero signed mean does not imply zero RMS.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F99-3",
@@ -3897,8 +4117,8 @@
           ],
           "correctChoice": "D",
           "formula": "Vrms=Vm√D; Vmean=Vm D",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Waveform RMS and average relationship.",
-          "howToUseFormula": "Apply Vrms=Vm√D; Vmean=Vm D using the stated conditions; see substitution below.",
+          "howToApproach": "Use duty-cycle weighting for the unipolar rectangular waveform.",
+          "howToUseFormula": "Peak, RMS, signed mean and rectified mean are different quantities. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "20√0.25=10",
             "20×0.25=5."
@@ -3916,8 +4136,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Mean scales with duty cycle, RMS with its square root.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3952,8 +4175,8 @@
           ],
           "correctChoice": "A",
           "formula": "Vrms=√(V0²+V1²+V3²)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Harmonic RMS and real power relationship.",
-          "howToUseFormula": "Apply Vrms=√(V0²+V1²+V3²) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Harmonic RMS and real power model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use RMS harmonic components; real power pairs equal-frequency components. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "√(100+900+1600)=√2600=50.9902."
           ],
@@ -3970,8 +4193,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use RMS harmonic components; real power pairs equal-frequency components.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     }
