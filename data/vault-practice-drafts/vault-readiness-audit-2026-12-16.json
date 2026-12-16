@@ -50,9 +50,9 @@
   },
   "formulaSources": {
     "total": 200,
-    "fullyCrosschecked": 128,
+    "fullyCrosschecked": 132,
     "partial": 2,
-    "pending": 70
+    "pending": 66
   },
   "tests": {
     "answerMappings": 3560,
