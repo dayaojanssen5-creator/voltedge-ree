@@ -5,10 +5,12 @@ const vaultData = [
     "topic": "Transformers",
     "title": "Operating principle",
     "answer": "Faraday’s law: changing magnetic flux induces EMF.",
-    "note": "Faraday’s law: changing magnetic flux induces EMF.",
+    "note": "Transformer action follows Faraday induction; steady primary DC does not sustain secondary EMF after transient.",
     "trap": "Steady DC does not sustain transformer action.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers"
   },
   {
     "type": "THEORY",
@@ -77,10 +79,12 @@ const vaultData = [
     "topic": "Transformers",
     "title": "Ideal transformer",
     "answer": "Zero winding resistance, leakage flux and core loss; infinite permeability.",
-    "note": "Zero winding resistance, leakage flux and core loss; infinite permeability.",
+    "note": "Ideal assumptions neglect resistive and core losses, leakage and exciting current; infinite permeability is a limiting model.",
     "trap": "Real transformers have losses and excitation current.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers"
   },
   {
     "type": "THEORY",
@@ -440,10 +444,12 @@ const vaultData = [
     "topic": "Circuits",
     "title": "Kirchhoff current law",
     "answer": "Algebraic sum of currents at a node is zero.",
-    "note": "Algebraic sum of currents at a node is zero.",
+    "note": "For a lumped node without net charge accumulation, current entering equals current leaving.",
     "trap": "Charge conservation.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules"
   },
   {
     "type": "THEORY",
@@ -451,10 +457,12 @@ const vaultData = [
     "topic": "Circuits",
     "title": "Kirchhoff voltage law",
     "answer": "Algebraic sum of voltage changes around a lumped circuit loop is zero.",
-    "note": "Algebraic sum of voltage changes around a lumped circuit loop is zero.",
+    "note": "Lumped-loop energy balance including induced source EMFs; avoid treating time-varying linked flux as zero.",
     "trap": "Account for induced EMF where applicable.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules"
   },
   {
     "type": "THEORY",
@@ -473,10 +481,12 @@ const vaultData = [
     "topic": "Circuits",
     "title": "AC resonance",
     "answer": "Inductive and capacitive reactances cancel in a series RLC circuit.",
-    "note": "Inductive and capacitive reactances cancel in a series RLC circuit.",
+    "note": "Series RLC driven steady state at XL=XC; fixed resistance gives minimum impedance and maximum current.",
     "trap": "Series impedance is minimum at resonance for fixed resistance.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/15-summary"
   },
   {
     "type": "THEORY",
@@ -484,10 +494,12 @@ const vaultData = [
     "topic": "Circuits",
     "title": "Power factor",
     "answer": "Ratio of real power to apparent power.",
-    "note": "Ratio of real power to apparent power.",
+    "note": "P divided by RMS voltage times RMS current; sinusoidal case equals displacement cosine.",
     "trap": "Displacement cosine equals true PF only for sinusoidal waveforms.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/15-4-power-in-an-ac-circuit"
   },
   {
     "type": "THEORY",
@@ -605,10 +617,12 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Continuity and differentiability",
     "answer": "Differentiability implies continuity.",
-    "note": "Differentiability implies continuity.",
+    "note": "Differentiability implies continuity at a point, not conversely.",
     "trap": "Converse is false.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function"
   },
   {
     "type": "THEORY",
@@ -616,10 +630,12 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Rolle’s theorem",
     "answer": "Continuous on closed interval, differentiable inside, equal endpoint values imply a stationary point.",
-    "note": "Continuous on closed interval, differentiable inside, equal endpoint values imply a stationary point.",
+    "note": "Continuous on [a,b], differentiable on (a,b), equal endpoint values imply f′(c)=0 for some interior c.",
     "trap": "All conditions required.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem"
   },
   {
     "type": "THEORY",
@@ -638,10 +654,12 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Definite integral",
     "answer": "Represents signed accumulation.",
-    "note": "Represents signed accumulation.",
+    "note": "Signed accumulation, not always unsigned geometric area.",
     "trap": "Geometric area may require splitting at zeros.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
   },
   {
     "type": "THEORY",
@@ -649,10 +667,12 @@ const vaultData = [
     "topic": "Calculus",
     "title": "L’Hôpital’s rule",
     "answer": "Applicable to qualifying 0/0 or infinity/infinity limits.",
-    "note": "Applicable to qualifying 0/0 or infinity/infinity limits.",
+    "note": "Apply to qualifying indeterminate quotient forms with theorem conditions, not arbitrary ratios.",
     "trap": "Check differentiability and derivative-ratio limit conditions.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
   },
   {
     "type": "THEORY",
@@ -869,10 +889,12 @@ const vaultData = [
     "topic": "Mechanics",
     "title": "Newton’s second law",
     "answer": "Net force equals mass times acceleration in an inertial frame for constant mass.",
-    "note": "Net force equals mass times acceleration in an inertial frame for constant mass.",
+    "note": "Constant-mass inertial frame net external force equals mass times acceleration.",
     "trap": "Use net force, not a single applied force.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law"
   },
   {
     "type": "THEORY",
@@ -880,10 +902,12 @@ const vaultData = [
     "topic": "Mechanics",
     "title": "Static equilibrium",
     "answer": "Net force and net moment are zero.",
-    "note": "Net force and net moment are zero.",
+    "note": "Rigid-body equilibrium requires zero net force and torque.",
     "trap": "Both conditions required for rigid body equilibrium.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium"
   },
   {
     "type": "THEORY",
@@ -891,10 +915,12 @@ const vaultData = [
     "topic": "Mechanics",
     "title": "Work and energy",
     "answer": "Net work equals change in kinetic energy.",
-    "note": "Net work equals change in kinetic energy.",
+    "note": "Net work on a particle equals change in kinetic energy.",
     "trap": "Work is scalar and can be negative.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-1/pages/7-3-work-energy-theorem"
   },
   {
     "type": "THEORY",
@@ -902,10 +928,12 @@ const vaultData = [
     "topic": "Mechanics",
     "title": "Momentum",
     "answer": "Total momentum conserved in isolated system.",
-    "note": "Total momentum conserved in isolated system.",
+    "note": "Total linear momentum conserved when net external impulse is zero.",
     "trap": "Kinetic energy need not be conserved in collisions.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-1/pages/9-summary"
   },
   {
     "type": "THEORY",
@@ -913,10 +941,12 @@ const vaultData = [
     "topic": "Thermodynamics",
     "title": "First law",
     "answer": "Energy is conserved.",
-    "note": "Energy is conserved.",
+    "note": "For a closed system, energy change equals heat input minus work output; include kinetic/potential energy changes when relevant.",
     "trap": "Heat and work are transfers, not stored properties.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics"
   },
   {
     "type": "THEORY",
@@ -924,10 +954,12 @@ const vaultData = [
     "topic": "Thermodynamics",
     "title": "Second law",
     "answer": "Entropy of an isolated system cannot decrease.",
-    "note": "Entropy of an isolated system cannot decrease.",
+    "note": "Isolated total entropy does not decrease; local decrease is possible with entropy exchange.",
     "trap": "Local entropy may decrease with transfer.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/4-summary"
   },
   {
     "type": "THEORY",
@@ -935,10 +967,12 @@ const vaultData = [
     "topic": "Thermodynamics",
     "title": "Carnot efficiency",
     "answer": "Upper efficiency limit for heat engines between two reservoirs.",
-    "note": "Upper efficiency limit for heat engines between two reservoirs.",
+    "note": "Reversible engine upper bound between fixed absolute-temperature reservoirs.",
     "trap": "Use absolute temperatures.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/4-summary"
   },
   {
     "type": "THEORY",
@@ -946,10 +980,12 @@ const vaultData = [
     "topic": "Thermodynamics",
     "title": "Isothermal versus adiabatic",
     "answer": "Isothermal means constant temperature; adiabatic means no heat transfer.",
-    "note": "Isothermal means constant temperature; adiabatic means no heat transfer.",
+    "note": "Isothermal: constant temperature. Adiabatic: no heat transfer.",
     "trap": "Neither implies the other generally.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes"
   },
   {
     "type": "THEORY",
@@ -957,10 +993,12 @@ const vaultData = [
     "topic": "Fluids",
     "title": "Continuity",
     "answer": "Mass flow is conserved in steady flow without accumulation.",
-    "note": "Mass flow is conserved in steady flow without accumulation.",
+    "note": "Steady flow with no accumulation conserves mass; equal volume flow in single unbranched incompressible stream.",
     "trap": "Volume flow conserved for incompressible flow.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-1/pages/14-summary"
   },
   {
     "type": "THEORY",
@@ -968,10 +1006,12 @@ const vaultData = [
     "topic": "Fluids",
     "title": "Bernoulli principle",
     "answer": "Relates pressure, velocity and elevation along a streamline.",
-    "note": "Relates pressure, velocity and elevation along a streamline.",
+    "note": "Steady incompressible inviscid flow along a streamline in basic form, without added work.",
     "trap": "Basic form assumes steady incompressible inviscid flow without added work.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-1/pages/14-6-bernoullis-equation"
   },
   {
     "type": "THEORY",
@@ -1191,17 +1231,17 @@ const vaultData = [
     "cat": "EE",
     "title": "Transformer EMF Equation & Turns Ratio",
     "formula": "$$E = 4.44\\, f\\, N\\, \\Phi_{\\max}, \\quad a = \\frac{N_1}{N_2} = \\frac{E_1}{E_2} = \\frac{I_2}{I_1}$$",
-    "calc": "4.44 × f × N × Φ_max (Φ_max in Webers)",
-    "note": "EMF equation assumes sinusoidal flux; E is RMS. Current ratio is ideal, neglecting excitation current. Impedance referred from secondary to primary is a²Z₂. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
+    "calc": "Use normal calculation; solve for unknown turns or flux by rearrangement, with flux in Wb. Numerical SOLVE optional, not required.",
+    "note": "EMF equation assumes sinusoidal flux; E is RMS. Current ratio is ideal, neglecting excitation current. Impedance referred from secondary to primary is a²Z₂. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals. Conditions: Faraday law for sinusoidal flux gives peak EMF 2πfNΦmax, hence RMS 2π/√2≈4.44 times fNΦmax. Ideal winding ratio and inverse current ratio checked; excitation current neglected.",
     "topic": "Transformers",
     "technicalReview": "2026-12-11: equation/reference and original numerical example reviewed; independent technical review remains pending.",
     "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals",
-    "formulaVerification": "partial-source-check",
-    "formulaVerificationDate": "2026-12-11",
-    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/15-key-equations",
-    "formulaEvidenceScope": "Ideal turns and current ratios cross-checked; EMF constant derived from sinusoidal flux",
-    "practiceQ": "An ideal transformer has 800 primary turns, 200 secondary turns and 240 V rms input. Find the unloaded secondary voltage.",
-    "howToUse": "Vs=240×200/800=60 V rms.",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers; https://openstax.org/books/university-physics-volume-2/pages/13-2-lenzs-law",
+    "formulaEvidenceScope": "Equation cross-check and original example recalculation; Faraday law for sinusoidal flux gives peak EMF 2πfNΦmax, hence RMS 2π/√2≈4.44 times fNΦmax. Ideal winding ratio and inverse current ratio checked; excitation current neglected.",
+    "practiceQ": "Basic: An ideal transformer has 800 primary turns, 200 secondary turns and 240 V rms input. Find the unloaded secondary voltage.\n\nIntermediate: A 60 Hz winding has 100 turns and peak flux 0.01 Wb. Find RMS EMF.\n\nAdvanced / reverse: A 240 V/24 V ideal transformer supplies 5 A on secondary. Find primary current.",
+    "howToUse": "Basic: Vs=240×200/800=60 V rms.\n\nIntermediate: E≈4.44×60×100×0.01=266.4 V.\n\nAdvanced / reverse: a=10; I₁=5/10=0.5 A.",
     "trap": "The inverse current ratio assumes ideal power transfer; do not confuse turns ratio direction.",
     "solveGuide": {
       "expression": "240 × X ÷ 800 − 60",
@@ -1233,7 +1273,8 @@ const vaultData = [
         "label": "Final answer",
         "value": "Vₛ = 60 V RMS"
       }
-    ]
+    ],
+    "exampleStatus": "original-example-recalculated-2026-12-16"
   },
   {
     "type": "FORMULA",
@@ -1941,18 +1982,18 @@ const vaultData = [
     "cat": "ESAS",
     "title": "Projectile Motion (Range & Max Height)",
     "formula": "$$H_{\\max} = \\frac{v_0^2 \\sin^2\\theta}{2g}, \\quad R = \\frac{v_0^2 \\sin(2\\theta)}{g}, \\quad t_{\\text{flight}} = \\frac{2 v_0 \\sin\\theta}{g}$$",
-    "calc": "DEG mode: Max horizontal range occurs at launch angle θ = 45°.",
-    "note": "Range and flight-time formulas assume equal launch and landing heights, constant gravity and negligible drag. Reference: Suggested textbook for further verification: Hibbeler, Engineering Mechanics: Dynamics.",
+    "calc": "DEG for angles given in degrees; for reverse solve enter v²sin60°/9.81=40 with positive initial guess if numerical SOLVE is available.",
+    "note": "Range and flight-time formulas assume equal launch and landing heights, constant gravity and negligible drag. Reference: Suggested textbook for further verification: Hibbeler, Engineering Mechanics: Dynamics. Conditions: Maximum-height expression assumes upward launch; range/time formulas require equal launch and landing elevations, uniform gravity and negligible drag.",
     "topic": "Mechanics",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
     "reviewReference": "Suggested textbook for further verification: Hibbeler, Engineering Mechanics: Dynamics",
-    "formulaVerification": "partial-source-check",
-    "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://openstax.org/books/university-physics-volume-1/pages/4-key-equations",
-    "formulaEvidenceScope": "Projectile motion kinematics; range/height expressions follow algebraically.",
-    "practiceQ": "A projectile is launched at 20 m/s at 30° above level ground and lands at its launch elevation. Ignore drag and use g=9.81 m/s². Find maximum height above launch point.",
-    "howToUse": "H=20² sin²30°/(2×9.81)=5.097 m.",
-    "exampleStatus": "original-study-example-review-pending",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+    "formulaEvidenceScope": "Equation cross-check and original example recalculation; Maximum-height expression assumes upward launch; range/time formulas require equal launch and landing elevations, uniform gravity and negligible drag.",
+    "practiceQ": "Basic: A projectile is launched at 20 m/s at 30° above level ground and lands at its launch elevation. Ignore drag and use g=9.81 m/s². Find maximum height above launch point.\n\nIntermediate: Launch at 10 m/s vertically upward; g=9.81 m/s². Find height above launch.\n\nAdvanced / reverse: At 30° on level ground, find launch speed for a 40 m range; g=9.81 m/s².",
+    "howToUse": "Basic: H=20² sin²30°/(2×9.81)=5.097 m.\n\nIntermediate: H=100/19.62=5.097 m.\n\nAdvanced / reverse: v=√(40×9.81/sin60°)=21.286 m/s (approximately).",
+    "exampleStatus": "original-example-recalculated-2026-12-16",
     "trap": "Equal launch/landing elevations required for range and total-time shortcut."
   },
   {
@@ -2283,18 +2324,18 @@ const vaultData = [
     "cat": "MATH",
     "title": "Second-Order Homogeneous Linear ODE (Constant Coeff.)",
     "formula": "$$a y'' + b y' + c y = 0 \\implies a r^2 + b r + c = 0$$",
-    "calc": "Distinct real roots: y = C₁e^(r₁x) + C₂e^(r₂x); Complex r = α ± jβ: y = e^(αx)(C₁cos βx + C₂sin βx).",
-    "note": "Repeated root r₁ = r₂ = r: y = (C₁ + C₂x)e^(rx). Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics.",
+    "calc": "Quadratic equation mode can find characteristic roots; use the repeated/complex-root solution form and check initial conditions.",
+    "note": "Repeated root r₁ = r₂ = r: y = (C₁ + C₂x)e^(rx). Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics. Conditions: Require a≠0. Distinct real roots give two exponentials; repeated r gives (C₁+C₂t)e^(rt); conjugate roots σ±jω give e^(σt)(C₁cosωt+C₂sinωt).",
     "topic": "Differential equations",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
     "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics",
-    "formulaVerification": "partial-source-check",
-    "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://openstax.org/books/calculus-volume-3/pages/7-key-concepts",
-    "formulaEvidenceScope": "Second-order linear solution framework; all root cases not independently confirmed.",
-    "practiceQ": "A free system response satisfies y″+5y′+6y=0. Find the general solution.",
-    "howToUse": "Characteristic r²+5r+6=(r+2)(r+3)=0. y=C₁e^(−2t)+C₂e^(−3t).",
-    "exampleStatus": "original-study-example-review-pending",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidence": "https://openstax.org/books/calculus-volume-3/pages/7-1-second-order-linear-equations",
+    "formulaEvidenceScope": "Equation cross-check and original example recalculation; Require a≠0. Distinct real roots give two exponentials; repeated r gives (C₁+C₂t)e^(rt); conjugate roots σ±jω give e^(σt)(C₁cosωt+C₂sinωt).",
+    "practiceQ": "Basic: A free system response satisfies y″+5y′+6y=0. Find the general solution.\n\nIntermediate: Solve y″+4y′+4y=0.\n\nAdvanced / reverse: Solve y″+2y′+5y=0 with y(0)=1 and y′(0)=0.",
+    "howToUse": "Basic: Characteristic r²+5r+6=(r+2)(r+3)=0. y=C₁e^(−2t)+C₂e^(−3t).\n\nIntermediate: (r+2)²=0; y=(C₁+C₂t)e^(−2t).\n\nAdvanced / reverse: Roots −1±2j; y=e^(−t)(cos2t+0.5sin2t).",
+    "exampleStatus": "original-example-recalculated-2026-12-16",
     "trap": "Repeated roots need x multiplier; complex roots give sine/cosine pair."
   },
   {
@@ -2340,18 +2381,18 @@ const vaultData = [
     "cat": "MATH",
     "title": "Matrices: 2×2 Determinant, Inverse & Cramer's Rule",
     "formula": "$$\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc, \\quad A^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$$\n$$x_i=\\frac{\\det A_i}{\\det A}\\quad(\\det A\\ne0)$$",
-    "calc": "Use matrix/determinant mode if supported; for 2×2 use ad−bc directly.",
-    "note": "A square matrix is singular (non-invertible) if and only if det(A) = 0. Matrix inverse and Cramer's rule require nonzero determinant. For Ax=b, replace column i of A by b to form Ai. Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics.",
+    "calc": "Use simultaneous-equation mode for two unknowns if available; check determinant and substitute into both equations.",
+    "note": "A square matrix is singular (non-invertible) if and only if det(A) = 0. Matrix inverse and Cramer's rule require nonzero determinant. For Ax=b, replace column i of A by b to form Ai. Reference: Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics. Conditions: Nonzero determinant required for inverse and Cramer's rule; determinant zero alone does not distinguish inconsistent from infinitely many solutions.",
     "topic": "Linear algebra",
     "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
     "reviewReference": "Suggested textbook for further verification: Kreyszig, Advanced Engineering Mathematics",
-    "formulaVerification": "partial-source-check",
-    "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://openstax.org/books/precalculus-2e/pages/9-8-solving-systems-with-cramers-rule",
-    "formulaEvidenceScope": "Cramer's rule checked; inverse formula also follows by direct multiplication.",
-    "practiceQ": "Two mesh-current equations are 2I₁+I₂=5 and I₁+3I₂=10, with currents in amperes. Solve by Cramer's rule.",
-    "howToUse": "D=2×3−1×1=5; D₁=5×3−10=5; D₂=2×10−5=15; I₁=1 A, I₂=3 A.",
-    "exampleStatus": "original-study-example-review-pending",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidence": "https://openstax.org/books/precalculus-2e/pages/9-8-solving-systems-with-cramers-rule; https://openstax.org/books/precalculus-2e/pages/9-7-solving-systems-with-inverses",
+    "formulaEvidenceScope": "Equation cross-check and original example recalculation; Nonzero determinant required for inverse and Cramer's rule; determinant zero alone does not distinguish inconsistent from infinitely many solutions.",
+    "practiceQ": "Basic: Two mesh-current equations are 2I₁+I₂=5 and I₁+3I₂=10, with currents in amperes. Solve by Cramer's rule.\n\nIntermediate: Solve 3x+y=7, x+2y=4.\n\nAdvanced / reverse: Solve kx+y=5, x+2y=4 given x=2 and y=1.",
+    "howToUse": "Basic: D=2×3−1×1=5; D₁=5×3−10=5; D₂=2×10−5=15; I₁=1 A, I₂=3 A.\n\nIntermediate: D=5; Dx=10; Dy=5; x=2, y=1.\n\nAdvanced / reverse: 2k+1=5 gives k=2; determinant=3≠0.",
+    "exampleStatus": "original-example-recalculated-2026-12-16",
     "trap": "Inverse and Cramer require nonzero determinant."
   },
   {
@@ -2975,15 +3016,15 @@ const vaultData = [
     "topic": "Circuits",
     "title": "Series RLC transient damping",
     "formula": "$$\\alpha=\\frac{R}{2L},\\quad \\omega_0=\\frac1{\\sqrt{LC}},\\quad s_{1,2}=-\\alpha\\pm\\sqrt{\\alpha^2-\\omega_0^2}$$",
-    "note": "Overdamped if alpha>omega0, critical if equal, underdamped if smaller. Series topology only.",
-    "calc": "R=10 Ω, L=1 H, C=0.01 F: alpha=5, omega0=10 rad/s",
-    "formulaVerification": "partial-source-check",
-    "formulaVerificationDate": "2026-12-10",
-    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/14-key-equations",
-    "formulaEvidenceScope": "Damped series RLC model; characteristic roots derived from differential equation.",
-    "practiceQ": "A source-free series RLC circuit contains 10 Ω, 1 H and 0.01 F. Classify the transient damping and find its characteristic roots.",
-    "howToUse": "α=10/(2×1)=5 s⁻¹; ω₀=1/√(1×0.01)=10 rad/s. α<ω₀, underdamped; roots −5±j√75=−5±j8.660 s⁻¹.",
-    "exampleStatus": "original-study-example-review-pending",
+    "note": "Overdamped if alpha>omega0, critical if equal, underdamped if smaller. Series topology only. Conditions: Source-free series RLC with R≥0, L>0 and C>0. Roots follow the characteristic equation Ls²+Rs+1/C=0; s⁻¹ is the root unit.",
+    "calc": "Use quadratic equation mode for roots; compare α and ω₀ before interpreting complex roots.",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits; https://openstax.org/books/university-physics-volume-2/pages/14-summary",
+    "formulaEvidenceScope": "Equation cross-check and original example recalculation; Source-free series RLC with R≥0, L>0 and C>0. Roots follow the characteristic equation Ls²+Rs+1/C=0; s⁻¹ is the root unit.",
+    "practiceQ": "Basic: A source-free series RLC circuit contains 10 Ω, 1 H and 0.01 F. Classify the transient damping and find its characteristic roots.\n\nIntermediate: R=4 Ω, L=1 H, C=0.25 F; classify damping.\n\nAdvanced / reverse: L=0.5 H and C=0.02 F; find resistance for critical damping.",
+    "howToUse": "Basic: α=10/(2×1)=5 s⁻¹; ω₀=1/√(1×0.01)=10 rad/s. α<ω₀, underdamped; roots −5±j√75=−5±j8.660 s⁻¹.\n\nIntermediate: α=2 s⁻¹, ω₀=2 rad/s; critical damping.\n\nAdvanced / reverse: R=2√(L/C)=10 Ω.",
+    "exampleStatus": "original-example-recalculated-2026-12-16",
     "trap": "Compare α with ω₀, not frequency in Hz."
   },
   {
@@ -4097,15 +4138,16 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Differentiation Product and Quotient Rules",
     "formula": "$$(uv)'=u'v+uv',\\quad (u/v)'=\\frac{u'v-uv'}{v^2}$$\n$$(\\sin x)'=\\cos x,\\quad(\\cos x)'=-\\sin x$$\n$$(\\tan x)'=\\sec^2 x,\\quad(\\cot x)'=-\\csc^2 x$$\n$$(\\sec x)'=\\sec x\\tan x,\\quad(\\csc x)'=-\\csc x\\cot x$$\n$$(\\arcsin x)'=\\frac1{\\sqrt{1-x^2}},\\quad(\\arctan x)'=\\frac1{1+x^2}$$\n$$(a^x)'=a^x\\ln a$$",
-    "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification.",
-    "formulaVerification": "partial-source-check",
+    "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification. Conditions: Product and quotient rules and derivative table checked. Trigonometric inputs in radians; quotient denominator nonzero; inverse sine derivative requires |x|<1; exponential base a>0.",
+    "formulaVerification": "equation-crosschecked",
     "trap": "Quotient rule numerator order matters; trig derivatives use radians.",
-    "practiceQ": "Differentiate f(x)=x²sin x.",
-    "howToUse": "Product rule: f′=2x sin x+x² cos x.",
-    "exampleStatus": "original-study-example-review-pending",
-    "formulaVerificationDate": "2026-12-13",
-    "formulaEvidence": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
-    "formulaEvidenceScope": "Product and quotient rules checked; supplemental derivative table requires separate equation-by-equation source check. Study-level source check, not professional certification."
+    "practiceQ": "Basic: Differentiate f(x)=x²sin x.\n\nIntermediate: Differentiate x³cos x.\n\nAdvanced / reverse: Find the slope of y=(x²+1)/(x−1) at x=2.",
+    "howToUse": "Basic: Product rule: f′=2x sin x+x² cos x.\n\nIntermediate: 3x²cos x−x³sin x.\n\nAdvanced / reverse: [(2x)(x−1)−(x²+1)]/(x−1)²; at 2: −1.",
+    "exampleStatus": "original-example-recalculated-2026-12-16",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidence": "https://openstax.org/books/calculus-volume-1/pages/3-key-equations; https://openstax.org/books/calculus-volume-1/pages/b-table-of-derivatives",
+    "formulaEvidenceScope": "Equation cross-check and original example recalculation; Product and quotient rules and derivative table checked. Trigonometric inputs in radians; quotient denominator nonzero; inverse sine derivative requires |x|<1; exponential base a>0.",
+    "calc": "Use RAD for trigonometric calculus. Numerical derivative at a point can check a symbolic derivative if supported."
   },
   {
     "type": "FORMULA",
@@ -4129,15 +4171,16 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Basic Antiderivatives and U-Substitution",
     "formula": "$$\\int x^n dx=\\frac{x^{n+1}}{n+1}+C,\\quad n\\ne-1$$\n$$\\int\\frac{dx}{x}=\\ln|x|+C,\\quad\\int e^x dx=e^x+C$$\n$$\\int\\sin x\\,dx=-\\cos x+C,\\quad\\int\\cos x\\,dx=\\sin x+C$$\n$$\\int\\sec^2 x\\,dx=\\tan x+C,\\quad\\int\\csc^2 x\\,dx=-\\cot x+C$$\n$$\\int\\frac{dx}{\\sqrt{a^2-x^2}}=\\arcsin(x/a)+C$$\n$$\\int f(g(x))g'(x)\\,dx=\\int f(u)\\,du,\\quad u=g(x)$$",
-    "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification. Related method: Standard Integration Formulas & Integration by Parts. Choose substitution for a composite function with its derivative, and integration by parts when the product structure warrants it.",
-    "formulaVerification": "partial-source-check",
+    "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification. Related method: Standard Integration Formulas & Integration by Parts. Choose substitution for a composite function with its derivative, and integration by parts when the product structure warrants it. Conditions: Real-domain conditions: a>0 and |x|<a for the inverse-sine integrand; x≠0 for ln|x|. Power rule on intervals where real powers are defined.",
+    "formulaVerification": "equation-crosschecked",
     "trap": "Power rule excludes n=−1; include C and correct substitution differential.",
-    "practiceQ": "Integrate 2x(x²+3)² dx.",
-    "howToUse": "u=x²+3, du=2x dx; integral=u³/3+C=(x²+3)³/3+C.",
-    "exampleStatus": "original-study-example-review-pending",
-    "formulaVerificationDate": "2026-12-13",
-    "formulaEvidence": "https://openstax.org/books/calculus-volume-1/pages/5-5-substitution",
-    "formulaEvidenceScope": "Substitution method checked; complete antiderivative table audit pending. Study-level source check, not professional certification."
+    "practiceQ": "Basic: Integrate 2x(x²+3)² dx.\n\nIntermediate: Integrate 6x(x²+1)² dx.\n\nAdvanced / reverse: Evaluate ∫₀² 2x/(x²+1) dx.",
+    "howToUse": "Basic: u=x²+3, du=2x dx; integral=u³/3+C=(x²+3)³/3+C.\n\nIntermediate: u=x²+1; du=2x dx; integral=(x²+1)³+C.\n\nAdvanced / reverse: ln(x²+1) evaluated from 0 to 2 = ln5 ≈ 1.60944.",
+    "exampleStatus": "original-example-recalculated-2026-12-16",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidence": "https://openstax.org/books/calculus-volume-1/pages/5-key-equations; https://openstax.org/books/calculus-volume-1/pages/5-5-substitution",
+    "formulaEvidenceScope": "Equation cross-check and original example recalculation; Real-domain conditions: a>0 and |x|<a for the inverse-sine integrand; x≠0 for ln|x|. Power rule on intervals where real powers are defined.",
+    "calc": "Use definite integral mode in RAD where relevant to check numerical values; it does not supply indefinite antiderivatives."
   },
   {
     "type": "FORMULA",
@@ -4145,15 +4188,16 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Trigonometric Substitution and Partial Fractions",
     "formula": "$$\\sqrt{a^2-x^2}:\\ x=a\\sin\\theta$$\n$$\\sqrt{x^2-a^2}:\\ x=a\\sec\\theta$$\n$$\\sqrt{a^2+x^2}:\\ x=a\\tan\\theta$$\n$$\\frac{P(x)}{(x-r)(x-s)}=\\frac{A}{x-r}+\\frac{B}{x-s}$$",
-    "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification.",
-    "formulaVerification": "partial-source-check",
+    "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification. Conditions: Use a>0 and a suitable angle branch. Displayed two-term partial fraction form requires a proper rational function with distinct real roots r and s; use polynomial division for improper fractions.",
+    "formulaVerification": "equation-crosschecked",
     "trap": "Partial fractions require proper rational function; repeated factors need extra terms.",
-    "practiceQ": "Decompose 1/[(x−1)(x−3)] into partial fractions.",
-    "howToUse": "1=A(x−3)+B(x−1); x=1 gives A=−1/2; x=3 gives B=1/2.",
-    "exampleStatus": "original-study-example-review-pending",
-    "formulaVerificationDate": "2026-12-13",
-    "formulaEvidence": "https://openstax.org/books/calculus-volume-2/pages/3-4-partial-fractions",
-    "formulaEvidenceScope": "Partial fractions method checked; trigonometric substitution patterns require separate source check. Study-level source check, not professional certification."
+    "practiceQ": "Basic: Decompose 1/[(x−1)(x−3)] into partial fractions.\n\nIntermediate: Decompose 1/[(x−2)(x+1)].\n\nAdvanced / reverse: Evaluate ∫₀¹ dx/(4+x²).",
+    "howToUse": "Basic: 1=A(x−3)+B(x−1); x=1 gives A=−1/2; x=3 gives B=1/2.\n\nIntermediate: A=1/3 at x−2; B=−1/3 at x+1.\n\nAdvanced / reverse: x=2tanθ gives (1/2)arctan(1/2) ≈ 0.231824.",
+    "exampleStatus": "original-example-recalculated-2026-12-16",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidence": "https://openstax.org/books/calculus-volume-2/pages/3-3-trigonometric-substitution; https://openstax.org/books/calculus-volume-2/pages/3-4-partial-fractions",
+    "formulaEvidenceScope": "Equation cross-check and original example recalculation; Use a>0 and a suitable angle branch. Displayed two-term partial fraction form requires a proper rational function with distinct real roots r and s; use polynomial division for improper fractions.",
+    "calc": "RAD; use numerical integration to check definite integrals. Do not use a numerical root solver for a symbolic decomposition."
   },
   {
     "type": "FORMULA",
@@ -4161,15 +4205,16 @@ const vaultData = [
     "topic": "Calculus",
     "title": "Area Between Curves and Average Function Value",
     "formula": "$$A=\\int_a^b[f(x)-g(x)]\\,dx$$\n$$A=\\int_c^d[x_{\\rm right}(y)-x_{\\rm left}(y)]\\,dy$$\n$$f_{\\rm avg}=\\frac1{b-a}\\int_a^b f(x)\\,dx$$",
-    "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification.",
-    "formulaVerification": "partial-source-check",
+    "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification. Conditions: For geometric area subtract lower from upper (or left from right), splitting at intersections where ordering reverses. Require a<b for average value.",
+    "formulaVerification": "equation-crosschecked",
     "trap": "Split at crossings; geometric area cannot be negative.",
-    "practiceQ": "Find area between y=2x and y=x² over 0≤x≤2.",
-    "howToUse": "2x is upper; integral of 2x−x² from 0 to 2=[x²−x³/3]₀²=4/3.",
-    "exampleStatus": "original-study-example-review-pending",
-    "formulaVerificationDate": "2026-12-13",
-    "formulaEvidence": "https://openstax.org/books/calculus-volume-2/pages/2-1-areas-between-curves",
-    "formulaEvidenceScope": "Area formulas checked; average-value formula requires separate source check. Study-level source check, not professional certification."
+    "practiceQ": "Basic: Find area between y=2x and y=x² over 0≤x≤2.\n\nIntermediate: Find area between y=x and y=x² on [0,1].\n\nAdvanced / reverse: Find area between y=x and y=x³ on [−1,1].",
+    "howToUse": "Basic: 2x is upper; integral of 2x−x² from 0 to 2=[x²−x³/3]₀²=4/3.\n\nIntermediate: ∫₀¹(x−x²)dx=1/6.\n\nAdvanced / reverse: Split at 0; symmetry gives 2∫₀¹(x−x³)dx=1/2.",
+    "exampleStatus": "original-example-recalculated-2026-12-16",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidence": "https://openstax.org/books/calculus-volume-2/pages/2-1-areas-between-curves; https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+    "formulaEvidenceScope": "Equation cross-check and original example recalculation; For geometric area subtract lower from upper (or left from right), splitting at intersections where ordering reverses. Require a<b for average value.",
+    "calc": "Find intersection roots first; definite integral mode checks each nonnegative segment. RAD for trigonometric functions."
   },
   {
     "type": "FORMULA",
