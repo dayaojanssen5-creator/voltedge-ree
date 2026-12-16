@@ -747,7 +747,7 @@
       "input": "(1+2)/2",
       "angleMode": "not angle-dependent",
       "expected": "Midpoint 1.5; next [1,1.5]",
-      "note": "Check the units and keep full precision until rounding. Calculation checked; physical calculator operation not tested."
+      "note": "Midpoint is 1.5. Select the new bracket by comparing signs of the function at the endpoints and midpoint; the midpoint calculation alone does not determine the interval."
     },
     "F195-1": {
       "mode": "COMP",
