@@ -1786,7 +1786,7 @@ function veSplitVaultMathLine(line){
     if(!sep)continue;
     const next=i+1+sep[0].length;
     if(!body.slice(start,i).trim()||!body.slice(next).trim())continue;
-    parts.push(m[1]+body.slice(start,i+1)+m[3]);start=next;i=next-1;
+    parts.push(m[1]+body.slice(start,i).trim()+m[3]);start=next;i=next-1;
   }
   if(!parts.length||depth!==0)return [line];
   parts.push(m[1]+body.slice(start)+m[3]);return parts;
@@ -1797,8 +1797,7 @@ function formatVaultFormulaText(source){
   if(/\$\$[^$]*\n[^$]*\$\$|\\\[[\s\S]*?\n[\s\S]*?\\\]|\\\([\s\S]*?\n[\s\S]*?\\\)/.test(normalized))return formatSolutionText(normalized);
   return normalized.split("\n").filter(x=>x.trim()).map(line=>{
     const parts=veSplitVaultMathLine(line);
-    if(parts.length===1)return '<div class="ve-vault-formula-row">'+formatSolutionText(line)+'</div>';
-    return '<div class="ve-vault-formula-row">'+parts.map(part=>'<div class="ve-vault-formula-piece">'+formatSolutionText(part)+'</div>').join("")+'</div>';
+    return '<div class="ve-vault-formula-row'+(parts.length>1?' ve-vault-formula-group':'')+'">'+parts.map(part=>'<div class="ve-vault-formula-piece">'+formatSolutionText(part)+'</div>').join("")+'</div>';
   }).join("");
 }
 
@@ -5466,6 +5465,8 @@ function veAnswersAgree(question,a,b) {
     let veVaultResults=[],veVaultRendered=0,veVaultSearchTimer=null;
 
     let veHandbookSelected='',veHandbookContext='';
+    const veVaultRelatedHistory=[];
+    function veVaultRelatedBackHtml(){return veVaultRelatedHistory.length?'<button type="button" class="ve-vault-related-back" onclick="veBackVaultRelated()">← Back to previous topic</button>':'';}
     const VE_HANDBOOK_GROUPS={
       EE:[
         ['Electric Circuits 1','Circuits'],['Electric Circuits 2'],['Electric Circuits 3'],['Electromagnetics','Electrostatics','Electromagnetics'],['Electrical Machines 1','Transformers','DC machines'],['Electrical Machines 2','Induction motors','Synchronous machines'],['Electrical Apparatus and Devices','Electrical apparatus and devices'],['Electronics and Industrial Electronics','Electronics','Industrial electronics','Electronic communications'],['Electric Instruments','Instrumentation'],['Feedback Control Systems','Feedback control systems'],['Power Plant and Substation Engineering','Power plant engineering','Substation design'],['Power Systems and Distribution','Power systems'],['Electrical System and Illumination Design','Electrical wiring design','Illumination'],['Research Methods','Research methods']],
@@ -5794,14 +5795,32 @@ function veAnswersAgree(question,a,b) {
       const item=vaultData.find(x=>!veLabsFormulaItems.has(x)&&x.cat!=='MY'&&veHandbookKey(x)===key);
       if(!item)return;
       const type=item.type||(isApplicableField(item.formula)?'FORMULA':'THEORY');
-      veVaultView(type==='THEORY'?'KNOWLEDGE':'FORMULA');
+      const current=veVaultResults[veVaultRendered];
+      if(!current||veHandbookKey(current)===key)return;
+      veVaultRelatedHistory.push({view:activeVaultScope==='knowledge'?'KNOWLEDGE':'FORMULA',cat:activeVaultCat,topic:document.getElementById('vault-topic').value,query:document.getElementById('vault-search').value,key:veHandbookKey(current),scroll:window.scrollY,relatedOpen:[...document.querySelectorAll('#vault-list .ve-handbook-section[open] > summary')].map(el=>el.textContent)});
+      veVaultView(type==='THEORY'?'KNOWLEDGE':'FORMULA',false,true);
       setVaultCategory(item.cat,false);
       document.getElementById('vault-topic').value='';
       filterVault();
       const index=veVaultResults.findIndex(x=>veHandbookKey(x)===key);
       if(index>=0)veHandbookShow(index,true);
     }
-    function veVaultView(view, returnFocus = false) {
+    function veBackVaultRelated(){
+      const prior=veVaultRelatedHistory.pop();
+      if(!prior)return;
+      veVaultView(prior.view,false,true);
+      setVaultCategory(prior.cat,false);
+      document.getElementById('vault-search').value=prior.query;
+      filterVault();
+      document.getElementById('vault-topic').value=prior.topic;
+      filterVault();
+      const index=veVaultResults.findIndex(x=>veHandbookKey(x)===prior.key);
+      if(index>=0)veHandbookShow(index,true);
+      document.querySelectorAll('#vault-list .ve-handbook-section').forEach(el=>{if(prior.relatedOpen.includes(el.querySelector('summary')?.textContent))el.open=true;});
+      requestAnimationFrame(()=>window.scrollTo({top:prior.scroll,behavior:'auto'}));
+    }
+    function veVaultView(view, returnFocus = false, preserveRelatedHistory = false) {
+      if(!preserveRelatedHistory)veVaultRelatedHistory.length=0;
       const labels = {LABS:'VoltLabs Formulas',FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', KNOWLEDGE:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & Unit Conversions', ENGINEERING:'Engineering Calculator'};
       if(view==='LABS'&&!veCanUsePrivateFormulas()){showToast('This formula collection is private.');return;}
       if(view==='ENGINEERING'&&!veCanUseEngineering()){showToast('Engineering Calculator is available to beta and owner accounts.');return;}
@@ -6068,8 +6087,9 @@ function veAnswersAgree(question,a,b) {
           : 'text-amber-300 bg-amber-400/15 border border-amber-400/30';
 
         const card = document.createElement('div');
-        card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-2.5';
+        card.className = 've-vault-reader-card bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-2.5';
         card.innerHTML = `
+          ${veVaultRelatedBackHtml()}
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-1.5">
               <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeColor}">${isMy ? `My • ${escapeHtml(displaySubj)}` : escapeHtml(displaySubj)}</span>
