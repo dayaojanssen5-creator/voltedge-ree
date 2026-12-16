@@ -23,7 +23,23 @@
     "totalEligibilityReviewed": 890,
     "eligibilityReviewRecords": "calculator-guides-01.json through calculator-guides-04.json",
     "latestGuideCommit": "ce6d7fcf5a573ce4b020c90be9f533a843be23f1",
-    "validation": "All 890 practice question IDs covered by dedicated guidance or explicit no-shortcut decisions. No duplicate guides or review IDs, unknown guide IDs, inconsistent decisions, or expected-answer string mismatches for 80 added guides. Arithmetic evaluated independently for new guides; not physical calculator keypress or authenticated browser testing."
+    "validation": "All 890 practice question IDs covered by dedicated guidance or explicit no-shortcut decisions. No duplicate guides or review IDs, unknown guide IDs, inconsistent decisions, or expected-answer string mismatches for 80 added guides. Arithmetic evaluated independently for new guides; not physical calculator keypress or authenticated browser testing.",
+    "manualCompatibility": {
+      "canon": "F-789SGA",
+      "casio": "fx-570MS original and 2nd edition",
+      "sources": [
+        "https://ij.manual.canon/cal/webmanual/WebPortal/pdf/F-789SGA%20(EXP)_EN.pdf",
+        "https://support.casio.com/pdf/004/fx570MS_991MS_E.pdf",
+        "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html",
+        "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/calculation_calculator/calculation_modes.html"
+      ],
+      "solveEquationsSimulated": 41,
+      "solveEquationsPassed": 41,
+      "specializedModeInstructions": 28,
+      "hardwareTestsPerformed": 0,
+      "limitation": "Newton simulation is not an emulation of the physical calculators. Mode entry is manual-confirmed; full physical key sequences and hardware performance remain untested.",
+      "latestCommit": "d47c100b99a42a3347632057550e4dc2e478ff70"
+    }
   },
   "theory": {
     "total": 148,
@@ -62,7 +78,7 @@
   },
   "pending": [
     "Complete remaining theory and formula source checks; Philippine code requirements need authoritative lawful sources",
-    "Physically verify calculator key sequences and model-specific modes; eligibility review complete",
+    "Physically execute model-specific calculator sequences on Canon F-789SGA and Casio fx-570MS; manual mode review and 41 SOLVE simulations complete",
     "Individualize remaining legacy teaching guidance and audit approach diversity",
     "Authenticated live owner and non-owner API tests; physical calculator and browser device testing"
   ],
