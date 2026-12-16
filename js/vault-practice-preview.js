@@ -1,0 +1,109 @@
+/* Vault practice preview UI. Loaded as a classic script before app.js. */
+(function(){
+    // Owner-only, non-production practice preview. Answers never arrive in the start payload.
+    let vePracticePreviewState=null;
+    let vePracticePreviewGeneration=0;
+    function veClosePracticePreview(){
+      vePracticePreviewGeneration++;
+      const state=vePracticePreviewState;
+      vePracticePreviewState=null;
+      if(state?.dialog){try{state.dialog.close();}catch{}state.dialog.remove();}
+    }
+    async function vePracticePreviewRequest(state,action,extra={}){
+      if(!veCanUsePrivateFormulas()||currentAuthUser?.id!==state.uid||!supabaseClient)throw Error('Owner access required.');
+      const {data,error}=await supabaseClient.auth.getSession();
+      const token=data?.session?.access_token;
+      if(error||!token||state!==vePracticePreviewState||state.uid!==currentAuthUser?.id||!veCanUsePrivateFormulas())throw Error('Owner session unavailable.');
+      const response=await fetch('/api/vault-practice',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},cache:'no-store',body:JSON.stringify({cat:state.cat,title:state.title,action,...extra})});
+      const result=await response.json().catch(()=>({}));
+      if(state!==vePracticePreviewState||state.uid!==currentAuthUser?.id||!veCanUsePrivateFormulas())throw Error('Preview closed.');
+      if(!response.ok)throw Error(result.error||'Practice preview unavailable.');
+      return result;
+    }
+    function vePracticePreviewElement(tag,text,style){
+      const el=document.createElement(tag);
+      if(text!==undefined)el.textContent=String(text);
+      if(style)Object.assign(el.style,style);
+      return el;
+    }
+    function vePracticePreviewButton(text,callback){
+      const b=vePracticePreviewElement('button',text,{display:'block',width:'100%',padding:'12px',textAlign:'left',font:'inherit',fontWeight:'600',border:'1px solid #365171',borderRadius:'10px',background:'#182e4b',color:'#f3f6fc',overflowWrap:'anywhere',cursor:'pointer',minHeight:'44px'});
+      b.type='button';b.addEventListener('click',callback);return b;
+    }
+    async function veOpenVaultPracticePreview(cat,title){
+      if(!veCanUsePrivateFormulas()||!['EE','ESAS','MATH'].includes(cat))return;
+      veClosePracticePreview();
+      const dialog=vePracticePreviewElement('dialog',undefined,{position:'fixed',inset:'0',margin:'auto',width:'min(94vw, 720px)',maxHeight:'90dvh',overflow:'auto',padding:'clamp(12px,3vw,24px)',border:'1px solid #365171',borderRadius:'16px',background:'#0b1b31',color:'#e7eef9',boxSizing:'border-box',lineHeight:'1.55',fontSize:'14px',zIndex:'9999'});
+      dialog.setAttribute('aria-label','Owner Vault practice preview');
+      const head=vePracticePreviewElement('div',undefined,{display:'flex',justifyContent:'space-between',alignItems:'center',gap:'12px'});
+      const heading=vePracticePreviewElement('h2','Vault practice',{fontSize:'18px',fontWeight:'700',margin:'0'});
+      const close=vePracticePreviewButton('Close',veClosePracticePreview);close.style.width='auto';head.append(heading,close);
+      const info=vePracticePreviewElement('p','Owner preview · Internal review only · No quiz attempt is recorded.',{fontSize:'12px',color:'#a7bbd5',margin:'8px 0'});
+      const body=vePracticePreviewElement('div','Loading questions…',{display:'grid',gap:'12px'});
+      body.setAttribute('aria-live','polite');
+      dialog.append(head,info,body);document.body.append(dialog);
+      const state={uid:currentAuthUser.id,cat,title,dialog,body,questions:[],index:0,answers:new Map(),busy:false,generation:vePracticePreviewGeneration};
+      vePracticePreviewState=state;
+      dialog.addEventListener('cancel',e=>{e.preventDefault();veClosePracticePreview();});
+      try{dialog.showModal();}catch{veClosePracticePreview();return;}
+      try{const result=await vePracticePreviewRequest(state,'start');if(!Array.isArray(result.questions)||![3,5].includes(result.questions.length))throw Error('Unexpected question count.');
+        state.questions=result.questions;veRenderVaultPracticePreview(state);
+      }catch(e){if(state===vePracticePreviewState)body.textContent=e.message;}
+    }
+    function veRenderVaultPracticePreview(state){
+      if(state!==vePracticePreviewState||!veCanUsePrivateFormulas()||state.uid!==currentAuthUser?.id){veClosePracticePreview();return;}
+      const q=state.questions[state.index];if(!q)return;
+      const answer=state.answers.get(q.id);
+      const body=state.body;body.replaceChildren();
+      body.append(vePracticePreviewElement('div',state.title+' · '+(state.index+1)+' of '+state.questions.length,{fontSize:'12px',color:'#a7bbd5',overflowWrap:'anywhere'}));
+      body.append(vePracticePreviewElement('p',q.question,{fontSize:'16px',fontWeight:'600',margin:'0',whiteSpace:'pre-wrap',overflowWrap:'anywhere'}));
+      const choices=vePracticePreviewElement('div',undefined,{display:'grid',gap:'8px'});
+      const message=vePracticePreviewElement('div','',{fontSize:'12px',color:'#fcd68a'});
+      for(const c of q.choices){
+        const b=vePracticePreviewButton(c.key+'. '+c.text,async()=>{
+          if(state.busy||state.answers.has(q.id))return;
+          state.busy=true;for(const button of choices.querySelectorAll('button'))button.disabled=true;
+          message.textContent='Checking answer…';
+          try{const a=await vePracticePreviewRequest(state,'answer',{id:q.id,choice:c.key});if(a.id!==q.id||a.selectedChoice!==c.key)throw Error('Unexpected response. Try again.');
+            state.answers.set(q.id,a);state.busy=false;veRenderVaultPracticePreview(state);
+          }catch(e){if(state===vePracticePreviewState){state.busy=false;message.textContent=e.message;for(const button of choices.querySelectorAll('button'))button.disabled=false;}}
+        });
+        if(answer){b.disabled=true;b.style.cursor='default';b.setAttribute('aria-pressed',String(answer.selectedChoice===c.key));if(c.key===answer.correctChoice){b.style.background='#124936';b.style.borderColor='#43c999';b.textContent+=' — Correct answer';}else if(c.key===answer.selectedChoice){b.style.background='#542c36';b.style.borderColor='#f28b96';b.textContent+=' — Your answer';}}
+        choices.append(b);
+      }
+      body.append(choices,message);
+      if(answer){
+        const panel=vePracticePreviewElement('section',undefined,{display:'grid',gap:'10px',padding:'12px',background:'#112744',borderRadius:'12px',border:'1px solid #365171'});
+        const status=vePracticePreviewElement('strong',answer.correct?'Correct!':'Incorrect · Correct answer: '+answer.correctChoice,{color:answer.correct?'#8deac2':'#ffb4b9'});
+        panel.append(status);
+        function add(label,value){
+          if(!value)return;
+          const box=vePracticePreviewElement('div',undefined,{overflowWrap:'anywhere'});
+          box.append(vePracticePreviewElement('strong',label,{fontSize:'12px',color:'#9bc8ff',display:'block',marginBottom:'3px'}),vePracticePreviewElement('div',value,{whiteSpace:'pre-wrap'}));panel.append(box);
+        }
+        add('How to approach',answer.howToApproach);
+        add('Formula used',answer.formula);
+        add('How to use the formula',answer.howToUseFormula);
+        add('Step-by-step solution',answer.solutionSteps.map((step,i)=>(i+1)+'. '+step).join('\n'));
+        add('Final answer',answer.finalAnswer);
+        if(answer.answerExplanation&&answer.answerExplanation!==answer.finalAnswer)add('Answer explanation',answer.answerExplanation);
+        const guide=answer.calculatorGuide;
+        if(guide){
+          add('Calculator technique',[guide.mode,guide.technique,guide.input?'Input: '+guide.input:'',guide.angleMode,guide.note].filter(Boolean).join('\n'));
+          if(guide.solve){const x=guide.solve;add('Optional SHIFT SOLVE',[x.equation,'Initial X: '+x.initialGuess+' (starting guess only)','Expected X: '+x.expected+' '+x.unit,x.note,x.canon,x.casio,x.caution].filter(Boolean).join('\n'));}
+        }
+        add('Common mistakes',answer.commonMistake);
+        body.append(panel);
+      }
+      const nav=vePracticePreviewElement('div',undefined,{display:'flex',gap:'8px'});
+      const prev=vePracticePreviewButton('Previous',()=>{if(state.index>0&&!state.busy){state.index--;veRenderVaultPracticePreview(state);}});
+      const next=vePracticePreviewButton(state.index===state.questions.length-1?'Finish':'Next question',()=>{if(!answer||state.busy)return;if(state.index===state.questions.length-1){const score=[...state.answers.values()].filter(a=>a.correct).length;body.replaceChildren(vePracticePreviewElement('h3','Practice complete',{fontWeight:'700'}),vePracticePreviewElement('p','Correct: '+score+' / '+state.questions.length),vePracticePreviewButton('Review questions',()=>{state.index=0;veRenderVaultPracticePreview(state);}),vePracticePreviewButton('Close',veClosePracticePreview));return;}state.index++;veRenderVaultPracticePreview(state);});
+      prev.disabled=state.index===0;next.disabled=!answer;prev.style.textAlign=next.style.textAlign='center';
+      prev.style.opacity=prev.disabled?'0.45':'1';next.style.opacity=next.disabled?'0.45':'1';
+      nav.append(prev,next);body.append(nav);
+    }
+
+
+  window.veOpenVaultPracticePreview=veOpenVaultPracticePreview;
+  window.veClosePracticePreview=veClosePracticePreview;
+})();
