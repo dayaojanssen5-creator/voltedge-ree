@@ -35,8 +35,8 @@
           ],
           "correctChoice": "D",
           "formula": "Q=R√(C/L) for ideal parallel RLC",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Parallel resonance quality factor relationship.",
-          "howToUseFormula": "Apply Q=R√(C/L) for ideal parallel RLC using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Parallel resonance quality factor model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "This Q assumes a resistor in parallel with ideal L and C, not coil series loss. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1000√(10⁻⁶/0.01)=10."
           ],
@@ -53,8 +53,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "This Q assumes a resistor in parallel with ideal L and C, not coil series loss.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -89,8 +92,8 @@
           ],
           "correctChoice": "C",
           "formula": "S=VI*",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Complex AC power relationship.",
-          "howToUseFormula": "Apply S=VI* using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Complex AC power model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Conjugate current in S=VI*. Use RMS phasors; use DEG for degree angles. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "S=120∠0°×5∠30°=600∠30°",
             "P=600cos30°=519.615",
@@ -109,8 +112,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Conjugate current in S=VI*. Use RMS phasors; use DEG for degree angles.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -145,8 +151,8 @@
           ],
           "correctChoice": "B",
           "formula": "Eφ=4.44 f Φ T Kp Kd",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Alternator winding factors and generated EMF relationship.",
-          "howToUseFormula": "Apply Eφ=4.44 f Φ T Kp Kd using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Alternator winding factors and generated EMF model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use electrical angles and turns per phase, not total conductors. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "4.44×60×0.02×100×0.95×0.96=485.9136 V."
           ],
@@ -163,8 +169,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use electrical angles and turns per phase, not total conductors.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -199,8 +208,8 @@
           ],
           "correctChoice": "A",
           "formula": "Zs=EOC,φ/ISC,φ; Xs=√(Zs²−Ra²)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Synchronous impedance test relationship.",
-          "howToUseFormula": "Apply Zs=EOC,φ/ISC,φ; Xs=√(Zs²−Ra²) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Synchronous impedance test model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Open-circuit and short-circuit readings must correspond to same field current; convert phase values. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Zs=120/10=12 Ω",
             "Xs=√(144−4)=√140=11.8322 Ω."
@@ -218,8 +227,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Open-circuit and short-circuit readings must correspond to same field current; convert phase values.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -254,8 +266,8 @@
           ],
           "correctChoice": "D",
           "formula": "IL,Y≈IL,Δ/3",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Wye-delta starting ratios relationship.",
-          "howToUseFormula": "Apply IL,Y≈IL,Δ/3 using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Wye-delta starting ratios model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Only valid for delta-run motor starting in wye at same line voltage. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "90/3=30 A."
           ],
@@ -272,8 +284,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Only valid for delta-run motor starting in wye at same line voltage.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -308,8 +323,8 @@
           ],
           "correctChoice": "C",
           "formula": "Re=PBR/(3Iφ²)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Blocked-rotor equivalent impedance relationship.",
-          "howToUseFormula": "Apply Re=PBR/(3Iφ²) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Blocked-rotor equivalent impedance model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use total three-phase power with phase current and phase voltage. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "900/(3×100)=3 Ω."
           ],
@@ -326,8 +341,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use total three-phase power with phase current and phase voltage.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -362,8 +380,8 @@
           ],
           "correctChoice": "B",
           "formula": "T=PZΦIa/(2πa)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate DC motor speed and torque relationship.",
-          "howToUseFormula": "Apply T=PZΦIa/(2πa) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the DC motor speed and torque model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use back EMF and flux ratio, not terminal voltage alone. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "4×400×0.02×10/(2π×4)=80/(2π)=12.7324 N·m."
           ],
@@ -380,8 +398,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use back EMF and flux ratio, not terminal voltage alone.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -416,8 +437,8 @@
           ],
           "correctChoice": "A",
           "formula": "a=mP for lap winding; Ipath=Ia/a",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Armature winding paths and current relationship.",
-          "howToUseFormula": "Apply a=mP for lap winding; Ipath=Ia/a using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Armature winding paths and current model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Multiplicity changes parallel paths; lap and wave formulas differ. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Simplex m=1",
             "a=4",
@@ -436,8 +457,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Multiplicity changes parallel paths; lap and wave formulas differ.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -472,8 +496,8 @@
           ],
           "correctChoice": "D",
           "formula": "Ph∝f; Pe∝f² at fixed Bm,t",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Hysteresis and eddy current loss scaling relationship.",
-          "howToUseFormula": "Apply Ph∝f; Pe∝f² at fixed Bm,t using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Hysteresis and eddy current loss scaling model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Frequency and flux must be varied consistently; exponent is material dependent. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "f2/f1=2",
             "hysteresis ratio=2",
@@ -492,8 +516,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Frequency and flux must be varied consistently; exponent is material dependent.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -528,8 +555,8 @@
           ],
           "correctChoice": "C",
           "formula": "F=BIl sinθ",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Magnetic force and coil torque relationship.",
-          "howToUseFormula": "Apply F=BIl sinθ using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Magnetic force and coil torque model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Angle for torque is between field and coil normal; force direction needs sign. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "0.5×4×0.2×sin90°=0.4 N."
           ],
@@ -546,8 +573,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Angle for torque is between field and coil normal; force direction needs sign.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -582,8 +612,8 @@
           ],
           "correctChoice": "B",
           "formula": "B=μ0 NI/ℓ",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Magnetic field of wire, coil and solenoid relationship.",
-          "howToUseFormula": "Apply B=μ0 NI/ℓ using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Magnetic field of wire, coil and solenoid model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Coil-center and long-solenoid approximations apply to different geometry. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "4π×10⁻⁷×100×2/0.5=5.02655×10⁻⁴ T."
           ],
@@ -600,8 +630,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Coil-center and long-solenoid approximations apply to different geometry.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -636,8 +669,8 @@
           ],
           "correctChoice": "A",
           "formula": "F/ℓ=μ0 I1I2/(2πd)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Toroid and parallel conductor force relationship.",
-          "howToUseFormula": "Apply F/ℓ=μ0 I1I2/(2πd) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Toroid and parallel conductor force model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Ideal toroid field depends on radius; parallel conductor formula assumes long wires. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "2×10⁻⁷×10×20/0.1=0.0004 N/m",
             "same-direction currents attract."
@@ -655,8 +688,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Ideal toroid field depends on radius; parallel conductor formula assumes long wires.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -691,8 +727,8 @@
           ],
           "correctChoice": "D",
           "formula": "Average EMF magnitude=N magnitude(ΔΦ)/Δt",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Faraday induction and motional EMF relationship.",
-          "howToUseFormula": "Apply Average EMF magnitude=N magnitude(ΔΦ)/Δt using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Faraday induction and motional EMF model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Motional EMF shortcut assumes perpendicular orientations; Faraday sign follows Lenz law. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "200×0.003/0.1=6 V."
           ],
@@ -709,8 +745,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Motional EMF shortcut assumes perpendicular orientations; Faraday sign follows Lenz law.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -745,8 +784,8 @@
           ],
           "correctChoice": "C",
           "formula": "M=k√(L1L2)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Mutual and coupled inductance relationship.",
-          "howToUseFormula": "Apply M=k√(L1L2) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Mutual and coupled inductance model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Check dot convention and paired signs; parallel formula may be singular for perfect coupling. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "0.5√(4×9)=0.5×6=3 mH."
           ],
@@ -763,8 +802,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Check dot convention and paired signs; parallel formula may be singular for perfect coupling.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -799,8 +841,8 @@
           ],
           "correctChoice": "B",
           "formula": "E=λ/(2πε0r)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Gauss law and electric field relationship.",
-          "howToUseFormula": "Apply E=λ/(2πε0r) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Gauss law and electric field model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use symmetry before extracting E from flux; sheet formula assumes isolated infinite sheet. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "10⁻⁹/(2π×8.854×10⁻¹²×0.1)=179.75485 V/m."
           ],
@@ -817,8 +859,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use symmetry before extracting E from flux; sheet formula assumes isolated infinite sheet.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -853,8 +898,8 @@
           ],
           "correctChoice": "A",
           "formula": "Ex=−dV/dx",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Potential gradient and Poisson equation relationship.",
-          "howToUseFormula": "Apply Ex=−dV/dx using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Potential gradient and Poisson equation model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Electric field is negative potential gradient; Poisson form assumes uniform permittivity. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "d(3x²)/dx=6x",
             "at x=2, Ex=−12 V/m."
@@ -872,8 +917,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Electric field is negative potential gradient; Poisson form assumes uniform permittivity.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -908,8 +956,8 @@
           ],
           "correctChoice": "D",
           "formula": "ρf=∇·D",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Maxwell field equations relationship.",
-          "howToUseFormula": "Apply ρf=∇·D using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Maxwell field equations model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Distinguish free charge/current from total and retain displacement current. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "∂(4x)/∂x=4",
             "other components zero."
@@ -927,8 +975,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Distinguish free charge/current from total and retain displacement current.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -963,8 +1014,8 @@
           ],
           "correctChoice": "C",
           "formula": "λ=2π/β",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Wave propagation and skin depth relationship.",
-          "howToUseFormula": "Apply λ=2π/β using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Wave propagation and skin depth model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use propagation constant with consistent convention; skin depth approximation differs in low-loss media. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2π/20=0.314159 m."
           ],
@@ -981,8 +1032,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use propagation constant with consistent convention; skin depth approximation differs in low-loss media.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1017,8 +1071,8 @@
           ],
           "correctChoice": "B",
           "formula": "ID,min=1.15 max(IR,IB) (stipulated)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Hermetic motor-compressor disconnect relationship.",
-          "howToUseFormula": "Apply ID,min=1.15 max(IR,IB) (stipulated) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Hermetic motor-compressor disconnect model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Use greater of stated currents only under applicable code case; not installation approval. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "max(20,24)=24 A",
             "1.15×24=27.6 A."
@@ -1036,8 +1090,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use greater of stated currents only under applicable code case; not installation approval.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1072,8 +1129,8 @@
           ],
           "correctChoice": "A",
           "formula": "If,min=1.25 Imax+ΣIother (stipulated)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Multiple motor feeder minimum ampacity relationship.",
-          "howToUseFormula": "Apply If,min=1.25 Imax+ΣIother (stipulated) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Multiple motor feeder minimum ampacity model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Apply 125% to largest applicable motor FLC only; official code review required. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1.25×20+12+8=45 A."
           ],
@@ -1090,8 +1147,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Apply 125% to largest applicable motor FLC only; official code review required.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1126,8 +1186,8 @@
           ],
           "correctChoice": "D",
           "formula": "Ibound=Ilargest branch+ΣIother (stipulated)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Multiple motor feeder non-time-delay fuse study method relationship.",
-          "howToUseFormula": "Apply Ibound=Ilargest branch+ΣIother (stipulated) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Multiple motor feeder non-time-delay fuse study method model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Largest permitted branch SCPD may not equal 3× largest FLC; verify code. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "60+10+5=75 A."
           ],
@@ -1144,8 +1204,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Largest permitted branch SCPD may not equal 3× largest FLC; verify code.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1180,8 +1243,8 @@
           ],
           "correctChoice": "C",
           "formula": "Imin=1.15 Inameplate (stipulated)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Generator conductor minimum ampacity relationship.",
-          "howToUseFormula": "Apply Imin=1.15 Inameplate (stipulated) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Generator conductor minimum ampacity model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use nameplate current only under stated rule; verify code and installation. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1.15×40=46 A."
           ],
@@ -1198,8 +1261,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use nameplate current only under stated rule; verify code and installation.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1234,8 +1300,8 @@
           ],
           "correctChoice": "B",
           "formula": "IL=S3φ/(√3 VLL)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Supervised transformer protection classroom case relationship.",
-          "howToUseFormula": "Apply IL=S3φ/(√3 VLL) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Supervised transformer protection classroom case model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Do not treat classroom multipliers as universal transformer protection limits. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "60000/(√3×480)=72.1688 A",
             "secondary=60000/(√3×240)=144.3376 A."
@@ -1253,8 +1319,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Do not treat classroom multipliers as universal transformer protection limits.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1289,8 +1358,8 @@
           ],
           "correctChoice": "A",
           "formula": "Imin=1.35 Irated (stipulated)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Capacitor circuit conductor minimum ampacity relationship.",
-          "howToUseFormula": "Apply Imin=1.35 Irated (stipulated) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Capacitor circuit conductor minimum ampacity model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Rated current differs from kVAR; check harmonic effects and official code. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1.35×20=27 A."
           ],
@@ -1307,8 +1376,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Rated current differs from kVAR; check harmonic effects and official code.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1343,8 +1415,8 @@
           ],
           "correctChoice": "D",
           "formula": "Iadj=1.25 Icomputed (stipulated)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Solar photovoltaic conductor sizing study rule relationship.",
-          "howToUseFormula": "Apply Iadj=1.25 Icomputed (stipulated) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Solar photovoltaic conductor sizing study rule model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "A single 125% factor may not cover actual PV sizing; verify all code factors. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1.25×16=20 A."
           ],
@@ -1361,8 +1433,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "A single 125% factor may not cover actual PV sizing; verify all code factors.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1397,8 +1472,8 @@
           ],
           "correctChoice": "C",
           "formula": "Boiler hp≈Pthermal/9.81 kW",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Boiler horsepower and evaporation equivalent relationship.",
-          "howToUseFormula": "Apply Boiler hp≈Pthermal/9.81 kW using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Boiler horsepower and evaporation equivalent model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Boiler horsepower is thermal, not mechanical horsepower. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "981/9.81=100."
           ],
@@ -1415,8 +1490,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Boiler horsepower is thermal, not mechanical horsepower.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1451,8 +1529,8 @@
           ],
           "correctChoice": "B",
           "formula": "a^m a^n=a^(m+n); log10(100)=2",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Exponent, Radical and Logarithm Laws relationship.",
-          "howToUseFormula": "Apply a^m a^n=a^(m+n); log10(100)=2 using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Exponent, Radical and Logarithm Laws model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Log arguments positive and base positive not one; exponent roots require valid domain. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "2^(3+4)=2⁷=128",
             "1000/10=100",
@@ -1471,8 +1549,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Log arguments positive and base positive not one; exponent roots require valid domain.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1507,8 +1588,8 @@
           ],
           "correctChoice": "A",
           "formula": "x²−a²=(x−a)(x+a); multiplying by negative reverses inequality",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Factoring and Inequality Rules relationship.",
-          "howToUseFormula": "Apply x²−a²=(x−a)(x+a); multiplying by negative reverses inequality using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Factoring and Inequality Rules model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Reverse inequality for negative multiplier; do not reverse for addition. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "x²−25=(x−5)(x+5)",
             "−2x<8 ⇒ x>−4."
@@ -1526,8 +1607,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Reverse inequality for negative multiplier; do not reverse for addition.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1562,8 +1646,8 @@
           ],
           "correctChoice": "D",
           "formula": "m=(y2−y1)/(x2−x1); y−y1=m(x−x1)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Straight Lines and Slope relationship.",
-          "howToUseFormula": "Apply m=(y2−y1)/(x2−x1); y−y1=m(x−x1) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Straight Lines and Slope model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Vertical line has undefined slope; use x=constant. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "m=4/2=2",
             "y−3=2(x−1)",
@@ -1582,8 +1666,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Vertical line has undefined slope; use x=constant.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1618,8 +1705,8 @@
           ],
           "correctChoice": "C",
           "formula": "sinθ=opposite/hypotenuse",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Right Triangle and Fundamental Trigonometric Identities relationship.",
-          "howToUseFormula": "Apply sinθ=opposite/hypotenuse using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Right Triangle and Fundamental Trigonometric Identities model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Identify sides relative to chosen angle; DEG/RAD mode matters. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Hypotenuse=√(25+144)=13",
             "sinθ=5/13."
@@ -1637,8 +1724,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Identify sides relative to chosen angle; DEG/RAD mode matters.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1673,8 +1763,8 @@
           ],
           "correctChoice": "B",
           "formula": "sin(A+B)=sinA cosB+cosA sinB",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Sum and Difference Identities relationship.",
-          "howToUseFormula": "Apply sin(A+B)=sinA cosB+cosA sinB using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Sum and Difference Identities model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Cosine sum uses opposite sign; tangent denominator cannot vanish. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "sin75°=sin45°cos30°+cos45°sin30°=(√6+√2)/4."
           ],
@@ -1691,8 +1781,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Cosine sum uses opposite sign; tangent denominator cannot vanish.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1727,8 +1820,8 @@
           ],
           "correctChoice": "A",
           "formula": "(uv)′=u′v+uv′",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Differentiation Product and Quotient Rules relationship.",
-          "howToUseFormula": "Apply (uv)′=u′v+uv′ using the stated conditions; see substitution below.",
+          "howToApproach": "Use the product rule on the polynomial and trigonometric factors.",
+          "howToUseFormula": "Quotient rule numerator order matters; trig derivatives use radians. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "u=x²,u′=2x,v=sin x,v′=cos x",
             "add the two products."
@@ -1746,8 +1839,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Quotient rule numerator order matters; trig derivatives use radians.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F132-2",
@@ -1775,8 +1871,8 @@
           ],
           "correctChoice": "D",
           "formula": "(uv)′=u′v+uv′, applied twice",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Differentiation Product and Quotient Rules relationship.",
-          "howToUseFormula": "Apply (uv)′=u′v+uv′, applied twice using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the product rule twice and collect terms with common trigonometric factors.",
+          "howToUseFormula": "Quotient rule numerator order matters; trig derivatives use radians. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "First derivative=3x²cos x−x³sin x",
             "differentiate each term: 6x cos x−3x²sin x−3x²sin x−x³cos x."
@@ -1794,8 +1890,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Both product-rule terms must be differentiated again.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F132-3",
@@ -1823,8 +1922,8 @@
           ],
           "correctChoice": "C",
           "formula": "(u/v)′=(u′v−uv′)/v²",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Differentiation Product and Quotient Rules relationship.",
-          "howToUseFormula": "Apply (u/v)′=(u′v−uv′)/v² using the stated conditions; see substitution below.",
+          "howToApproach": "Use the quotient rule, then evaluate the derivative at the stated point.",
+          "howToUseFormula": "Quotient rule numerator order matters; trig derivatives use radians. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "At x=2: [(4)(1)−5]/1²=−1."
           ],
@@ -1841,8 +1940,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Quotient rule numerator order matters; trig derivatives use radians.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -1877,8 +1979,8 @@
           ],
           "correctChoice": "D",
           "formula": "f′=0 and f″>0 for strict local minimum",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Critical Points, Extrema and Inflection Points relationship.",
-          "howToUseFormula": "Apply f′=0 and f″>0 for strict local minimum using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Critical Points, Extrema and Inflection Points model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Check endpoints for absolute extrema; inflection needs concavity change. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "f′=2x−6=0 ⇒ x=3",
             "f″=2",
@@ -1897,8 +1999,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Check endpoints for absolute extrema; inflection needs concavity change.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1933,8 +2038,8 @@
           ],
           "correctChoice": "C",
           "formula": "u=x²+3; ∫u² du=u³/3+C",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Basic Antiderivatives and U-Substitution relationship.",
-          "howToUseFormula": "Apply u=x²+3; ∫u² du=u³/3+C using the stated conditions; see substitution below.",
+          "howToApproach": "Choose the inside quadratic as the substitution variable and match its derivative.",
+          "howToUseFormula": "Power rule excludes n=−1; include C and correct substitution differential. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "du=2x dx",
             "substitute and integrate u²."
@@ -1952,8 +2057,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Power rule excludes n=−1; include C and correct substitution differential.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F134-2",
@@ -1981,8 +2089,8 @@
           ],
           "correctChoice": "B",
           "formula": "u=1+x²; ∫u⁻²du=−u⁻¹+C",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Basic Antiderivatives and U-Substitution relationship.",
-          "howToUseFormula": "Apply u=1+x²; ∫u⁻²du=−u⁻¹+C using the stated conditions; see substitution below.",
+          "howToApproach": "Substitute the denominator expression and integrate its negative power.",
+          "howToUseFormula": "Power rule excludes n=−1; include C and correct substitution differential. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "du=2x dx",
             "integral becomes ∫u⁻² du."
@@ -2000,8 +2108,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Power rule excludes n=−1; include C and correct substitution differential.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F134-3",
@@ -2029,8 +2140,8 @@
           ],
           "correctChoice": "A",
           "formula": "u=x²+1; ∫du/u=ln u",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Basic Antiderivatives and U-Substitution relationship.",
-          "howToUseFormula": "Apply u=x²+1; ∫du/u=ln u using the stated conditions; see substitution below.",
+          "howToApproach": "Transform both endpoints after substituting the quadratic argument into the logarithmic integral.",
+          "howToUseFormula": "Power rule excludes n=−1; include C and correct substitution differential. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Bounds u=1 to 5",
             "ln5−ln1=ln5≈1.60944."
@@ -2048,8 +2159,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Do not use the original x bounds after changing the integration variable.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2084,8 +2198,8 @@
           ],
           "correctChoice": "B",
           "formula": "1=A(x−3)+B(x−1)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Trigonometric Substitution and Partial Fractions relationship.",
-          "howToUseFormula": "Apply 1=A(x−3)+B(x−1) using the stated conditions; see substitution below.",
+          "howToApproach": "Use a simple partial-fraction term for each distinct linear factor.",
+          "howToUseFormula": "Partial fractions require proper rational function; repeated factors need extra terms. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "x=1 ⇒ A=−1/2",
             "x=3 ⇒ B=1/2."
@@ -2103,8 +2217,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Partial fractions require proper rational function; repeated factors need extra terms.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F135-2",
@@ -2132,8 +2249,8 @@
           ],
           "correctChoice": "A",
           "formula": "Divide numerator by denominator",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Trigonometric Substitution and Partial Fractions relationship.",
-          "howToUseFormula": "Apply Divide numerator by denominator using the stated conditions; see substitution below.",
+          "howToApproach": "Perform polynomial division first because numerator and denominator have equal degree.",
+          "howToUseFormula": "Partial fractions require proper rational function; repeated factors need extra terms. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "x=(x−2)+2",
             "x/(x−2)=1+2/(x−2), x≠2."
@@ -2151,8 +2268,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "An improper fraction must be divided before partial fractions.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F135-3",
@@ -2180,8 +2300,8 @@
           ],
           "correctChoice": "D",
           "formula": "∫dx/(a²+x²)=(1/a)arctan(x/a)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Trigonometric Substitution and Partial Fractions relationship.",
-          "howToUseFormula": "Apply ∫dx/(a²+x²)=(1/a)arctan(x/a) using the stated conditions; see substitution below.",
+          "howToApproach": "Recognize the inverse-tangent integral and evaluate the stated limits.",
+          "howToUseFormula": "Partial fractions require proper rational function; repeated factors need extra terms. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "a=2",
             "evaluate ½[arctan(1/2)−arctan0]."
@@ -2199,8 +2319,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Partial fractions require proper rational function; repeated factors need extra terms.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2235,8 +2358,8 @@
           ],
           "correctChoice": "A",
           "formula": "A=∫(ytop−ybottom)dx",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Area Between Curves and Average Function Value relationship.",
-          "howToUseFormula": "Apply A=∫(ytop−ybottom)dx using the stated conditions; see substitution below.",
+          "howToApproach": "Use vertical strips and integrate upper minus lower curve between intersections.",
+          "howToUseFormula": "Split at crossings; geometric area cannot be negative. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "∫₀²(2x−x²)dx=[x²−x³/3]₀²=4−8/3=4/3."
           ],
@@ -2253,8 +2376,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Split at crossings; geometric area cannot be negative.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F136-2",
@@ -2282,8 +2408,8 @@
           ],
           "correctChoice": "D",
           "formula": "A=∫(xright−xleft)dy",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Area Between Curves and Average Function Value relationship.",
-          "howToUseFormula": "Apply A=∫(xright−xleft)dy using the stated conditions; see substitution below.",
+          "howToApproach": "Use horizontal strips and integrate right minus left boundary over the specified y interval.",
+          "howToUseFormula": "Split at crossings; geometric area cannot be negative. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "∫₀²(2−y²/2)dy=[2y−y³/6]₀²=4−8/6=8/3."
           ],
@@ -2300,8 +2426,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Split at crossings; geometric area cannot be negative.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         },
         {
           "id": "F136-3",
@@ -2329,8 +2458,8 @@
           ],
           "correctChoice": "C",
           "formula": "A=∫ magnitude(y1−y2) dx",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Area Between Curves and Average Function Value relationship.",
-          "howToUseFormula": "Apply A=∫ magnitude(y1−y2) dx using the stated conditions; see substitution below.",
+          "howToApproach": "Split the region at the crossing; geometric areas on opposite sides must add.",
+          "howToUseFormula": "Split at crossings; geometric area cannot be negative. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Split at 0",
             "by symmetry 2∫₀¹(x−x³)dx=2(1/2−1/4)=1/2."
@@ -2348,8 +2477,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Do not let negative signed integral cancel positive geometric area.",
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2384,8 +2516,8 @@
           ],
           "correctChoice": "D",
           "formula": "V=π∫r²dx",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Volumes of Revolution: Disk, Washer and Shell relationship.",
-          "howToUseFormula": "Apply V=π∫r²dx using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Volumes of Revolution: Disk, Washer and Shell model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Radii are distances to rotation axis; washer subtracts inner squared radius. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "π∫₀²x²dx=π×8/3."
           ],
@@ -2402,8 +2534,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Radii are distances to rotation axis; washer subtracts inner squared radius.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2438,8 +2573,8 @@
           ],
           "correctChoice": "C",
           "formula": "∫₁^b x⁻²dx=[−1/x]₁ᵇ",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Improper Integrals relationship.",
-          "howToUseFormula": "Apply ∫₁^b x⁻²dx=[−1/x]₁ᵇ using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Improper Integrals model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Each separate improper limit must converge; cancellation is not convergence. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1−1/b tends to 1 as b→∞."
           ],
@@ -2456,8 +2591,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Each separate improper limit must converge; cancellation is not convergence.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2492,8 +2630,8 @@
           ],
           "correctChoice": "B",
           "formula": "I=V/R; P=VI",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Ohm's law and basic DC power relationship.",
-          "howToUseFormula": "Apply I=V/R; P=VI using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Ohm's law and basic DC power model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Use voltage across the resistor; I²R and V²/R are equivalent only for that resistor. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "30/15=2 A",
             "30×2=60 W."
@@ -2511,8 +2649,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use voltage across the resistor; I²R and V²/R are equivalent only for that resistor.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2547,8 +2688,8 @@
           ],
           "correctChoice": "A",
           "formula": "Vout=Vs Rtarget/(R1+R2)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Voltage divider (unloaded) relationship.",
-          "howToUseFormula": "Apply Vout=Vs Rtarget/(R1+R2) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Voltage divider (unloaded) model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Loading changes the divider; combine load with output resistor first. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "24×9/(3+9)=18 V."
           ],
@@ -2565,8 +2706,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Loading changes the divider; combine load with output resistor first.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2601,8 +2745,8 @@
           ],
           "correctChoice": "D",
           "formula": "I4=Itotal Rother/(R4+Rother)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Current divider (two parallel resistors) relationship.",
-          "howToUseFormula": "Apply I4=Itotal Rother/(R4+Rother) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Current divider (two parallel resistors) model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Other branch resistance is numerator; only two parallel branches for shortcut. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "12×8/(4+8)=8 A."
           ],
@@ -2619,8 +2763,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Other branch resistance is numerator; only two parallel branches for shortcut.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2655,8 +2802,8 @@
           ],
           "correctChoice": "C",
           "formula": "ΣIin=ΣIout",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Kirchhoff's current and voltage laws relationship.",
-          "howToUseFormula": "Apply ΣIin=ΣIout using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Kirchhoff's current and voltage laws model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Use consistent signs and closed loops; KCL applies at nodes. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "7+3=4+I",
             "I=6 A outgoing."
@@ -2674,8 +2821,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use consistent signs and closed loops; KCL applies at nodes.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2710,8 +2860,8 @@
           ],
           "correctChoice": "B",
           "formula": "V=Σ(Ei/Ri)/Σ(1/Ri)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Millman's theorem (parallel voltage-source branches) relationship.",
-          "howToUseFormula": "Apply V=Σ(Ei/Ri)/Σ(1/Ri) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Millman's theorem (parallel voltage-source branches) model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Source polarities matter; include all branch conductances and only applicable topology. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Numerator=12/3+6/3=6 A",
             "conductance=2/3 S",
@@ -2730,8 +2880,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Source polarities matter; include all branch conductances and only applicable topology.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2766,8 +2919,8 @@
           ],
           "correctChoice": "A",
           "formula": "Φ=BAcosθ",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Magnetic flux and flux density relationship.",
-          "howToUseFormula": "Apply Φ=BAcosθ using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Magnetic flux and flux density model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Angle is to area normal; nonuniform field requires integration. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Normal field gives cosθ=1",
             "0.4×0.03=0.012 Wb."
@@ -2785,8 +2938,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Angle is to area normal; nonuniform field requires integration.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2821,8 +2977,8 @@
           ],
           "correctChoice": "D",
           "formula": "Rs=V/Ilimit−Ra",
-          "howToApproach": "Identify the requested quantity and choose the appropriate DC motor starting resistance relationship.",
-          "howToUseFormula": "Apply Rs=V/Ilimit−Ra using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the DC motor starting resistance model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "At startup back EMF is zero; neglect brush drop only if stated. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "At zero back EMF, quasi-steady total resistance=120/20=6 Ω",
             "subtract 0.5 Ω."
@@ -2840,8 +2996,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "At startup back EMF is zero; neglect brush drop only if stated.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2876,8 +3035,8 @@
           ],
           "correctChoice": "C",
           "formula": "R=P/I²; Z=V/I; X=√(Z²−R²)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Transformer short-circuit test (single phase) relationship.",
-          "howToUseFormula": "Apply R=P/I²; Z=V/I; X=√(Z²−R²) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Transformer short-circuit test (single phase) model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Refer all equivalent parameters to tested winding; three-phase test needs conversion. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "30/25=1.2",
             "10/5=2",
@@ -2896,8 +3055,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Refer all equivalent parameters to tested winding; three-phase test needs conversion.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2932,8 +3094,8 @@
           ],
           "correctChoice": "B",
           "formula": "Sopen=√3 Sunit",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Open-delta transformer bank capacity relationship.",
-          "howToUseFormula": "Apply Sopen=√3 Sunit using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Open-delta transformer bank capacity model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Open-delta bank is 57.7% of three-unit closed-delta capacity, not two-thirds. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "√3×25=43.3013 kVA."
           ],
@@ -2950,8 +3112,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Open-delta bank is 57.7% of three-unit closed-delta capacity, not two-thirds.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2986,8 +3151,8 @@
           ],
           "correctChoice": "A",
           "formula": "ac=v²/r; F=mac",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Circular motion and frictionless banking relationship.",
-          "howToUseFormula": "Apply ac=v²/r; F=mac using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Circular motion and frictionless banking model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Centripetal acceleration is inward; frictionless banking assumes no lateral friction. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "36/3=12 m/s²",
             "2×12=24 N."
@@ -3005,8 +3170,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Centripetal acceleration is inward; frictionless banking assumes no lateral friction.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3041,8 +3209,8 @@
           ],
           "correctChoice": "D",
           "formula": "F=kx; U=½kx²",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Linear spring energy relationship.",
-          "howToUseFormula": "Apply F=kx; U=½kx² using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Linear spring energy model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Use displacement from natural length; force direction opposes displacement. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "200×0.1=20 N",
             "0.5×200×0.01=1 J."
@@ -3060,8 +3228,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use displacement from natural length; force direction opposes displacement.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -3096,8 +3267,8 @@
           ],
           "correctChoice": "C",
           "formula": "E=σ/ε",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Young's modulus in linear elasticity relationship.",
-          "howToUseFormula": "Apply E=σ/ε using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Young's modulus in linear elasticity model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use elastic-range stress and strain; convert MPa to Pa as needed. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "100 MPa/0.0005=200000 MPa=200 GPa."
           ],
@@ -3114,8 +3285,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use elastic-range stress and strain; convert MPa to Pa as needed.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     }
