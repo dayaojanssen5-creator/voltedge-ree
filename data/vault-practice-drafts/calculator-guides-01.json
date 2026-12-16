@@ -1658,9 +1658,17 @@
       "angleMode": "not angle-dependent",
       "expected": "3.216 pu",
       "note": "The given impedance is between faulted phases, not a ground fault. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F50-1": {
+      "mode": "COMP",
+      "technique": "Change of base for Shannon capacity",
+      "input": "3000×log(1+15)÷log(2)",
+      "expected": "12,000 bit/s",
+      "angleMode": "not angle-dependent",
+      "note": "Use a linear power ratio, not dB. Arithmetic checked independently; physical keys not tested."
     }
   },
-  "count": 173,
+  "count": 174,
   "eligibilityReviews": {
     "F1-1": {
       "status": "guide-added",
@@ -1941,7 +1949,107 @@
     "F32-3": {
       "status": "no-dedicated-shortcut-needed",
       "reason": "Single stipulated classroom multiplier."
+    },
+    "F50-1": {
+      "status": "guide-added",
+      "reason": "Change of base for Shannon capacity"
+    },
+    "F32-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple stipulated classroom multiplier arithmetic, not independent PEC advice."
+    },
+    "F32-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple stipulated classroom multiplier arithmetic, not independent PEC advice."
+    },
+    "F33-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple stipulated classroom multiplier arithmetic, not independent PEC advice."
+    },
+    "F33-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple stipulated classroom multiplier arithmetic, not independent PEC advice."
+    },
+    "F33-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple stipulated classroom multiplier arithmetic, not independent PEC advice."
+    },
+    "F33-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple stipulated classroom multiplier arithmetic, not independent PEC advice."
+    },
+    "F35-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Zero interest reduces to deposits times number of periods."
+    },
+    "F36-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Salvage cap is the essential constraint; compare normal depreciation to remaining depreciable amount."
+    },
+    "F37-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct contribution-margin division, round upward if fractional."
+    },
+    "F38-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use the first-law sign convention; only addition or subtraction is required."
+    },
+    "F38-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use the first-law sign convention; only addition or subtraction is required."
+    },
+    "F41-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single direct division; check units."
+    },
+    "F42-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single direct division; check units."
+    },
+    "F43-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single direct division; check units."
+    },
+    "F43-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single direct division; check units."
+    },
+    "F44-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single direct division; check units."
+    },
+    "F48-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple current-gain arithmetic; convert current units consistently."
+    },
+    "F48-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple current-gain arithmetic; convert current units consistently."
+    },
+    "F48-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple current-gain arithmetic; convert current units consistently."
+    },
+    "F48-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple current-gain arithmetic; convert current units consistently."
+    },
+    "F48-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Compare active prediction against load-limited current; calculator cannot decide the transistor region."
+    },
+    "F49-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Follower identity or output clipping determines the result; no solver advantage."
+    },
+    "F49-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Follower identity or output clipping determines the result; no solver advantage."
+    },
+    "F50-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Signed dB gains add directly."
     }
   },
-  "eligibilityReviewCount": 70
+  "eligibilityReviewCount": 95
 }
