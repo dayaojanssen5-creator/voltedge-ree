@@ -817,9 +817,49 @@
       "expected": "4 Ω",
       "angleMode": "not angle-dependent",
       "note": "Keep the dependent source active; combine conductance contributions under the 1 V test. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F183-2": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "log(4.096÷0.001)÷log(2)",
+      "expected": "12 bits",
+      "angleMode": "not angle-dependent",
+      "note": "Change-of-base shortcut for ADC resolution; check the exact power of two. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F186-1": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "(2+4×5+8)÷6; ((8−2)÷6)²",
+      "expected": "5 days; 1 day²",
+      "angleMode": "not angle-dependent",
+      "note": "Expected time and variance are separate PERT estimates; do not square the mean. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F192-5": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "10+(−1.5)×4÷√(16)",
+      "expected": "8.5",
+      "angleMode": "not angle-dependent",
+      "note": "Reverse the one-sample t statistic directly; keep the sign of t. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F200-2": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "0+(4−0)×(25−10)÷(30−10)",
+      "expected": "3",
+      "angleMode": "not angle-dependent",
+      "note": "Inverse linear interpolation swaps the target axis; denominator must be nonzero. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F200-3": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "20+(8−20)×(7−5)÷(9−5)",
+      "expected": "14",
+      "angleMode": "not angle-dependent",
+      "note": "Use signed differences in a single expression; target lies inside the interval. Arithmetic independently evaluated; physical keys not tested."
     }
   },
-  "count": 102,
+  "count": 107,
   "eligibilityReviews": {
     "F154-1": {
       "status": "guide-added",
@@ -1024,7 +1064,227 @@
     "F175-1": {
       "status": "no-dedicated-shortcut-needed",
       "reason": "Single relative discrepancy calculation."
+    },
+    "F183-2": {
+      "status": "guide-added",
+      "reason": "Change-of-base shortcut for ADC resolution; check the exact power of two."
+    },
+    "F186-1": {
+      "status": "guide-added",
+      "reason": "Expected time and variance are separate PERT estimates; do not square the mean."
+    },
+    "F192-5": {
+      "status": "guide-added",
+      "reason": "Reverse the one-sample t statistic directly; keep the sign of t."
+    },
+    "F200-2": {
+      "status": "guide-added",
+      "reason": "Inverse linear interpolation swaps the target axis; denominator must be nonzero."
+    },
+    "F200-3": {
+      "status": "guide-added",
+      "reason": "Use signed differences in a single expression; target lies inside the interval."
+    },
+    "F175-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct absolute relative discrepancy, or undefined when reference is zero."
+    },
+    "F175-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct absolute relative discrepancy, or undefined when reference is zero."
+    },
+    "F177-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single nominal voltage-capacity product or Ah-to-coulomb conversion."
+    },
+    "F177-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single nominal voltage-capacity product or Ah-to-coulomb conversion."
+    },
+    "F179-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Signed lens magnification is one division."
+    },
+    "F182-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact Boolean identities; calculator arithmetic is not a substitute for logic."
+    },
+    "F182-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact Boolean identities; calculator arithmetic is not a substitute for logic."
+    },
+    "F182-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact Boolean identities; calculator arithmetic is not a substitute for logic."
+    },
+    "F182-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact Boolean identities; calculator arithmetic is not a substitute for logic."
+    },
+    "F183-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Half the quantization step under the stipulated rounding model."
+    },
+    "F184-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple mass flow multiplication or concentration division."
+    },
+    "F184-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple mass flow multiplication or concentration division."
+    },
+    "F186-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Independent serial activity means and variances add directly."
+    },
+    "F187-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Critical path and float depend on precedence relationships; simple comparison or addition/subtraction."
+    },
+    "F187-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Critical path and float depend on precedence relationships; simple comparison or addition/subtraction."
+    },
+    "F187-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Critical path and float depend on precedence relationships; simple comparison or addition/subtraction."
+    },
+    "F187-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Critical path and float depend on precedence relationships; simple comparison or addition/subtraction."
+    },
+    "F187-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Critical path and float depend on precedence relationships; simple comparison or addition/subtraction."
+    },
+    "F188-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct contribution margin division; round up if needed."
+    },
+    "F189-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Zero variance makes Pearson correlation undefined."
+    },
+    "F190-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Three exactly collinear points reveal the slope and intercept directly; regression mode is unnecessary for this example."
+    },
+    "F190-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple fitted-value calculation, slope ratio or intercept rearrangement."
+    },
+    "F190-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple fitted-value calculation, slope ratio or intercept rearrangement."
+    },
+    "F190-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple fitted-value calculation, slope ratio or intercept rearrangement."
+    },
+    "F191-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple square-root sample size scaling or margin division."
+    },
+    "F191-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple square-root sample size scaling or margin division."
+    },
+    "F191-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Conceptual interpretation of frequentist confidence coverage."
+    },
+    "F192-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Standard error is exactly one; t statistic requires simple subtraction."
+    },
+    "F192-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct degrees-of-freedom subtraction or threshold comparison."
+    },
+    "F192-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct degrees-of-freedom subtraction or threshold comparison."
+    },
+    "F193-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct degrees-of-freedom subtraction or MSB/SSB products."
+    },
+    "F193-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct degrees-of-freedom subtraction or MSB/SSB products."
+    },
+    "F193-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Conceptual omnibus test interpretation; does not establish which pair differs."
+    },
+    "F194-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Check endpoint signs for the specified interval; simple quadratic values."
+    },
+    "F194-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Repeated bisection width is initial width divided by a power of two."
+    },
+    "F194-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Midpoint is exact root; terminate rather than invoking a different root solver."
+    },
+    "F195-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Question requests the first Newton iterate, not a converged SOLVE root; evaluate the derivative and step explicitly."
+    },
+    "F195-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Derivative zero makes ordinary Newton step undefined; solver cannot change this conclusion."
+    },
+    "F195-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Starting point already exact root; update unchanged."
+    },
+    "F196-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Secant step uses the stipulated starting points; simple linear function gives exact root."
+    },
+    "F196-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Equal function values give zero secant denominator."
+    },
+    "F197-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use prescribed trapezoidal weights or invert the simple panel formula; numerical integration mode would bypass the requested method."
+    },
+    "F197-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use prescribed trapezoidal weights or invert the simple panel formula; numerical integration mode would bypass the requested method."
+    },
+    "F197-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Convexity establishes the overestimate; numerical examples cannot prove the general statement."
+    },
+    "F198-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use prescribed Simpson weights, even panel-count constraint, or elementary rearrangement; do not substitute a different integration algorithm."
+    },
+    "F198-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use prescribed Simpson weights, even panel-count constraint, or elementary rearrangement; do not substitute a different integration algorithm."
+    },
+    "F198-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use prescribed Simpson weights, even panel-count constraint, or elementary rearrangement; do not substitute a different integration algorithm."
+    },
+    "F199-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Apply one explicit Euler step or the amplification-factor stability test; a converged differential-equation solver would not answer the question."
+    },
+    "F199-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Apply one explicit Euler step or the amplification-factor stability test; a converged differential-equation solver would not answer the question."
+    },
+    "F199-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Apply one explicit Euler step or the amplification-factor stability test; a converged differential-equation solver would not answer the question."
     }
   },
-  "eligibilityReviewCount": 51
+  "eligibilityReviewCount": 106
 }
