@@ -1774,6 +1774,34 @@ function calculatorSymbols(value = '') {
       return html.join('<br>').replace(/<\/div><br>/g,'</div>');
     }
 
+function veSplitVaultMathLine(line){
+  const m=String(line).trim().match(/^(\$\$|\$|\\\[|\\\()([\s\S]*?)(\$\$|\$|\\\]|\\\))$/);
+  if(!m||({"$$":"$$","$":"$","\\[":"\\]","\\(":"\\)"})[m[1]]!==m[3]||/\\(?:begin|end|left|right)\b/.test(m[2])) return [line];
+  const body=m[2], parts=[];let depth=0,start=0;
+  for(let i=0;i<body.length;i++){
+    if(body[i]==="{"&&body[i-1]!=="\\")depth++;
+    else if(body[i]==="}"&&body[i-1]!=="\\")depth--;
+    if(depth!==0||body[i]!==",")continue;
+    const sep=body.slice(i+1).match(/^\s*\\(?:qquad|quad)\b\s*/);
+    if(!sep)continue;
+    const next=i+1+sep[0].length;
+    if(!body.slice(start,i).trim()||!body.slice(next).trim())continue;
+    parts.push(m[1]+body.slice(start,i+1)+m[3]);start=next;i=next-1;
+  }
+  if(!parts.length||depth!==0)return [line];
+  parts.push(m[1]+body.slice(start)+m[3]);return parts;
+}
+
+function formatVaultFormulaText(source){
+  const normalized=String(source??"").replace(/\r\n/g,"\n");
+  if(/\$\$[^$]*\n[^$]*\$\$|\\\[[\s\S]*?\n[\s\S]*?\\\]|\\\([\s\S]*?\n[\s\S]*?\\\)/.test(normalized))return formatSolutionText(normalized);
+  return normalized.split("\n").filter(x=>x.trim()).map(line=>{
+    const parts=veSplitVaultMathLine(line);
+    if(parts.length===1)return '<div class="ve-vault-formula-row">'+formatSolutionText(line)+'</div>';
+    return '<div class="ve-vault-formula-row">'+parts.map(part=>'<div class="ve-vault-formula-piece">'+formatSolutionText(part)+'</div>').join("")+'</div>';
+  }).join("");
+}
+
     function getScannedImageHashes() {
       try {
         const raw = localStorage.getItem(SCANNED_IMAGE_HASHES_KEY);
@@ -5498,7 +5526,7 @@ function veAnswersAgree(question,a,b) {
       return (conditions?'<div class="ve-vault-study-copy text-slate-300"><strong class="text-amber-300">'+(sharedFormula?'Where to use':'When to use')+'</strong><div>'+formatSolutionText(conditions)+'</div></div>':'')
       +veHandbookSection(sharedFormula?'Guide: Where and how to use':'How to choose and use each formula',veHandbookVisual(item),'ve-handbook-visual',sharedFormula)
       +veHandbookSection('Worked Example · How to use', (practice?'<div class="ve-vault-study-copy"><strong class="text-amber-300">Sample question</strong><div>'+formatSolutionText(practice)+'</div></div>':'')+(how||item.workedSteps?'<div class="ve-vault-study-copy"><strong class="text-emerald-300">Computation</strong>'+veHandbookSolution(item,how)+'</div>':'')+(item.exampleStatus==='original-study-example-review-pending'?'<p class="ve-handbook-note">Original practice example · technical review pending.</p>':''),'ve-handbook-worked')
-      +veHandbookSection('Shortcut Formula',shortcut?'<div class="math-sheet-box ve-centered-formula">'+formatSolutionText(shortcut)+'</div>'+(special?.example?'<p>'+escapeHtml(special.example)+'</p>':'')+(note?'<div class="ve-vault-study-copy text-amber-300">Note: '+formatSolutionText(note)+'</div>':'')+(special?.derive?'<div class="ve-handbook-note">Derivation</div><div>'+formatSolutionText(special.derive)+'</div>':''):'','ve-handbook-shortcut')
+      +veHandbookSection('Shortcut Formula',shortcut?'<div class="math-sheet-box ve-centered-formula">'+formatVaultFormulaText(shortcut)+'</div>'+(special?.example?'<p>'+escapeHtml(special.example)+'</p>':'')+(note?'<div class="ve-vault-study-copy text-amber-300">Note: '+formatSolutionText(note)+'</div>':'')+(special?.derive?'<div class="ve-handbook-note">Derivation</div><div>'+formatSolutionText(special.derive)+'</div>':''):'','ve-handbook-shortcut')
       +veHandbookSection('Calculator Technique',calcText)
       +veHandbookSection('SOLVE Calculator Shortcut',solveHtml||(special?.solve?'<p>'+escapeHtml(special.solve)+'</p><p class="ve-guess-hint">Hint: The initial X is a starting estimate, not given data.</p><p class="ve-handbook-note">SOLVE workflow example; exact keys and mode on each model are not yet tested.</p>':''))
       +veHandbookSection('Common Mistakes',item.trap?'<p>'+escapeHtml(item.trap)+'</p>':'')
@@ -5792,6 +5820,7 @@ function veAnswersAgree(question,a,b) {
       }
       const ethics=document.getElementById('ve-vault-ethics');
       if(ethics)ethics.hidden=!['THEORY','KNOWLEDGE'].includes(view);
+      const references=document.getElementById('ve-vault-study-references');if(references)references.open=false;
 
       const isGuide = view === 'GUIDES' || view === 'SAVED';
       const isLibrary = ['FORMULA','THEORY','KNOWLEDGE','LABS'].includes(view);
@@ -6002,7 +6031,7 @@ function veAnswersAgree(question,a,b) {
       const scoped=ordered.filter(item=>!selected||veHandbookGroup(item)===selected);
       veVaultResults=q?scoped.map(item=>({item,score:veVaultSearchScore(item,q)})).filter(x=>x.score>0)
         .sort((a,b)=>b.score-a.score||veHandbookSort(a.item,b.item)).map(x=>x.item):scoped;
-      const countBadge=document.getElementById('vault-count-badge');
+      const countBadge=document.getElementById('ve-vault-match-count');
       if(countBadge)countBadge.textContent=veVaultResults.length+' matching items';
 
       if(!veVaultResults.length){
@@ -6053,7 +6082,7 @@ function veAnswersAgree(question,a,b) {
           ${item.sourceStatus && itemType === 'FORMULA' && item.answer ? `<p class="text-[11px] text-slate-200">${escapeHtml(item.answer)}</p><p class="text-[11px] text-amber-300">${escapeHtml(item.trap || '')}</p>` : ''}
 
           ${itemType === 'FORMULA' && isApplicableField(item.formula) ? `
-            <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(VE_HANDBOOK_SHORTCUTS[item.title]?.standard||item.formula)}</div>
+            <div class="math-sheet-box ve-centered-formula text-xs">${formatVaultFormulaText(VE_HANDBOOK_SHORTCUTS[item.title]?.standard||item.formula)}</div>
             ${veHandbookExtras(item)}
           ` : ''}
 
