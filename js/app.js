@@ -1794,7 +1794,8 @@ function veSplitVaultMathLine(line){
 
 function formatVaultFormulaText(source){
   const normalized=String(source??"").replace(/\r\n/g,"\n");
-  if(/\$\$[^$]*\n[^$]*\$\$|\\\[[\s\S]*?\n[\s\S]*?\\\]|\\\([\s\S]*?\n[\s\S]*?\\\)/.test(normalized))return formatSolutionText(normalized);
+  const mathSpans=normalized.match(/\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]*\$/g)||[];
+  if(mathSpans.some(span=>span.includes("\n")))return '<div class="ve-vault-formula-row"><div class="ve-vault-formula-piece">'+formatSolutionText(normalized)+'</div></div>';
   return normalized.split("\n").filter(x=>x.trim()).map(line=>{
     const parts=veSplitVaultMathLine(line);
     return '<div class="ve-vault-formula-row'+(parts.length>1?' ve-vault-formula-group':'')+'">'+parts.map(part=>'<div class="ve-vault-formula-piece">'+formatSolutionText(part)+'</div>').join("")+'</div>';
