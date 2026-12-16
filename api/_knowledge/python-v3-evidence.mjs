@@ -1,4 +1,4 @@
-import {isExpansionPlan,matchesExpansionPlan} from './v3-expansion.mjs';
+import {expansionPlan,isExpansionPlan,matchesExpansionPlan} from './v3-expansion.mjs';
 // Checks explicit source evidence, not OCR correctness or semantic proof.
 const norm=s=>String(s??'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-').replace(/([+-])[ \t]+(?=\d|\.\d)/g,'$1').replace(/\bX(?:_?[lLcC]|ₗ)(?=\s*=)/g,m=>'X_'+(/c/i.test(m)?'C':'L'));
 const alias={'ohm·m':'Ω·m','kg/m^3':'kg/m³','m/s^2':'m/s²',ohm:'Ω',ohms:'Ω',volts:'V',volt:'V',vrms:'V','v rms':'V',amperes:'A',ampere:'A',amps:'A','cm/sec':'cm/s','m/sec':'m/s',percent:'%',hours:'h',hour:'h',seconds:'s',second:'s',turn:'turns',pole:'poles','cm^2':'cm²','m^2':'m²','m^3/s':'m³/s',ua:'µA'};
@@ -109,7 +109,7 @@ function questionStem(question){
  return raw.replace(/^\s*\d+[.)]\s*/,'');
 }
 export function checkPlanEvidence(plan,question){
- if(isExpansionPlan(plan))return matchesExpansionPlan(plan,question)?{status:'source-matched',matched:Object.keys(plan.givens),issues:[]}:{status:'source-unconfirmed',matched:[],issues:['expanded-source-or-assumption-unconfirmed']};
+ if(isExpansionPlan(plan)||expansionPlan(question))return matchesExpansionPlan(plan,question)?{status:'source-matched',matched:Object.keys(plan.givens),issues:[]}:{status:'source-unconfirmed',matched:[],issues:['expanded-source-or-assumption-unconfirmed']};
  const stem=questionStem(question);
  const target=plan.model==='symbolic'?plan.target:fixed[plan.model];
  const cues=[...stem.matchAll(/\b(?:find|calculate|determine|compute|evaluate|estimate|what\s+(?:is|are|must be|will be)|how much|how many)\b/gi)];

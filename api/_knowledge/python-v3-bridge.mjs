@@ -162,10 +162,8 @@ export function pythonRequests(items,batch,choices){
    const q=batch.find(q=>q.id===item.batchId),p=item.pythonPlan;
    if(!q||q.needsImage!==false||item.itemType==='THEORY'||!p||!MODELS.has(p.model)||!p.givens||typeof p.givens!=='object'||Array.isArray(p.givens)||typeof p.output_unit!=='string')return [];
    const raw=q.question;
-   const line=raw.match(/(?:^|\n)\s*A[.)]\s+/);
-   const marks=[...raw.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)];
-   const start=marks.findIndex((m,i)=>marks.slice(i,i+4).map(t=>t[1]).join('')==='ABCD');
-   const stem=line?raw.slice(0,line.index):start>=0?raw.slice(0,marks[start].index):raw;
+   const marks=[...raw.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)],tail=marks.slice(-4);
+   const stem=tail.length===4&&tail.map(m=>m[1]).join('')==='ABCD'?raw.slice(0,tail[0].index):raw;
    if(p.model.startsWith('center_tap_')&&!/cent(?:er|re)[ -]?tap/i.test(stem))return [];
    if(p.model==='bridge_rectifier_piv'&&(!/\bbridge\b/i.test(stem)||/cent(?:er|re)[ -]?tap/i.test(stem)))return [];
    if(p.model==='electron_escape_speed'&&(!/\belectron/i.test(stem)||!/work function/i.test(stem)))return [];
