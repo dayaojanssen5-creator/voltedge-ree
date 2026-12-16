@@ -3246,7 +3246,7 @@
         {
           "id": "F26-2",
           "approach": "marginal redispatch diagnosis",
-          "question": "Two lossless generators have incremental costs IC1=6+0.04P1 and IC2=8+0.02P2, with P in MW. At the current unconstrained economic dispatch they each generate 50 MW. Are these outputs economically optimal, and what is the cheaper direction for a small transfer while holding total output fixed?",
+          "question": "Two lossless generators have incremental costs IC1=6+0.04P1 and IC2=8+0.02P2, with P in MW. At the current operating point they each generate 50 MW. Are these outputs economically optimal, and what is the cheaper direction for a small transfer while holding total output fixed?",
           "choices": [
             {
               "key": "A",
@@ -4647,7 +4647,7 @@
         {
           "id": "F33-5",
           "approach": "mixed load comparison",
-          "question": "Under stated classroom factors, circuit A has 20 A continuous and 5 A noncontinuous; B has 10 A continuous and 15 A noncontinuous. Which requires higher calculated minimum?",
+          "question": "Using stipulated classroom factors of 125% continuous load and 100% noncontinuous load, circuit A has 20 A continuous and 5 A noncontinuous; B has 10 A continuous and 15 A noncontinuous. Which requires higher calculated minimum?",
           "choices": [
             {
               "key": "A",
