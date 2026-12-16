@@ -463,7 +463,12 @@ const vaultData = [
     "note": "Crawling is low-speed harmonic operation; cogging is magnetic locking.",
     "trap": "Skewed slots can help mitigate cogging.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/induction-motor-braking-cogging-crawling.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/induction-motor-braking-cogging-crawling.html",
+    "sourceAuditScope": "Crawling is harmonic torque low-speed operation, distinct from tooth magnetic locking that prevents starting."
   },
   {
     "type": "THEORY",
@@ -671,7 +676,12 @@ const vaultData = [
     "note": "Receiving voltage may exceed sending voltage on lightly loaded long AC lines.",
     "trap": "Caused by distributed capacitance and inductance.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.engineeringdevotion.com/electric-power-systems/lecture/chapter-11-medium-transmission-lines.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://www.engineeringdevotion.com/electric-power-systems/lecture/chapter-11-medium-transmission-lines.html",
+    "sourceAuditScope": "Line shunt capacitance can raise receiving voltage on light/no load; not guaranteed under every compensation condition."
   },
   {
     "type": "THEORY",
@@ -751,7 +761,12 @@ const vaultData = [
     "note": "Two equal transformers supply balanced three-phase load at √3 times one unit kVA.",
     "trap": "57.7% of equivalent three-unit closed-delta capacity.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/transformer-open-delta-vector-groups.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/transformer-open-delta-vector-groups.html",
+    "sourceAuditScope": "Balanced open-delta bank of two identical rated units has √3 times unit rating."
   },
   {
     "type": "THEORY",
@@ -1358,7 +1373,12 @@ const vaultData = [
     "note": "Ability to undergo plastic deformation in tension before fracture.",
     "trap": "Not the same as hardness.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-1/pages/12-4-elasticity-and-plasticity",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://openstax.org/books/university-physics-volume-1/pages/12-4-elasticity-and-plasticity",
+    "sourceAuditScope": "Ductile material undergoes plastic deformation before fracture; distinct from elastic recovery."
   },
   {
     "type": "THEORY",
@@ -1600,16 +1620,20 @@ const vaultData = [
     "calc": "Use (+) for lagging pf, (-) for leading pf; max η at x = √(P_c / P_cu,FL)",
     "note": "Maximum efficiency occurs when variable copper loss equals constant core loss (x² P_cu,FL = P_c). Voltage-regulation expression is approximate. Exact regulation is (|V_NL|−|V_FL|)/|V_FL| × 100% at fixed primary voltage and frequency. Efficiency assumes rated apparent power S, load fraction x and consistent power units. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
     "topic": "Transformers",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
     "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Approximate series-drop regulation with lagging plus and leading minus; efficiency follows output divided by output plus constant and load-squared copper losses. Fixed voltage and power factor assumed.",
     "practiceQ": "A 10 kVA transformer supplies full rated load at 0.8 power factor. Core loss is 100 W and full-load copper loss is 200 W. Find efficiency.",
     "howToUse": "Pout=10,000×0.8=8000 W; η=8000/(8000+100+200)=96.39%.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Leading PF reverses the reactance term; copper loss scales with load squared."
+    "trap": "Leading PF reverses the reactance term; copper loss scales with load squared.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electrical-machines/lecture/transformer-voltage-regulation.html",
+      "https://www.engineeringdevotion.com/electrical-machines/lecture/transformer-efficiency-autotransformers.html"
+    ]
   },
   {
     "type": "FORMULA",
@@ -1720,16 +1744,19 @@ const vaultData = [
     "calc": "Simplex lap: A = P; simplex wave: A = 2. For multiplex winding multiply by winding multiplicity. Terminal equations neglect brush drop.",
     "note": "Developed electromagnetic torque T_d = (P Φ Z I_a) / (2π A) = (E_b I_a) / ω_m. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
     "topic": "DC machines",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
     "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "EMF from flux cut per revolution and Z/A series conductors; generator and motor terminal equations follow opposing armature drop signs. Brush and series-field drops omitted.",
     "practiceQ": "A 4-pole simplex lap-wound DC generator has 600 armature conductors, 0.02 Wb per pole and runs at 1200 rpm. Find the generated EMF.",
     "howToUse": "A=P=4; Eg=4×0.02×600×1200/(60×4)=240 V.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Distinguish motor back EMF from generator terminal voltage; use conductors, not turns."
+    "trap": "Distinguish motor back EMF from generator terminal voltage; use conductors, not turns.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/revision-notes/electrical-machines.html"
+    ]
   },
   {
     "type": "FORMULA",
@@ -1758,16 +1785,19 @@ const vaultData = [
     "calc": "Short line: A = D = 1, B = Z, C = 0; Nominal-π: A = D = 1 + YZ/2, B = Z",
     "note": "AD−BC=1 for reciprocal networks. Regulation formula holds sending voltage fixed; use the same phase or line voltage basis. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
     "topic": "Power systems",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
     "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Reciprocal two-port convention with receiving current directed out of line; determinant unity, not necessarily true for arbitrary nonreciprocal network.",
     "practiceQ": "A short single-phase line has series impedance 2+j3 Ω. Its receiving-end voltage is 100∠0° V and current is 10∠0° A. Find the sending-end voltage in rectangular form.",
     "howToUse": "A=1, B=2+j3 Ω; Vs=100+(2+j3)10=120+j30 V.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use phasors and consistent current direction; determinant unity assumes reciprocity."
+    "trap": "Use phasors and consistent current direction; determinant unity assumes reciprocity.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electric-power-systems/lecture/chapter-11-medium-transmission-lines.html"
+    ]
   },
   {
     "type": "FORMULA",
@@ -1777,16 +1807,20 @@ const vaultData = [
     "calc": "0.7788 × radius for solid cylindrical conductor",
     "note": "Inductance L = 2 × 10⁻⁷ ln(D_m / D_s) H/m per phase. The GMD inductance expression assumes a transposed three-phase line and neglects earth effects; solid round nonmagnetic conductor for 0.7788r. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
     "topic": "Power systems",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
     "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Solid round conductor at uniform current density: effective radius r exp(-1/4). Transposed three-phase geometric spacing is cube root of the three pair distances.",
     "practiceQ": "A transposed three-phase line has equilateral conductor spacing 3 m and solid round conductors of radius 10 mm. Find the conductor GMR and phase GMD.",
     "howToUse": "Ds=0.7788×0.01=0.007788 m; Dm=(3×3×3)^(1/3)=3 m.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "GMR is not physical radius for capacitance; match distance units."
+    "trap": "GMR is not physical radius for capacitance; match distance units.",
+    "formulaEvidenceReferences": [
+      "https://link.springer.com/article/10.1186/s43067-022-00066-x",
+      "https://www.electronicsguide.net/systems-and-technologies/power-electronics/power-system-analysis/transmission-and-distribution-lines/"
+    ]
   },
   {
     "type": "FORMULA",
@@ -1796,16 +1830,19 @@ const vaultData = [
     "calc": "Use actual outer radius r (not GMR D_s) in the denominator for capacitance!",
     "note": "Air, transposed balanced line, neglect earth effects. Use total capacitance in farads for charging current. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
     "topic": "Power systems",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
     "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Transposed balanced overhead line, neglect earth; physical radius rather than inductive GMR. 2π ε0 times 10^9 converts F/m to μF/km, yielding about 0.0556.",
     "practiceQ": "A transposed overhead three-phase line has phase GMD 4 m and conductor radius 0.01 m. Neglect earth effects. Find capacitance to neutral per kilometre.",
     "howToUse": "Cn=0.0556/ln(4/0.01)=0.00928 μF/km; use actual radius, not GMR.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use natural log and physical radius; keep F/m and μF/km separate."
+    "trap": "Use natural log and physical radius; keep F/m and μF/km separate.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electric-power-systems/lecture/chapter-7-capacitance-of-transmission-lines.html"
+    ]
   },
   {
     "type": "FORMULA",
@@ -1894,16 +1931,19 @@ const vaultData = [
     "calc": "(Lux × Area) ÷ (Lumens_per_lamp × Lamps_per_luminaire × CU × LLF)",
     "note": "LLF is the product of applicable light-loss factors. Maintenance factor can serve the same role when defined on the same basis. N is luminaires; round upward. Reference: Suggested textbook for further verification: IES Lighting Handbook. Related application: Floodlighting lumen estimate uses the same flux balance but includes efficacy and a stated waste factor.",
     "topic": "Illumination",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
     "reviewReference": "Suggested textbook for further verification: IES Lighting Handbook",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Maintained average illuminance equals usable lumens divided by area; lamp count per luminaire multiplies lamp lumens. Round luminaires upward; CU and LLF depend on actual installation.",
     "practiceQ": "A 40 m² room requires 300 lx average illuminance. Each luminaire contains two 1500 lm lamps; CU=0.6 and LLF=0.8. Estimate the required whole number of luminaires.",
     "howToUse": "N=300×40/(1500×2×0.6×0.8)=8.333; round up to 9 luminaires.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Divide by lamps per fixture only if using lumens per lamp; round up."
+    "trap": "Divide by lamps per fixture only if using lumens per lamp; round up.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/revision-notes/utilization-of-electrical-energy.html"
+    ]
   },
   {
     "type": "FORMULA",
@@ -1972,16 +2012,19 @@ const vaultData = [
     "calc": "Set incremental fuel cost derivatives equal and solve with P1 + P2 = P_demand.",
     "note": "Lossless dispatch for generators not at output limits; enforce minimum/maximum outputs and use penalty factors when transmission losses are included. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
     "topic": "Power plant engineering",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
     "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Stationary condition of convex cost minimization with fixed demand, no losses and inactive unit limits. Demand balance determines lambda.",
     "practiceQ": "Two generators have incremental costs 10+0.02P₁ and 8+0.04P₂ in cost units/MWh, with P in MW. Share a 100 MW demand at minimum cost, neglecting losses and limits.",
     "howToUse": "P₂=100−P₁; 10+0.02P₁=8+0.04(100−P₁); 0.06P₁=2; P₁=33.33 MW, P₂=66.67 MW.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Equal incremental cost alone ignores losses and generator limits."
+    "trap": "Equal incremental cost alone ignores losses and generator limits.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electric-power-systems/lecture/chapter-31-economic-load-dispatch.html"
+    ]
   },
   {
     "type": "FORMULA",
@@ -1991,16 +2034,19 @@ const vaultData = [
     "calc": "Average Load = Total kWh ÷ Total Hours in period.",
     "note": "Diversity factor is always ≥ 1; Demand factor and Load factor are typically ≤ 1. Reference: Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design.",
     "topic": "Power plant engineering",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
     "reviewReference": "Suggested textbook for further verification: Glover, Sarma & Overbye, Power System Analysis and Design",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Ratios use consistent demand units and period; diversity uses coincident peak in denominator.",
     "practiceQ": "A facility consumes 720 kWh over 24 hours, reaches a peak demand of 50 kW and has 100 kW connected load. Find load and demand factors.",
     "howToUse": "Average load=720/24=30 kW; LF=30/50=60%; DF=50/100=50%.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Average, coincident peak and connected load are different denominators."
+    "trap": "Average, coincident peak and connected load are different denominators.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/revision-notes/power-systems.html"
+    ]
   },
   {
     "type": "FORMULA",
@@ -2033,16 +2079,19 @@ const vaultData = [
     "calc": "Conductively transferred power = S_auto × (V_L / V_H).",
     "note": "Rating ratio applies when the same two-winding transformer is reconnected in a suitable additive autotransformer arrangement within winding voltage/current limits. Closer terminal voltages increase rating advantage; efficiency also depends on losses. Reference: Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals.",
     "topic": "Transformers",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
     "reviewReference": "Suggested textbook for further verification: Chapman, Electric Machinery Fundamentals",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "For ideal additive reconnection the series winding handles (VH-VL) I, whereas load rating is VH I; ratio assumes winding limits and correct connection.",
     "practiceQ": "A 10 kVA two-winding transformer is ideally reconnected as an additive 240/200 V autotransformer using windings rated 200 V and 40 V. Find its autotransformer kVA rating.",
     "howToUse": "Sauto=10×240/(240−200)=60 kVA, assuming winding voltage/current ratings and correct polarity are maintained.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use the actual shared and series winding ratings; equal terminal voltages make the ideal ratio singular."
+    "trap": "Use the actual shared and series winding ratings; equal terminal voltages make the ideal ratio singular.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electrical-machines/lecture/transformer-efficiency-autotransformers.html"
+    ]
   },
   {
     "type": "FORMULA",
@@ -2316,16 +2365,20 @@ const vaultData = [
     "calc": "Solid shaft polar moment J = π d⁴ / 32; Rectangular beam I = b h³ / 12.",
     "note": "Power transmitted by rotating shaft: P = T ω = 2π N T / 60. Circular shaft linear elastic torsion with constant T,J,G. Bending stress assumes linear elastic beam theory. θ in radians. Reference: Suggested textbook for further verification: Hibbeler, Mechanics of Materials.",
     "topic": "Materials",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
     "reviewReference": "Suggested textbook for further verification: Hibbeler, Mechanics of Materials",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Circular elastic shaft shear Tr/J and uniform shaft twist TL/(JG); elastic beam bending magnitude Mc/I at extreme fiber. Constant properties and simple loading assumptions.",
     "practiceQ": "A solid circular shaft of diameter 40 mm transmits a torque of 100 N·m. Determine maximum torsional shear stress under elastic circular-shaft theory.",
     "howToUse": "J=π(0.04)⁴/32; τ=100(0.02)/J=7.96 MPa.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use polar J for torsion and area I for bending; twist in radians."
+    "trap": "Use polar J for torsion and area I for bending; twist in radians.",
+    "formulaEvidenceReferences": [
+      "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/06%3A_Torsion",
+      "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_%28Roylance%29/04%3A_Bending/4.02%3A_Stresses_in_Beams"
+    ]
   },
   {
     "type": "FORMULA",
@@ -2968,14 +3021,18 @@ const vaultData = [
     "formula": "$$I_z=I_{\\rm base}DF\\,CF,\\quad I_{\\rm base}=\\frac{I_{\\rm required}}{DF\\,CF}$$",
     "note": "DF conductor grouping factor; CF ambient correction. Use applicable insulation/material and termination limits. Not breaker rating.",
     "calc": "30 × 0.80 × 0.82 = 19.68 A",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Generic product of applicable correction factors, rearranged for required uncorrected rating. This verifies algebra, not Philippine code factor tables or conductor selection.",
     "practiceQ": "A classroom conductor selection uses a 30 A base ampacity with derating factors 0.80 and 0.82. Find corrected ampacity.",
     "howToUse": "Iz=30×0.80×0.82=19.68 A. Check actual applicable code and conditions separately.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Correction factors reduce allowable ampacity; divide required current by their product."
+    "trap": "Correction factors reduce allowable ampacity; divide required current by their product.",
+    "formulaEvidenceReferences": [
+      "https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3002,14 +3059,18 @@ const vaultData = [
     "formula": "$$L=2\\times10^{-7}\\ln(D_m/D_s),\\quad X=2\\pi f L\\ell$$",
     "note": "H/m per phase of transposed balanced line; length in m for X in ohms. Solid nonmagnetic GMR=0.7788r.",
     "calc": "2E−7 × ln(4/0.01) = 1.1983 µH/m",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Transposed three-phase overhead line uses 2e-7 ln(GMD/GMR) H/m for nonmagnetic surroundings; multiply by angular frequency and length for ohms.",
     "practiceQ": "A transposed three-phase line has GMD 4 m and GMR 0.01 m. Find inductance per phase per kilometre.",
     "howToUse": "L=2×10⁻⁷ ln(4/0.01)=1.1983 μH/m=1.1983 mH/km.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Convert line length to meters for H/m; use natural log."
+    "trap": "Convert line length to meters for H/m; use natural log.",
+    "formulaEvidenceReferences": [
+      "https://link.springer.com/article/10.1186/s43067-022-00066-x"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3070,14 +3131,18 @@ const vaultData = [
     "formula": "$$y=\\frac{H}{w}\\left[\\cosh\\frac{w\\ell}{2H}-1\\right],\\quad L_c=\\frac{2H}{w}\\sinh\\frac{w\\ell}{2H}$$",
     "note": "Level supports; uniform weight w per actual cable length. Use hyperbolic functions.",
     "calc": "10000 ÷ 10 × (cosh(10×100÷20000)−1) = 1.2503 m",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Uniform weight per actual cable length, equal support heights: a=H/w; subtract center elevation from a cosh(x/a). Arc length integrates sqrt(1+sinh²(x/a))=cosh(x/a), giving 2a sinh(span/2a).",
     "practiceQ": "A cable of weight 10 N/m per cable length spans 100 m between level supports with horizontal tension 10 kN. Determine exact catenary sag.",
     "howToUse": "y=(10,000/10)[cosh(10×100/(2×10,000))−1]=1.25026 m.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use cosh/sinh, not ordinary cosine/sine; valid for level supports."
+    "trap": "Use cosh/sinh, not ordinary cosine/sine; valid for level supports.",
+    "formulaEvidenceReferences": [
+      "https://eng.libretexts.org/Bookshelves/Introductory_Engineering/EGR_1010%3A_Introduction_to_Engineering_for_Engineers_and_Scientists/14%3A_Fundamentals_of_Engineering/14.04%3A_Analytic_Geometry/14.4.05%3A_Hyperbolic_Functions"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3104,14 +3169,20 @@ const vaultData = [
     "formula": "$$CF=\\frac{E}{KT},\\quad UF=\\frac{MD}{K},\\quad PUF=\\frac{E}{Kt},\\quad OF=\\frac{t}{T}$$",
     "note": "K rated capacity, T total hours, t operating hours, E energy. CF=PUF×OF.",
     "calc": "1200 ÷ (100 × 24) = 0.5",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Capacity factor uses full period T; utilization uses peak/rating; plant use factor uses operating hours t; operating factor t/T follows time fraction. CF=PUF×OF.",
     "practiceQ": "A generating unit rated 100 MW delivers 1200 MWh over a 24-hour day. Find capacity factor.",
     "howToUse": "CF=1200/(100×24)=0.5=50%.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use hours consistent with energy units; operating time differs from total period."
+    "trap": "Use hours consistent with energy units; operating time differs from total period.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electric-power-systems/lecture/chapter-30-load-characteristics-tariffs-and-power-factor-improvement.html",
+      "https://www.engineeringdevotion.com/gate_ee/notes/power-generation-transmission.html",
+      "https://www.eia.gov/tools/glossary/index.php?id=Capacity_factor"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3121,10 +3192,10 @@ const vaultData = [
     "formula": "$$P=\\rho gQH_{\\rm net}\\eta$$",
     "note": "Water density kg/m³, flow m³/s, net head m, output W.",
     "calc": "1000 × 9.81 × 2 × 10 × 0.8 = 156960 W",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Hydraulic energy per mass gH times mass rate ρQ gives available hydraulic watts; multiply by overall efficiency for electric output; net head avoids double-counting hydraulic loss.",
     "practiceQ": "A small hydro station has net head 10 m, flow 2 m³/s and overall efficiency 80%. Using water density 1000 kg/m³ and g=9.81 m/s², find electrical output.",
     "howToUse": "P=1000×9.81×2×10×0.8=156,960 W=156.96 kW.",
     "exampleStatus": "original-study-example-review-pending",
@@ -3150,7 +3221,11 @@ const vaultData = [
         "value": "P = 156.96 kW"
       }
     ],
-    "trap": "Use net head after losses; flow in m³/s, efficiency as decimal."
+    "trap": "Use net head after losses; flow in m³/s, efficiency as decimal.",
+    "formulaEvidenceReferences": [
+      "https://www.energy.gov/cmei/water/how-hydropower-works"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3180,14 +3255,18 @@ const vaultData = [
     "formula": "$$C=C_0+c_d MD+c_e E$$",
     "note": "Use specified billing demand basis (kW or kVA), energy kWh and actual tariff rates.",
     "calc": "100 + 50×20 + 8×300 = 3500",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Fixed, demand and energy terms sum separately; coefficients represent specified hypothetical billing terms, not actual Philippine utility tariffs.",
     "practiceQ": "A hypothetical utility bill contains a ₱100 fixed fee, ₱50/kW demand charge and ₱8/kWh energy charge. Find the charge for 20 kW maximum demand and 300 kWh consumption, excluding taxes.",
     "howToUse": "C=100+50×20+8×300=₱3500.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Demand charge uses maximum demand, energy charge uses kWh."
+    "trap": "Demand charge uses maximum demand, energy charge uses kWh.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electric-power-systems/lecture/chapter-30-load-characteristics-tariffs-and-power-factor-improvement.html"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3487,14 +3566,19 @@ const vaultData = [
     "formula": "$$E_\\phi=4.44f\\Phi T K_pK_d,\\quad K_p=\\cos(\\alpha/2),\\quad K_d=\\frac{\\sin(q\\beta/2)}{q\\sin(\\beta/2)}$$",
     "note": "Series turns per phase T, flux Wb, short-pitch angle alpha, slot electrical angle beta, q slots/pole/phase.",
     "calc": "4.44 × 60 × 0.02 × 100 × 0.95 × 0.96 = 485.91 V",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Sinusoidal flux RMS factor 2π/√2 rounded 4.44; pitch and distribution factors follow phasor sums of short-pitched and uniformly spaced coil EMFs.",
     "practiceQ": "A 60 Hz alternator has 100 series turns per phase, 0.02 Wb sinusoidal flux per pole, pitch factor 0.95 and distribution factor 0.96. Find RMS generated phase voltage.",
     "howToUse": "Eφ=4.44×60×0.02×100×0.95×0.96=485.91 V (approximate).",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use electrical angles and turns per phase, not total conductors."
+    "trap": "Use electrical angles and turns per phase, not total conductors.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electrical-machines/lecture/mmf-distributed-windings.html",
+      "https://www.engineeringdevotion.com/electrical-machines/lecture/alternator-armature-windings.html"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3504,14 +3588,18 @@ const vaultData = [
     "formula": "$$Z_s=\\frac{E_{OC,\\phi}}{I_{SC,\\phi}},\\quad X_s=\\sqrt{Z_s^2-R_a^2}$$",
     "note": "Same excitation and speed; convert line readings to phase values by connection.",
     "calc": "√((120÷10)²−2²) = 11.83 Ω",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Use phase OC voltage and phase SC current at equal excitation; remove armature resistance by magnitude-squared subtraction. Saturation affects estimated reactance.",
     "practiceQ": "An alternator's open-circuit phase voltage is 120 V and short-circuit phase current is 10 A at the same field current. Phase armature resistance is 2 Ω. Find synchronous reactance using the synchronous-impedance method.",
     "howToUse": "Zs=120/10=12 Ω; Xs=√(12²−2²)=11.83 Ω.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Open-circuit and short-circuit readings must correspond to same field current; convert phase values."
+    "trap": "Open-circuit and short-circuit readings must correspond to same field current; convert phase values.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electrical-machines/solved-problems/alternator-armature-reaction.html"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3521,14 +3609,19 @@ const vaultData = [
     "formula": "$$\\frac{I_{L,Y}}{I_{L,\\Delta}}=\\frac13,\\quad \\frac{T_Y}{T_\\Delta}\\approx\\frac13$$",
     "note": "Same supply voltage and standstill impedance; motor rated for delta running.",
     "calc": "90 ÷ 3 = 30 A starting line current",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "At same supply and fixed standstill phase impedance, line current in wye is one-third delta; starting torque proportional to squared phase voltage gives approximately one-third.",
     "practiceQ": "A delta-rated induction motor draws 90 A line current during direct-on-line starting. Estimate wye starting line current at the same supply voltage and standstill impedance.",
     "howToUse": "IY≈90/3=30 A; starting torque is approximately one-third of delta starting torque.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Only valid for delta-run motor starting in wye at same line voltage."
+    "trap": "Only valid for delta-run motor starting in wye at same line voltage.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/solid-state-drives/induction-motor-starting-methods.html",
+      "https://www.engineeringdevotion.com/revision-notes/electric-drives.html"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3538,14 +3631,18 @@ const vaultData = [
     "formula": "$$R_e=\\frac{P_{BR}}{3I_\\phi^2},\\quad Z_e=\\frac{V_\\phi}{I_\\phi},\\quad X_e=\\sqrt{Z_e^2-R_e^2}$$",
     "note": "Balanced test; use phase voltage/current; reduced voltage analytical model.",
     "calc": "900 ÷ (3×10²) = 3 Ω",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Balanced phase quantities; measured input power divided by 3Iφ² gives approximate series resistance; Vφ/Iφ gives magnitude and reactance follows Pythagoras.",
     "practiceQ": "A balanced three-phase blocked-rotor test draws 10 A per phase with total input power 900 W. Find equivalent series resistance per phase, using the simplified test model.",
     "howToUse": "Re=900/(3×10²)=3 Ω.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use total three-phase power with phase current and phase voltage."
+    "trap": "Use total three-phase power with phase current and phase voltage.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electrical-machines/lecture/induction-motor-no-load-blocked-rotor-test.html"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3555,14 +3652,19 @@ const vaultData = [
     "formula": "$$T=\\frac{PZ\\Phi I_a}{2\\pi a},\\quad \\frac{N_2}{N_1}=\\frac{E_2\\Phi_1}{E_1\\Phi_2}$$",
     "note": "P poles, Z conductors, a paths, flux Wb, torque N·m. Constant machine geometry.",
     "calc": "4 × 400 × 0.02 × 10 ÷ (2×π×4) = 12.73 N·m",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Developed torque from EI/ω; same machine speed proportional to back EMF divided by flux, with armature voltage drops accounted for.",
     "practiceQ": "A 4-pole DC motor has 400 armature conductors, four parallel paths, flux 0.02 Wb per pole and 10 A armature current. Find developed torque.",
     "howToUse": "T=4×400×0.02×10/(2π×4)=12.73 N·m.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use back EMF and flux ratio, not terminal voltage alone."
+    "trap": "Use back EMF and flux ratio, not terminal voltage alone.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/revision-notes/electrical-machines.html",
+      "https://www.engineeringdevotion.com/electrical-machines/solved-problems/dc-motors-fundamentals.html"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3752,14 +3854,19 @@ const vaultData = [
     "formula": "$$\\gamma=\\sqrt{j\\omega\\mu(\\sigma+j\\omega\\epsilon)},\\quad \\lambda=2\\pi/\\beta,\\quad \\delta_s=1/\\alpha$$",
     "note": "gamma=alpha+j beta, passive branch; skin depth for decaying field. Lossless alpha=0. Related method: Skin Effect & DC-to-AC Resistance Ratio. In a good conductor, α≈√(ωμσ/2), so 1/α approaches √(2/(ωμσ)); retain the general propagation constant for other media.",
     "calc": "For beta=20 rad/m, λ=2π÷20=0.3142 m",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "With exp(jωt) convention γ²=jωμ(σ+jωε); choose attenuation-positive branch. β=Im γ, wavelength 2π/β, skin depth 1/α for α>0.",
     "practiceQ": "A sinusoidal travelling wave has phase constant β=20 rad/m. Find its wavelength.",
     "howToUse": "λ=2π/20=0.31416 m.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use propagation constant with consistent convention; skin depth approximation differs in low-loss media."
+    "trap": "Use propagation constant with consistent convention; skin depth approximation differs in low-loss media.",
+    "formulaEvidenceReferences": [
+      "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Book%3A_Electromagnetics_II_%28Ellingson%29/03%3A_Wave_Propagation_in_General_Media/3.03%3A_Wave_Equations_for_Lossy_Regions",
+      "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Book%3A_Electromagnetics_II_%28Ellingson%29/03%3A_Wave_Propagation_in_General_Media/3.12%3A_Skin_Depth"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "THEORY",
@@ -3770,7 +3877,12 @@ const vaultData = [
     "note": "Point-by-point estimates local illuminance; lumen method estimates maintained average; zonal cavity uses reflectance and cavity ratios.",
     "trap": "Do not infer uniformity from average alone.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "partially-source-crosschecked",
+    "theoryVerificationReference": "https://www.engineeringdevotion.com/revision-notes/utilization-of-electrical-energy.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://www.engineeringdevotion.com/revision-notes/utilization-of-electrical-energy.html",
+    "sourceAuditScope": "Point-by-point local illuminance uses geometry, lumen method maintained average and room geometry/reflectance via utilization factors; zonal-cavity terminology not explicitly verified."
   },
   {
     "type": "THEORY",
@@ -3835,7 +3947,12 @@ const vaultData = [
     "note": "Short-line approximation neglects shunt admittance; medium uses lumped T or π; long uses distributed parameters.",
     "trap": "80/240 km are study bands, not universal boundaries.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.engineeringdevotion.com/revision-notes/power-systems.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://www.engineeringdevotion.com/revision-notes/power-systems.html",
+    "sourceAuditScope": "Series-only short model, lumped shunt medium model, distributed long model are standard approximations; boundaries depend on voltage/frequency and accuracy needs."
   },
   {
     "type": "THEORY",
@@ -3846,7 +3963,12 @@ const vaultData = [
     "note": "Bundles increase effective conductor radius, generally reducing inductive reactance and surface electric gradient.",
     "trap": "Use physical radius for capacitance and GMR for inductance.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://link.springer.com/article/10.1186/s43067-022-00066-x",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://link.springer.com/article/10.1186/s43067-022-00066-x",
+    "sourceAuditScope": "Increasing bundle effective radius lowers inductance; spreading charge across subconductors generally reduces surface gradient compared with equivalent single conductor under typical design."
   },
   {
     "type": "THEORY",
@@ -4028,7 +4150,12 @@ const vaultData = [
     "note": "No-load input includes core, friction, windage and copper losses; blocked-rotor input is mainly copper loss in the approximate model.",
     "trap": "Subtract stator copper loss when estimating rotational/core loss.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/induction-motor-no-load-blocked-rotor-test.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/induction-motor-no-load-blocked-rotor-test.html",
+    "sourceAuditScope": "No-load test captures rotational/core and copper losses; blocked-rotor approximate equivalent series losses mainly copper."
   },
   {
     "type": "THEORY",
@@ -4098,7 +4225,12 @@ const vaultData = [
     "note": "Long shunt field spans terminals; short shunt field spans armature terminals. Series winding current differs.",
     "trap": "Apply motor or generator KVL signs correctly.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/dc-machines-introduction.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/dc-machines-introduction.html",
+    "sourceAuditScope": "Long shunt spans armature plus series winding; short shunt spans armature alone."
   },
   {
     "type": "THEORY",
@@ -4125,7 +4257,12 @@ const vaultData = [
     "note": "Equality of variable copper loss and constant losses is a common simplified optimum condition.",
     "trap": "Exact shunt current and brush losses can change the optimum.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/transformer-efficiency-autotransformers.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/transformer-efficiency-autotransformers.html",
+    "sourceAuditScope": "For fixed voltage, PF and constant loss plus squared load-dependent copper loss model, differentiate efficiency to obtain equality at unconstrained optimum."
   },
   {
     "type": "THEORY",
@@ -4947,11 +5084,18 @@ const vaultData = [
     "title": "DC motor starting resistance",
     "formula": "$$I_{a,0}=\\frac{V_t}{R_a+R_s},\\quad R_s=\\frac{V_t}{I_{a,0}}-R_a$$",
     "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification.",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "equation-crosschecked",
     "trap": "At startup back EMF is zero; neglect brush drop only if stated.",
     "practiceQ": "For an ideal DC motor model with 120 V supply, 0.5 Ω armature resistance and maximum starting current 20 A, find series starting resistance.",
     "howToUse": "At standstill Eb=0; Rs=120/20−0.5=5.5 Ω.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/revision-notes/electric-drives.html",
+      "https://www.engineeringdevotion.com/revision-notes/electrical-machines.html"
+    ],
+    "formulaEvidenceScope": "At zero back EMF, quasi-steady armature current V/(Ra+Rs); solve for series resistance. Excludes inductance transient and starter rating design.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -4960,11 +5104,17 @@ const vaultData = [
     "title": "Transformer short-circuit test (single phase)",
     "formula": "$$R_e=\\frac{P_{sc}}{I_{sc}^2},\\quad Z_e=\\frac{V_{sc}}{I_{sc}},\\quad X_e=\\sqrt{Z_e^2-R_e^2}$$",
     "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification.",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "equation-crosschecked",
     "trap": "Refer all equivalent parameters to tested winding; three-phase test needs conversion.",
     "practiceQ": "A single-phase transformer short-circuit test gives 10 V, 5 A and 30 W. Find referred R, Z and X.",
     "howToUse": "R=30/25=1.2 Ω; Z=10/5=2 Ω; X=√(4−1.44)=1.6 Ω.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electrical-machines/lecture/transformer-open-short-testing.html"
+    ],
+    "formulaEvidenceScope": "Same-side measured RMS voltage/current/watts yield referred magnitude and resistance, then reactance by squared difference.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -4973,11 +5123,18 @@ const vaultData = [
     "title": "Open-delta transformer bank capacity",
     "formula": "$$S_{VV}=\\sqrt3 S_{\\rm unit},\\quad S_{VV}/S_{\\Delta\\Delta}=1/\\sqrt3$$",
     "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification.",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "equation-crosschecked",
     "trap": "Open-delta bank is 57.7% of three-unit closed-delta capacity, not two-thirds.",
     "practiceQ": "Two identical 25 kVA units form an ideal balanced open-delta bank. Find bank rating.",
     "howToUse": "S=√3×25≈43.30 kVA; compare closed-delta 75 kVA.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electrical-machines/lecture/transformer-open-delta-vector-groups.html",
+      "https://www.engineeringdevotion.com/electrical-handbook/three-phase-transformers.html"
+    ],
+    "formulaEvidenceScope": "Balanced open delta rated √3 times one transformer rating, versus 3 times in closed delta; ratio 1/√3.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -5280,11 +5437,18 @@ const vaultData = [
     "title": "Multinomial distribution",
     "formula": "$$P=\\frac{n!}{\\prod_i r_i!}\\prod_i p_i^{r_i},\\quad \\sum_i r_i=n,\\quad\\sum_i p_i=1$$",
     "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification.",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "equation-crosschecked",
     "trap": "Counts sum to n and probabilities sum to one; categories must be mutually exclusive.",
     "practiceQ": "Three independent trials have category probabilities 0.2,0.3,0.5. Find probability of one result in each category.",
     "howToUse": "3!/(1!1!1!)×0.2×0.3×0.5=0.18.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidenceReferences": [
+      "https://online.stat.psu.edu/stat504/Lesson01",
+      "https://online.stat.psu.edu/stat504/Lesson02"
+    ],
+    "formulaEvidenceScope": "Independent identical categorical trials; number of ordered sequences with counts r_i is n!/product r_i!, multiplied by common sequence probability. Counts sum to n and probabilities to unity.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -5319,10 +5483,14 @@ const vaultData = [
     "howToUse": "Vdc=40/π=12.732 V.",
     "prcTosGroup": "EE-D",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group D (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "Use peak Vm, not RMS input; assumes ideal unfiltered rectification."
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
+    "trap": "Use peak Vm, not RMS input; assumes ideal unfiltered rectification.",
+    "formulaEvidenceReferences": [
+      "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Laboratory_Manual_-_Semiconductor_Devices_-_Theory_and_Application_%28Fiore%29/13%3A_Full-wave_Bridge_Rectifier/13.1%3A_Theory_Overview"
+    ],
+    "formulaEvidenceScope": "Ideal bridge flips negative half-cycle. Integrating Vm|sin θ| over 2π gives 2Vm/π; squaring removes sign and mean sin²=1/2, hence RMS Vm/√2. No filter or diode drops."
   },
   {
     "type": "FORMULA",
@@ -5335,10 +5503,14 @@ const vaultData = [
     "howToUse": "m=(8−2)/(8+2)=0.6 or 60%.",
     "prcTosGroup": "EE-D",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group D (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "Envelope formula assumes conventional non-overmodulated AM; bandwidth uses highest modulating frequency."
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
+    "trap": "Envelope formula assumes conventional non-overmodulated AM; bandwidth uses highest modulating frequency.",
+    "formulaEvidenceReferences": [
+      "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_I_-_Radio_Systems_%28Steer%29/02%3A_Modulation/2.04%3A_Analog_Modulation"
+    ],
+    "formulaEvidenceScope": "Single-tone AM envelope A(1±m) when 0≤m≤1 gives difference/sum; product-to-sum yields sidebands fc±fm and width 2fm."
   },
   {
     "type": "FORMULA",
@@ -5411,10 +5583,14 @@ const vaultData = [
     "howToUse": "Is=120×5/200=3 A.",
     "prcTosGroup": "EE-H",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group H (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "Never open a live CT secondary; ideal ratio ignores burden and saturation."
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
+    "trap": "Never open a live CT secondary; ideal ratio ignores burden and saturation.",
+    "formulaEvidenceReferences": [
+      "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers"
+    ],
+    "formulaEvidenceScope": "Ideal ampere-turn balance Np Ip=Ns Is in magnitudes; CT excitation and burden error neglected. Never open energized CT secondary."
   },
   {
     "type": "FORMULA",
@@ -5427,10 +5603,14 @@ const vaultData = [
     "howToUse": "T=12/(1+12×0.25)=3.",
     "prcTosGroup": "EE-H",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group H (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "Negative feedback has plus in denominator; verify stability separately."
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
+    "trap": "Negative feedback has plus in denominator; verify stability separately.",
+    "formulaEvidenceReferences": [
+      "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_%28Hallauer%29/16%3A_Introduction_to_System_Stability_-_Time-Response_Criteria/16.06%3A_Open-Loop_Transfer_Functions_and_Loci_of_Roots"
+    ],
+    "formulaEvidenceScope": "Single negative feedback loop; Y=G(R-HY), hence Y/R=G/(1+GH), subject to well-defined denominator."
   },
   {
     "type": "FORMULA",
@@ -5443,12 +5623,15 @@ const vaultData = [
     "howToUse": "ωn=√25=5 rad/s; ζ=6/(2×5)=0.6.",
     "prcTosGroup": "EE-H",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group H (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_%28Iqbal%29/02%3A_Transfer_Function_Models/2.01%3A_System_Poles_and_Zeros",
-    "formulaEvidenceScope": "Relevant textbook section identified; full independent equation audit pending.",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "Match normalized denominator coefficients; natural frequency is rad/s."
+    "formulaEvidenceScope": "Standard no-zero second-order form with DC gain K; multiplying unity-gain prototype by K leaves poles unchanged. Match coefficients 2ζωn and ωn².",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
+    "trap": "Match normalized denominator coefficients; natural frequency is rad/s.",
+    "formulaEvidenceReferences": [
+      "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_%28Iqbal%29/04%253A_Control_System_Design_Objectives/4.02%253A_Transient_Response_Improvement"
+    ]
   },
   {
     "type": "FORMULA",
@@ -5522,10 +5705,14 @@ const vaultData = [
     "howToUse": "η=240/(800×2)=0.15=15%.",
     "prcTosGroup": "ESAS-A",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group A (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "Use incident irradiance times illuminated area; operating-point output matters."
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
+    "trap": "Use incident irradiance times illuminated area; operating-point output matters.",
+    "formulaEvidenceReferences": [
+      "https://www.energy.gov/cmei/systems/solar-photovoltaic-performance-and-efficiency-basics"
+    ],
+    "formulaEvidenceScope": "Output electrical watts divided by incident irradiance times active area; P=VI at the operating point. Not necessarily maximum-power efficiency unless measured there."
   },
   {
     "type": "FORMULA",
@@ -5593,10 +5780,14 @@ const vaultData = [
     "howToUse": "AB=0, NOT(0)=1; equivalently NOT A OR NOT B=0 OR 1=1.",
     "prcTosGroup": "ESAS-C",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group C (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "Boolean addition is OR, not ordinary arithmetic; complement entire expression."
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
+    "trap": "Boolean addition is OR, not ordinary arithmetic; complement entire expression.",
+    "formulaEvidenceReferences": [
+      "https://www.allaboutcircuits.com/TEXTBOOK/digital/chpt-7/demorgans-theorems/"
+    ],
+    "formulaEvidenceScope": "De Morgan identities confirmed by complementing each input and swapping AND/OR. Absorption A+AB=A(1+B)=A, independently checked for all four Boolean pairs."
   },
   {
     "type": "FORMULA",
@@ -5609,10 +5800,15 @@ const vaultData = [
     "howToUse": "q=5/1024=4.8828125 mV.",
     "prcTosGroup": "ESAS-C",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group C (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "2^n codes; distinguish step size from endpoint calibration convention."
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
+    "trap": "2^n codes; distinguish step size from endpoint calibration convention.",
+    "formulaEvidenceReferences": [
+      "https://www.analog.com/en/resources/technical-articles/types-of-adcs-and-dacs.html",
+      "https://wiki.analog.com/university/courses/electronics/text/chapter-20"
+    ],
+    "formulaEvidenceScope": "Ideal N-bit converter uses 2^N codes and LSB full-scale span divided by 2^N; distinguish endpoint calibration convention."
   },
   {
     "type": "FORMULA",
