@@ -179,7 +179,22 @@ export function pythonRequests(items,batch,choices){
    return plan&&expandedApplicability(plan,stem)?[{id:q.id,plan,choices:choices(q.question)}]:[];
  });
 }
-export async function pythonBatch(records,{url,secret,fetcher=globalThis.fetch,timeoutMs=2500,sign}={}){
+// Match the signed endpoint's ten-record limit; retain successful chunks.
+export function directPlanSubject(plan){
+ const ids=plan?.relations||[];
+ if(ids.some(id=>['ellipse_focal_distance','hyperbola_focal_distance','conditional_probability','ap_nth','ap_sum','gp_sum','right_triangle','triangle_area','rectangle_area'].includes(id)))return 'MATH';
+ if(ids.some(id=>['hydrostatic_gauge_pressure','carnot_efficiency','shaft_power','incompressible_flow','kinetic_energy','axial_stress','axial_strain','hooke_axial','thermal_free_expansion','pump_input','turbine_output'].includes(id)))return 'ESAS';
+ return 'EE';
+}
+export async function pythonBatch(records,options={}){
+ if(records.length<=10)return pythonBatchChunk(records,options);
+ if(records.length>40||new Set(records.map(r=>r.id)).size!==records.length)return {status:'invalid-batch',results:new Map()};
+ const chunks=[];for(let i=0;i<records.length;i+=10)chunks.push(records.slice(i,i+10));
+ const parts=await Promise.all(chunks.map(chunk=>pythonBatchChunk(chunk,options)));
+ const results=new Map(parts.flatMap(part=>[...part.results]));
+ return {status:parts.every(p=>p.status==='completed')?'completed':results.size?'partial':parts.every(p=>p.status===parts[0].status)?parts[0].status:'unavailable',results};
+}
+async function pythonBatchChunk(records,{url,secret,fetcher=globalThis.fetch,timeoutMs=2500,sign}={}){
  if(!records.length)return {status:'no-supported-plans',results:new Map()};
  if(!url||!secret||secret.length<32)return {status:'not-configured',results:new Map()};
  try{
@@ -191,10 +206,11 @@ export async function pythonBatch(records,{url,secret,fetcher=globalThis.fetch,t
    if(!resp.ok)return {status:'unavailable',results:new Map()};
    const payload=await resp.json(),results=new Map();
    if(!Array.isArray(payload?.results))return {status:'invalid-response',results};
+   const expectedById=new Map(records.map(r=>[r.id,r]));
    const counts=new Map();
    for(const r of payload.results){if(r&&typeof r.id==='string')counts.set(r.id,(counts.get(r.id)||0)+1);}
    for(const r of payload.results){
-      const expected=records.find(x=>x.id===r?.id);
+      const expected=expectedById.get(r?.id);
       if(!expected||counts.get(r.id)!==1||results.has(r.id))continue;
       if(r.status==='missing-information'&&Array.isArray(r.missing)&&r.missing.length<=10&&r.missing.every(x=>typeof x==='string'&&/^[a-z][a-z_]{0,49}$/.test(x))){results.set(r.id,{status:r.status,missing:r.missing});continue;}
       if(r.status==='unsupported-or-invalid'){results.set(r.id,{status:r.status});continue;}

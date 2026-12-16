@@ -19,6 +19,7 @@ on:
       - 'tests/v3-formula-expansion.test.mjs'
       - 'tests/v3-consolidated-holdout.test.mjs'
       - 'tests/v3-next-expansion.test.mjs'
+      - 'tests/v3-interpretation-batch.test.mjs'
       - 'tests/test_v3_preview.py'
       - 'api/solve.js'
       - 'tools/owner*.py'
@@ -57,4 +58,4 @@ jobs:
           python -m unittest discover -s tests -p 'test_symbolic*.py' -v
           python -m unittest discover -s tests -p 'test_v3_extended_integration.py' -v
           python -m unittest discover -s tests -p 'test_vault_v3.py' -v
-          node --test tests/v3-fresh-text-qa.test.mjs tests/v3-formula-expansion.test.mjs tests/v3-consolidated-holdout.test.mjs tests/v3-next-expansion.test.mjs
+          node --test tests/v3-fresh-text-qa.test.mjs tests/v3-formula-expansion.test.mjs tests/v3-consolidated-holdout.test.mjs tests/v3-next-expansion.test.mjs tests/v3-interpretation-batch.test.mjs

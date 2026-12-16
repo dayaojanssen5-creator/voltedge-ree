@@ -12,7 +12,7 @@ function veV3SymbolCanonical(value){
 function veV3OcrEvidencePart(value){
  const source=veV3SymbolCanonical(value).replace(/^\s*(?:[vVtT][.]?\s+)?\d{1,4}[.)]\s+/,'');
  // Case-sensitive SI units and explicit compound-unit notation.
- const atom=/(?:°[CF]|[°′″%]|(?:da|[QRYZEPTGMkhdcmunpµfazyrq])?(?:ohms?|Wb|Hz|VA|var|Wh|Ah|Pa|Bq|Gy|Sv|kat|mol|rad|sr|lm|lx|eV|cd|bit|V|A|W|F|H|Ω|S|T|J|N|C|K|L|l|m|s|g)|volts?|amperes?|amps?|watts?|hertz|farads?|henries|henry|joules?|newtons?|dBm|dBW|dB|rpm|rps|min|hr|h|day|turns?|bar|atm|psi|hp|BTU|btu|cal|ft|in|yd|lb)(?:\^[+-]?\d+|[23])?/u.source;
+ const atom=/(?:°[CF]|[°′″%]|(?:da|[QRYZEPTGMkhdcmunpµfazyrq])?(?:ohms?|Wb|Hz|VA|var|Wh|Ah|Pa|Bq|Gy|Sv|kat|mol|rad|sr|lm|lx|eV|cd|bit|V|A|W|F|H|Ω|S|T|J|N|C|K|L|l|m|s|g)|volts?|amperes?|amps?|watts?|hertz|farads?|henries|henry|joules?|newtons?|dBm|dBW|dB|pu|rpm|rps|min|hr|h|day|turns?|bar|atm|psi|hp|BTU|btu|cal|ft|in|yd|lb)(?:\^[+-]?\d+|[23])?/u.source;
  const unit=atom+'(?:[ \\t]*[·⋅*/×][ \\t]*'+atom+')*';
  const mantissa=/[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)/u.source;
  const numeric=new RegExp('(?<![\\p{L}\\p{N}_.^])('+mantissa+')(?:(?:[eE]([+-]?\\d+))|(?:[ \\t]*[×xX*][ \\t]*10[ \\t]*\\^[ \\t]*([+-]?\\d+)))?(?:[ \\t]*('+unit+')(?![\\p{L}\\p{N}_^]))?','gu');
@@ -30,7 +30,7 @@ function veV3OcrEvidencePart(value){
  const labels=[...source.matchAll(/(?<![\p{L}\p{N}_])([A-Za-z](?:_[A-Za-z0-9]+|[A-Za-z0-9]{0,4})?)\s*(?==)/gu)].map(m=>'label:'+m[1]);
  const operators=[...source.matchAll(/(?<=\d)[+-](?=\d)/g)].map(m=>'operator:'+m[0]);
  symbols.push(...labels,...operators);
- const qualifiers=[...source.toLowerCase().matchAll(/\b(?:peak[- ]to[- ]peak|normally\s+(?:open|closed)|(?:in|out of)\s+phase|(?:line|phase)\s+(?:voltage|current)|not|except|leading|lagging|primary|secondary|series|parallel|increase|decrease|minimum|maximum|gauge|absolute|atmospheric|pressurized|semimajor|semiminor|ac|dc|rms|peak)\b/g)].map(m=>m[0].replace(/\s+/g,' '));
+ const qualifiers=[...source.toLowerCase().matchAll(/\b(?:peak[- ]to[- ]peak|normally\s+(?:open|closed)|(?:in|out of)\s+phase|(?:line|phase)\s+(?:voltage|current)|not|except|leading|lagging|primary|secondary|series|parallel|increase|decrease|minimum|maximum|gauge|absolute|atmospheric|pressurized|semimajor|semiminor|semitransverse|semiconjugate|nonlinear|linear|irreversible|reversible|instantaneous|ideal|nonideal|non-ideal|joint|conditional|ac|dc|rms|peak)\b/g)].map(m=>m[0].replace(/\s+/g,' '));
  return {tokens,symbols,qualifiers};
 }
 function veV3OcrTokens(value){return veV3OcrEvidencePart(value).tokens;}

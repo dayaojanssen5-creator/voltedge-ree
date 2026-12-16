@@ -1147,7 +1147,7 @@ export default async function handler(req, res) {
           const computed=result.results.get(record.id),original=batch.find(q=>q.id===record.id);
           if(!Number.isFinite(computed?.value)||!original)continue;
           const evidence=screened.evidence.get(record.id);
-          const p=pythonV3.applyPythonPrimary({batchId:record.id,question:original.question,subject:'EE',itemType:'FORMULA',answer:'',scanStatus:'OK',quickOnly:true,pythonInputEvidence:evidence,required:record.plan.target,givens:Object.entries(record.plan.givens).map(([k,v])=>k.replaceAll('_',' ')+': '+v.value+' '+v.unit).join('; ')},computed,original,printedChoices);
+          const p=pythonV3.applyPythonPrimary({batchId:record.id,question:original.question,subject:pythonV3.directPlanSubject(record.plan),itemType:'FORMULA',answer:'',scanStatus:'OK',quickOnly:true,pythonInputEvidence:evidence,required:record.plan.target,givens:Object.entries(record.plan.givens).map(([k,v])=>k.replaceAll('_',' ')+': '+v.value+' '+v.unit).join('; ')},computed,original,printedChoices);
           if(p.answerSource!=='python')continue;
           const detail=sourceFallbackV3.directStudyDetails(record,computed,evidence);
           directResults.push({...p,...detail,pythonDirect:true,verificationStatus:computed.status==='unique-match'?'python-direct-source-conditional':p.verificationStatus});
