@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VoltEdge Vault Practice — Development Preview</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#101827;color:#f1f5f9}*{box-sizing:border-box}body{margin:0}main{max-width:680px;margin:auto;padding:24px 16px}h1{font-size:1.45rem;margin:0 0 8px}h2{font-size:1.1rem;line-height:1.55}p{line-height:1.6}small,.muted{color:#b0bdd0}label{display:block;margin:16px 0 6px}select,button{font:inherit;color:inherit;background:#1a2639;border:1px solid #43536d;border-radius:10px;padding:12px;max-width:100%}select{width:100%}button{cursor:pointer;min-height:44px;text-align:left;overflow-wrap:anywhere}button:focus-visible,select:focus-visible{outline:3px solid #7dd3fc;outline-offset:3px}button:disabled{cursor:default;opacity:1}.choice{display:block;width:100%;margin:8px 0}.choice.correct{border-color:#4ade80;background:#143725}.choice.incorrect{border-color:#f87171;background:#47242b}.card{background:#1a2639;border:1px solid #35445b;border-radius:14px;padding:18px;margin-top:18px}#feedback h3{font-size:1rem;color:#7dd3fc}#feedback ol{padding-left:22px}#feedback li{margin:8px 0;line-height:1.5;overflow-wrap:anywhere}.nav{display:flex;gap:8px;margin-top:16px}.nav button{flex:1;text-align:center}button:disabled:not(.choice){opacity:.45}.answer{color:#86efac;font-weight:700;overflow-wrap:anywhere}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>VoltEdge Vault Practice</h1><p class="muted">Development preview · Draft questions and solutions awaiting independent verification. Not a production quiz.</p>
+<p id="status" role="status">Loading questions…</p>
+<section id="practice" hidden><label for="topic">Formula entry</label><select id="topic"></select>
+<div class="card"><p id="counter" class="muted"></p><h2 id="question"></h2><div id="choices" aria-label="Answer choices"></div><p id="hint" class="muted">Choose one answer to reveal the formula and worked solution.</p>
+<section id="feedback" hidden aria-live="polite"></section>
+<div class="nav"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+<button id="reset" type="button" style="margin-top:12px">Retry this question</button></div></section></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let entries=[],entryIndex=0,questionIndex=0;
+const answers=new Map();
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function current(){return entries[entryIndex].questions[questionIndex];}
+function render(){
+ const e=entries[entryIndex],q=current(),selected=answers.get(q.id),answered=selected!==undefined;
+ $('counter').textContent='Question '+(questionIndex+1)+' of '+e.questions.length+' · New practice drafts';
+ $('question').textContent=q.question;
+ $('choices').replaceChildren();
+ q.choices.forEach(c=>{const b=el('button',c.key+'. '+c.text,'choice');b.type='button';b.disabled=answered;b.setAttribute('aria-pressed',String(selected===c.key));
+ if(answered&&c.key===q.correctChoice)b.classList.add('correct');
+ if(answered&&selected===c.key&&c.key!==q.correctChoice)b.classList.add('incorrect');
+ b.addEventListener('click',()=>{if(answers.has(q.id))return;answers.set(q.id,c.key);render();$('feedback').focus();});$('choices').append(b);});
+ const f=$('feedback');f.replaceChildren();f.hidden=!answered;$('hint').hidden=answered;$('reset').hidden=!answered;
+ if(answered){f.tabIndex=-1;f.append(el('h3',selected===q.correctChoice?'Correct!':'Not quite — correct answer: '+q.correctChoice));
+ f.append(el('h3','Formula / rule used'),el('p',q.formula),el('h3','How to approach'),el('p',q.howToApproach),el('h3','Step-by-step solution'));
+ const ol=el('ol');q.solutionSteps.forEach(s=>ol.append(el('li',s)));f.append(ol,el('h3','Final answer'),el('p',q.finalAnswer,'answer'));}
+ $('prev').disabled=questionIndex===0;$('next').disabled=questionIndex===e.questions.length-1;
+}
+$('topic').addEventListener('change',()=>{entryIndex=Number($('topic').value);questionIndex=0;render();});
+$('prev').addEventListener('click',()=>{if(questionIndex>0){questionIndex--;render();}});
+$('next').addEventListener('click',()=>{if(questionIndex<entries[entryIndex].questions.length-1){questionIndex++;render();}});
+$('reset').addEventListener('click',()=>{answers.delete(current().id);render();$('choices').querySelector('button')?.focus();});
+fetch('./foundation-batch-01.json').then(r=>{if(!r.ok)throw Error('Could not load question file');return r.json();}).then(d=>{
+ entries=d.entries.filter(e=>e.questions.length&&e.questions.every(q=>q.choices?.length===4&&q.correctChoice&&q.formula&&q.solutionSteps?.length));
+ if(!entries.length)throw Error('No compatible questions');
+ entries.forEach((e,i)=>{const opt=el('option',e.cat+' · '+e.title);opt.value=String(i);$('topic').append(opt);});
+ $('status').textContent=entries.reduce((n,e)=>n+e.questions.length,0)+' draft practice questions available';$('practice').hidden=false;render();
+}).catch(e=>{$('status').textContent='Preview unavailable: '+e.message;});
+</script></body></html>
