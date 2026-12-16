@@ -1,0 +1,3410 @@
+{
+  "schemaVersion": 1,
+  "status": "question-writing phase only; solutions, independent review and integration pending",
+  "sourceVaultBlob": "e3484e87c1ddc8b29baa084e2fe423a3efa2c50b",
+  "createdDate": "2026-12-16",
+  "questionCount": 122,
+  "entries": [
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Derivatives of Common Functions & Chain Rule",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F59-2",
+          "approach": "nested trigonometric chain",
+          "question": "Differentiate y=sin(3x²) with respect to x.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3x cos(3x²)"
+            },
+            {
+              "key": "B",
+              "text": "6x cos(3x²)"
+            },
+            {
+              "key": "C",
+              "text": "6x sin(3x²)"
+            },
+            {
+              "key": "D",
+              "text": "cos(6x)"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F59-3",
+          "approach": "logarithmic chain",
+          "question": "Find d/dx ln(1+x²).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2x/(1+x²)"
+            },
+            {
+              "key": "B",
+              "text": "1/(1+x²)"
+            },
+            {
+              "key": "C",
+              "text": "2x ln(1+x²)"
+            },
+            {
+              "key": "D",
+              "text": "2/(1+x²)"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F59-4",
+          "approach": "exponential rate",
+          "question": "A current follows i(t)=8e^(−2t) A. Find di/dt at t=0.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "16 A/s"
+            },
+            {
+              "key": "B",
+              "text": "8 A/s"
+            },
+            {
+              "key": "C",
+              "text": "−4 A/s"
+            },
+            {
+              "key": "D",
+              "text": "−16 A/s"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F59-5",
+          "approach": "implicit derivative",
+          "question": "For x²+y²=25, find dy/dx at (3,4).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3/4"
+            },
+            {
+              "key": "B",
+              "text": "−4/3"
+            },
+            {
+              "key": "C",
+              "text": "−3/4"
+            },
+            {
+              "key": "D",
+              "text": "4/3"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "L'Hôpital's Rule for Indeterminate Limits",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F60-2",
+          "approach": "infinity over infinity",
+          "question": "Evaluate lim x→∞ ln(x)/x.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0"
+            },
+            {
+              "key": "B",
+              "text": "1"
+            },
+            {
+              "key": "C",
+              "text": "∞"
+            },
+            {
+              "key": "D",
+              "text": "−1"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F60-3",
+          "approach": "repeated differentiation",
+          "question": "Evaluate lim x→0 (e^x−1−x)/x².",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1"
+            },
+            {
+              "key": "B",
+              "text": "0"
+            },
+            {
+              "key": "C",
+              "text": "2"
+            },
+            {
+              "key": "D",
+              "text": "1/2"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Standard Integration Formulas & Integration by Parts",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F61-2",
+          "approach": "polynomial and logarithmic rule",
+          "question": "Find ∫(3x²+2/x) dx for x>0.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "x³+x⁻²+C"
+            },
+            {
+              "key": "B",
+              "text": "6x+2ln x+C"
+            },
+            {
+              "key": "C",
+              "text": "x³+2x+C"
+            },
+            {
+              "key": "D",
+              "text": "x³+2ln x+C"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F61-3",
+          "approach": "trigonometric definite integral",
+          "question": "Evaluate ∫₀^(π/2) cos x dx.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0"
+            },
+            {
+              "key": "B",
+              "text": "π/2"
+            },
+            {
+              "key": "C",
+              "text": "1"
+            },
+            {
+              "key": "D",
+              "text": "−1"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F61-4",
+          "approach": "integration by parts logarithm",
+          "question": "Find ∫ln x dx for x>0.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "ln x/x+C"
+            },
+            {
+              "key": "B",
+              "text": "x ln x−x+C"
+            },
+            {
+              "key": "C",
+              "text": "x ln x+x+C"
+            },
+            {
+              "key": "D",
+              "text": "(ln x)²/2+C"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F61-5",
+          "approach": "repeated integration by parts",
+          "question": "Find ∫x²e^x dx.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "e^x(x²−2x+2)+C"
+            },
+            {
+              "key": "B",
+              "text": "e^x(x²+2x+2)+C"
+            },
+            {
+              "key": "C",
+              "text": "x²e^x+C"
+            },
+            {
+              "key": "D",
+              "text": "e^x(x²−2x)+C"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Differential equations",
+      "title": "First-Order Linear Differential Equation",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F62-2",
+          "approach": "variable coefficient integrating factor",
+          "question": "Solve y′+y/x=2 for x>0, with y(1)=0.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "y=2x−2"
+            },
+            {
+              "key": "B",
+              "text": "y=x+1/x"
+            },
+            {
+              "key": "C",
+              "text": "y=x−1/x"
+            },
+            {
+              "key": "D",
+              "text": "y=1−1/x"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F62-3",
+          "approach": "nonconstant forcing",
+          "question": "Solve y′+y=e^(−t) with y(0)=2.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "y=2e^(−t)"
+            },
+            {
+              "key": "B",
+              "text": "y=(t+2)e^(−t)"
+            },
+            {
+              "key": "C",
+              "text": "y=t+2"
+            },
+            {
+              "key": "D",
+              "text": "y=(t−2)e^(−t)"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Differential equations",
+      "title": "Second-Order Homogeneous Linear ODE (Constant Coeff.)",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F63-4",
+          "approach": "initial values distinct roots",
+          "question": "Solve y″−y=0 with y(0)=0 and y′(0)=2.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "y=e^t+e^(−t)"
+            },
+            {
+              "key": "B",
+              "text": "y=e^t−e^(−t)"
+            },
+            {
+              "key": "C",
+              "text": "y=2e^t"
+            },
+            {
+              "key": "D",
+              "text": "y=2cos t"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F63-5",
+          "approach": "repeated root initial values",
+          "question": "Solve y″+6y′+9y=0 with y(0)=2 and y′(0)=1.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "y=(2+7t)e^(−3t)"
+            },
+            {
+              "key": "B",
+              "text": "y=(2+t)e^(−3t)"
+            },
+            {
+              "key": "C",
+              "text": "y=(2−5t)e^(−3t)"
+            },
+            {
+              "key": "D",
+              "text": "y=2e^(−3t)"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Transforms",
+      "title": "Laplace Transform Table (Board Exam Essentials)",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F64-4",
+          "approach": "time delay",
+          "question": "Find unilateral Laplace transform of u(t−2), the unit step delayed by 2.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "e^(−2s)/s"
+            },
+            {
+              "key": "B",
+              "text": "e^(2s)/s"
+            },
+            {
+              "key": "C",
+              "text": "1/(s+2)"
+            },
+            {
+              "key": "D",
+              "text": "2/s"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F64-5",
+          "approach": "inverse partial fractions",
+          "question": "Find inverse unilateral Laplace transform of 1/[(s+1)(s+3)].",
+          "choices": [
+            {
+              "key": "A",
+              "text": "(e^(−t)+e^(−3t))/2"
+            },
+            {
+              "key": "B",
+              "text": "e^(−4t)"
+            },
+            {
+              "key": "C",
+              "text": "e^(−t)−e^(−3t)"
+            },
+            {
+              "key": "D",
+              "text": "(e^(−t)−e^(−3t))/2"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Linear algebra",
+      "title": "Vector Dot Product & Cross Product",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F65-2",
+          "approach": "angle from dot product",
+          "question": "Find the angle between vectors (1,0,0) and (1,1,0).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "90°"
+            },
+            {
+              "key": "B",
+              "text": "60°"
+            },
+            {
+              "key": "C",
+              "text": "30°"
+            },
+            {
+              "key": "D",
+              "text": "45°"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F65-3",
+          "approach": "cross product orientation",
+          "question": "Find (2,0,0)×(0,3,0).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "(0,0,−6)"
+            },
+            {
+              "key": "B",
+              "text": "(6,0,0)"
+            },
+            {
+              "key": "C",
+              "text": "(0,0,6)"
+            },
+            {
+              "key": "D",
+              "text": "(0,6,0)"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F65-4",
+          "approach": "projection",
+          "question": "Find scalar projection of (3,4,0) onto vector (0,2,0).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8"
+            },
+            {
+              "key": "B",
+              "text": "4"
+            },
+            {
+              "key": "C",
+              "text": "3"
+            },
+            {
+              "key": "D",
+              "text": "5"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F65-5",
+          "approach": "area from cross product",
+          "question": "Find triangle area spanned by vectors (4,0,0) and (0,5,0) from common vertex.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10 square units"
+            },
+            {
+              "key": "B",
+              "text": "20 square units"
+            },
+            {
+              "key": "C",
+              "text": "9 square units"
+            },
+            {
+              "key": "D",
+              "text": "4.5 square units"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Linear algebra",
+      "title": "Matrices: 2×2 Determinant, Inverse & Cramer's Rule",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F66-4",
+          "approach": "singularity parameter",
+          "question": "For what k is matrix [[k,2],[3,6]] singular?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "3"
+            },
+            {
+              "key": "C",
+              "text": "1"
+            },
+            {
+              "key": "D",
+              "text": "6"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F66-5",
+          "approach": "inverse matrix",
+          "question": "Find inverse of [[2,1],[1,1]].",
+          "choices": [
+            {
+              "key": "A",
+              "text": "[[2,−1],[−1,1]]"
+            },
+            {
+              "key": "B",
+              "text": "[[1,−1],[−1,2]]"
+            },
+            {
+              "key": "C",
+              "text": "[[1,1],[1,2]]"
+            },
+            {
+              "key": "D",
+              "text": "[[−1,1],[1,−2]]"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Probability",
+      "title": "Permutations, Combinations & Binomial Probability",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F67-2",
+          "approach": "ordered arrangements",
+          "question": "How many ways can three distinct positions be assigned from eight distinct applicants?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "56"
+            },
+            {
+              "key": "B",
+              "text": "336"
+            },
+            {
+              "key": "C",
+              "text": "512"
+            },
+            {
+              "key": "D",
+              "text": "24"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F67-3",
+          "approach": "repeated items",
+          "question": "How many distinct arrangements of the letters LEVEL are possible?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "30"
+            },
+            {
+              "key": "B",
+              "text": "120"
+            },
+            {
+              "key": "C",
+              "text": "60"
+            },
+            {
+              "key": "D",
+              "text": "20"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F67-4",
+          "approach": "exact binomial",
+          "question": "Four independent trials each have success probability 0.5. Find probability of exactly three successes.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.0625"
+            },
+            {
+              "key": "B",
+              "text": "0.5"
+            },
+            {
+              "key": "C",
+              "text": "0.375"
+            },
+            {
+              "key": "D",
+              "text": "0.25"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F67-5",
+          "approach": "complement binomial",
+          "question": "Three independent devices each have 0.1 failure probability. Find probability at least one fails.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.729"
+            },
+            {
+              "key": "B",
+              "text": "0.300"
+            },
+            {
+              "key": "C",
+              "text": "0.271"
+            },
+            {
+              "key": "D",
+              "text": "0.001"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Statistics",
+      "title": "Normal Distribution Z-Score & Sample Variance",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F68-2",
+          "approach": "reverse z score",
+          "question": "A normal variable has mean 50 and SD 8. Find value corresponding to z=−1.5.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "38"
+            },
+            {
+              "key": "B",
+              "text": "62"
+            },
+            {
+              "key": "C",
+              "text": "48.5"
+            },
+            {
+              "key": "D",
+              "text": "42"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F68-3",
+          "approach": "sample variance",
+          "question": "Find sample variance of observations 2, 4, 6.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8/3"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "16"
+            },
+            {
+              "key": "D",
+              "text": "4"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F68-4",
+          "approach": "probability from CDF",
+          "question": "For standard normal Z, Φ(1)=0.8413. Find P(Z>1).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.8413"
+            },
+            {
+              "key": "B",
+              "text": "0.6826"
+            },
+            {
+              "key": "C",
+              "text": "0.1587"
+            },
+            {
+              "key": "D",
+              "text": "0.5000"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F68-5",
+          "approach": "two-sided central area",
+          "question": "Given Φ(2)=0.9772, find P(−2<Z<2).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.9772"
+            },
+            {
+              "key": "B",
+              "text": "0.9544"
+            },
+            {
+              "key": "C",
+              "text": "0.0456"
+            },
+            {
+              "key": "D",
+              "text": "0.0228"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Differentiation Product and Quotient Rules",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F132-4",
+          "approach": "product with chain",
+          "question": "Differentiate x e^(2x).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "e^(2x)(1+2x)"
+            },
+            {
+              "key": "B",
+              "text": "2xe^(2x)"
+            },
+            {
+              "key": "C",
+              "text": "e^(2x)(1+x)"
+            },
+            {
+              "key": "D",
+              "text": "2e^(2x)"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F132-5",
+          "approach": "quotient with trigonometry",
+          "question": "Differentiate sin x/x for x≠0.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "cos x/x"
+            },
+            {
+              "key": "B",
+              "text": "(sin x−x cos x)/x²"
+            },
+            {
+              "key": "C",
+              "text": "(cos x−sin x)/x"
+            },
+            {
+              "key": "D",
+              "text": "(x cos x−sin x)/x²"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Critical Points, Extrema and Inflection Points",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F133-2",
+          "approach": "second derivative classification",
+          "question": "Classify x=0 and x=2 for f(x)=x³−3x².",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0 local min; 2 local max"
+            },
+            {
+              "key": "B",
+              "text": "both minima"
+            },
+            {
+              "key": "C",
+              "text": "both inflection points"
+            },
+            {
+              "key": "D",
+              "text": "0 local max; 2 local min"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F133-3",
+          "approach": "stationary inflection",
+          "question": "For f(x)=x³, classify x=0.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "strict local maximum"
+            },
+            {
+              "key": "B",
+              "text": "strict local minimum"
+            },
+            {
+              "key": "C",
+              "text": "stationary inflection point"
+            },
+            {
+              "key": "D",
+              "text": "not stationary"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F133-4",
+          "approach": "absolute extrema",
+          "question": "Find absolute maximum of f(x)=x²−4x+1 on [0,3].",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−3 at x=2"
+            },
+            {
+              "key": "B",
+              "text": "1 at x=0"
+            },
+            {
+              "key": "C",
+              "text": "−2 at x=3"
+            },
+            {
+              "key": "D",
+              "text": "4 at x=0"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F133-5",
+          "approach": "optimization geometry",
+          "question": "A rectangle has perimeter 40 m. What dimensions maximize its area?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10 m by 10 m"
+            },
+            {
+              "key": "B",
+              "text": "5 m by 15 m"
+            },
+            {
+              "key": "C",
+              "text": "8 m by 12 m"
+            },
+            {
+              "key": "D",
+              "text": "4 m by 16 m"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Basic Antiderivatives and U-Substitution",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F134-4",
+          "approach": "exponential substitution",
+          "question": "Find ∫e^(3x+1) dx.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3e^(3x+1)+C"
+            },
+            {
+              "key": "B",
+              "text": "e^(3x)+C"
+            },
+            {
+              "key": "C",
+              "text": "e^(3x+1)/3+C"
+            },
+            {
+              "key": "D",
+              "text": "e^(3x+1)+C"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F134-5",
+          "approach": "definite substitution bounds",
+          "question": "Evaluate ∫₀¹ 6x√(1+3x²) dx.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "7/3"
+            },
+            {
+              "key": "B",
+              "text": "14/3"
+            },
+            {
+              "key": "C",
+              "text": "8"
+            },
+            {
+              "key": "D",
+              "text": "2"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Trigonometric Substitution and Partial Fractions",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F135-4",
+          "approach": "repeated factor decomposition",
+          "question": "Decompose 1/[x(x+1)²] into partial fractions.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1/x+1/(x+1)−1/(x+1)²"
+            },
+            {
+              "key": "B",
+              "text": "1/x−1/(x+1)−1/(x+1)²"
+            },
+            {
+              "key": "C",
+              "text": "1/x−1/(x+1)²"
+            },
+            {
+              "key": "D",
+              "text": "1/(x+1)+1/x²"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F135-5",
+          "approach": "radical trig substitution",
+          "question": "For |x|<3, find ∫dx/√(9−x²).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "arcsin(x/3)+C"
+            },
+            {
+              "key": "B",
+              "text": "arctan(x/3)+C"
+            },
+            {
+              "key": "C",
+              "text": "3arcsin x+C"
+            },
+            {
+              "key": "D",
+              "text": "−arcsin(x/3)+C"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Area Between Curves and Average Function Value",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F136-4",
+          "approach": "average function value",
+          "question": "Find average value of f(x)=x² on [0,3].",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3"
+            },
+            {
+              "key": "B",
+              "text": "9"
+            },
+            {
+              "key": "C",
+              "text": "9/2"
+            },
+            {
+              "key": "D",
+              "text": "1"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F136-5",
+          "approach": "area with shifted bounds",
+          "question": "Find area enclosed by y=4−x² and y=0.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "16/3"
+            },
+            {
+              "key": "B",
+              "text": "8"
+            },
+            {
+              "key": "C",
+              "text": "32"
+            },
+            {
+              "key": "D",
+              "text": "32/3"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Volumes of Revolution: Disk, Washer and Shell",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F137-2",
+          "approach": "washer method",
+          "question": "Rotate the region between y=3 and y=1 for 0≤x≤2 around the x-axis. Find volume.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8π"
+            },
+            {
+              "key": "B",
+              "text": "20π"
+            },
+            {
+              "key": "C",
+              "text": "12π"
+            },
+            {
+              "key": "D",
+              "text": "16π"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F137-3",
+          "approach": "shell method",
+          "question": "Rotate region under y=4−x, 0≤x≤4, about y-axis. Find volume.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "32π/3"
+            },
+            {
+              "key": "B",
+              "text": "16π"
+            },
+            {
+              "key": "C",
+              "text": "64π/3"
+            },
+            {
+              "key": "D",
+              "text": "64π"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F137-4",
+          "approach": "horizontal slicing",
+          "question": "Rotate region 0≤x≤√y, 0≤y≤4 around y-axis. Find volume.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "16π"
+            },
+            {
+              "key": "B",
+              "text": "8π"
+            },
+            {
+              "key": "C",
+              "text": "32π/3"
+            },
+            {
+              "key": "D",
+              "text": "4π"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F137-5",
+          "approach": "shifted axis washer",
+          "question": "Rotate rectangle 0≤x≤3, 1≤y≤2 about horizontal line y=−1. Find volume.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "15π"
+            },
+            {
+              "key": "B",
+              "text": "9π"
+            },
+            {
+              "key": "C",
+              "text": "3π"
+            },
+            {
+              "key": "D",
+              "text": "27π"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Improper Integrals",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F138-2",
+          "approach": "divergent p integral",
+          "question": "Does ∫₁^∞ 1/x dx converge?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "converges to 1"
+            },
+            {
+              "key": "B",
+              "text": "converges to 0"
+            },
+            {
+              "key": "C",
+              "text": "diverges to infinity"
+            },
+            {
+              "key": "D",
+              "text": "converges to ln 2"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F138-3",
+          "approach": "endpoint singularity",
+          "question": "Evaluate ∫₀¹ x^(−1/2) dx as an improper integral.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1/2"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "diverges"
+            },
+            {
+              "key": "D",
+              "text": "1"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F138-4",
+          "approach": "exponential tail",
+          "question": "Evaluate ∫₀^∞ 3e^(−2x) dx.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3/2"
+            },
+            {
+              "key": "B",
+              "text": "2/3"
+            },
+            {
+              "key": "C",
+              "text": "3"
+            },
+            {
+              "key": "D",
+              "text": "diverges"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F138-5",
+          "approach": "interior singularity",
+          "question": "Is ∫₋₁¹ 1/x dx convergent as an ordinary improper integral?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Yes; equals 0"
+            },
+            {
+              "key": "B",
+              "text": "Yes; equals 2"
+            },
+            {
+              "key": "C",
+              "text": "Yes; equals −2"
+            },
+            {
+              "key": "D",
+              "text": "No; separate one-sided integrals diverge"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Algebra",
+      "title": "Equal-distance average speed",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F156-2",
+          "approach": "reverse equal distance speed",
+          "question": "Two equal-distance legs average 48 km/h. First speed is 60 km/h. Find second speed.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "40 km/h"
+            },
+            {
+              "key": "B",
+              "text": "36 km/h"
+            },
+            {
+              "key": "C",
+              "text": "48 km/h"
+            },
+            {
+              "key": "D",
+              "text": "30 km/h"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F156-3",
+          "approach": "unequal distance",
+          "question": "Travel 30 km at 30 km/h and 60 km at 60 km/h with no stops. Find overall average speed.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "40 km/h"
+            },
+            {
+              "key": "B",
+              "text": "50 km/h"
+            },
+            {
+              "key": "C",
+              "text": "60 km/h"
+            },
+            {
+              "key": "D",
+              "text": "45 km/h"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Statistics",
+      "title": "Quadratic mean (root mean square)",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F157-2",
+          "approach": "weighted RMS",
+          "question": "A signal is 2 V for 75% and 6 V for 25% of each period. Find RMS.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3 V"
+            },
+            {
+              "key": "B",
+              "text": "4 V"
+            },
+            {
+              "key": "C",
+              "text": "√20 V"
+            },
+            {
+              "key": "D",
+              "text": "√12 V"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F157-3",
+          "approach": "reverse RMS",
+          "question": "Two real samples are 3 and x≥0. Their RMS is 5. Find x.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "7"
+            },
+            {
+              "key": "B",
+              "text": "√34"
+            },
+            {
+              "key": "C",
+              "text": "√41"
+            },
+            {
+              "key": "D",
+              "text": "√50"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Radius of curvature of a graph",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F158-2",
+          "approach": "nonzero slope",
+          "question": "Find curvature radius for y=x² at x=1.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1/2"
+            },
+            {
+              "key": "B",
+              "text": "√5/2"
+            },
+            {
+              "key": "C",
+              "text": "5√5/2"
+            },
+            {
+              "key": "D",
+              "text": "5/2"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F158-3",
+          "approach": "straight line limit",
+          "question": "What is curvature radius of y=3x+1?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0"
+            },
+            {
+              "key": "B",
+              "text": "infinite (zero curvature)"
+            },
+            {
+              "key": "C",
+              "text": "1/3"
+            },
+            {
+              "key": "D",
+              "text": "3"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Differential equations",
+      "title": "Newton's law of cooling",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F159-2",
+          "approach": "reverse time",
+          "question": "An object at 80°C cools in 20°C ambient with k=0.1/min. Find time to reach 50°C.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "5 ln 2 min"
+            },
+            {
+              "key": "B",
+              "text": "10 ln 2 min"
+            },
+            {
+              "key": "C",
+              "text": "10 min"
+            },
+            {
+              "key": "D",
+              "text": "20 ln 2 min"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F159-3",
+          "approach": "estimate cooling constant",
+          "question": "An object in 20°C ambient cools from 100°C to 60°C in 5 min. Find k.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "ln 2/5 min⁻¹"
+            },
+            {
+              "key": "B",
+              "text": "5 ln 2 min⁻¹"
+            },
+            {
+              "key": "C",
+              "text": "0.1 min⁻¹"
+            },
+            {
+              "key": "D",
+              "text": "ln 2/10 min⁻¹"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Linear algebra",
+      "title": "Eigenvalues of a square matrix",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F160-2",
+          "approach": "characteristic equation",
+          "question": "Find eigenvalues of [[2,1],[1,2]].",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1 and 3"
+            },
+            {
+              "key": "B",
+              "text": "2 and 2"
+            },
+            {
+              "key": "C",
+              "text": "−1 and 3"
+            },
+            {
+              "key": "D",
+              "text": "0 and 4"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F160-3",
+          "approach": "triangular matrix",
+          "question": "Find eigenvalues of [[4,8],[0,−2]].",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8 and 0"
+            },
+            {
+              "key": "B",
+              "text": "2 and −4"
+            },
+            {
+              "key": "C",
+              "text": "4 and 2"
+            },
+            {
+              "key": "D",
+              "text": "4 and −2"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F160-4",
+          "approach": "complex eigenvalues",
+          "question": "Find eigenvalues of [[0,−1],[1,0]].",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1 and −1"
+            },
+            {
+              "key": "B",
+              "text": "0 and 0"
+            },
+            {
+              "key": "C",
+              "text": "i and −i"
+            },
+            {
+              "key": "D",
+              "text": "1 and 1"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F160-5",
+          "approach": "trace determinant reverse",
+          "question": "A 2×2 matrix has trace 7 and determinant 12. Find its eigenvalues.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2 and 6"
+            },
+            {
+              "key": "B",
+              "text": "3 and 4"
+            },
+            {
+              "key": "C",
+              "text": "1 and 12"
+            },
+            {
+              "key": "D",
+              "text": "−3 and −4"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Gradient and directional derivative",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F161-2",
+          "approach": "gradient computation",
+          "question": "Find ∇f at (2,1) for f=x²y+3y².",
+          "choices": [
+            {
+              "key": "A",
+              "text": "(2,6)"
+            },
+            {
+              "key": "B",
+              "text": "(4,6)"
+            },
+            {
+              "key": "C",
+              "text": "(10,4)"
+            },
+            {
+              "key": "D",
+              "text": "(4,10)"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F161-3",
+          "approach": "unit direction normalization",
+          "question": "For f=3x+4y, find directional derivative along vector (3,4).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "25"
+            },
+            {
+              "key": "B",
+              "text": "7"
+            },
+            {
+              "key": "C",
+              "text": "5"
+            },
+            {
+              "key": "D",
+              "text": "1"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F161-4",
+          "approach": "maximum rate",
+          "question": "For f=x²+y² at (3,4), find maximum directional derivative.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "7"
+            },
+            {
+              "key": "B",
+              "text": "10"
+            },
+            {
+              "key": "C",
+              "text": "25"
+            },
+            {
+              "key": "D",
+              "text": "5"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F161-5",
+          "approach": "orthogonal direction",
+          "question": "For f=x+2y, find directional derivative along unit vector (2,−1)/√5.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0"
+            },
+            {
+              "key": "B",
+              "text": "√5"
+            },
+            {
+              "key": "C",
+              "text": "−√5"
+            },
+            {
+              "key": "D",
+              "text": "1/√5"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Divergence and curl of a vector field",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F162-2",
+          "approach": "nonzero curl",
+          "question": "For F=(−y,x,0), find ∇×F.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "(0,0,0)"
+            },
+            {
+              "key": "B",
+              "text": "(0,0,−2)"
+            },
+            {
+              "key": "C",
+              "text": "(0,0,2)"
+            },
+            {
+              "key": "D",
+              "text": "(2,0,0)"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F162-3",
+          "approach": "nonconstant divergence",
+          "question": "For F=(x²,y²,z²), find divergence at (1,2,3).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "6"
+            },
+            {
+              "key": "B",
+              "text": "12"
+            },
+            {
+              "key": "C",
+              "text": "14"
+            },
+            {
+              "key": "D",
+              "text": "36"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F162-4",
+          "approach": "solenoidal parameter",
+          "question": "For F=(ax,2y,−5z), find a such that divergence is zero.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3"
+            },
+            {
+              "key": "B",
+              "text": "−3"
+            },
+            {
+              "key": "C",
+              "text": "7"
+            },
+            {
+              "key": "D",
+              "text": "−7"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F162-5",
+          "approach": "irrotational recognition",
+          "question": "Which vector field is irrotational everywhere in R³?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "F=(−y,x,0)"
+            },
+            {
+              "key": "B",
+              "text": "F=(0,−z,y)"
+            },
+            {
+              "key": "C",
+              "text": "F=(z,0,−x)"
+            },
+            {
+              "key": "D",
+              "text": "F=(2x,2y,2z)"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Probability",
+      "title": "Conditional probability and multiplication rule",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F163-2",
+          "approach": "conditional reverse intersection",
+          "question": "P(B)=0.4 and P(A|B)=0.25. Find P(A∩B).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.65"
+            },
+            {
+              "key": "B",
+              "text": "0.10"
+            },
+            {
+              "key": "C",
+              "text": "0.625"
+            },
+            {
+              "key": "D",
+              "text": "0.15"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F163-3",
+          "approach": "independence",
+          "question": "Events A and B are independent with probabilities 0.3 and 0.6. Find P(A∩B).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.18"
+            },
+            {
+              "key": "B",
+              "text": "0.9"
+            },
+            {
+              "key": "C",
+              "text": "0.3"
+            },
+            {
+              "key": "D",
+              "text": "0.5"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F163-4",
+          "approach": "Bayes theorem",
+          "question": "A factory has machines producing 60% and 40% of output with defect rates 2% and 5%. Given a defective unit, probability it came from second machine?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.4"
+            },
+            {
+              "key": "B",
+              "text": "0.05"
+            },
+            {
+              "key": "C",
+              "text": "0.375"
+            },
+            {
+              "key": "D",
+              "text": "0.625"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F163-5",
+          "approach": "without replacement",
+          "question": "Two parts are drawn without replacement from 5 good and 3 defective parts. Find probability both are defective.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "9/64"
+            },
+            {
+              "key": "B",
+              "text": "1/4"
+            },
+            {
+              "key": "C",
+              "text": "3/28"
+            },
+            {
+              "key": "D",
+              "text": "3/8"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Probability",
+      "title": "Poisson distribution",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F164-2",
+          "approach": "exact event count",
+          "question": "Poisson mean is 3 per interval. Find probability of exactly two events.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "(9/2)e^(−3)"
+            },
+            {
+              "key": "B",
+              "text": "3e^(−3)"
+            },
+            {
+              "key": "C",
+              "text": "9e^(−3)"
+            },
+            {
+              "key": "D",
+              "text": "1−e^(−3)"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F164-3",
+          "approach": "time scaling complement",
+          "question": "Poisson event rate is 4 per hour. Find probability of at least one event in 15 minutes.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "e^(−1)"
+            },
+            {
+              "key": "B",
+              "text": "1−e^(−4)"
+            },
+            {
+              "key": "C",
+              "text": "0.25"
+            },
+            {
+              "key": "D",
+              "text": "1−e^(−1)"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Probability",
+      "title": "Multinomial distribution",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F165-2",
+          "approach": "repeated category",
+          "question": "Four independent trials have category probabilities 0.5,0.3,0.2. Find probability of counts (2,1,1).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.015"
+            },
+            {
+              "key": "B",
+              "text": "0.36"
+            },
+            {
+              "key": "C",
+              "text": "0.12"
+            },
+            {
+              "key": "D",
+              "text": "0.18"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F165-3",
+          "approach": "zero count category",
+          "question": "Three independent trials have probabilities 0.2,0.3,0.5. Find probability of counts (0,1,2).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.075"
+            },
+            {
+              "key": "B",
+              "text": "0.45"
+            },
+            {
+              "key": "C",
+              "text": "0.225"
+            },
+            {
+              "key": "D",
+              "text": "0.125"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F165-4",
+          "approach": "expected category count",
+          "question": "For 20 independent multinomial trials with category probability 0.35, find expected category count.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.35"
+            },
+            {
+              "key": "B",
+              "text": "7"
+            },
+            {
+              "key": "C",
+              "text": "13"
+            },
+            {
+              "key": "D",
+              "text": "5.25"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F165-5",
+          "approach": "marginal category distribution",
+          "question": "In 5 independent multinomial trials, one category has probability 0.4. Find probability its count is exactly zero.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.6⁵"
+            },
+            {
+              "key": "B",
+              "text": "0.4⁵"
+            },
+            {
+              "key": "C",
+              "text": "1−0.6⁵"
+            },
+            {
+              "key": "D",
+              "text": "5(0.6⁴)(0.4)"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Engineering data analysis",
+      "title": "Pearson correlation coefficient",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F189-2",
+          "approach": "negative linear association",
+          "question": "For x=(1,2,3,4), y=(8,6,4,2), find Pearson r.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1"
+            },
+            {
+              "key": "B",
+              "text": "0"
+            },
+            {
+              "key": "C",
+              "text": "−0.5"
+            },
+            {
+              "key": "D",
+              "text": "−1"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F189-3",
+          "approach": "zero variance limitation",
+          "question": "For x=(2,2,2), y=(1,3,5), what is Pearson r?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0"
+            },
+            {
+              "key": "B",
+              "text": "1"
+            },
+            {
+              "key": "C",
+              "text": "undefined"
+            },
+            {
+              "key": "D",
+              "text": "−1"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Engineering data analysis",
+      "title": "Simple least-squares linear regression",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F190-2",
+          "approach": "noisy line fit",
+          "question": "Fit y=a+bx to data (0,1),(1,2),(2,5).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "y=2x+1"
+            },
+            {
+              "key": "B",
+              "text": "y=x+5/3"
+            },
+            {
+              "key": "C",
+              "text": "y=2x+2/3"
+            },
+            {
+              "key": "D",
+              "text": "y=3x−1/3"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F190-3",
+          "approach": "prediction",
+          "question": "For least-squares model y=12+0.8x, predict y at x=15.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12.8"
+            },
+            {
+              "key": "B",
+              "text": "24"
+            },
+            {
+              "key": "C",
+              "text": "27"
+            },
+            {
+              "key": "D",
+              "text": "18"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F190-4",
+          "approach": "slope from summary",
+          "question": "Given Sxx=20 and Sxy=−30, find least-squares slope.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−1.5"
+            },
+            {
+              "key": "B",
+              "text": "1.5"
+            },
+            {
+              "key": "C",
+              "text": "−2/3"
+            },
+            {
+              "key": "D",
+              "text": "−30"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F190-5",
+          "approach": "reverse intercept",
+          "question": "Regression slope is 2.5, x̄=4, ȳ=15. Find intercept.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "25"
+            },
+            {
+              "key": "B",
+              "text": "10"
+            },
+            {
+              "key": "C",
+              "text": "2.5"
+            },
+            {
+              "key": "D",
+              "text": "5"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Engineering data analysis",
+      "title": "Confidence interval for population mean (unknown variance)",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F191-2",
+          "approach": "interval endpoints",
+          "question": "Sample mean 100, s=12, n=36, stipulated t*=2.03. Find confidence interval.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "[75.64,124.36]"
+            },
+            {
+              "key": "B",
+              "text": "[95.94,104.06]"
+            },
+            {
+              "key": "C",
+              "text": "[97.97,102.03]"
+            },
+            {
+              "key": "D",
+              "text": "[98,102]"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F191-3",
+          "approach": "sample size scaling",
+          "question": "Holding s and critical multiplier fixed for comparison, increasing sample size from 25 to 100 changes margin by what factor?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1/2"
+            },
+            {
+              "key": "B",
+              "text": "1/4"
+            },
+            {
+              "key": "C",
+              "text": "2"
+            },
+            {
+              "key": "D",
+              "text": "4"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F191-4",
+          "approach": "reverse standard error",
+          "question": "A t confidence interval has margin 3.6 and t*=2.4. Find standard error.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8.64"
+            },
+            {
+              "key": "B",
+              "text": "0.667"
+            },
+            {
+              "key": "C",
+              "text": "6"
+            },
+            {
+              "key": "D",
+              "text": "1.5"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F191-5",
+          "approach": "interpretation",
+          "question": "Which statement correctly describes a 95% frequentist confidence procedure under its assumptions?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "95% of observations lie inside every interval"
+            },
+            {
+              "key": "B",
+              "text": "The fixed mean changes randomly between samples"
+            },
+            {
+              "key": "C",
+              "text": "About 95% of repeated intervals cover the fixed population mean"
+            },
+            {
+              "key": "D",
+              "text": "Every computed interval has 95% of sample values"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Engineering data analysis",
+      "title": "One-sample t statistic",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F192-2",
+          "approach": "negative statistic",
+          "question": "n=25, x̄=18, s=5, μ₀=20. Find one-sample t.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−2"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "−0.4"
+            },
+            {
+              "key": "D",
+              "text": "−10"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F192-3",
+          "approach": "degrees of freedom",
+          "question": "A one-sample t test uses 18 observations. Find degrees of freedom.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "18"
+            },
+            {
+              "key": "B",
+              "text": "16"
+            },
+            {
+              "key": "C",
+              "text": "19"
+            },
+            {
+              "key": "D",
+              "text": "17"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F192-4",
+          "approach": "critical comparison",
+          "question": "A two-sided t test has |t|=2.7 and stipulated critical value 2.1. What decision at the stated significance level?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "fail to reject H₀"
+            },
+            {
+              "key": "B",
+              "text": "prove H₀ true"
+            },
+            {
+              "key": "C",
+              "text": "reject H₀"
+            },
+            {
+              "key": "D",
+              "text": "cannot compare absolute values"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F192-5",
+          "approach": "reverse mean",
+          "question": "For n=16, s=4, μ₀=10 and t=−1.5, find sample mean.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "11.5"
+            },
+            {
+              "key": "B",
+              "text": "8.5"
+            },
+            {
+              "key": "C",
+              "text": "4"
+            },
+            {
+              "key": "D",
+              "text": "9.625"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Engineering data analysis",
+      "title": "One-way ANOVA F statistic",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F193-2",
+          "approach": "degrees of freedom",
+          "question": "One-way ANOVA has 4 groups and 24 observations. Find between- and within-group degrees of freedom.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4 and 24"
+            },
+            {
+              "key": "B",
+              "text": "3 and 23"
+            },
+            {
+              "key": "C",
+              "text": "4 and 20"
+            },
+            {
+              "key": "D",
+              "text": "3 and 20"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F193-3",
+          "approach": "mean square calculation",
+          "question": "SSB=90, dfB=3; SSW=120, dfW=20. Find ANOVA F.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.2"
+            },
+            {
+              "key": "B",
+              "text": "0.75"
+            },
+            {
+              "key": "C",
+              "text": "5"
+            },
+            {
+              "key": "D",
+              "text": "30"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F193-4",
+          "approach": "reverse sum of squares",
+          "question": "ANOVA has F=4, MSW=3, dfB=2. Find SSB.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12"
+            },
+            {
+              "key": "B",
+              "text": "24"
+            },
+            {
+              "key": "C",
+              "text": "6"
+            },
+            {
+              "key": "D",
+              "text": "8"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F193-5",
+          "approach": "inference limitation",
+          "question": "A significant omnibus one-way ANOVA rejects equal means. What follows?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "At least one population mean differs; follow-up is needed to identify pairs"
+            },
+            {
+              "key": "B",
+              "text": "Every pair differs"
+            },
+            {
+              "key": "C",
+              "text": "All group variances differ"
+            },
+            {
+              "key": "D",
+              "text": "The largest sample mean is proven different from every other"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Numerical methods",
+      "title": "Bisection root iteration",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F194-2",
+          "approach": "bracket validity",
+          "question": "For continuous f(x)=x²−9, which interval has opposite-sign endpoint values?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "[4,5]"
+            },
+            {
+              "key": "B",
+              "text": "[0,2]"
+            },
+            {
+              "key": "C",
+              "text": "[2,4]"
+            },
+            {
+              "key": "D",
+              "text": "[−2,2]"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F194-3",
+          "approach": "second iteration",
+          "question": "For f(x)=x²−2, current bracket [1,1.5]. Find midpoint and retained bracket.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.25; [1,1.25]"
+            },
+            {
+              "key": "B",
+              "text": "1.25; [1.25,1.5]"
+            },
+            {
+              "key": "C",
+              "text": "1.75; [1.5,2]"
+            },
+            {
+              "key": "D",
+              "text": "1.5; [1,1.5]"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F194-4",
+          "approach": "iteration width",
+          "question": "Starting bracket width 8, how wide after four bisections?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.5"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "1"
+            },
+            {
+              "key": "D",
+              "text": "4"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F194-5",
+          "approach": "exact midpoint root",
+          "question": "For f(x)=x−3 on [1,5], first midpoint is 3. What should the algorithm do?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Retain [1,3] indefinitely"
+            },
+            {
+              "key": "B",
+              "text": "Discard root and retain [3,5]"
+            },
+            {
+              "key": "C",
+              "text": "Replace midpoint with 2"
+            },
+            {
+              "key": "D",
+              "text": "Stop; midpoint is an exact root"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Numerical methods",
+      "title": "Newton-Raphson iteration",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F195-2",
+          "approach": "transcendental iteration",
+          "question": "For f(x)=cos x−x with x0=0 radians, find first Newton estimate.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0"
+            },
+            {
+              "key": "B",
+              "text": "1"
+            },
+            {
+              "key": "C",
+              "text": "−1"
+            },
+            {
+              "key": "D",
+              "text": "0.5"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F195-3",
+          "approach": "derivative zero",
+          "question": "Newton iteration for f(x)=x³−1 starts at x0=0. Why is the ordinary step undefined?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "f′(0)=0"
+            },
+            {
+              "key": "B",
+              "text": "f(0)=0"
+            },
+            {
+              "key": "C",
+              "text": "cosine is undefined"
+            },
+            {
+              "key": "D",
+              "text": "the root is complex"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F195-4",
+          "approach": "second iterate",
+          "question": "For f(x)=x²−2 and x1=1.5, find next Newton estimate.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3/2"
+            },
+            {
+              "key": "B",
+              "text": "4/3"
+            },
+            {
+              "key": "C",
+              "text": "7/5"
+            },
+            {
+              "key": "D",
+              "text": "17/12"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F195-5",
+          "approach": "fixed point root verification",
+          "question": "For f(x)=x²−4 at x0=2, what is the Newton update?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0"
+            },
+            {
+              "key": "B",
+              "text": "4"
+            },
+            {
+              "key": "C",
+              "text": "2; already a root"
+            },
+            {
+              "key": "D",
+              "text": "undefined"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Numerical methods",
+      "title": "Secant method iteration",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F196-2",
+          "approach": "secant linear case",
+          "question": "For f(x)=3x−6 with x0=0 and x1=4, find next secant estimate.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "3"
+            },
+            {
+              "key": "C",
+              "text": "1"
+            },
+            {
+              "key": "D",
+              "text": "4"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F196-3",
+          "approach": "zero denominator",
+          "question": "For f(x)=x²+1 and x0=−1, x1=1, what happens to ordinary secant step?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "converges to 0"
+            },
+            {
+              "key": "B",
+              "text": "gives root 1"
+            },
+            {
+              "key": "C",
+              "text": "gives root −1"
+            },
+            {
+              "key": "D",
+              "text": "undefined because f(x1)=f(x0)"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Numerical methods",
+      "title": "Composite trapezoidal quadrature",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F197-2",
+          "approach": "nonuniform spacing",
+          "question": "Approximate area using trapezoids for points (0,1),(1,3),(3,5).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "9"
+            },
+            {
+              "key": "B",
+              "text": "12"
+            },
+            {
+              "key": "C",
+              "text": "8"
+            },
+            {
+              "key": "D",
+              "text": "10"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F197-3",
+          "approach": "endpoint weighting",
+          "question": "For f(x)=x on [0,4], use composite trapezoids with n=2. Find estimate.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12"
+            },
+            {
+              "key": "B",
+              "text": "6"
+            },
+            {
+              "key": "C",
+              "text": "8"
+            },
+            {
+              "key": "D",
+              "text": "4"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F197-4",
+          "approach": "reverse tabulated value",
+          "question": "For equally spaced x=0,1,2 with f0=2 and f2=4, trapezoidal estimate is 8. Find f1.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4"
+            },
+            {
+              "key": "B",
+              "text": "5"
+            },
+            {
+              "key": "C",
+              "text": "2"
+            },
+            {
+              "key": "D",
+              "text": "8"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F197-5",
+          "approach": "convexity error direction",
+          "question": "For strictly convex f on a finite interval, what is trapezoidal estimate relative to exact integral?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "overestimate"
+            },
+            {
+              "key": "B",
+              "text": "underestimate"
+            },
+            {
+              "key": "C",
+              "text": "always exact"
+            },
+            {
+              "key": "D",
+              "text": "always zero"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Numerical methods",
+      "title": "Composite Simpson one-third quadrature",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F198-2",
+          "approach": "cubic exactness",
+          "question": "Apply Simpson 1/3 with n=2 to ∫₀² x³ dx.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3"
+            },
+            {
+              "key": "B",
+              "text": "5"
+            },
+            {
+              "key": "C",
+              "text": "4"
+            },
+            {
+              "key": "D",
+              "text": "8"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F198-3",
+          "approach": "four subinterval weights",
+          "question": "Use Simpson 1/3 with h=1 and f values 1,2,3,4,5. Find integral estimate.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10"
+            },
+            {
+              "key": "B",
+              "text": "12"
+            },
+            {
+              "key": "C",
+              "text": "15"
+            },
+            {
+              "key": "D",
+              "text": "8"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F198-4",
+          "approach": "eligibility condition",
+          "question": "Which n is valid for composite Simpson 1/3 on equally spaced subintervals?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "6"
+            },
+            {
+              "key": "B",
+              "text": "5"
+            },
+            {
+              "key": "C",
+              "text": "3"
+            },
+            {
+              "key": "D",
+              "text": "1"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F198-5",
+          "approach": "reverse midpoint value",
+          "question": "Single Simpson panel has h=1, endpoint values 2 and 4, and estimate 10. Find middle value.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "5"
+            },
+            {
+              "key": "B",
+              "text": "7"
+            },
+            {
+              "key": "C",
+              "text": "4"
+            },
+            {
+              "key": "D",
+              "text": "6"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Numerical methods",
+      "title": "Euler method for ordinary differential equations",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F199-2",
+          "approach": "multiple Euler steps",
+          "question": "For y′=y, y(0)=1 and h=0.5, estimate y(1) after two Euler steps.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "2.25"
+            },
+            {
+              "key": "C",
+              "text": "2.718"
+            },
+            {
+              "key": "D",
+              "text": "1.5"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F199-3",
+          "approach": "negative derivative",
+          "question": "For y′=−2y, y(0)=4, h=0.1, estimate y(0.1).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3.2"
+            },
+            {
+              "key": "B",
+              "text": "4.8"
+            },
+            {
+              "key": "C",
+              "text": "3.6"
+            },
+            {
+              "key": "D",
+              "text": "0.8"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F199-4",
+          "approach": "nonautonomous step",
+          "question": "For y′=x², y(1)=2 and h=0.2, estimate y(1.2).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2.288"
+            },
+            {
+              "key": "B",
+              "text": "2.4"
+            },
+            {
+              "key": "C",
+              "text": "2.04"
+            },
+            {
+              "key": "D",
+              "text": "2.2"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F199-5",
+          "approach": "step size stability",
+          "question": "For y′=−10y, explicit Euler step h=0.3 gives amplification factor 1−10h. Is it stable for repeated steps?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Yes; factor −2 is negative"
+            },
+            {
+              "key": "B",
+              "text": "Yes; factor is 0.3"
+            },
+            {
+              "key": "C",
+              "text": "No; factor −2 has magnitude >1"
+            },
+            {
+              "key": "D",
+              "text": "No; factor is +2"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Numerical methods",
+      "title": "Linear interpolation",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F200-2",
+          "approach": "reverse interpolation",
+          "question": "Linear data connect (0,10) and (4,30). At what x is interpolated y=25?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "2.5"
+            },
+            {
+              "key": "D",
+              "text": "3.5"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F200-3",
+          "approach": "descending data",
+          "question": "Linearly interpolate at x=7 using (5,20) and (9,8).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "16"
+            },
+            {
+              "key": "B",
+              "text": "12"
+            },
+            {
+              "key": "C",
+              "text": "10"
+            },
+            {
+              "key": "D",
+              "text": "14"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    }
+  ]
+}
