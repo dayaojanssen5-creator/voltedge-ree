@@ -5505,6 +5505,11 @@ function veAnswersAgree(question,a,b) {
       'Series and parallel resistance':{formula:'$R_p=\\frac{R_1R_2}{R_1+R_2}$',note:'Two positive parallel resistors only; for more, use the reciprocal sum or combine pairs successively.',example:'For 6 Ω and 3 Ω: (6 × 3) ÷ (6 + 3) = 2 Ω.',derive:'$\\left(\\frac1{R_1}+\\frac1{R_2}\\right)^{-1}=\\frac{R_1R_2}{R_1+R_2}$',solve:'Given Rp = 4 Ω and R1 = 6 Ω, find R2. Enter (6×X)÷(6+X)−4 as a zero expression, activate SOLVE in COMP if supported, and start at X=10. Expected positive root: 12 Ω. Check by substitution; exclude X=−6.'},
       'Equal-distance average speed':{formula:'$v_{avg}=\\frac{2v_1v_2}{v_1+v_2}$',standard:'$v_{avg}=\\frac{d_{total}}{t_{total}}$',note:'Two equal-distance legs at positive speeds, without stops. Use total distance / total elapsed time otherwise.',example:'2 × 30 × 60 ÷ (30 + 60) = 40 km/h.',derive:'$\\frac{2d}{d/v_1+d/v_2}=\\frac{2v_1v_2}{v_1+v_2}$'}
     };
+    function veVaultLabeledFormulaHtml(item){
+      const rows=globalThis.VE_VAULT_EQUATION_LABELS?.[item.title];
+      if(!Array.isArray(rows)||!rows.length||veLabsFormulaItems.has(item))return formatVaultFormulaText(VE_HANDBOOK_SHORTCUTS[item.title]?.standard||item.formula);
+      return '<div class="ve-labeled-equations">'+rows.map(row=>'<div class="ve-labeled-equation"><span class="ve-equation-label">'+escapeHtml(row.label)+'</span><div class="ve-equation-expression">'+formatSolutionText(row.formula)+'</div></div>').join('')+'</div>';
+    }
     function veVaultSymbolsHtml(item){
       const entries=globalThis.VE_FORMULA_SYMBOLS?.[item.title];
       if(!Array.isArray(entries)||!entries.length)return '';
@@ -5575,6 +5580,7 @@ function veAnswersAgree(question,a,b) {
       clearTimeout(veVaultSearchTimer);veVaultSearchTimer=null;
       veVaultResults=[];veVaultRendered=0;
       const list=document.getElementById('vault-list');
+      document.getElementById('ve-vault-catalogue')?.replaceChildren();
       document.getElementById('ve-handbook-topics')?.replaceChildren();
       const pager=document.getElementById('ve-handbook-pager');if(pager)pager.hidden=true;
       if(list?.hasChildNodes()){
@@ -5833,7 +5839,7 @@ function veAnswersAgree(question,a,b) {
       document.getElementById('vault-topic').value='';
       filterVault();
       const index=veVaultResults.findIndex(x=>veHandbookKey(x)===key);
-      if(index>=0)veHandbookShow(index,true);
+      if(index>=0){document.getElementById('vault-topic').value=veHandbookGroup(item);veVaultBrowseStage='topics';filterVault();const position=veVaultResults.findIndex(x=>veHandbookKey(x)===key);if(position>=0)veHandbookShow(position,true);}
     }
     function veBackVaultRelated(){
       const prior=veVaultRelatedHistory.pop();
@@ -5918,7 +5924,7 @@ function veAnswersAgree(question,a,b) {
       } else {
         document.getElementById('vault-search').value = '';
         document.getElementById('vault-topic').value = '';
-        setVaultCategory('ALL',false);
+        setVaultCategory('EE',false);
         setVaultType(activeVaultScope==='knowledge'?'THEORY':'FORMULA',false);
         filterVault();
       }
@@ -6070,7 +6076,7 @@ function veAnswersAgree(question,a,b) {
     function veVaultShowCatalogue(){
       const root=document.getElementById('ve-vault-catalogue'),back=document.getElementById('ve-vault-catalogue-back'),layout=document.querySelector('#ve-vault-library .ve-handbook-layout');
       if(!root||!layout)return false;
-      root.hidden=veVaultBrowseStage==='reader';layout.hidden=veVaultBrowseStage!=='reader';if(back)back.hidden=veVaultBrowseStage==='categories';
+      root.hidden=veVaultBrowseStage==='reader';layout.hidden=veVaultBrowseStage!=='reader';if(back){back.hidden=veVaultBrowseStage==='categories';back.textContent=veVaultBrowseStage==='reader'?'← Back to topics':'← Back to categories';}
       if(veVaultBrowseStage==='reader')return false;
       root.replaceChildren();
       const groups=new Map();for(const item of veVaultResults){const g=veHandbookGroup(item);if(!groups.has(g))groups.set(g,[]);groups.get(g).push(item);}
@@ -6161,7 +6167,7 @@ function veAnswersAgree(question,a,b) {
 
           ${itemType === 'FORMULA' && isApplicableField(item.formula) ? `
             <div class="ve-formula-overview">
-              <div class="math-sheet-box ve-centered-formula text-xs">${formatVaultFormulaText(VE_HANDBOOK_SHORTCUTS[item.title]?.standard||item.formula)}</div>
+              <div class="math-sheet-box ve-centered-formula text-xs">${veVaultLabeledFormulaHtml(item)}</div>
               ${veVaultSymbolsHtml(item)}
             </div>
             <div class="ve-formula-study-sections">${veHandbookExtras(item)}</div>
