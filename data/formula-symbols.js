@@ -1510,8 +1510,12 @@
       "meaning": "Cartesian components"
     },
     {
-      "symbol": "Note",
-      "meaning": ""
+      "symbol": "|A|, |B|",
+      "meaning": "vector magnitudes"
+    },
+    {
+      "symbol": "θ",
+      "meaning": "angle between vectors"
     }
   ],
   "Matrices: 2×2 Determinant, Inverse & Cramer's Rule": [
@@ -3654,8 +3658,8 @@
       "meaning": "intersection"
     },
     {
-      "symbol": "Note",
-      "meaning": ""
+      "symbol": "|",
+      "meaning": "conditional on"
     }
   ],
   "Poisson distribution": [
@@ -4232,8 +4236,8 @@
       "meaning": "bracketed root"
     },
     {
-      "symbol": "Note",
-      "meaning": ""
+      "symbol": "|c−r|",
+      "meaning": "absolute error bounded by half the bracket width"
     }
   ],
   "Newton-Raphson iteration": [
