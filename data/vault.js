@@ -2153,12 +2153,19 @@ const vaultData = [
     "topic": "PEC formulas",
     "title": "PEC Voltage Drop (Single-Phase & Three-Phase)",
     "formula": "$$\\text{VD}_{1\\phi} = \\frac{2 K I L}{\\text{CM}}, \\quad \\text{VD}_{3\\phi} = \\frac{\\sqrt{3} K I L}{\\text{CM}}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "note": "Classroom exercise only: use the stated assumptions or multipliers. These are not verified Philippine Electrical Code requirements or installation sizing advice. Consult the applicable authorized PEC and qualified electrical professional before application.",
     "formulaVerification": "external-check-pending",
     "trap": "Use one-way length and matching K units; approximation neglects reactance.",
     "practiceQ": "In a classroom resistive voltage-drop model, K=12 Ω-cmil/ft, L=50 ft one-way, I=20 A and CM=10,000. Find single-phase drop.",
     "howToUse": "VD=2×12×20×50/10000=2.4 V. Verify actual conductor impedance and installation requirements separately.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "pecReferenceAccess": {
+      "status": "authoritative-code-text-not-accessed",
+      "catalog": "https://citulib.pinnacle.com.ph/cgi-bin/koha/opac-detail.pl?biblionumber=51354&shelfbrowse_itemnumber=52562",
+      "publication": "IIEE Philippine Electrical Code Part 1, 2017 edition; check applicable edition and corrections",
+      "note": "Bibliographic record only, not evidence for any numerical limit or clause. No authorized full text or clause-specific source obtained in this review."
+    },
+    "formulaEvidenceScope": "Classroom arithmetic only; applicable PEC clauses, exceptions, standard sizes and conditions not verified."
   },
   {
     "type": "FORMULA",
@@ -2166,12 +2173,19 @@ const vaultData = [
     "topic": "PEC formulas",
     "title": "PEC Motor Branch Circuit Conductor & OCPD",
     "formula": "$$I_{\\text{cond}} \\ge 1.25\\, I_{\\text{FLC}}, \\quad I_{\\text{breaker (inv-time)}} \\le 2.50\\, I_{\\text{FLC}}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "note": "Classroom exercise only: use the stated assumptions or multipliers. These are not verified Philippine Electrical Code requirements or installation sizing advice. Consult the applicable authorized PEC and qualified electrical professional before application.",
     "formulaVerification": "external-check-pending",
     "trap": "Do not confuse conductor minimum with protective-device maximum; confirm official code.",
     "practiceQ": "Assuming the stated classroom multipliers apply, motor FLC is 20 A. Find computed conductor minimum and inverse-time breaker upper bound.",
     "howToUse": "Conductor: 1.25×20=25 A; breaker bound: 2.50×20=50 A. Not a code-approved equipment selection.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "pecReferenceAccess": {
+      "status": "authoritative-code-text-not-accessed",
+      "catalog": "https://citulib.pinnacle.com.ph/cgi-bin/koha/opac-detail.pl?biblionumber=51354&shelfbrowse_itemnumber=52562",
+      "publication": "IIEE Philippine Electrical Code Part 1, 2017 edition; check applicable edition and corrections",
+      "note": "Bibliographic record only, not evidence for any numerical limit or clause. No authorized full text or clause-specific source obtained in this review."
+    },
+    "formulaEvidenceScope": "Classroom arithmetic only; applicable PEC clauses, exceptions, standard sizes and conditions not verified."
   },
   {
     "type": "FORMULA",
@@ -2179,12 +2193,19 @@ const vaultData = [
     "topic": "PEC formulas",
     "title": "PEC Continuous vs. Non-Continuous Load Sizing",
     "formula": "$$I_{\\text{OCPD/cond}} \\ge 1.25\\, I_{\\text{continuous}} + 1.00\\, I_{\\text{non-continuous}}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "note": "Classroom exercise only: use the stated assumptions or multipliers. These are not verified Philippine Electrical Code requirements or installation sizing advice. Consult the applicable authorized PEC and qualified electrical professional before application.",
     "formulaVerification": "external-check-pending",
     "trap": "Do not apply multiplier to all loads indiscriminately; verify code and exceptions.",
     "practiceQ": "Under the stated classroom assumption, continuous load is 16 A and noncontinuous load 5 A. Find computed minimum.",
     "howToUse": "1.25×16+5=25 A; check actual code and listed equipment exceptions.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "pecReferenceAccess": {
+      "status": "authoritative-code-text-not-accessed",
+      "catalog": "https://citulib.pinnacle.com.ph/cgi-bin/koha/opac-detail.pl?biblionumber=51354&shelfbrowse_itemnumber=52562",
+      "publication": "IIEE Philippine Electrical Code Part 1, 2017 edition; check applicable edition and corrections",
+      "note": "Bibliographic record only, not evidence for any numerical limit or clause. No authorized full text or clause-specific source obtained in this review."
+    },
+    "formulaEvidenceScope": "Classroom arithmetic only; applicable PEC clauses, exceptions, standard sizes and conditions not verified."
   },
   {
     "type": "FORMULA",
@@ -4023,8 +4044,14 @@ const vaultData = [
     "theoryVerification": "partially-source-crosschecked",
     "theoryVerificationReference": "https://www.electrical-installation.org/enwiki/Earthing_connections",
     "sourceAuditReference": "https://www.electrical-installation.org/enwiki/Earthing_connections",
-    "sourceAuditScope": "General electrode connection and equipotential protective bonding; not an authoritative PEC terminology check.",
-    "sourceAuditDate": "2026-12-16"
+    "sourceAuditScope": "General protective earthing and bonding concepts checked; precise Philippine Electrical Code terminology remains unverified.",
+    "sourceAuditDate": "2026-12-16",
+    "pecReferenceAccess": {
+      "status": "authoritative-code-text-not-accessed",
+      "catalog": "https://citulib.pinnacle.com.ph/cgi-bin/koha/opac-detail.pl?biblionumber=51354&shelfbrowse_itemnumber=52562",
+      "publication": "IIEE Philippine Electrical Code Part 1, 2017 edition; check applicable edition and corrections",
+      "note": "Bibliographic record only, not evidence for any numerical limit or clause. No authorized full text or clause-specific source obtained in this review."
+    }
   },
   {
     "type": "THEORY",
@@ -4552,12 +4579,19 @@ const vaultData = [
     "topic": "PEC formulas",
     "title": "Hermetic motor-compressor disconnect",
     "formula": "$$I_D\\geq1.15\\max(I_{\\mathrm{rated-load}},I_{\\mathrm{branch-selection}})$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "note": "Classroom exercise only: use the stated assumptions or multipliers. These are not verified Philippine Electrical Code requirements or installation sizing advice. Consult the applicable authorized PEC and qualified electrical professional before application.",
     "formulaVerification": "external-check-pending",
     "trap": "Use greater of stated currents only under applicable code case; not installation approval.",
     "practiceQ": "Assuming the stated classroom rule, rated-load current is 20 A and branch-selection current is 24 A. Find computed disconnect current.",
     "howToUse": "Use greater current 24 A; 1.15×24=27.6 A. Actual disconnect selection requires official code review.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "pecReferenceAccess": {
+      "status": "authoritative-code-text-not-accessed",
+      "catalog": "https://citulib.pinnacle.com.ph/cgi-bin/koha/opac-detail.pl?biblionumber=51354&shelfbrowse_itemnumber=52562",
+      "publication": "IIEE Philippine Electrical Code Part 1, 2017 edition; check applicable edition and corrections",
+      "note": "Bibliographic record only, not evidence for any numerical limit or clause. No authorized full text or clause-specific source obtained in this review."
+    },
+    "formulaEvidenceScope": "Classroom arithmetic only; applicable PEC clauses, exceptions, standard sizes and conditions not verified."
   },
   {
     "type": "FORMULA",
@@ -4565,12 +4599,19 @@ const vaultData = [
     "topic": "PEC formulas",
     "title": "Multiple motor feeder minimum ampacity",
     "formula": "$$I_f\\geq1.25I_{max}+\\sum I_{other}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "note": "Classroom exercise only: use the stated assumptions or multipliers. These are not verified Philippine Electrical Code requirements or installation sizing advice. Consult the applicable authorized PEC and qualified electrical professional before application.",
     "formulaVerification": "external-check-pending",
     "trap": "Apply 125% to largest applicable motor FLC only; official code review required.",
     "practiceQ": "Under the stated classroom rule, three motors draw FLC of 20, 12 and 8 A. Find feeder minimum.",
     "howToUse": "1.25×20+12+8=45 A; actual installation requires code and ampacity checks.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "pecReferenceAccess": {
+      "status": "authoritative-code-text-not-accessed",
+      "catalog": "https://citulib.pinnacle.com.ph/cgi-bin/koha/opac-detail.pl?biblionumber=51354&shelfbrowse_itemnumber=52562",
+      "publication": "IIEE Philippine Electrical Code Part 1, 2017 edition; check applicable edition and corrections",
+      "note": "Bibliographic record only, not evidence for any numerical limit or clause. No authorized full text or clause-specific source obtained in this review."
+    },
+    "formulaEvidenceScope": "Classroom arithmetic only; applicable PEC clauses, exceptions, standard sizes and conditions not verified."
   },
   {
     "type": "FORMULA",
@@ -4578,12 +4619,19 @@ const vaultData = [
     "topic": "PEC formulas",
     "title": "Multiple motor feeder non-time-delay fuse study method",
     "formula": "$$I_{\\mathrm{feeder,OCPD}}\\leq I_{\\mathrm{largest,branch\\,SCPD}}+\\sum I_{\\mathrm{other,FLC}}$$\n$$I_{\\mathrm{classroom}}=3I_{\\max}+\\sum I_{\\mathrm{other}}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "note": "Classroom exercise only: use the stated assumptions or multipliers. These are not verified Philippine Electrical Code requirements or installation sizing advice. Consult the applicable authorized PEC and qualified electrical professional before application.",
     "formulaVerification": "external-check-pending",
     "trap": "Largest permitted branch SCPD may not equal 3× largest FLC; verify code.",
     "practiceQ": "Assume the applicable largest permitted branch protective device is 60 A, and other motor FLCs are 10 A and 5 A. Find the classroom feeder protection bound.",
     "howToUse": "60+10+5=75 A. Do not assume a universal 3× multiplier or select a device without code checks.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "pecReferenceAccess": {
+      "status": "authoritative-code-text-not-accessed",
+      "catalog": "https://citulib.pinnacle.com.ph/cgi-bin/koha/opac-detail.pl?biblionumber=51354&shelfbrowse_itemnumber=52562",
+      "publication": "IIEE Philippine Electrical Code Part 1, 2017 edition; check applicable edition and corrections",
+      "note": "Bibliographic record only, not evidence for any numerical limit or clause. No authorized full text or clause-specific source obtained in this review."
+    },
+    "formulaEvidenceScope": "Classroom arithmetic only; applicable PEC clauses, exceptions, standard sizes and conditions not verified."
   },
   {
     "type": "FORMULA",
@@ -4591,12 +4639,19 @@ const vaultData = [
     "topic": "PEC formulas",
     "title": "Generator conductor minimum ampacity",
     "formula": "$$I_{cond}\\geq1.15I_{nameplate}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "note": "Classroom exercise only: use the stated assumptions or multipliers. These are not verified Philippine Electrical Code requirements or installation sizing advice. Consult the applicable authorized PEC and qualified electrical professional before application.",
     "formulaVerification": "external-check-pending",
     "trap": "Use nameplate current only under stated rule; verify code and installation.",
     "practiceQ": "Assuming the stated classroom multiplier, generator nameplate current is 40 A. Find computed conductor minimum.",
     "howToUse": "1.15×40=46 A; actual installation depends on applicable code and ratings.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "pecReferenceAccess": {
+      "status": "authoritative-code-text-not-accessed",
+      "catalog": "https://citulib.pinnacle.com.ph/cgi-bin/koha/opac-detail.pl?biblionumber=51354&shelfbrowse_itemnumber=52562",
+      "publication": "IIEE Philippine Electrical Code Part 1, 2017 edition; check applicable edition and corrections",
+      "note": "Bibliographic record only, not evidence for any numerical limit or clause. No authorized full text or clause-specific source obtained in this review."
+    },
+    "formulaEvidenceScope": "Classroom arithmetic only; applicable PEC clauses, exceptions, standard sizes and conditions not verified."
   },
   {
     "type": "FORMULA",
@@ -4604,12 +4659,19 @@ const vaultData = [
     "topic": "PEC formulas",
     "title": "Supervised transformer protection classroom case",
     "formula": "$$I_P=\\frac{S}{\\sqrt3 V_P},\\quad I_S=\\frac{S}{\\sqrt3 V_S}$$\n$$I_{fuse,max}=3I_P,\\quad I_{CB,max}=2.5I_S$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "note": "Classroom exercise only: use the stated assumptions or multipliers. These are not verified Philippine Electrical Code requirements or installation sizing advice. Consult the applicable authorized PEC and qualified electrical professional before application.",
     "formulaVerification": "external-check-pending",
     "trap": "Do not treat classroom multipliers as universal transformer protection limits.",
     "practiceQ": "A classroom three-phase transformer has rating 60 kVA and voltages 480/240 V. Find line currents only.",
     "howToUse": "Ip=60000/(√3×480)≈72.17 A; Is=60000/(√3×240)≈144.34 A. Protection multipliers require official verification.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "pecReferenceAccess": {
+      "status": "authoritative-code-text-not-accessed",
+      "catalog": "https://citulib.pinnacle.com.ph/cgi-bin/koha/opac-detail.pl?biblionumber=51354&shelfbrowse_itemnumber=52562",
+      "publication": "IIEE Philippine Electrical Code Part 1, 2017 edition; check applicable edition and corrections",
+      "note": "Bibliographic record only, not evidence for any numerical limit or clause. No authorized full text or clause-specific source obtained in this review."
+    },
+    "formulaEvidenceScope": "Classroom arithmetic only; applicable PEC clauses, exceptions, standard sizes and conditions not verified."
   },
   {
     "type": "FORMULA",
@@ -4617,12 +4679,19 @@ const vaultData = [
     "topic": "PEC formulas",
     "title": "Capacitor circuit conductor minimum ampacity",
     "formula": "$$I_{cond}\\geq1.35I_{rated}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "note": "Classroom exercise only: use the stated assumptions or multipliers. These are not verified Philippine Electrical Code requirements or installation sizing advice. Consult the applicable authorized PEC and qualified electrical professional before application.",
     "formulaVerification": "external-check-pending",
     "trap": "Rated current differs from kVAR; check harmonic effects and official code.",
     "practiceQ": "Under the stated classroom rule, rated capacitor current is 20 A. Find computed conductor minimum.",
     "howToUse": "1.35×20=27 A. Do not use as installation approval.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "pecReferenceAccess": {
+      "status": "authoritative-code-text-not-accessed",
+      "catalog": "https://citulib.pinnacle.com.ph/cgi-bin/koha/opac-detail.pl?biblionumber=51354&shelfbrowse_itemnumber=52562",
+      "publication": "IIEE Philippine Electrical Code Part 1, 2017 edition; check applicable edition and corrections",
+      "note": "Bibliographic record only, not evidence for any numerical limit or clause. No authorized full text or clause-specific source obtained in this review."
+    },
+    "formulaEvidenceScope": "Classroom arithmetic only; applicable PEC clauses, exceptions, standard sizes and conditions not verified."
   },
   {
     "type": "FORMULA",
@@ -4630,12 +4699,19 @@ const vaultData = [
     "topic": "PEC formulas",
     "title": "Solar photovoltaic conductor sizing study rule",
     "formula": "$$I_{cond}\\geq1.25I_{computed}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "note": "Classroom exercise only: use the stated assumptions or multipliers. These are not verified Philippine Electrical Code requirements or installation sizing advice. Consult the applicable authorized PEC and qualified electrical professional before application.",
     "formulaVerification": "external-check-pending",
     "trap": "A single 125% factor may not cover actual PV sizing; verify all code factors.",
     "practiceQ": "Assuming the single 125% classroom factor applies to a computed current of 16 A, find the adjusted current.",
     "howToUse": "1.25×16=20 A; actual PV design may require additional multipliers.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "pecReferenceAccess": {
+      "status": "authoritative-code-text-not-accessed",
+      "catalog": "https://citulib.pinnacle.com.ph/cgi-bin/koha/opac-detail.pl?biblionumber=51354&shelfbrowse_itemnumber=52562",
+      "publication": "IIEE Philippine Electrical Code Part 1, 2017 edition; check applicable edition and corrections",
+      "note": "Bibliographic record only, not evidence for any numerical limit or clause. No authorized full text or clause-specific source obtained in this review."
+    },
+    "formulaEvidenceScope": "Classroom arithmetic only; applicable PEC clauses, exceptions, standard sizes and conditions not verified."
   },
   {
     "cat": "ESAS",
