@@ -63,7 +63,7 @@
 #ve-vault-back h3 { margin-top: 6px; }
 @media(max-width: 767px) { #tab-vault > div:first-child { flex-wrap: wrap; gap: 4px; } #tab-vault > div:first-child > #vault-count-badge { position: static; } }
 </style>
-<style>#ve-coach[hidden]{display:none!important}#ve-home-exam-topics{grid-column:1/-1}#ve-home-exam-topics:focus:not(:focus-visible){outline:none}@media(min-width:1024px){#tab-home{grid-template-areas:"count ready" "stats goal" "topics topics" "review review"!important}#ve-home-exam-topics{grid-area:topics}}</style>  <link rel="stylesheet" href="/css/vault-layout.css?v=mobile-1">
+<style>#ve-coach[hidden]{display:none!important}#ve-home-exam-topics{grid-column:1/-1}#ve-home-exam-topics:focus:not(:focus-visible){outline:none}@media(min-width:1024px){#tab-home{grid-template-areas:"count ready" "stats goal" "topics topics" "review review"!important}#ve-home-exam-topics{grid-area:topics}}</style>  <link rel="stylesheet" href="/css/vault-layout.css?v=compact-3">
 </head>
 <body class="pcb-pattern">
 
@@ -425,7 +425,6 @@
             </div>
             <div id="ve-vault-back" class="hidden">
               <button type="button" onclick="veVaultView('MENU', true)" class="min-h-[44px] px-3 py-2 rounded-xl bg-[#112240] border border-[#1E3A5F] text-amber-400 text-xs font-bold">← Back to Vault</button>
-              <p id="ve-vault-ethics" class="text-[11px] text-slate-400 leading-relaxed"><a class="text-sky-300 underline" href="https://prc.gov.ph/sites/default/files/2024-65%20published%20EE.pdf" target="_blank" rel="noopener noreferrer">PRC EE Code of Ethics (2024 PDF)</a></p>
               <h3 id="ve-vault-section-title" class="mt-2 font-heading font-bold text-sm text-white" tabindex="-1"></h3>
             </div>
             <div id="ve-vault-engineering" class="hidden space-y-3">
@@ -491,7 +490,6 @@
             </div>
 
             <div id="ve-vault-library" class="hidden space-y-3">
-            <p class="text-[11px] text-amber-300 bg-[#112240] border border-amber-400/30 rounded-xl p-2.5">Study only · PEC 2017 unless noted. Verify rules and exceptions; not NEC.</p>
             <div class="relative">
               <input id="vault-search" type="text" oninput="veScheduleVaultSearch()" placeholder="Search formulas, theory &amp; PEC…"
                 class="w-full bg-[#112240] border border-[#1E3A5F] rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
@@ -508,7 +506,8 @@
               <button onclick="setVaultCategory('MATH')" class="vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Math (25%)</button>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
+            <div id="ve-vault-topic-controls" class="flex flex-wrap items-center gap-2">
+              <span id="ve-vault-match-count" role="status" aria-live="polite">— matching items</span>
               <label for="vault-topic" class="text-xs text-slate-300">Topic</label>
               <select id="vault-topic" onchange="filterVault()" class="min-w-0 flex-1 bg-[#112240] border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs text-white"><option value="">All Topics</option></select>
               <button type="button" onclick="document.getElementById('vault-search').value='';document.getElementById('vault-topic').value='';filterVault()" class="px-3 py-2 rounded-lg border border-[#1E3A5F] text-xs text-amber-300">Clear search</button>
@@ -521,6 +520,9 @@
             </div>
 
             <div class="ve-handbook-layout"><details id="ve-handbook-browse" class="ve-handbook-nav"><summary>Browse topics &amp; entries <span id="ve-handbook-current"></span></summary><div id="ve-handbook-topics" aria-label="Topic navigator"></div></details><div class="ve-handbook-reader"><div id="vault-list" class="space-y-3"></div><div id="ve-handbook-pager" class="ve-handbook-pager" hidden><button type="button" id="ve-handbook-prev" onclick="veHandbookMove(-1)">‹ Previous</button><span id="ve-handbook-position" aria-live="polite"></span><button type="button" id="ve-handbook-next" onclick="veHandbookMove(1)">Next ›</button></div></div></div>
+            <details id="ve-vault-study-references" class="ve-vault-study-references"><summary>Study references &amp; notes</summary><div class="ve-vault-reference-body">
+<p id="ve-vault-ethics" class="text-[11px] text-slate-400 leading-relaxed"><a class="text-sky-300 underline" href="https://prc.gov.ph/sites/default/files/2024-65%20published%20EE.pdf" target="_blank" rel="noopener noreferrer">PRC EE Code of Ethics (2024 PDF)</a></p>
+<p>Study only · PEC 2017 unless noted. Verify rules and exceptions; not NEC.</p></div></details>
             </div>
           </section>
 
