@@ -2981,25 +2981,22 @@ function formatVaultFormulaText(source){
         ? stored.dailyItems.map(i => i.id)
         : (stored.dailyQuestionIds || []);
 
-      const reviewed = new Set((stored.dailyReviewedIds || []).filter(id=>validIds.includes(id)));
-      let newlyReviewed = false;
-      if (!reviewed.has(itemId)) {
-        reviewed.add(itemId);
-        stored.dailyReviewedIds = Array.from(reviewed);
-        stored.lastActiveDate = getLocalDateKey();
-        newlyReviewed = true;
-
-        const targetCount = validIds.length;
-        if (targetCount > 0 && validIds.every(id=>typeof stored.dailyAnswers?.[id]?.pickedCorrect==='boolean')) {
-          if(targetCount===50){for(const id of validIds)stored.dailyAnswers[id].evaluatedSet=true;syncRatingDisplay(stored);showToast('50-Item Set Complete! Check Analytics for your Theoretical vs. Solving breakdown.');}
-          else showToast('Practice set complete. A full 50-item set is required for readiness evaluation.');
-        }
+      // A restored answer can already be in reviewedIds after a reload.
+      // Completion must depend on the answer records, not on whether this ID was newly added.
+      const answeredIds=validIds.filter(id=>typeof stored.dailyAnswers?.[id]?.pickedCorrect==='boolean');
+      stored.dailyReviewedIds=answeredIds;
+      stored.lastActiveDate=getLocalDateKey();
+      const full=validIds.length===50&&answeredIds.length===50;
+      if(full){
+        const newEvaluation=validIds.some(id=>stored.dailyAnswers[id].evaluatedSet!==true);
+        for(const id of validIds)stored.dailyAnswers[id].evaluatedSet=true;
+        syncRatingDisplay(stored);
+        if(newEvaluation)showToast('50-Item Set Complete! Check Analytics for your Theoretical vs. Solving breakdown.');
+      }else if(validIds.length>0&&answeredIds.length===validIds.length){
+        showToast('Practice set complete. A full 50-item set is required for readiness evaluation.');
       }
-
-      if (newlyReviewed || stored.subjectStats) {
-        await persistUserProfile(stored);
-        renderExerciseQuestions(currentUserProfile || stored);
-      }
+      await persistUserProfile(stored);
+      if(getActiveUser()?.id===activeUser.id)renderExerciseQuestions(currentUserProfile || stored);
     }
 
     function updateExerciseProgressUI(user) {
