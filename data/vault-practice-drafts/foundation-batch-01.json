@@ -430,7 +430,7 @@
         {
           "id": "F53-2",
           "approach": "discriminant parameter",
-          "question": "Find the complete set of real values of k for which x²−6x+k=0 have two distinct real roots?",
+          "question": "Find the complete set of real values of k for which the equation x²−6x+k=0 has two distinct real roots.",
           "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "howToApproach": "Use the discriminant condition for two distinct real roots.",
           "solutionSteps": [
