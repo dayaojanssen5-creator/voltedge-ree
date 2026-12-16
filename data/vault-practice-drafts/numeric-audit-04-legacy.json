@@ -1,0 +1,3167 @@
+{
+  "date": "2026-12-16",
+  "method": "Independent arithmetic checks for existing examples, comparing numerical values with manually transcribed keyed option components. Some symbolic outputs checked by their numerical equivalents; this does not verify external standards.",
+  "counts": {
+    "attempted": 236,
+    "pass": 236,
+    "review": 0
+  },
+  "results": [
+    {
+      "id": "F1-1",
+      "expression": "sqrt(3)*400*20*.8/1000,sqrt(3)*400*20*.6/1000,sqrt(3)*400*20/1000",
+      "computed": [
+        11.085125168440815,
+        8.31384387633061,
+        13.856406460551018
+      ],
+      "expected": [
+        11.085,
+        8.314,
+        13.856
+      ],
+      "storedAnswer": "P=11.085 kW; Q=8.314 kVAR; S=13.856 kVA",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F1-2",
+      "expression": "5542.56/(sqrt(3)*400*10)",
+      "computed": [
+        0.7999996269999131
+      ],
+      "expected": [
+        0.8
+      ],
+      "storedAnswer": "0.8",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F1-3",
+      "expression": "12000/(sqrt(3)*230*.8)",
+      "computed": [
+        37.65327842541037
+      ],
+      "expected": [
+        37.653
+      ],
+      "storedAnswer": "37.653 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F2-1",
+      "expression": "12+4,16/hypot(16,sqrt(3)*8)",
+      "computed": [
+        16,
+        0.7559289460184544
+      ],
+      "expected": [
+        16,
+        0.756
+      ],
+      "storedAnswer": "16 kW; PF=0.756",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F3-1",
+      "expression": "30*sqrt(1-.8**2)/.8",
+      "computed": [
+        22.499999999999993
+      ],
+      "expected": [
+        22.5
+      ],
+      "storedAnswer": "22.5 kVAR",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F4-1",
+      "expression": "1/(2*PI*sqrt(.1*100e-6)),sqrt(.1/100e-6)/10",
+      "computed": [
+        50.329212104487034,
+        3.162277660168379
+      ],
+      "expected": [
+        50.33,
+        3.162
+      ],
+      "storedAnswer": "50.33 Hz; Q=3.162",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F5-1",
+      "expression": "6,-8,24**2/(4*6)",
+      "computed": [
+        6,
+        -8,
+        24
+      ],
+      "expected": [
+        6,
+        -8,
+        24
+      ],
+      "storedAnswer": "ZL=6−j8 Ω; 24 W",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F6-1",
+      "expression": "240*200/800",
+      "computed": [
+        60
+      ],
+      "expected": [
+        60
+      ],
+      "storedAnswer": "60 V",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F6-2",
+      "expression": "4.44*60*100*.01",
+      "computed": [
+        266.40000000000003
+      ],
+      "expected": [
+        266.4
+      ],
+      "storedAnswer": "266.4 V",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F6-3",
+      "expression": "24*5/240",
+      "computed": [
+        0.5
+      ],
+      "expected": [
+        0.5
+      ],
+      "storedAnswer": "0.5 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F7-1",
+      "expression": "100*8000/(8000+100+200)",
+      "computed": [
+        96.3855421686747
+      ],
+      "expected": [
+        96.39
+      ],
+      "storedAnswer": "96.39%",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F8-1",
+      "expression": ".08*25/10",
+      "computed": [
+        0.2
+      ],
+      "expected": [
+        0.2
+      ],
+      "storedAnswer": "0.20 pu",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F9-1",
+      "expression": "100/(sqrt(3)*13.8*.2)",
+      "computed": [
+        20.91848801411687
+      ],
+      "expected": [
+        20.92
+      ],
+      "storedAnswer": "20.92 kA",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F10-1",
+      "expression": "3/(.1+.1+.3)",
+      "computed": [
+        6
+      ],
+      "expected": [
+        6
+      ],
+      "storedAnswer": "6 pu",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F10-2",
+      "expression": "3/5-.1-.1",
+      "computed": [
+        0.4
+      ],
+      "expected": [
+        0.4
+      ],
+      "storedAnswer": "j0.4 pu",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F10-3",
+      "expression": "3/hypot(.6,3*.2)",
+      "computed": [
+        3.5355339059327373
+      ],
+      "expected": [
+        3.536
+      ],
+      "storedAnswer": "3.536 pu",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F11-1",
+      "expression": "100*(1800-1746)/1800,60*(1800-1746)/1800",
+      "computed": [
+        3,
+        1.8
+      ],
+      "expected": [
+        3,
+        1.8
+      ],
+      "storedAnswer": "3%; 1.8 Hz",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F12-1",
+      "expression": "20*.04,20*(1-.04)",
+      "computed": [
+        0.8,
+        19.2
+      ],
+      "expected": [
+        0.8,
+        19.2
+      ],
+      "storedAnswer": "0.8 kW; 19.2 kW",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F13-1",
+      "expression": "4*.02*600*1200/(60*4)",
+      "computed": [
+        240
+      ],
+      "expected": [
+        240
+      ],
+      "storedAnswer": "240 V",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F14-1",
+      "expression": "3*120*120*sin(PI/6)/6/1000",
+      "computed": [
+        3.5999999999999996
+      ],
+      "expected": [
+        3.6
+      ],
+      "storedAnswer": "3.6 kW",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F14-2",
+      "expression": "3*100*100/5/1000",
+      "computed": [
+        6
+      ],
+      "expected": [
+        6
+      ],
+      "storedAnswer": "6 kW",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F14-3",
+      "expression": "3*100*(150-100)/5/1000",
+      "computed": [
+        3
+      ],
+      "expected": [
+        3
+      ],
+      "storedAnswer": "+3 kVAR",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F15-1",
+      "expression": "100+2*10,3*10",
+      "computed": [
+        120,
+        30
+      ],
+      "expected": [
+        120,
+        30
+      ],
+      "storedAnswer": "120+j30 V",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F16-1",
+      "expression": ".7788*.01,cbrt(3**3)",
+      "computed": [
+        0.007788000000000001,
+        3
+      ],
+      "expected": [
+        0.007788,
+        3
+      ],
+      "storedAnswer": "Ds=0.007788 m; Dm=3 m",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F17-1",
+      "expression": ".0556/log(4/.01)",
+      "computed": [
+        0.009279867979330286
+      ],
+      "expected": [
+        0.00928
+      ],
+      "storedAnswer": "0.00928 μF/km",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F18-1",
+      "expression": "230**2/400",
+      "computed": [
+        132.25
+      ],
+      "expected": [
+        132.25
+      ],
+      "storedAnswer": "132.25 MW",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F18-2",
+      "expression": "115000/(sqrt(3)*250)",
+      "computed": [
+        265.5811238272279
+      ],
+      "expected": [
+        265.58
+      ],
+      "storedAnswer": "265.58 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F18-3",
+      "expression": "230**2/100",
+      "computed": [
+        529
+      ],
+      "expected": [
+        529
+      ],
+      "storedAnswer": "529 Ω",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F19-1",
+      "expression": "18/3",
+      "computed": [
+        6
+      ],
+      "expected": [
+        6
+      ],
+      "storedAnswer": "6 Ω",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F20-1",
+      "expression": "10*cos(2*PI/3),10*sin(2*PI/3)",
+      "computed": [
+        -4.999999999999998,
+        8.660254037844387
+      ],
+      "expected": [
+        -5,
+        8.66
+      ],
+      "storedAnswer": "−5+j8.660 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F21-1",
+      "expression": "500/5**2",
+      "computed": [
+        20
+      ],
+      "expected": [
+        20
+      ],
+      "storedAnswer": "20 lx",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F21-2",
+      "expression": "200*cos(PI/3)/4**2",
+      "computed": [
+        6.250000000000002
+      ],
+      "expected": [
+        6.25
+      ],
+      "storedAnswer": "6.25 lx",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F21-3",
+      "expression": "300*3/hypot(3,4)**3",
+      "computed": [
+        7.2
+      ],
+      "expected": [
+        7.2
+      ],
+      "storedAnswer": "7.2 lx",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F22-1",
+      "expression": "ceil(40*300/(2*1500*.6*.8))",
+      "computed": [
+        9
+      ],
+      "expected": [
+        9
+      ],
+      "storedAnswer": "9 luminaires",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F23-1",
+      "expression": "2000*50e-6",
+      "computed": [
+        0.1
+      ],
+      "expected": [
+        0.1
+      ],
+      "storedAnswer": "0.1 s",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F24-1",
+      "expression": ".5*.2*5**2",
+      "computed": [
+        2.5
+      ],
+      "expected": [
+        2.5
+      ],
+      "storedAnswer": "2.5 J",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F25-1",
+      "expression": "400/200000",
+      "computed": [
+        0.002
+      ],
+      "expected": [
+        0.002
+      ],
+      "storedAnswer": "0.002 Wb",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F26-1",
+      "expression": "2/.06,100-2/.06",
+      "computed": [
+        33.333333333333336,
+        66.66666666666666
+      ],
+      "expected": [
+        33.33,
+        66.67
+      ],
+      "storedAnswer": "P1=33.33 MW; P2=66.67 MW",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F27-1",
+      "expression": "100*720/(24*50),100*50/100",
+      "computed": [
+        60,
+        50
+      ],
+      "expected": [
+        60,
+        50
+      ],
+      "storedAnswer": "LF=60%; DF=50%",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F28-1",
+      "expression": "sqrt(50/200)",
+      "computed": [
+        0.5
+      ],
+      "expected": [
+        0.5
+      ],
+      "storedAnswer": "One-half original depth",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F29-1",
+      "expression": "10*240/(240-200)",
+      "computed": [
+        60
+      ],
+      "expected": [
+        60
+      ],
+      "storedAnswer": "60 kVA",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F30-1",
+      "expression": "sqrt(3)/(.2+.2)",
+      "computed": [
+        4.330127018922193
+      ],
+      "expected": [
+        4.33
+      ],
+      "storedAnswer": "4.330 pu",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F30-2",
+      "expression": "-1/(.1+.1),1/(.1+.1)",
+      "computed": [
+        -5,
+        5
+      ],
+      "expected": [
+        -5,
+        5
+      ],
+      "storedAnswer": "I1=−j5 pu; I2=+j5 pu",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F30-3",
+      "expression": "sqrt(3)/hypot(.2,.2+.3)",
+      "computed": [
+        3.216337604513384
+      ],
+      "expected": [
+        3.216
+      ],
+      "storedAnswer": "3.216 pu",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F31-1",
+      "expression": "2*12*50*20/10000",
+      "computed": [
+        2.4
+      ],
+      "expected": [
+        2.4
+      ],
+      "storedAnswer": "2.4 V",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F32-1",
+      "expression": "20*1.25,20*2.5",
+      "computed": [
+        25,
+        50
+      ],
+      "expected": [
+        25,
+        50
+      ],
+      "storedAnswer": "25 A conductor; 50 A breaker bound",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F33-1",
+      "expression": "1.25*16+5",
+      "computed": [
+        25
+      ],
+      "expected": [
+        25
+      ],
+      "storedAnswer": "25 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F34-1",
+      "expression": "10000*1.05**3",
+      "computed": [
+        11576.250000000002
+      ],
+      "expected": [
+        11576.25
+      ],
+      "storedAnswer": "₱11,576.25",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F34-2",
+      "expression": "100*((1+.04/4)**4-1)",
+      "computed": [
+        4.060401000000002
+      ],
+      "expected": [
+        4.0604
+      ],
+      "storedAnswer": "4.0604%",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F34-3",
+      "expression": "10000*exp(-.05*3)",
+      "computed": [
+        8607.079764250579
+      ],
+      "expected": [
+        8607.08
+      ],
+      "storedAnswer": "₱8,607.08",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F35-1",
+      "expression": "5000*(1.1**3-1)/.1",
+      "computed": [
+        16550.00000000002
+      ],
+      "expected": [
+        16550
+      ],
+      "storedAnswer": "₱16,550",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F36-1",
+      "expression": "(120000-20000)/5",
+      "computed": [
+        20000
+      ],
+      "expected": [
+        20000
+      ],
+      "storedAnswer": "₱20,000/year",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F37-1",
+      "expression": "60000/(500-300)",
+      "computed": [
+        300
+      ],
+      "expected": [
+        300
+      ],
+      "storedAnswer": "300 units",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F38-1",
+      "expression": "300-120",
+      "computed": [
+        180
+      ],
+      "expected": [
+        180
+      ],
+      "storedAnswer": "+180 kJ",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F39-1",
+      "expression": "200*.1*log(.2/.1)",
+      "computed": [
+        13.862943611198906
+      ],
+      "expected": [
+        13.86
+      ],
+      "storedAnswer": "13.86 kJ",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F40-1",
+      "expression": "100*(1-300/600)",
+      "computed": [
+        50
+      ],
+      "expected": [
+        50
+      ],
+      "storedAnswer": "50%",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F41-1",
+      "expression": ".04*2/.01",
+      "computed": [
+        8
+      ],
+      "expected": [
+        8
+      ],
+      "storedAnswer": "8 m/s",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F41-2",
+      "expression": ".03/2",
+      "computed": [
+        0.015
+      ],
+      "expected": [
+        0.015
+      ],
+      "storedAnswer": "0.015 m²",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F41-3",
+      "expression": "1000*9.81*3/1000",
+      "computed": [
+        29.43
+      ],
+      "expected": [
+        29.43
+      ],
+      "storedAnswer": "29.43 kPa",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F42-1",
+      "expression": ".02*(50/.1)*2**2/(2*9.81)",
+      "computed": [
+        2.038735983690112
+      ],
+      "expected": [
+        2.039
+      ],
+      "storedAnswer": "2.039 m",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F43-1",
+      "expression": "40000*2/(400e-6*200e9)*1000",
+      "computed": [
+        1
+      ],
+      "expected": [
+        1
+      ],
+      "storedAnswer": "1 mm",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F44-1",
+      "expression": "16*100/(PI*.04**3)/1e6",
+      "computed": [
+        7.957747154594765
+      ],
+      "expected": [
+        7.96
+      ],
+      "storedAnswer": "7.96 MPa",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F45-1",
+      "expression": "(20*sin(PI/6))**2/(2*9.81)",
+      "computed": [
+        5.096839959225279
+      ],
+      "expected": [
+        5.097
+      ],
+      "storedAnswer": "5.097 m",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F45-2",
+      "expression": "sqrt(20**2-2*10*10)",
+      "computed": [
+        14.142135623730951
+      ],
+      "expected": [
+        14.142
+      ],
+      "storedAnswer": "14.142 m/s",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F45-3",
+      "expression": "sqrt(40*9.81/sin(PI/3))",
+      "computed": [
+        21.286251226085312
+      ],
+      "expected": [
+        21.286
+      ],
+      "storedAnswer": "21.286 m/s",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F46-1",
+      "expression": "2*(7-3)/2",
+      "computed": [
+        4
+      ],
+      "expected": [
+        4
+      ],
+      "storedAnswer": "4 N",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F47-1",
+      "expression": "250*.2/1",
+      "computed": [
+        50
+      ],
+      "expected": [
+        50
+      ],
+      "storedAnswer": "50 mL",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F48-1",
+      "expression": "100*.04,101*.04",
+      "computed": [
+        4,
+        4.04
+      ],
+      "expected": [
+        4,
+        4.04
+      ],
+      "storedAnswer": "IC=4 mA; IE=4.04 mA",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F48-2",
+      "expression": "2/.025",
+      "computed": [
+        80
+      ],
+      "expected": [
+        80
+      ],
+      "storedAnswer": "β=80",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F48-3",
+      "expression": "5*(1-.98),.98/(1-.98)",
+      "computed": [
+        0.10000000000000009,
+        48.99999999999996
+      ],
+      "expected": [
+        0.1,
+        49
+      ],
+      "storedAnswer": "IB=0.1 mA; β=49",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F49-1",
+      "expression": "-50/10*.4",
+      "computed": [
+        -2
+      ],
+      "expected": [
+        -2
+      ],
+      "storedAnswer": "−2 V",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F49-2",
+      "expression": "(1+30/10)*.25",
+      "computed": [
+        1
+      ],
+      "expected": [
+        1
+      ],
+      "storedAnswer": "1 V",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F49-3",
+      "expression": "3.2*5/.4",
+      "computed": [
+        40
+      ],
+      "expected": [
+        40
+      ],
+      "storedAnswer": "40 kΩ",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F50-1",
+      "expression": "3000*log2(16)",
+      "computed": [
+        12000
+      ],
+      "expected": [
+        12000
+      ],
+      "storedAnswer": "12,000 bit/s",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F51-1",
+      "expression": "hypot(3,4),atan(4/3)*180/PI",
+      "computed": [
+        5,
+        53.13010235415598
+      ],
+      "expected": [
+        5,
+        53.13
+      ],
+      "storedAnswer": "5∠53.13° Ω",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F52-1",
+      "expression": "2**3*sin(3*PI/6)",
+      "computed": [
+        8
+      ],
+      "expected": [
+        8
+      ],
+      "storedAnswer": "8j",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F53-1",
+      "expression": "(3+sqrt(9+16))/2",
+      "computed": [
+        4
+      ],
+      "expected": [
+        4
+      ],
+      "storedAnswer": "4 s",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F54-1",
+      "expression": "7*(2*10+6*3)/2",
+      "computed": [
+        133
+      ],
+      "expected": [
+        133
+      ],
+      "storedAnswer": "133 problems",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F55-1",
+      "expression": "sqrt(5**2+8**2-2*5*8*cos(PI/3))",
+      "computed": [
+        6.999999999999999
+      ],
+      "expected": [
+        7
+      ],
+      "storedAnswer": "7 m",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F56-1",
+      "expression": "2*(3/5)*sqrt(1-(3/5)**2)",
+      "computed": [
+        0.96
+      ],
+      "expected": [
+        0.96
+      ],
+      "storedAnswer": "24/25",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F58-1",
+      "expression": "hypot(7-1,10-2)",
+      "computed": [
+        10
+      ],
+      "expected": [
+        10
+      ],
+      "storedAnswer": "10 m",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F58-2",
+      "expression": "hypot(4-1,6-2,15-3)",
+      "computed": [
+        13
+      ],
+      "expected": [
+        13
+      ],
+      "storedAnswer": "13 m",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F58-3",
+      "expression": "abs(3*2+4-20)/hypot(3,4)",
+      "computed": [
+        2
+      ],
+      "expected": [
+        2
+      ],
+      "storedAnswer": "2",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F59-1",
+      "expression": "6*(2*2+1)**2",
+      "computed": [
+        150
+      ],
+      "expected": [
+        150
+      ],
+      "storedAnswer": "150 V/s",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F65-1",
+      "expression": "3*2+4*(-1)",
+      "computed": [
+        2
+      ],
+      "expected": [
+        2
+      ],
+      "storedAnswer": "2 J",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F66-1",
+      "expression": "(5*3-10)/(2*3-1),(2*10-5)/(2*3-1)",
+      "computed": [
+        1,
+        3
+      ],
+      "expected": [
+        1,
+        3
+      ],
+      "storedAnswer": "I₁=1 A; I₂=3 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F66-2",
+      "expression": "(7*2-4)/(3*2-1),(3*4-7)/(3*2-1)",
+      "computed": [
+        2,
+        1
+      ],
+      "expected": [
+        2,
+        1
+      ],
+      "storedAnswer": "x=2; y=1",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F66-3",
+      "expression": "(5-1)/2",
+      "computed": [
+        2
+      ],
+      "expected": [
+        2
+      ],
+      "storedAnswer": "k=2",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F67-1",
+      "expression": "8*7*6/(3*2)",
+      "computed": [
+        56
+      ],
+      "expected": [
+        56
+      ],
+      "storedAnswer": "56 groups",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F68-1",
+      "expression": "(1150-1000)/100",
+      "computed": [
+        1.5
+      ],
+      "expected": [
+        1.5
+      ],
+      "storedAnswer": "1.5",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F69-1",
+      "expression": "628/(4*PI)",
+      "computed": [
+        49.97465213085514
+      ],
+      "expected": [
+        49.97
+      ],
+      "storedAnswer": "49.97 cd",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F70-1",
+      "expression": "1600/20",
+      "computed": [
+        80
+      ],
+      "expected": [
+        80
+      ],
+      "storedAnswer": "80 lm/W",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F70-2",
+      "expression": "3150/105",
+      "computed": [
+        30
+      ],
+      "expected": [
+        30
+      ],
+      "storedAnswer": "30 W",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F70-3",
+      "expression": "3600/(36+4)",
+      "computed": [
+        90
+      ],
+      "expected": [
+        90
+      ],
+      "storedAnswer": "90 lm/W",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F71-1",
+      "expression": "1200/4,1200/4*.3048**2",
+      "computed": [
+        300,
+        27.870912
+      ],
+      "expected": [
+        300,
+        27.87
+      ],
+      "storedAnswer": "300 lx; 27.87 fc",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F71-2",
+      "expression": "800/400",
+      "computed": [
+        2
+      ],
+      "expected": [
+        2
+      ],
+      "storedAnswer": "2 m²",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F71-3",
+      "expression": "50/(.3048**2)*5",
+      "computed": [
+        2690.9776041774303
+      ],
+      "expected": [
+        2690.98
+      ],
+      "storedAnswer": "2690.98 lm",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F72-1",
+      "expression": "100*3/hypot(3,2)**3",
+      "computed": [
+        6.400386879521873
+      ],
+      "expected": [
+        6.4
+      ],
+      "storedAnswer": "6.40 lx",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F72-2",
+      "expression": "320/4**2",
+      "computed": [
+        20
+      ],
+      "expected": [
+        20
+      ],
+      "storedAnswer": "20 lx",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F72-3",
+      "expression": "8*hypot(4,3)**3/4",
+      "computed": [
+        250
+      ],
+      "expected": [
+        250
+      ],
+      "storedAnswer": "250 cd",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F73-1",
+      "expression": "70-70/sqrt(2)",
+      "computed": [
+        20.50252531694168
+      ],
+      "expected": [
+        20.5
+      ],
+      "storedAnswer": "20.50 cm",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F73-2",
+      "expression": "2/sqrt(4)",
+      "computed": [
+        1
+      ],
+      "expected": [
+        1
+      ],
+      "storedAnswer": "1 m",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F73-3",
+      "expression": "(90/60)**2",
+      "computed": [
+        2.25
+      ],
+      "expected": [
+        2.25
+      ],
+      "storedAnswer": "2.25 times",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F74-1",
+      "expression": "10*sqrt(20)/(sqrt(20)+sqrt(40))",
+      "computed": [
+        4.14213562373095
+      ],
+      "expected": [
+        4.142
+      ],
+      "storedAnswer": "4.142 m from 20 cd source",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F74-2",
+      "expression": "8/2",
+      "computed": [
+        4
+      ],
+      "expected": [
+        4
+      ],
+      "storedAnswer": "4 m from either light",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F74-3",
+      "expression": "100*((12-4)/4)**2",
+      "computed": [
+        400
+      ],
+      "expected": [
+        400
+      ],
+      "storedAnswer": "400 cd",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F75-1",
+      "expression": "ceil(42*16*75*1.2/(20*1000*.4*.77))",
+      "computed": [
+        10
+      ],
+      "expected": [
+        10
+      ],
+      "storedAnswer": "10 luminaires",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F76-1",
+      "expression": "5*.75*(8+6)/(8*6)",
+      "computed": [
+        1.09375
+      ],
+      "expected": [
+        1.094
+      ],
+      "storedAnswer": "1.094",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F77-1",
+      "expression": ".9*.95*.95",
+      "computed": [
+        0.8122499999999999
+      ],
+      "expected": [
+        0.81225
+      ],
+      "storedAnswer": "0.81225",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F78-1",
+      "expression": "(2*3000*.75+2*4000*.65)/230",
+      "computed": [
+        42.17391304347826
+      ],
+      "expected": [
+        42.17
+      ],
+      "storedAnswer": "42.17 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F79-1",
+      "expression": "30*.8*.82",
+      "computed": [
+        19.68
+      ],
+      "expected": [
+        19.68
+      ],
+      "storedAnswer": "19.68 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F80-1",
+      "expression": "sqrt(.01*.4)",
+      "computed": [
+        0.06324555320336758
+      ],
+      "expected": [
+        0.06325
+      ],
+      "storedAnswer": "0.06325 m",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F81-1",
+      "expression": "2e-7*log(400)*1e6",
+      "computed": [
+        1.1982929094215964
+      ],
+      "expected": [
+        1.1983
+      ],
+      "storedAnswer": "1.1983 mH/km",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F82-1",
+      "expression": "100*(100-400)/(100+400)",
+      "computed": [
+        -60
+      ],
+      "expected": [
+        -60
+      ],
+      "storedAnswer": "−60 kV",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F82-2",
+      "expression": "12*(1+(150-50)/(150+50))",
+      "computed": [
+        18
+      ],
+      "expected": [
+        18
+      ],
+      "storedAnswer": "18 V",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F82-3",
+      "expression": "75*(1-.25)/(1+.25)",
+      "computed": [
+        45
+      ],
+      "expected": [
+        45
+      ],
+      "storedAnswer": "45 Ω",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F83-1",
+      "expression": "2*PI*8.854e-12*3/log(20/10)*1e12",
+      "computed": [
+        240.7771001744278
+      ],
+      "expected": [
+        240.8
+      ],
+      "storedAnswer": "240.8 pF/m",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F84-1",
+      "expression": "10*100**2/(8*10000)",
+      "computed": [
+        1.25
+      ],
+      "expected": [
+        1.25
+      ],
+      "storedAnswer": "1.25 m",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F85-1",
+      "expression": "1000*(cosh(.05)-1)",
+      "computed": [
+        1.2502604383690663
+      ],
+      "expected": [
+        1.25026
+      ],
+      "storedAnswer": "1.25026 m",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F86-1",
+      "expression": "100*(110-100)/100",
+      "computed": [
+        10
+      ],
+      "expected": [
+        10
+      ],
+      "storedAnswer": "10%",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F87-1",
+      "expression": "100*1200/(100*24)",
+      "computed": [
+        50
+      ],
+      "expected": [
+        50
+      ],
+      "storedAnswer": "50%",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F88-1",
+      "expression": "1000*9.81*2*10*.8/1000",
+      "computed": [
+        156.96
+      ],
+      "expected": [
+        156.96
+      ],
+      "storedAnswer": "156.96 kW",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F89-1",
+      "expression": "3600/.4",
+      "computed": [
+        9000
+      ],
+      "expected": [
+        9000
+      ],
+      "storedAnswer": "9000 kJ/kWh",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F90-1",
+      "expression": "100+50*20+8*300",
+      "computed": [
+        3500
+      ],
+      "expected": [
+        3500
+      ],
+      "storedAnswer": "₱3500",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F91-1",
+      "expression": "10*(1+.004*30)",
+      "computed": [
+        11.200000000000001
+      ],
+      "expected": [
+        11.2
+      ],
+      "storedAnswer": "11.2 Ω",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F92-1",
+      "expression": "1/(1/6+1/3)",
+      "computed": [
+        2
+      ],
+      "expected": [
+        2
+      ],
+      "storedAnswer": "2 Ω",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F93-1",
+      "expression": "2**2*5*60",
+      "computed": [
+        1200
+      ],
+      "expected": [
+        1200
+      ],
+      "storedAnswer": "1200 J",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F94-1",
+      "expression": "9e9*1e-6*2e-6/.1**2",
+      "computed": [
+        1.7999999999999996
+      ],
+      "expected": [
+        1.8
+      ],
+      "storedAnswer": "1.8 N, repulsive",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F95-1",
+      "expression": "8.854e-12*.02/.001*1e12",
+      "computed": [
+        177.07999999999998
+      ],
+      "expected": [
+        177.08
+      ],
+      "storedAnswer": "177.08 pF",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F96-1",
+      "expression": "8.854e-12*.01/(.001/2+.001/4)*1e12",
+      "computed": [
+        118.05333333333331
+      ],
+      "expected": [
+        118.05
+      ],
+      "storedAnswer": "118.05 pF",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F96-2",
+      "expression": "8.854e-12*3*.02/(265.62e-12)*1000",
+      "computed": [
+        1.9999999999999996
+      ],
+      "expected": [
+        2
+      ],
+      "storedAnswer": "2 mm",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F96-3",
+      "expression": ".001/(8.854e-12*.02/(236.1067e-12)-.001/2)",
+      "computed": [
+        4.000001694150016
+      ],
+      "expected": [
+        4
+      ],
+      "storedAnswer": "4",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F97-1",
+      "expression": "1/(1/6+1/3)",
+      "computed": [
+        2
+      ],
+      "expected": [
+        2
+      ],
+      "storedAnswer": "2 μF",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F98-1",
+      "expression": "-10/2,sqrt(1/(1*.01)-(10/2)**2)",
+      "computed": [
+        -5,
+        8.660254037844387
+      ],
+      "expected": [
+        -5,
+        8.66
+      ],
+      "storedAnswer": "Underdamped; −5±j8.660 s⁻¹",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F98-3",
+      "expression": "2*sqrt(.5/.02)",
+      "computed": [
+        10
+      ],
+      "expected": [
+        10
+      ],
+      "storedAnswer": "10 Ω",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F99-1",
+      "expression": "100/sqrt(2),0",
+      "computed": [
+        70.71067811865474,
+        0
+      ],
+      "expected": [
+        70.71,
+        0
+      ],
+      "storedAnswer": "70.71 V RMS; 0 V average",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F99-2",
+      "expression": "sqrt((12**2+(-12)**2)/2),(12-12)/2",
+      "computed": [
+        12,
+        0
+      ],
+      "expected": [
+        12,
+        0
+      ],
+      "storedAnswer": "12 V RMS; 0 V mean",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F99-3",
+      "expression": "20*sqrt(.25),20*.25",
+      "computed": [
+        10,
+        5
+      ],
+      "expected": [
+        10,
+        5
+      ],
+      "storedAnswer": "10 V RMS; 5 V mean",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F100-1",
+      "expression": "hypot(10,30,40)",
+      "computed": [
+        50.99019513592785
+      ],
+      "expected": [
+        50.99
+      ],
+      "storedAnswer": "50.99 V",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F101-1",
+      "expression": "1000*sqrt(1e-6/.01)",
+      "computed": [
+        10
+      ],
+      "expected": [
+        10
+      ],
+      "storedAnswer": "10",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F102-1",
+      "expression": "120*5*cos(PI/6),120*5*sin(PI/6)",
+      "computed": [
+        519.6152422706632,
+        299.99999999999994
+      ],
+      "expected": [
+        519.62,
+        300
+      ],
+      "storedAnswer": "519.62+j300 VA",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F103-1",
+      "expression": "4.44*60*100*.02*.95*.96",
+      "computed": [
+        485.91360000000003
+      ],
+      "expected": [
+        485.91
+      ],
+      "storedAnswer": "485.91 V",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F104-1",
+      "expression": "sqrt((120/10)**2-2**2)",
+      "computed": [
+        11.832159566199232
+      ],
+      "expected": [
+        11.83
+      ],
+      "storedAnswer": "11.83 Ω",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F105-1",
+      "expression": "90/3",
+      "computed": [
+        30
+      ],
+      "expected": [
+        30
+      ],
+      "storedAnswer": "30 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F106-1",
+      "expression": "900/(3*10**2)",
+      "computed": [
+        3
+      ],
+      "expected": [
+        3
+      ],
+      "storedAnswer": "3 Ω",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F107-1",
+      "expression": "4*400*.02*10/(2*PI*4)",
+      "computed": [
+        12.732395447351628
+      ],
+      "expected": [
+        12.73
+      ],
+      "storedAnswer": "12.73 N·m",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F108-1",
+      "expression": "40/4",
+      "computed": [
+        10
+      ],
+      "expected": [
+        10
+      ],
+      "storedAnswer": "10 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F109-1",
+      "expression": "100/50,(100/50)**2",
+      "computed": [
+        2,
+        4
+      ],
+      "expected": [
+        2,
+        4
+      ],
+      "storedAnswer": "Hysteresis ×2; eddy ×4",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F110-1",
+      "expression": ".2*4*.5",
+      "computed": [
+        0.4
+      ],
+      "expected": [
+        0.4
+      ],
+      "storedAnswer": "0.4 N",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F111-1",
+      "expression": "4*PI*1e-7*100*2/.5*1000",
+      "computed": [
+        0.5026548245743669
+      ],
+      "expected": [
+        0.503
+      ],
+      "storedAnswer": "0.503 mT",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F112-1",
+      "expression": "4*PI*1e-7*10*20/(2*PI*.1)",
+      "computed": [
+        0.0004000000000000001
+      ],
+      "expected": [
+        0.0004
+      ],
+      "storedAnswer": "0.0004 N/m, attractive",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F113-1",
+      "expression": "200*.003/.1",
+      "computed": [
+        5.999999999999999
+      ],
+      "expected": [
+        6
+      ],
+      "storedAnswer": "6 V",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F114-1",
+      "expression": ".5*sqrt(4*9)",
+      "computed": [
+        3
+      ],
+      "expected": [
+        3
+      ],
+      "storedAnswer": "3 mH",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F115-1",
+      "expression": "1e-9/(2*PI*8.854e-12*.1)",
+      "computed": [
+        179.75484875976437
+      ],
+      "expected": [
+        179.75
+      ],
+      "storedAnswer": "179.75 V/m",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F116-1",
+      "expression": "-6*2",
+      "computed": [
+        -12
+      ],
+      "expected": [
+        -12
+      ],
+      "storedAnswer": "−12 V/m",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F117-1",
+      "expression": "4",
+      "computed": [
+        4
+      ],
+      "expected": [
+        4
+      ],
+      "storedAnswer": "4 C/m³",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F118-1",
+      "expression": "2*PI/20",
+      "computed": [
+        0.3141592653589793
+      ],
+      "expected": [
+        0.31416
+      ],
+      "storedAnswer": "0.31416 m",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F119-1",
+      "expression": "1.15*24",
+      "computed": [
+        27.599999999999998
+      ],
+      "expected": [
+        27.6
+      ],
+      "storedAnswer": "27.6 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F120-1",
+      "expression": "1.25*20+12+8",
+      "computed": [
+        45
+      ],
+      "expected": [
+        45
+      ],
+      "storedAnswer": "45 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F121-1",
+      "expression": "60+10+5",
+      "computed": [
+        75
+      ],
+      "expected": [
+        75
+      ],
+      "storedAnswer": "75 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F122-1",
+      "expression": "1.15*40",
+      "computed": [
+        46
+      ],
+      "expected": [
+        46
+      ],
+      "storedAnswer": "46 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F123-1",
+      "expression": "60000/(sqrt(3)*480),60000/(sqrt(3)*240)",
+      "computed": [
+        72.16878364870323,
+        144.33756729740645
+      ],
+      "expected": [
+        72.17,
+        144.34
+      ],
+      "storedAnswer": "Ip=72.17 A; Is=144.34 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F124-1",
+      "expression": "1.35*20",
+      "computed": [
+        27
+      ],
+      "expected": [
+        27
+      ],
+      "storedAnswer": "27 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F125-1",
+      "expression": "1.25*16",
+      "computed": [
+        20
+      ],
+      "expected": [
+        20
+      ],
+      "storedAnswer": "20 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F126-1",
+      "expression": "981/9.81",
+      "computed": [
+        100
+      ],
+      "expected": [
+        100
+      ],
+      "storedAnswer": "100 boiler hp",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F127-1",
+      "expression": "2**3*2**4,log10(1000/10)",
+      "computed": [
+        128,
+        2
+      ],
+      "expected": [
+        128,
+        2
+      ],
+      "storedAnswer": "128; 2",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F129-1",
+      "expression": "(7-3)/(3-1),3-2*1",
+      "computed": [
+        2,
+        1
+      ],
+      "expected": [
+        2,
+        1
+      ],
+      "storedAnswer": "y=2x+1",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F130-1",
+      "expression": "5/hypot(5,12)",
+      "computed": [
+        0.38461538461538464
+      ],
+      "expected": [
+        0.384615384615
+      ],
+      "storedAnswer": "5/13",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F131-1",
+      "expression": "sin(75*PI/180)",
+      "computed": [
+        0.9659258262890683
+      ],
+      "expected": [
+        0.965925826289
+      ],
+      "storedAnswer": "(√6+√2)/4",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F132-3",
+      "expression": "(4*(2-1)-(2**2+1))/(2-1)**2",
+      "computed": [
+        -1
+      ],
+      "expected": [
+        -1
+      ],
+      "storedAnswer": "−1",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F133-1",
+      "expression": "6/2,3**2-6*3+4",
+      "computed": [
+        3,
+        -5
+      ],
+      "expected": [
+        3,
+        -5
+      ],
+      "storedAnswer": "Minimum at (3,−5)",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F134-3",
+      "expression": "log(2**2+1)-log(1)",
+      "computed": [
+        1.6094379124341003
+      ],
+      "expected": [
+        1.609437912434
+      ],
+      "storedAnswer": "ln5",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F135-3",
+      "expression": "atan(1/2)/2",
+      "computed": [
+        0.23182380450040305
+      ],
+      "expected": [
+        0.2318238045
+      ],
+      "storedAnswer": "½ arctan(½)",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F136-1",
+      "expression": "2**2-2**3/3",
+      "computed": [
+        1.3333333333333335
+      ],
+      "expected": [
+        1.333333333333
+      ],
+      "storedAnswer": "4/3",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F136-2",
+      "expression": "2*2-2**3/6",
+      "computed": [
+        2.666666666666667
+      ],
+      "expected": [
+        2.666666666667
+      ],
+      "storedAnswer": "8/3",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F136-3",
+      "expression": "2*(1/2-1/4)",
+      "computed": [
+        0.5
+      ],
+      "expected": [
+        0.5
+      ],
+      "storedAnswer": "1/2",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F137-1",
+      "expression": "PI*2**3/3",
+      "computed": [
+        8.377580409572781
+      ],
+      "expected": [
+        8.377580409573
+      ],
+      "storedAnswer": "8π/3",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F138-1",
+      "expression": "1",
+      "computed": [
+        1
+      ],
+      "expected": [
+        1
+      ],
+      "storedAnswer": "1",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F139-1",
+      "expression": "30/15,30**2/15",
+      "computed": [
+        2,
+        60
+      ],
+      "expected": [
+        2,
+        60
+      ],
+      "storedAnswer": "2 A; 60 W",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F140-1",
+      "expression": "24*9/(3+9)",
+      "computed": [
+        18
+      ],
+      "expected": [
+        18
+      ],
+      "storedAnswer": "18 V",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F141-1",
+      "expression": "12*8/(4+8)",
+      "computed": [
+        8
+      ],
+      "expected": [
+        8
+      ],
+      "storedAnswer": "8 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F142-1",
+      "expression": "7+3-4",
+      "computed": [
+        6
+      ],
+      "expected": [
+        6
+      ],
+      "storedAnswer": "6 A outgoing",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F143-1",
+      "expression": "(12/3+6/3)/(1/3+1/3)",
+      "computed": [
+        9
+      ],
+      "expected": [
+        9
+      ],
+      "storedAnswer": "9 V",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F144-1",
+      "expression": ".4*.03",
+      "computed": [
+        0.012
+      ],
+      "expected": [
+        0.012
+      ],
+      "storedAnswer": "0.012 Wb",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F145-1",
+      "expression": "120/20-.5",
+      "computed": [
+        5.5
+      ],
+      "expected": [
+        5.5
+      ],
+      "storedAnswer": "5.5 Ω",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F146-1",
+      "expression": "30/5**2,10/5,sqrt((10/5)**2-(30/5**2)**2)",
+      "computed": [
+        1.2,
+        2,
+        1.6
+      ],
+      "expected": [
+        1.2,
+        2,
+        1.6
+      ],
+      "storedAnswer": "R=1.2 Ω; Z=2 Ω; X=1.6 Ω",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F147-1",
+      "expression": "25*sqrt(3)",
+      "computed": [
+        43.30127018922193
+      ],
+      "expected": [
+        43.3
+      ],
+      "storedAnswer": "43.30 kVA",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F148-1",
+      "expression": "6**2/3,2*6**2/3",
+      "computed": [
+        12,
+        24
+      ],
+      "expected": [
+        12,
+        24
+      ],
+      "storedAnswer": "12 m/s²; 24 N inward",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F149-1",
+      "expression": "200*.1,.5*200*.1**2",
+      "computed": [
+        20,
+        1.0000000000000002
+      ],
+      "expected": [
+        20,
+        1
+      ],
+      "storedAnswer": "20 N; 1 J",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F150-1",
+      "expression": "100/.0005/1000",
+      "computed": [
+        200
+      ],
+      "expected": [
+        200
+      ],
+      "storedAnswer": "200 GPa",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F151-1",
+      "expression": "1.5*4000/.02/1e6",
+      "computed": [
+        0.3
+      ],
+      "expected": [
+        0.3
+      ],
+      "storedAnswer": "0.30 MPa",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F152-1",
+      "expression": "100*600/1000",
+      "computed": [
+        60
+      ],
+      "expected": [
+        60
+      ],
+      "storedAnswer": "60%",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F153-1",
+      "expression": "6000/.05",
+      "computed": [
+        120000
+      ],
+      "expected": [
+        120000
+      ],
+      "storedAnswer": "₱120,000",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F154-1",
+      "expression": "1000*(1+1/1.1+1/1.1**2),1000*(1.1**3+1.1**2+1.1)",
+      "computed": [
+        2735.5371900826444,
+        3641.0000000000005
+      ],
+      "expected": [
+        2735.54,
+        3641
+      ],
+      "storedAnswer": "P0=₱2735.54; F3=₱3641",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F155-1",
+      "expression": "2100*.1/(1.1**2-1)",
+      "computed": [
+        999.9999999999991
+      ],
+      "expected": [
+        1000
+      ],
+      "storedAnswer": "₱1000 per year",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F156-1",
+      "expression": "2/(1/40+1/60)",
+      "computed": [
+        47.99999999999999
+      ],
+      "expected": [
+        48
+      ],
+      "storedAnswer": "48 km/h",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F157-1",
+      "expression": "sqrt((3**2+4**2)/2)",
+      "computed": [
+        3.5355339059327378
+      ],
+      "expected": [
+        3.5355
+      ],
+      "storedAnswer": "3.5355",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F158-1",
+      "expression": "1/2",
+      "computed": [
+        0.5
+      ],
+      "expected": [
+        0.5
+      ],
+      "storedAnswer": "0.5",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F160-1",
+      "expression": "2,5",
+      "computed": [
+        2,
+        5
+      ],
+      "expected": [
+        2,
+        5
+      ],
+      "storedAnswer": "2 and 5",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F161-1",
+      "expression": "2*2",
+      "computed": [
+        4
+      ],
+      "expected": [
+        4
+      ],
+      "storedAnswer": "4",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F162-1",
+      "expression": "2+3+4,0,0,0",
+      "computed": [
+        9,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        9,
+        0,
+        0,
+        0
+      ],
+      "storedAnswer": "Divergence=9; curl=(0,0,0)",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F163-1",
+      "expression": ".12/.30",
+      "computed": [
+        0.4
+      ],
+      "expected": [
+        0.4
+      ],
+      "storedAnswer": "0.40",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F164-1",
+      "expression": "exp(-2)",
+      "computed": [
+        0.1353352832366127
+      ],
+      "expected": [
+        0.1353
+      ],
+      "storedAnswer": "e⁻²≈0.1353",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F165-1",
+      "expression": "6*.2*.3*.5",
+      "computed": [
+        0.18000000000000002
+      ],
+      "expected": [
+        0.18
+      ],
+      "storedAnswer": "0.18",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F166-1",
+      "expression": "18/3",
+      "computed": [
+        6
+      ],
+      "expected": [
+        6
+      ],
+      "storedAnswer": "6 Ω",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F167-1",
+      "expression": "2*20/PI",
+      "computed": [
+        12.732395447351628
+      ],
+      "expected": [
+        12.732
+      ],
+      "storedAnswer": "12.732 V",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F168-1",
+      "expression": "(8-2)/(8+2)",
+      "computed": [
+        0.6
+      ],
+      "expected": [
+        0.6
+      ],
+      "storedAnswer": "0.6 or 60%",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F169-1",
+      "expression": "12/48",
+      "computed": [
+        0.25
+      ],
+      "expected": [
+        0.25
+      ],
+      "storedAnswer": "0.25 or 25%",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F171-1",
+      "expression": "100*(102-100)/100",
+      "computed": [
+        2
+      ],
+      "expected": [
+        2
+      ],
+      "storedAnswer": "+2%",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F172-1",
+      "expression": "120*5/200",
+      "computed": [
+        3
+      ],
+      "expected": [
+        3
+      ],
+      "storedAnswer": "3 A",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F173-1",
+      "expression": "12/(1+12*.25)",
+      "computed": [
+        3
+      ],
+      "expected": [
+        3
+      ],
+      "storedAnswer": "3",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F174-1",
+      "expression": "sqrt(25),6/(2*sqrt(25))",
+      "computed": [
+        5,
+        0.6
+      ],
+      "expected": [
+        5,
+        0.6
+      ],
+      "storedAnswer": "ωn=5 rad/s; ζ=0.6",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F175-1",
+      "expression": "100*abs(.72-.8)/.8",
+      "computed": [
+        10.000000000000009
+      ],
+      "expected": [
+        10
+      ],
+      "storedAnswer": "10%",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F177-1",
+      "expression": "12*20",
+      "computed": [
+        240
+      ],
+      "expected": [
+        240
+      ],
+      "storedAnswer": "240 Wh",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F178-1",
+      "expression": "100*240/(800*2)",
+      "computed": [
+        15
+      ],
+      "expected": [
+        15
+      ],
+      "storedAnswer": "15%",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F179-1",
+      "expression": "1/(1/10-1/30)",
+      "computed": [
+        14.999999999999996
+      ],
+      "expected": [
+        15
+      ],
+      "storedAnswer": "15 cm",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F180-1",
+      "expression": "16+4+2",
+      "computed": [
+        22
+      ],
+      "expected": [
+        22
+      ],
+      "storedAnswer": "22",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F181-1",
+      "expression": "1000/20e6*1e6",
+      "computed": [
+        50
+      ],
+      "expected": [
+        50
+      ],
+      "storedAnswer": "50 μs",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F182-1",
+      "expression": "1-(1*0)",
+      "computed": [
+        1
+      ],
+      "expected": [
+        1
+      ],
+      "storedAnswer": "1",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F184-1",
+      "expression": "2*15",
+      "computed": [
+        30
+      ],
+      "expected": [
+        30
+      ],
+      "storedAnswer": "30 mg/s",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F185-1",
+      "expression": "12e-6*2*50*1000",
+      "computed": [
+        1.2000000000000002
+      ],
+      "expected": [
+        1.2
+      ],
+      "storedAnswer": "1.2 mm",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F186-1",
+      "expression": "(2+4*5+8)/6,((8-2)/6)**2",
+      "computed": [
+        5,
+        1
+      ],
+      "expected": [
+        5,
+        1
+      ],
+      "storedAnswer": "5 days; 1 day²",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F187-1",
+      "expression": "7-4",
+      "computed": [
+        3
+      ],
+      "expected": [
+        3
+      ],
+      "storedAnswer": "3 days",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F188-1",
+      "expression": "100*(80-50)-1000",
+      "computed": [
+        2000
+      ],
+      "expected": [
+        2000
+      ],
+      "storedAnswer": "₱2000",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F189-1",
+      "expression": "4/sqrt(2*8)",
+      "computed": [
+        1
+      ],
+      "expected": [
+        1
+      ],
+      "storedAnswer": "1",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F190-1",
+      "expression": "5-(4/2)*2,4/2",
+      "computed": [
+        1,
+        2
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "storedAnswer": "ŷ=1+2x",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F191-1",
+      "expression": "2.064*5/sqrt(25)",
+      "computed": [
+        2.064
+      ],
+      "expected": [
+        2.064
+      ],
+      "storedAnswer": "2.064",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F192-1",
+      "expression": "(52-48)/(8/sqrt(16))",
+      "computed": [
+        2
+      ],
+      "expected": [
+        2
+      ],
+      "storedAnswer": "2",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F193-1",
+      "expression": "(40/(3-1))/(24/(15-3))",
+      "computed": [
+        10
+      ],
+      "expected": [
+        10
+      ],
+      "storedAnswer": "10",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F194-1",
+      "expression": "(1+2)/2",
+      "computed": [
+        1.5
+      ],
+      "expected": [
+        1.5
+      ],
+      "storedAnswer": "Midpoint 1.5; next [1,1.5]",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F195-1",
+      "expression": "3-(3**2-10)/(2*3)",
+      "computed": [
+        3.1666666666666665
+      ],
+      "expected": [
+        3.166667
+      ],
+      "storedAnswer": "3.166667",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F196-1",
+      "expression": "3-5*(3-1)/(5-(-3))",
+      "computed": [
+        1.75
+      ],
+      "expected": [
+        1.75
+      ],
+      "storedAnswer": "1.75",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F197-1",
+      "expression": "1*((0+4)/2+1)",
+      "computed": [
+        3
+      ],
+      "expected": [
+        3
+      ],
+      "storedAnswer": "3",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F198-1",
+      "expression": "(0+4*1+4)/3",
+      "computed": [
+        2.6666666666666665
+      ],
+      "expected": [
+        2.666666666667
+      ],
+      "storedAnswer": "8/3",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F199-1",
+      "expression": "1+.1*(0+1)",
+      "computed": [
+        1.1
+      ],
+      "expected": [
+        1.1
+      ],
+      "storedAnswer": "1.1",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    },
+    {
+      "id": "F200-1",
+      "expression": "10+(30-10)*(3-2)/(6-2)",
+      "computed": [
+        15
+      ],
+      "expected": [
+        15
+      ],
+      "storedAnswer": "15",
+      "status": "pass",
+      "note": "Expected components transcribed separately from the displayed keyed option; symbolic forms and units inspected manually."
+    }
+  ]
+}
