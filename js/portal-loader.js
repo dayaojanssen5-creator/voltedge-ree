@@ -11,18 +11,20 @@
     loaded.set(src,promise);promise.catch(()=>{if(loaded.get(src)===promise)loaded.delete(src);});
     return promise;
   }
-  let detailPromise=null,detailReady=false;
-  const detailSources=[
-    '/data/formula-guides/ee.js?v=persistent-timer-1',
-    '/data/formula-guides/esas.js?v=persistent-timer-1',
-    '/data/formula-guides/math.js?v=persistent-timer-1',
-    '/data/formula-symbols.js?v=glossary-1',
-    '/data/vault-equation-labels.js?v=1'
-  ];
-  window.veVaultDetailReady=()=>detailReady;
-  window.veEnsureVaultDetailAssets=()=>{
-    if(!detailPromise)detailPromise=Promise.all(detailSources.map(loadScript)).then(()=>{detailReady=true;}).catch(err=>{detailPromise=null;throw err;});
-    return detailPromise;
+  const guideSources={EE:'/data/formula-guides/ee.js?v=persistent-timer-1',ESAS:'/data/formula-guides/esas.js?v=persistent-timer-1',MATH:'/data/formula-guides/math.js?v=persistent-timer-1'};
+  const sharedSources=['/data/formula-symbols.js?v=glossary-1','/data/vault-equation-labels.js?v=1'];
+  const detailPromises=new Map(),detailReady=new Set();
+  const detailSubjects=cat=>Object.hasOwn(guideSources,cat)?[cat]:cat==null?Object.keys(guideSources):[];
+  const detailKey=cat=>cat==null?'ALL':String(cat);
+  window.veVaultDetailReady=cat=>detailReady.has('shared')&&detailSubjects(cat).every(subject=>detailReady.has(subject));
+  window.veEnsureVaultDetailAssets=cat=>{
+    const key=detailKey(cat);
+    if(!detailPromises.has(key)){
+      const shared=Promise.all(sharedSources.map(loadScript)).then(()=>detailReady.add('shared'));
+      const subjects=detailSubjects(cat).map(subject=>loadScript(guideSources[subject]).then(()=>detailReady.add(subject)));
+      detailPromises.set(key,Promise.all([shared,...subjects]).catch(err=>{detailPromises.delete(key);throw err;}));
+    }
+    return detailPromises.get(key);
   };
   // Owner practice UI and catalogue are not needed on Home or by regular accounts.
   let practicePromise=null,practiceGeneration=0;
@@ -61,10 +63,27 @@
       .finally(()=>trigger?.removeAttribute('aria-busy'));
   };
   try{
-    // Quiz markup remains eager until its synchronous initialization is decoupled.
     const readView=async(url,id)=>{const response=await fetch(url);if(!response.ok)throw Error('View unavailable');const t=document.createElement('template');t.innerHTML=(await response.text()).trim();if(t.content.firstElementChild?.id!==id)throw Error('Invalid view');return t.content.firstElementChild;};
-    const quiz=await readView('/views/quiz.html?v=owner-mock-1','tab-quiz');
-    document.getElementById('ve-quiz-mount').replaceWith(quiz);
+    // Retain a route target and the role flag, but not the unopened quiz DOM.
+    const quizStub=document.createElement('section');quizStub.id='tab-quiz';quizStub.className='hidden space-y-3.5';
+    const quizRole=document.createElement('span');quizRole.id='ve-owner-mock-switch';quizRole.hidden=true;quizRole.setAttribute('aria-hidden','true');
+    const quizStatus=document.createElement('div');quizStatus.setAttribute('role','status');quizStatus.className='text-sm text-slate-300 p-3';
+    quizStub.append(quizRole,quizStatus);document.getElementById('ve-quiz-mount').replaceWith(quizStub);
+    let quizPromise=null,quizReady=false;
+    window.veQuizViewReady=()=>quizReady;
+    window.veEnsureQuizView=()=>{
+      if(quizPromise)return quizPromise;
+      quizStatus.textContent='Loading Quiz…';
+      quizPromise=readView('/views/quiz.html?v=owner-mock-1','tab-quiz').then(view=>{
+        view.classList.toggle('hidden',quizStub.classList.contains('hidden'));
+        const roleButton=view.querySelector('#ve-owner-mock-switch');if(roleButton)roleButton.hidden=quizRole.hidden;
+        quizStub.replaceWith(view);quizReady=true;
+      }).catch(error=>{
+        quizPromise=null;quizStatus.textContent='Could not load Quiz. ';
+        const retry=document.createElement('button');retry.type='button';retry.className='underline text-amber-300';retry.textContent='Retry';retry.onclick=()=>switchTab('quiz',false);quizStatus.append(retry);throw error;
+      });
+      return quizPromise;
+    };
     // Keep a lightweight route target; board-pilot itself requires the full view.
     const mockStub=document.createElement('section');mockStub.id='tab-mock';mockStub.className='hidden space-y-3.5';
     const mockStatus=document.createElement('div');mockStatus.id='ve-board-pilot';mockStatus.setAttribute('role','status');mockStatus.className='text-sm text-slate-300 p-3';
@@ -93,7 +112,7 @@
     };
     window.veShowBoardPilot=lazyMock;window.veResetBoardPilot=()=>{};
     // App initialization depends on these scripts; preserve execution order.
-    const core=['/js/formula-guide-renderer.js?v=persistent-timer-1','/data/vault.js?v=reader-5','/js/scan-access.js?v=owner-scan-lock-1','/js/app.js?v=performance-2','/js/owner-users.js','/js/mock-monitor.js?v=owner-mock-1'];
+    const core=['/js/formula-guide-renderer.js?v=persistent-timer-1','/data/vault.js?v=reader-5','/js/scan-access.js?v=owner-scan-lock-1','/js/app.js?v=performance-3','/js/owner-users.js','/js/mock-monitor.js?v=owner-mock-1'];
     // Downloads may overlap; app still starts only after all required definitions are available.
     for(const src of core)await loadScript(src);
     setInterval(()=>{const u=getActiveUser();if(u&&veExpireDeck(u)){persistUserProfile(u).catch(()=>{});renderExerciseQuestions(u);}},30000);
