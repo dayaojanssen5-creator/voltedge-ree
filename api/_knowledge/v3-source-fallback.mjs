@@ -1,10 +1,10 @@
-import {expansionPlan} from './v3-expansion.mjs';
+import {expansionPlan,REQUEST_WORDS} from './v3-expansion.mjs';
 // Conservative source-only adapters for registered relations; never read choice values.
 const q=(value,unit)=>({value,unit});
 const n=s=>Number(s.replace(/,/g,''));
 const p=(relations,target,givens,output_unit)=>({model:'symbolic',relations,target,givens,output_unit});
 const N='((?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?)';
-const ask='(?:find|calculate|determine|compute|what is)\\s+(?:the\\s+|its\\s+)?';
+const ask=REQUEST_WORDS+'\\s+(?:the\\s+|its\\s+)?';
 const pattern=s=>new RegExp('^'+s+'[?.!]?$', 'i');
 const rules=[
  [pattern('(?:a|the)\\s+capacitor has\\s+(?:a\\s+)?capacitance of '+N+'\\s*(µF|nF|pF|F)\\s+and is charged to '+N+'\\s*V\\.\\s*'+ask+'(?:stored energy|energy stored)(?: in (?:the )?capacitor)?'),m=>['µF','nF','pF','F'].includes(m[2])?p(['capacitor_energy'],'energy',{capacitance:q(n(m[1]),m[2]),voltage:q(n(m[3]),'V')},'J'):null],

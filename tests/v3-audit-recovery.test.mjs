@@ -154,3 +154,110 @@ test('reject incompatible or ambiguous changes',()=>{
   assert.equal(sourceFallbackPlan({...r.q,question:bad}),null,bad);
  }
 });
+
+const requestVerbs=["Compute","Evaluate","Obtain","Work out","Solve for","What is","CALCULATE"];
+const labeledCases=[
+  [
+    "A linear inductor. Instantaneous current = 6 A; Inductance = 80 mH. Work out stored magnetic energy in J.",
+    1.44,
+    "J",
+    "inductor_energy"
+  ],
+  [
+    "An ideal series RLC circuit. Capacitance = 10 µF; Inductance = 40 mH. Compute resonant frequency in Hz.",
+    251.6460605224352,
+    "Hz",
+    "series_lc_resonance"
+  ],
+  [
+    "An ellipse. Semiminor axis = 8 cm; Semimajor axis = 17 cm. Evaluate center-to-focus distance in cm.",
+    15,
+    "cm",
+    "ellipse_focal_distance"
+  ],
+  [
+    "A hyperbola. Semiconjugate axis = 12 cm; Semitransverse axis = 5 cm. Obtain center-to-focus distance in cm.",
+    13,
+    "cm",
+    "hyperbola_focal_distance"
+  ],
+  [
+    "A reversible Carnot heat engine. Cold reservoir temperature = 300 K; Hot reservoir temperature = 750 K. Solve for thermal efficiency in percent.",
+    60,
+    "%",
+    "carnot_efficiency"
+  ],
+  [
+    "A static liquid with an atmospheric free surface. Gravity = 9.8 m/s²; Depth below the free surface = 2.5 m; Density = 800 kg/m³. Compute gauge pressure in kPa.",
+    19.6,
+    "kPa",
+    "hydrostatic_gauge_pressure"
+  ],
+  [
+    "A rotating shaft transmitting steady torque. Torque = 100 N·m; Shaft speed = 1200 rpm. Evaluate mechanical power in kW.",
+    12.566370614359172,
+    "kW",
+    "shaft_power"
+  ],
+  [
+    "A per-unit impedance magnitude on the same winding side. New power base = 60 MVA; Old impedance magnitude = 0.2 pu; New voltage base = 20 kV; Old power base = 30 MVA; Old voltage base = 10 kV. Obtain new per-unit impedance magnitude in pu.",
+    0.1,
+    "pu",
+    "per_unit_base_conversion"
+  ],
+  [
+    "Two events A and B. P(A and B) = 18%; P(B) = 60%. Work out P(A given B) in percent.",
+    30,
+    "%",
+    "conditional_probability"
+  ],
+  [
+    "A rectangle. Width = 9 cm; Length = 21 cm. Compute area in cm².",
+    189,
+    "cm²",
+    "rectangle_area"
+  ],
+  [
+    "An ideal boost converter in continuous conduction mode. Output voltage = 75 V; Input voltage = 30 V. Compute duty cycle in percent.",
+    60,
+    "%",
+    "boost_ideal"
+  ],
+  [
+    "A two-wire DC circuit with identical conductors. Resistivity = 0.000000018 Ω·m; Conductor cross-sectional area = 3 mm²; Length of each conductor = 50 m. Obtain total loop resistance in Ω.",
+    0.6,
+    "Ω",
+    "two_wire_loop"
+  ]
+];
+const invalidLabeled=["A linear inductor. RMS current = 6 A; Inductance = 80 mH. Work out stored magnetic energy in J.","A linear inductor. Instantaneous current = 6 A; Instantaneous current = 80 mH. Work out stored magnetic energy in J.","An ideal parallel RLC circuit. Capacitance = 10 µF; Inductance = 40 mH. Compute resonant frequency in Hz.","An ideal series RLC circuit. Capacitance = 10 µF; Inductance = 40 MH. Compute resonant frequency in Hz.","An ellipse. Semiminor axis = 8 cm; Semimajor axis = 7 cm. Evaluate center-to-focus distance in cm.","A reversible Carnot heat engine. Cold reservoir temperature = 300 K; Hot reservoir temperature = 250 K. Solve for thermal efficiency in percent.","A static liquid with an pressurized free surface. Gravity = 9.8 m/s²; Depth below the free surface = 2.5 m; Density = 800 kg/m³. Compute gauge pressure in kPa.","Two events A and B. P(A and B) = 90%; P(B) = 60%. Work out P(A given B) in percent.","An ideal boost converter in continuous conduction mode. Output voltage = 20 V; Input voltage = 30 V. Compute duty cycle in percent.","A two-wire DC circuit with identical conductors. Resistivity = 0.000000018 Ω·m; Conductor cross-sectional area = 3 mm²; Total length = 50 m. Obtain total loop resistance in Ω.","A rotating shaft transmitting steady torque. Force = 100 N·m; Shaft speed = 1200 rpm. Evaluate mechanical power in kW.","A linear inductor. Instantaneous current = 6 A; Inductance = 80 mH. Do not compute stored magnetic energy in J."];
+test('shared instruction grammar accepts equivalent commands across all recovered routes',()=>{
+ for(const [id,stem,value,unit] of cases)for(const verb of requestVerbs){
+  const text=stem.replace(/\b(?:What magnetic energy is stored|Find|Determine|Calculate|What is)\b/i,m=>/^what magnetic/i.test(m)?verb+' the stored magnetic energy':verb);
+  const choices=['A','B','C','D'].map((letter,i)=>({letter,text:String(i+1)}));
+  const q={id:'command',needsImage:false,question:text+'\nA. 1\nB. 2\nC. 3\nD. 4'};
+  const p=sourceFallbackPlan(q);assert.equal(p?.relations?.[0]??p?.model,id,text);
+  const req=pythonRequests([{batchId:q.id,itemType:'FORMULA',pythonPlan:p}],[q],()=>choices);
+  assert.equal(req.length,1,text);assert.equal(checkPlanEvidence(req[0].plan,q.question).status,'source-matched');
+ }
+});
+test('independent labelled quantities route to real Python with shuffled values',()=>{
+ const records=labeledCases.map(([stem,value,unit,id],i)=>{
+  const index=i%4,vals=[value*.55,value*1.42,value*2];vals.splice(index,0,value);
+  const choices=vals.map((x,j)=>({letter:'ABCD'[j],text:x.toFixed(7)+' '+unit}));
+  const q={id:'label'+i,needsImage:false,question:stem+'\n'+choices.map(x=>x.letter+'. '+x.text).join('\n')};
+  const p=sourceFallbackPlan(q);assert.equal(p?.relations?.[0],id,stem);
+  const req=pythonRequests([{batchId:q.id,itemType:'FORMULA',pythonPlan:p}],[q],()=>choices);
+  assert.equal(req.length,1);assert.equal(checkPlanEvidence(req[0].plan,q.question).status,'source-matched');
+  return req[0];
+ });
+ const script="import json,sys\nfrom api._knowledge.v3_engine import calculate,match_choices\nout=[]\nfor r in json.load(sys.stdin):\n a=calculate(r['plan']);a.update(match_choices(a,r['choices']));out.append(a)\nprint(json.dumps(out))";
+ const proc=spawnSync('python',['-c',script],{input:JSON.stringify(records),encoding:'utf8',timeout:30000});
+ assert.equal(proc.status,0,proc.stderr);
+ const results=JSON.parse(proc.stdout);
+ assert.equal(results.length,labeledCases.length);
+ for(const [i,r] of results.entries()){const [,value,unit]=labeledCases[i];assert.ok(Math.abs(r.value-value)<=1e-7*Math.max(1,value));assert.equal(r.unit,unit);assert.equal(r.status,'unique-match');assert.equal(r.letter,'ABCD'[i%4]);}
+});
+test('labelled clauses reject missing, repeated or incompatible roles',()=>{
+ for(const stem of invalidLabeled)assert.equal(sourceFallbackPlan({needsImage:false,question:stem+'\nA. 1\nB. 2\nC. 3\nD. 4'}),null,stem);
+});

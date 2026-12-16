@@ -1,9 +1,14 @@
-// Narrow, source-bound formula expansion. Exact stems only; no choice values used.
+// Bounded source grammar and independent named-quantity roles. Never read option values.
 const q=(value,unit)=>({value:Number(value.replace(/,/g,'')),unit});
 const N='((?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?)';
 const plan=(id,target,givens,output_unit)=>({model:'symbolic',relations:[id],target,givens,output_unit});
 export const EXPANSION_IDS=new Set(['series_lc_resonance','ellipse_focal_distance','hydrostatic_gauge_pressure','inductor_energy','per_unit_base_conversion','hyperbola_focal_distance','conditional_probability','carnot_efficiency','shaft_power']);
-const make=s=>new RegExp('^'+s+'[?.!]?$','u');
+// Case-fold instruction words only; never case-fold SI units.
+const requestWords=['find','determine','calculate','compute','evaluate','obtain','work out','solve for','what is'];
+const caseWord=word=>[...word].map(c=>/[a-z]/.test(c)?'['+c.toUpperCase()+c+']':c===' '?'\\s+':c).join('');
+export const REQUEST_WORDS='(?:'+requestWords.map(caseWord).join('|')+')';
+const requestGroup=/\(\?:(?:What is\|)?(?:Find|Determine|Calculate|find|determine|calculate)(?:\|(?:Find|Determine|Calculate|find|determine|calculate))+\)/g;
+const make=s=>new RegExp('^'+s.replace(requestGroup,REQUEST_WORDS).replace('(?:What magnetic energy is stored|Find the stored magnetic energy|Determine the stored magnetic energy)','(?:What magnetic energy is stored|'+REQUEST_WORDS+' (?:the )?stored magnetic energy)')+'[?.!]?$','u');
 const rules=[
  [make('A linear inductor carries an instantaneous current of '+N+'\\s*(A|mA|µA) and has an inductance of '+N+'\\s*(H|mH|µH)\\. (?:What is|Find|Determine|Calculate) (?:the )?stored magnetic energy in (J|mJ)'),m=>plan('inductor_energy','magnetic_energy',{current:q(m[1],m[2]),inductance:q(m[3],m[4])},m[5])],
  [make('An ellipse has a semiminor axis of '+N+'\\s*(m|cm|mm) and a semimajor axis of '+N+'\\s*(m|cm|mm)\\. (?:What is|Find|Determine|Calculate) (?:the )?center-to-focus distance in (m|cm|mm)'),m=>plan('ellipse_focal_distance','focal_distance',{semiminor_axis:q(m[1],m[2]),semimajor_axis:q(m[3],m[4])},m[5])],
@@ -54,14 +59,51 @@ const variants=[
  [make('An ideal series RLC circuit uses a capacitor of '+N+'\\s*(F|µF|nF|pF) and an inductor of '+N+'\\s*(H|mH|µH)\\. (?:Find|Determine|Calculate) (?:the )?resonant frequency in (Hz|kHz)'),m=>plan('series_lc_resonance','resonant_frequency',{capacitance:q(m[1],m[2]),inductance:q(m[3],m[4])},m[5])]
 ];
 
+
+// Labelled clauses can be reordered. Each input must have one unique role,
+// every required field must appear, and every clause must be recognized.
+const fields=(key,label,unit)=>({key,re:new RegExp('^'+label+'\\s*(?:=|:|is|of)\\s*'+N+'\\s*('+unit+')$','u')});
+const target=(name,label,unit)=>({name,re:new RegExp('^'+REQUEST_WORDS+'\\s+(?:the\\s+)?'+label+'\\s+in\\s+('+unit+')[?.!]?$','u')});
+const L='m|cm|mm', H='H|mH|µH', C='F|µF|nF|pF', A='A|mA|µA', V='V|kV', S='VA|kVA|MVA';
+const namedSchemas=[
+ {head:'A linear inductor',id:'inductor_energy',fields:[fields('inductance','[Ii]nductance',H),fields('current','[Ii]nstantaneous current',A)],target:target('magnetic_energy','(?:stored magnetic energy|magnetic energy stored)','J|mJ')},
+ {head:'An ideal series RLC circuit',id:'series_lc_resonance',fields:[fields('inductance','[Ii]nductance',H),fields('capacitance','[Cc]apacitance',C)],target:target('resonant_frequency','resonant frequency','Hz|kHz')},
+ {head:'An ellipse',id:'ellipse_focal_distance',fields:[fields('semimajor_axis','[Ss]emimajor axis',L),fields('semiminor_axis','[Ss]emiminor axis',L)],target:target('focal_distance','center-to-focus distance',L)},
+ {head:'A hyperbola',id:'hyperbola_focal_distance',fields:[fields('transverse_semiaxis','[Ss]emitransverse axis',L),fields('conjugate_semiaxis','[Ss]emiconjugate axis',L)],target:target('hyperbola_focus','center-to-focus distance',L)},
+ {head:'A reversible Carnot heat engine',id:'carnot_efficiency',fields:[fields('hot_temperature','[Hh]ot reservoir temperature','K'),fields('cold_temperature','[Cc]old reservoir temperature','K')],target:target('carnot_efficiency','thermal efficiency','%|percent')},
+ {head:'A static liquid with an atmospheric free surface',id:'hydrostatic_gauge_pressure',fields:[fields('density','[Dd]ensity','kg/m³'),fields('depth','[Dd]epth below the free surface',L),fields('gravity','[Gg]ravity','m/s²')],target:target('gauge_pressure','gauge pressure','Pa|kPa|MPa')},
+ {head:'A rotating shaft transmitting steady torque',id:'shaft_power',fields:[fields('shaft_speed','[Ss]haft speed','rpm'),fields('shaft_torque','[Tt]orque','N·m|kN·m')],target:target('shaft_power','(?:shaft power|mechanical power)','W|kW')},
+ {head:'A per-unit impedance magnitude on the same winding side',id:'per_unit_base_conversion',fields:[fields('old_impedance_pu','[Oo]ld impedance magnitude','pu'),fields('old_base_voltage','[Oo]ld voltage base',V),fields('new_base_voltage','[Nn]ew voltage base',V),fields('old_base_va','[Oo]ld power base',S),fields('new_base_va','[Nn]ew power base',S)],target:target('new_impedance_pu','new per-unit impedance magnitude','pu')},
+ {head:'Two events A and B',id:'conditional_probability',fields:[fields('conditioning_probability','P\\(B\\)','%'),fields('joint_probability','P\\(A and B\\)','%')],target:target('conditional_probability','P\\(A given B\\)','%|percent')},
+ {head:'A rectangle',id:'rectangle_area',fields:[fields('length','[Ll]ength',L),fields('width','[Ww]idth',L)],target:target('area','area','m²|cm²|mm²')},
+ {head:'An ideal boost converter in continuous conduction mode',id:'boost_ideal',fields:[fields('input_voltage','[Ii]nput voltage','V'),fields('output_voltage','[Oo]utput voltage','V')],target:target('duty_cycle','duty cycle','%|percent')},
+ {head:'A two-wire DC circuit with identical conductors',id:'two_wire_loop',fields:[fields('one_way_length','[Ll]ength of each conductor','m'),fields('conductor_area','[Cc]onductor cross-sectional area','mm²|cm²|m²'),fields('resistivity','[Rr]esistivity','Ω·m')],target:target('loop_resistance','(?:total )?loop resistance','Ω')}
+];
+function namedClausePlan(stem){
+ const parts=stem.split(/;\s*|\.\s+/).map(x=>x.trim());
+ const schema=namedSchemas.find(x=>x.head===parts[0]);
+ if(!schema||parts.length!==schema.fields.length+2)return null;
+ const required=parts.at(-1).match(schema.target.re);if(!required)return null;
+ const givens=Object.create(null);
+ for(const part of parts.slice(1,-1)){
+  const matches=schema.fields.map(f=>({f,m:part.match(f.re)})).filter(x=>x.m);
+  if(matches.length!==1||Object.hasOwn(givens,matches[0].f.key))return null;
+  const {f,m}=matches[0];givens[f.key]=q(m[1],m[2]);
+ }
+ if(schema.id==='boost_ideal'&&givens.output_voltage.value<=givens.input_voltage.value)return null;
+ return plan(schema.id,schema.target.name,givens,required[1]==='percent'?'%':required[1]);
+}
+
+const allRules=[...rules,...variants];
 export function expansionPlan(question){
  if(typeof question!=='string'||question.length>2200)return null;
  const raw=question.normalize('NFC').replace(/μ/g,'µ');
  const marks=[...raw.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)],tail=marks.slice(-4);
  const stem=(tail.length===4&&tail.map(x=>x[1]).join('')==='ABCD'?raw.slice(0,tail[0].index):raw).replace(/^\s*\d+[.)]\s*/,'').trim().replace(/\s+/g,' ');
- for(const [re,build] of [...rules,...variants]){
-  const m=stem.match(re);if(!m)continue;
-  const p=build(m);
+ const named=namedClausePlan(stem);
+ const candidates=named?[named]:[];
+ if(!named)for(const [re,build] of allRules){const m=stem.match(re);if(m){candidates.push(build(m));break;}}
+ for(const p of candidates){
   if(!p||!Object.values(p.givens).every(v=>Number.isFinite(v.value)&&v.value>0))return null;
   if(p.relations?.[0]==='ellipse_focal_distance'){
    const scale={m:1,cm:.01,mm:.001},a=p.givens.semimajor_axis,b=p.givens.semiminor_axis??p.givens.focal_distance;
