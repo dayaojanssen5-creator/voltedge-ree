@@ -5557,7 +5557,7 @@ function veAnswersAgree(question,a,b) {
       +veHandbookSection('SOLVE Calculator Shortcut',solveHtml||(special?.solve?'<p>'+escapeHtml(special.solve)+'</p><p class="ve-guess-hint">Hint: The initial X is a starting estimate, not given data.</p><p class="ve-handbook-note">SOLVE workflow example; exact keys and mode on each model are not yet tested.</p>':''))
       +veHandbookSection('Common Mistakes',item.trap?'<p>'+escapeHtml(item.trap)+'</p>':'')
       +((sharedFormula&&veCanUsePrivateFormulas()||veCanScan())?'<div class="ve-vault-practice-actions">':'')
-      +(sharedFormula&&veCanUsePrivateFormulas()?'<button type="button" class="ve-handbook-practice ve-handbook-practice-primary font-bold" data-ve-practice-cat="'+escapeHtml(item.cat)+'" data-ve-practice-title="'+escapeHtml(item.title)+'" onclick="veOpenVaultPracticePreview(this.dataset.vePracticeCat,this.dataset.vePracticeTitle)">Practice questions (Owner preview) →</button>':'')
+      +(sharedFormula&&veCanUsePrivateFormulas()?'<button type="button" class="ve-handbook-practice ve-handbook-practice-primary font-bold" data-ve-practice-cat="'+escapeHtml(item.cat)+'" data-ve-practice-title="'+escapeHtml(item.title)+'" onclick="veOpenVaultPracticePreview(this.dataset.vePracticeCat,this.dataset.vePracticeTitle,this)">Practice Solving →</button>':'')
        +(veCanScan()?'<button type="button" class="ve-handbook-practice text-sky-300 font-bold" data-ve-formula-title="'+escapeHtml(item.title)+'" onclick="veOpenFormulaPractice(this.dataset.veFormulaTitle)">Find related practice (Scan) →</button>':'')+((sharedFormula&&veCanUsePrivateFormulas()||veCanScan())?'</div>':'');
     }
 
@@ -6128,9 +6128,11 @@ function veAnswersAgree(question,a,b) {
           ${item.sourceStatus && itemType === 'FORMULA' && item.answer ? `<p class="text-[11px] text-slate-200">${escapeHtml(item.answer)}</p><p class="text-[11px] text-amber-300">${escapeHtml(item.trap || '')}</p>` : ''}
 
           ${itemType === 'FORMULA' && isApplicableField(item.formula) ? `
-            <div class="math-sheet-box ve-centered-formula text-xs">${formatVaultFormulaText(VE_HANDBOOK_SHORTCUTS[item.title]?.standard||item.formula)}</div>
-            ${veVaultSymbolsHtml(item)}
-            ${veHandbookExtras(item)}
+            <div class="ve-formula-overview">
+              <div class="math-sheet-box ve-centered-formula text-xs">${formatVaultFormulaText(VE_HANDBOOK_SHORTCUTS[item.title]?.standard||item.formula)}</div>
+              ${veVaultSymbolsHtml(item)}
+            </div>
+            <div class="ve-formula-study-sections">${veHandbookExtras(item)}</div>
           ` : ''}
 
           ${itemType !== 'FORMULA' && isApplicableField(item.calc) ? `
