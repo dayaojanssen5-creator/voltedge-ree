@@ -81,6 +81,39 @@
       });
     }
 
+    // The database is authoritative; the session ID only namespaces unsynced browser caches.
+    let veActiveSessionId=null,veSessionCheckBusy=false,veSessionCheckAt=0,veSessionClosing=false;
+    const veReplacedMessage='Your account was signed in on another device. Previously synced quiz progress is retained.';
+    function veIsSessionReplaced(error){return String(error?.message||'').includes('VE_SESSION_REPLACED');}
+    async function veClaimSession(){
+      const {data,error}=await supabaseClient.rpc('ve_session_claim');
+      if(error)throw error;
+      if(typeof data!=='string'||!data)throw Error('Could not verify the active session.');
+      veActiveSessionId=data;veSessionCheckAt=Date.now();
+      Object.keys(exerciseSessionChoicesCache).forEach(k=>delete exerciseSessionChoicesCache[k]);
+    }
+    async function veHandleSessionError(error){
+      if(!veIsSessionReplaced(error))return false;
+      if(!veSessionClosing){
+        veSessionClosing=true;
+        try{await confirmLogout();showAuthError(veReplacedMessage);}finally{veSessionClosing=false;}
+      }
+      return true;
+    }
+    async function veCheckSessionOnReturn(){
+      if(!currentAuthUser?.id||!veActiveSessionId||veSessionCheckBusy||veSessionClosing||document.hidden||Date.now()-veSessionCheckAt<1500)return;
+      veSessionCheckBusy=true;veSessionCheckAt=Date.now();
+      const sid=veActiveSessionId;
+      try{
+        const {data,error}=await supabaseClient.rpc('ve_session_check');
+        if(sid!==veActiveSessionId)return;
+        if(error)await veHandleSessionError(error);
+        else if(data!==true)await veHandleSessionError({message:'VE_SESSION_REPLACED'});
+      }catch{}finally{veSessionCheckBusy=false;}
+    }
+    window.addEventListener('focus',veCheckSessionOnReturn);
+    window.addEventListener('online',veCheckSessionOnReturn);
+    document.addEventListener('visibilitychange',veCheckSessionOnReturn);
     const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v4';
     const SCANNED_IMAGE_HASHES_KEY = 'voltedge_ree_scanned_image_hashes_v1';
     const EXERCISE_QUIZ_STATE_KEY = 'voltedge_exercise_quiz_state_v3_random_mix';
@@ -1589,7 +1622,7 @@
 
     function getExerciseStorageKey(user) {
       const uid = user?.id || user?.email || 'guest';
-      return `${EXERCISE_QUIZ_STATE_KEY}_${uid}`;
+      return `${EXERCISE_QUIZ_STATE_KEY}_${uid}_${veActiveSessionId||'unclaimed'}`;
     }
 
     function readLocalExerciseQuizState(user) {
@@ -1604,7 +1637,7 @@
     }
 
     function saveLocalExerciseQuizState(user) {
-      if (!user) return;
+      if (!user || !veActiveSessionId) return;
       const subj = normalizeSubject(user.dailySubject || activeExerciseSubject);
       const key = getExerciseStorageKey(user);
       const dailyItems = Array.isArray(user.dailyItems) ? user.dailyItems : [];
@@ -1966,7 +1999,7 @@ function formatVaultFormulaText(source){
     }
 
     function getActiveUser() {
-      return currentAuthUser?.id && currentUserProfile?.id === currentAuthUser.id ? currentUserProfile : null;
+      return veActiveSessionId && currentAuthUser?.id && currentUserProfile?.id === currentAuthUser.id ? currentUserProfile : null;
     }
 
     function computeSubjectRating(stats) {
@@ -2358,6 +2391,7 @@ function formatVaultFormulaText(source){
         .eq('id', authUserId)
         .maybeSingle();
       if (error) {
+        if(await veHandleSessionError(error))return null;
         console.error('Cloud fetch error:', error.message);
         return null;
       }
@@ -2432,14 +2466,14 @@ function formatVaultFormulaText(source){
     }
 
     async function persistUserProfile(profile) {
-      const owner = currentAuthUser?.id;
-      if (!owner || profile?.id !== owner) return;
+      const owner = currentAuthUser?.id, sessionId=veActiveSessionId;
+      if (!owner || !sessionId || profile?.id !== owner) return;
       currentUserProfile = profile;
       saveLocalExerciseQuizState(profile);
       if (!currentAuthUser || !supabaseClient) return;
 
       const latestRow = await pullLatestCloudProfile(owner);
-      if (currentAuthUser?.id !== owner) return;
+      if (currentAuthUser?.id !== owner || veActiveSessionId!==sessionId) return;
       const merged = mergeProfilesWithCloud(latestRow, profile);
       currentUserProfile = merged;
       saveLocalExerciseQuizState(merged);
@@ -2479,18 +2513,19 @@ function formatVaultFormulaText(source){
         .from('user_profiles')
         .upsert(payload, { onConflict: 'id' });
 
-      if (error && /(custom_vault_items|subject_stats|daily_answers|daily_items|daily_difficulty)/i.test(error.message)) {
+      if(veActiveSessionId!==sessionId)return;
+      if(error&&await veHandleSessionError(error))return;
+      // Never silently drop quiz progress from an otherwise successful profile write.
+      if (error && /custom_vault_items/i.test(error.message)) {
         delete payload.custom_vault_items;
-        delete payload.subject_stats;
-        delete payload.daily_answers;
-        delete payload.daily_items;
-        delete payload.daily_difficulty;
         const retry = await supabaseClient
           .from('user_profiles')
           .upsert(payload, { onConflict: 'id' });
         error = retry.error;
       }
 
+      if(veActiveSessionId!==sessionId)return;
+      if(error&&await veHandleSessionError(error))return;
       if (error) {
         console.error('Cloud save error:', error.message);
         showToast('Could not sync changes to cloud');
@@ -2952,8 +2987,9 @@ function formatVaultFormulaText(source){
       };
       saveLocalExerciseQuizState(activeUser);
 
-      if(!pickedCorrect) await veSaveVaultRecord('mistake',{...activeUser.dailyAnswers[itemId],id:crypto.randomUUID(),itemId,at:new Date().toISOString()}).catch(()=>{});
+      const answerSession=veActiveSessionId;
       if(getActiveUser()?.id===activeUser.id)await markExerciseQuestionReviewed(itemId);
+      if(!pickedCorrect&&veActiveSessionId===answerSession&&getActiveUser()?.id===activeUser.id)await veSaveVaultRecord('mistake',{...activeUser.dailyAnswers[itemId],id:crypto.randomUUID(),itemId,at:new Date().toISOString()}).catch(()=>{});
     }
 
     async function toggleExerciseAnswer(itemId, idx) {
@@ -5019,10 +5055,11 @@ function veAnswersAgree(question,a,b) {
       localStorage.setItem(STORAGE_LAST_EMAIL_KEY, email);
 
       try {
+        await veClaimSession();
         const profile = await fetchOrCreateProfile(data.user);
         await loadUserIntoPortal(profile);
       } catch (err) {
-        showAuthError(err.message || 'Could not load profile.');
+        if(!await veHandleSessionError(err))showAuthError(err.message || 'Could not load profile.');
       } finally {
         if (btn) btn.disabled = false;
       }
@@ -5138,10 +5175,11 @@ function veAnswersAgree(question,a,b) {
       setRegStep(false);
 
       try {
+        await veClaimSession();
         const profile = await fetchOrCreateProfile(data.user, regMeta);
         await loadUserIntoPortal(profile);
       } catch (err) {
-        showAuthError(err.message || 'Could not create profile.');
+        if(!await veHandleSessionError(err))showAuthError(err.message || 'Could not create profile.');
       } finally {
         if (btn) btn.disabled = false;
       }
@@ -5325,6 +5363,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     async function confirmLogout() {
+      veActiveSessionId=null;
       veStudyOwner=null;veStudyLastActivity=0;
       veReleaseScanPreview();
       document.getElementById('ocr-preview-img')?.classList.add('hidden');
@@ -5332,7 +5371,8 @@ function veAnswersAgree(question,a,b) {
       veClearRetry(); retryScanWork=null; veQuickContext.clear(); veResults=[];
       closeLogoutModal();
       if (supabaseClient) {
-        await supabaseClient.auth.signOut();
+        // A replaced device must never revoke the new device's refresh token.
+        try{await supabaseClient.auth.signOut({scope:'local'});}catch{}
       }
       currentAuthUser = null;
       currentUserProfile = null;
@@ -6386,11 +6426,14 @@ function veAnswersAgree(question,a,b) {
           return;
         }
         currentAuthUser = session.user;
+        await veClaimSession();
+        if(veRestoreAbandoned)return;
         const profile = await fetchOrCreateProfile(session.user);
         if(veRestoreAbandoned)return;
         await loadUserIntoPortal(profile);
         document.getElementById('ve-session-loading').hidden=true;
       } catch (err) {
+        if(await veHandleSessionError(err)){veShowLoginAfterRestore();return;}
         console.error('Session restore error:', err);
         veSessionRestoreFailed();
       } finally {clearTimeout(startupTimer);}
