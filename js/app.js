@@ -2302,7 +2302,7 @@ function formatVaultFormulaText(source){
         ringEl.setAttribute('stroke-dasharray', `${clamped}, 100`);
       }
 
-      renderAnalyticsBreakdown(user);
+      if(!document.getElementById('tab-analytics')?.classList.contains('hidden'))renderAnalyticsBreakdown(user);
     }
 
     function mapRowToProfile(row, authUser) {
@@ -3056,6 +3056,8 @@ function formatVaultFormulaText(source){
       updateExerciseProgressUI(user);
 
       const list = document.getElementById('exercise-questions-list');
+      if(!list||document.getElementById('tab-quiz')?.classList.contains('hidden')||list.classList.contains('hidden'))return;
+      try{window.MathJax?.typesetClear?.([list]);}catch{}
       list.innerHTML = '';
 
       if (!dailyItems.length) {
@@ -3564,7 +3566,7 @@ function formatVaultFormulaText(source){
       document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
       document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
     }
-    setInterval(refreshPrcCountdown, 1000);
+    setInterval(()=>{const home=document.getElementById('tab-home');const shell=document.getElementById('main-app-shell');if(!document.hidden&&home&&!home.classList.contains('hidden')&&shell&&!shell.classList.contains('hidden'))refreshPrcCountdown();},1000);
 
     function fileToBase64(file, maxWidth = 1500, quality = 0.82) {
       return new Promise((resolve, reject) => {
@@ -5336,6 +5338,7 @@ function veAnswersAgree(question,a,b) {
       currentUserProfile = null;
       lastSolvedDrafts=[]; currentBatchSavedIds.clear();
       document.getElementById('worked-solutions-list')?.replaceChildren();
+      document.getElementById('exercise-questions-list')?.replaceChildren();
       resetScanWorkspace();
       pendingRegSignup = null;
       exerciseDeckOpened = false;
@@ -5404,6 +5407,7 @@ function veAnswersAgree(question,a,b) {
       const activeSection = document.getElementById(`tab-${tabName}`);
       activeSection.classList.remove('hidden');
       if(veStudyPages.includes(tabName))veStudyInteraction();
+      if(tabName==='home')refreshPrcCountdown();
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === (tabName==='mock'?'quiz':tabName));
       });
@@ -5412,7 +5416,7 @@ function veAnswersAgree(question,a,b) {
         const user=getActiveUser();
         if(user){
           if(exerciseDeckOpened && normalizeSubject(user.dailySubject || activeExerciseSubject)) {
-            ensureExerciseQuizSet(user,false).then(u=>renderExerciseQuestions(u)).catch(()=>showToast('Could not restore quiz.'));
+            ensureExerciseQuizSet(user,false).then(u=>{if(getActiveUser()?.id===user.id)renderExerciseQuestions(u);}).catch(()=>{if(getActiveUser()?.id===user.id)showToast('Could not restore quiz.');});
           } else renderExerciseQuestions(user);
         }
       }
@@ -5425,7 +5429,7 @@ function veAnswersAgree(question,a,b) {
         renderAnalyticsBreakdown(getActiveUser());
         const coachUser=getActiveUser();if(coachUser?.id)veSyncVaultHistory('coach').then(()=>{if(getActiveUser()?.id===coachUser.id&&!document.getElementById('tab-analytics').classList.contains('hidden'))veCoachRender(getActiveUser());}).catch(()=>{});
       }
-      window.scrollTo({ top: 0, behavior: tabName==='vault'?'auto':'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
       if(tabName!=='vault')typesetMath(activeSection);
     }
 
