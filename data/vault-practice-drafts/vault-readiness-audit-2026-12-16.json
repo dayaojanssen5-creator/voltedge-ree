@@ -44,15 +44,15 @@
   },
   "theory": {
     "total": 148,
-    "sourceCrosschecked": 116,
-    "partial": 3,
-    "unset": 29
+    "sourceCrosschecked": 125,
+    "partial": 4,
+    "unset": 19
   },
   "formulaSources": {
     "total": 200,
-    "fullyCrosschecked": 132,
+    "fullyCrosschecked": 166,
     "partial": 2,
-    "pending": 66
+    "pending": 32
   },
   "tests": {
     "answerMappings": 3560,
@@ -98,5 +98,12 @@
     "calculatorPolicy": "Preserved all newer 545 guides and 890 eligibility decisions, including five explicit no-shortcut decisions for elementary staged calculations; no duplicate or obsolete calculator records imported.",
     "validation": "Recounted source-status fields and legacy guidance flags directly from recovered branch data; verified 545 unique guides and 41 simulated SOLVE records. Prior staged external source checks were recovered, not repeated; browser and independent human review pending.",
     "canonicalBranch": "vault-practice-development"
+  },
+  "latestSourceCheck": {
+    "commit": "b13b7c44cddf40b2648c4af5a310e004bb803c82",
+    "formulaGroups": 34,
+    "theoryEntries": 9,
+    "partialTheory": 1,
+    "scope": "Public engineering reference retrieval and independent derivations; not independent human certification or PEC compliance approval."
   }
 }
