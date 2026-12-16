@@ -1,0 +1,3872 @@
+{
+  "schemaVersion": 1,
+  "sourceVaultBlob": "e3484e87c1ddc8b29baa084e2fe423a3efa2c50b",
+  "questionCount": 74,
+  "status": "legacy examples internally recalculated, converted to choices, repetitive approaches replaced where identified; external review and integration pending",
+  "entries": [
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Balanced Three-Phase Power (Line Values)",
+      "questions": [
+        {
+          "id": "F1-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A balanced three-phase workshop load draws 20 A from a 400 V line-to-line supply at 0.8 lagging power factor. Find the real, reactive and apparent power.",
+          "question": "A balanced three-phase workshop load draws 20 A from a 400 V line-to-line supply at 0.8 lagging power factor. Find the real, reactive and apparent power.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "P=13.856 kW; Q=0; S=13.856 kVA"
+            },
+            {
+              "key": "B",
+              "text": "P=6.4 kW; Q=4.8 kVAR; S=8 kVA"
+            },
+            {
+              "key": "C",
+              "text": "P=8.314 kW; Q=11.085 kVAR; S=13.856 kVA"
+            },
+            {
+              "key": "D",
+              "text": "P=11.085 kW; Q=8.314 kVAR; S=13.856 kVA"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "S=√3 VLL IL; P=S PF; Q=S√(1−PF²)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use S=√3 VLL IL; P=S PF; Q=S√(1−PF²) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "S=√3×400×20/1000=13.8564",
+            "P=0.8S=11.0851",
+            "Q=0.6S=8.3138."
+          ],
+          "finalAnswer": "P=11.085 kW; Q=8.314 kVAR; S=13.856 kVA",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "S=√3×400×20/1000=13.8564; P=0.8S=11.0851; Q=0.6S=8.3138.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F1-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: A balanced 400 V, 10 A, unity-PF load draws how much real power?",
+          "question": "A balanced sinusoidal three-phase load draws 10 A at 400 V line-to-line and consumes 5.54256 kW. Find its power-factor magnitude.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.6"
+            },
+            {
+              "key": "B",
+              "text": "1"
+            },
+            {
+              "key": "C",
+              "text": "0.8"
+            },
+            {
+              "key": "D",
+              "text": "0.5543"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "PF=P/(√3 VLL IL)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use PF=P/(√3 VLL IL) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "P=5.54256 kW",
+            "S=√3×400×10/1000=6.9282 kVA",
+            "PF≈0.8."
+          ],
+          "finalAnswer": "0.8",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "P=5.54256 kW; S=√3×400×10/1000=6.9282 kVA; PF≈0.8.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F1-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: A balanced 230 V line supplies 12 kW at 0.8 lagging PF. Find line current.",
+          "question": "A balanced 230 V line supplies 12 kW at 0.8 lagging PF. Find line current.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "65.217 A"
+            },
+            {
+              "key": "B",
+              "text": "37.653 A"
+            },
+            {
+              "key": "C",
+              "text": "30.123 A"
+            },
+            {
+              "key": "D",
+              "text": "52.174 A"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "I=P/(√3 VLL PF)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use I=P/(√3 VLL PF) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "12000/(√3×230×0.8)=37.6533 A."
+          ],
+          "finalAnswer": "37.653 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "12000/(√3×230×0.8)=37.6533 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Two-Wattmeter Method (Power & Angle)",
+      "questions": [
+        {
+          "id": "F2-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Two wattmeters measuring a balanced three-phase load read 12 kW and 4 kW. Find the total real power and magnitude of the power factor.",
+          "question": "Two wattmeters measuring a balanced sinusoidal three-phase load read 12 kW and 4 kW. Find total real power and magnitude of power factor.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8 kW; PF=0.756"
+            },
+            {
+              "key": "B",
+              "text": "16 kW; PF=0.866"
+            },
+            {
+              "key": "C",
+              "text": "16 kW; PF=0.756"
+            },
+            {
+              "key": "D",
+              "text": "16 kW; PF=0.5"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "P=W1+W2; PF=1/√(1+3[(W1−W2)/P]²)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use P=W1+W2; PF=1/√(1+3[(W1−W2)/P]²) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "P=16 kW",
+            "difference=8 kW",
+            "PF=1/√1.75=0.755929."
+          ],
+          "finalAnswer": "16 kW; PF=0.756",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "P=16 kW; difference=8 kW; PF=1/√1.75=0.755929.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Power Factor Correction Capacitor kVAR",
+      "questions": [
+        {
+          "id": "F3-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A factory draws 30 kW at 0.8 lagging power factor. Determine the capacitor-bank reactive rating needed to reach unity power factor, neglecting losses.",
+          "question": "A factory draws 30 kW at 0.8 lagging power factor. Determine the capacitor-bank reactive rating needed to reach unity power factor, neglecting losses.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "6 kVAR"
+            },
+            {
+              "key": "B",
+              "text": "22.5 kVAR"
+            },
+            {
+              "key": "C",
+              "text": "30 kVAR"
+            },
+            {
+              "key": "D",
+              "text": "37.5 kVAR"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "Qc=P(tanθ1−tanθ2)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Qc=P(tanθ1−tanθ2) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "tanθ1=0.6/0.8=0.75",
+            "target tanθ2=0",
+            "Qc=30×0.75."
+          ],
+          "finalAnswer": "22.5 kVAR",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "tanθ1=0.6/0.8=0.75; target tanθ2=0; Qc=30×0.75.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Series RLC Resonance & Quality Factor",
+      "questions": [
+        {
+          "id": "F4-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A series RLC circuit has L=0.1 H, C=100 μF and R=10 Ω. Calculate resonant frequency and Q.",
+          "question": "A series RLC circuit has L=0.1 H, C=100 μF and R=10 Ω. Calculate resonant frequency and Q.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "50.33 Hz; Q=3.162"
+            },
+            {
+              "key": "B",
+              "text": "50.33 Hz; Q=0.316"
+            },
+            {
+              "key": "C",
+              "text": "316.23 Hz; Q=3.162"
+            },
+            {
+              "key": "D",
+              "text": "5.033 Hz; Q=31.62"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "fr=1/(2π√LC); Q=2πfr L/R",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use fr=1/(2π√LC); Q=2πfr L/R with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "LC=0.1×0.0001=10⁻⁵",
+            "fr=50.329 Hz",
+            "Q=2π×50.329×0.1/10=3.1623."
+          ],
+          "finalAnswer": "50.33 Hz; Q=3.162",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "LC=0.1×0.0001=10⁻⁵; fr=50.329 Hz; Q=2π×50.329×0.1/10=3.1623.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Maximum Power Transfer Theorem (AC & DC)",
+      "questions": [
+        {
+          "id": "F5-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A source has a Thévenin voltage of 24 V RMS and equivalent impedance 6+j8 Ω. What load impedance receives maximum average power, and how much power is transferred?",
+          "question": "A source has a Thévenin voltage of 24 V RMS and equivalent impedance 6+j8 Ω. What load impedance receives maximum average power, and how much power is transferred?",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "ZL=6+j8 Ω; 24 W"
+            },
+            {
+              "key": "B",
+              "text": "ZL=10 Ω; 24 W"
+            },
+            {
+              "key": "C",
+              "text": "ZL=6−j8 Ω; 96 W"
+            },
+            {
+              "key": "D",
+              "text": "ZL=6−j8 Ω; 24 W"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "ZL=Zth*; Pmax=Vth,rms²/(4Rth)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use ZL=Zth*; Pmax=Vth,rms²/(4Rth) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "Match conjugate to cancel reactance",
+            "Pmax=24²/(4×6)=24 W."
+          ],
+          "finalAnswer": "ZL=6−j8 Ω; 24 W",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Match conjugate to cancel reactance; Pmax=24²/(4×6)=24 W.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Transformers",
+      "title": "Transformer EMF Equation & Turns Ratio",
+      "questions": [
+        {
+          "id": "F6-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: An ideal transformer has 800 primary turns, 200 secondary turns and 240 V rms input. Find the unloaded secondary voltage.",
+          "question": "An ideal transformer has 800 primary turns, 200 secondary turns and 240 V rms input. Find the unloaded secondary voltage.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "960 V"
+            },
+            {
+              "key": "B",
+              "text": "120 V"
+            },
+            {
+              "key": "C",
+              "text": "60 V"
+            },
+            {
+              "key": "D",
+              "text": "240 V"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "Vs=Vp Ns/Np",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Vs=Vp Ns/Np with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "240×200/800=60 V."
+          ],
+          "finalAnswer": "60 V",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "240×200/800=60 V.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F6-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: A 60 Hz winding has 100 turns and peak flux 0.01 Wb. Find RMS EMF.",
+          "question": "A 60 Hz winding has 100 turns and sinusoidal peak flux 0.01 Wb. Find RMS induced EMF.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "160 V"
+            },
+            {
+              "key": "B",
+              "text": "266.4 V"
+            },
+            {
+              "key": "C",
+              "text": "532.8 V"
+            },
+            {
+              "key": "D",
+              "text": "26.64 V"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "E=4.44 f N Φmax",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use E=4.44 f N Φmax with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "4.44×60×100×0.01=266.4 V."
+          ],
+          "finalAnswer": "266.4 V",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "4.44×60×100×0.01=266.4 V.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F6-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: A 240 V/24 V ideal transformer supplies 5 A on secondary. Find primary current.",
+          "question": "A 240 V/24 V ideal transformer supplies 5 A on secondary. Find primary current.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.5 A"
+            },
+            {
+              "key": "B",
+              "text": "50 A"
+            },
+            {
+              "key": "C",
+              "text": "5 A"
+            },
+            {
+              "key": "D",
+              "text": "2.4 A"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Ip=Is Vs/Vp",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Ip=Is Vs/Vp with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "5×24/240=0.5 A."
+          ],
+          "finalAnswer": "0.5 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "5×24/240=0.5 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Transformers",
+      "title": "Transformer Voltage Regulation & Efficiency",
+      "questions": [
+        {
+          "id": "F7-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 10 kVA transformer supplies full rated load at 0.8 power factor. Core loss is 100 W and full-load copper loss is 200 W. Find efficiency.",
+          "question": "A 10 kVA transformer supplies full rated load at 0.8 power factor. Core loss is 100 W and full-load copper loss is 200 W. Find efficiency.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "97.00%"
+            },
+            {
+              "key": "B",
+              "text": "96.39%"
+            },
+            {
+              "key": "C",
+              "text": "92.31%"
+            },
+            {
+              "key": "D",
+              "text": "80.00%"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "η=Pout/(Pout+Pcore+Pcu)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use η=Pout/(Pout+Pcore+Pcu) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "Pout=10000×0.8=8000 W",
+            "η=8000/8300=0.963855."
+          ],
+          "finalAnswer": "96.39%",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Pout=10000×0.8=8000 W; η=8000/8300=0.963855.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Per-Unit Impedance Base Conversion",
+      "questions": [
+        {
+          "id": "F8-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A transformer has impedance 0.08 pu on 10 MVA, 13.8 kV base. Convert to 25 MVA at the same voltage base.",
+          "question": "A transformer has impedance 0.08 pu on 10 MVA, 13.8 kV base. Convert to 25 MVA at the same voltage base.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.20 pu"
+            },
+            {
+              "key": "B",
+              "text": "0.032 pu"
+            },
+            {
+              "key": "C",
+              "text": "0.08 pu"
+            },
+            {
+              "key": "D",
+              "text": "0.50 pu"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Zpu,new=Zpu,old(Snew/Sold)(Vold/Vnew)²",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Zpu,new=Zpu,old(Snew/Sold)(Vold/Vnew)² with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "0.08×25/10=0.2 since voltage base unchanged."
+          ],
+          "finalAnswer": "0.20 pu",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "0.08×25/10=0.2 since voltage base unchanged.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Symmetrical Three-Phase Fault Current",
+      "questions": [
+        {
+          "id": "F9-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 13.8 kV bus on a 100 MVA base has Thévenin reactance j0.2 pu and prefault voltage 1 pu. Find the RMS magnitude of the bolted balanced three-phase fault current.",
+          "question": "A 13.8 kV bus on a 100 MVA base has Thévenin reactance j0.2 pu and prefault voltage 1 pu. Find the RMS magnitude of the bolted balanced three-phase fault current.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4.184 kA"
+            },
+            {
+              "key": "B",
+              "text": "5 kA"
+            },
+            {
+              "key": "C",
+              "text": "36.23 kA"
+            },
+            {
+              "key": "D",
+              "text": "20.92 kA"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "If,pu=1/Xpu; Ibase=Sbase/(√3 VLL)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use If,pu=1/Xpu; Ibase=Sbase/(√3 VLL) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "100000/(√3×13.8)=4183.698 A",
+            "×5=20.9185 kA."
+          ],
+          "finalAnswer": "20.92 kA",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "100000/(√3×13.8)=4183.698 A; ×5=20.9185 kA.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Single Line-to-Ground (SLG) Fault Current",
+      "questions": [
+        {
+          "id": "F10-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: For a bolted phase-a-to-ground fault, the prefault phase voltage is 1 pu and sequence impedances are j0.1, j0.1 and j0.3 pu. Find the fault current magnitude.",
+          "question": "For a bolted phase-a-to-ground fault, the prefault phase voltage is 1 pu and sequence impedances are j0.1, j0.1 and j0.3 pu. Find the fault current magnitude.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2 pu"
+            },
+            {
+              "key": "B",
+              "text": "3 pu"
+            },
+            {
+              "key": "C",
+              "text": "6 pu"
+            },
+            {
+              "key": "D",
+              "text": "15 pu"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "Ia=3Vf/(Z1+Z2+Z0)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Ia=3Vf/(Z1+Z2+Z0) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "3/(j0.5)=−j6",
+            "magnitude 6 pu."
+          ],
+          "finalAnswer": "6 pu",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "3/(j0.5)=−j6; magnitude 6 pu.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F10-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: A bolted phase-a fault has Vf=1 pu, Z1=Z2=Z0=j0.2 pu. Find Ia.",
+          "question": "For a bolted phase-a-to-ground fault, Vf=1∠0° pu, Ia=−j5 pu and Z1=Z2=j0.1 pu. Find zero-sequence impedance Z0.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "j0.2 pu"
+            },
+            {
+              "key": "B",
+              "text": "j0.4 pu"
+            },
+            {
+              "key": "C",
+              "text": "j0.6 pu"
+            },
+            {
+              "key": "D",
+              "text": "j0.1 pu"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "Z0=3Vf/Ia−Z1−Z2",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Z0=3Vf/Ia−Z1−Z2 with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "3/(−j5)=j0.6",
+            "subtract j0.1+j0.1=j0.2",
+            "Z0=j0.4."
+          ],
+          "finalAnswer": "j0.4 pu",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "3/(−j5)=j0.6; subtract j0.1+j0.1=j0.2; Z0=j0.4.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F10-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: With Vf=1 pu, Z1=j0.1, Z2=j0.1, Z0=j0.4, and resistive Zf=0.2 pu, find magnitude.",
+          "question": "With Vf=1 pu, Z1=j0.1, Z2=j0.1, Z0=j0.4, and resistive Zf=0.2 pu, find magnitude.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3.536 pu"
+            },
+            {
+              "key": "B",
+              "text": "5 pu"
+            },
+            {
+              "key": "C",
+              "text": "2.5 pu"
+            },
+            {
+              "key": "D",
+              "text": "7.071 pu"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Ia=3Vf/(Z1+Z2+Z0+3Zf)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Ia=3Vf/(Z1+Z2+Z0+3Zf) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "Denominator 0.6+j0.6",
+            "magnitude=3/√0.72=3.53553."
+          ],
+          "finalAnswer": "3.536 pu",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Denominator 0.6+j0.6; magnitude=3/√0.72=3.53553.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Induction motors",
+      "title": "Synchronous Speed & Induction Motor Slip",
+      "questions": [
+        {
+          "id": "F11-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 4-pole, 60 Hz induction motor runs at 1746 rpm. Find its slip and rotor electrical frequency.",
+          "question": "A 4-pole, 60 Hz induction motor runs at 1746 rpm. Find its slip and rotor electrical frequency.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3%; 60 Hz"
+            },
+            {
+              "key": "B",
+              "text": "3%; 1.8 Hz"
+            },
+            {
+              "key": "C",
+              "text": "97%; 58.2 Hz"
+            },
+            {
+              "key": "D",
+              "text": "1.8%; 3 Hz"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "Ns=120f/P; s=(Ns−Nr)/Ns; fr=sf",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Ns=120f/P; s=(Ns−Nr)/Ns; fr=sf with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "Ns=1800",
+            "s=54/1800=0.03",
+            "fr=1.8 Hz."
+          ],
+          "finalAnswer": "3%; 1.8 Hz",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Ns=1800; s=54/1800=0.03; fr=1.8 Hz.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Induction motors",
+      "title": "Induction Motor Power Flow & Torque",
+      "questions": [
+        {
+          "id": "F12-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An induction motor transfers 20 kW across its air gap and operates at 4% slip. Find rotor copper loss and developed mechanical power.",
+          "question": "An induction motor transfers 20 kW across its air gap and operates at 4% slip. Find rotor copper loss and developed mechanical power.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.8 kW; 19.2 kW"
+            },
+            {
+              "key": "B",
+              "text": "19.2 kW; 0.8 kW"
+            },
+            {
+              "key": "C",
+              "text": "4 kW; 16 kW"
+            },
+            {
+              "key": "D",
+              "text": "0.8 kW; 20 kW"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Pcu=sPag; Pdev=(1−s)Pag",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Pcu=sPag; Pdev=(1−s)Pag with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "0.04×20=0.8",
+            "0.96×20=19.2 kW."
+          ],
+          "finalAnswer": "0.8 kW; 19.2 kW",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "0.04×20=0.8; 0.96×20=19.2 kW.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "DC machines",
+      "title": "DC Generator EMF & Motor Back-EMF",
+      "questions": [
+        {
+          "id": "F13-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 4-pole simplex lap-wound DC generator has 600 armature conductors, 0.02 Wb per pole and runs at 1200 rpm. Find the generated EMF.",
+          "question": "A 4-pole simplex lap-wound DC generator has 600 armature conductors, 0.02 Wb per pole and runs at 1200 rpm. Find the generated EMF.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "480 V"
+            },
+            {
+              "key": "B",
+              "text": "60 V"
+            },
+            {
+              "key": "C",
+              "text": "960 V"
+            },
+            {
+              "key": "D",
+              "text": "240 V"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Eg=PΦZN/(60a)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Eg=PΦZN/(60a) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "Simplex lap a=4",
+            "4×0.02×600×1200/(60×4)=240."
+          ],
+          "finalAnswer": "240 V",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Simplex lap a=4; 4×0.02×600×1200/(60×4)=240.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Synchronous machines",
+      "title": "Synchronous Generator Real & Reactive Power",
+      "questions": [
+        {
+          "id": "F14-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A balanced synchronous generator has internal and terminal phase voltages of 120 V RMS, synchronous reactance 6 Ω per phase, and power angle 30°. Neglect armature resistance. Find total real output power.",
+          "question": "A balanced synchronous generator has internal and terminal phase voltages of 120 V RMS, synchronous reactance 6 Ω per phase, and power angle 30°. Neglect armature resistance. Find total real output power.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.2 kW"
+            },
+            {
+              "key": "B",
+              "text": "7.2 kW"
+            },
+            {
+              "key": "C",
+              "text": "3.6 kW"
+            },
+            {
+              "key": "D",
+              "text": "2.4 kW"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "P=3EV sinδ/Xs",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use P=3EV sinδ/Xs with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "3×120×120×0.5/6=3600 W."
+          ],
+          "finalAnswer": "3.6 kW",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "3×120×120×0.5/6=3600 W.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F14-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: E=V=100 V phase RMS, X=5 Ω, δ=30°. Find total real output.",
+          "question": "A balanced cylindrical-rotor synchronous generator has E=V=100 V RMS per phase and Xs=5 Ω per phase. Neglect resistance. Find ideal maximum three-phase real output according to the power-angle equation.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3 kW"
+            },
+            {
+              "key": "B",
+              "text": "6 kW"
+            },
+            {
+              "key": "C",
+              "text": "2 kW"
+            },
+            {
+              "key": "D",
+              "text": "12 kW"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "Pmax=3EV/Xs",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Pmax=3EV/Xs with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "At ideal power-angle maximum sinδ=1",
+            "3×100²/5=6000 W."
+          ],
+          "finalAnswer": "6 kW",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "At ideal power-angle maximum sinδ=1; 3×100²/5=6000 W.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F14-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: E=150 V, V=100 V phase RMS, X=5 Ω, δ=0°. Find total Q output.",
+          "question": "A balanced cylindrical-rotor synchronous generator has E=150 V, V=100 V phase RMS, Xs=5 Ω, δ=0 and negligible resistance. Find total signed reactive output.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "+3 kVAR"
+            },
+            {
+              "key": "B",
+              "text": "−3 kVAR"
+            },
+            {
+              "key": "C",
+              "text": "+1 kVAR"
+            },
+            {
+              "key": "D",
+              "text": "+9 kVAR"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Q=3V(E cosδ−V)/Xs",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Q=3V(E cosδ−V)/Xs with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "3×100(150−100)/5=3000 var exported."
+          ],
+          "finalAnswer": "+3 kVAR",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "3×100(150−100)/5=3000 var exported.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Transmission Line ABCD Parameters",
+      "questions": [
+        {
+          "id": "F15-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A short single-phase line has series impedance 2+j3 Ω. Its receiving-end voltage is 100∠0° V and current is 10∠0° A. Find the sending-end voltage in rectangular form.",
+          "question": "A short single-phase line has series impedance 2+j3 Ω. Its receiving-end voltage is 100∠0° V and current is 10∠0° A. Find the sending-end voltage in rectangular form.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "120−j30 V"
+            },
+            {
+              "key": "B",
+              "text": "120+j30 V"
+            },
+            {
+              "key": "C",
+              "text": "100+j30 V"
+            },
+            {
+              "key": "D",
+              "text": "20+j30 V"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "Vs=Vr+ZIr",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Vs=Vr+ZIr with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "100+(2+j3)×10=120+j30 V."
+          ],
+          "finalAnswer": "120+j30 V",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "100+(2+j3)×10=120+j30 V.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Geometric Mean Radius (GMR) & GMD",
+      "questions": [
+        {
+          "id": "F16-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A transposed three-phase line has equilateral conductor spacing 3 m and solid round conductors of radius 10 mm. Find the conductor GMR and phase GMD.",
+          "question": "A transposed three-phase line has equilateral conductor spacing 3 m and solid round conductors of radius 10 mm. Find the conductor GMR and phase GMD.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Ds=0.007788 m; Dm=3 m"
+            },
+            {
+              "key": "B",
+              "text": "Ds=0.01 m; Dm=3 m"
+            },
+            {
+              "key": "C",
+              "text": "Ds=0.007788 m; Dm=9 m"
+            },
+            {
+              "key": "D",
+              "text": "Ds=3 m; Dm=0.007788 m"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Ds=0.7788r; Dm=(Dab Dbc Dca)^(1/3)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Ds=0.7788r; Dm=(Dab Dbc Dca)^(1/3) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "0.7788×0.01=0.007788",
+            "cube root 27=3."
+          ],
+          "finalAnswer": "Ds=0.007788 m; Dm=3 m",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "0.7788×0.01=0.007788; cube root 27=3.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Transmission Line Capacitance to Neutral",
+      "questions": [
+        {
+          "id": "F17-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A transposed overhead three-phase line has phase GMD 4 m and conductor radius 0.01 m. Neglect earth effects. Find capacitance to neutral per kilometre.",
+          "question": "A transposed overhead three-phase line has phase GMD 4 m and conductor radius 0.01 m. Neglect earth effects. Find capacitance to neutral per kilometre.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.01049 μF/km"
+            },
+            {
+              "key": "B",
+              "text": "0.02416 μF/km"
+            },
+            {
+              "key": "C",
+              "text": "0.0556 μF/km"
+            },
+            {
+              "key": "D",
+              "text": "0.00928 μF/km"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Cn=0.0556/ln(Dm/r)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Cn=0.0556/ln(Dm/r) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "0.0556/ln400=0.009280 μF/km."
+          ],
+          "finalAnswer": "0.00928 μF/km",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "0.0556/ln400=0.009280 μF/km.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Surge Impedance & SIL (Surge Impedance Loading)",
+      "questions": [
+        {
+          "id": "F18-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A lossless 230 kV three-phase line has surge impedance 400 Ω. Find its natural loading.",
+          "question": "A lossless 230 kV three-phase line has surge impedance 400 Ω. Find its natural loading.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "76.0 MW"
+            },
+            {
+              "key": "B",
+              "text": "305.47 MW"
+            },
+            {
+              "key": "C",
+              "text": "132.25 MW"
+            },
+            {
+              "key": "D",
+              "text": "57.5 MW"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "SIL=VLL²/Zc",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use SIL=VLL²/Zc with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "230²/400=132.25 MW."
+          ],
+          "finalAnswer": "132.25 MW",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "230²/400=132.25 MW.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F18-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: A 115 kV line has Zc=250 Ω. Find SIL.",
+          "question": "A lossless 115 kV line with characteristic impedance 250 Ω operates at natural loading. Find RMS line current.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "460 A"
+            },
+            {
+              "key": "B",
+              "text": "265.58 A"
+            },
+            {
+              "key": "C",
+              "text": "153.33 A"
+            },
+            {
+              "key": "D",
+              "text": "797.0 A"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "I=SIL/(√3 VLL)=VLL/(√3 Zc)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use I=SIL/(√3 VLL)=VLL/(√3 Zc) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "115000/(√3×250)=265.581 A."
+          ],
+          "finalAnswer": "265.58 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "115000/(√3×250)=265.581 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F18-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: A 230 kV line has natural loading 100 MW. Find characteristic impedance.",
+          "question": "A 230 kV line has natural loading 100 MW. Find characteristic impedance.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "529 Ω"
+            },
+            {
+              "key": "B",
+              "text": "230 Ω"
+            },
+            {
+              "key": "C",
+              "text": "100 Ω"
+            },
+            {
+              "key": "D",
+              "text": "2300 Ω"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Zc=VLL²/SIL",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Zc=VLL²/SIL with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "230²/100=529 Ω."
+          ],
+          "finalAnswer": "529 Ω",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "230²/100=529 Ω.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Delta-Wye & Wye-Delta Impedance Transform",
+      "questions": [
+        {
+          "id": "F19-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A balanced delta-connected resistor bank has 18 Ω in each branch. Find the resistance of each equivalent wye branch.",
+          "question": "A balanced delta-connected resistor bank has 18 Ω in each branch. Find the resistance of each equivalent wye branch.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "18 Ω"
+            },
+            {
+              "key": "B",
+              "text": "6 Ω"
+            },
+            {
+              "key": "C",
+              "text": "54 Ω"
+            },
+            {
+              "key": "D",
+              "text": "9 Ω"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "RY=RΔ/3",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use RY=RΔ/3 with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "18/3=6 Ω."
+          ],
+          "finalAnswer": "6 Ω",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "18/3=6 Ω.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Symmetrical Components Operator \"a\"",
+      "questions": [
+        {
+          "id": "F20-1",
+          "origin": "original Vault example",
+          "originalQuestion": "In symmetrical-component analysis, a 10∠0° A phasor is multiplied by the operator a. Express the result in rectangular form.",
+          "question": "In symmetrical-component analysis, a 10∠0° A phasor is multiplied by the operator a. Express the result in rectangular form.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−5+j8.660 A"
+            },
+            {
+              "key": "B",
+              "text": "5+j8.660 A"
+            },
+            {
+              "key": "C",
+              "text": "−5−j8.660 A"
+            },
+            {
+              "key": "D",
+              "text": "10+j0 A"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "a=cos120°+j sin120°",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use a=cos120°+j sin120° with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "10(−1/2+j√3/2)=−5+j8.660."
+          ],
+          "finalAnswer": "−5+j8.660 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "10(−1/2+j√3/2)=−5+j8.660.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Illumination: Inverse Square & Cosine Law",
+      "questions": [
+        {
+          "id": "F21-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A point luminaire has 500 cd intensity toward a point on a horizontal floor directly beneath it, 5 m away. Find illuminance, neglecting reflections.",
+          "question": "A point luminaire has 500 cd intensity toward a point on a horizontal floor directly beneath it, 5 m away. Find illuminance, neglecting reflections.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100 lx"
+            },
+            {
+              "key": "B",
+              "text": "500 lx"
+            },
+            {
+              "key": "C",
+              "text": "10 lx"
+            },
+            {
+              "key": "D",
+              "text": "20 lx"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "E=I/d² at normal incidence",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use E=I/d² at normal incidence with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "500/25=20 lx."
+          ],
+          "finalAnswer": "20 lx",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "500/25=20 lx.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F21-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: A 200 cd source is 4 m directly above floor. Find E.",
+          "question": "A point source has 200 cd intensity toward a surface point 4 m away; the incident ray makes 60° with the surface normal. Find illuminance ignoring reflections.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12.5 lx"
+            },
+            {
+              "key": "B",
+              "text": "25 lx"
+            },
+            {
+              "key": "C",
+              "text": "6.25 lx"
+            },
+            {
+              "key": "D",
+              "text": "10.825 lx"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "E=I cosθ/d²",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use E=I cosθ/d² with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "200×cos60°/4²=6.25 lx."
+          ],
+          "finalAnswer": "6.25 lx",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "200×cos60°/4²=6.25 lx.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F21-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: A point 300 cd source is 3 m above floor and 4 m horizontally from target. Find E.",
+          "question": "A point source has 300 cd intensity toward a point on a horizontal floor. It is 3 m above the floor and 4 m horizontally from that point. Find illuminance neglecting reflections.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12 lx"
+            },
+            {
+              "key": "B",
+              "text": "7.2 lx"
+            },
+            {
+              "key": "C",
+              "text": "9.6 lx"
+            },
+            {
+              "key": "D",
+              "text": "20 lx"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "E=Ih/d³ for horizontal surface",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use E=Ih/d³ for horizontal surface with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "d=√(3²+4²)=5 m",
+            "E=300×3/125=7.2 lx."
+          ],
+          "finalAnswer": "7.2 lx",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "d=√(3²+4²)=5 m; E=300×3/125=7.2 lx.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Lumen Method (Indoor Lighting Design)",
+      "questions": [
+        {
+          "id": "F22-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 40 m² room requires 300 lx average illuminance. Each luminaire contains two 1500 lm lamps; CU=0.6 and LLF=0.8. Estimate the required whole number of luminaires.",
+          "question": "A 40 m² room requires 300 lx average illuminance. Each luminaire contains two 1500 lm lamps; CU=0.6 and LLF=0.8. Estimate the required whole number of luminaires.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8 luminaires"
+            },
+            {
+              "key": "B",
+              "text": "4 luminaires"
+            },
+            {
+              "key": "C",
+              "text": "9 luminaires"
+            },
+            {
+              "key": "D",
+              "text": "17 luminaires"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "N=ceil(EA/[F CU LLF])",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use N=ceil(EA/[F CU LLF]) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "12000/(3000×0.6×0.8)=8.3333",
+            "round up to 9."
+          ],
+          "finalAnswer": "9 luminaires",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "12000/(3000×0.6×0.8)=8.3333; round up to 9.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "RC & RL First-Order Transient Response",
+      "questions": [
+        {
+          "id": "F23-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A first-order RC circuit has equivalent resistance 2 kΩ and capacitance 50 μF. Find the time constant.",
+          "question": "A first-order RC circuit has equivalent resistance 2 kΩ and capacitance 50 μF. Find the time constant.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100 s"
+            },
+            {
+              "key": "B",
+              "text": "0.1 s"
+            },
+            {
+              "key": "C",
+              "text": "0.01 s"
+            },
+            {
+              "key": "D",
+              "text": "0.25 s"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "τ=RC",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use τ=RC with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "2000×50×10⁻⁶=0.1 s."
+          ],
+          "finalAnswer": "0.1 s",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2000×50×10⁻⁶=0.1 s.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Energy Stored in Inductor & Capacitor",
+      "questions": [
+        {
+          "id": "F24-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 0.2 H inductor carries 5 A just before a switch opens. How much magnetic energy is stored?",
+          "question": "A 0.2 H inductor carries 5 A just before a switch opens. How much magnetic energy is stored?",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2.5 J"
+            },
+            {
+              "key": "B",
+              "text": "5 J"
+            },
+            {
+              "key": "C",
+              "text": "0.5 J"
+            },
+            {
+              "key": "D",
+              "text": "25 J"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "W=½LI²",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use W=½LI² with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "0.5×0.2×25=2.5 J."
+          ],
+          "finalAnswer": "2.5 J",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "0.5×0.2×25=2.5 J.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Magnetic Circuit Ohm's Law & Reluctance",
+      "questions": [
+        {
+          "id": "F25-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A uniform magnetic core has reluctance 200,000 A-turn/Wb. A 400-turn winding carries 1 A. Find the flux, assuming linear behavior.",
+          "question": "A uniform magnetic core has reluctance 200,000 A-turn/Wb. A 400-turn winding carries 1 A. Find the flux, assuming linear behavior.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.2 Wb"
+            },
+            {
+              "key": "B",
+              "text": "0.0005 Wb"
+            },
+            {
+              "key": "C",
+              "text": "2 Wb"
+            },
+            {
+              "key": "D",
+              "text": "0.002 Wb"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Φ=NI/ℜ",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Φ=NI/ℜ with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "400/200000=0.002 Wb."
+          ],
+          "finalAnswer": "0.002 Wb",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "400/200000=0.002 Wb.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power plant engineering",
+      "title": "Economic Dispatch (Equal Incremental Cost)",
+      "questions": [
+        {
+          "id": "F26-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Two generators have incremental costs 10+0.02P₁ and 8+0.04P₂ in cost units/MWh, with P in MW. Share a 100 MW demand at minimum cost, neglecting losses and limits.",
+          "question": "Two generators have incremental costs 10+0.02P₁ and 8+0.04P₂ in cost units/MWh, with P in MW. Share a 100 MW demand at minimum cost, neglecting losses and limits.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "P1=66.67 MW; P2=33.33 MW"
+            },
+            {
+              "key": "B",
+              "text": "P1=50 MW; P2=50 MW"
+            },
+            {
+              "key": "C",
+              "text": "P1=33.33 MW; P2=66.67 MW"
+            },
+            {
+              "key": "D",
+              "text": "P1=0; P2=100 MW"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "IC1=IC2; P1+P2=100",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use IC1=IC2; P1+P2=100 with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "10+0.02P1=8+0.04(100−P1)",
+            "P1=2/0.06",
+            "P2=100−P1."
+          ],
+          "finalAnswer": "P1=33.33 MW; P2=66.67 MW",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "10+0.02P1=8+0.04(100−P1); P1=2/0.06; P2=100−P1.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power plant engineering",
+      "title": "Load Factor, Demand Factor & Diversity Factor",
+      "questions": [
+        {
+          "id": "F27-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A facility consumes 720 kWh over 24 hours, reaches a peak demand of 50 kW and has 100 kW connected load. Find load and demand factors.",
+          "question": "A facility consumes 720 kWh over 24 hours, reaches a peak demand of 50 kW and has 100 kW connected load. Find load and demand factors.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "LF=50%; DF=60%"
+            },
+            {
+              "key": "B",
+              "text": "LF=60%; DF=50%"
+            },
+            {
+              "key": "C",
+              "text": "LF=30%; DF=50%"
+            },
+            {
+              "key": "D",
+              "text": "LF=60%; DF=100%"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "LF=E/(T MD); DF=MD/connected load",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use LF=E/(T MD); DF=MD/connected load with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "720/(24×50)=0.6",
+            "50/100=0.5."
+          ],
+          "finalAnswer": "LF=60%; DF=50%",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "720/(24×50)=0.6; 50/100=0.5.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Skin Effect & DC-to-AC Resistance Ratio",
+      "questions": [
+        {
+          "id": "F28-1",
+          "origin": "original Vault example",
+          "originalQuestion": "For a conductor with constant permeability and conductivity, frequency increases from 50 Hz to 200 Hz. How does skin depth change?",
+          "question": "In the good-conductor approximation, for constant permeability and conductivity, frequency increases from 50 Hz to 200 Hz. How does skin depth change?",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "One-half original depth"
+            },
+            {
+              "key": "B",
+              "text": "One-quarter original depth"
+            },
+            {
+              "key": "C",
+              "text": "Twice original depth"
+            },
+            {
+              "key": "D",
+              "text": "Four times original depth"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "δ∝1/√f in good-conductor approximation",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use δ∝1/√f in good-conductor approximation with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "√(50/200)=0.5."
+          ],
+          "finalAnswer": "One-half original depth",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "√(50/200)=0.5.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Transformers",
+      "title": "Autotransformer Rating Advantage",
+      "questions": [
+        {
+          "id": "F29-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 10 kVA two-winding transformer is ideally reconnected as an additive 240/200 V autotransformer using windings rated 200 V and 40 V. Find its autotransformer kVA rating.",
+          "question": "A 10 kVA two-winding transformer is ideally reconnected as an additive 240/200 V autotransformer using windings rated 200 V and 40 V. Find its autotransformer kVA rating.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12 kVA"
+            },
+            {
+              "key": "B",
+              "text": "50 kVA"
+            },
+            {
+              "key": "C",
+              "text": "10 kVA"
+            },
+            {
+              "key": "D",
+              "text": "60 kVA"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Sauto=Stwo Vhigh/Vseries",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Sauto=Stwo Vhigh/Vseries with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "10×240/(240−200)=60 kVA."
+          ],
+          "finalAnswer": "60 kVA",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "10×240/(240−200)=60 kVA.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Line-to-Line Fault Current (Symmetrical)",
+      "questions": [
+        {
+          "id": "F30-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A bolted line-to-line fault has prefault phase voltage 1 pu, Z₁=j0.2 pu and Z₂=j0.2 pu. Find the faulted-line current magnitude.",
+          "question": "A bolted line-to-line fault has prefault phase voltage 1 pu, Z₁=j0.2 pu and Z₂=j0.2 pu. Find the faulted-line current magnitude.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2.500 pu"
+            },
+            {
+              "key": "B",
+              "text": "7.500 pu"
+            },
+            {
+              "key": "C",
+              "text": "4.330 pu"
+            },
+            {
+              "key": "D",
+              "text": "8.660 pu"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "If,line=√3 Vf/magnitude(Z1+Z2)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use If,line=√3 Vf/magnitude(Z1+Z2) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "√3/0.4=4.33013 pu."
+          ],
+          "finalAnswer": "4.330 pu",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "√3/0.4=4.33013 pu.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F30-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: Bolted b-c fault, Vf=1 pu, Z1=Z2=j0.1 pu. Find line-current magnitude.",
+          "question": "For a bolted b-c fault with Vf=1∠0° pu, Z1=Z2=j0.1 pu and zero prefault load current, find positive- and negative-sequence fault currents using phase-a sequence references.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "I1=−j5 pu; I2=−j5 pu"
+            },
+            {
+              "key": "B",
+              "text": "I1=−j5 pu; I2=+j5 pu"
+            },
+            {
+              "key": "C",
+              "text": "I1=+j5 pu; I2=−j5 pu"
+            },
+            {
+              "key": "D",
+              "text": "I1=−j8.660 pu; I2=+j8.660 pu"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "I1=Vf/(Z1+Z2); I2=−I1",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use I1=Vf/(Z1+Z2); I2=−I1 with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "1/(j0.2)=−j5",
+            "I2=+j5."
+          ],
+          "finalAnswer": "I1=−j5 pu; I2=+j5 pu",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1/(j0.2)=−j5; I2=+j5.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F30-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: Vf=1 pu, Z1=j0.2, Z2=j0.3, Zf=0.2 pu. Find magnitude.",
+          "question": "A b-c fault has Vf=1∠0° pu, Z1=j0.2 pu, Z2=j0.3 pu, and resistive impedance 0.2 pu between faulted phases. Find faulted-line current magnitude.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3.216 pu"
+            },
+            {
+              "key": "B",
+              "text": "1.857 pu"
+            },
+            {
+              "key": "C",
+              "text": "2.474 pu"
+            },
+            {
+              "key": "D",
+              "text": "3.464 pu"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "If,line=√3 Vf/magnitude(Z1+Z2+Zf)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use If,line=√3 Vf/magnitude(Z1+Z2+Zf) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "√3/√(0.2²+0.5²)=3.21634."
+          ],
+          "finalAnswer": "3.216 pu",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "√3/√(0.2²+0.5²)=3.21634.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "PEC formulas",
+      "title": "PEC Voltage Drop (Single-Phase & Three-Phase)",
+      "questions": [
+        {
+          "id": "F31-1",
+          "origin": "original Vault example",
+          "originalQuestion": "In a classroom resistive voltage-drop model, K=12 Ω-cmil/ft, L=50 ft one-way, I=20 A and CM=10,000. Find single-phase drop.",
+          "question": "In a classroom resistive voltage-drop model, K=12 Ω-cmil/ft, L=50 ft one-way, I=20 A and CM=10,000. Find single-phase drop.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.2 V"
+            },
+            {
+              "key": "B",
+              "text": "2.4 V"
+            },
+            {
+              "key": "C",
+              "text": "4.8 V"
+            },
+            {
+              "key": "D",
+              "text": "2.078 V"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "VD=2KIL/CM",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use VD=2KIL/CM with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "2×12×20×50/10000=2.4 V."
+          ],
+          "finalAnswer": "2.4 V",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2×12×20×50/10000=2.4 V.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "PEC formulas",
+      "title": "PEC Motor Branch Circuit Conductor & OCPD",
+      "questions": [
+        {
+          "id": "F32-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Assuming the stated classroom multipliers apply, motor FLC is 20 A. Find computed conductor minimum and inverse-time breaker upper bound.",
+          "question": "For a classroom exercise use conductor minimum 125% FLC and inverse-time breaker calculated upper bound 250% FLC. Motor FLC=20 A. Find both calculated values before any standard-size selection.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "25 A conductor; 50 A breaker bound"
+            },
+            {
+              "key": "B",
+              "text": "50 A conductor; 25 A breaker bound"
+            },
+            {
+              "key": "C",
+              "text": "20 A conductor; 25 A breaker bound"
+            },
+            {
+              "key": "D",
+              "text": "25 A conductor; 40 A breaker bound"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Icond=1.25 FLC; Ibound=2.5 FLC (stipulated)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Icond=1.25 FLC; Ibound=2.5 FLC (stipulated) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "1.25×20=25",
+            "2.5×20=50."
+          ],
+          "finalAnswer": "25 A conductor; 50 A breaker bound",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1.25×20=25; 2.5×20=50.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "PEC formulas",
+      "title": "PEC Continuous vs. Non-Continuous Load Sizing",
+      "questions": [
+        {
+          "id": "F33-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Under the stated classroom assumption, continuous load is 16 A and noncontinuous load 5 A. Find computed minimum.",
+          "question": "For a classroom exercise use 125% continuous load plus 100% noncontinuous load. Continuous load is 16 A and noncontinuous load is 5 A. Find computed minimum.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "21 A"
+            },
+            {
+              "key": "B",
+              "text": "26.25 A"
+            },
+            {
+              "key": "C",
+              "text": "20 A"
+            },
+            {
+              "key": "D",
+              "text": "25 A"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Imin=1.25 Ic+Inc (stipulated)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Imin=1.25 Ic+Inc (stipulated) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "1.25×16+5=25 A."
+          ],
+          "finalAnswer": "25 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1.25×16+5=25 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Economics",
+      "title": "Compound Interest & Future/Present Worth",
+      "questions": [
+        {
+          "id": "F34-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A student deposits ₱10,000 in an account paying 5% effective annual interest. With no withdrawals or additional deposits, find the balance after three years.",
+          "question": "A student deposits ₱10,000 in an account paying 5% effective annual interest. With no withdrawals or additional deposits, find the balance after three years.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱11,500"
+            },
+            {
+              "key": "B",
+              "text": "₱10,500"
+            },
+            {
+              "key": "C",
+              "text": "₱11,576.25"
+            },
+            {
+              "key": "D",
+              "text": "₱12,155.06"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "F=P(1+i)^n",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use F=P(1+i)^n with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "10000×1.05³=11576.25."
+          ],
+          "finalAnswer": "₱11,576.25",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "10000×1.05³=11576.25.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F34-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: Deposit ₱5000 at 4% annual compounding for two years.",
+          "question": "Find the effective annual interest rate corresponding to a nominal 4% annual rate compounded quarterly. Round to four decimal places in percent.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4.0000%"
+            },
+            {
+              "key": "B",
+              "text": "4.0604%"
+            },
+            {
+              "key": "C",
+              "text": "4.8000%"
+            },
+            {
+              "key": "D",
+              "text": "1.0000%"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "ieff=(1+j/m)^m−1",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use ieff=(1+j/m)^m−1 with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "(1+0.04/4)^4−1=0.04060401."
+          ],
+          "finalAnswer": "4.0604%",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "(1+0.04/4)^4−1=0.04060401.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F34-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: Find principal needed for ₱10000 in 3 years at 5% continuous compounding.",
+          "question": "Find principal needed to accumulate ₱10,000 in 3 years at a continuously compounded annual rate of 5%.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱8,607.08"
+            },
+            {
+              "key": "B",
+              "text": "₱8,500"
+            },
+            {
+              "key": "C",
+              "text": "₱11,618.34"
+            },
+            {
+              "key": "D",
+              "text": "₱9,512.29"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "P=Fe^(−rt)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use P=Fe^(−rt) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "10000e^(−0.05×3)=8607.0798."
+          ],
+          "finalAnswer": "₱8,607.08",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "10000e^(−0.05×3)=8607.0798.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Economics",
+      "title": "Uniform Series (Annuity) Present & Future Worth",
+      "questions": [
+        {
+          "id": "F35-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An engineer saves ₱5000 at the end of each year for three years at 10% annual interest. Find the accumulated value immediately after the final deposit.",
+          "question": "An engineer saves ₱5000 at the end of each year for three years at 10% annual interest. Find the accumulated value immediately after the final deposit.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱15,000"
+            },
+            {
+              "key": "B",
+              "text": "₱16,550"
+            },
+            {
+              "key": "C",
+              "text": "₱18,205"
+            },
+            {
+              "key": "D",
+              "text": "₱16,500"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "F=A[(1+i)^n−1]/i",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use F=A[(1+i)^n−1]/i with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "5000(1.331−1)/0.1=16550."
+          ],
+          "finalAnswer": "₱16,550",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "5000(1.331−1)/0.1=16550.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Economics",
+      "title": "Straight-Line & Declining Balance Depreciation",
+      "questions": [
+        {
+          "id": "F36-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A machine costing ₱120,000 has an estimated salvage value of ₱20,000 and useful life of five years. Find straight-line annual depreciation.",
+          "question": "A machine costing ₱120,000 has an estimated salvage value of ₱20,000 and useful life of five years. Find straight-line annual depreciation.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱20,000/year"
+            },
+            {
+              "key": "B",
+              "text": "₱24,000/year"
+            },
+            {
+              "key": "C",
+              "text": "₱28,000/year"
+            },
+            {
+              "key": "D",
+              "text": "₱100,000/year"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "D=(C−S)/n",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use D=(C−S)/n with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "(120000−20000)/5=20000."
+          ],
+          "finalAnswer": "₱20,000/year",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "(120000−20000)/5=20000.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Economics",
+      "title": "Break-Even Point (Engineering Economy)",
+      "questions": [
+        {
+          "id": "F37-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A small electronics shop has ₱60,000 annual fixed costs. Each unit sells for ₱500 and costs ₱300 in variable expenses. How many units must it sell to break even?",
+          "question": "A small electronics shop has ₱60,000 annual fixed costs. Each unit sells for ₱500 and costs ₱300 in variable expenses. How many units must it sell to break even?",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "120 units"
+            },
+            {
+              "key": "B",
+              "text": "200 units"
+            },
+            {
+              "key": "C",
+              "text": "500 units"
+            },
+            {
+              "key": "D",
+              "text": "300 units"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "QBE=F/(p−v)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use QBE=F/(p−v) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "60000/(500−300)=300."
+          ],
+          "finalAnswer": "300 units",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "60000/(500−300)=300.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Thermodynamics",
+      "title": "Ideal Gas Law & First Law of Thermodynamics",
+      "questions": [
+        {
+          "id": "F38-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A closed piston-cylinder receives 300 kJ of heat and does 120 kJ of work on the surroundings. Neglect changes in kinetic and potential energy. Find its internal-energy change.",
+          "question": "A closed piston-cylinder receives 300 kJ of heat and does 120 kJ of work on the surroundings. Neglect changes in kinetic and potential energy. Find its internal-energy change.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−180 kJ"
+            },
+            {
+              "key": "B",
+              "text": "+420 kJ"
+            },
+            {
+              "key": "C",
+              "text": "+180 kJ"
+            },
+            {
+              "key": "D",
+              "text": "+300 kJ"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "ΔU=Q−Wby",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use ΔU=Q−Wby with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "300−120=180 kJ."
+          ],
+          "finalAnswer": "+180 kJ",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "300−120=180 kJ.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Thermodynamics",
+      "title": "Polytropic, Isothermal & Adiabatic Processes",
+      "questions": [
+        {
+          "id": "F39-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An ideal gas expands reversibly and isothermally from 0.1 to 0.2 m³, starting at 200 kPa absolute. Find boundary work done by the gas.",
+          "question": "An ideal gas expands reversibly and isothermally from 0.1 to 0.2 m³, starting at 200 kPa absolute. Find boundary work done by the gas.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "20 kJ"
+            },
+            {
+              "key": "B",
+              "text": "13.86 kJ"
+            },
+            {
+              "key": "C",
+              "text": "−13.86 kJ"
+            },
+            {
+              "key": "D",
+              "text": "40 kJ"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "W=P1V1 ln(V2/V1)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use W=P1V1 ln(V2/V1) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "200×0.1×ln2=13.8629 kJ."
+          ],
+          "finalAnswer": "13.86 kJ",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "200×0.1×ln2=13.8629 kJ.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Thermodynamics",
+      "title": "Carnot Heat Engine & Refrigerator COP",
+      "questions": [
+        {
+          "id": "F40-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An ideal reversible heat engine operates between a 600 K hot reservoir and 300 K cold reservoir. What is its maximum thermal efficiency?",
+          "question": "An ideal reversible heat engine operates between a 600 K hot reservoir and 300 K cold reservoir. What is its maximum thermal efficiency?",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "50%"
+            },
+            {
+              "key": "B",
+              "text": "100%"
+            },
+            {
+              "key": "C",
+              "text": "25%"
+            },
+            {
+              "key": "D",
+              "text": "66.67%"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "ηCarnot=1−Tc/Th",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use ηCarnot=1−Tc/Th with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "1−300/600=0.5."
+          ],
+          "finalAnswer": "50%",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1−300/600=0.5.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Fluids",
+      "title": "Fluid Mechanics: Continuity & Bernoulli Equation",
+      "questions": [
+        {
+          "id": "F41-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: Water enters a full pipe of cross-sectional area 0.04 m² at 2 m/s and exits a narrower section of area 0.01 m². Find the exit speed for steady incompressible flow.",
+          "question": "Water enters a full pipe of cross-sectional area 0.04 m² at 2 m/s and exits a narrower section of area 0.01 m². Find the exit speed for steady incompressible flow.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.5 m/s"
+            },
+            {
+              "key": "B",
+              "text": "2 m/s"
+            },
+            {
+              "key": "C",
+              "text": "4 m/s"
+            },
+            {
+              "key": "D",
+              "text": "8 m/s"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "A1v1=A2v2",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use A1v1=A2v2 with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "0.04×2/0.01=8 m/s."
+          ],
+          "finalAnswer": "8 m/s",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "0.04×2/0.01=8 m/s.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F41-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: A pipe carries 0.03 m³/s through area 0.015 m². Find mean speed.",
+          "question": "Steady incompressible flow through a full pipe is 0.03 m³/s at average speed 2 m/s. Find cross-sectional area.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.06 m²"
+            },
+            {
+              "key": "B",
+              "text": "0.03 m²"
+            },
+            {
+              "key": "C",
+              "text": "0.015 m²"
+            },
+            {
+              "key": "D",
+              "text": "0.0667 m²"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "A=Q/v",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use A=Q/v with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "0.03/2=0.015 m²."
+          ],
+          "finalAnswer": "0.015 m²",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "0.03/2=0.015 m².",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F41-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: Water flows horizontally at equal speeds with head loss 3 m. Find pressure drop for density 1000 kg/m³ and g=9.81 m/s².",
+          "question": "Water flows horizontally at equal speeds with head loss 3 m. Find pressure drop for density 1000 kg/m³ and g=9.81 m/s².",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3 kPa"
+            },
+            {
+              "key": "B",
+              "text": "29.43 kPa"
+            },
+            {
+              "key": "C",
+              "text": "9.81 kPa"
+            },
+            {
+              "key": "D",
+              "text": "294.3 kPa"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "Δp=ρg hL",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Δp=ρg hL with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "1000×9.81×3=29430 Pa."
+          ],
+          "finalAnswer": "29.43 kPa",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1000×9.81×3=29430 Pa.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Fluids",
+      "title": "Darcy-Weisbach Pipe Head Loss & Reynolds Number",
+      "questions": [
+        {
+          "id": "F42-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Water flows at 2 m/s through a 50 m long, 0.1 m diameter pipe. Given Darcy friction factor 0.02 and g=9.81 m/s², find friction head loss.",
+          "question": "Water flows at 2 m/s through a 50 m long, 0.1 m diameter pipe. Given Darcy friction factor 0.02 and g=9.81 m/s², find friction head loss.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.019 m"
+            },
+            {
+              "key": "B",
+              "text": "4.077 m"
+            },
+            {
+              "key": "C",
+              "text": "2.039 m"
+            },
+            {
+              "key": "D",
+              "text": "20.39 m"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "hf=fD(L/D)v²/(2g)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use hf=fD(L/D)v²/(2g) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "0.02×500×4/19.62=2.03874 m."
+          ],
+          "finalAnswer": "2.039 m",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "0.02×500×4/19.62=2.03874 m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Materials",
+      "title": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
+      "questions": [
+        {
+          "id": "F43-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 2 m long uniform steel rod has area 400 mm², modulus 200 GPa and axial tensile load 40 kN. Assuming linear elastic behavior, find elongation.",
+          "question": "A 2 m long uniform steel rod has area 400 mm², modulus 200 GPa and axial tensile load 40 kN. Assuming linear elastic behavior, find elongation.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.1 mm"
+            },
+            {
+              "key": "B",
+              "text": "1 mm"
+            },
+            {
+              "key": "C",
+              "text": "10 mm"
+            },
+            {
+              "key": "D",
+              "text": "2 mm"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "ΔL=FL/(AE)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use ΔL=FL/(AE) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "40000×2/(400×10⁻⁶×200×10⁹)=0.001 m."
+          ],
+          "finalAnswer": "1 mm",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "40000×2/(400×10⁻⁶×200×10⁹)=0.001 m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Materials",
+      "title": "Torsion in Circular Shafts & Beam Bending Stress",
+      "questions": [
+        {
+          "id": "F44-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A solid circular shaft of diameter 40 mm transmits a torque of 100 N·m. Determine maximum torsional shear stress under elastic circular-shaft theory.",
+          "question": "A solid circular shaft of diameter 40 mm transmits a torque of 100 N·m. Determine maximum torsional shear stress under elastic circular-shaft theory.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "7.96 MPa"
+            },
+            {
+              "key": "B",
+              "text": "15.92 MPa"
+            },
+            {
+              "key": "C",
+              "text": "3.98 MPa"
+            },
+            {
+              "key": "D",
+              "text": "79.6 MPa"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "τmax=16T/(πd³)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use τmax=16T/(πd³) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "16×100/(π×0.04³)=7.95775×10⁶ Pa."
+          ],
+          "finalAnswer": "7.96 MPa",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "16×100/(π×0.04³)=7.95775×10⁶ Pa.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Mechanics",
+      "title": "Projectile Motion (Range & Max Height)",
+      "questions": [
+        {
+          "id": "F45-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A projectile is launched at 20 m/s at 30° above level ground and lands at its launch elevation. Ignore drag and use g=9.81 m/s². Find maximum height above launch point.",
+          "question": "A projectile is launched at 20 m/s at 30° above level ground and lands at its launch elevation. Ignore drag and use g=9.81 m/s². Find maximum height above launch point.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10.194 m"
+            },
+            {
+              "key": "B",
+              "text": "20.387 m"
+            },
+            {
+              "key": "C",
+              "text": "2.548 m"
+            },
+            {
+              "key": "D",
+              "text": "5.097 m"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "H=v0²sin²θ/(2g)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use H=v0²sin²θ/(2g) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "400×0.25/(19.62)=5.09684 m."
+          ],
+          "finalAnswer": "5.097 m",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "400×0.25/(19.62)=5.09684 m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F45-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: Launch at 10 m/s vertically upward; g=9.81 m/s². Find height above launch.",
+          "question": "A ball is launched from ground with speed 20 m/s and passes a point 10 m above launch level. Neglect drag; g=10 m/s². Find speed at that point.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "20 m/s"
+            },
+            {
+              "key": "B",
+              "text": "10 m/s"
+            },
+            {
+              "key": "C",
+              "text": "14.142 m/s"
+            },
+            {
+              "key": "D",
+              "text": "17.321 m/s"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "v²=v0²−2gΔh",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use v²=v0²−2gΔh with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "400−2×10×10=200",
+            "speed=√200=14.142 m/s."
+          ],
+          "finalAnswer": "14.142 m/s",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "400−2×10×10=200; speed=√200=14.142 m/s.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F45-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: At 30° on level ground, find launch speed for a 40 m range; g=9.81 m/s².",
+          "question": "At 30° on level ground, find launch speed for a 40 m range; g=9.81 m/s².",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "14.007 m/s"
+            },
+            {
+              "key": "B",
+              "text": "21.286 m/s"
+            },
+            {
+              "key": "C",
+              "text": "19.809 m/s"
+            },
+            {
+              "key": "D",
+              "text": "29.516 m/s"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "v=√(Rg/sin2θ)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use v=√(Rg/sin2θ) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "√(40×9.81/sin60°)=21.28625 m/s."
+          ],
+          "finalAnswer": "21.286 m/s",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "√(40×9.81/sin60°)=21.28625 m/s.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Mechanics",
+      "title": "Work, Kinetic Energy & Impulse-Momentum",
+      "questions": [
+        {
+          "id": "F46-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 2 kg trolley moving at 3 m/s is accelerated to 7 m/s in the same direction over 2 seconds. Find the average net force.",
+          "question": "A 2 kg trolley moving at 3 m/s is accelerated to 7 m/s in the same direction over 2 seconds. Find the average net force.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8 N"
+            },
+            {
+              "key": "B",
+              "text": "2 N"
+            },
+            {
+              "key": "C",
+              "text": "4 N"
+            },
+            {
+              "key": "D",
+              "text": "10 N"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "Favg=m(v−u)/Δt",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Favg=m(v−u)/Δt with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "2(7−3)/2=4 N."
+          ],
+          "finalAnswer": "4 N",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2(7−3)/2=4 N.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Chemistry",
+      "title": "Chemistry: Molarity, Molality & Dilution",
+      "questions": [
+        {
+          "id": "F47-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A laboratory needs 250 mL of a 0.2 mol/L solution from a 1.0 mol/L stock. What volume of stock is needed, assuming solute amount is conserved?",
+          "question": "A laboratory needs 250 mL of a 0.2 mol/L solution from a 1.0 mol/L stock. What volume of stock is needed, assuming solute amount is conserved?",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "125 mL"
+            },
+            {
+              "key": "B",
+              "text": "50 mL"
+            },
+            {
+              "key": "C",
+              "text": "250 mL"
+            },
+            {
+              "key": "D",
+              "text": "20 mL"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "M1V1=M2V2",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use M1V1=M2V2 with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "V1=0.2×250/1.0=50 mL."
+          ],
+          "finalAnswer": "50 mL",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "V1=0.2×250/1.0=50 mL.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Electronics",
+      "title": "BJT Transistor Bias & Current Gain",
+      "questions": [
+        {
+          "id": "F48-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: A BJT operating in the forward-active region has current gain β=100 and base current 40 μA. Find collector and emitter currents.",
+          "question": "A BJT operating in the forward-active region has current gain β=100 and base current 40 μA. Find collector and emitter currents.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "IC=4 mA; IE=4.04 mA"
+            },
+            {
+              "key": "B",
+              "text": "IC=4.04 mA; IE=4 mA"
+            },
+            {
+              "key": "C",
+              "text": "IC=0.4 mA; IE=0.44 mA"
+            },
+            {
+              "key": "D",
+              "text": "IC=4 mA; IE=3.96 mA"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "IC=βIB; IE=IC+IB",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use IC=βIB; IE=IC+IB with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "100×0.04=4 mA",
+            "IE=4+0.04=4.04 mA."
+          ],
+          "finalAnswer": "IC=4 mA; IE=4.04 mA",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "100×0.04=4 mA; IE=4+0.04=4.04 mA.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F48-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: β=80, IB=25 μA, active region. Find IC and IE.",
+          "question": "A forward-active BJT has collector current 2 mA and base current 25 μA. Find current gain β.",
+          "revision": "replaced repetitive approach",
+          "choices": [
+            {
+              "key": "A",
+              "text": "β=81"
+            },
+            {
+              "key": "B",
+              "text": "β=40"
+            },
+            {
+              "key": "C",
+              "text": "β=0.0125"
+            },
+            {
+              "key": "D",
+              "text": "β=80"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "β=IC/IB",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use β=IC/IB with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "IC=2 mA",
+            "IB=0.025 mA",
+            "β=2/0.025=80."
+          ],
+          "finalAnswer": "β=80",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "IC=2 mA; IB=0.025 mA; β=2/0.025=80.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F48-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: Active-region transistor has α=0.98 and IE=5 mA. Find IB and β.",
+          "question": "Active-region transistor has α=0.98 and IE=5 mA. Find IB and β.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "IB=4.9 mA; β=49"
+            },
+            {
+              "key": "B",
+              "text": "IB=0.1 mA; β=50"
+            },
+            {
+              "key": "C",
+              "text": "IB=0.1 mA; β=49"
+            },
+            {
+              "key": "D",
+              "text": "IB=0.2 mA; β=24"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "IC=αIE; IB=IE−IC; β=IC/IB",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use IC=αIE; IB=IE−IC; β=IC/IB with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "IC=0.98×5=4.9 mA",
+            "IB=0.1 mA",
+            "β=49."
+          ],
+          "finalAnswer": "IB=0.1 mA; β=49",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "IC=0.98×5=4.9 mA; IB=0.1 mA; β=49.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Electronics",
+      "title": "Operational Amplifier Gain (Inverting & Non-Inverting)",
+      "questions": [
+        {
+          "id": "F49-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Basic: An ideal inverting op-amp has input resistor 10 kΩ and feedback resistor 50 kΩ. A 0.4 V input is applied. Find output voltage, assuming sufficient supply rails and linear operation.",
+          "question": "An ideal inverting op-amp has input resistor 10 kΩ and feedback resistor 50 kΩ. A 0.4 V input is applied. Find output voltage, assuming sufficient supply rails and linear operation.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "+2 V"
+            },
+            {
+              "key": "B",
+              "text": "−0.08 V"
+            },
+            {
+              "key": "C",
+              "text": "−5 V"
+            },
+            {
+              "key": "D",
+              "text": "−2 V"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Vo=−Rf/Rin×Vin",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Vo=−Rf/Rin×Vin with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "−50/10×0.4=−2 V."
+          ],
+          "finalAnswer": "−2 V",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "−50/10×0.4=−2 V.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F49-2",
+          "origin": "original Vault example",
+          "originalQuestion": "Intermediate: Noninverting amplifier Rf=30 kΩ, R1=10 kΩ, Vin=0.25 V. Find output.",
+          "question": "An ideal noninverting amplifier with adequate supply rails has Rf=30 kΩ, Rg=10 kΩ and Vin=0.25 V. Find linear output.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.75 V"
+            },
+            {
+              "key": "B",
+              "text": "−0.75 V"
+            },
+            {
+              "key": "C",
+              "text": "1 V"
+            },
+            {
+              "key": "D",
+              "text": "4 V"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "Vo=(1+Rf/Rg)Vin",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Vo=(1+Rf/Rg)Vin with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "(1+30/10)×0.25=1 V."
+          ],
+          "finalAnswer": "1 V",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "(1+30/10)×0.25=1 V.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        },
+        {
+          "id": "F49-3",
+          "origin": "original Vault example",
+          "originalQuestion": "Advanced / reverse: Design ideal inverting amplifier with Rin=5 kΩ to map 0.4 V to −3.2 V.",
+          "question": "Design an ideal linear inverting amplifier with Rin=5 kΩ to map 0.4 V input to −3.2 V output. Find feedback resistor Rf.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8 kΩ"
+            },
+            {
+              "key": "B",
+              "text": "40 kΩ"
+            },
+            {
+              "key": "C",
+              "text": "25 kΩ"
+            },
+            {
+              "key": "D",
+              "text": "0.625 kΩ"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "Rf=−Vo Rin/Vin",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use Rf=−Vo Rin/Vin with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "−(−3.2)×5/0.4=40 kΩ."
+          ],
+          "finalAnswer": "40 kΩ",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "−(−3.2)×5/0.4=40 kΩ.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Electronics",
+      "title": "Shannon-Hartley Channel Capacity & Decibels",
+      "questions": [
+        {
+          "id": "F50-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A channel has bandwidth 3000 Hz and linear signal-to-noise power ratio 15. Find its theoretical Shannon capacity.",
+          "question": "A channel has bandwidth 3000 Hz and linear signal-to-noise power ratio 15. Find its theoretical Shannon capacity.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "45,000 bit/s"
+            },
+            {
+              "key": "B",
+              "text": "3,000 bit/s"
+            },
+            {
+              "key": "C",
+              "text": "12,000 bit/s"
+            },
+            {
+              "key": "D",
+              "text": "6,000 bit/s"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "C=B log₂(1+SNR)",
+          "howToApproach": "Identify the requested quantity and select the relationship shown below; use consistent units and the stipulated model.",
+          "howToUseFormula": "Use C=B log₂(1+SNR) with the given values; the substitution below demonstrates the application.",
+          "solutionSteps": [
+            "3000 log₂16=12000 bit/s."
+          ],
+          "finalAnswer": "12,000 bit/s",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "3000 log₂16=12000 bit/s.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    }
+  ]
+}
