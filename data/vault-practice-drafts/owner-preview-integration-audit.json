@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-16",
+  "scope": "branch-only owner preview, not release approval",
+  "questionRecords": 890,
+  "formulaEntries": 200,
+  "coverage": {
+    "three": 55,
+    "five": 145
+  },
+  "structuralFailures": 0,
+  "unmatchedVaultEntries": 0,
+  "methodReview": {
+    "formulaReuseCandidates": 46,
+    "reviewed": 46,
+    "questionsRevised": 9
+  },
+  "numericAudit": {
+    "independentlyEvaluated": 63,
+    "passed": 63,
+    "notYetIndependentlyEvaluated": 827
+  },
+  "calculatorGuidance": {
+    "questionSpecific": 113,
+    "solveEquations": 40,
+    "directInputs": 63,
+    "otherTechniques": 20,
+    "physicalDeviceTested": false
+  },
+  "runtimeChecks": {
+    "environment": "V8 isolate with actual fetched app syntax, data loader source and handler source; imports replaced by explicit mocks",
+    "appSyntax": "pass",
+    "loaderQuestions": 890,
+    "loaderGroups": 200,
+    "answerPermutations": 3560,
+    "answerMappingFailures": 0,
+    "startProjectionLeaks": 0,
+    "mockHttp": {
+      "owner": 200,
+      "beta": 403,
+      "guest": 401,
+      "invalidToken": 401,
+      "wrongMethod": 405,
+      "validAnswer": 200,
+      "invalidChoice": 400
+    },
+    "startPayloadFields": [
+      "choices",
+      "id",
+      "question"
+    ],
+    "cacheControl": "private, no-store, max-age=0"
+  },
+  "remaining": [
+    "827 questions lack an independent numerical or symbolic second-solver check; internal review records are not independent certification.",
+    "777 questions lack individual calculator guidance; assess eligibility before adding, and do not invent shortcuts for conceptual/symbolic items.",
+    "Method review targeted 46 formula-reuse candidates, not exhaustive semantic duplicate detection.",
+    "Live role checks against Supabase, Vercel direct asset routing, browser/mobile/laptop tests, and physical calculator tests not performed.",
+    "The repository's source visibility and preview deployment protection are separate from API owner access.",
+    "No merge or manual production deployment was performed."
+  ],
+  "refs": [
+    {
+      "path": "js/app.js",
+      "blob": "61947e9bc0d043b5049aa951e41f70b5e1ce69d7"
+    },
+    {
+      "path": "api/vault-practice.js",
+      "blob": "ee7945c8ad1a96e643a43cb0991d33f31f2cc270"
+    },
+    {
+      "path": "api/_knowledge/vault-practice.mjs",
+      "blob": "5e60eef35c109873048b000a346f0572a19ee887"
+    },
+    {
+      "path": "vercel.json",
+      "blob": "5a86c99afa6c2aae4166a3efdecdbbbce1199fde"
+    },
+    {
+      "path": "data/vault-practice-drafts/calculator-guides.json",
+      "blob": "c9e0acd3dc97ce0174bafaac2770d66bd27acf53"
+    },
+    {
+      "path": "data/vault-practice-drafts/approach-numeric-audit.json",
+      "blob": "f7c6bbfde70b81552fe728ff835085fd2d54a76f"
+    }
+  ]
+}
