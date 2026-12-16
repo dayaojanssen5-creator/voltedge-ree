@@ -1454,7 +1454,494 @@
       "mode": "COMP",
       "technique": "Compute pairwise sum 2×3+3×6+6×2=36; divide by opposite arms 6,2,3 to obtain 6,18,12 Ω.",
       "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+    },
+    "F1-1": {
+      "mode": "COMP",
+      "technique": "Reuse apparent power with Ans",
+      "input": "√(3)×400×20÷1000 =; Ans×0.8 =; recompute S, then Ans×√(1−0.8²)",
+      "angleMode": "not angle-dependent",
+      "expected": "P=11.085 kW; Q=8.314 kVAR; S=13.856 kVA",
+      "note": "Use the unrounded S; Ans changes after each calculation. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F1-4": {
+      "mode": "COMP",
+      "technique": "Avoid inverse trigonometry",
+      "input": "18÷0.6 =; −18×√(1−0.6²)÷0.6",
+      "angleMode": "not angle-dependent",
+      "expected": "Q=−24 kVAR; |S|=30 kVA",
+      "note": "Leading means negative reactive power. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F1-5": {
+      "mode": "COMP",
+      "technique": "Use line-to-branch relationship directly",
+      "input": "240÷30 =; Ans×√(3) =; 3×240²÷30÷1000",
+      "angleMode": "not angle-dependent",
+      "expected": "Iphase=8 A; Iline=13.856 A; P=5.76 kW",
+      "note": "Delta branch voltage equals line voltage. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F2-1": {
+      "mode": "COMP",
+      "technique": "Power factor without angle conversion",
+      "input": "1÷√(1+3×((12−4)÷(12+4))²)",
+      "angleMode": "not angle-dependent",
+      "expected": "16 kW; PF=0.756",
+      "note": "Add signed readings for real power. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F2-2": {
+      "mode": "COMP",
+      "technique": "Power factor without angle conversion",
+      "input": "1÷√(1+3×((8−(−2))÷(8+(−2)))²)",
+      "angleMode": "not angle-dependent",
+      "expected": "6 kW; PF=0.3273",
+      "note": "Retain the negative wattmeter sign in both sum and difference. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F2-4": {
+      "mode": "COMP",
+      "technique": "Direct sum-and-difference evaluation",
+      "input": "(18+18×√(1−0.8²)÷0.8÷√(3))÷2 =; 18−Ans",
+      "angleMode": "not angle-dependent",
+      "expected": "W₁=12.897 kW; W₂=5.103 kW",
+      "note": "This ordering uses the explicitly stated W₁−W₂ convention. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F3-2": {
+      "mode": "COMP",
+      "technique": "PF correction without inverse trigonometry",
+      "input": "45×(√(1−0.70²)÷0.70−√(1−0.95²)÷0.95)",
+      "angleMode": "not angle-dependent",
+      "expected": "31.118 kVAR",
+      "note": "Both initial and final PF are lagging. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F3-3": {
+      "mode": "COMP",
+      "technique": "Single expression with microfarad conversion",
+      "input": "12000÷(3×2×π×60×400²)×10^6",
+      "angleMode": "not angle-dependent",
+      "expected": "66.315 μF per branch",
+      "note": "Delta uses line voltage per branch; kVAR converted to var. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F3-4": {
+      "mode": "COMP",
+      "technique": "Cancel wye phase-voltage factors",
+      "input": "2×π×60×30×10^(−6)×230²÷1000",
+      "angleMode": "not angle-dependent",
+      "expected": "0.598 kVAR capacitive",
+      "note": "The 3 cancels for a balanced wye using line voltage. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F3-5": {
+      "mode": "COMP",
+      "technique": "Signed reactive power then direct PF",
+      "input": "6−8 =; 10÷√(10²+Ans²)",
+      "angleMode": "not angle-dependent",
+      "expected": "Q=−2 kVAR; PF=0.9806 leading",
+      "note": "Keep the sign of Q before squaring. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F4-1": {
+      "mode": "COMP",
+      "technique": "Direct Q without intermediate frequency rounding",
+      "input": "1÷(2×π×√(0.1×100×10^(−6))) =; √(0.1÷(100×10^(−6)))÷10",
+      "angleMode": "not angle-dependent",
+      "expected": "50.33 Hz; Q=3.162",
+      "note": "Series RLC only; convert μF to F. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F4-5": {
+      "mode": "COMP",
+      "technique": "Nested reactance calculation",
+      "input": "2×π×100×0.04−1÷(2×π×100×100×10^(−6)) =; √(12²+Ans²)",
+      "angleMode": "not angle-dependent",
+      "expected": "Inductive; |Z|=15.131 Ω",
+      "note": "Positive net reactance is inductive; check sign before using Ans. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F5-3": {
+      "mode": "COMP",
+      "technique": "Use impedance magnitude and reuse optimum load",
+      "input": "√(3²+4²) =; 20²×Ans÷((3+Ans)²+4²)",
+      "angleMode": "not angle-dependent",
+      "expected": "RL=5 Ω; Pmax=25 W",
+      "note": "Only for a purely resistive adjustable load. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F5-5": {
+      "mode": "COMP",
+      "technique": "Reusable load-power expression",
+      "input": "(24÷(4+12))²×12; 100×12÷(4+12); repeat replacing 12 by 4",
+      "angleMode": "not angle-dependent",
+      "expected": "12 Ω: 27 W and 75%; matched 4 Ω: 36 W and 50%",
+      "note": "Keep Rth fixed when comparing the two loads. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F9-3": {
+      "mode": "COMP",
+      "technique": "Magnitude without complex division",
+      "input": "1÷√(0.06²+0.08²)",
+      "angleMode": "not angle-dependent",
+      "expected": "10 pu",
+      "note": "Magnitude only; the expression does not return current phase. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F10-3": {
+      "mode": "COMP",
+      "technique": "Combine sequence and fault impedance before magnitude",
+      "input": "3÷√((3×0.2)²+(0.1+0.1+0.4)²)",
+      "angleMode": "not angle-dependent",
+      "expected": "3.536 pu",
+      "note": "Resistive fault impedance enters as 3Zf. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F11-1": {
+      "mode": "COMP",
+      "technique": "Use slip fraction for rotor frequency",
+      "input": "1−1746÷(120×60÷4) =; Ans×60",
+      "angleMode": "not angle-dependent",
+      "expected": "3%; 1.8 Hz",
+      "note": "First result is 0.03, or 3%; do not multiply by 100 before using Ans. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F19-5": {
+      "mode": "COMP",
+      "technique": "Reuse the delta resistance sum as a denominator",
+      "input": "12×6÷(12+6+6); 6×6÷(12+6+6); 12×(6+6)÷(12+6+6)",
+      "angleMode": "not angle-dependent",
+      "expected": "RA=3 Ω, RB=3 Ω, RC=1.5 Ω; both give 6 Ω",
+      "note": "RA and RB each use the 12 Ω branch; the open-C wye check is RA+RB. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F20-1": {
+      "mode": "COMP",
+      "technique": "Rectangular conversion using trigonometric components",
+      "input": "10×cos(120) =; 10×sin(120)",
+      "angleMode": "DEG",
+      "expected": "−5+j8.660 A",
+      "note": "Set DEG; engineering j corresponds to the imaginary component. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F21-3": {
+      "mode": "COMP",
+      "technique": "Eliminate the intermediate incidence angle",
+      "input": "300×3÷(√(3²+4²))³",
+      "angleMode": "not angle-dependent",
+      "expected": "7.2 lx",
+      "note": "Applicable to a horizontal surface and point source. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F22-1": {
+      "mode": "COMP",
+      "technique": "One expression then round upward",
+      "input": "40×300÷(2×1500×0.6×0.8)",
+      "angleMode": "not angle-dependent",
+      "expected": "9 luminaires",
+      "note": "Raw result 8.3333; round up, not to nearest. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F22-5": {
+      "mode": "COMP",
+      "technique": "One expression then round upward",
+      "input": "15000÷(3200×0.7×0.8)",
+      "angleMode": "not angle-dependent",
+      "expected": "9",
+      "note": "Raw result 8.3705; round up for minimum whole fixtures. Numerical result independently recalculated; physical keys not tested."
+    },
+    "F26-1": {
+      "mode": "COMP",
+      "technique": "Reduce the two-generator dispatch to one unknown",
+      "input": "(8+0.04×100−10)÷(0.02+0.04) =; 100−Ans",
+      "angleMode": "not angle-dependent",
+      "expected": "P1=33.33 MW; P2=66.67 MW",
+      "note": "Direct entry is faster here; optional SOLVE is useful for practicing the general method. Numerical result independently recalculated; physical keys not tested.",
+      "solve": {
+        "equation": "10+0.02X=8+0.04(100−X)",
+        "initialGuess": 50,
+        "expected": 33.3333333333,
+        "unit": "MW",
+        "note": "X=P1; P2=100−X. Verify both incremental costs equal 10.6666667 and check output limits.",
+        "residual": 0,
+        "mode": "COMP",
+        "canon": "Enter the equation in COMP and invoke SHIFT SOLVE; use X=50 as the starting estimate.",
+        "casio": "Enter the equation in COMP and invoke SHIFT SOLVE; follow the variable prompts and use X=50.",
+        "caution": "Use the direct expression if faster; the physical device procedure is not tested. A root may violate generator limits."
+      }
+    },
+    "F30-3": {
+      "mode": "COMP",
+      "technique": "Use impedance magnitude directly",
+      "input": "√(3)÷√(0.2²+(0.2+0.3)²)",
+      "angleMode": "not angle-dependent",
+      "expected": "3.216 pu",
+      "note": "The given impedance is between faulted phases, not a ground fault. Numerical result independently recalculated; physical keys not tested."
     }
   },
-  "count": 149
+  "count": 173,
+  "eligibilityReviews": {
+    "F1-1": {
+      "status": "guide-added",
+      "reason": "Reuse apparent power with Ans"
+    },
+    "F1-4": {
+      "status": "guide-added",
+      "reason": "Avoid inverse trigonometry"
+    },
+    "F1-5": {
+      "status": "guide-added",
+      "reason": "Use line-to-branch relationship directly"
+    },
+    "F2-1": {
+      "status": "guide-added",
+      "reason": "Power factor without angle conversion"
+    },
+    "F2-2": {
+      "status": "guide-added",
+      "reason": "Power factor without angle conversion"
+    },
+    "F2-4": {
+      "status": "guide-added",
+      "reason": "Direct sum-and-difference evaluation"
+    },
+    "F3-2": {
+      "status": "guide-added",
+      "reason": "PF correction without inverse trigonometry"
+    },
+    "F3-3": {
+      "status": "guide-added",
+      "reason": "Single expression with microfarad conversion"
+    },
+    "F3-4": {
+      "status": "guide-added",
+      "reason": "Cancel wye phase-voltage factors"
+    },
+    "F3-5": {
+      "status": "guide-added",
+      "reason": "Signed reactive power then direct PF"
+    },
+    "F4-1": {
+      "status": "guide-added",
+      "reason": "Direct Q without intermediate frequency rounding"
+    },
+    "F4-5": {
+      "status": "guide-added",
+      "reason": "Nested reactance calculation"
+    },
+    "F5-3": {
+      "status": "guide-added",
+      "reason": "Use impedance magnitude and reuse optimum load"
+    },
+    "F5-5": {
+      "status": "guide-added",
+      "reason": "Reusable load-power expression"
+    },
+    "F9-3": {
+      "status": "guide-added",
+      "reason": "Magnitude without complex division"
+    },
+    "F10-3": {
+      "status": "guide-added",
+      "reason": "Combine sequence and fault impedance before magnitude"
+    },
+    "F11-1": {
+      "status": "guide-added",
+      "reason": "Use slip fraction for rotor frequency"
+    },
+    "F19-5": {
+      "status": "guide-added",
+      "reason": "Reuse the delta resistance sum as a denominator"
+    },
+    "F20-1": {
+      "status": "guide-added",
+      "reason": "Rectangular conversion using trigonometric components"
+    },
+    "F21-3": {
+      "status": "guide-added",
+      "reason": "Eliminate the intermediate incidence angle"
+    },
+    "F22-1": {
+      "status": "guide-added",
+      "reason": "One expression then round upward"
+    },
+    "F22-5": {
+      "status": "guide-added",
+      "reason": "One expression then round upward"
+    },
+    "F26-1": {
+      "status": "guide-added",
+      "reason": "Reduce the two-generator dispatch to one unknown"
+    },
+    "F30-3": {
+      "status": "guide-added",
+      "reason": "Use impedance magnitude directly"
+    },
+    "F2-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Zero wattmeter gives 0.5 lagging PF directly from balanced relation; no useful calculator shortcut."
+    },
+    "F2-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Unbalanced-load assumption makes balanced PF shortcut invalid; addition only."
+    },
+    "F4-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single division for bandwidth."
+    },
+    "F4-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Two simple products/divisions; no useful special mode."
+    },
+    "F5-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Conjugate selection is conceptual; maximum power is one division."
+    },
+    "F5-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct resistance match and one division."
+    },
+    "F9-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "One division using per-unit fault MVA."
+    },
+    "F10-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Identical imaginary sequence currents sum directly."
+    },
+    "F11-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Locked-rotor slip equals one by definition."
+    },
+    "F12-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Two simple complementary fractions of air-gap power."
+    },
+    "F12-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single subtraction."
+    },
+    "F13-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "One multiplication and subtraction for motor back EMF."
+    },
+    "F13-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "One multiplication and subtraction for generator voltage."
+    },
+    "F15-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Real current and rectangular impedance allow simple componentwise arithmetic; complex mode is not faster for this example."
+    },
+    "F15-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single subtraction and division."
+    },
+    "F15-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Pure imaginary factors reduce to real arithmetic and j sign; no mode advantage."
+    },
+    "F16-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Equilateral GMD equals spacing; GMR is a single product."
+    },
+    "F16-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single division."
+    },
+    "F16-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic scale factor cube root of 2; preserve exact value."
+    },
+    "F19-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Balanced delta-to-wye is division by three."
+    },
+    "F19-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Multiply real and imaginary parts by three."
+    },
+    "F20-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact operator identity; numerical cancellation is inferior."
+    },
+    "F20-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Positive sequence phase convention; no calculation needed."
+    },
+    "F20-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Average three real currents."
+    },
+    "F20-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Negative sequence phase convention; no calculation needed."
+    },
+    "F21-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple addition."
+    },
+    "F22-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single ratio, preserve exact fraction."
+    },
+    "F23-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Initial derivative is one division."
+    },
+    "F24-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "One direct energy expression with μF conversion; no special shortcut."
+    },
+    "F24-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct square root; no need for iterative solve."
+    },
+    "F26-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Compare marginal costs 8 versus 9; reasoning determines transfer direction."
+    },
+    "F26-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Unconstrained equality gives P1=150 MW, infeasible; enforce the 70 MW bound. Solver alone would mislead."
+    },
+    "F26-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Compare incremental costs; no calculator."
+    },
+    "F27-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Two direct ratios; no special shortcut."
+    },
+    "F27-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Sum then divide."
+    },
+    "F27-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single division."
+    },
+    "F27-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single division."
+    },
+    "F28-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Inverse square-root scaling; exact fraction."
+    },
+    "F29-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single kVA/voltage division."
+    },
+    "F29-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Compare voltage ratios; conceptual selection."
+    },
+    "F30-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Pure imaginary reciprocal and sign reversal; simple arithmetic."
+    },
+    "F30-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Conceptual sequence-current constraint."
+    },
+    "F30-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Cancel common √3 then subtract known reactance."
+    },
+    "F32-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Two classroom multipliers; no special mode or code claim."
+    },
+    "F32-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single stipulated classroom multiplier."
+    },
+    "F32-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single stipulated classroom multiplier."
+    }
+  },
+  "eligibilityReviewCount": 70
 }
