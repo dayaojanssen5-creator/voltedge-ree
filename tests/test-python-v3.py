@@ -27,4 +27,20 @@ class Test(unittest.TestCase):
   with self.assertRaises(ValueError): m.calculate(plan('ohm_current',{'voltage':q(12,'V'),'resistance':q(0,'Ω')},'A'))
  def test_no_forced_nearest(self): self.assertEqual(m.match_choices({'value':12.4,'unit':'V'},choices('12.0 V','13.0 V','4.0 V','5.0 V'))['status'],'no-matching-choice')
  def test_unknown_units(self): self.assertEqual(m.match_choices({'value':12,'unit':'V'},choices('12 V','13 foo','4 V','5 V'))['status'],'unparseable-choices')
+ def test_interpretation_unit_aliases(self):
+  for alias,canonical in [('uA','µA'),('uF','µF'),('mm^2','mm²'),('kg/m^3','kg/m³'),('m/s^2','m/s²'),('ohm*m','Ω·m'),('hours','h'),('ampere','A'),('volt','V'),('dimensionless','1'),('turn','turns'),('pole','poles')]:
+   with self.subTest(alias=alias): self.assertEqual(m.unit(alias),m.unit(canonical))
+ def test_alias_calculation_and_choice(self):
+  r=m.calculate(plan('ohm_voltage',{'current':q(250,'uA'),'resistance':q(20,'kΩ')},'volt'))
+  self.assertAlmostEqual(r['value'],5)
+  self.assertEqual(m.match_choices(r,choices('2 volt','5 volt','8 volt','10 volt'))['letter'],'B')
+ def test_scientific_uppercase_x(self):
+  self.assertEqual(m.match_choices({'value':1200,'unit':'V'},choices('1.2 X10³ V','3.2 X10³ V','5.2 X10³ V','7.2 X10³ V'))['letter'],'A')
+ def test_unknown_units_fail_closed(self):
+  with self.assertRaises(ValueError):m.unit('mv')
+  self.assertNotEqual(m.unit('mA'),m.unit('A'))
+  self.assertNotEqual(m.unit('kΩ'),m.unit('MΩ'))
+ def test_malformed_choice_letter(self):
+  c=choices('12 V','13 V','4 V','5 V');c[0]['letter']=None
+  self.assertEqual(m.match_choices({'value':12,'unit':'V'},c)['status'],'unparseable-choices')
 if __name__=='__main__':unittest.main()

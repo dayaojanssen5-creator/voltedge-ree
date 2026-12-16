@@ -18,12 +18,16 @@ UNITS = {'J':('energy',1),'eV':('energy',1.602176634e-19),
  'W':('power',1),'kW':('power',1000),'MW':('power',1e6),
  'Hz':('frequency',1),'kHz':('frequency',1000),'rpm':('rpm',1),
  '%':('fraction',.01),'pu':('fraction',1),'1':('fraction',1)}
-ALIASES={'cm/sec':'cm/s','m/sec':'m/s','ohm':'Ω','ohms':'Ω','V rms':'V','Vrms':'V','Volts':'V','volts':'V','amperes':'A','percent':'%','Ωs':'Ω'}
+# Spellings accepted by the V3 interpretation/evidence layers. Keep SI prefix
+# case intact: mΩ and MΩ must never be conflated.
+ALIASES={'cm/sec':'cm/s','m/sec':'m/s','ohm':'Ω','ohms':'Ω','V rms':'V','Vrms':'V','vrms':'V','v rms':'V','Volts':'V','volts':'V','volt':'V','amperes':'A','ampere':'A','amps':'A','uA':'µA','uF':'µF','percent':'%','Ωs':'Ω','hours':'h','hour':'h','seconds':'s','second':'s','turn':'turns','pole':'poles','m^3/s':'m³/s','mm^2':'mm²','m^2':'m²','cm^2':'cm²','kg/m^3':'kg/m³','m/s^2':'m/s²','ohm*m':'Ω·m','ohm·m':'Ω·m','Ω m':'Ω·m','dimensionless':'1','unitless':'1'}
 
 def unit(u):
     if not isinstance(u,str): raise ValueError('unit required')
     u=u.strip().replace('μ','µ')
-    return UNITS[ALIASES.get(u,u)]
+    canonical=ALIASES.get(u,u)
+    if canonical not in UNITS: raise ValueError('unsupported unit')
+    return UNITS[canonical]
 
 def quantity(q,dim):
     if not isinstance(q,dict) or set(q)!={'value','unit'}: raise ValueError('quantity schema')
@@ -172,18 +176,18 @@ def calculate(plan):
     return {'model':plan['model'],'value':result,'unit':plan['output_unit']}
 
 SUPER=str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺','0123456789-+')
-NUM=re.compile(r'^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\s*(?:[eE]|[x×*]\s*10\s*\^?)\s*([+-]?\d+))?\s*(.*?)\s*$')
+NUM=re.compile(r'^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\s*(?:[eE]|[xX×*]\s*10\s*\^?)\s*([+-]?\d+))?\s*(.*?)\s*$')
 
 def match_choices(result,choices):
     if not isinstance(choices,list) or len(choices)!=4: return {'status':'unparseable-choices'}
     dim,scale=unit(result['unit']); value=result['value']*scale
     hits=[]; seen=set()
     for c in choices:
-        if not isinstance(c,dict) or set(c)!={'letter','text'} or c['letter'] not in 'ABCD' or len(c['letter'])!=1 or c['letter'] in seen or not isinstance(c['text'],str): return {'status':'unparseable-choices'}
+        if not isinstance(c,dict) or set(c)!={'letter','text'} or not isinstance(c['letter'],str) or len(c['letter'])!=1 or c['letter'] not in 'ABCD' or c['letter'] in seen or not isinstance(c['text'],str): return {'status':'unparseable-choices'}
         seen.add(c['letter'])
         choice_text=re.sub(r'(?<![\d.,])([+-]?\d{1,3}(?:,\d{3})+)(?![\d,])',lambda m:m.group(1).replace(',',''),c['text'])
         # Normalize superscript scientific exponents only; preserve physical units cm²/mm²/m³/s.
-        choice_text=re.sub(r'((?:[eE]|[x×*]\s*10\s*\^?)\s*)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)',lambda m:m[1]+m[2].translate(SUPER),choice_text.replace('−','-'))
+        choice_text=re.sub(r'((?:[eE]|[xX×*]\s*10\s*\^?)\s*)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)',lambda m:m[1]+m[2].translate(SUPER),choice_text.replace('−','-'))
         m=NUM.fullmatch(choice_text)
         if not m: return {'status':'unparseable-choices'}
         n,e,u=m.groups()
