@@ -33,12 +33,12 @@
     async function veOpenVaultPracticePreview(cat,title){
       if(!veCanUsePrivateFormulas()||!['EE','ESAS','MATH'].includes(cat))return;
       veClosePracticePreview();
-      const dialog=vePracticePreviewElement('dialog',undefined,{position:'fixed',inset:'0',margin:'auto',width:'min(94vw, 720px)',maxHeight:'90dvh',overflow:'auto',padding:'clamp(12px,3vw,24px)',border:'1px solid #365171',borderRadius:'16px',background:'#0b1b31',color:'#e7eef9',boxSizing:'border-box',lineHeight:'1.55',fontSize:'14px',zIndex:'9999'});
+      const dialog=vePracticePreviewElement('dialog',undefined,{position:'fixed',inset:'0',margin:'auto',width:'min(94vw, 720px)',maxHeight:'90dvh',overflow:'auto',padding:'clamp(12px,3vw,24px)',border:'1px solid #365171',borderRadius:'16px',background:'#0b1b31',color:'#e7eef9',boxSizing:'border-box',lineHeight:'1.55',fontSize:'16px',zIndex:'9999'});
       dialog.setAttribute('aria-label','Owner Vault practice preview');
       const head=vePracticePreviewElement('div',undefined,{display:'flex',justifyContent:'space-between',alignItems:'center',gap:'12px'});
-      const heading=vePracticePreviewElement('h2','Vault practice',{fontSize:'18px',fontWeight:'700',margin:'0'});
+      const heading=vePracticePreviewElement('h2','Vault practice',{fontSize:'20px',fontWeight:'700',margin:'0'});
       const close=vePracticePreviewButton('Close',veClosePracticePreview);close.style.width='auto';head.append(heading,close);
-      const info=vePracticePreviewElement('p','Owner preview · Internal review only · No quiz attempt is recorded.',{fontSize:'12px',color:'#a7bbd5',margin:'8px 0'});
+      const info=vePracticePreviewElement('p','Owner preview · Internal review only · No quiz attempt is recorded.',{fontSize:'14px',color:'#a7bbd5',margin:'8px 0'});
       const body=vePracticePreviewElement('div','Loading questions…',{display:'grid',gap:'12px'});
       body.setAttribute('aria-live','polite');
       dialog.append(head,info,body);document.body.append(dialog);
@@ -55,10 +55,10 @@
       const q=state.questions[state.index];if(!q)return;
       const answer=state.answers.get(q.id);
       const body=state.body;body.replaceChildren();
-      body.append(vePracticePreviewElement('div',state.title+' · '+(state.index+1)+' of '+state.questions.length,{fontSize:'12px',color:'#a7bbd5',overflowWrap:'anywhere'}));
-      body.append(vePracticePreviewElement('p',q.question,{fontSize:'16px',fontWeight:'600',margin:'0',whiteSpace:'pre-wrap',overflowWrap:'anywhere'}));
+      body.append(vePracticePreviewElement('div',state.title+' · '+(state.index+1)+' of '+state.questions.length,{fontSize:'14px',color:'#a7bbd5',overflowWrap:'anywhere'}));
+      body.append(vePracticePreviewElement('p',q.question,{fontSize:'17px',fontWeight:'600',margin:'0',whiteSpace:'pre-wrap',overflowWrap:'anywhere'}));
       const choices=vePracticePreviewElement('div',undefined,{display:'grid',gap:'8px'});
-      const message=vePracticePreviewElement('div','',{fontSize:'12px',color:'#fcd68a'});
+      const message=vePracticePreviewElement('div','',{fontSize:'14px',color:'#fcd68a'});
       for(const c of q.choices){
         const b=vePracticePreviewButton(c.key+'. '+c.text,async()=>{
           if(state.busy||state.answers.has(q.id))return;
@@ -79,7 +79,7 @@
         function add(label,value){
           if(!value)return;
           const box=vePracticePreviewElement('div',undefined,{overflowWrap:'anywhere'});
-          box.append(vePracticePreviewElement('strong',label,{fontSize:'12px',color:'#9bc8ff',display:'block',marginBottom:'3px'}),vePracticePreviewElement('div',value,{whiteSpace:'pre-wrap'}));panel.append(box);
+          box.append(vePracticePreviewElement('strong',label,{fontSize:'14px',color:'#9bc8ff',display:'block',marginBottom:'3px'}),vePracticePreviewElement('div',value,{whiteSpace:'pre-wrap'}));panel.append(box);
         }
         add('How to approach',answer.howToApproach);
         add('Formula used',answer.formula);
