@@ -184,3 +184,64 @@
 #ve-smart-guide-library .ve-smart-guide-nav>button:disabled{opacity:.4;cursor:default}
 #ve-smart-guide-library .ve-smart-guide-nav>span{font-size:12px;color:#a9bbd1;white-space:nowrap}
 @media(max-width:380px){#ve-smart-guide-library .ve-smart-guide-nav>button{padding:7px 8px!important}}
+
+/* Approved Vault V2: purpose groups, category-first browsing, compact labels. */
+#tab-vault #ve-vault-menu:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr);gap:12px!important}
+#ve-vault-menu .ve-vault-menu-group{min-width:0}
+#ve-vault-menu .ve-vault-menu-group>h3{font-size:13px;font-weight:650;color:#a8b9d0;margin:0 0 5px;line-height:1.4}
+#ve-vault-menu .ve-vault-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#ve-vault-menu .ve-vault-menu-grid>button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;min-height:68px;padding:9px 11px!important;text-align:left;overflow-wrap:anywhere}
+#ve-vault-menu .ve-vault-menu-grid>button>strong{font-size:14px!important;line-height:1.35}
+#ve-vault-menu .ve-vault-menu-grid>button>p{font-size:12px!important;line-height:1.4;margin:0!important}
+#ve-vault-menu .ve-vault-menu-grid>button:only-child,#ve-vault-menu .ve-vault-menu-grid>button:last-child:nth-child(3){grid-column:1/-1}
+#ve-vault-menu .ve-vault-menu-grid>button:focus-visible,#ve-vault-catalogue button:focus-visible,#ve-vault-catalogue-back:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
+#ve-vault-catalogue:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+#ve-vault-catalogue .ve-vault-catalogue-item{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#112240;color:#e7eef9;border:1px solid #304762;border-radius:9px;min-height:46px;padding:9px 12px;min-width:0}
+#ve-vault-catalogue .ve-vault-catalogue-item>span:first-child{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+#ve-vault-catalogue .ve-vault-catalogue-item strong{font-size:14px;font-weight:650}
+#ve-vault-catalogue .ve-vault-catalogue-item small{font-size:12px;color:#a8b9d0}
+#ve-vault-catalogue .ve-vault-catalogue-item>span:last-child{font-size:21px;color:#fbbf24;flex:none}
+#ve-vault-catalogue-back{display:inline-flex;align-items:center;min-height:44px;border:1px solid #365171;background:#112240;border-radius:8px;color:#fbbf24;padding:6px 10px;font-size:13px;font-weight:600}
+#ve-vault-topic-controls label[for="vault-topic"],#ve-vault-topic-controls #vault-topic{display:none}
+#ve-vault-topic-controls{justify-content:space-between}
+#ve-vault-topic-controls #ve-vault-match-count{flex:0 1 auto;white-space:normal}
+#ve-smart-guide-library .ve-smart-guide-category-back{grid-column:1/-1;width:fit-content!important;max-width:100%;min-height:44px;padding:6px 10px!important;color:#fbbf24!important;font-size:13px!important}
+#tab-vault #vault-list .ve-labeled-equations{display:grid;min-width:0;gap:0;text-align:left}
+#tab-vault #vault-list .ve-labeled-equation{display:grid;grid-template-columns:minmax(76px,32%) minmax(0,1fr);align-items:center;gap:8px;padding:6px 3px;min-width:0;border-bottom:1px solid #cbd5e1}
+#tab-vault #vault-list .ve-labeled-equation:last-child{border:0}
+#tab-vault #vault-list .ve-equation-label{font-size:13px;font-weight:650;color:#26384e;line-height:1.35;overflow-wrap:anywhere}
+#tab-vault #vault-list .ve-equation-expression{min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;color:#152238;text-align:center}
+#tab-vault #vault-list .ve-equation-expression .ve-standalone-equation{padding:0;margin:0}
+#tab-vault #vault-list .ve-equation-expression mjx-container{margin:3px 0!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+#tab-vault #vault-list .ve-formula-overview .ve-vault-symbols dl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:13px;row-gap:3px}
+#tab-vault #vault-list .ve-formula-overview .ve-vault-symbols dl>div{grid-template-columns:auto minmax(0,1fr);gap:6px;font-size:14px;line-height:1.45;padding:5px 0}
+#tab-vault #vault-list .ve-formula-overview .ve-vault-symbols dl>div.ve-symbol-wide{grid-column:1/-1}
+#tab-vault #vault-list .ve-formula-overview .ve-vault-symbols dt{color:#fbbf24}
+#tab-vault #vault-list .ve-formula-study-sections{display:flex;flex-direction:column;gap:8px;min-width:0}
+#tab-vault #vault-list .ve-study-accordion{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;min-width:0}
+#tab-vault #vault-list .ve-study-column{display:grid;gap:0;min-width:0;align-content:start;border:1px solid #304762;border-radius:10px;background:#112240}
+#tab-vault #vault-list .ve-study-column>details{border:0;border-radius:0;margin:0;padding:0 10px;min-width:0}
+#tab-vault #vault-list .ve-study-column>details+details{border-top:1px solid #304762}
+#tab-vault #vault-list .ve-study-column>details>summary{font-size:14px!important;padding:9px 0;min-height:44px}
+#tab-vault #vault-list .ve-study-column .ve-handbook-section-body{min-width:0;overflow-wrap:anywhere}
+#tab-vault #vault-list .ve-vault-practice-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start}
+#tab-vault #vault-list .ve-vault-practice-actions>button{width:auto;max-width:100%;flex:1 1 100%}
+@media(min-width:1024px){
+ #ve-vault-menu .ve-vault-menu-grid:has(>button:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #ve-vault-menu .ve-vault-menu-grid>button:last-child:nth-child(3){grid-column:auto}
+ #ve-vault-menu .ve-vault-menu-grid>button{min-height:68px}
+ #ve-vault-catalogue:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #tab-vault #vault-list .ve-study-accordion{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #tab-vault #vault-list .ve-study-column{gap:8px;border:0;background:transparent}
+ #tab-vault #vault-list .ve-study-column>details{border:1px solid #304762;border-radius:9px;background:#112240;padding:0 10px}
+ #tab-vault #vault-list .ve-vault-practice-actions{justify-content:flex-end}
+ #tab-vault #vault-list .ve-vault-practice-actions>button{flex:0 1 auto;width:auto}
+ /* The equation card may need the entire content width; never force a narrow math column. */
+ #tab-vault #vault-list .ve-formula-overview:has(>.ve-vault-symbols){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ #tab-vault #vault-list .ve-formula-overview .ve-vault-symbols dl{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:360px){
+ #ve-vault-menu .ve-vault-menu-grid{grid-template-columns:minmax(0,1fr)}
+ #tab-vault #vault-list .ve-formula-overview .ve-vault-symbols dl{grid-template-columns:minmax(0,1fr)}
+ #tab-vault #vault-list .ve-labeled-equation{grid-template-columns:minmax(70px,32%) minmax(0,1fr);gap:5px}
+}
