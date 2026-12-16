@@ -15,15 +15,15 @@
     "clarifiedStems": 12
   },
   "calculator": {
-    "dedicatedGuidance": 489,
+    "dedicatedGuidance": 545,
     "shiftSolve": 41,
-    "remainingEligibilityReview": 355,
+    "remainingEligibilityReview": 0,
     "physicalCalculatorTest": false,
-    "reviewedNoDedicatedShortcutNeeded": 46,
-    "totalEligibilityReviewed": 535,
-    "eligibilityReviewRecords": "calculator-guides-01.json",
-    "latestGuideCommit": "d87d4962bea1cf83661909ad10b6f36da4f0d487",
-    "validation": "Re-read all four guide files and ten practice batches; 489 unique guides, no unknown IDs, 70 new decisions consistent, all 24 newly added expected answers equal practice answers. Arithmetic checks are not physical calculator or browser tests."
+    "reviewedNoDedicatedShortcutNeeded": 345,
+    "totalEligibilityReviewed": 890,
+    "eligibilityReviewRecords": "calculator-guides-01.json through calculator-guides-04.json",
+    "latestGuideCommit": "ce6d7fcf5a573ce4b020c90be9f533a843be23f1",
+    "validation": "All 890 practice question IDs covered by dedicated guidance or explicit no-shortcut decisions. No duplicate guides or review IDs, unknown guide IDs, inconsistent decisions, or expected-answer string mismatches for 80 added guides. Arithmetic evaluated independently for new guides; not physical calculator keypress or authenticated browser testing."
   },
   "theory": {
     "total": 148,
@@ -62,7 +62,7 @@
   },
   "pending": [
     "Complete remaining theory and formula source checks; Philippine code requirements need authoritative lawful sources",
-    "Assess remaining calculator technique eligibility rather than adding unnecessary shortcuts",
+    "Physically verify calculator key sequences and model-specific modes; eligibility review complete",
     "Individualize remaining legacy teaching guidance and audit approach diversity",
     "Authenticated live owner and non-owner API tests; physical calculator and browser device testing"
   ],
