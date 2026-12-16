@@ -2000,42 +2000,41 @@
       "questions": [
         {
           "id": "F86-2",
-          "approach": "negative voltage regulation",
-          "question": "At fixed sending voltage, receiving voltage is 95 kV no load and 100 kV full load. Find regulation.",
+          "approach": "reverse negative regulation",
+          "question": "A transmission line has full-load receiving voltage 100 kV. The measured regulation at unchanged sending conditions is −5%. Find the no-load receiving voltage.",
           "choices": [
             {
               "key": "A",
-              "text": "+5%"
+              "text": "105 kV"
             },
             {
               "key": "B",
-              "text": "−5.263%"
+              "text": "100 kV"
             },
             {
               "key": "C",
-              "text": "−5%"
+              "text": "95 kV"
             },
             {
               "key": "D",
-              "text": "+5.263%"
+              "text": "95.24 kV"
             }
           ],
           "correctChoice": "C",
           "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
-          "formula": "VR%=(VNL−VFL)/VFL×100",
-          "howToApproach": "Negative voltage regulation: Use full-load reference and signed difference.",
-          "howToUseFormula": "Use full-load reference and signed difference.",
+          "formula": "VNL=VFL(1+VR/100)",
+          "howToApproach": "Use the signed regulation to reconstruct no-load voltage.",
+          "howToUseFormula": "Use the signed regulation to reconstruct no-load voltage.",
           "solutionSteps": [
-            "(95−100)/100×100=−5%."
+            "VNL=100(1−0.05)=95 kV."
           ],
-          "finalAnswer": "−5%",
-          "commonMistake": "Negative regulation is possible.",
+          "finalAnswer": "95 kV",
+          "commonMistake": "A negative regulation reduces the no-load receiving voltage.",
           "verification": {
-            "method": "internal derivation and separate answer-option comparison",
-            "evidence": "(95−100)/100×100=−5%.",
-            "reviewDate": "2026-12-16",
+            "method": "internal derivation and option comparison after method-diversity revision",
+            "evidence": "VNL=100(1−0.05)=95 kV.",
             "externalReviewer": "not performed",
-            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
+            "reviewDate": "2026-12-16"
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2045,7 +2044,8 @@
             "solutionSteps",
             "finalAnswer",
             "commonMistake"
-          ]
+          ],
+          "previousQuestion": "At fixed sending voltage, receiving voltage is 95 kV no load and 100 kV full load. Find regulation."
         },
         {
           "id": "F86-3",
