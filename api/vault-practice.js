@@ -4,7 +4,7 @@ module.exports = async function handler(req,res){
   res.setHeader('Cache-Control','private, no-store, max-age=0');
   res.setHeader('Vary','Authorization');
   if(req.method!=='POST'){res.setHeader('Allow','POST');return res.status(405).json({error:'Method not allowed'});}
-  const quotaUrl=(process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL||'').trim().replace(/\/$/,'');
+  const quotaUrl=(process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL||'https://lfiujwlvkwmydpvusvxa.supabase.co').trim().replace(/\/$/,'');
   const quotaKey=(process.env.SUPABASE_SERVICE_ROLE_KEY||'').trim();
   const bearer=String(req.headers?.authorization||'');
   if(!/^Bearer\s+\S+$/i.test(bearer))return res.status(401).json({error:'Sign in required'});
