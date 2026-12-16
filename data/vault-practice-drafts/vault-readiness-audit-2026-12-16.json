@@ -15,10 +15,15 @@
     "clarifiedStems": 12
   },
   "calculator": {
-    "dedicatedGuidance": 465,
-    "shiftSolve": 40,
-    "remainingEligibilityReview": 425,
-    "physicalCalculatorTest": false
+    "dedicatedGuidance": 489,
+    "shiftSolve": 41,
+    "remainingEligibilityReview": 355,
+    "physicalCalculatorTest": false,
+    "reviewedNoDedicatedShortcutNeeded": 46,
+    "totalEligibilityReviewed": 535,
+    "eligibilityReviewRecords": "calculator-guides-01.json",
+    "latestGuideCommit": "d87d4962bea1cf83661909ad10b6f36da4f0d487",
+    "validation": "Re-read all four guide files and ten practice batches; 489 unique guides, no unknown IDs, 70 new decisions consistent, all 24 newly added expected answers equal practice answers. Arithmetic checks are not physical calculator or browser tests."
   },
   "theory": {
     "total": 148,
