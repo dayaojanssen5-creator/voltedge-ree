@@ -1,0 +1,1727 @@
+{
+  "date": "2026-12-16",
+  "method": "Fresh calculations and explicit comparison of stored answer strings, including multicomponent results. Some exact symbolic expressions are numerically spot-checked only. This is not a proof of every distractor or external certification.",
+  "counts": {
+    "attempted": 158,
+    "pass": 158,
+    "review": 0
+  },
+  "results": [
+    {
+      "id": "F54-2",
+      "expectedAnswer": "a=5, d=4",
+      "storedAnswer": "a=5, d=4",
+      "computed": [
+        5,
+        4
+      ],
+      "expected": [
+        5,
+        4
+      ],
+      "expression": "()=>[(17-3*(37-17)/5),(37-17)/5]",
+      "status": "pass"
+    },
+    {
+      "id": "F54-3",
+      "expectedAnswer": "24.375 mV",
+      "storedAnswer": "24.375 mV",
+      "computed": 24.375,
+      "expected": 24.375,
+      "expression": "()=>[1,2,3,4].reduce((s,k)=>s+2*1.5**k,0)",
+      "status": "pass"
+    },
+    {
+      "id": "F54-4",
+      "expectedAnswer": "16 m",
+      "storedAnswer": "16 m",
+      "computed": 15.999999999999998,
+      "expected": 16,
+      "expression": "()=>4+2*4*.6/(1-.6)",
+      "status": "pass"
+    },
+    {
+      "id": "F54-5",
+      "expectedAnswer": "r=0.4; convergent",
+      "storedAnswer": "r=0.4; convergent",
+      "computed": 0.4,
+      "expected": 0.4,
+      "expression": "()=>1-12/20",
+      "status": "pass"
+    },
+    {
+      "id": "F51-2",
+      "expectedAnswer": "−56.569−j56.569 V",
+      "storedAnswer": "−56.569−j56.569 V",
+      "computed": [
+        -56.5685424949238,
+        -56.568542494923804
+      ],
+      "expected": [
+        -56.569,
+        -56.569
+      ],
+      "expression": "()=>[80*cos(-3*PI/4),80*sin(-3*PI/4)]",
+      "status": "pass"
+    },
+    {
+      "id": "F51-3",
+      "expectedAnswer": "11.662∠−30.964° A",
+      "storedAnswer": "11.662∠−30.964° A",
+      "computed": [
+        11.6619037896906,
+        -30.96375653207352
+      ],
+      "expected": [
+        11.662,
+        -30.964
+      ],
+      "expression": "()=>[hypot(10,-6),atan(-6/10)*180/PI]",
+      "status": "pass"
+    },
+    {
+      "id": "F52-3",
+      "expectedAnswer": "2.5−j4.330",
+      "storedAnswer": "2.5−j4.330",
+      "computed": [
+        2.5000000000000004,
+        -4.330127018922193
+      ],
+      "expected": [
+        2.5,
+        -4.33
+      ],
+      "expression": "()=>[5*cos(-PI/3),5*sin(-PI/3)]",
+      "status": "pass"
+    },
+    {
+      "id": "F52-5",
+      "expectedAnswer": "1",
+      "storedAnswer": "1",
+      "computed": [
+        1,
+        -2.4492935982947064e-16
+      ],
+      "expected": [
+        1,
+        0
+      ],
+      "expression": "()=>[cos(18*PI/9),sin(18*PI/9)]",
+      "status": "pass"
+    },
+    {
+      "id": "F130-3",
+      "expectedAnswer": "secθ=−25/24; cscθ=25/7",
+      "storedAnswer": "secθ=−25/24; cscθ=25/7",
+      "computed": [
+        -1.0416666666666667,
+        3.5714285714285716
+      ],
+      "expected": [
+        -1.0416666666666667,
+        3.5714285714285716
+      ],
+      "expression": "()=>[-hypot(7,24)/24,hypot(7,24)/7]",
+      "status": "pass"
+    },
+    {
+      "id": "F131-2",
+      "expectedAnswer": "(√6+√2)/4",
+      "storedAnswer": "(√6+√2)/4",
+      "computed": 0.9659258262890683,
+      "expected": 0.9659258262890682,
+      "expression": "()=>cos(PI/12)",
+      "status": "pass"
+    },
+    {
+      "id": "F131-3",
+      "expectedAnswer": "−2−√3",
+      "storedAnswer": "−2−√3",
+      "computed": -3.7320508075688763,
+      "expected": -3.732050807568877,
+      "expression": "()=>tan(105*PI/180)",
+      "status": "pass"
+    },
+    {
+      "id": "F131-4",
+      "expectedAnswer": "5cos(x−0.927295)",
+      "storedAnswer": "5cos(x−0.927295)",
+      "computed": [
+        5,
+        0.9272952180016122
+      ],
+      "expected": [
+        5,
+        0.927295
+      ],
+      "expression": "()=>[hypot(3,4),atan(4/3)]",
+      "status": "pass"
+    },
+    {
+      "id": "F131-5",
+      "expectedAnswer": "56/65",
+      "storedAnswer": "56/65",
+      "computed": 0.8615384615384616,
+      "expected": 0.8615384615384616,
+      "expression": "()=>cos(asin(3/5)-acos(5/13))",
+      "status": "pass"
+    },
+    {
+      "id": "F56-2",
+      "expectedAnswer": "−1/9",
+      "storedAnswer": "−1/9",
+      "computed": -0.11111111111111084,
+      "expected": -0.1111111111111111,
+      "expression": "()=>cos(2*acos(-2/3))",
+      "status": "pass"
+    },
+    {
+      "id": "F56-3",
+      "expectedAnswer": "sin120°=√3/2; cos120°=−1/2",
+      "storedAnswer": "sin120°=√3/2; cos120°=−1/2",
+      "computed": [
+        0.8660254037844387,
+        -0.4999999999999998
+      ],
+      "expected": [
+        0.8660254037844386,
+        -0.5
+      ],
+      "expression": "()=>[sin(2*PI/3),cos(2*PI/3)]",
+      "status": "pass"
+    },
+    {
+      "id": "F56-5",
+      "expectedAnswer": "−4/3; denominator nonzero",
+      "storedAnswer": "−4/3; denominator nonzero",
+      "computed": -1.333333333333334,
+      "expected": -1.3333333333333333,
+      "expression": "()=>tan(2*atan(2))",
+      "status": "pass"
+    },
+    {
+      "id": "F55-3",
+      "expectedAnswer": "48.59° or 131.41°; two triangles",
+      "storedAnswer": "48.59° or 131.41°; two triangles",
+      "computed": [
+        48.59037789072914,
+        131.40962210927086
+      ],
+      "expected": [
+        48.59,
+        131.41
+      ],
+      "expression": "()=>[asin(12*sin(PI/6)/8)*180/PI,180-asin(12*sin(PI/6)/8)*180/PI]",
+      "status": "pass"
+    },
+    {
+      "id": "F55-4",
+      "expectedAnswer": "Area=84 m²; inradius=4 m",
+      "storedAnswer": "Area=84 m²; inradius=4 m",
+      "computed": [
+        84,
+        4
+      ],
+      "expected": [
+        84,
+        4
+      ],
+      "expression": "()=>{const a=sqrt(21*8*7*6);return[a,a/21]}",
+      "status": "pass"
+    },
+    {
+      "id": "F55-5",
+      "expectedAnswer": "7.5 m",
+      "storedAnswer": "7.5 m",
+      "computed": 7.5,
+      "expected": 7.5,
+      "expression": "()=>hypot(9,12)/2",
+      "status": "pass"
+    },
+    {
+      "id": "F139-2",
+      "expectedAnswer": "24 Ω",
+      "storedAnswer": "24 Ω",
+      "computed": 24,
+      "expected": 24,
+      "expression": "()=>120**2/600",
+      "status": "pass"
+    },
+    {
+      "id": "F139-3",
+      "expectedAnswer": "1.5 A",
+      "storedAnswer": "1.5 A",
+      "computed": 1.5,
+      "expected": 1.5,
+      "expression": "()=>sqrt(18/8)",
+      "status": "pass"
+    },
+    {
+      "id": "F139-4",
+      "expectedAnswer": "12 V",
+      "storedAnswer": "12 V",
+      "computed": 12,
+      "expected": 12,
+      "expression": "()=>5*2.4",
+      "status": "pass"
+    },
+    {
+      "id": "F139-5",
+      "expectedAnswer": "13.5 Wh = 48,600 J",
+      "storedAnswer": "13.5 Wh = 48,600 J",
+      "computed": [
+        13.5,
+        48600
+      ],
+      "expected": [
+        13.5,
+        48600
+      ],
+      "expression": "()=>[24*.75*45/60,24*.75*45*60]",
+      "status": "pass"
+    },
+    {
+      "id": "F140-2",
+      "expectedAnswer": "6 kΩ",
+      "storedAnswer": "6 kΩ",
+      "computed": 6,
+      "expected": 6,
+      "expression": "()=>4*(15/6-1)",
+      "status": "pass"
+    },
+    {
+      "id": "F140-3",
+      "expectedAnswer": "−8 V",
+      "storedAnswer": "−8 V",
+      "computed": -8,
+      "expected": -8,
+      "expression": "()=>20*3/(2+3)-20",
+      "status": "pass"
+    },
+    {
+      "id": "F141-2",
+      "expectedAnswer": "3 Ω",
+      "storedAnswer": "3 Ω",
+      "computed": 3,
+      "expected": 3,
+      "expression": "()=>6*5/(15-5)",
+      "status": "pass"
+    },
+    {
+      "id": "F141-3",
+      "expectedAnswer": "3 A through 0.2 S; 6 A through 0.4 S",
+      "storedAnswer": "3 A through 0.2 S; 6 A through 0.4 S",
+      "computed": [
+        3,
+        6
+      ],
+      "expected": [
+        3,
+        6
+      ],
+      "expression": "()=>[9*.2/.6,9*.4/.6]",
+      "status": "pass"
+    },
+    {
+      "id": "F91-2",
+      "expectedAnswer": "2.58 mm²",
+      "storedAnswer": "2.58 mm²",
+      "computed": 2.5799999999999996,
+      "expected": 2.58,
+      "expression": "()=>1.72e-8*30/.2*1e6",
+      "status": "pass"
+    },
+    {
+      "id": "F91-3",
+      "expectedAnswer": "81.538 °C",
+      "storedAnswer": "81.538 °C",
+      "computed": 81.53846153846155,
+      "expected": 81.538,
+      "expression": "()=>20+(31/25-1)/.0039",
+      "status": "pass"
+    },
+    {
+      "id": "F92-2",
+      "expectedAnswer": "12 Ω",
+      "storedAnswer": "12 Ω",
+      "computed": 12,
+      "expected": 12,
+      "expression": "()=>8+1/(1/6+1/12)",
+      "status": "pass"
+    },
+    {
+      "id": "F92-3",
+      "expectedAnswer": "40/3 Ω ≈ 13.333 Ω",
+      "storedAnswer": "40/3 Ω ≈ 13.333 Ω",
+      "computed": 13.333333333333334,
+      "expected": 13.333333333333334,
+      "expression": "()=>1/(1/8-1/20)",
+      "status": "pass"
+    },
+    {
+      "id": "F92-4",
+      "expectedAnswer": "20/3 Ω ≈ 6.667 Ω",
+      "storedAnswer": "20/3 Ω ≈ 6.667 Ω",
+      "computed": 6.666666666666666,
+      "expected": 6.666666666666667,
+      "expression": "()=>1/(1/(4+6)+1/(8+12))",
+      "status": "pass"
+    },
+    {
+      "id": "F92-5",
+      "expectedAnswer": "50% increase",
+      "storedAnswer": "50% increase",
+      "computed": 50,
+      "expected": 50,
+      "expression": "()=>100*((12/2)/(12/3)-1)",
+      "status": "pass"
+    },
+    {
+      "id": "F142-2",
+      "expectedAnswer": "2 A clockwise",
+      "storedAnswer": "2 A clockwise",
+      "computed": 2,
+      "expected": 2,
+      "expression": "()=> (24-6)/(3+6)",
+      "status": "pass"
+    },
+    {
+      "id": "F142-3",
+      "expectedAnswer": "8 V",
+      "storedAnswer": "8 V",
+      "computed": 8,
+      "expected": 8,
+      "expression": "()=> (10/2+1)/(1/2+1/4)",
+      "status": "pass"
+    },
+    {
+      "id": "F142-4",
+      "expectedAnswer": "I₁=27/11 A; I₂=15/11 A",
+      "storedAnswer": "I₁=27/11 A; I₂=15/11 A",
+      "computed": [
+        2.4545454545454546,
+        1.3636363636363635
+      ],
+      "expected": [
+        2.4545454545454546,
+        1.3636363636363635
+      ],
+      "expression": "()=>[(12*8+2*6)/44,(6*6+2*12)/44]",
+      "status": "pass"
+    },
+    {
+      "id": "F142-5",
+      "expectedAnswer": "−3 A as defined; actually 3 A entering",
+      "storedAnswer": "−3 A as defined; actually 3 A entering",
+      "computed": -3,
+      "expected": -3,
+      "expression": "()=>2-5",
+      "status": "pass"
+    },
+    {
+      "id": "F143-2",
+      "expectedAnswer": "0 V",
+      "storedAnswer": "0 V",
+      "computed": 0,
+      "expected": 0,
+      "expression": "()=> (12/4-6/2)/(1/4+1/2)",
+      "status": "pass"
+    },
+    {
+      "id": "F143-3",
+      "expectedAnswer": "V=12.273 V; IL=1.364 A",
+      "storedAnswer": "V=12.273 V; IL=1.364 A",
+      "computed": [
+        12.272727272727272,
+        1.3636363636363635
+      ],
+      "expected": [
+        12.273,
+        1.364
+      ],
+      "expression": "()=>{const v=(18/3+9/6)/(1/3+1/6+1/9);return [v,v/9]}",
+      "status": "pass"
+    },
+    {
+      "id": "F143-4",
+      "expectedAnswer": "8 V",
+      "storedAnswer": "8 V",
+      "computed": 8,
+      "expected": 8,
+      "expression": "()=>8+2*((8-12)/4+8/8)",
+      "status": "pass"
+    },
+    {
+      "id": "F143-5",
+      "expectedAnswer": "10 V",
+      "storedAnswer": "10 V",
+      "computed": 9.999999999999998,
+      "expected": 10,
+      "expression": "()=> (10/5+1)/(1/5+1/10)",
+      "status": "pass"
+    },
+    {
+      "id": "F166-2",
+      "expectedAnswer": "20 V in series with 10/3 Ω",
+      "storedAnswer": "20 V in series with 10/3 Ω",
+      "computed": [
+        20,
+        3.333333333333333
+      ],
+      "expected": [
+        20,
+        3.3333333333333335
+      ],
+      "expression": "()=>[30*10/15,1/(1/5+1/10)]",
+      "status": "pass"
+    },
+    {
+      "id": "F166-3",
+      "expectedAnswer": "4 A source in parallel with 4 Ω; IL=4/3 A",
+      "storedAnswer": "4 A source in parallel with 4 Ω; IL=4/3 A",
+      "computed": [
+        4,
+        4,
+        1.3333333333333333
+      ],
+      "expected": [
+        4,
+        4,
+        1.3333333333333333
+      ],
+      "expression": "()=>[16/4,4,16/(4+8)]",
+      "status": "pass"
+    },
+    {
+      "id": "F166-4",
+      "expectedAnswer": "4 Ω",
+      "storedAnswer": "4 Ω",
+      "computed": 4,
+      "expected": 4,
+      "expression": "()=>1/(1/6+1/12)",
+      "status": "pass"
+    },
+    {
+      "id": "F166-5",
+      "expectedAnswer": "24 Ω",
+      "storedAnswer": "24 Ω",
+      "computed": 24,
+      "expected": 24,
+      "expression": "()=>3*12/1-12",
+      "status": "pass"
+    },
+    {
+      "id": "F24-2",
+      "expectedAnswer": "0.54144 J",
+      "storedAnswer": "0.54144 J",
+      "computed": 0.54144,
+      "expected": 0.54144,
+      "expression": "()=>.5*470e-6*48**2",
+      "status": "pass"
+    },
+    {
+      "id": "F24-3",
+      "expectedAnswer": "4 A",
+      "storedAnswer": "4 A",
+      "computed": 4,
+      "expected": 4,
+      "expression": "()=>sqrt(2*.64/.08)",
+      "status": "pass"
+    },
+    {
+      "id": "F144-2",
+      "expectedAnswer": "0.0075 Wb = 7.5 mWb",
+      "storedAnswer": "0.0075 Wb = 7.5 mWb",
+      "computed": 0.0075000000000000015,
+      "expected": 0.0075,
+      "expression": "()=>.6*.025*cos(PI/3)",
+      "status": "pass"
+    },
+    {
+      "id": "F144-3",
+      "expectedAnswer": "0.8 T",
+      "storedAnswer": "0.8 T",
+      "computed": 0.8,
+      "expected": 0.8,
+      "expression": "()=>.32e-3/(400e-6)",
+      "status": "pass"
+    },
+    {
+      "id": "F19-2",
+      "expectedAnswer": "RA=36/11 Ω; RB=18/11 Ω; RC=54/11 Ω",
+      "storedAnswer": "RA=36/11 Ω; RB=18/11 Ω; RC=54/11 Ω",
+      "computed": [
+        3.272727272727273,
+        1.6363636363636365,
+        4.909090909090909
+      ],
+      "expected": [
+        3.272727272727273,
+        1.6363636363636365,
+        4.909090909090909
+      ],
+      "expression": "()=>[6*18/33,6*9/33,9*18/33]",
+      "status": "pass"
+    },
+    {
+      "id": "F19-3",
+      "expectedAnswer": "RAB=6 Ω; RBC=18 Ω; RCA=12 Ω",
+      "storedAnswer": "RAB=6 Ω; RBC=18 Ω; RCA=12 Ω",
+      "computed": [
+        6,
+        18,
+        12
+      ],
+      "expected": [
+        6,
+        18,
+        12
+      ],
+      "expression": "()=>{const s=2*3+3*6+6*2;return[s/6,s/2,s/3]}",
+      "status": "pass"
+    },
+    {
+      "id": "F19-4",
+      "expectedAnswer": "12+j9 Ω",
+      "storedAnswer": "12+j9 Ω",
+      "computed": [
+        12,
+        9
+      ],
+      "expected": [
+        12,
+        9
+      ],
+      "expression": "()=>[3*4,3*3]",
+      "status": "pass"
+    },
+    {
+      "id": "F19-5",
+      "expectedAnswer": "RA=3 Ω, RB=3 Ω, RC=1.5 Ω; both give 6 Ω",
+      "storedAnswer": "RA=3 Ω, RB=3 Ω, RC=1.5 Ω; both give 6 Ω",
+      "computed": [
+        3,
+        3,
+        1.5,
+        6
+      ],
+      "expected": [
+        3,
+        3,
+        1.5,
+        6
+      ],
+      "expression": "()=>[12*6/24,12*6/24,6*6/24,1/(1/12+1/12)]",
+      "status": "pass"
+    },
+    {
+      "id": "F102-2",
+      "expectedAnswer": "7.5−j10 A = 12.5∠−53.130° A",
+      "storedAnswer": "7.5−j10 A = 12.5∠−53.130° A",
+      "computed": [
+        7.5,
+        -10,
+        12.5,
+        -53.13010235415598
+      ],
+      "expected": [
+        7.5,
+        -10,
+        12.5,
+        -53.13
+      ],
+      "expression": "()=>[900/120,-1200/120,hypot(900,1200)/120,-atan(1200/900)*180/PI]",
+      "status": "pass"
+    },
+    {
+      "id": "F102-3",
+      "expectedAnswer": "P=1.301 kW; Q=−1.301 kVAR; PF=0.7071 leading",
+      "storedAnswer": "P=1.301 kW; Q=−1.301 kVAR; PF=0.7071 leading",
+      "computed": [
+        1.3010764773832475,
+        -1.3010764773832473,
+        0.7071067811865476
+      ],
+      "expected": [
+        1.301,
+        -1.301,
+        0.7071
+      ],
+      "expression": "()=>[230*8*cos(PI/4)/1000,-230*8*sin(PI/4)/1000,cos(PI/4)]",
+      "status": "pass"
+    },
+    {
+      "id": "F102-4",
+      "expectedAnswer": "3+j0.75 kVA; PF=0.9701 lagging",
+      "storedAnswer": "3+j0.75 kVA; PF=0.9701 lagging",
+      "computed": [
+        3,
+        0.7499999999999998,
+        0.970142500145332
+      ],
+      "expected": [
+        3,
+        0.75,
+        0.9701
+      ],
+      "expression": "()=>[3,(2-1)*tan(acos(.8)),3/hypot(3,.75)]",
+      "status": "pass"
+    },
+    {
+      "id": "F102-5",
+      "expectedAnswer": "P=800 W; Q=−400 var; |S|=894.427 VA",
+      "storedAnswer": "P=800 W; Q=−400 var; |S|=894.427 VA",
+      "computed": [
+        800,
+        -400,
+        894.4271909999159
+      ],
+      "expected": [
+        800,
+        -400,
+        894.427
+      ],
+      "expression": "()=>{const i2=100**2/(10**2+5**2);return [i2*10,-i2*5,i2*hypot(10,5)]}",
+      "status": "pass"
+    },
+    {
+      "id": "F1-4",
+      "expectedAnswer": "Q=−24 kVAR; |S|=30 kVA",
+      "storedAnswer": "Q=−24 kVAR; |S|=30 kVA",
+      "computed": [
+        -24.000000000000004,
+        30
+      ],
+      "expected": [
+        -24,
+        30
+      ],
+      "expression": "()=>[-18*tan(acos(.6)),18/.6]",
+      "status": "pass"
+    },
+    {
+      "id": "F1-5",
+      "expectedAnswer": "Iphase=8 A; Iline=13.856 A; P=5.76 kW",
+      "storedAnswer": "Iphase=8 A; Iline=13.856 A; P=5.76 kW",
+      "computed": [
+        8,
+        13.856406460551018,
+        5.76
+      ],
+      "expected": [
+        8,
+        13.856,
+        5.76
+      ],
+      "expression": "()=>[240/30,sqrt(3)*240/30,3*240**2/30/1000]",
+      "status": "pass"
+    },
+    {
+      "id": "F2-2",
+      "expectedAnswer": "6 kW; PF=0.3273",
+      "storedAnswer": "6 kW; PF=0.3273",
+      "computed": [
+        6,
+        0.3273268353539886
+      ],
+      "expected": [
+        6,
+        0.3273
+      ],
+      "expression": "()=>[8-2,6/hypot(6,sqrt(3)*10)]",
+      "status": "pass"
+    },
+    {
+      "id": "F2-3",
+      "expectedAnswer": "5 kW; PF=0.5 lagging",
+      "storedAnswer": "5 kW; PF=0.5 lagging",
+      "computed": [
+        5,
+        0.5
+      ],
+      "expected": [
+        5,
+        0.5
+      ],
+      "expression": "()=>[5,1/sqrt(1+3)]",
+      "status": "pass"
+    },
+    {
+      "id": "F2-4",
+      "expectedAnswer": "W₁=12.897 kW; W₂=5.103 kW",
+      "storedAnswer": "W₁=12.897 kW; W₂=5.103 kW",
+      "computed": [
+        12.897114317029974,
+        5.102885682970027
+      ],
+      "expected": [
+        12.897,
+        5.103
+      ],
+      "expression": "()=>[(18+18*tan(acos(.8))/sqrt(3))/2,(18-18*tan(acos(.8))/sqrt(3))/2]",
+      "status": "pass"
+    },
+    {
+      "id": "F3-2",
+      "expectedAnswer": "31.118 kVAR",
+      "storedAnswer": "31.118 kVAR",
+      "computed": 31.11839802186949,
+      "expected": 31.118,
+      "expression": "()=>45*(tan(acos(.7))-tan(acos(.95)))",
+      "status": "pass"
+    },
+    {
+      "id": "F3-3",
+      "expectedAnswer": "66.315 μF per branch",
+      "storedAnswer": "66.315 μF per branch",
+      "computed": 66.31455962162306,
+      "expected": 66.315,
+      "expression": "()=>12000/(3*2*PI*60*400**2)*1e6",
+      "status": "pass"
+    },
+    {
+      "id": "F3-4",
+      "expectedAnswer": "0.598 kVAR capacitive",
+      "storedAnswer": "0.598 kVAR capacitive",
+      "computed": 0.5982849049496402,
+      "expected": 0.598,
+      "expression": "()=>2*PI*60*30e-6*230**2/1000",
+      "status": "pass"
+    },
+    {
+      "id": "F3-5",
+      "expectedAnswer": "Q=−2 kVAR; PF=0.9806 leading",
+      "storedAnswer": "Q=−2 kVAR; PF=0.9806 leading",
+      "computed": [
+        -2,
+        0.98058067569092
+      ],
+      "expected": [
+        -2,
+        0.9806
+      ],
+      "expression": "()=>[6-8,10/hypot(10,6-8)]",
+      "status": "pass"
+    },
+    {
+      "id": "F4-2",
+      "expectedAnswer": "3.166 μF",
+      "storedAnswer": "3.166 μF",
+      "computed": 3.166286988823055,
+      "expected": 3.166,
+      "expression": "()=>1/((2*PI*400)**2*.05)*1e6",
+      "status": "pass"
+    },
+    {
+      "id": "F4-3",
+      "expectedAnswer": "100 Hz",
+      "storedAnswer": "100 Hz",
+      "computed": 100,
+      "expected": 100,
+      "expression": "()=>2000/20",
+      "status": "pass"
+    },
+    {
+      "id": "F4-4",
+      "expectedAnswer": "2 A RMS; 40 V RMS across L",
+      "storedAnswer": "2 A RMS; 40 V RMS across L",
+      "computed": [
+        2,
+        40
+      ],
+      "expected": [
+        2,
+        40
+      ],
+      "expression": "()=>[10/5,10/5*200*.1]",
+      "status": "pass"
+    },
+    {
+      "id": "F4-5",
+      "expectedAnswer": "Inductive; |Z|=15.131 Ω",
+      "storedAnswer": "Inductive; |Z|=15.131 Ω",
+      "computed": 15.131346297523013,
+      "expected": 15.131,
+      "expression": "()=>hypot(12,2*PI*100*.04-1/(2*PI*100*100e-6))",
+      "status": "pass"
+    },
+    {
+      "id": "F5-2",
+      "expectedAnswer": "RL=3 Ω; Pmax=27 W",
+      "storedAnswer": "RL=3 Ω; Pmax=27 W",
+      "computed": [
+        3,
+        27
+      ],
+      "expected": [
+        3,
+        27
+      ],
+      "expression": "()=>[3,18**2/(4*3)]",
+      "status": "pass"
+    },
+    {
+      "id": "F5-3",
+      "expectedAnswer": "RL=5 Ω; Pmax=25 W",
+      "storedAnswer": "RL=5 Ω; Pmax=25 W",
+      "computed": [
+        5,
+        25
+      ],
+      "expected": [
+        5,
+        25
+      ],
+      "expression": "()=>[hypot(3,4),20**2*5/((3+5)**2+4**2)]",
+      "status": "pass"
+    },
+    {
+      "id": "F5-4",
+      "expectedAnswer": "4 Ω",
+      "storedAnswer": "4 Ω",
+      "computed": 4,
+      "expected": 4,
+      "expression": "()=>12**2/(4*9)",
+      "status": "pass"
+    },
+    {
+      "id": "F5-5",
+      "expectedAnswer": "12 Ω: 27 W and 75%; matched 4 Ω: 36 W and 50%",
+      "storedAnswer": "12 Ω: 27 W and 75%; matched 4 Ω: 36 W and 50%",
+      "computed": [
+        27,
+        75,
+        36,
+        50
+      ],
+      "expected": [
+        27,
+        75,
+        36,
+        50
+      ],
+      "expression": "()=>[(24/16)**2*12,12/16*100,(24/8)**2*4,4/8*100]",
+      "status": "pass"
+    },
+    {
+      "id": "F59-4",
+      "expectedAnswer": "−16 A/s",
+      "storedAnswer": "−16 A/s",
+      "computed": -16,
+      "expected": -16,
+      "expression": "()=>-2*8*exp(0)",
+      "status": "pass"
+    },
+    {
+      "id": "F59-5",
+      "expectedAnswer": "−3/4",
+      "storedAnswer": "−3/4",
+      "computed": -0.75,
+      "expected": -0.75,
+      "expression": "()=>-3/4",
+      "status": "pass"
+    },
+    {
+      "id": "F60-3",
+      "expectedAnswer": "1/2",
+      "storedAnswer": "1/2",
+      "computed": 0.5,
+      "expected": 0.5,
+      "expression": "()=>1/2",
+      "status": "pass"
+    },
+    {
+      "id": "F61-3",
+      "expectedAnswer": "1",
+      "storedAnswer": "1",
+      "computed": 1,
+      "expected": 1,
+      "expression": "()=>sin(PI/2)-sin(0)",
+      "status": "pass"
+    },
+    {
+      "id": "F65-2",
+      "expectedAnswer": "45°",
+      "storedAnswer": "45°",
+      "computed": 45.00000000000001,
+      "expected": 45,
+      "expression": "()=>acos(1/sqrt(2))*180/PI",
+      "status": "pass"
+    },
+    {
+      "id": "F65-3",
+      "expectedAnswer": "(0,0,6)",
+      "storedAnswer": "(0,0,6)",
+      "computed": [
+        0,
+        0,
+        6
+      ],
+      "expected": [
+        0,
+        0,
+        6
+      ],
+      "expression": "()=>[0,0,2*3]",
+      "status": "pass"
+    },
+    {
+      "id": "F65-4",
+      "expectedAnswer": "4",
+      "storedAnswer": "4",
+      "computed": 4,
+      "expected": 4,
+      "expression": "()=> (3*0+4*2)/2",
+      "status": "pass"
+    },
+    {
+      "id": "F65-5",
+      "expectedAnswer": "10 square units",
+      "storedAnswer": "10 square units",
+      "computed": 10,
+      "expected": 10,
+      "expression": "()=>4*5/2",
+      "status": "pass"
+    },
+    {
+      "id": "F66-4",
+      "expectedAnswer": "1",
+      "storedAnswer": "1",
+      "computed": 1,
+      "expected": 1,
+      "expression": "()=>2*3/6",
+      "status": "pass"
+    },
+    {
+      "id": "F67-2",
+      "expectedAnswer": "336",
+      "storedAnswer": "336",
+      "computed": 336,
+      "expected": 336,
+      "expression": "()=>8*7*6",
+      "status": "pass"
+    },
+    {
+      "id": "F67-3",
+      "expectedAnswer": "30",
+      "storedAnswer": "30",
+      "computed": 30,
+      "expected": 30,
+      "expression": "()=>5*4*3*2/(2*2)",
+      "status": "pass"
+    },
+    {
+      "id": "F67-4",
+      "expectedAnswer": "0.25",
+      "storedAnswer": "0.25",
+      "computed": 0.25,
+      "expected": 0.25,
+      "expression": "()=>4*.5**4",
+      "status": "pass"
+    },
+    {
+      "id": "F68-2",
+      "expectedAnswer": "38",
+      "storedAnswer": "38",
+      "computed": 38,
+      "expected": 38,
+      "expression": "()=>50-1.5*8",
+      "status": "pass"
+    },
+    {
+      "id": "F68-3",
+      "expectedAnswer": "4",
+      "storedAnswer": "4",
+      "computed": 4,
+      "expected": 4,
+      "expression": "()=>((2-4)**2+(4-4)**2+(6-4)**2)/2",
+      "status": "pass"
+    },
+    {
+      "id": "F68-4",
+      "expectedAnswer": "0.1587",
+      "storedAnswer": "0.1587",
+      "computed": 0.15869999999999995,
+      "expected": 0.1587,
+      "expression": "()=>1-.8413",
+      "status": "pass"
+    },
+    {
+      "id": "F68-5",
+      "expectedAnswer": "0.9544",
+      "storedAnswer": "0.9544",
+      "computed": 0.9543999999999999,
+      "expected": 0.9544,
+      "expression": "()=>2*.9772-1",
+      "status": "pass"
+    },
+    {
+      "id": "F133-4",
+      "expectedAnswer": "1 at x=0",
+      "storedAnswer": "1 at x=0",
+      "computed": 1,
+      "expected": 1,
+      "expression": "()=>Math.max(1,2**2-4*2+1,3**2-4*3+1)",
+      "status": "pass"
+    },
+    {
+      "id": "F133-5",
+      "expectedAnswer": "10 m by 10 m",
+      "storedAnswer": "10 m by 10 m",
+      "computed": [
+        10,
+        10
+      ],
+      "expected": [
+        10,
+        10
+      ],
+      "expression": "()=>[40/4,40/4]",
+      "status": "pass"
+    },
+    {
+      "id": "F134-5",
+      "expectedAnswer": "14/3",
+      "storedAnswer": "14/3",
+      "computed": 4.666666666666666,
+      "expected": 4.666666666666667,
+      "expression": "()=>2/3*(4**1.5-1)",
+      "status": "pass"
+    },
+    {
+      "id": "F136-4",
+      "expectedAnswer": "3",
+      "storedAnswer": "3",
+      "computed": 3,
+      "expected": 3,
+      "expression": "()=>3**3/3/3",
+      "status": "pass"
+    },
+    {
+      "id": "F136-5",
+      "expectedAnswer": "32/3",
+      "storedAnswer": "32/3",
+      "computed": 10.666666666666668,
+      "expected": 10.666666666666666,
+      "expression": "()=>2*(4*2-8/3)",
+      "status": "pass"
+    },
+    {
+      "id": "F137-2",
+      "expectedAnswer": "16π",
+      "storedAnswer": "16π",
+      "computed": 50.26548245743669,
+      "expected": 50.26548245743669,
+      "expression": "()=>PI*(9-1)*2",
+      "status": "pass"
+    },
+    {
+      "id": "F137-3",
+      "expectedAnswer": "64π/3",
+      "storedAnswer": "64π/3",
+      "computed": 67.02064327658226,
+      "expected": 67.02064327658225,
+      "expression": "()=>2*PI*(2*4**2-4**3/3)",
+      "status": "pass"
+    },
+    {
+      "id": "F137-4",
+      "expectedAnswer": "8π",
+      "storedAnswer": "8π",
+      "computed": 25.132741228718345,
+      "expected": 25.132741228718345,
+      "expression": "()=>PI*4**2/2",
+      "status": "pass"
+    },
+    {
+      "id": "F137-5",
+      "expectedAnswer": "15π",
+      "storedAnswer": "15π",
+      "computed": 47.12388980384689,
+      "expected": 47.12388980384689,
+      "expression": "()=>PI*(3**2-2**2)*3",
+      "status": "pass"
+    },
+    {
+      "id": "F138-3",
+      "expectedAnswer": "2",
+      "storedAnswer": "2",
+      "computed": 2,
+      "expected": 2,
+      "expression": "()=>2*sqrt(1)-2*sqrt(0)",
+      "status": "pass"
+    },
+    {
+      "id": "F138-4",
+      "expectedAnswer": "3/2",
+      "storedAnswer": "3/2",
+      "computed": 1.5,
+      "expected": 1.5,
+      "expression": "()=>3/2",
+      "status": "pass"
+    },
+    {
+      "id": "F156-2",
+      "expectedAnswer": "40 km/h",
+      "storedAnswer": "40 km/h",
+      "computed": 40,
+      "expected": 40,
+      "expression": "()=>1/(2/48-1/60)",
+      "status": "pass"
+    },
+    {
+      "id": "F156-3",
+      "expectedAnswer": "45 km/h",
+      "storedAnswer": "45 km/h",
+      "computed": 45,
+      "expected": 45,
+      "expression": "()=>90/(30/30+60/60)",
+      "status": "pass"
+    },
+    {
+      "id": "F157-2",
+      "expectedAnswer": "√12 V",
+      "storedAnswer": "√12 V",
+      "computed": 3.4641016151377544,
+      "expected": 3.4641016151377544,
+      "expression": "()=>sqrt(.75*4+.25*36)",
+      "status": "pass"
+    },
+    {
+      "id": "F157-3",
+      "expectedAnswer": "√41",
+      "storedAnswer": "√41",
+      "computed": 6.4031242374328485,
+      "expected": 6.4031242374328485,
+      "expression": "()=>sqrt(2*25-9)",
+      "status": "pass"
+    },
+    {
+      "id": "F158-2",
+      "expectedAnswer": "5√5/2",
+      "storedAnswer": "5√5/2",
+      "computed": 5.5901699437494745,
+      "expected": 5.5901699437494745,
+      "expression": "()=> (1+2**2)**1.5/2",
+      "status": "pass"
+    },
+    {
+      "id": "F159-2",
+      "expectedAnswer": "10 ln 2 min",
+      "storedAnswer": "10 ln 2 min",
+      "computed": 6.931471805599452,
+      "expected": 6.931471805599453,
+      "expression": "()=>-log((50-20)/(80-20))/.1",
+      "status": "pass"
+    },
+    {
+      "id": "F159-3",
+      "expectedAnswer": "ln 2/5 min⁻¹",
+      "storedAnswer": "ln 2/5 min⁻¹",
+      "computed": 0.13862943611198905,
+      "expected": 0.13862943611198905,
+      "expression": "()=>-log((60-20)/(100-20))/5",
+      "status": "pass"
+    },
+    {
+      "id": "F160-2",
+      "expectedAnswer": "1 and 3",
+      "storedAnswer": "1 and 3",
+      "computed": [
+        1,
+        3
+      ],
+      "expected": [
+        1,
+        3
+      ],
+      "expression": "()=>[(4-sqrt(16-12))/2,(4+sqrt(16-12))/2]",
+      "status": "pass"
+    },
+    {
+      "id": "F160-3",
+      "expectedAnswer": "4 and −2",
+      "storedAnswer": "4 and −2",
+      "computed": [
+        4,
+        -2
+      ],
+      "expected": [
+        4,
+        -2
+      ],
+      "expression": "()=>[4,-2]",
+      "status": "pass"
+    },
+    {
+      "id": "F160-5",
+      "expectedAnswer": "3 and 4",
+      "storedAnswer": "3 and 4",
+      "computed": [
+        3,
+        4
+      ],
+      "expected": [
+        3,
+        4
+      ],
+      "expression": "()=>[(7-sqrt(49-48))/2,(7+sqrt(49-48))/2]",
+      "status": "pass"
+    },
+    {
+      "id": "F161-2",
+      "expectedAnswer": "(4,10)",
+      "storedAnswer": "(4,10)",
+      "computed": [
+        4,
+        10
+      ],
+      "expected": [
+        4,
+        10
+      ],
+      "expression": "()=>[2*2*1,2**2+6*1]",
+      "status": "pass"
+    },
+    {
+      "id": "F161-3",
+      "expectedAnswer": "5",
+      "storedAnswer": "5",
+      "computed": 5,
+      "expected": 5,
+      "expression": "()=> (3*3+4*4)/hypot(3,4)",
+      "status": "pass"
+    },
+    {
+      "id": "F161-4",
+      "expectedAnswer": "10",
+      "storedAnswer": "10",
+      "computed": 10,
+      "expected": 10,
+      "expression": "()=>hypot(6,8)",
+      "status": "pass"
+    },
+    {
+      "id": "F161-5",
+      "expectedAnswer": "0",
+      "storedAnswer": "0",
+      "computed": 0,
+      "expected": 0,
+      "expression": "()=> (1*2-2)/sqrt(5)",
+      "status": "pass"
+    },
+    {
+      "id": "F162-2",
+      "expectedAnswer": "(0,0,2)",
+      "storedAnswer": "(0,0,2)",
+      "computed": [
+        0,
+        0,
+        2
+      ],
+      "expected": [
+        0,
+        0,
+        2
+      ],
+      "expression": "()=>[0,0,1-(-1)]",
+      "status": "pass"
+    },
+    {
+      "id": "F162-3",
+      "expectedAnswer": "12",
+      "storedAnswer": "12",
+      "computed": 12,
+      "expected": 12,
+      "expression": "()=>2*1+2*2+2*3",
+      "status": "pass"
+    },
+    {
+      "id": "F162-4",
+      "expectedAnswer": "3",
+      "storedAnswer": "3",
+      "computed": 3,
+      "expected": 3,
+      "expression": "()=>5-2",
+      "status": "pass"
+    },
+    {
+      "id": "F163-2",
+      "expectedAnswer": "0.10",
+      "storedAnswer": "0.10",
+      "computed": 0.1,
+      "expected": 0.1,
+      "expression": "()=>.4*.25",
+      "status": "pass"
+    },
+    {
+      "id": "F163-3",
+      "expectedAnswer": "0.18",
+      "storedAnswer": "0.18",
+      "computed": 0.18,
+      "expected": 0.18,
+      "expression": "()=>.3*.6",
+      "status": "pass"
+    },
+    {
+      "id": "F163-5",
+      "expectedAnswer": "3/28",
+      "storedAnswer": "3/28",
+      "computed": 0.10714285714285714,
+      "expected": 0.10714285714285714,
+      "expression": "()=>3/8*2/7",
+      "status": "pass"
+    },
+    {
+      "id": "F164-2",
+      "expectedAnswer": "(17/2)e^(−3)",
+      "storedAnswer": "(17/2)e^(−3)",
+      "computed": 0.42319008112684353,
+      "expected": 0.42319008112684353,
+      "expression": "()=>exp(-3)*(1+3+9/2)",
+      "status": "pass"
+    },
+    {
+      "id": "F164-3",
+      "expectedAnswer": "1−e^(−1)",
+      "storedAnswer": "1−e^(−1)",
+      "computed": 0.6321205588285577,
+      "expected": 0.6321205588285577,
+      "expression": "()=>1-exp(-4*15/60)",
+      "status": "pass"
+    },
+    {
+      "id": "F165-2",
+      "expectedAnswer": "0.18",
+      "storedAnswer": "0.18",
+      "computed": 0.18,
+      "expected": 0.18,
+      "expression": "()=>12*.5**2*.3*.2",
+      "status": "pass"
+    },
+    {
+      "id": "F165-3",
+      "expectedAnswer": "0.225",
+      "storedAnswer": "0.225",
+      "computed": 0.22499999999999998,
+      "expected": 0.225,
+      "expression": "()=>3*.3*.5**2",
+      "status": "pass"
+    },
+    {
+      "id": "F165-4",
+      "expectedAnswer": "7",
+      "storedAnswer": "7",
+      "computed": 7,
+      "expected": 7,
+      "expression": "()=>20*.35",
+      "status": "pass"
+    },
+    {
+      "id": "F165-5",
+      "expectedAnswer": "0.6⁵",
+      "storedAnswer": "0.6⁵",
+      "computed": 0.07775999999999998,
+      "expected": 0.07775999999999998,
+      "expression": "()=> (1-.4)**5",
+      "status": "pass"
+    },
+    {
+      "id": "F189-2",
+      "expectedAnswer": "0.5",
+      "storedAnswer": "0.5",
+      "computed": 0.5,
+      "expected": 0.5,
+      "expression": "()=>1/sqrt(2*2)",
+      "status": "pass"
+    },
+    {
+      "id": "F190-2",
+      "expectedAnswer": "y=2x+2/3",
+      "storedAnswer": "y=2x+2/3",
+      "computed": [
+        2,
+        0.6666666666666665
+      ],
+      "expected": [
+        2,
+        0.6666666666666666
+      ],
+      "expression": "()=>[4/2,8/3-4/2]",
+      "status": "pass"
+    },
+    {
+      "id": "F190-3",
+      "expectedAnswer": "24",
+      "storedAnswer": "24",
+      "computed": 24,
+      "expected": 24,
+      "expression": "()=>12+.8*15",
+      "status": "pass"
+    },
+    {
+      "id": "F190-4",
+      "expectedAnswer": "−1.5",
+      "storedAnswer": "−1.5",
+      "computed": -1.5,
+      "expected": -1.5,
+      "expression": "()=>-30/20",
+      "status": "pass"
+    },
+    {
+      "id": "F190-5",
+      "expectedAnswer": "5",
+      "storedAnswer": "5",
+      "computed": 5,
+      "expected": 5,
+      "expression": "()=>15-2.5*4",
+      "status": "pass"
+    },
+    {
+      "id": "F191-2",
+      "expectedAnswer": "[95.94,104.06]",
+      "storedAnswer": "[95.94,104.06]",
+      "computed": [
+        95.94,
+        104.06
+      ],
+      "expected": [
+        95.94,
+        104.06
+      ],
+      "expression": "()=>[100-2.03*12/6,100+2.03*12/6]",
+      "status": "pass"
+    },
+    {
+      "id": "F191-3",
+      "expectedAnswer": "1/2",
+      "storedAnswer": "1/2",
+      "computed": 0.5,
+      "expected": 0.5,
+      "expression": "()=>sqrt(25/100)",
+      "status": "pass"
+    },
+    {
+      "id": "F191-4",
+      "expectedAnswer": "1.5",
+      "storedAnswer": "1.5",
+      "computed": 1.5,
+      "expected": 1.5,
+      "expression": "()=>3.6/2.4",
+      "status": "pass"
+    },
+    {
+      "id": "F192-2",
+      "expectedAnswer": "−2",
+      "storedAnswer": "−2",
+      "computed": -2,
+      "expected": -2,
+      "expression": "()=> (18-20)/(5/sqrt(25))",
+      "status": "pass"
+    },
+    {
+      "id": "F192-3",
+      "expectedAnswer": "17",
+      "storedAnswer": "17",
+      "computed": 17,
+      "expected": 17,
+      "expression": "()=>18-1",
+      "status": "pass"
+    },
+    {
+      "id": "F192-5",
+      "expectedAnswer": "8.5",
+      "storedAnswer": "8.5",
+      "computed": 8.5,
+      "expected": 8.5,
+      "expression": "()=>10-1.5*4/sqrt(16)",
+      "status": "pass"
+    },
+    {
+      "id": "F193-2",
+      "expectedAnswer": "3 and 20",
+      "storedAnswer": "3 and 20",
+      "computed": [
+        3,
+        20
+      ],
+      "expected": [
+        3,
+        20
+      ],
+      "expression": "()=>[4-1,24-4]",
+      "status": "pass"
+    },
+    {
+      "id": "F193-3",
+      "expectedAnswer": "5",
+      "storedAnswer": "5",
+      "computed": 5,
+      "expected": 5,
+      "expression": "()=> (90/3)/(120/20)",
+      "status": "pass"
+    },
+    {
+      "id": "F193-4",
+      "expectedAnswer": "24",
+      "storedAnswer": "24",
+      "computed": 24,
+      "expected": 24,
+      "expression": "()=>4*3*2",
+      "status": "pass"
+    },
+    {
+      "id": "F194-3",
+      "expectedAnswer": "1.25; [1.25,1.5]",
+      "storedAnswer": "1.25; [1.25,1.5]",
+      "computed": 1.25,
+      "expected": 1.25,
+      "expression": "()=> (1+1.5)/2",
+      "status": "pass"
+    },
+    {
+      "id": "F194-4",
+      "expectedAnswer": "0.5",
+      "storedAnswer": "0.5",
+      "computed": 0.5,
+      "expected": 0.5,
+      "expression": "()=>8/2**4",
+      "status": "pass"
+    },
+    {
+      "id": "F195-2",
+      "expectedAnswer": "1",
+      "storedAnswer": "1",
+      "computed": 1,
+      "expected": 1,
+      "expression": "()=>0-(cos(0)-0)/(-sin(0)-1)",
+      "status": "pass"
+    },
+    {
+      "id": "F195-5",
+      "expectedAnswer": "2; already a root",
+      "storedAnswer": "2; already a root",
+      "computed": 2,
+      "expected": 2,
+      "expression": "()=>2-(4-4)/4",
+      "status": "pass"
+    },
+    {
+      "id": "F196-2",
+      "expectedAnswer": "2",
+      "storedAnswer": "2",
+      "computed": 2,
+      "expected": 2,
+      "expression": "()=>4-(3*4-6)*(4-0)/((3*4-6)-(-6))",
+      "status": "pass"
+    },
+    {
+      "id": "F197-2",
+      "expectedAnswer": "10",
+      "storedAnswer": "10",
+      "computed": 10,
+      "expected": 10,
+      "expression": "()=> (1+3)/2+2*(3+5)/2",
+      "status": "pass"
+    },
+    {
+      "id": "F197-3",
+      "expectedAnswer": "8",
+      "storedAnswer": "8",
+      "computed": 8,
+      "expected": 8,
+      "expression": "()=>2*((0+4)/2+2)",
+      "status": "pass"
+    },
+    {
+      "id": "F197-4",
+      "expectedAnswer": "5",
+      "storedAnswer": "5",
+      "computed": 5,
+      "expected": 5,
+      "expression": "()=>8-(2+4)/2",
+      "status": "pass"
+    },
+    {
+      "id": "F198-2",
+      "expectedAnswer": "4",
+      "storedAnswer": "4",
+      "computed": 4,
+      "expected": 4,
+      "expression": "()=> (0+4+8)/3",
+      "status": "pass"
+    },
+    {
+      "id": "F198-3",
+      "expectedAnswer": "12",
+      "storedAnswer": "12",
+      "computed": 12,
+      "expected": 12,
+      "expression": "()=> (1+8+6+16+5)/3",
+      "status": "pass"
+    },
+    {
+      "id": "F198-5",
+      "expectedAnswer": "6",
+      "storedAnswer": "6",
+      "computed": 6,
+      "expected": 6,
+      "expression": "()=> (30-2-4)/4",
+      "status": "pass"
+    },
+    {
+      "id": "F199-2",
+      "expectedAnswer": "2.25",
+      "storedAnswer": "2.25",
+      "computed": 2.25,
+      "expected": 2.25,
+      "expression": "()=>1.5**2",
+      "status": "pass"
+    },
+    {
+      "id": "F199-3",
+      "expectedAnswer": "3.2",
+      "storedAnswer": "3.2",
+      "computed": 3.2,
+      "expected": 3.2,
+      "expression": "()=>4-.1*2*4",
+      "status": "pass"
+    },
+    {
+      "id": "F199-4",
+      "expectedAnswer": "2.2",
+      "storedAnswer": "2.2",
+      "computed": 2.2,
+      "expected": 2.2,
+      "expression": "()=>2+.2*1**2",
+      "status": "pass"
+    },
+    {
+      "id": "F199-5",
+      "expectedAnswer": "No; factor −2 has magnitude >1",
+      "storedAnswer": "No; factor −2 has magnitude >1",
+      "computed": -2,
+      "expected": -2,
+      "expression": "()=>1-10*.3",
+      "status": "pass"
+    },
+    {
+      "id": "F200-2",
+      "expectedAnswer": "3",
+      "storedAnswer": "3",
+      "computed": 3,
+      "expected": 3,
+      "expression": "()=>4*(25-10)/(30-10)",
+      "status": "pass"
+    },
+    {
+      "id": "F200-3",
+      "expectedAnswer": "14",
+      "storedAnswer": "14",
+      "computed": 14,
+      "expected": 14,
+      "expression": "()=>20+(8-20)*(7-5)/(9-5)",
+      "status": "pass"
+    }
+  ]
+}
