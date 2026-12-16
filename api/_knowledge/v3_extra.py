@@ -6,7 +6,12 @@ EXTRA_UNITS = {'F':('capacitance',1),'µF':('capacitance',1e-6),'nF':('capacitan
 EXTRA_UNITS.update({'H/km':('inductance_per_length',1e-3),'mH/km':('inductance_per_length',1e-6),'H/m':('inductance_per_length',1),'µH/m':('inductance_per_length',1e-6),'F/km':('capacitance_per_length',1e-3),'nF/km':('capacitance_per_length',1e-12),'F/m':('capacitance_per_length',1),'pF/m':('capacitance_per_length',1e-12)})
 EXTRA_UNITS.update({'Ω·m':('resistivity',1),'kg/m³':('density',1),'m/s²':('acceleration',1)})
 EXTRA_UNITS.update({'°C':('temperature_difference',1),'/°C':('thermal_coefficient',1)})
+
+EXTRA_UNITS.update({'H':('inductance',1),'mH':('inductance',1e-3),'µH':('inductance',1e-6)})
 EXTRA_RELATIONS = {
+ 'series_lc_resonance':('series_lc_resonance',{'resonant_frequency':'frequency','inductance':'inductance','capacitance':'capacitance'},lambda x:4*math.pi**2*x['resonant_frequency']**2*x['inductance']*x['capacitance']-1),
+ 'ellipse_focal_distance':('ellipse_geometry',{'focal_distance':'length','semimajor_axis':'length','semiminor_axis':'length'},lambda x:x['focal_distance']**2-x['semimajor_axis']**2+x['semiminor_axis']**2),
+ 'hydrostatic_gauge_pressure':('hydrostatic_gauge',{'gauge_pressure':'stress','density':'density','gravity':'acceleration','depth':'length'},lambda x:x['gauge_pressure']-x['density']*x['gravity']*x['depth']),
  'turbine_output':('turbine',{'turbine_output_power':'power','density':'density','gravity':'acceleration','flow':'flow','head':'length','efficiency':'fraction'},lambda x:x['turbine_output_power']-eq.hydraulic_power(x['density'],x['gravity'],x['flow'],x['head'])*x['efficiency']),
  'thermal_free_expansion':('thermal_expansion',{'thermal_extension':'length','original_length':'length','temperature_change':'temperature_difference','thermal_coefficient':'thermal_coefficient'},lambda x:x['thermal_extension']-x['thermal_coefficient']*x['original_length']*x['temperature_change']),
  'series_rlc_magnitude':('series_rlc',{'impedance_magnitude':'resistance','resistance':'resistance','inductive_reactance':'resistance','capacitive_reactance':'resistance'},lambda x:x['impedance_magnitude']**2-x['resistance']**2-(x['inductive_reactance']-x['capacitive_reactance'])**2),

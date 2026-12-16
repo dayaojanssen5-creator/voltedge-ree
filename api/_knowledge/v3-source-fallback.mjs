@@ -1,3 +1,4 @@
+import {expansionPlan} from './v3-expansion.mjs';
 // Conservative source-only adapters for registered relations; never read choice values.
 const q=(value,unit)=>({value,unit});
 const n=s=>Number(s.replace(/,/g,''));
@@ -34,6 +35,7 @@ export function sourceFallbackPlan(original){
  const starts=marks.filter((m,i)=>marks.length-i===4&&marks.slice(i).map(t=>t[1]).join('')==='ABCD');
  if(starts.length!==1)return null;
  const stem=raw.slice(0,starts[0].index).replace(/^\s*\d+[.)]\s*/,'').trim().replace(/\s+/g,' ').replace(/μ/g,'µ').replace(/[–−]/g,'-').replace(/\bX(?:_?[lLcC]|ₗ)(?=\s*=)/g,m=>'X_'+(/c/i.test(m)?'C':'L'));
+ const expanded=expansionPlan(stem);if(expanded)return expanded;
  for(const [re,build] of rules){const m=stem.match(re);if(!m)continue;const result=build(m);if(result&&Object.values(result.givens).every(g=>Number.isFinite(g.value)&&g.value>0))return result;}
  return null;
 }
@@ -44,6 +46,9 @@ export function directStudyDetails(record,computed,evidence){
  if(evidence?.status!=='source-matched'||!Number.isFinite(computed?.value)||computed.status!=='unique-match'||computed.unit!==record?.plan?.output_unit)return {};
  const plan=record.plan,ids=plan.relations||[];
  const formulas={
+  series_lc_resonance:'fr = 1 / (2π√(LC))',
+  ellipse_focal_distance:'c = √(a² − b²)',
+  hydrostatic_gauge_pressure:'Pg = ρgh',
   series_rlc_magnitude:'Z = √(R² + (XL − XC)²)',
   ideal_transformer_voltage:'Vs / Vp = Ns / Np',
   three_phase_va:'S = √3 × VL × IL',
