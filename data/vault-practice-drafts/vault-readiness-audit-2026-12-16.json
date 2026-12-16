@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-16",
+  "scope": "Vault development branch only",
+  "questions": {
+    "total": 890,
+    "formulaGroups": 200,
+    "additionalReview": {
+      "numerical": 734,
+      "symbolicOrConceptual": 156,
+      "scope": "Internal separate arithmetic or derivation; not external certification or automated symbolic proof"
+    },
+    "commonMistakes": 890,
+    "legacyIndividualizedApproaches": 87,
+    "legacyApproachesPendingIndividualization": 171,
+    "clarifiedStems": 12
+  },
+  "calculator": {
+    "dedicatedGuidance": 465,
+    "shiftSolve": 40,
+    "remainingEligibilityReview": 425,
+    "physicalCalculatorTest": false
+  },
+  "theory": {
+    "total": 148,
+    "sourceCrosschecked": 109,
+    "partial": 3,
+    "unset": 36
+  },
+  "formulaSources": {
+    "total": 200,
+    "fullyCrosschecked": 80,
+    "partial": 7,
+    "pending": 113
+  },
+  "tests": {
+    "answerMappings": 3560,
+    "passed": 3560,
+    "simulatedDOM": [
+      "formula hidden before answering",
+      "next locked before answer",
+      "correct and incorrect feedback",
+      "choice locking",
+      "finish score",
+      "review answer preservation",
+      "close",
+      "non-owner UI gate"
+    ],
+    "preview": {
+      "url": "https://voltedge-rgz5ubtvt-voltedge-ree.vercel.app",
+      "deploymentCommit": "1760151bed79e00ac5e191a7e9220f80277d20bc",
+      "home": 200,
+      "practiceScript": 200,
+      "apiGet": 405
+    },
+    "authenticatedLivePost": "not tested",
+    "physicalMobileLaptop": "not tested"
+  },
+  "pending": [
+    "Complete remaining theory and formula source checks; Philippine code requirements need authoritative lawful sources",
+    "Assess remaining calculator technique eligibility rather than adding unnecessary shortcuts",
+    "Individualize remaining legacy teaching guidance and audit approach diversity",
+    "Authenticated live owner and non-owner API tests; physical calculator and browser device testing"
+  ],
+  "production": "not changed"
+}
