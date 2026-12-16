@@ -159,3 +159,20 @@
 .ve-vault-practice-dialog .ve-practice-header{position:sticky;top:0;z-index:2;background:#0b1b31;padding:4px 0 9px;border-bottom:1px solid #29425e}
 .ve-vault-practice-dialog .ve-practice-header .ve-practice-back{min-height:44px;padding:7px 10px}
 @media(max-width:380px){.ve-vault-practice-dialog .ve-practice-header{gap:6px!important}.ve-vault-practice-dialog .ve-practice-header h2{font-size:16px!important}}
+
+/* Smart Guides: compact shared practice catalogue. */
+#ve-smart-guide-library:not(.hidden){display:grid;gap:10px;min-width:0}
+#ve-smart-guide-library .ve-smart-guide-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;color:#a9bbd1}
+#ve-smart-guide-library .ve-smart-guide-heading strong{color:#fbbf24;font-size:13px}
+#ve-smart-guide-library .ve-smart-guide-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#ve-smart-guide-library .ve-smart-guide-filters button{padding:7px;text-align:center;min-height:40px;font-size:14px}
+#ve-smart-guide-library .ve-smart-guide-filters [aria-pressed="true"]{background:#fbbf24!important;color:#101827!important;border-color:#fbbf24!important}
+#ve-smart-guide-library .ve-smart-guide-search{width:100%;min-height:44px;background:#0a192f;color:#fff;border:1px solid #365171;border-radius:8px;padding:9px 12px;font-size:15px}
+#ve-smart-guide-library .ve-smart-guide-list{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0}
+#ve-smart-guide-library .ve-smart-guide-topic{display:flex!important;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px!important;font-size:14px;line-height:1.4;min-height:48px}
+#ve-smart-guide-library .ve-smart-guide-topic>span:first-child{min-width:0;display:grid;gap:3px}
+#ve-smart-guide-library .ve-smart-guide-topic strong{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+#ve-smart-guide-library .ve-smart-guide-topic small{font-size:12px;font-weight:400;color:#a9bbd1}
+#ve-smart-guide-library .ve-smart-guide-topic>span:last-child{color:#fbbf24;font-size:20px;flex-shrink:0}
+#ve-smart-guide-library button:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
+@media(min-width:1024px){#ve-smart-guide-library .ve-smart-guide-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
