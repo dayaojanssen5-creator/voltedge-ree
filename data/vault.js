@@ -444,7 +444,12 @@ const vaultData = [
     "note": "Speed is fixed by frequency and pole count in synchronism.",
     "trap": "Load changes torque angle, not steady speed.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/09%3A_Synchronous_machine_and_winding_models/9.06%3A_Balanced_Operation",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/09%3A_Synchronous_machine_and_winding_models/9.06%3A_Balanced_Operation",
+    "sourceAuditScope": "pΩ=ω relation at synchronism.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -530,7 +535,12 @@ const vaultData = [
     "note": "Electrical angle equals mechanical angle times pole pairs.",
     "trap": "Equal only for two poles.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/09%3A_Synchronous_machine_and_winding_models/9.01%3A_Relating_Rating_to_Size",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/09%3A_Synchronous_machine_and_winding_models/9.01%3A_Relating_Rating_to_Size",
+    "sourceAuditScope": "Electrical phase equals pole-pair count times mechanical angle, up to reference offset.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -653,7 +663,12 @@ const vaultData = [
     "note": "Compares currents entering and leaving a protected zone.",
     "trap": "CT ratios and phase compensation matter.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://link.springer.com/article/10.1186/s41601-022-00249-8",
+    "sourceAuditReference": "https://link.springer.com/article/10.1186/s41601-022-00249-8",
+    "sourceAuditScope": "Line differential compares terminal currents with appropriate polarity, with restraint and communication considerations.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -664,7 +679,12 @@ const vaultData = [
     "note": "Uses apparent impedance to estimate fault location.",
     "trap": "Settings depend on line and system conditions.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://link.springer.com/article/10.1186/s41601-022-00249-8",
+    "sourceAuditReference": "https://link.springer.com/article/10.1186/s41601-022-00249-8",
+    "sourceAuditScope": "Apparent fault-loop impedance measured from current and voltage and compared against protection-zone settings.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -1315,7 +1335,12 @@ const vaultData = [
     "note": "Damage from repeated cyclic loading.",
     "trap": "Can occur below static yield strength.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.sciencedirect.com/book/monograph/9780080444789/the-theory-of-critical-distances",
+    "sourceAuditReference": "https://www.sciencedirect.com/book/monograph/9780080444789/the-theory-of-critical-distances",
+    "sourceAuditScope": "Cyclic loading can initiate and propagate cracks.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -3950,7 +3975,12 @@ const vaultData = [
     "note": "Salient-pole rotors are typical for lower speed; cylindrical rotors for high speed turbine-driven machines.",
     "trap": "Pole count and frequency determine synchronous speed.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/09%3A_Synchronous_machine_and_winding_models/9.10%3A_Salient_Pole_Machines-_Two-Reaction_Theory",
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/09%3A_Synchronous_machine_and_winding_models/9.10%3A_Salient_Pole_Machines-_Two-Reaction_Theory",
+    "sourceAuditScope": "Round rotor approximation for turbine-driven generators versus salient pole slower machines.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
