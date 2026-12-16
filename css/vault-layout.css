@@ -176,3 +176,11 @@
 #ve-smart-guide-library .ve-smart-guide-topic>span:last-child{color:#fbbf24;font-size:20px;flex-shrink:0}
 #ve-smart-guide-library button:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
 @media(min-width:1024px){#ve-smart-guide-library .ve-smart-guide-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#ve-smart-guide-library .ve-smart-guide-count{font-size:12px;color:#a9bbd1;margin:0;line-height:1.4}
+#ve-smart-guide-library .ve-smart-guide-nav:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px}
+#ve-smart-guide-library .ve-smart-guide-nav[hidden]{display:none!important}
+#ve-smart-guide-library .ve-smart-guide-nav>button{width:auto!important;font-size:13px!important;min-height:44px;padding:8px 12px!important}
+#ve-smart-guide-library .ve-smart-guide-nav>button:disabled{opacity:.4;cursor:default}
+#ve-smart-guide-library .ve-smart-guide-nav>span{font-size:12px;color:#a9bbd1;white-space:nowrap}
+@media(max-width:380px){#ve-smart-guide-library .ve-smart-guide-nav>button{padding:7px 8px!important}}
