@@ -75,11 +75,16 @@ const vaultData = [
     "cat": "EE",
     "topic": "Transformers",
     "title": "Autotransformer",
-    "answer": "Shares a winding between input and output.",
+    "answer": "Primary and secondary circuits share part of a winding and are not galvanically isolated in the usual autotransformer connection.",
     "note": "Shares a winding between input and output.",
     "trap": "No galvanic isolation.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.sciencedirect.com/science/article/abs/pii/S0142061513004638",
+    "sourceAuditReference": "https://www.sciencedirect.com/science/article/abs/pii/S0142061513004638",
+    "sourceAuditScope": "Common winding shared by high- and low-voltage circuits; no galvanic isolation in ordinary auto connection.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -106,7 +111,12 @@ const vaultData = [
     "note": "Match voltage ratio, polarity and phase displacement; equal complex per-unit impedance gives proportional load sharing.",
     "trap": "Incorrect polarity can cause severe circulating current.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.electrical-installation.org/enwiki/Substation_including_generators_and_parallel_operation_of_transformers",
+    "sourceAuditReference": "https://www.electrical-installation.org/enwiki/Substation_including_generators_and_parallel_operation_of_transformers",
+    "sourceAuditScope": "General compatibility of ratios, phase displacement and short-circuit impedances; equal per-unit complex impedance yields proportional sharing in simplified model.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -135,11 +145,16 @@ const vaultData = [
     "cat": "EE",
     "topic": "Transformers",
     "title": "No-load current",
-    "answer": "Usually small and lagging with low power factor.",
+    "answer": "Typically a small, mainly magnetizing current with core-loss component and lagging power factor; capacitance can alter the result in some transformers.",
     "note": "Usually small and lagging with low power factor.",
     "trap": "Contains magnetizing and core-loss components.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.sciencedirect.com/science/article/pii/S1877705817342443",
+    "sourceAuditReference": "https://www.sciencedirect.com/science/article/pii/S1877705817342443",
+    "sourceAuditScope": "Magnetizing and core-loss components; capacitive contributions may matter in large units.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -150,18 +165,28 @@ const vaultData = [
     "note": "Silica gel absorbs moisture from incoming air.",
     "trap": "Applies to breathing conservator systems.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.hitachienergy.com/us/en/products-and-solutions/insulation-and-components/transformer-insulation-components/measurement-and-safety-devices/dehydrating-breathers/conventional",
+    "sourceAuditReference": "https://www.hitachienergy.com/us/en/products-and-solutions/insulation-and-components/transformer-insulation-components/measurement-and-safety-devices/dehydrating-breathers/conventional",
+    "sourceAuditScope": "Conservator breather silica gel removes incoming-air moisture.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
     "cat": "EE",
     "topic": "Transformers",
     "title": "Buchholz relay",
-    "answer": "Detects gas accumulation and oil surge from internal faults.",
+    "answer": "On suitable oil-filled conservator transformers, a Buchholz relay detects accumulated gas and abnormal oil flow associated with internal faults.",
     "note": "Detects gas accumulation and oil surge from internal faults.",
     "trap": "Used on suitable conservator-type oil transformers.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.hitachienergy.com/products-and-solutions/insulation-and-components/transformer-insulation-components/measurement-and-safety-devices/pressure-and-flow-devices/buchholz-relays/conventional-buchholz-relays",
+    "sourceAuditReference": "https://www.hitachienergy.com/products-and-solutions/insulation-and-components/transformer-insulation-components/measurement-and-safety-devices/pressure-and-flow-devices/buchholz-relays/conventional-buchholz-relays",
+    "sourceAuditScope": "Gas accumulation and oil flow detection; applies to suitable oil-filled conservator transformers.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -264,7 +289,12 @@ const vaultData = [
     "note": "High starting torque makes it useful for traction.",
     "trap": "Never run a conventional series motor unloaded.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide",
+    "sourceAuditReference": "https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide",
+    "sourceAuditScope": "Series-wound motor torque and load dependence; avoid unloaded operation.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -323,7 +353,12 @@ const vaultData = [
     "note": "Rotor bars are shorted by end rings.",
     "trap": "External rotor resistance cannot normally be inserted.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide",
+    "sourceAuditReference": "https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide",
+    "sourceAuditScope": "Shorted rotor bars form the cage; no external rotor electrical supply.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -334,7 +369,12 @@ const vaultData = [
     "note": "Suitable external rotor resistance improves starting torque and limits current.",
     "trap": "Excess resistance can reduce torque.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide",
+    "sourceAuditReference": "https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide",
+    "sourceAuditScope": "External rotor resistance shifts maximum torque toward starting and can reduce current under suitable design.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -377,7 +417,12 @@ const vaultData = [
     "note": "Capacitor-start motors generally offer high starting torque.",
     "trap": "Compare actual designs and ratings.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide",
+    "sourceAuditReference": "https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide",
+    "sourceAuditScope": "Capacitor-start phase asymmetry improves starting torque compared with typical split-phase types.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -426,7 +471,12 @@ const vaultData = [
     "note": "Provides induction starting torque and damps hunting.",
     "trap": "Not the main DC excitation winding.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/synchronous-machine-hunting-damping.html",
+    "sourceAuditReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/synchronous-machine-hunting-damping.html",
+    "sourceAuditScope": "Cage-like rotor bars provide damping and can provide starting torque in suitable designs.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -437,7 +487,12 @@ const vaultData = [
     "note": "Rotor oscillations about equilibrium torque angle.",
     "trap": "Periodic load changes can excite oscillations.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/synchronous-machine-hunting-damping.html",
+    "sourceAuditReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/synchronous-machine-hunting-damping.html",
+    "sourceAuditScope": "Rotor/load-angle oscillation around equilibrium.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -1010,7 +1065,12 @@ const vaultData = [
     "note": "Maximum current a conductor can carry under specified conditions without exceeding temperature rating.",
     "trap": "Ambient temperature and grouping affect allowable current.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.electrical-installation.org/enwiki/Conductor_sizing%3A_methodology_and_definition",
+    "sourceAuditReference": "https://www.electrical-installation.org/enwiki/Conductor_sizing%3A_methodology_and_definition",
+    "sourceAuditScope": "Sustained current rating depends on installation and temperature limits; general IEC-based reference, not PEC certification.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -1277,11 +1337,16 @@ const vaultData = [
     "cat": "ESAS",
     "topic": "Electronics",
     "title": "Diode bias",
-    "answer": "Forward bias generally permits conduction; reverse bias blocks until breakdown.",
+    "answer": "Forward bias generally permits conduction; reverse bias permits small leakage before reverse breakdown.",
     "note": "Forward bias generally permits conduction; reverse bias blocks until breakdown.",
     "trap": "Real diodes have leakage and nonzero forward drop.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Workbench/Electronics_%28Final%29/01%3A_Physics_of_Diodes/1.04%3A_Diode_Circuit_Models",
+    "sourceAuditReference": "https://eng.libretexts.org/Workbench/Electronics_%28Final%29/01%3A_Physics_of_Diodes/1.04%3A_Diode_Circuit_Models",
+    "sourceAuditScope": "Forward conduction and reverse blocking model; reverse leakage and breakdown exceptions.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "FORMULA",
@@ -3595,7 +3660,12 @@ const vaultData = [
     "note": "Traditional fluorescent lamps generally provide higher efficacy; ballast limits discharge current. Incandescent lamps produce light by heating a filament.",
     "trap": "Color quality and lifetime depend on actual lamp specifications.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.energy.gov/articles/history-light-bulb",
+    "sourceAuditReference": "https://www.energy.gov/articles/history-light-bulb",
+    "sourceAuditScope": "Discharge ballast and historical efficacy comparison with heated-filament lamps.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -3606,7 +3676,12 @@ const vaultData = [
     "note": "Grounding electrode conductor connects the system to the electrode system; equipment grounding conductor provides a fault-current path; bonding jumper establishes continuity.",
     "trap": "Sizing bases differ; verify applicable PEC edition and tables. Not a substitute for code-compliant design.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "partially-source-crosschecked",
+    "theoryVerificationReference": "https://www.electrical-installation.org/enwiki/Earthing_connections",
+    "sourceAuditReference": "https://www.electrical-installation.org/enwiki/Earthing_connections",
+    "sourceAuditScope": "General electrode connection and equipotential protective bonding; not an authoritative PEC terminology check.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -3843,7 +3918,12 @@ const vaultData = [
     "note": "Split-phase, capacitor-start, permanent-split-capacitor and shaded-pole designs provide starting asymmetry.",
     "trap": "Starting torque and switch arrangements vary by design.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide",
+    "sourceAuditReference": "https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide",
+    "sourceAuditScope": "Split phase, capacitor and shaded-pole construction categories.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
@@ -3854,7 +3934,12 @@ const vaultData = [
     "note": "An appropriately overexcited unloaded synchronous motor supplies reactive power for compensation.",
     "trap": "It consumes real power to cover losses.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.eeeguide.com/synchronous-machine-operation/",
+    "sourceAuditReference": "https://www.eeeguide.com/synchronous-machine-operation/",
+    "sourceAuditScope": "Unloaded synchronous motor excitation adjusts reactive-power exchange.",
+    "sourceAuditDate": "2026-12-16"
   },
   {
     "type": "THEORY",
