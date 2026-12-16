@@ -5397,7 +5397,9 @@ function veAnswersAgree(question,a,b) {
     },veStudyBucketMs);
     function veRouteTab(){return location.pathname==='/quiz.html'?'quiz':location.pathname==='/mock-exam.html'?'mock':'home';}
     window.addEventListener('popstate',()=>{if(getActiveUser())switchTab(veRouteTab(),false);});
+    let veQuizNavigationGeneration=0;
     function switchTab(tabName, updateRoute=true) {
+      const navGeneration=++veQuizNavigationGeneration;
       if(tabName==='scan')tabName='guide';
       if(tabName==='guide'&&!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       if(updateRoute){const path=tabName==='quiz'?'/quiz.html':tabName==='mock'?'/mock-exam.html':'/';if(location.pathname!==path)history.pushState(null,'',path);}
@@ -5412,7 +5414,10 @@ function veAnswersAgree(question,a,b) {
         btn.classList.toggle('active', btn.dataset.tab === (tabName==='mock'?'quiz':tabName));
       });
       const expiryUser=getActiveUser();if(expiryUser&&veExpireDeck(expiryUser)){persistUserProfile(expiryUser).catch(()=>{});updateExerciseProgressUI(expiryUser);}
-      if (tabName === 'quiz') {
+      if (tabName === 'quiz' && window.veEnsureQuizView && !window.veQuizViewReady?.()) {
+        const uid=getActiveUser()?.id;
+        if(uid)window.veEnsureQuizView().then(()=>{if(navGeneration===veQuizNavigationGeneration&&getActiveUser()?.id===uid&&!document.getElementById('tab-quiz')?.classList.contains('hidden'))switchTab('quiz',false);}).catch(()=>{});
+      } else if (tabName === 'quiz') {
         const user=getActiveUser();
         if(user){
           if(exerciseDeckOpened && normalizeSubject(user.dailySubject || activeExerciseSubject)) {
@@ -6259,7 +6264,7 @@ function veAnswersAgree(question,a,b) {
       const start=Math.max(0,Math.min(position,veVaultResults.length-1)),end=start+1;
       const selected=veVaultResults[start];veHandbookSelected=veHandbookKey(selected);veHandbookRemember(selected);veSyncVaultReturnButton();
       const generation=++veVaultDetailGeneration;
-      if((selected.type||(isApplicableField(selected.formula)?'FORMULA':'THEORY'))==='FORMULA'&&window.veEnsureVaultDetailAssets&&!window.veVaultDetailReady?.()){
+      if((selected.type||(isApplicableField(selected.formula)?'FORMULA':'THEORY'))==='FORMULA'&&window.veEnsureVaultDetailAssets&&!window.veVaultDetailReady?.(selected.cat)){
         const uid=getActiveUser()?.id,key=veHandbookSelected;
         veVaultRendered=start;
         const pager=document.getElementById('ve-handbook-pager');if(pager)pager.hidden=true;
@@ -6267,7 +6272,7 @@ function veAnswersAgree(question,a,b) {
         try{window.MathJax?.typesetClear?.([list]);}catch{}
         const notice=document.createElement('p');notice.className='text-sm text-slate-300 p-3';notice.setAttribute('role','status');notice.textContent='Loading formula details…';list.replaceChildren(notice);
         const current=()=>generation===veVaultDetailGeneration&&!!uid&&getActiveUser()?.id===uid&&veVaultLibraryVisible()&&veVaultBrowseStage==='reader'&&veVaultResults[start]&&veHandbookKey(veVaultResults[start])===key;
-        window.veEnsureVaultDetailAssets().then(()=>{if(current())veHandbookShow(start,focus);}).catch(()=>{if(!current())return;notice.textContent='Formula details could not load. ';const retry=document.createElement('button');retry.type='button';retry.className='text-amber-300 underline';retry.textContent='Retry';retry.onclick=()=>{if(current())veHandbookShow(start,focus);};notice.append(retry);});
+        window.veEnsureVaultDetailAssets(selected.cat).then(()=>{if(current())veHandbookShow(start,focus);}).catch(()=>{if(!current())return;notice.textContent='Formula details could not load. ';const retry=document.createElement('button');retry.type='button';retry.className='text-amber-300 underline';retry.textContent='Retry';retry.onclick=()=>{if(current())veHandbookShow(start,focus);};notice.append(retry);});
         return;
       }
       try{window.MathJax?.typesetClear?.([list]);}catch{}list.replaceChildren();
