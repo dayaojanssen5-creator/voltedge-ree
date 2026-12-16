@@ -117,7 +117,7 @@
           "id": "F1-3",
           "origin": "original Vault example",
           "originalQuestion": "Advanced / reverse: A balanced 230 V line supplies 12 kW at 0.8 lagging PF. Find line current.",
-          "question": "A balanced 230 V line supplies 12 kW at 0.8 lagging PF. Find line current.",
+          "question": "A balanced sinusoidal three-phase load is supplied at 230 V line-to-line and absorbs 12 kW at 0.8 lagging power factor. Find line current.",
           "revision": "retained",
           "choices": [
             {
@@ -842,7 +842,7 @@
           "id": "F10-3",
           "origin": "original Vault example",
           "originalQuestion": "Advanced / reverse: With Vf=1 pu, Z1=j0.1, Z2=j0.1, Z0=j0.4, and resistive Zf=0.2 pu, find magnitude.",
-          "question": "With Vf=1 pu, Z1=j0.1, Z2=j0.1, Z0=j0.4, and resistive Zf=0.2 pu, find magnitude.",
+          "question": "For a phase-a-to-ground fault with Vf=1 pu, Z1=j0.1 pu, Z2=j0.1 pu, Z0=j0.4 pu and resistive fault impedance Zf=0.2 pu, find the magnitude of phase-a fault current.",
           "revision": "retained",
           "choices": [
             {
@@ -1455,7 +1455,7 @@
           "id": "F18-2",
           "origin": "original Vault example",
           "originalQuestion": "Intermediate: A 115 kV line has Zc=250 Ω. Find SIL.",
-          "question": "A lossless 115 kV line with characteristic impedance 250 Ω operates at natural loading. Find RMS line current.",
+          "question": "A lossless balanced three-phase 115 kV line (line-to-line RMS) with characteristic impedance 250 Ω operates at natural loading. Find RMS line current.",
           "revision": "replaced repetitive approach",
           "choices": [
             {
