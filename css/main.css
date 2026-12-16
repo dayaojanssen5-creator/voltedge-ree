@@ -653,3 +653,70 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
   #main-app-shell #screen-container>div:first-child{width:100%;max-width:1120px;margin-inline:auto;}
   #main-app-shell #screen-container>div:first-child>:is(#tab-guide,#tab-quiz,#tab-vault,#tab-analytics,#tab-mock){width:100%;min-width:0;box-sizing:border-box;}
 }
+
+
+/* Shared UI finish — presentation only; preserve roles, hidden states and study behavior. */
+#main-app-shell{
+ --ve-content-max:1120px;
+ --ve-page-gap:clamp(10px,1.3vw,16px);
+ --ve-reading-text:clamp(14px,1.1vw,16px);
+ --ve-muted-readable:#a9bbd1;
+}
+#main-app-shell #screen-container{box-sizing:border-box;padding-inline:clamp(12px,2vw,24px)}
+#main-app-shell #screen-container>div:first-child{
+ width:100%;max-width:var(--ve-content-max);min-width:0;margin-inline:auto;box-sizing:border-box
+}
+#main-app-shell>header>div,#main-app-shell>nav>div{width:100%;max-width:var(--ve-content-max);min-width:0;box-sizing:border-box}
+#main-app-shell #screen-container>div:first-child>:is(#tab-home,#tab-guide,#tab-quiz,#tab-mock,#tab-vault,#tab-analytics){
+ width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin-block:0!important
+}
+#main-app-shell :is(#tab-quiz,#tab-mock,#tab-analytics):not(.hidden){display:flex;flex-direction:column;gap:var(--ve-page-gap)}
+#main-app-shell :is(#tab-quiz,#tab-mock,#tab-analytics)>*{margin-block:0!important;min-width:0;max-width:100%}
+#main-app-shell :is(#tab-quiz,#tab-mock,#tab-analytics) :is(.grid,.flex)>*{min-width:0}
+#main-app-shell :is(#tab-quiz,#tab-mock,#tab-analytics) :is(p,li,label,aside){overflow-wrap:anywhere}
+#main-app-shell :is(#tab-quiz,#tab-mock,#tab-analytics) :is(p,li,label,aside):is(.text-xs,.text-sm,[class~="text-[10px]"],[class~="text-[11px]"]){
+ font-size:var(--ve-reading-text);line-height:1.5
+}
+#main-app-shell :is(#tab-quiz,#tab-mock,#tab-analytics) :is(p,aside).text-slate-400{color:var(--ve-muted-readable)}
+#main-app-shell :is(#tab-quiz,#tab-mock,#tab-analytics) :is(h2,h3){font-size:clamp(16px,1.5vw,20px);line-height:1.4;overflow-wrap:anywhere}
+#main-app-shell :is(#tab-quiz,#tab-mock,#tab-analytics) :is(button,summary):is(.text-xs,[class~="text-[10px]"],[class~="text-[11px]"]){font-size:13px;line-height:1.4}
+#main-app-shell :is(#tab-quiz,#tab-mock,#tab-analytics) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){min-width:0;max-width:100%;box-sizing:border-box;font-size:16px;min-height:44px}
+#main-app-shell :is(#tab-quiz,#tab-mock,#tab-analytics) :is(button,summary):focus-visible,
+#main-app-shell>nav .nav-btn:focus-visible{outline:2px solid var(--ve-gold);outline-offset:2px}
+#main-app-shell>nav .nav-btn[hidden],#main-app-shell>nav .nav-btn.hidden,
+#main-app-shell .ve-quiz-switch[hidden]{display:none!important}
+#main-app-shell .ve-quiz-switcher:has(>.ve-quiz-switch[hidden]){grid-template-columns:minmax(0,1fr)}
+#main-app-shell .ve-quiz-switch>span,#main-app-shell .ve-regular-modes>button strong{font-size:14px}
+#main-app-shell .ve-quiz-switch>small,#main-app-shell .ve-regular-modes>button small{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#main-app-shell .ve-regular-modes>button{padding:8px 5px}
+#main-app-shell #exercise-level-gate .gate-subj-card>div{flex-wrap:wrap;gap:4px 8px}
+#main-app-shell #exercise-level-gate .gate-subj-card>div>span:first-child{font-size:14px;line-height:1.4}
+#main-app-shell #exercise-subject-group{max-width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+#main-app-shell #exercise-subject-group button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#main-app-shell :is(#exercise-deck-header-card,#ve-board-pilot,#ve-owner-bank,#tab-analytics)>button{min-height:44px}
+#main-app-shell #tab-analytics :is(.grid,.flex):has(>#overall-solving-score,>#overall-theory-score){flex-wrap:wrap;gap:4px}
+#main-app-shell #tab-analytics :is(#overall-solving-status,#overall-theory-status){overflow-wrap:anywhere;white-space:normal;font-size:12px}
+#main-app-shell #tab-analytics #ve-coach button{min-height:44px}
+#main-app-shell #tab-analytics :is(#profile-email,#profile-name){white-space:normal;overflow-wrap:anywhere}
+#main-app-shell #tab-home .ve-home-card:not(.ve-home-about){border-radius:14px}
+#main-app-shell #tab-home :is(.ve-home-kicker,.ve-home-muted){line-height:1.45}
+#main-app-shell #tab-home .ve-home-muted{color:var(--ve-muted-readable)}
+#main-app-shell #tab-home .ve-home-primary .ve-home-muted{color:#0a192f}
+@media(min-width:900px){
+ #main-app-shell #screen-container>div:first-child{max-width:var(--ve-content-max)}
+ #main-app-shell #tab-home:not(.hidden){grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"count ready" "stats goal" "topics topics" "review review"!important;gap:var(--ve-page-gap)}
+ #main-app-shell #tab-home:not(.hidden):has(>[data-ve-mock-monitor]:not([hidden])){grid-template-areas:"count ready" "stats goal" "topics topics" "review mock"!important}
+ #main-app-shell #tab-home>[data-ve-mock-monitor]:not([hidden]){grid-area:mock;grid-column:auto;grid-row:auto;min-width:0}
+ #main-app-shell #tab-home #ve-home-exam-topics{grid-area:topics}
+}
+@media(max-width:899px){
+ #main-app-shell>nav .nav-btn{min-height:48px;font-size:11px;line-height:1.3}
+ #main-app-shell>nav .nav-btn>span{white-space:normal;overflow-wrap:normal}
+ #main-app-shell #screen-container{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:420px){
+ #main-app-shell #exercise-subject-group{width:100%}
+ #main-app-shell #exercise-subject-group button{padding-inline:4px}
+ #main-app-shell #tab-analytics .grid:has(#overall-solving-score){grid-template-columns:minmax(0,1fr)}
+ #main-app-shell #tab-analytics :is(#ve-coach,#ve-owner-center) .flex{flex-wrap:wrap}
+}
