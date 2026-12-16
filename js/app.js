@@ -2353,13 +2353,12 @@ function formatVaultFormulaText(source){
       // A cloud unfinished attempt takes precedence over an empty or different local deck.
       const cloudItems=(cloudProfile.dailyItems||[]).filter(Boolean);
       const localItems=(localProfile.dailyItems||[]).filter(Boolean);
-      const activeDailyItems=(veQuizAttemptActive(cloudProfile)&&cloudItems[0]?.id!==localItems[0]?.id?cloudItems:localItems.length&&!veDeckExpired(localItems)?localItems:cloudItems).slice();
+      const combinedCloudAnswers={...(cloudProfile.dailyAnswers||{}),...(localProfile.dailyAnswers||{})};
+      const activeDailyItems=(veQuizAttemptActive({...cloudProfile,dailyAnswers:combinedCloudAnswers})&&cloudItems[0]?.id!==localItems[0]?.id?cloudItems:localItems.length&&!veDeckExpired(localItems)?localItems:cloudItems).slice();
       if(veDeckExpired(activeDailyItems))activeDailyItems.length=0;
       const validIds = new Set(activeDailyItems.map(i => i.id));
 
-      const mergedReviewedIds = Array.from(
-        new Set([...(cloudProfile.dailyReviewedIds || []), ...(localProfile.dailyReviewedIds || [])])
-      ).filter(id => validIds.has(id));
+      const mergedReviewedIds = [...validIds].filter(id=>typeof combinedCloudAnswers[id]?.pickedCorrect==='boolean');
 
       const mergedAnswers = { ...(cloudProfile.dailyAnswers || {}), ...(localProfile.dailyAnswers || {}) };for(const [id,a] of Object.entries(cloudProfile.dailyAnswers||{})){if(a?.evaluatedSet===true&&mergedAnswers[id])mergedAnswers[id].evaluatedSet=true;}
 
@@ -2680,6 +2679,7 @@ function formatVaultFormulaText(source){
         return exerciseSessionChoicesCache[item.id];
       }
 
+      if(Array.isArray(item.exerciseChoices)&&item.exerciseChoices.length===4&&item.exerciseChoices.filter(o=>o.isCorrect===true).length===1){exerciseSessionChoicesCache[item.id]=item.exerciseChoices;return item.exerciseChoices;}
       const correct = String(item.answer || '').trim();
       const seen = new Set([correct.toLowerCase()]);
       const distractors = [];
@@ -2762,7 +2762,7 @@ function formatVaultFormulaText(source){
       if (!subj) return user;
       const mode=veQuizMode(requestedMode || user.dailyItems?.[0]?.exerciseQuizMode || localState?.dailyItems?.[0]?.exerciseQuizMode || selectedQuizMode);
 
-      if (!forceNewSet && localState && Array.isArray(localState.dailyItems) && localState.dailyItems.length > 0) {
+      if (!forceNewSet && localState && Array.isArray(localState.dailyItems) && localState.dailyItems.length > 0 && (!user.dailyItems?.length || user.dailyItems[0]?.id===localState.dailyItems[0]?.id)) {
         const localSubj = normalizeSubject(localState.subject);
         if (localSubj === subj && veDeckMode(localState.dailyItems)===mode) {
           const localValidIds = new Set(localState.dailyItems.map(i => i.id));
@@ -2776,6 +2776,7 @@ function formatVaultFormulaText(source){
           ]);
           user.dailyReviewedIds = Array.from(mergedReviewed).filter(id => localValidIds.has(id));
           const prior=user.dailyAnswers||{};user.dailyAnswers = { ...prior, ...(localState.dailyAnswers || {}) };for(const [id,a] of Object.entries(prior)){if(a?.evaluatedSet===true&&user.dailyAnswers[id])user.dailyAnswers[id].evaluatedSet=true;}
+          user.dailyReviewedIds=[...localValidIds].filter(id=>typeof user.dailyAnswers[id]?.pickedCorrect==='boolean');
           if (localState.dailyChoicesCache && typeof localState.dailyChoicesCache === 'object') {
             Object.assign(exerciseSessionChoicesCache, localState.dailyChoicesCache);
           }
@@ -2815,6 +2816,7 @@ function formatVaultFormulaText(source){
         user.dailySubject = subj;
         user.dailyItems = picked.map(i => ({...i, exerciseQuizMode: mode, exerciseQuizQuota: veQuizQuota(mode), masteryVersion: 1, masteryDifficulty: veMasteryDifficulty(i), originalItemId: i.originalItemId || i.id, id: `${i.originalItemId || i.id}__${Date.now()}_${Math.random().toString(36).slice(2,8)}`}));
         user.dailyQuestionIds = user.dailyItems.map(i => i.id);
+        for(const item of user.dailyItems)item.exerciseChoices=buildChoicesForItem(item,user.dailyItems);
         user.dailyReviewedIds = [];
         await persistUserProfile(user);
       } else {
@@ -2979,7 +2981,7 @@ function formatVaultFormulaText(source){
         ? stored.dailyItems.map(i => i.id)
         : (stored.dailyQuestionIds || []);
 
-      const reviewed = new Set(stored.dailyReviewedIds || []);
+      const reviewed = new Set((stored.dailyReviewedIds || []).filter(id=>validIds.includes(id)));
       let newlyReviewed = false;
       if (!reviewed.has(itemId)) {
         reviewed.add(itemId);
@@ -2988,10 +2990,9 @@ function formatVaultFormulaText(source){
         newlyReviewed = true;
 
         const targetCount = validIds.length;
-        if (targetCount === 50 && validIds.every(id=>typeof stored.dailyAnswers?.[id]?.pickedCorrect==='boolean')) {
-          for(const id of validIds)stored.dailyAnswers[id].evaluatedSet=true;
-          syncRatingDisplay(stored);
-          showToast('50-Item Set Complete! Check Analytics for your Theoretical vs. Solving breakdown.');
+        if (targetCount > 0 && validIds.every(id=>typeof stored.dailyAnswers?.[id]?.pickedCorrect==='boolean')) {
+          if(targetCount===50){for(const id of validIds)stored.dailyAnswers[id].evaluatedSet=true;syncRatingDisplay(stored);showToast('50-Item Set Complete! Check Analytics for your Theoretical vs. Solving breakdown.');}
+          else showToast('Practice set complete. A full 50-item set is required for readiness evaluation.');
         }
       }
 
@@ -3006,7 +3007,7 @@ function formatVaultFormulaText(source){
       const dailyItems = Array.isArray(user.dailyItems) ? user.dailyItems : [];
       const validIds = dailyItems.length ? dailyItems.map(i => i.id) : (user.dailyQuestionIds || []);
       const total = validIds.length || 50;
-      const done = (user.dailyReviewedIds || []).filter(id => validIds.includes(id)).length;
+      const done = validIds.filter(id=>typeof user.dailyAnswers?.[id]?.pickedCorrect==='boolean').length;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
       const countEl = document.getElementById('exercise-reviewed-count');
@@ -3016,7 +3017,7 @@ function formatVaultFormulaText(source){
       if (countEl) countEl.textContent = `${done} / ${total} Answered`;
       if (barEl) barEl.style.width = `${pct}%`;
       if (homeEl) homeEl.textContent = `${done} / ${total}`;
-      const note=document.getElementById('ve-quiz-eval-note');if(note)note.textContent=done===50?'Evaluation saved.':'Results after 50 answers · 24-hour limit';
+      const note=document.getElementById('ve-quiz-eval-note');if(note){const complete=validIds.length>0&&done===validIds.length;const correct=validIds.filter(id=>user.dailyAnswers?.[id]?.pickedCorrect===true).length;note.textContent=complete?(validIds.length===50?'Evaluation complete · '+correct+' / '+done:'Practice complete · '+correct+' / '+done+' · Not included in readiness evaluation'):(dailyItems.length&&dailyItems.length<50?'Short practice set · Full 50-item evaluation unavailable · 24-hour limit':'Results after 50 answers · 24-hour limit');}
       const setHome=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
       setHome('ve-home-review-pct',`${pct}%`);setHome('ve-home-goal-count',`${Math.min(done,10)} / 10`);setHome('ve-review-subject',`${normalizeSubject(user.dailySubject || activeExerciseSubject) || 'Choose a subject'} · Exercise Quiz`);
       const reviewBar=document.getElementById('ve-home-review-bar');if(reviewBar)reviewBar.style.width=`${pct}%`;
@@ -5254,7 +5255,7 @@ function veAnswersAgree(question,a,b) {
         activeExerciseSubject = normalizeSubject(localState?.subject) || normalizeSubject(user.dailySubject) || 'EE';
         selectedGateSubject = activeExerciseSubject;
         selectedQuizMode = veDeckMode(localState?.dailyItems?.length?localState.dailyItems:user.dailyItems);
-        exerciseDeckOpened = Boolean(localState?.exerciseDeckOpened);
+        exerciseDeckOpened = veQuizAttemptActive(user)||Boolean(localState?.exerciseDeckOpened);
         user = await ensureExerciseQuizSet(user, false);
       } else {
         activeExerciseSubject = null;
