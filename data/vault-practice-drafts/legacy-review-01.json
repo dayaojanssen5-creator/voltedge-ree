@@ -196,8 +196,8 @@
           ],
           "correctChoice": "C",
           "formula": "P=W1+W2; PF=1/√(1+3[(W1−W2)/P]²)",
-          "howToApproach": "Apply the Two-Wattmeter Method (Power & Angle) model to the quantity requested. Establish the intermediate quantities in the order shown below.",
-          "howToUseFormula": "Keep signed readings; swapping wattmeter labels reverses angle sign. Apply the relationships in the order shown in the worked steps.",
+          "howToApproach": "First add signed wattmeter readings to obtain real power. Use their difference divided by their sum to get the magnitude of tan θ; recover power factor without assuming which reading leads.",
+          "howToUseFormula": "The balanced sinusoidal assumption permits the angle relation; use signed readings and retain precision.",
           "solutionSteps": [
             "P=16 kW",
             "difference=8 kW",
@@ -220,7 +220,7 @@
             "commonMistake"
           ],
           "commonMistake": "Keep signed readings; swapping wattmeter labels reverses angle sign.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "individual teaching guidance reviewed 2026-12-16; internal derivation and answer checked"
         }
       ]
     },
@@ -255,8 +255,8 @@
           ],
           "correctChoice": "B",
           "formula": "Qc=P(tanθ1−tanθ2)",
-          "howToApproach": "Apply the Power Factor Correction Capacitor kVAR model to the quantity requested. Establish the intermediate quantities in the order shown below.",
-          "howToUseFormula": "Use real kW and signed angles; divide bank kvar among capacitors before converting to capacitance. Apply the relationships in the order shown in the worked steps.",
+          "howToApproach": "Convert the original lagging power factor into tan θ using sin θ=√(1−PF²). Unity power factor means zero target reactive power, so the bank supplies the entire original reactive demand.",
+          "howToUseFormula": "Use kW with dimensionless tangents to obtain kvar; the bank rating is positive magnitude.",
           "solutionSteps": [
             "tanθ1=0.6/0.8=0.75",
             "target tanθ2=0",
@@ -279,7 +279,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use real kW and signed angles; divide bank kvar among capacitors before converting to capacitance.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "individual teaching guidance reviewed 2026-12-16; internal derivation and answer checked"
         }
       ]
     },
@@ -314,8 +314,8 @@
           ],
           "correctChoice": "A",
           "formula": "fr=1/(2π√LC); Q=2πfr L/R",
-          "howToApproach": "Apply the Series RLC Resonance & Quality Factor model to the quantity requested. Establish the intermediate quantities in the order shown below.",
-          "howToUseFormula": "Use farads, not microfarads directly. Series Q is not the parallel RLC Q expression. Apply the relationships in the order shown in the worked steps.",
+          "howToApproach": "Convert microfarads to farads before multiplying L and C. Compute resonance first, then use the same frequency and total series resistance to obtain Q.",
+          "howToUseFormula": "Use series resonance and Q, not the parallel-circuit expression. Retain full frequency precision.",
           "solutionSteps": [
             "LC=0.1×0.0001=10⁻⁵",
             "fr=50.329 Hz",
@@ -338,7 +338,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use farads, not microfarads directly. Series Q is not the parallel RLC Q expression.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "individual teaching guidance reviewed 2026-12-16; internal derivation and answer checked"
         }
       ]
     },
@@ -373,8 +373,8 @@
           ],
           "correctChoice": "D",
           "formula": "ZL=Zth*; Pmax=Vth,rms²/(4Rth)",
-          "howToApproach": "Apply the Maximum Power Transfer Theorem (AC & DC) model to the quantity requested. Establish the intermediate quantities in the order shown below.",
-          "howToUseFormula": "Conjugate the whole impedance, not just resistance; use RMS voltage. Apply the relationships in the order shown in the worked steps.",
+          "howToApproach": "For a freely adjustable complex load, cancel the source reactance by choosing the complex conjugate and match its real resistance. Then calculate power from the RMS Thévenin voltage and real resistance only.",
+          "howToUseFormula": "Do not insert the magnitude of the complex source impedance into the maximum-power expression.",
           "solutionSteps": [
             "Match conjugate to cancel reactance",
             "Pmax=24²/(4×6)=24 W."
@@ -396,7 +396,7 @@
             "commonMistake"
           ],
           "commonMistake": "Conjugate the whole impedance, not just resistance; use RMS voltage.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "individual teaching guidance reviewed 2026-12-16; internal derivation and answer checked"
         }
       ]
     },
@@ -588,8 +588,8 @@
           ],
           "correctChoice": "B",
           "formula": "η=Pout/(Pout+Pcore+Pcu)",
-          "howToApproach": "Apply the Transformer Voltage Regulation & Efficiency model to the quantity requested. Establish the intermediate quantities in the order shown below.",
-          "howToUseFormula": "Leading PF reverses the reactance term; copper loss scales with load squared. Apply the relationships in the order shown in the worked steps.",
+          "howToApproach": "Convert the rated 10 kVA into watts of real output using the load power factor. Add core and copper losses to that output to obtain input power; efficiency is their ratio.",
+          "howToUseFormula": "At full load the stated copper loss applies directly; use watts for every term.",
           "solutionSteps": [
             "Pout=10000×0.8=8000 W",
             "η=8000/8300=0.963855."
@@ -611,7 +611,7 @@
             "commonMistake"
           ],
           "commonMistake": "Leading PF reverses the reactance term; copper loss scales with load squared.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "individual teaching guidance reviewed 2026-12-16; internal derivation and answer checked"
         }
       ]
     },
@@ -646,8 +646,8 @@
           ],
           "correctChoice": "A",
           "formula": "Zpu,new=Zpu,old(Snew/Sold)(Vold/Vnew)²",
-          "howToApproach": "Apply the Per-Unit Impedance Base Conversion model to the quantity requested. Isolate the unknown before substitution.",
-          "howToUseFormula": "Voltage base ratio is squared and reversed relative to MVA ratio. Use the stated relationship with the problem's units and assumptions.",
+          "howToApproach": "Keep the physical transformer impedance fixed while changing its base. Since both voltage bases are equal, the voltage-ratio term cancels and only the MVA ratio remains.",
+          "howToUseFormula": "Use new/old MVA, not its inverse; the voltage factor is old/new squared when voltage changes.",
           "solutionSteps": [
             "0.08×25/10=0.2 since voltage base unchanged."
           ],
@@ -668,7 +668,7 @@
             "commonMistake"
           ],
           "commonMistake": "Voltage base ratio is squared and reversed relative to MVA ratio.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "individual teaching guidance reviewed 2026-12-16; internal derivation and answer checked"
         }
       ]
     },
@@ -703,8 +703,8 @@
           ],
           "correctChoice": "D",
           "formula": "If,pu=1/Xpu; Ibase=Sbase/(√3 VLL)",
-          "howToApproach": "Apply the Symmetrical Three-Phase Fault Current model to the quantity requested. Establish the intermediate quantities in the order shown below.",
-          "howToUseFormula": "Use positive-sequence impedance and consistent bases; not a peak current. Apply the relationships in the order shown in the worked steps.",
+          "howToApproach": "A bolted balanced fault uses only the positive-sequence network. Divide the prefault per-unit voltage by the magnitude of the reactance; convert the resulting current to kA with the three-phase current base.",
+          "howToUseFormula": "Use line-to-line kV and three-phase MVA together. The example asks magnitude, not the phasor angle.",
           "solutionSteps": [
             "100000/(√3×13.8)=4183.698 A",
             "×5=20.9185 kA."
@@ -726,7 +726,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use positive-sequence impedance and consistent bases; not a peak current.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "individual teaching guidance reviewed 2026-12-16; internal derivation and answer checked"
         }
       ]
     },
@@ -922,8 +922,8 @@
           ],
           "correctChoice": "B",
           "formula": "Ns=120f/P; s=(Ns−Nr)/Ns; fr=sf",
-          "howToApproach": "Apply the Synchronous Speed & Induction Motor Slip model to the quantity requested. Establish the intermediate quantities in the order shown below.",
-          "howToUseFormula": "Use pole count, not pole pairs; slip is a fraction, not percent. Apply the relationships in the order shown in the worked steps.",
+          "howToApproach": "Find synchronous mechanical speed from the supply frequency and pole count. Subtract the rotor speed and divide by synchronous speed to get slip; multiply its magnitude by frequency for rotor Hz.",
+          "howToUseFormula": "Do not use rotor speed in the denominator; slip percentage must be converted back to a fraction for rotor frequency.",
           "solutionSteps": [
             "Ns=1800",
             "s=54/1800=0.03",
@@ -946,7 +946,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use pole count, not pole pairs; slip is a fraction, not percent.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "individual teaching guidance reviewed 2026-12-16; internal derivation and answer checked"
         }
       ]
     },
@@ -981,8 +981,8 @@
           ],
           "correctChoice": "A",
           "formula": "Pcu=sPag; Pdev=(1−s)Pag",
-          "howToApproach": "Apply the Induction Motor Power Flow & Torque model to the quantity requested. Establish the intermediate quantities in the order shown below.",
-          "howToUseFormula": "Use air-gap power with synchronous speed in torque; shaft output subtracts mechanical losses. Apply the relationships in the order shown in the worked steps.",
+          "howToApproach": "Trace the power entering the rotor at the air gap. Slip determines the fraction dissipated as rotor copper loss; the complementary fraction becomes developed mechanical power.",
+          "howToUseFormula": "Developed power is before friction and windage losses; use slip as 0.04, not 4.",
           "solutionSteps": [
             "0.04×20=0.8",
             "0.96×20=19.2 kW."
@@ -1004,7 +1004,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use air-gap power with synchronous speed in torque; shaft output subtracts mechanical losses.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "individual teaching guidance reviewed 2026-12-16; internal derivation and answer checked"
         }
       ]
     },
@@ -1039,8 +1039,8 @@
           ],
           "correctChoice": "D",
           "formula": "Eg=PΦZN/(60a)",
-          "howToApproach": "Apply the DC Generator EMF & Motor Back-EMF model to the quantity requested. Establish the intermediate quantities in the order shown below.",
-          "howToUseFormula": "Distinguish motor back EMF from generator terminal voltage; use conductors, not turns. Apply the relationships in the order shown in the worked steps.",
+          "howToApproach": "Recognize simplex lap winding to set the number of parallel paths equal to the pole count. Substitute the flux per pole, conductors and mechanical rpm into the generated EMF expression.",
+          "howToUseFormula": "Use total conductors Z, not turns; use rpm with the factor 60.",
           "solutionSteps": [
             "Simplex lap a=4",
             "4×0.02×600×1200/(60×4)=240."
@@ -1062,7 +1062,7 @@
             "commonMistake"
           ],
           "commonMistake": "Distinguish motor back EMF from generator terminal voltage; use conductors, not turns.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "individual teaching guidance reviewed 2026-12-16; internal derivation and answer checked"
         }
       ]
     },
@@ -1255,8 +1255,8 @@
           ],
           "correctChoice": "B",
           "formula": "Vs=Vr+ZIr",
-          "howToApproach": "Apply the Transmission Line ABCD Parameters model to the quantity requested. Isolate the unknown before substitution.",
-          "howToUseFormula": "Use phasors and consistent current direction; determinant unity assumes reciprocity. Use the stated relationship with the problem's units and assumptions.",
+          "howToApproach": "A short line neglects shunt admittance, so A=1 and B=Z. Multiply the series impedance by the receiving current, then add the receiving voltage as a complex quantity.",
+          "howToUseFormula": "Here both voltage and current are at zero angle, so real and imaginary parts can be calculated separately.",
           "solutionSteps": [
             "100+(2+j3)×10=120+j30 V."
           ],
@@ -1277,7 +1277,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use phasors and consistent current direction; determinant unity assumes reciprocity.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "individual teaching guidance reviewed 2026-12-16; internal derivation and answer checked"
         }
       ]
     },
@@ -1312,8 +1312,8 @@
           ],
           "correctChoice": "A",
           "formula": "Ds=0.7788r; Dm=(Dab Dbc Dca)^(1/3)",
-          "howToApproach": "Apply the Geometric Mean Radius (GMR) & GMD model to the quantity requested. Establish the intermediate quantities in the order shown below.",
-          "howToUseFormula": "GMR is not physical radius for capacitance; match distance units. Apply the relationships in the order shown in the worked steps.",
+          "howToApproach": "Convert conductor radius from millimetres to metres for the solid-conductor GMR calculation. Independently take the geometric mean of the three phase spacings; equal spacing makes it 3 m.",
+          "howToUseFormula": "Inductive GMR differs from physical radius; use 0.7788 only for the stated solid round conductor.",
           "solutionSteps": [
             "0.7788×0.01=0.007788",
             "cube root 27=3."
@@ -1335,7 +1335,7 @@
             "commonMistake"
           ],
           "commonMistake": "GMR is not physical radius for capacitance; match distance units.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "individual teaching guidance reviewed 2026-12-16; internal derivation and answer checked"
         }
       ]
     },
@@ -1370,8 +1370,8 @@
           ],
           "correctChoice": "D",
           "formula": "Cn=0.0556/ln(Dm/r)",
-          "howToApproach": "Apply the Transmission Line Capacitance to Neutral model to the quantity requested. Isolate the unknown before substitution.",
-          "howToUseFormula": "Use natural log and physical radius; keep F/m and μF/km separate. Use the stated relationship with the problem's units and assumptions.",
+          "howToApproach": "Form the dimensionless GMD-to-radius ratio using the same length unit. Evaluate its natural logarithm and divide the capacitance coefficient by it.",
+          "howToUseFormula": "Use physical conductor radius for capacitance and natural log, not base-10 logarithm.",
           "solutionSteps": [
             "0.0556/ln400=0.009280 μF/km."
           ],
@@ -1392,7 +1392,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use natural log and physical radius; keep F/m and μF/km separate.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "individual teaching guidance reviewed 2026-12-16; internal derivation and answer checked"
         }
       ]
     },
@@ -1584,8 +1584,8 @@
           ],
           "correctChoice": "B",
           "formula": "RY=RΔ/3",
-          "howToApproach": "Apply the Delta-Wye & Wye-Delta Impedance Transform model to the quantity requested. Isolate the unknown before substitution.",
-          "howToUseFormula": "Match each star arm to its adjacent delta branches and opposite denominator on reversal. Use the stated relationship with the problem's units and assumptions.",
+          "howToApproach": "Recognize the three identical delta branches, which simplifies the general delta-to-wye product-over-sum rule to one third of a branch resistance.",
+          "howToUseFormula": "Use resistance per delta branch, not equivalent resistance measured between line terminals.",
           "solutionSteps": [
             "18/3=6 Ω."
           ],
@@ -1606,7 +1606,7 @@
             "commonMistake"
           ],
           "commonMistake": "Match each star arm to its adjacent delta branches and opposite denominator on reversal.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "individual teaching guidance reviewed 2026-12-16; internal derivation and answer checked"
         }
       ]
     },
@@ -1641,8 +1641,8 @@
           ],
           "correctChoice": "A",
           "formula": "a=cos120°+j sin120°",
-          "howToApproach": "Apply the Symmetrical Components Operator \"a\" model to the quantity requested. Isolate the unknown before substitution.",
-          "howToUseFormula": "Rotation sequence depends on sign convention; use exact sin120° when precision matters. Use the stated relationship with the problem's units and assumptions.",
+          "howToApproach": "Treat the operator a as a 120-degree rotation of a unit phasor. For the given zero-angle current, multiply the magnitude by cos120° and sin120° to obtain the rectangular components.",
+          "howToUseFormula": "Use DEG mode for 120°; retain the sign of the real component.",
           "solutionSteps": [
             "10(−1/2+j√3/2)=−5+j8.660."
           ],
@@ -1663,7 +1663,7 @@
             "commonMistake"
           ],
           "commonMistake": "Rotation sequence depends on sign convention; use exact sin120° when precision matters.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "individual teaching guidance reviewed 2026-12-16; internal derivation and answer checked"
         }
       ]
     },
