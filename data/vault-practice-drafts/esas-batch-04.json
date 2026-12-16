@@ -1468,7 +1468,7 @@
         {
           "id": "F179-4",
           "approach": "reverse focal length",
-          "question": "A thin lens forms a real image 20 cm away from an object 20 cm away on opposite side. Find focal length.",
+          "question": "A real object and its real image are each 20 cm from a thin lens, on opposite sides of the lens. Find focal length.",
           "choices": [
             {
               "key": "A",
