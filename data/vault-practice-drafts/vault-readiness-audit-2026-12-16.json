@@ -10,8 +10,8 @@
       "scope": "Internal separate arithmetic or derivation; not external certification or automated symbolic proof"
     },
     "commonMistakes": 890,
-    "legacyIndividualizedApproaches": 87,
-    "legacyApproachesPendingIndividualization": 171,
+    "legacyIndividualizedApproaches": 102,
+    "legacyApproachesPendingIndividualization": 156,
     "clarifiedStems": 12
   },
   "calculator": {
@@ -43,15 +43,15 @@
   },
   "theory": {
     "total": 148,
-    "sourceCrosschecked": 109,
+    "sourceCrosschecked": 116,
     "partial": 3,
-    "unset": 36
+    "unset": 29
   },
   "formulaSources": {
     "total": 200,
-    "fullyCrosschecked": 80,
-    "partial": 7,
-    "pending": 113
+    "fullyCrosschecked": 128,
+    "partial": 2,
+    "pending": 70
   },
   "tests": {
     "answerMappings": 3560,
@@ -82,5 +82,20 @@
     "Individualize remaining legacy teaching guidance and audit approach diversity",
     "Authenticated live owner and non-owner API tests; physical calculator and browser device testing"
   ],
-  "production": "not changed"
+  "production": "not changed",
+  "reconciliation": {
+    "stagedCommit": "10beaf0f3f69576035546218a21b1a6bbba6327c",
+    "priorBranchCommit": "aef4b538f8966b9915b54bf20b5904d7aa473561",
+    "recoveredFiles": [
+      "css/vault-layout.css",
+      "data/vault-practice-drafts/legacy-review-01.json",
+      "data/vault.js",
+      "index.html",
+      "js/app.js"
+    ],
+    "formulaMetadataClarified": 25,
+    "calculatorPolicy": "Preserved all newer 545 guides and 890 eligibility decisions, including five explicit no-shortcut decisions for elementary staged calculations; no duplicate or obsolete calculator records imported.",
+    "validation": "Recounted source-status fields and legacy guidance flags directly from recovered branch data; verified 545 unique guides and 41 simulated SOLVE records. Prior staged external source checks were recovered, not repeated; browser and independent human review pending.",
+    "canonicalBranch": "vault-practice-development"
+  }
 }
