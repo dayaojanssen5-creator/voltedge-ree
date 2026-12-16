@@ -184,22 +184,42 @@
     "F52-2": {
       "mode": "COMP/CPLX",
       "technique": "Find all roots analytically; use calculator to verify each cubed root, not SOLVE.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "modelModes": {
+        "canon": "Use COMP for analytical calculation and CPLX only for numerical root checks.",
+        "casio": "Use COMP for analytical calculation and CMPLX only for numerical root checks.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F53-3": {
       "mode": "EQN",
       "technique": "Quadratic polynomial: enter coefficients 2, 4, 7; inspect both complex roots if supported, otherwise use the quadratic formula.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "modelModes": {
+        "canon": "MODE → 5 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "casio": "MODE → MODE → MODE → 1 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F66-1": {
       "mode": "EQN",
       "technique": "Simultaneous two-variable equations; enter rows (2,1,5) and (1,3,10). Check I₁=1 A and I₂=3 A.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "modelModes": {
+        "canon": "MODE → 5 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "casio": "MODE → MODE → MODE → 1 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F66-2": {
       "mode": "EQN",
       "technique": "Enter coefficients (3,1,7) and (1,2,4). Verify x=2,y=1; use inverse-matrix method when that is specifically requested.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "modelModes": {
+        "canon": "MODE → 5 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "casio": "MODE → MODE → MODE → 1 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F67-2": {
       "mode": "COMP",
@@ -219,12 +239,22 @@
     "F61-3": {
       "mode": "COMP (RAD)",
       "technique": "Definite integral cos(X) from 0 to π/2; numerical integral should be 1. Antiderivative is still required for the written solution.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "modelModes": {
+        "canon": "MODE → 1 (COMP). Set RAD in SHIFT → SET-UP → 4.",
+        "casio": "MODE → 1 (COMP). Press MODE until the angle unit menu appears, then select 2 (Rad).",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F51-1": {
       "mode": "CPLX/CMPLX (DEG)",
       "technique": "Use rectangular-to-polar conversion of (3,4) or complex magnitude and argument; expected 5∠53.13°.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "modelModes": {
+        "canon": "MODE → 2 (CPLX); use i for the imaginary unit. Set DEG in SHIFT → SET-UP → 3.",
+        "casio": "MODE → 2 (CMPLX); use i for the imaginary unit. Press MODE until the angle unit menu appears, then select 1 (Deg).",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F78-2": {
       "mode": "COMP",
@@ -917,22 +947,42 @@
     "F51-2": {
       "mode": "CMPLX (DEG)",
       "technique": "Use polar-to-rectangular conversion of 80∠−135°, or compute 80cos(−135°) and 80sin(−135°).",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "modelModes": {
+        "canon": "MODE → 2 (CPLX); use i for the imaginary unit. Set DEG in SHIFT → SET-UP → 3.",
+        "casio": "MODE → 2 (CMPLX); use i for the imaginary unit. Press MODE until the angle unit menu appears, then select 1 (Deg).",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F51-3": {
       "mode": "CMPLX (DEG)",
       "technique": "Subtract 6i from 10; use complex magnitude and argument to obtain 11.662∠−30.964°.",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "modelModes": {
+        "canon": "MODE → 2 (CPLX); use i for the imaginary unit. Set DEG in SHIFT → SET-UP → 3.",
+        "casio": "MODE → 2 (CMPLX); use i for the imaginary unit. Press MODE until the angle unit menu appears, then select 1 (Deg).",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F52-3": {
       "mode": "CMPLX (RAD)",
       "technique": "Use 5cos(−π/3) and 5sin(−π/3) to obtain real and imaginary components.",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "modelModes": {
+        "canon": "MODE → 2 (CPLX); use i for the imaginary unit. Set RAD in SHIFT → SET-UP → 4.",
+        "casio": "MODE → 2 (CMPLX); use i for the imaginary unit. Press MODE until the angle unit menu appears, then select 2 (Rad).",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F55-3": {
       "mode": "COMP (DEG)",
       "technique": "Evaluate sin⁻¹(12sin30°/8); also test 180° minus that angle against the triangle angle sum.",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "modelModes": {
+        "canon": "MODE → 1 (COMP). Set DEG in SHIFT → SET-UP → 3.",
+        "casio": "MODE → 1 (COMP). Press MODE until the angle unit menu appears, then select 1 (Deg).",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F55-4": {
       "mode": "COMP",
@@ -947,12 +997,22 @@
     "F66-5": {
       "mode": "MATRIX (if supported)",
       "technique": "Enter the 2×2 matrix and evaluate its inverse. Confirm [[1,−1],[−1,2]] and multiply back to identity.",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "modelModes": {
+        "canon": "MODE → 7 (MATX); define matrix dimensions and entries.",
+        "casio": "MODE → MODE → MODE → 2 (MAT); define matrix dimensions and entries.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F68-3": {
       "mode": "STAT",
       "technique": "Enter observations 2,4,6. Read sample standard deviation (s or sx) and square it; expected variance 4.",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "modelModes": {
+        "canon": "MODE → 3 (STAT); select 1-variable statistics or linear regression as required.",
+        "casio": "MODE → MODE → 1 (SD); enter the observations.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F54-2": {
       "mode": "COMP",
