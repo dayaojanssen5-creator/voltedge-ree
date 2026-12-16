@@ -1004,24 +1004,24 @@
         },
         {
           "id": "F16-4",
-          "approach": "two-wire bundle",
-          "question": "A two-subconductor bundle has individual GMR 0.01 m and separation 0.40 m. Find equivalent bundle GMR for inductance.",
+          "approach": "conductor cross-section scaling",
+          "question": "Solid round nonmagnetic conductors have unchanged material, and their cross-sectional area is increased by a factor of 4. By what factor does GMR increase?",
           "choices": [
             {
               "key": "A",
-              "text": "0.004 m"
+              "text": "4"
             },
             {
               "key": "B",
-              "text": "0.205 m"
+              "text": "1/2"
             },
             {
               "key": "C",
-              "text": "0.06325 m"
+              "text": "2"
             },
             {
               "key": "D",
-              "text": "0.1265 m"
+              "text": "1"
             }
           ],
           "correctChoice": "C",
