@@ -35,8 +35,8 @@
           ],
           "correctChoice": "B",
           "formula": "τmax=3V/(2A) for rectangular section",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Maximum transverse shear stress in solid beams relationship.",
-          "howToUseFormula": "Apply τmax=3V/(2A) for rectangular section using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Maximum transverse shear stress in solid beams model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use correct shape factor and internal shear V, not applied load blindly. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "3×4000/(2×0.02)=300000 Pa=0.30 MPa."
           ],
@@ -53,8 +53,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use correct shape factor and internal shear V, not applied load blindly.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -89,8 +92,8 @@
           ],
           "correctChoice": "A",
           "formula": "Vsub/Vtotal=ρbody/ρfluid",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Buoyant force and floating fraction relationship.",
-          "howToUseFormula": "Apply Vsub/Vtotal=ρbody/ρfluid using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Buoyant force and floating fraction model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Floating fraction applies only to free static floating equilibrium. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "600/1000=0.60."
           ],
@@ -107,8 +110,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Floating fraction applies only to free static floating equilibrium.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -143,8 +149,8 @@
           ],
           "correctChoice": "D",
           "formula": "P=A/i for perpetual year-end payments",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Perpetuity present worth relationship.",
-          "howToUseFormula": "Apply P=A/i for perpetual year-end payments using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Perpetuity present worth model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use positive effective rate per payment period; first payment one period later. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "6000/0.05=120000."
           ],
@@ -161,8 +167,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use positive effective rate per payment period; first payment one period later.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -197,8 +206,8 @@
           ],
           "correctChoice": "C",
           "formula": "P0=Σ At/(1+i)^t; F3=Σ At(1+i)^(3−t)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Annuity due present and future worth relationship.",
-          "howToUseFormula": "Apply P0=Σ At/(1+i)^t; F3=Σ At(1+i)^(3−t) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Annuity due present and future worth model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Annuity due starts immediately; future worth time must be specified. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "P0=1000(1+1/1.1+1/1.1²)=2735.53719",
             "F3=1000(1.1³+1.1²+1.1)=3641."
@@ -216,8 +225,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Annuity due starts immediately; future worth time must be specified.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -252,8 +264,8 @@
           ],
           "correctChoice": "B",
           "formula": "A=Fi/[(1+i)^n−1]",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Capital recovery and sinking fund factors relationship.",
-          "howToUseFormula": "Apply A=Fi/[(1+i)^n−1] using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Capital recovery and sinking fund factors model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Capital recovery repays present cost; sinking fund accumulates future amount. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2100×0.1/(1.1²−1)=210/0.21=1000."
           ],
@@ -270,8 +282,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Capital recovery repays present cost; sinking fund accumulates future amount.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -306,8 +321,8 @@
           ],
           "correctChoice": "A",
           "formula": "vavg=2v1v2/(v1+v2) for equal distances",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Equal-distance average speed relationship.",
-          "howToUseFormula": "Apply vavg=2v1v2/(v1+v2) for equal distances using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Equal-distance average speed model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Harmonic mean shortcut requires equal distances, not equal times. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2×40×60/(40+60)=48."
           ],
@@ -324,8 +339,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Harmonic mean shortcut requires equal distances, not equal times.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -360,8 +378,8 @@
           ],
           "correctChoice": "D",
           "formula": "RMS=√(Σxi²/n)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Quadratic mean (root mean square) relationship.",
-          "howToUseFormula": "Apply RMS=√(Σxi²/n) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Quadratic mean (root mean square) model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Square first, average second, root last; RMS is nonnegative. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "√[(9+16)/2]=√12.5=3.53553."
           ],
@@ -378,8 +396,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Square first, average second, root last; RMS is nonnegative.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -414,8 +435,8 @@
           ],
           "correctChoice": "C",
           "formula": "R=(1+y′²)^(3/2)/magnitude(y″)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Radius of curvature of a graph relationship.",
-          "howToUseFormula": "Apply R=(1+y′²)^(3/2)/magnitude(y″) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Radius of curvature of a graph model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Use absolute second derivative; zero curvature corresponds to infinite radius locally. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "At x=0, y′=0 and y″=2",
             "R=1/2."
@@ -433,8 +454,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use absolute second derivative; zero curvature corresponds to infinite radius locally.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -469,8 +493,8 @@
           ],
           "correctChoice": "B",
           "formula": "T=Ta+(T0−Ta)e^(−kt)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Newton's law of cooling relationship.",
-          "howToUseFormula": "Apply T=Ta+(T0−Ta)e^(−kt) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Newton's law of cooling model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Temperature difference decays; use consistent time units and positive k. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "20+60e⁻¹=42.0728°C."
           ],
@@ -487,8 +511,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Temperature difference decays; use consistent time units and positive k.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -523,8 +550,8 @@
           ],
           "correctChoice": "A",
           "formula": "Eigenvalues of diagonal matrix are diagonal elements",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Eigenvalues of a square matrix relationship.",
-          "howToUseFormula": "Apply Eigenvalues of diagonal matrix are diagonal elements using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Eigenvalues of a square matrix model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Eigenvalues solve determinant zero, not individual matrix entries except triangular matrices. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "Characteristic equation (2−λ)(5−λ)=0."
           ],
@@ -541,8 +568,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Eigenvalues solve determinant zero, not individual matrix entries except triangular matrices.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -577,8 +607,8 @@
           ],
           "correctChoice": "D",
           "formula": "Du f=∇f·u",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Gradient and directional derivative relationship.",
-          "howToUseFormula": "Apply Du f=∇f·u using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Gradient and directional derivative model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Normalize direction vector before dot product. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "∇f at (1,2)=(2,4)",
             "dot with (0,1)=4."
@@ -596,8 +626,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Normalize direction vector before dot product.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -632,8 +665,8 @@
           ],
           "correctChoice": "C",
           "formula": "∇·F=sum of diagonal partials; ∇×F=cross-partial differences",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Divergence and curl of a vector field relationship.",
-          "howToUseFormula": "Apply ∇·F=sum of diagonal partials; ∇×F=cross-partial differences using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Divergence and curl of a vector field model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Curl component signs matter; divergence is scalar and curl is vector. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Divergence=2+3+4=9",
             "all cross-partials are zero."
@@ -651,8 +684,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Curl component signs matter; divergence is scalar and curl is vector.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -687,8 +723,8 @@
           ],
           "correctChoice": "B",
           "formula": "P(A given B)=P(A∩B)/P(B)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Conditional probability and multiplication rule relationship.",
-          "howToUseFormula": "Apply P(A given B)=P(A∩B)/P(B) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Conditional probability and multiplication rule model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Conditioning event must have nonzero probability; P(A|B) differs from P(B|A). Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "0.12/0.30=0.40."
           ],
@@ -705,8 +741,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Conditioning event must have nonzero probability; P(A|B) differs from P(B|A).",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -741,8 +780,8 @@
           ],
           "correctChoice": "A",
           "formula": "P(X=k)=e^(−λ)λ^k/k!",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Poisson distribution relationship.",
-          "howToUseFormula": "Apply P(X=k)=e^(−λ)λ^k/k! using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Poisson distribution model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "λ is mean count over chosen interval; k is nonnegative integer. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "λ=2,k=0",
             "e⁻²×1/1=0.135335."
@@ -760,8 +799,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "λ is mean count over chosen interval; k is nonnegative integer.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -796,8 +838,8 @@
           ],
           "correctChoice": "D",
           "formula": "P=n!/(∏ni!) ×∏pi^ni",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Multinomial distribution relationship.",
-          "howToUseFormula": "Apply P=n!/(∏ni!) ×∏pi^ni using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Multinomial distribution model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Counts sum to n and probabilities sum to one; categories must be mutually exclusive. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "3!×0.2×0.3×0.5=6×0.03=0.18."
           ],
@@ -814,8 +856,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Counts sum to n and probabilities sum to one; categories must be mutually exclusive.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -850,8 +895,8 @@
           ],
           "correctChoice": "C",
           "formula": "Rth=Voc/Isc for consistent port references and nonzero Isc",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Thevenin and Norton source equivalence relationship.",
-          "howToUseFormula": "Apply Rth=Voc/Isc for consistent port references and nonzero Isc using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Thevenin and Norton source equivalence model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Deactivate independent sources only for Rth; dependent sources need a test source. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "18/3=6 Ω."
           ],
@@ -868,8 +913,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Deactivate independent sources only for Rth; dependent sources need a test source.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -904,8 +952,8 @@
           ],
           "correctChoice": "B",
           "formula": "Vdc=2Vm/π for ideal unfiltered full-wave rectification",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Ideal full-wave bridge rectifier average voltage relationship.",
-          "howToUseFormula": "Apply Vdc=2Vm/π for ideal unfiltered full-wave rectification using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Ideal full-wave bridge rectifier average voltage model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use peak Vm, not RMS input; assumes ideal unfiltered rectification. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2×20/π=12.732395 V."
           ],
@@ -922,8 +970,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use peak Vm, not RMS input; assumes ideal unfiltered rectification.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -958,8 +1009,8 @@
           ],
           "correctChoice": "A",
           "formula": "m=(Vmax−Vmin)/(Vmax+Vmin)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate AM modulation index and sidebands relationship.",
-          "howToUseFormula": "Apply m=(Vmax−Vmin)/(Vmax+Vmin) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the AM modulation index and sidebands model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Envelope formula assumes conventional non-overmodulated AM; bandwidth uses highest modulating frequency. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "(8−2)/(8+2)=6/10=0.6."
           ],
@@ -976,8 +1027,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Envelope formula assumes conventional non-overmodulated AM; bandwidth uses highest modulating frequency.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1012,8 +1066,8 @@
           ],
           "correctChoice": "D",
           "formula": "D=Vo/Vin for ideal CCM buck",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Ideal buck converter duty ratio relationship.",
-          "howToUseFormula": "Apply D=Vo/Vin for ideal CCM buck using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Ideal buck converter duty ratio model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Ideal buck ratio assumes steady continuous conduction; real losses alter output. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "12/48=0.25."
           ],
@@ -1030,8 +1084,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Ideal buck ratio assumes steady continuous conduction; real losses alter output.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1066,8 +1123,8 @@
           ],
           "correctChoice": "C",
           "formula": "Ssc=√3 VLL Isc",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Circuit breaker three-phase apparent interrupting power relationship.",
-          "howToUseFormula": "Apply Ssc=√3 VLL Isc using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Circuit breaker three-phase apparent interrupting power model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use symmetrical RMS short-circuit current; not peak making current or equipment selection alone. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "√3×13.8×10=239.023 MVA."
           ],
@@ -1084,8 +1141,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use symmetrical RMS short-circuit current; not peak making current or equipment selection alone.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1120,8 +1180,8 @@
           ],
           "correctChoice": "B",
           "formula": "e%=100(measured−reference)/reference",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Measurement error and percentage error relationship.",
-          "howToUseFormula": "Apply e%=100(measured−reference)/reference using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Measurement error and percentage error model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Reference value must be nonzero; signed and absolute errors differ. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "100(102−100)/100=2%."
           ],
@@ -1138,8 +1198,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Reference value must be nonzero; signed and absolute errors differ.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1174,8 +1237,8 @@
           ],
           "correctChoice": "A",
           "formula": "Is=Ip×(rated Is/rated Ip)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Current transformer ratio (ideal) relationship.",
-          "howToUseFormula": "Apply Is=Ip×(rated Is/rated Ip) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Current transformer ratio (ideal) model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Never open a live CT secondary; ideal ratio ignores burden and saturation. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "120×5/200=3 A."
           ],
@@ -1192,8 +1255,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Never open a live CT secondary; ideal ratio ignores burden and saturation.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1228,8 +1294,8 @@
           ],
           "correctChoice": "D",
           "formula": "T=G/(1+GH)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Negative-feedback closed-loop gain relationship.",
-          "howToUseFormula": "Apply T=G/(1+GH) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Negative-feedback closed-loop gain model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Negative feedback has plus in denominator; verify stability separately. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "12/(1+12×0.25)=12/4=3."
           ],
@@ -1246,8 +1312,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Negative feedback has plus in denominator; verify stability separately.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1282,8 +1351,8 @@
           ],
           "correctChoice": "C",
           "formula": "ωn=√c; ζ=b/(2ωn) for s²+bs+c",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Second-order damping ratio and natural frequency relationship.",
-          "howToUseFormula": "Apply ωn=√c; ζ=b/(2ωn) for s²+bs+c using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Second-order damping ratio and natural frequency model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Match normalized denominator coefficients; natural frequency is rad/s. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "ωn=√25=5",
             "ζ=6/(2×5)=0.6."
@@ -1301,8 +1370,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Match normalized denominator coefficients; natural frequency is rad/s.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1337,8 +1409,8 @@
           ],
           "correctChoice": "B",
           "formula": "Discrepancy=100 magnitude(obs−ref)/magnitude(ref)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Relative experimental discrepancy relationship.",
-          "howToUseFormula": "Apply Discrepancy=100 magnitude(obs−ref)/magnitude(ref) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Relative experimental discrepancy model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use absolute reference in denominator; zero reference makes percentage undefined. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "100×0.08/0.80=10%."
           ],
@@ -1355,8 +1427,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use absolute reference in denominator; zero reference makes percentage undefined.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1391,8 +1466,8 @@
           ],
           "correctChoice": "A",
           "formula": "IL=S/(√3 VLL)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Three-phase distribution transformer rated current relationship.",
-          "howToUseFormula": "Apply IL=S/(√3 VLL) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Three-phase distribution transformer rated current model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use three-phase VA and line-to-line voltage, not kW unless PF is known. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "500000/(√3×400)=721.6878 A."
           ],
@@ -1409,8 +1484,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use three-phase VA and line-to-line voltage, not kW unless PF is known.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1445,8 +1523,8 @@
           ],
           "correctChoice": "D",
           "formula": "Enom≈Vnom×Ah",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Battery charge and stored energy estimate relationship.",
-          "howToUseFormula": "Apply Enom≈Vnom×Ah using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Battery charge and stored energy estimate model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use hours for Ah and nominal voltage only for estimated Wh. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "12×20=240 Wh."
           ],
@@ -1463,8 +1541,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use hours for Ah and nominal voltage only for estimated Wh.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1499,8 +1580,8 @@
           ],
           "correctChoice": "C",
           "formula": "η=Pout/(GA)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Solar cell conversion efficiency relationship.",
-          "howToUseFormula": "Apply η=Pout/(GA) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Solar cell conversion efficiency model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use incident irradiance times illuminated area; operating-point output matters. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "240/(800×2)=0.15."
           ],
@@ -1517,8 +1598,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use incident irradiance times illuminated area; operating-point output matters.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1553,8 +1637,8 @@
           ],
           "correctChoice": "B",
           "formula": "1/di=1/f−1/do",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Thin lens equation and signed magnification relationship.",
-          "howToUseFormula": "Apply 1/di=1/f−1/do using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Thin lens equation and signed magnification model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Use consistent signed lens convention; magnification sign indicates orientation. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "1/10−1/30=1/15",
             "di=15 cm."
@@ -1572,8 +1656,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use consistent signed lens convention; magnification sign indicates orientation.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1608,8 +1695,8 @@
           ],
           "correctChoice": "A",
           "formula": "N=Σ bi2^i",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Unsigned binary positional value relationship.",
-          "howToUseFormula": "Apply N=Σ bi2^i using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Unsigned binary positional value model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Unsigned formula is not two’s-complement signed conversion. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "10110₂=16+0+4+2+0=22."
           ],
@@ -1626,8 +1713,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Unsigned formula is not two’s-complement signed conversion.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1662,8 +1752,8 @@
           ],
           "correctChoice": "D",
           "formula": "t=Ncycles/f",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Clock period and instruction execution time relationship.",
-          "howToUseFormula": "Apply t=Ncycles/f using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Clock period and instruction execution time model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use cycles, not instruction count unless cycles per instruction are known. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1000/(20×10⁶)=5×10⁻⁵ s=50 μs."
           ],
@@ -1680,8 +1770,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use cycles, not instruction count unless cycles per instruction are known.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1716,8 +1809,8 @@
           ],
           "correctChoice": "C",
           "formula": "NAND=NOT(A AND B)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Boolean identities and De Morgan laws relationship.",
-          "howToUseFormula": "Apply NAND=NOT(A AND B) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Boolean identities and De Morgan laws model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Boolean addition is OR, not ordinary arithmetic; complement entire expression. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "A AND B=1 AND 0=0",
             "NOT 0=1."
@@ -1735,8 +1828,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Boolean addition is OR, not ordinary arithmetic; complement entire expression.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1771,8 +1867,8 @@
           ],
           "correctChoice": "B",
           "formula": "Δ=span/2^N (stipulated)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Ideal ADC quantization step relationship.",
-          "howToUseFormula": "Apply Δ=span/2^N (stipulated) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Ideal ADC quantization step model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "2^n codes; distinguish step size from endpoint calibration convention. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "5/1024=0.0048828125 V."
           ],
@@ -1789,8 +1885,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "2^n codes; distinguish step size from endpoint calibration convention.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1825,8 +1924,8 @@
           ],
           "correctChoice": "A",
           "formula": "ṁ=CQ",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Pollutant mass flow rate relationship.",
-          "howToUseFormula": "Apply ṁ=CQ using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Pollutant mass flow rate model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Match concentration and volumetric flow units before multiplying. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "15 mg/L×2 L/s=30 mg/s."
           ],
@@ -1843,8 +1942,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Match concentration and volumetric flow units before multiplying.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1879,8 +1981,8 @@
           ],
           "correctChoice": "D",
           "formula": "ΔL=αLΔT",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Thermal expansion and constrained stress relationship.",
-          "howToUseFormula": "Apply ΔL=αLΔT using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Thermal expansion and constrained stress model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Stress expression assumes fully constrained uniaxial linear elastic expansion. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "12×10⁻⁶×2×50=0.0012 m."
           ],
@@ -1897,8 +1999,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Stress expression assumes fully constrained uniaxial linear elastic expansion.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1933,8 +2038,8 @@
           ],
           "correctChoice": "C",
           "formula": "te=(a+4m+b)/6; variance=[(b−a)/6]²",
-          "howToApproach": "Identify the requested quantity and choose the appropriate PERT expected activity duration and variance relationship.",
-          "howToUseFormula": "Apply te=(a+4m+b)/6; variance=[(b−a)/6]² using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the PERT expected activity duration and variance model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "PERT estimates are model assumptions; variance is squared time. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "(2+20+8)/6=5 days",
             "[(8−2)/6]²=1 day²."
@@ -1952,8 +2057,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "PERT estimates are model assumptions; variance is squared time.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -1988,8 +2096,8 @@
           ],
           "correctChoice": "B",
           "formula": "TF=LS−ES",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Critical path total float relationship.",
-          "howToUseFormula": "Apply TF=LS−ES using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Critical path total float model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Float comes from consistent forward and backward passes, not task duration alone. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "7−4=3 days."
           ],
@@ -2006,8 +2114,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Float comes from consistent forward and backward passes, not task duration alone.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2042,8 +2153,8 @@
           ],
           "correctChoice": "A",
           "formula": "Profit=Q(p−v)−F",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Contribution margin and operating profit relationship.",
-          "howToUseFormula": "Apply Profit=Q(p−v)−F using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Contribution margin and operating profit model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Contribution margin excludes fixed cost per unit; use same time period. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "100(80−50)−1000=3000−1000=2000."
           ],
@@ -2060,8 +2171,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Contribution margin excludes fixed cost per unit; use same time period.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2096,8 +2210,8 @@
           ],
           "correctChoice": "D",
           "formula": "r=Sxy/√(Sxx Syy)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Pearson correlation coefficient relationship.",
-          "howToUseFormula": "Apply r=Sxy/√(Sxx Syy) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Pearson correlation coefficient model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Zero variance makes r undefined; correlation is not causation. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Centered x values (−1,0,1), y (−2,0,2)",
             "Sxy=4, Sxx=2, Syy=8",
@@ -2116,8 +2230,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Zero variance makes r undefined; correlation is not causation.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2152,8 +2269,8 @@
           ],
           "correctChoice": "C",
           "formula": "b=Sxy/Sxx; a=ȳ−bx̄",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Simple least-squares linear regression relationship.",
-          "howToUseFormula": "Apply b=Sxy/Sxx; a=ȳ−bx̄ using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Simple least-squares linear regression model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Slope denominator uses x deviations; avoid extrapolation without justification. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "x̄=2,ȳ=5",
             "Sxy=4,Sxx=2",
@@ -2172,8 +2289,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Slope denominator uses x deviations; avoid extrapolation without justification.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2208,8 +2328,8 @@
           ],
           "correctChoice": "B",
           "formula": "ME=t* s/√n",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Confidence interval for population mean (unknown variance) relationship.",
-          "howToUseFormula": "Apply ME=t* s/√n using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Confidence interval for population mean (unknown variance) model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use t, not Z, when population variance unknown under stated assumptions. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2.064×5/5=2.064."
           ],
@@ -2226,8 +2346,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use t, not Z, when population variance unknown under stated assumptions.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2262,8 +2385,8 @@
           ],
           "correctChoice": "A",
           "formula": "t=(x̄−μ0)/(s/√n)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate One-sample t statistic relationship.",
-          "howToUseFormula": "Apply t=(x̄−μ0)/(s/√n) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the One-sample t statistic model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Use sample standard error and n−1 df; check independence and assumptions. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "(52−48)/(8/4)=4/2=2."
           ],
@@ -2280,8 +2403,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use sample standard error and n−1 df; check independence and assumptions.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2316,8 +2442,8 @@
           ],
           "correctChoice": "D",
           "formula": "F=(SSB/dfB)/(SSW/dfW)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate One-way ANOVA F statistic relationship.",
-          "howToUseFormula": "Apply F=(SSB/dfB)/(SSW/dfW) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the One-way ANOVA F statistic model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Use between-group over within-group mean square; significance is not effect size. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "dfB=3−1=2",
             "dfW=15−3=12",
@@ -2337,8 +2463,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use between-group over within-group mean square; significance is not effect size.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2373,8 +2502,8 @@
           ],
           "correctChoice": "C",
           "formula": "m=(a+b)/2; retain opposite-sign endpoints",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Bisection root iteration relationship.",
-          "howToUseFormula": "Apply m=(a+b)/2; retain opposite-sign endpoints using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Bisection root iteration model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Initial bracket requires sign change and continuity; error bound assumes root stays bracketed. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "m=1.5",
             "f(1)=−1, f(1.5)=0.25",
@@ -2393,8 +2522,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Initial bracket requires sign change and continuity; error bound assumes root stays bracketed.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2429,8 +2561,8 @@
           ],
           "correctChoice": "B",
           "formula": "xnext=x−f(x)/f′(x)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Newton-Raphson iteration relationship.",
-          "howToUseFormula": "Apply xnext=x−f(x)/f′(x) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Newton-Raphson iteration model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Zero or tiny derivative can cause failure; check residual and convergence. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "f(3)=−1, f′(3)=6",
             "3−(−1)/6=19/6."
@@ -2448,8 +2580,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Zero or tiny derivative can cause failure; check residual and convergence.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2484,8 +2619,8 @@
           ],
           "correctChoice": "A",
           "formula": "x2=x1−f(x1)(x1−x0)/(f(x1)−f(x0))",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Secant method iteration relationship.",
-          "howToUseFormula": "Apply x2=x1−f(x1)(x1−x0)/(f(x1)−f(x0)) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Secant method iteration model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Distinct function values needed; convergence not guaranteed. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "f(1)=−3,f(3)=5",
             "3−5(3−1)/(5+3)=1.75."
@@ -2503,8 +2638,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Distinct function values needed; convergence not guaranteed.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2539,8 +2677,8 @@
           ],
           "correctChoice": "D",
           "formula": "T=h[(f0+fn)/2+Σ interior f]",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Composite trapezoidal quadrature relationship.",
-          "howToUseFormula": "Apply T=h[(f0+fn)/2+Σ interior f] using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Composite trapezoidal quadrature model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Use half weights at endpoints and uniform spacing; approximation not exact generally. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "h=1",
             "f0=0,f1=1,f2=4",
@@ -2559,8 +2697,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Use half weights at endpoints and uniform spacing; approximation not exact generally.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2595,8 +2736,8 @@
           ],
           "correctChoice": "C",
           "formula": "S=(h/3)(f0+4f1+f2)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Composite Simpson one-third quadrature relationship.",
-          "howToUseFormula": "Apply S=(h/3)(f0+4f1+f2) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Composite Simpson one-third quadrature model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Require even number of equal subintervals; endpoints not included in interior sums. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "h=1",
             "(0+4+4)/3=8/3."
@@ -2614,8 +2755,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Require even number of equal subintervals; endpoints not included in interior sums.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2650,8 +2794,8 @@
           ],
           "correctChoice": "B",
           "formula": "y1=y0+h f(x0,y0)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Euler method for ordinary differential equations relationship.",
-          "howToUseFormula": "Apply y1=y0+h f(x0,y0) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Euler method for ordinary differential equations model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToUseFormula": "Evaluate derivative at current point, not next; step size affects error and stability. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "f(0,1)=1",
             "y1=1+0.1×1=1.1."
@@ -2669,8 +2813,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Evaluate derivative at current point, not next; step size affects error and stability.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     },
@@ -2705,8 +2852,8 @@
           ],
           "correctChoice": "A",
           "formula": "y=y0+(y1−y0)(x−x0)/(x1−x0)",
-          "howToApproach": "Identify the requested quantity and choose the appropriate Linear interpolation relationship.",
-          "howToUseFormula": "Apply y=y0+(y1−y0)(x−x0)/(x1−x0) using the stated conditions; see substitution below.",
+          "howToApproach": "Apply the Linear interpolation model to the quantity requested. Isolate the unknown before substitution.",
+          "howToUseFormula": "Do not use interpolation outside bracketing interval without labeling extrapolation. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "10+20(3−2)/(6−2)=15."
           ],
@@ -2723,8 +2870,11 @@
             "formula",
             "howToUseFormula",
             "solutionSteps",
-            "finalAnswer"
-          ]
+            "finalAnswer",
+            "commonMistake"
+          ],
+          "commonMistake": "Do not use interpolation outside bracketing interval without labeling extrapolation.",
+          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
         }
       ]
     }
