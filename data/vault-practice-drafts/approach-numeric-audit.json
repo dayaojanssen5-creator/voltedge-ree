@@ -1,0 +1,1014 @@
+{
+  "date": "2026-12-16",
+  "scope": "890 question records, 200 formula groups",
+  "formulaReuseCandidates": [
+    {
+      "entry": "MATH|Complex Number Polar & Rectangular Conversion",
+      "ids": [
+        "F51-3",
+        "F51-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|Sum and Difference Identities",
+      "ids": [
+        "F131-2",
+        "F131-5"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Kirchhoff's current and voltage laws",
+      "ids": [
+        "F142-5",
+        "F142-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Per-Unit Impedance Base Conversion",
+      "ids": [
+        "F8-2",
+        "F8-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|DC Generator EMF & Motor Back-EMF",
+      "ids": [
+        "F13-2",
+        "F13-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Synchronous Generator Real & Reactive Power",
+      "ids": [
+        "F14-4",
+        "F14-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Synchronous Generator Real & Reactive Power",
+      "ids": [
+        "F14-5",
+        "F14-3"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Geometric Mean Radius (GMR) & GMD",
+      "ids": [
+        "F16-2",
+        "F16-5"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Surge Impedance & SIL (Surge Impedance Loading)",
+      "ids": [
+        "F18-5",
+        "F18-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Illumination: Inverse Square & Cosine Law",
+      "ids": [
+        "F21-4",
+        "F21-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Economic Dispatch (Equal Incremental Cost)",
+      "ids": [
+        "F26-2",
+        "F26-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "ESAS|PEC Continuous vs. Non-Continuous Load Sizing",
+      "ids": [
+        "F33-2",
+        "F33-5"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "ESAS|Ideal Gas Law & First Law of Thermodynamics",
+      "ids": [
+        "F38-4",
+        "F38-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|L'Hôpital's Rule for Indeterminate Limits",
+      "ids": [
+        "F60-3",
+        "F60-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|Standard Integration Formulas & Integration by Parts",
+      "ids": [
+        "F61-4",
+        "F61-5"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|Standard Integration Formulas & Integration by Parts",
+      "ids": [
+        "F61-4",
+        "F61-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|Differentiation Product and Quotient Rules",
+      "ids": [
+        "F132-4",
+        "F132-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|Differentiation Product and Quotient Rules",
+      "ids": [
+        "F132-5",
+        "F132-3"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|Volumes of Revolution: Disk, Washer and Shell",
+      "ids": [
+        "F137-2",
+        "F137-5"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|Poisson distribution",
+      "ids": [
+        "F164-2",
+        "F164-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|Multinomial distribution",
+      "ids": [
+        "F165-2",
+        "F165-3"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|Pearson correlation coefficient",
+      "ids": [
+        "F189-2",
+        "F189-3"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|Pearson correlation coefficient",
+      "ids": [
+        "F189-2",
+        "F189-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|One-way ANOVA F statistic",
+      "ids": [
+        "F193-3",
+        "F193-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|Newton-Raphson iteration",
+      "ids": [
+        "F195-2",
+        "F195-3"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|Newton-Raphson iteration",
+      "ids": [
+        "F195-2",
+        "F195-5"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|Newton-Raphson iteration",
+      "ids": [
+        "F195-2",
+        "F195-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "MATH|Composite Simpson one-third quadrature",
+      "ids": [
+        "F198-2",
+        "F198-5"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "ESAS|Multiple motor feeder minimum ampacity",
+      "ids": [
+        "F120-2",
+        "F120-4"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "ESAS|Solar cell conversion efficiency",
+      "ids": [
+        "F178-3",
+        "F178-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "ESAS|Thin lens equation and signed magnification",
+      "ids": [
+        "F179-2",
+        "F179-5"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "ESAS|Thin lens equation and signed magnification",
+      "ids": [
+        "F179-2",
+        "F179-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "ESAS|Thermal expansion and constrained stress",
+      "ids": [
+        "F185-4",
+        "F185-5"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "ESAS|Thermal expansion and constrained stress",
+      "ids": [
+        "F185-4",
+        "F185-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Transmission voltage regulation and efficiency",
+      "ids": [
+        "F86-2",
+        "F86-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Coulomb force and electric potential",
+      "ids": [
+        "F94-2",
+        "F94-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Layered dielectric capacitor",
+      "ids": [
+        "F96-1",
+        "F96-3"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Synchronous impedance test",
+      "ids": [
+        "F104-2",
+        "F104-3"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Gauss law and electric field",
+      "ids": [
+        "F115-2",
+        "F115-5"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Maxwell field equations",
+      "ids": [
+        "F117-5",
+        "F117-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Open-delta transformer bank capacity",
+      "ids": [
+        "F147-3",
+        "F147-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Circuit breaker three-phase apparent interrupting power",
+      "ids": [
+        "F170-3",
+        "F170-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Measurement error and percentage error",
+      "ids": [
+        "F171-2",
+        "F171-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Negative-feedback closed-loop gain",
+      "ids": [
+        "F173-2",
+        "F173-4"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Negative-feedback closed-loop gain",
+      "ids": [
+        "F173-2",
+        "F173-1"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    },
+    {
+      "entry": "EE|Relative experimental discrepancy",
+      "ids": [
+        "F175-2",
+        "F175-3"
+      ],
+      "reason": "same normalized formula; compare target, assumptions and solution method manually"
+    }
+  ],
+  "limitations": "Same formula can legitimately test a different unknown or condition; candidates are not confirmed duplicates. Numeric audit only covers listed questions; does not certify the full bank.",
+  "numericChecks": [
+    {
+      "id": "F6-4",
+      "input": "150*(480/120)",
+      "expected": 600,
+      "unit": "turns",
+      "computed": 600,
+      "storedOption": "600",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F6-5",
+      "input": "333/(4.44*60*250)*1000",
+      "expected": 5,
+      "unit": "mWb",
+      "computed": 4.999999999999999,
+      "storedOption": "5 mWb",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F7-2",
+      "input": "2*0.8-4*0.6",
+      "expected": -0.8,
+      "unit": "%",
+      "computed": -0.7999999999999998,
+      "storedOption": "−0.8%",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F7-3",
+      "input": "sqrt(160/640)",
+      "expected": 0.5,
+      "unit": "",
+      "computed": 0.5,
+      "storedOption": "0.50",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F7-4",
+      "input": "10000/(10000+100+0.25*400)*100",
+      "expected": 98.04,
+      "unit": "%",
+      "computed": 98.0392156862745,
+      "storedOption": "98.04%",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F8-2",
+      "input": "0.1*2*(10/20)^2",
+      "expected": 0.05,
+      "unit": "pu",
+      "computed": 0.05,
+      "storedOption": "0.05 pu",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F8-5",
+      "input": "0.8*25/(sqrt(3)*10)",
+      "expected": 1.155,
+      "unit": "kA",
+      "computed": 1.1547005383792517,
+      "storedOption": "1.155 kA",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F9-4",
+      "input": "1/sqrt(0.05^2+0.12^2)",
+      "expected": 7.692,
+      "unit": "pu",
+      "computed": 7.692307692307692,
+      "storedOption": "7.692 pu",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F9-5",
+      "input": "11/(sqrt(3)*10)",
+      "expected": 0.635,
+      "unit": "Ω",
+      "computed": 0.6350852961085884,
+      "storedOption": "0.635 Ω",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F11-3",
+      "input": "(120*60/6)*(1-3/60)",
+      "expected": 1140,
+      "unit": "rpm",
+      "computed": 1140,
+      "storedOption": "1140 rpm",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F12-3",
+      "input": "30000/(2*pi*1500/60)",
+      "expected": 191,
+      "unit": "N·m",
+      "computed": 190.9859317102744,
+      "storedOption": "191.0 N·m",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F13-2",
+      "input": "6*0.015*400*1000/(60*2)",
+      "expected": 300,
+      "unit": "V",
+      "computed": 300,
+      "storedOption": "300 V",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F14-4",
+      "input": "asin(3000*5/(3*100^2))*180/pi",
+      "expected": 30,
+      "unit": "°",
+      "computed": 30.000000000000004,
+      "storedOption": "30°",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F17-3",
+      "input": "0.01*exp(0.0556/0.01112)",
+      "expected": 1.484,
+      "unit": "m",
+      "computed": 1.484131591025766,
+      "storedOption": "1.484 m",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F17-4",
+      "input": "2*pi*50*10^(-6)*100000/sqrt(3)",
+      "expected": 18.14,
+      "unit": "A",
+      "computed": 18.137993642342177,
+      "storedOption": "18.14 A",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F18-4",
+      "input": "sqrt(0.001/10^(-8))",
+      "expected": 316.23,
+      "unit": "Ω",
+      "computed": 316.22776601683796,
+      "storedOption": "316.23 Ω",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F22-3",
+      "input": "12*2000*0.6*0.8/48",
+      "expected": 240,
+      "unit": "lx",
+      "computed": 240,
+      "storedOption": "240 lx",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F23-2",
+      "input": "20*(1-exp(-1))",
+      "expected": 12.642,
+      "unit": "V",
+      "computed": 12.642411176571153,
+      "storedOption": "12.642 V",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F23-3",
+      "input": "3*ln(40/10)",
+      "expected": 4.159,
+      "unit": "s",
+      "computed": 4.1588830833596715,
+      "storedOption": "4.159 s",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F25-2",
+      "input": "0.5/(0.002*0.001)",
+      "expected": 250000,
+      "unit": "A-turn/Wb",
+      "computed": 250000,
+      "storedOption": "250000 A-turn/Wb",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F27-3",
+      "input": "0.75*80*24",
+      "expected": 1440,
+      "unit": "kWh",
+      "computed": 1440,
+      "storedOption": "1440 kWh",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F29-2",
+      "input": "25*25/125",
+      "expected": 5,
+      "unit": "kVA",
+      "computed": 5,
+      "storedOption": "5 kVA",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F31-2",
+      "input": "sqrt(3)*12*25*100/12000",
+      "expected": 4.33,
+      "unit": "V",
+      "computed": 4.330127018922194,
+      "storedOption": "4.330 V",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F34-4",
+      "input": "10000*(1+0.08/4)^4",
+      "expected": 10824.32,
+      "unit": "₱",
+      "computed": 10824.3216,
+      "storedOption": "₱10,824.32",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F35-2",
+      "input": "10000*(1-1.1^(-4))/0.1",
+      "expected": 31698.65,
+      "unit": "₱",
+      "computed": 31698.65446349295,
+      "storedOption": "₱31,698.65",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F35-5",
+      "input": "11000/1.1^2+11000/1.1^3",
+      "expected": 17355.37,
+      "unit": "₱",
+      "computed": 17355.371900826445,
+      "storedOption": "₱17,355.37",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F36-3",
+      "input": "80000*0.8^3",
+      "expected": 40960,
+      "unit": "₱",
+      "computed": 40960.00000000001,
+      "storedOption": "₱40,960",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F38-5",
+      "input": "300000*0.1/(8.314*300)",
+      "expected": 12.028,
+      "unit": "mol",
+      "computed": 12.027904738994469,
+      "storedOption": "12.028 mol",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F39-3",
+      "input": "200*(0.1/0.2)^1.3",
+      "expected": 81.23,
+      "unit": "kPa",
+      "computed": 81.22523963562355,
+      "storedOption": "81.23 kPa",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F39-4",
+      "input": "300*2^0.4",
+      "expected": 395.85,
+      "unit": "K",
+      "computed": 395.8523732318683,
+      "storedOption": "395.85 K",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F41-5",
+      "input": "sqrt(2*9.81*2)",
+      "expected": 6.264,
+      "unit": "m/s",
+      "computed": 6.26418390534633,
+      "storedOption": "6.264 m/s",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F42-4",
+      "input": "2*0.1*20/(0.02*4)",
+      "expected": 50,
+      "unit": "m",
+      "computed": 50,
+      "storedOption": "50 m",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F44-2",
+      "input": "(16*100/(50*10^6))^(1/3)*1000",
+      "expected": 31.748,
+      "unit": "mm",
+      "computed": 31.74802103936399,
+      "storedOption": "31.748 mm",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F44-3",
+      "input": "200*1.5/(80*10^9*2.5*10^(-7))",
+      "expected": 0.015,
+      "unit": "rad",
+      "computed": 0.015,
+      "storedOption": "0.015 rad",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F47-4",
+      "input": "(0.5*0.2+1*0.3)/0.5",
+      "expected": 0.8,
+      "unit": "M",
+      "computed": 0.8,
+      "storedOption": "0.8 M",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F50-3",
+      "input": "12000/(ln(16)/ln(2))/1000",
+      "expected": 3,
+      "unit": "kHz",
+      "computed": 3,
+      "storedOption": "3 kHz",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F55-2",
+      "input": "18*sin(65*pi/180)/sin(42*pi/180)",
+      "expected": 24.38,
+      "unit": "m",
+      "computed": 24.380203224347298,
+      "storedOption": "24.380 m",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F67-5",
+      "input": "1-0.9^3",
+      "expected": 0.271,
+      "unit": "",
+      "computed": 0.2709999999999999,
+      "storedOption": "0.271",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F78-5",
+      "input": "sqrt(14^2+6^2)*1000/200",
+      "expected": 76.16,
+      "unit": "A",
+      "computed": 76.15773105863909,
+      "storedOption": "76.16 A",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F80-3",
+      "input": "(sqrt(2)*0.01*0.4^3)^(1/4)",
+      "expected": 0.1734,
+      "unit": "m",
+      "computed": 0.1734497758565607,
+      "storedOption": "0.1734 m",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F81-3",
+      "input": "0.01*exp(4)",
+      "expected": 0.546,
+      "unit": "m",
+      "computed": 0.5459815003314423,
+      "storedOption": "0.5460 m",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F85-2",
+      "input": "100*sinh(1)",
+      "expected": 117.52,
+      "unit": "m",
+      "computed": 117.52011936438014,
+      "storedOption": "117.520 m",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F85-4",
+      "input": "100*(cosh(0.5)-1)",
+      "expected": 12.763,
+      "unit": "m",
+      "computed": 12.76259652063807,
+      "storedOption": "12.763 m",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F88-2",
+      "input": "78480/(1000*9.81*20*0.8)",
+      "expected": 0.5,
+      "unit": "m³/s",
+      "computed": 0.5,
+      "storedOption": "0.5 m³/s",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F93-4",
+      "input": "63.5*9.65*1000/(2*96500)",
+      "expected": 3.175,
+      "unit": "g",
+      "computed": 3.175,
+      "storedOption": "3.175 g",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F95-3",
+      "input": "4*pi*8.854*10^(-12)*0.1*10^12",
+      "expected": 11.13,
+      "unit": "pF",
+      "computed": 11.12626454195361,
+      "storedOption": "11.13 pF",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F97-4",
+      "input": "8.854*10^(-12)*(10^6)^2/2",
+      "expected": 4.427,
+      "unit": "Pa",
+      "computed": 4.427,
+      "storedOption": "4.427 Pa",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F103-5",
+      "input": "230*sqrt(3)",
+      "expected": 398.37,
+      "unit": "V",
+      "computed": 398.37168574084177,
+      "storedOption": "398.37 V",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F104-2",
+      "input": "416/(sqrt(3)*20)",
+      "expected": 12.009,
+      "unit": "Ω",
+      "computed": 12.008885599144218,
+      "storedOption": "12.009 Ω",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F111-3",
+      "input": "4*pi*10^(-7)*20*2/(2*0.1)*10^6",
+      "expected": 251.33,
+      "unit": "μT",
+      "computed": 251.32741228718342,
+      "storedOption": "251.33 μT",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F115-4",
+      "input": "2*pi*10^(-11)*0.2*100*10^9",
+      "expected": 1.257,
+      "unit": "nC/m",
+      "computed": 1.2566370614359172,
+      "storedOption": "1.257 nC/m",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F124-3",
+      "input": "12000/(sqrt(3)*400)*1.35",
+      "expected": 23.38,
+      "unit": "A",
+      "computed": 23.382685902179848,
+      "storedOption": "23.38 A",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F130-2",
+      "input": "atan(6/14)*180/pi",
+      "expected": 23.199,
+      "unit": "°",
+      "computed": 23.19859051364819,
+      "storedOption": "23.199°",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F130-5",
+      "input": "18/tan(32*pi/180)",
+      "expected": 28.806,
+      "unit": "m",
+      "computed": 28.80602152273891,
+      "storedOption": "28.806 m",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F146-2",
+      "input": "sqrt((20/10)^2-(120/10^2)^2)",
+      "expected": 1.6,
+      "unit": "Ω",
+      "computed": 1.6,
+      "storedOption": "1.6 Ω",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F153-2",
+      "input": "12100/0.1/1.1^2",
+      "expected": 100000,
+      "unit": "₱",
+      "computed": 99999.99999999999,
+      "storedOption": "₱100,000",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F159-1",
+      "input": "20+60*exp(-1)",
+      "expected": 42.07,
+      "unit": "°C",
+      "computed": 42.07276647028654,
+      "storedOption": "42.07°C",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F163-4",
+      "input": "0.4*0.05/(0.6*0.02+0.4*0.05)",
+      "expected": 0.625,
+      "unit": "",
+      "computed": 0.6250000000000001,
+      "storedOption": "0.625",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F170-1",
+      "input": "sqrt(3)*13.8*10",
+      "expected": 239.023,
+      "unit": "MVA",
+      "computed": 239.02301144450507,
+      "storedOption": "239.023 MVA",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F176-1",
+      "input": "500000/(sqrt(3)*400)",
+      "expected": 721.69,
+      "unit": "A",
+      "computed": 721.6878364870322,
+      "storedOption": "721.69 A",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F183-1",
+      "input": "5/2^10*1000",
+      "expected": 4.8828125,
+      "unit": "mV",
+      "computed": 4.8828125,
+      "storedOption": "4.8828125 mV",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F185-2",
+      "input": "-200*10^9*12*10^(-6)*25/10^6",
+      "expected": -60,
+      "unit": "MPa",
+      "computed": -60,
+      "storedOption": "−60 MPa",
+      "pass": true,
+      "optionNumericMatch": true
+    },
+    {
+      "id": "F195-4",
+      "input": "(1.5+2/1.5)/2",
+      "expected": 1.4166666666666667,
+      "unit": "",
+      "computed": 1.4166666666666665,
+      "storedOption": "17/12",
+      "pass": true,
+      "optionNumericMatch": true
+    }
+  ],
+  "counts": {
+    "questions": 890,
+    "groups": 200,
+    "reuseCandidates": 46,
+    "numericChecks": 63,
+    "passed": 63
+  }
+}
