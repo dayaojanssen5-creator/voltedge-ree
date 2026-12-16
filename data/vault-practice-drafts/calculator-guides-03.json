@@ -884,9 +884,49 @@
       "expected": "√27 Ω",
       "angleMode": "not angle-dependent",
       "note": "Use phase voltage and phase current; three-phase input divides by three. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F123-1": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "60000÷(√(3)×480) =; Ans×480÷240",
+      "expected": "Ip=72.17 A; Is=144.34 A",
+      "angleMode": "not angle-dependent",
+      "note": "First current is primary; use the reciprocal voltage ratio for secondary. No protection-device sizing implied. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F131-4": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "√(3²+4²); tan⁻¹(4÷3)",
+      "expected": "5cos(x−0.927295)",
+      "angleMode": "RAD",
+      "note": "Set RAD; both coefficients positive, so principal arctangent is in the required quadrant. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F131-5": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "(4×5+3×12)÷(5×13)",
+      "expected": "56/65",
+      "angleMode": "not angle-dependent",
+      "note": "Use exact triangle components rather than evaluating inverse trigonometric functions. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F136-4": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "(3³÷3−0³÷3)÷(3−0)",
+      "expected": "3",
+      "angleMode": "not angle-dependent",
+      "note": "Evaluate the antiderivative at both limits, then divide by interval length. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F136-5": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "2×(4×2−2³÷3)",
+      "expected": "32/3",
+      "angleMode": "not angle-dependent",
+      "note": "The integrand is even and nonnegative over [−2,2]; use symmetry to halve the work. Arithmetic independently evaluated; physical keys not tested."
     }
   },
-  "count": 108,
+  "count": 113,
   "eligibilityReviews": {
     "F102-1": {
       "status": "guide-added",
@@ -991,7 +1031,307 @@
     "F112-3": {
       "status": "no-dedicated-shortcut-needed",
       "reason": "Conceptual magnetic force direction."
+    },
+    "F123-1": {
+      "status": "guide-added",
+      "reason": "First current is primary; use the reciprocal voltage ratio for secondary. No protection-device sizing implied."
+    },
+    "F131-4": {
+      "status": "guide-added",
+      "reason": "Set RAD; both coefficients positive, so principal arctangent is in the required quadrant."
+    },
+    "F131-5": {
+      "status": "guide-added",
+      "reason": "Use exact triangle components rather than evaluating inverse trigonometric functions."
+    },
+    "F136-4": {
+      "status": "guide-added",
+      "reason": "Evaluate the antiderivative at both limits, then divide by interval length."
+    },
+    "F136-5": {
+      "status": "guide-added",
+      "reason": "The integrand is even and nonnegative over [−2,2]; use symmetry to halve the work."
+    },
+    "F112-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct inverse-radius ratio."
+    },
+    "F113-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Lenz's law determines direction, not numeric calculation."
+    },
+    "F114-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct series aiding/opposing sum with signed mutual term."
+    },
+    "F114-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct series aiding/opposing sum with signed mutual term."
+    },
+    "F115-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Gauss's law equates net D flux to enclosed free charge."
+    },
+    "F115-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Gauss's law equates net D flux to enclosed free charge."
+    },
+    "F116-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical gradient or Laplacian required; simple derivatives or multiplication suffice."
+    },
+    "F116-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical gradient or Laplacian required; simple derivatives or multiplication suffice."
+    },
+    "F116-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical gradient or Laplacian required; simple derivatives or multiplication suffice."
+    },
+    "F116-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical gradient or Laplacian required; simple derivatives or multiplication suffice."
+    },
+    "F116-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical gradient or Laplacian required; simple derivatives or multiplication suffice."
+    },
+    "F117-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Apply Maxwell's differential equations analytically or componentwise; no special numeric mode."
+    },
+    "F117-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Apply Maxwell's differential equations analytically or componentwise; no special numeric mode."
+    },
+    "F117-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Apply Maxwell's differential equations analytically or componentwise; no special numeric mode."
+    },
+    "F117-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Apply Maxwell's differential equations analytically or componentwise; no special numeric mode."
+    },
+    "F117-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Apply Maxwell's differential equations analytically or componentwise; no special numeric mode."
+    },
+    "F118-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple reciprocal or identification of real/imaginary attenuation components."
+    },
+    "F118-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple reciprocal or identification of real/imaginary attenuation components."
+    },
+    "F118-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple reciprocal or identification of real/imaginary attenuation components."
+    },
+    "F119-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Apply the stipulated classroom maximum and multiplier or inequality, not a general code claim."
+    },
+    "F119-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Apply the stipulated classroom maximum and multiplier or inequality, not a general code claim."
+    },
+    "F121-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use the stated classroom feeder bound and identify qualifying device; simple arithmetic or comparison."
+    },
+    "F121-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use the stated classroom feeder bound and identify qualifying device; simple arithmetic or comparison."
+    },
+    "F121-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use the stated classroom feeder bound and identify qualifying device; simple arithmetic or comparison."
+    },
+    "F122-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single stipulated classroom multiplier division."
+    },
+    "F123-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "One or two classroom multiplications only; not a general protection recommendation."
+    },
+    "F123-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "One or two classroom multiplications only; not a general protection recommendation."
+    },
+    "F123-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "One or two classroom multiplications only; not a general protection recommendation."
+    },
+    "F125-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "One or two classroom multiplications only; not a general protection recommendation."
+    },
+    "F125-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "One or two classroom multiplications only; not a general protection recommendation."
+    },
+    "F126-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single thermal rating multiplication."
+    },
+    "F126-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single thermal rating multiplication."
+    },
+    "F127-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact exponent/log laws or symbolic radical simplification; calculator is not a symbolic proof."
+    },
+    "F127-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact exponent/log laws or symbolic radical simplification; calculator is not a symbolic proof."
+    },
+    "F127-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact exponent/log laws or symbolic radical simplification; calculator is not a symbolic proof."
+    },
+    "F128-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Factoring and complete inequality intervals require sign/domain reasoning."
+    },
+    "F128-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Factoring and complete inequality intervals require sign/domain reasoning."
+    },
+    "F128-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Factoring and complete inequality intervals require sign/domain reasoning."
+    },
+    "F129-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact line equation requires slope and symbolic rearrangement."
+    },
+    "F129-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact line equation requires slope and symbolic rearrangement."
+    },
+    "F130-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Recognize exact Pythagorean triples, quadrant signs, or original identity domain."
+    },
+    "F130-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Recognize exact Pythagorean triples, quadrant signs, or original identity domain."
+    },
+    "F130-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Recognize exact Pythagorean triples, quadrant signs, or original identity domain."
+    },
+    "F131-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact standard-angle radicals required; numerical approximation is not the requested form."
+    },
+    "F131-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact standard-angle radicals required; numerical approximation is not the requested form."
+    },
+    "F132-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic differentiation required, not a numerical derivative at one point."
+    },
+    "F132-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic differentiation required, not a numerical derivative at one point."
+    },
+    "F132-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic differentiation required, not a numerical derivative at one point."
+    },
+    "F132-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic differentiation required, not a numerical derivative at one point."
+    },
+    "F133-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Stationary point classification requires derivative signs, endpoints or concavity; roots and values are simple."
+    },
+    "F133-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Stationary point classification requires derivative signs, endpoints or concavity; roots and values are simple."
+    },
+    "F133-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Stationary point classification requires derivative signs, endpoints or concavity; roots and values are simple."
+    },
+    "F133-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Stationary point classification requires derivative signs, endpoints or concavity; roots and values are simple."
+    },
+    "F133-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Stationary point classification requires derivative signs, endpoints or concavity; roots and values are simple."
+    },
+    "F134-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic indefinite integration by substitution; numeric integration cannot produce an antiderivative."
+    },
+    "F134-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic indefinite integration by substitution; numeric integration cannot produce an antiderivative."
+    },
+    "F134-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic indefinite integration by substitution; numeric integration cannot produce an antiderivative."
+    },
+    "F135-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact partial fraction decomposition or symbolic integration; calculator cannot supply the symbolic answer."
+    },
+    "F135-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact partial fraction decomposition or symbolic integration; calculator cannot supply the symbolic answer."
+    },
+    "F135-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact partial fraction decomposition or symbolic integration; calculator cannot supply the symbolic answer."
+    },
+    "F135-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact partial fraction decomposition or symbolic integration; calculator cannot supply the symbolic answer."
+    },
+    "F137-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use exact elementary cylinder/washer/shell formula and retain π; direct symbolic evaluation faster."
+    },
+    "F137-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use exact elementary cylinder/washer/shell formula and retain π; direct symbolic evaluation faster."
+    },
+    "F137-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use exact elementary cylinder/washer/shell formula and retain π; direct symbolic evaluation faster."
+    },
+    "F137-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Use exact elementary cylinder/washer/shell formula and retain π; direct symbolic evaluation faster."
+    },
+    "F138-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Improper integral convergence or exact limit requires analytical one-sided/infinite-limit reasoning; finite calculator integration may mislead."
+    },
+    "F138-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Improper integral convergence or exact limit requires analytical one-sided/infinite-limit reasoning; finite calculator integration may mislead."
+    },
+    "F138-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Improper integral convergence or exact limit requires analytical one-sided/infinite-limit reasoning; finite calculator integration may mislead."
+    },
+    "F138-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Improper integral convergence or exact limit requires analytical one-sided/infinite-limit reasoning; finite calculator integration may mislead."
+    },
+    "F138-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Improper integral convergence or exact limit requires analytical one-sided/infinite-limit reasoning; finite calculator integration may mislead."
     }
   },
-  "eligibilityReviewCount": 26
+  "eligibilityReviewCount": 101
 }
