@@ -925,7 +925,290 @@
       "mode": "STAT",
       "technique": "Enter observations 2,4,6. Read sample standard deviation (s or sx) and square it; expected variance 4.",
       "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+    },
+    "F54-2": {
+      "mode": "COMP",
+      "technique": "Eliminate the first term by subtraction",
+      "input": "(37−17)÷(9−4) =; 17−3×Ans",
+      "expected": "a=5, d=4",
+      "angleMode": "not angle-dependent",
+      "note": "First result is d=4. Arithmetic checked independently; physical keys not tested."
+    },
+    "F54-3": {
+      "mode": "COMP",
+      "technique": "Geometric sum in one expression",
+      "input": "3×(1.5^4−1)÷(1.5−1)",
+      "expected": "24.375 mV",
+      "angleMode": "not angle-dependent",
+      "note": "First output is 3 mV, not 2 mV. Arithmetic checked independently; physical keys not tested."
+    },
+    "F54-4": {
+      "mode": "COMP",
+      "technique": "Sum all rebounds without repeated entries",
+      "input": "4+2×4×0.6÷(1−0.6)",
+      "expected": "16 m",
+      "angleMode": "not angle-dependent",
+      "note": "First fall counted once, each rebound height twice. Arithmetic checked independently; physical keys not tested."
+    },
+    "F54-5": {
+      "mode": "COMP",
+      "technique": "Direct inverse geometric sum",
+      "input": "1−12÷20",
+      "expected": "r=0.4; convergent",
+      "angleMode": "not angle-dependent",
+      "note": "Check |r|<1 before accepting an infinite sum. Arithmetic checked independently; physical keys not tested."
+    },
+    "F56-2": {
+      "mode": "COMP",
+      "technique": "Double-angle shortcut without finding θ",
+      "input": "2×(−2÷3)²−1",
+      "expected": "−1/9",
+      "angleMode": "not angle-dependent",
+      "note": "Keep the fraction exact where possible. Arithmetic checked independently; physical keys not tested."
+    },
+    "F56-5": {
+      "mode": "COMP",
+      "technique": "Double-angle tangent without finding θ",
+      "input": "2×2÷(1−2²)",
+      "expected": "−4/3; denominator nonzero",
+      "angleMode": "not angle-dependent",
+      "note": "Check 1−tan²θ before division. Arithmetic checked independently; physical keys not tested."
+    },
+    "F58-2": {
+      "mode": "COMP",
+      "technique": "3D distance in one expression",
+      "input": "√((4−1)²+(6−2)²+(15−3)²)",
+      "expected": "13 m",
+      "angleMode": "not angle-dependent",
+      "note": "Include all three coordinates. Arithmetic checked independently; physical keys not tested."
+    },
+    "F58-3": {
+      "mode": "COMP",
+      "technique": "Point-to-line distance in one expression",
+      "input": "Abs(3×2+4×1−20)÷√(3²+4²)",
+      "expected": "2",
+      "angleMode": "not angle-dependent",
+      "note": "If Abs is inconvenient, calculate the numerator and take its positive magnitude. Arithmetic checked independently; physical keys not tested."
+    },
+    "F65-2": {
+      "mode": "COMP",
+      "technique": "Angle from dot-product ratio",
+      "input": "cos⁻¹(1÷√(2))",
+      "expected": "45°",
+      "angleMode": "DEG",
+      "note": "Set DEG; both vector magnitudes must be nonzero. Arithmetic checked independently; physical keys not tested."
+    },
+    "F67-3": {
+      "mode": "COMP",
+      "technique": "Repeated-letter factorial shortcut",
+      "input": "5!÷(2!×2!)",
+      "expected": "30",
+      "angleMode": "not angle-dependent",
+      "note": "Divide by factorials of repeated L and E counts. Arithmetic checked independently; physical keys not tested."
     }
   },
-  "count": 117
+  "count": 127,
+  "eligibilityReviews": {
+    "F54-2": {
+      "status": "guide-added",
+      "reason": "Eliminate the first term by subtraction"
+    },
+    "F54-3": {
+      "status": "guide-added",
+      "reason": "Geometric sum in one expression"
+    },
+    "F54-4": {
+      "status": "guide-added",
+      "reason": "Sum all rebounds without repeated entries"
+    },
+    "F54-5": {
+      "status": "guide-added",
+      "reason": "Direct inverse geometric sum"
+    },
+    "F56-2": {
+      "status": "guide-added",
+      "reason": "Double-angle shortcut without finding θ"
+    },
+    "F56-5": {
+      "status": "guide-added",
+      "reason": "Double-angle tangent without finding θ"
+    },
+    "F58-2": {
+      "status": "guide-added",
+      "reason": "3D distance in one expression"
+    },
+    "F58-3": {
+      "status": "guide-added",
+      "reason": "Point-to-line distance in one expression"
+    },
+    "F65-2": {
+      "status": "guide-added",
+      "reason": "Angle from dot-product ratio"
+    },
+    "F67-3": {
+      "status": "guide-added",
+      "reason": "Repeated-letter factorial shortcut"
+    },
+    "F52-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact complex identity or argument branch is decisive; numerical approximation is not a proof."
+    },
+    "F52-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact complex identity or argument branch is decisive; numerical approximation is not a proof."
+    },
+    "F53-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic discriminant inequality; numeric SOLVE cannot establish the full interval."
+    },
+    "F55-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Right triangle circumradius is half the hypotenuse; 9-12-15 is a scaled Pythagorean triple."
+    },
+    "F56-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact quadrant signs or symbolic trigonometric identity; numerical evaluation is not the requested result."
+    },
+    "F56-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact quadrant signs or symbolic trigonometric identity; numerical evaluation is not the requested result."
+    },
+    "F57-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic conic identification and parameters; a numeric solver cannot supply the requested exact equation."
+    },
+    "F57-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic conic identification and parameters; a numeric solver cannot supply the requested exact equation."
+    },
+    "F57-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic conic identification and parameters; a numeric solver cannot supply the requested exact equation."
+    },
+    "F57-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic conic identification and parameters; a numeric solver cannot supply the requested exact equation."
+    },
+    "F58-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "6-8-10 Pythagorean triple gives exact result directly."
+    },
+    "F59-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic derivative required; a numerical differentiation feature cannot return the requested expression."
+    },
+    "F59-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic derivative required; a numerical differentiation feature cannot return the requested expression."
+    },
+    "F59-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Differentiate analytically and substitute the simple point; numerical differentiation unnecessary."
+    },
+    "F59-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Differentiate analytically and substitute the simple point; numerical differentiation unnecessary."
+    },
+    "F60-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact limit requires analytical justification; calculator sampling can be misleading."
+    },
+    "F60-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact limit requires analytical justification; calculator sampling can be misleading."
+    },
+    "F60-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact limit requires analytical justification; calculator sampling can be misleading."
+    },
+    "F61-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic indefinite integral required; definite numerical integration cannot produce the antiderivative."
+    },
+    "F61-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic indefinite integral required; definite numerical integration cannot produce the antiderivative."
+    },
+    "F61-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic indefinite integral required; definite numerical integration cannot produce the antiderivative."
+    },
+    "F61-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic indefinite integral required; definite numerical integration cannot produce the antiderivative."
+    },
+    "F62-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic differential-equation solution and initial condition; numeric root solving is not a substitute."
+    },
+    "F62-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic differential-equation solution and initial condition; numeric root solving is not a substitute."
+    },
+    "F62-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic differential-equation solution and initial condition; numeric root solving is not a substitute."
+    },
+    "F63-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple characteristic roots and initial conditions; the exact general or particular solution is symbolic."
+    },
+    "F63-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple characteristic roots and initial conditions; the exact general or particular solution is symbolic."
+    },
+    "F63-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple characteristic roots and initial conditions; the exact general or particular solution is symbolic."
+    },
+    "F63-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple characteristic roots and initial conditions; the exact general or particular solution is symbolic."
+    },
+    "F63-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple characteristic roots and initial conditions; the exact general or particular solution is symbolic."
+    },
+    "F64-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic Laplace transformation or inverse required; no numeric solver shortcut."
+    },
+    "F64-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic Laplace transformation or inverse required; no numeric solver shortcut."
+    },
+    "F64-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic Laplace transformation or inverse required; no numeric solver shortcut."
+    },
+    "F64-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic Laplace transformation or inverse required; no numeric solver shortcut."
+    },
+    "F64-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Symbolic Laplace transformation or inverse required; no numeric solver shortcut."
+    },
+    "F65-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Axis-aligned vectors reduce to one product or division; no vector mode advantage."
+    },
+    "F65-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Axis-aligned vectors reduce to one product or division; no vector mode advantage."
+    },
+    "F65-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Axis-aligned vectors reduce to one product or division; no vector mode advantage."
+    },
+    "F66-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Set determinant to zero; the resulting linear equation is immediate."
+    },
+    "F68-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "One multiply and add in the reverse z-score equation."
+    }
+  },
+  "eligibilityReviewCount": 50
 }
