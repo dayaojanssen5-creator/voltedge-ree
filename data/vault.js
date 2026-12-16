@@ -543,7 +543,12 @@ const vaultData = [
     "note": "Maximum specified load torque under which motor can pull into synchronism.",
     "trap": "Different from pull-out torque.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.sciencedirect.com/topics/engineering/rotor-torque",
+    "sourceAuditReference": "https://www.sciencedirect.com/topics/engineering/rotor-torque",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "Maximum constant torque under which a synchronous motor pulls connected inertia into synchronism under stated excitation, voltage and frequency."
   },
   {
     "type": "THEORY",
@@ -602,7 +607,12 @@ const vaultData = [
     "note": "Hydrogen is used for cooling large alternators.",
     "trap": "Requires appropriate sealed cooling system.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.gevernova.com/gas-power/products/generators/hydrogen-cooled",
+    "sourceAuditReference": "https://www.gevernova.com/gas-power/products/generators/hydrogen-cooled",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "Manufacturer confirms hydrogen cooling for large generator systems."
   },
   {
     "type": "THEORY",
@@ -697,7 +707,12 @@ const vaultData = [
     "note": "Ionization of air near high-field conductors.",
     "trap": "Larger or bundled conductors can reduce surface field.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.engineeringdevotion.com/electric-power-systems/lecture/chapter-15-corona-and-radio-interference.html",
+    "sourceAuditReference": "https://www.engineeringdevotion.com/electric-power-systems/lecture/chapter-15-corona-and-radio-interference.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "High local electric field ionizes surrounding air; onset depends on geometry and atmospheric conditions."
   },
   {
     "type": "THEORY",
@@ -740,7 +755,12 @@ const vaultData = [
     "note": "Exchanges phase conductor positions to balance average line parameters.",
     "trap": "Does not eliminate all imbalance.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://archive.nptel.ac.in/content/storage2/courses/108104051/chapter_1/1_8.html",
+    "sourceAuditReference": "https://archive.nptel.ac.in/content/storage2/courses/108104051/chapter_1/1_8.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "Phase conductors cyclically occupy positions over equal segments, equalizing averaged inductances."
   },
   {
     "type": "THEORY",
@@ -897,7 +917,12 @@ const vaultData = [
     "note": "Order is highest derivative; degree is its polynomial power when defined.",
     "trap": "Degree may be undefined.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.cambridge.org/core/books/abs/essential-mathematical-methods-for-the-physical-sciences/higherorder-ordinary-differential-equations/3B1C41548721ECC59EBB272026D910E6",
+    "sourceAuditReference": "https://www.cambridge.org/core/books/abs/essential-mathematical-methods-for-the-physical-sciences/higherorder-ordinary-differential-equations/3B1C41548721ECC59EBB272026D910E6",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "Order is highest derivative; degree is its power after rationalization to polynomial derivative powers where defined."
   },
   {
     "type": "THEORY",
@@ -1155,7 +1180,12 @@ const vaultData = [
     "note": "Detects unintended current paths to ground.",
     "trap": "Personnel protection and equipment protection have different requirements.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.se.com/ph/en/faqs/FA277428/; https://productinfo.se.com/micrologicxuserguide/doca0102-micrologic-x/English/TPC_GroundFault_b5effd44_T001599596.xml",
+    "sourceAuditReference": "https://www.se.com/ph/en/faqs/FA277428/; https://productinfo.se.com/micrologicxuserguide/doca0102-micrologic-x/English/TPC_GroundFault_b5effd44_T001599596.xml",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "Residual or dedicated sensors detect ground-fault current; equipment protection is distinct from personnel protection."
   },
   {
     "type": "THEORY",
@@ -2860,14 +2890,18 @@ const vaultData = [
     "formula": "$$\\Phi=I\\Omega,\\quad MSCP=\\frac{\\Phi_{4\\pi}}{4\\pi},\\quad MHSCP=\\frac{\\Phi_{2\\pi}}{2\\pi}$$",
     "note": "Constant intensity over the stated solid angle; flux in lm, intensity in cd, angle in sr. Hemisphere formula uses hemisphere flux.",
     "calc": "628 ÷ (4 × π) ≈ 49.97 cd",
-    "formulaVerification": "partial-source-check",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "https://www.nist.gov/publications/photometry-chapter-handbook-visual-optics",
-    "formulaEvidenceScope": "Photometric quantities and solid-angle relation; MSCP/MHSCP definitions need additional source.",
+    "formulaEvidenceScope": "Mean intensity is flux divided by angular measure. IES gives sphere 4π; the same integral averaged over a hemisphere of 2π gives hemisphere flux/2π. Constant I over Ω yields Φ=IΩ.",
     "practiceQ": "An isotropic point source emits 628 lm uniformly in all directions. Find its mean spherical candlepower.",
     "howToUse": "MSCP=628/(4π)=49.97 cd.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use steradians, not degrees; 2π and 4π represent different solid angles."
+    "trap": "Use steradians, not degrees; 2π and 4π represent different solid angles.",
+    "formulaEvidenceReferences": [
+      "https://ies.org/definitions/mean-spherical-luminous-intensity/"
+    ],
+    "technicalReview": "Public source and derivation cross-check recorded; independent human technical review remains pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -2962,14 +2996,18 @@ const vaultData = [
     "formula": "$$N=\\frac{EA W_f}{KPn_l\\,CU\\,MF}$$",
     "note": "E target illuminance, A area, K lm/W, P W/lamp, n_l lamps/luminaire, W_f stated waste factor. Round upward for minimum count. Related method: Lumen Method (Indoor Lighting Design). Substitute lamp flux K P and include the stated waste factor only if it is not already accounted for in utilization or maintenance factors.",
     "calc": "75 × 42 × 16 × 1.2 ÷ (20 × 1000 × 0.4 × 0.77) = 9.818 → 10 luminaires",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Derived from lumen balance with stated waste multiplier and lamp efficacy times wattage. Waste factor is stipulated, not a universal outdoor-design prescription.",
     "practiceQ": "A 42 m by 16 m area needs 75 lx. Use waste factor 1.2, efficacy 20 lm/W, 1000 W per lamp, one lamp per luminaire, CU=0.4 and MF=0.77. Estimate whole luminaires.",
     "howToUse": "N=75×42×16×1.2/(20×1000×1×0.4×0.77)=9.818; use 10.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Do not count lamp efficacy or maintenance factor twice; round fixtures up."
+    "trap": "Do not count lamp efficacy or maintenance factor twice; round fixtures up.",
+    "formulaEvidenceReferences": [
+      "https://www.ergo.human.cornell.edu/studentdownloads/DEA3500notes/Lighting/zonalcavitynotes.html"
+    ],
+    "technicalReview": "Public source and derivation cross-check recorded; independent human technical review remains pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3000,14 +3038,19 @@ const vaultData = [
     "formula": "$$SHR=\\frac{S}{H_m},\\quad MF=LLD\\cdot LDD\\cdot RSDD\\cdot LBO$$",
     "note": "Mounting height above work plane; product of applicable light-loss factors. CU is received work-plane flux divided by reference emitted flux.",
     "calc": "0.9 × 0.95 × 0.95 × 1 = 0.81225",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Spacing ratio uses center spacing divided by height above work plane. Multiplying specified retained-light fractions yields combined maintenance factor under multiplicative model; actual factors are installation-specific.",
     "practiceQ": "A lighting layout has lamp lumen depreciation 0.9, luminaire dirt depreciation 0.95, room surface dirt depreciation 0.95, and lamp survival factor 1. Find maintenance factor.",
     "howToUse": "MF=0.9×0.95×0.95×1=0.81225.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Multiply decimal loss factors; spacing ratio is not absolute spacing."
+    "trap": "Multiply decimal loss factors; spacing ratio is not absolute spacing.",
+    "formulaEvidenceReferences": [
+      "https://www.ergo.human.cornell.edu/studentdownloads/DEA3500notes/Lighting/zonalcavitynotes.html",
+      "https://ies.org/definitions/light-loss-factor-llf/"
+    ],
+    "technicalReview": "Public source and derivation cross-check recorded; independent human technical review remains pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3017,14 +3060,19 @@ const vaultData = [
     "formula": "$$MD=\\sum n_iP_iDF_i,\\quad I=\\frac{MD}{V\\,PF}$$",
     "note": "Single phase, MD in W; for VA divide by V only. Use group factors supplied or verified for applicable code.",
     "calc": "(2×3000×0.75+2×4000×0.65) ÷ 230 = 42.17 A at unity PF",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Sum each group's stipulated demand, then divide single-phase real watts by V×PF. Group peaks must be assumed coincident or already adjusted; not validation of PEC demand factors.",
     "practiceQ": "A 230 V single-phase unity-PF load group contains two 3 kW units at demand factor 0.75 and two 4 kW units at 0.65. Estimate total demand current.",
     "howToUse": "MD=2×3000×0.75+2×4000×0.65=9700 W; I=9700/230=42.17 A.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Current formula shown is single-phase; balanced three-phase needs √3 and line voltage."
+    "trap": "Current formula shown is single-phase; balanced three-phase needs √3 and line voltage.",
+    "formulaEvidenceReferences": [
+      "https://www.electrical-installation.org/enwiki/Power_loading_of_an_installation",
+      "https://www.electrical-installation.org/enwiki/Estimation_of_actual_maximum_kVA_demand"
+    ],
+    "technicalReview": "Public source and derivation cross-check recorded; independent human technical review remains pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3055,14 +3103,18 @@ const vaultData = [
     "formula": "$$D_{s2}=\\sqrt{D_s d},\\quad D_{s3}=\\sqrt[3]{D_s d^2},\\quad D_{s4}=\\sqrt[4]{\\sqrt2 D_s d^3}$$",
     "note": "Symmetric two, equilateral three and square four bundles; use physical radius instead of GMR for capacitance.",
     "calc": "√(0.01 × 0.4) = 0.06325 m",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Geometric mean of self and pair distances; square bundle has distances d,d,√2d so fourth root of √2 Ds d³. Assumes symmetric identical subconductors.",
     "practiceQ": "A two-subconductor bundle has individual GMR 0.01 m and spacing 0.4 m. Find equivalent bundle GMR.",
     "howToUse": "Ds2=√(0.01×0.4)=0.06325 m.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use sub-conductor GMR and correct bundle geometry; not physical radius."
+    "trap": "Use sub-conductor GMR and correct bundle geometry; not physical radius.",
+    "formulaEvidenceReferences": [
+      "https://www.electronicsguide.net/systems-and-technologies/power-electronics/power-system-analysis/transmission-and-distribution-lines/"
+    ],
+    "technicalReview": "Public source and derivation cross-check recorded; independent human technical review remains pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3110,14 +3162,18 @@ const vaultData = [
     "formula": "$$R=\\frac{\\rho}{2\\pi\\ell}\\ln\\frac{b}{a},\\quad C'=\\frac{2\\pi\\epsilon}{\\ln(b/a)},\\quad C_n=C_s+3C_c$$",
     "note": "Coaxial homogeneous insulation; R is radial insulation resistance for length ℓ, not conductor resistance. C′ is capacitance per metre. Cn=Cs+3Cc applies to the symmetric three-core belted cable equivalent model.",
     "calc": "2 × π × 8.854E−12 × 3 ÷ ln(2) = 2.408E−10 F/m",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Radial conduction and cylindrical electrostatics follow annular integral dr/r. Symmetric belted cable star equivalent uses Cs+3Cc; actual belted geometry requires measurement.",
     "practiceQ": "A coaxial cable has relative permittivity 3, outer conductor inner radius 20 mm and inner conductor radius 10 mm. Find capacitance per metre, using ε₀=8.854×10⁻¹² F/m.",
     "howToUse": "C′=2π(8.854×10⁻¹²)(3)/ln(20/10)=2.408×10⁻¹⁰ F/m≈240.8 pF/m.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Insulation resistance is radial; capacitance per length differs from total."
+    "trap": "Insulation resistance is radial; capacitance per length differs from total.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electric-power-systems/lecture/chapter-9-underground-cables.html"
+    ],
+    "technicalReview": "Public source and derivation cross-check recorded; independent human technical review remains pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3169,14 +3225,18 @@ const vaultData = [
     "formula": "$$\\%VR=\\frac{|V_{NL}|-|V_{FL}|}{|V_{FL}|}100,\\quad \\eta=\\frac{P_R}{P_S}$$",
     "note": "Hold sending voltage fixed; for ABCD model VNL=VS/A. Use consistent voltage basis and real powers.",
     "calc": "(110−100) ÷ 100 × 100 = 10%",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Regulation compares no-load and full-load receiving magnitudes with fixed sending voltage; denominator full-load. Efficiency is real output/input.",
     "practiceQ": "At unchanged sending conditions, a line's receiving-end voltage is 110 kV at no load and 100 kV at full load. Find voltage regulation.",
     "howToUse": "VR=(110−100)/100×100%=10%.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Compare voltage magnitudes and receiving/sending real power, not kVA."
+    "trap": "Compare voltage magnitudes and receiving/sending real power, not kVA.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electric-power-systems/lecture/chapter-13-line-performance-regulation-and-efficiency.html"
+    ],
+    "technicalReview": "Public source and derivation cross-check recorded; independent human technical review remains pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3806,14 +3866,18 @@ const vaultData = [
     "formula": "$$M=k\\sqrt{L_1L_2},\\quad L_s=L_1+L_2\\pm2M,\\quad L_p=\\frac{L_1L_2-M^2}{L_1+L_2\\mp2M}$$",
     "note": "Consistent dot polarity; parallel nonsingular case, k between zero and one.",
     "calc": "0.5 × √(4×9) = 3 mH if L values in mH",
-    "formulaVerification": "partial-source-check",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "https://openstax.org/books/university-physics-volume-2/pages/14-summary",
-    "formulaEvidenceScope": "Mutual inductance concept; coupled series/parallel formulas need separate source.",
+    "formulaEvidenceScope": "Series follows equal winding current, parallel follows equal terminal voltage and inversion of the two-by-two inductance matrix. Parallel aiding denominator L1+L2−2M; opposing plus. Require nonsingular system.",
     "practiceQ": "Two coupled inductors have self-inductances of 4 mH and 9 mH and coupling coefficient 0.5. Find mutual inductance.",
     "howToUse": "M=0.5√(4×9)=3 mH.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Check dot convention and paired signs; parallel formula may be singular for perfect coupling."
+    "trap": "Check dot convention and paired signs; parallel formula may be singular for perfect coupling.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electrical-machines/lecture/inductances-series-parallel.html"
+    ],
+    "technicalReview": "Public source and derivation cross-check recorded; independent human technical review remains pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3908,11 +3972,11 @@ const vaultData = [
     "trap": "Do not infer uniformity from average alone.",
     "formula": "",
     "calc": "",
-    "theoryVerification": "partially-source-crosschecked",
-    "theoryVerificationReference": "https://www.engineeringdevotion.com/revision-notes/utilization-of-electrical-energy.html",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.ergo.human.cornell.edu/studentdownloads/DEA3500notes/Lighting/zonalcavitynotes.html",
     "sourceAuditDate": "2026-12-16",
-    "sourceAuditReference": "https://www.engineeringdevotion.com/revision-notes/utilization-of-electrical-energy.html",
-    "sourceAuditScope": "Point-by-point local illuminance uses geometry, lumen method maintained average and room geometry/reflectance via utilization factors; zonal-cavity terminology not explicitly verified."
+    "sourceAuditReference": "https://www.ergo.human.cornell.edu/studentdownloads/DEA3500notes/Lighting/zonalcavitynotes.html",
+    "sourceAuditScope": "Zonal cavity method estimates average illumination using reflectances, room geometry and light losses; local illuminance follows point geometry. Existing lumen method evidence retained."
   },
   {
     "type": "THEORY",
@@ -3923,7 +3987,12 @@ const vaultData = [
     "note": "General lighting serves a broad area; task lighting concentrates light; supplementary lighting adds to the general level.",
     "trap": "Floodlight spacing heuristics are not universal design rules.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.osha.gov/laws-regs/regulations/standardnumber/1918/1918.92",
+    "sourceAuditReference": "https://www.osha.gov/laws-regs/regulations/standardnumber/1918/1918.92",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "General illumination covers work area; task/supplementary light supports specific visual tasks. No foreign mandatory lux values imported."
   },
   {
     "type": "THEORY",
@@ -3966,7 +4035,12 @@ const vaultData = [
     "note": "Use load densities and demand factors supplied in the problem or confirmed in the applicable electrical code.",
     "trap": "Do not memorize unverified load densities as PEC requirements.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.electrical-installation.org/enwiki/Power_loading_of_an_installation",
+    "sourceAuditReference": "https://www.electrical-installation.org/enwiki/Power_loading_of_an_installation",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "Study guidance: use supplied utilization/demand factors; actual installation requires applicable local rules, not assumed universal factors."
   },
   {
     "type": "THEORY",
@@ -4025,7 +4099,12 @@ const vaultData = [
     "note": "Radial, ring and interconnected networks differ in redundancy and switching flexibility.",
     "trap": "Actual reliability depends on protection and topology.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/iet-esi.2019.0013",
+    "sourceAuditReference": "https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/iet-esi.2019.0013",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "Review compares radial, ring, and interconnected systems and their redundancy and switching tradeoffs."
   },
   {
     "type": "THEORY",
@@ -4036,7 +4115,12 @@ const vaultData = [
     "note": "Base-load, peaking and regulating units serve different demand patterns; spinning reserve is synchronized available capacity.",
     "trap": "Reserve response requirements depend on system rules.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.eia.gov/Todayinenergy/detail.php?id=1710; https://www.eia.gov/tools/glossary/index.php?id=Electric",
+    "sourceAuditReference": "https://www.eia.gov/Todayinenergy/detail.php?id=1710; https://www.eia.gov/tools/glossary/index.php?id=Electric",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "Base and peak roles differ, regulation follows changes in demand, spinning reserve refers to synchronized available reserve; exact eligibility depends on grid rules."
   },
   {
     "type": "THEORY",
@@ -4063,7 +4147,12 @@ const vaultData = [
     "note": "Rankine efficiency uses actual net work and heat input; Carnot gives ideal reversible temperature-bound efficiency.",
     "trap": "Do not substitute Carnot efficiency for actual steam plant efficiency.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://courses.ems.psu.edu/eme812/library/node/708; https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle",
+    "sourceAuditReference": "https://courses.ems.psu.edu/eme812/library/node/708; https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "Net turbine less pump work divided by heat addition for Rankine; reversible Carnot temperature-bound efficiency."
   },
   {
     "type": "THEORY",
@@ -4074,7 +4163,12 @@ const vaultData = [
     "note": "Under the simple cost model, optimum area balances annual area-proportional capital cost with annual resistive loss cost.",
     "trap": "Check thermal, voltage and mechanical constraints separately.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.eeeguide.com/economic-choice-of-conductor-size/",
+    "sourceAuditReference": "https://www.eeeguide.com/economic-choice-of-conductor-size/",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "For cost aA+b/A, derivative a−b/A²=0 implies equality of area-dependent capital cost and energy loss cost; constrained practical optimum may differ."
   },
   {
     "type": "THEORY",
@@ -4085,7 +4179,12 @@ const vaultData = [
     "note": "Single, sectionalized, main-transfer, ring, breaker-and-a-half and double-breaker double-bus arrangements trade cost against outage flexibility.",
     "trap": "No arrangement is universally best.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eepower.com/technical-articles/substation-componentspart-5-busbar-configurations/; https://electrical-engineering-portal.com/bus-switching-configurations-in-air-insulated-substations-ais",
+    "sourceAuditReference": "https://eepower.com/technical-articles/substation-componentspart-5-busbar-configurations/; https://electrical-engineering-portal.com/bus-switching-configurations-in-air-insulated-substations-ais",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "Common bus schemes trade breaker count, cost, reliability and maintenance flexibility."
   },
   {
     "type": "THEORY",
@@ -4096,7 +4195,12 @@ const vaultData = [
     "note": "Circuit breakers interrupt rated fault/load current; ordinary disconnectors isolate; CTs and VTs serve protection and measurement.",
     "trap": "Do not use ordinary disconnectors as fault interrupters.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.electrical-installation.org/enwiki/Elementary_switching_devices; https://www.electrical-installation.org/enwiki/Protection_of_transformer_and_circuits",
+    "sourceAuditReference": "https://www.electrical-installation.org/enwiki/Elementary_switching_devices; https://www.electrical-installation.org/enwiki/Protection_of_transformer_and_circuits",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "Circuit breaker interrupts rated load/fault current; ordinary disconnector provides isolation, not fault interruption. Instrument transformers scale current and voltage for relays/meters."
   },
   {
     "type": "THEORY",
@@ -4142,7 +4246,12 @@ const vaultData = [
     "note": "For balanced phase-shifted waveforms, harmonic orders modulo three determine positive, negative or zero sequence. Odd triplen orders are 3,9,15.",
     "trap": "Triplen currents can add in neutral; fifth is not triplen.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.mdpi.com/1996-1073/12/3/450",
+    "sourceAuditReference": "https://www.mdpi.com/1996-1073/12/3/450",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "Balanced time-shifted phases give harmonic order modulo three sequence. Odd multiples of three are 3,9,15; even triplen can also occur without half-wave symmetry."
   },
   {
     "type": "THEORY",
@@ -4201,7 +4310,12 @@ const vaultData = [
     "note": "A designated winding portion is energized first in a suitable motor, followed by full winding connection.",
     "trap": "Not suitable for every dual-voltage motor.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://acim.nidec.com/motors/usmotors/techdocs/profacts/starting-methods/part-winding.aspx",
+    "sourceAuditReference": "https://acim.nidec.com/motors/usmotors/techdocs/profacts/starting-methods/part-winding.aspx",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "Manufacturer describes energizing portion of compatible motor winding first, then full connection."
   },
   {
     "type": "THEORY",
@@ -4309,11 +4423,11 @@ const vaultData = [
     "trap": "Opposition is to flux change, not necessarily existing flux.",
     "formula": "",
     "calc": "",
-    "theoryVerification": "partially-source-crosschecked",
-    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/13-key-equations; https://www.engineeringdevotion.com/electrical-machines/lecture/inductances-series-parallel.html",
     "sourceAuditDate": "2026-12-16",
-    "sourceAuditReference": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
-    "sourceAuditScope": "Faraday-Lenz sign; dot convention portion not independently sourced in this pass."
+    "sourceAuditReference": "https://openstax.org/books/university-physics-volume-2/pages/13-key-equations; https://www.engineeringdevotion.com/electrical-machines/lecture/inductances-series-parallel.html",
+    "sourceAuditScope": "Faraday negative sign expresses opposition to flux change; dot convention establishes coupled winding polarity."
   },
   {
     "type": "THEORY",
@@ -4325,11 +4439,11 @@ const vaultData = [
     "trap": "Saturation and hysteresis invalidate constant-permeability assumptions.",
     "formula": "",
     "calc": "",
-    "theoryVerification": "partially-source-crosschecked",
-    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/14-3-energy-in-a-magnetic-field",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/06%3A_Magnetic_circuit_analog_to_electric_circuits/6.02%3A_Magnetic_Circuits; https://openstax.org/books/university-physics-volume-2/pages/14-3-energy-in-a-magnetic-field",
     "sourceAuditDate": "2026-12-16",
-    "sourceAuditReference": "https://openstax.org/books/university-physics-volume-2/pages/14-3-energy-in-a-magnetic-field",
-    "sourceAuditScope": "Linear magnetic energy density; constant-permeability restriction. Reluctance portion not independently sourced in this pass."
+    "sourceAuditReference": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/06%3A_Magnetic_circuit_analog_to_electric_circuits/6.02%3A_Magnetic_Circuits; https://openstax.org/books/university-physics-volume-2/pages/14-3-energy-in-a-magnetic-field",
+    "sourceAuditScope": "Reluctance follows path length/(μA) for uniform linear medium; integrate H dB with constant μ to obtain B²/(2μ)."
   },
   {
     "type": "THEORY",
@@ -4340,7 +4454,12 @@ const vaultData = [
     "note": "Electric field is vector, potential scalar; magnetic flux is surface integral of B; circulation of H relates to enclosed free current in magnetostatics.",
     "trap": "Do not equate magnetic flux with Ampère circulation.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://openstax.org/books/university-physics-volume-2/pages/13-key-equations; https://openstax.org/books/university-physics-volume-2/pages/12-5-amperes-law; https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/06%3A_Magnetic_circuit_analog_to_electric_circuits/6.02%3A_Magnetic_Circuits",
+    "sourceAuditReference": "https://openstax.org/books/university-physics-volume-2/pages/13-key-equations; https://openstax.org/books/university-physics-volume-2/pages/12-5-amperes-law; https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/06%3A_Magnetic_circuit_analog_to_electric_circuits/6.02%3A_Magnetic_Circuits",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditScope": "E is vector and potential is scalar, related by negative gradient in electrostatics; magnetic flux is B surface integral and magnetostatic H circulation gives enclosed free current."
   },
   {
     "cat": "ESAS",
@@ -4800,9 +4919,15 @@ const vaultData = [
     "calc": "Thermal kW ÷ 9.81 = boiler hp; kg/h ÷ 3600 × enthalpy rise = thermal kW.",
     "practiceQ": "A boiler transfers 981 kW of heat to water and steam. Estimate its boiler horsepower.",
     "howToUse": "981 ÷ 9.81 = 100 boiler hp.",
-    "formulaVerification": "external-check-pending",
-    "formulaEvidenceScope": "Conventional engineering conversion; external source verification pending.",
-    "trap": "Boiler horsepower is thermal, not mechanical horsepower."
+    "formulaVerification": "equation-crosschecked",
+    "formulaEvidenceScope": "NIST boiler hp 9809.50 W, rounded 9.81 kW. Steady-flow boiler heat added per mass is enthalpy rise when shaft work and kinetic/potential changes are negligible; multiply by mass flow.",
+    "trap": "Boiler horsepower is thermal, not mechanical horsepower.",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidenceReferences": [
+      "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+      "https://engineering.purdue.edu/ME200/files/homework/HW33/ME200-Spring2020-HW33-web.html"
+    ],
+    "technicalReview": "Public source and derivation cross-check recorded; independent human technical review remains pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -5232,11 +5357,17 @@ const vaultData = [
     "title": "Maximum transverse shear stress in solid beams",
     "formula": "$$\\tau_{\\max,\\rm rectangular}=\\frac{3V}{2A},\\quad \\tau_{\\max,\\rm circular}=\\frac{4V}{3A}$$",
     "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification.",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "equation-crosschecked",
     "trap": "Use correct shape factor and internal shear V, not applied load blindly.",
     "practiceQ": "A solid rectangular beam carries transverse shear 4000 N across area 0.02 m². Find maximum shear stress.",
     "howToUse": "τmax=3×4000/(2×0.02)=300000 Pa=0.30 MPa.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidenceReferences": [
+      "https://www.sciencedirect.com/topics/engineering/stress-act"
+    ],
+    "formulaEvidenceScope": "Elastic beam VQ/(Ib) gives maximum at neutral axis for solid rectangle and circle, respectively 3V/(2A) and 4V/(3A). Not torsional shear.",
+    "technicalReview": "Public source and derivation cross-check recorded; independent human technical review remains pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
