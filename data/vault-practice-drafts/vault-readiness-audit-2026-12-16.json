@@ -44,15 +44,15 @@
   },
   "theory": {
     "total": 148,
-    "sourceCrosschecked": 125,
+    "sourceCrosschecked": 127,
     "partial": 4,
-    "unset": 19
+    "unset": 17
   },
   "formulaSources": {
     "total": 200,
-    "fullyCrosschecked": 166,
+    "fullyCrosschecked": 180,
     "partial": 2,
-    "pending": 32
+    "pending": 18
   },
   "tests": {
     "answerMappings": 3560,
@@ -100,10 +100,10 @@
     "canonicalBranch": "vault-practice-development"
   },
   "latestSourceCheck": {
-    "commit": "b13b7c44cddf40b2648c4af5a310e004bb803c82",
-    "formulaGroups": 34,
-    "theoryEntries": 9,
+    "commit": "31bc21c778051032057fcfac13a02fcc40a6c1ac",
+    "formulaGroups": 48,
+    "theoryEntries": 11,
     "partialTheory": 1,
-    "scope": "Public engineering reference retrieval and independent derivations; not independent human certification or PEC compliance approval."
+    "scope": "Two batches of public engineering reference retrieval and independent derivations; not independent human certification or PEC compliance approval."
   }
 }
