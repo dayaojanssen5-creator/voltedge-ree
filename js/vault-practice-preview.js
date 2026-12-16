@@ -34,10 +34,10 @@
       if(!veCanUsePrivateFormulas()||!['EE','ESAS','MATH'].includes(cat))return;
       veClosePracticePreview();
       const dialog=vePracticePreviewElement('dialog',undefined,{position:'fixed',inset:'0',margin:'auto',width:'min(94vw, 720px)',maxHeight:'90dvh',overflow:'auto',padding:'clamp(12px,3vw,24px)',border:'1px solid #365171',borderRadius:'16px',background:'#0b1b31',color:'#e7eef9',boxSizing:'border-box',lineHeight:'1.55',fontSize:'16px',zIndex:'9999'});
-      dialog.setAttribute('aria-label','Owner Vault practice preview');
+      dialog.setAttribute('aria-label','Owner Vault practice preview');dialog.className='ve-vault-practice-dialog';
       const head=vePracticePreviewElement('div',undefined,{display:'flex',justifyContent:'space-between',alignItems:'center',gap:'12px'});
       const heading=vePracticePreviewElement('h2','Vault practice',{fontSize:'20px',fontWeight:'700',margin:'0'});
-      const close=vePracticePreviewButton('Close',veClosePracticePreview);close.style.width='auto';head.append(heading,close);
+      const close=vePracticePreviewButton('← Back to topic',veClosePracticePreview);close.style.width='auto';close.className='ve-practice-back';head.append(heading,close);
       const info=vePracticePreviewElement('p','Owner preview · Internal review only · No quiz attempt is recorded.',{fontSize:'14px',color:'#a7bbd5',margin:'8px 0'});
       const body=vePracticePreviewElement('div','Loading questions…',{display:'grid',gap:'12px'});
       body.setAttribute('aria-live','polite');
@@ -55,12 +55,14 @@
       const q=state.questions[state.index];if(!q)return;
       const answer=state.answers.get(q.id);
       const body=state.body;body.replaceChildren();
-      body.append(vePracticePreviewElement('div',state.title+' · '+(state.index+1)+' of '+state.questions.length,{fontSize:'14px',color:'#a7bbd5',overflowWrap:'anywhere'}));
-      body.append(vePracticePreviewElement('p',q.question,{fontSize:'17px',fontWeight:'600',margin:'0',whiteSpace:'pre-wrap',overflowWrap:'anywhere'}));
+      const topic=vePracticePreviewElement('div',state.title,{fontSize:'14px',color:'#a7bbd5',overflowWrap:'anywhere'});
+      const counter=vePracticePreviewElement('div','Question '+(state.index+1)+' of '+state.questions.length);counter.className='ve-practice-counter';
+      const prompt=vePracticePreviewElement('p',String(q.question).replace(/^\s*(?:Question\s+\d+\s*[:.)-]\s*|\d+[.)]\s+)/i,''));prompt.className='ve-practice-question';
+      body.append(topic,counter,prompt);
       const choices=vePracticePreviewElement('div',undefined,{display:'grid',gap:'8px'});
       const message=vePracticePreviewElement('div','',{fontSize:'14px',color:'#fcd68a'});
       for(const c of q.choices){
-        const b=vePracticePreviewButton(c.key+'. '+c.text,async()=>{
+        const b=vePracticePreviewButton('',async()=>{
           if(state.busy||state.answers.has(q.id))return;
           state.busy=true;for(const button of choices.querySelectorAll('button'))button.disabled=true;
           message.textContent='Checking answer…';
@@ -68,7 +70,11 @@
             state.answers.set(q.id,a);state.busy=false;veRenderVaultPracticePreview(state);
           }catch(e){if(state===vePracticePreviewState){state.busy=false;message.textContent=e.message;for(const button of choices.querySelectorAll('button'))button.disabled=false;}}
         });
-        if(answer){b.disabled=true;b.style.cursor='default';b.setAttribute('aria-pressed',String(answer.selectedChoice===c.key));if(c.key===answer.correctChoice){b.style.background='#124936';b.style.borderColor='#43c999';b.textContent+=' — Correct answer';}else if(c.key===answer.selectedChoice){b.style.background='#542c36';b.style.borderColor='#f28b96';b.textContent+=' — Your answer';}}
+        b.className='ve-practice-choice';
+        const letter=vePracticePreviewElement('span',c.key+'.');letter.className='ve-practice-letter';
+        const value=vePracticePreviewElement('span',c.text);value.className='ve-practice-choice-value';
+        b.append(letter,value);
+        if(answer){b.disabled=true;b.style.cursor='default';b.setAttribute('aria-pressed',String(answer.selectedChoice===c.key));if(c.key===answer.correctChoice){b.style.background='#124936';b.style.borderColor='#43c999';value.append(vePracticePreviewElement('small','Correct answer'));}else if(c.key===answer.selectedChoice){b.style.background='#542c36';b.style.borderColor='#f28b96';value.append(vePracticePreviewElement('small','Your answer'));}}
         choices.append(b);
       }
       body.append(choices,message);
@@ -98,7 +104,7 @@
       }
       const nav=vePracticePreviewElement('div',undefined,{display:'flex',gap:'8px'});
       const prev=vePracticePreviewButton('Previous',()=>{if(state.index>0&&!state.busy){state.index--;veRenderVaultPracticePreview(state);}});
-      const next=vePracticePreviewButton(state.index===state.questions.length-1?'Finish':'Next question',()=>{if(!answer||state.busy)return;if(state.index===state.questions.length-1){const score=[...state.answers.values()].filter(a=>a.correct).length;body.replaceChildren(vePracticePreviewElement('h3','Practice complete',{fontWeight:'700'}),vePracticePreviewElement('p','Correct: '+score+' / '+state.questions.length),vePracticePreviewButton('Review questions',()=>{state.index=0;veRenderVaultPracticePreview(state);}),vePracticePreviewButton('Close',veClosePracticePreview));return;}state.index++;veRenderVaultPracticePreview(state);});
+      const next=vePracticePreviewButton(state.index===state.questions.length-1?'Finish':'Next question',()=>{if(!answer||state.busy)return;if(state.index===state.questions.length-1){const score=[...state.answers.values()].filter(a=>a.correct).length;body.replaceChildren(vePracticePreviewElement('h3','Practice complete',{fontWeight:'700'}),vePracticePreviewElement('p','Correct: '+score+' / '+state.questions.length),vePracticePreviewButton('Review questions',()=>{state.index=0;veRenderVaultPracticePreview(state);}),vePracticePreviewButton('← Back to topic',veClosePracticePreview));return;}state.index++;veRenderVaultPracticePreview(state);});
       prev.disabled=state.index===0;next.disabled=!answer;prev.style.textAlign=next.style.textAlign='center';
       prev.style.opacity=prev.disabled?'0.45':'1';next.style.opacity=next.disabled?'0.45':'1';
       nav.append(prev,next);body.append(nav);
