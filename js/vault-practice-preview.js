@@ -88,7 +88,7 @@
           if(!value)return;
           const box=vePracticePreviewElement('div',undefined,{overflowWrap:'anywhere'});
           const content=vePracticePreviewElement('div',undefined,{whiteSpace:'pre-wrap'});content.textContent=String(value);
-          if(['Formula used','Step-by-step solution','Final answer'].includes(label))content.innerHTML=formatSolutionText(veVaultReadableNotation(value));
+          if(['Formula used','Step-by-step solution','Final answer'].includes(label))content.innerHTML=veVaultMathTextHtml(value);
           box.append(vePracticePreviewElement('strong',label,{fontSize:'14px',color:'#9bc8ff',display:'block',marginBottom:'3px'}),content);panel.append(box);
         }
         add('How to approach',answer.howToApproach);
