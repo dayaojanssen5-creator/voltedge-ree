@@ -9,9 +9,8 @@ export const BATCH_FILES=Object.freeze([
 export const GUIDE_FILES=Object.freeze(['calculator-guides-01.json','calculator-guides-02.json','calculator-guides-03.json','calculator-guides-04.json']);
 export const KEY=(cat,title)=>JSON.stringify([cat,title]);
 export async function loadPracticeBank({root=join(process.cwd(),'data','vault-practice-drafts'),reader=readFile}={}){
-  const batches=await Promise.all(BATCH_FILES.map(f=>reader(join(root,f),'utf8').then(JSON.parse)));
+  const [batches,guideDocs]=await Promise.all([BATCH_FILES,GUIDE_FILES].map(files=>Promise.all(files.map(f=>reader(join(root,f),'utf8').then(JSON.parse)))));
   const guides=new Map();
-  const guideDocs=await Promise.all(GUIDE_FILES.map(f=>reader(join(root,f),'utf8').then(JSON.parse)));
   for(const doc of guideDocs)for(const [id,guide] of Object.entries(doc.guides)){
     if(guides.has(id))throw Error('Duplicate calculator guide: '+id);
     guides.set(id,guide);

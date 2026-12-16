@@ -245,3 +245,19 @@
  #tab-vault #vault-list .ve-formula-overview .ve-vault-symbols dl{grid-template-columns:minmax(0,1fr)}
  #tab-vault #vault-list .ve-labeled-equation{grid-template-columns:minmax(70px,32%) minmax(0,1fr);gap:5px}
 }
+
+/* Vault performance/readability: compact metadata, stable widths and collapsed calculator sections. */
+#ve-vault-topic-controls{flex-wrap:wrap;justify-content:flex-start!important}
+#ve-vault-topic-controls #ve-vault-match-count{order:-1;margin-right:auto;font-size:13px}
+#tab-vault #vault-list .ve-study-column[hidden]{display:none!important}
+#tab-vault #vault-list .ve-equation-expression mjx-container,#tab-vault #vault-list .ve-handbook-section-body mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.ve-vault-practice-dialog .ve-practice-question-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;min-width:0}
+.ve-vault-practice-dialog .ve-practice-topic-label{flex:1 1 175px;min-width:0}
+.ve-vault-practice-dialog .ve-practice-counter{flex:0 0 auto}
+.ve-vault-practice-dialog .ve-practice-solution{min-width:0;max-width:100%;box-sizing:border-box}
+.ve-vault-practice-dialog .ve-practice-math{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.ve-vault-practice-dialog .ve-practice-math mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.ve-vault-practice-dialog .ve-practice-solve-details{min-width:0;border:1px solid #365171;border-radius:8px;padding:0 10px;background:#0b1b31}
+.ve-vault-practice-dialog .ve-practice-solve-details summary{min-height:44px;padding:10px 0;cursor:pointer;color:#9bc8ff;font-weight:600;font-size:14px;line-height:1.4}
+.ve-vault-practice-dialog .ve-practice-solve-details[open]>div{padding:0 0 10px}
+@media(max-width:420px){.ve-vault-practice-dialog .ve-practice-header{flex-wrap:wrap;gap:4px!important}.ve-vault-practice-dialog .ve-practice-header h2{font-size:17px!important}.ve-vault-practice-dialog .ve-practice-solution{padding:10px!important}.ve-vault-practice-dialog .ve-practice-topic-label{flex:1 1 100%}}
