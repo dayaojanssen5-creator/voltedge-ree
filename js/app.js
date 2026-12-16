@@ -5394,7 +5394,10 @@ function veAnswersAgree(question,a,b) {
       document.getElementById('home-guide-status').textContent = `${items.length} worked solutions ready with shortcuts, calculator keys & keypoints`;
 
       const list = document.getElementById('worked-solutions-list');
-      list.innerHTML = '';
+      // Update summary counts even when hidden; defer expensive worked-example DOM and math until opened.
+      if(!list||document.getElementById('tab-vault')?.classList.contains('hidden')||document.getElementById('guide-solutions-panel')?.classList.contains('hidden'))return;
+      try{window.MathJax?.typesetClear?.([list]);}catch{}
+      list.replaceChildren();
 
       const filtered = items.filter(i => activeGuideFilter === 'ALL' || i.subject === activeGuideFilter);
       if (filtered.length === 0) {
@@ -5895,7 +5898,7 @@ function veAnswersAgree(question,a,b) {
         return;
       }
       if (smartGuidePreview) {
-        veRenderSmartGuideLibrary(true);
+        veRenderSmartGuideLibrary();
       } else if (isGuide) {
         const u=getActiveUser();
         if(u) renderWorkedSolutions(u);
@@ -5920,7 +5923,7 @@ function veAnswersAgree(question,a,b) {
       }
       heading.focus({preventScroll:true});
       window.scrollTo({top:0,behavior:'auto'});
-      if(!isLibrary)typesetMath(document.getElementById('tab-vault'));
+      if(!isLibrary&&!smartGuidePreview&&!isGuide)typesetMath(document.getElementById('tab-vault'));
     }
     function veReadHistory(user, kind) {
       if(!user?.id)return [];
