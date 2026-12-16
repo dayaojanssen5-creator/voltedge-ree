@@ -3816,20 +3816,20 @@
       "questions": [
         {
           "id": "F164-2",
-          "approach": "exact event count",
-          "question": "Poisson mean is 3 per interval. Find probability of exactly two events.",
+          "approach": "cumulative Poisson probability",
+          "question": "A Poisson count has mean λ=3 per interval. Find the probability of at most two events.",
           "choices": [
             {
               "key": "A",
-              "text": "(9/2)e^(−3)"
+              "text": "(17/2)e^(−3)"
             },
             {
               "key": "B",
-              "text": "3e^(−3)"
+              "text": "(9/2)e^(−3)"
             },
             {
               "key": "C",
-              "text": "9e^(−3)"
+              "text": "3e^(−3)"
             },
             {
               "key": "D",
@@ -3838,17 +3838,18 @@
           ],
           "correctChoice": "A",
           "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
-          "formula": "P(X=k)=e^(−λ)λ^k/k!",
-          "howToApproach": "Exact event count: Use λ=3 for the same interval and k=2.",
-          "howToUseFormula": "Use λ=3 for the same interval and k=2.",
+          "formula": "P(X≤2)=e^(−λ)(1+λ+λ²/2)",
+          "howToApproach": "Sum the probabilities for zero, one and two events.",
+          "howToUseFormula": "Sum the probabilities for zero, one and two events.",
           "solutionSteps": [
-            "e^(−3)×3²/2!=(9/2)e^(−3)."
+            "P=e^(−3)(1+3+9/2)=(17/2)e^(−3)."
           ],
-          "finalAnswer": "(9/2)e^(−3)",
-          "commonMistake": "Include the factorial.",
+          "finalAnswer": "(17/2)e^(−3)",
+          "commonMistake": "At most two includes zero and one.",
           "verification": {
-            "method": "internal derivation and separate answer-option comparison",
-            "evidence": "Derived result matches keyed option; the four choices were reviewed in a separate pass for competing answers. External review has not been performed.",
+            "method": "internal derivation and option comparison after method-diversity revision",
+            "evidence": "P=e^(−3)(1+3+9/2)=(17/2)e^(−3).",
+            "externalReviewer": "not performed",
             "reviewDate": "2026-12-16"
           },
           "revealAfterSelection": [
@@ -3859,7 +3860,8 @@
             "solutionSteps",
             "finalAnswer",
             "commonMistake"
-          ]
+          ],
+          "previousQuestion": "Poisson mean is 3 per interval. Find probability of exactly two events."
         },
         {
           "id": "F164-3",
@@ -4122,40 +4124,44 @@
       "questions": [
         {
           "id": "F189-2",
-          "approach": "negative linear association",
-          "question": "For x=(1,2,3,4), y=(8,6,4,2), find Pearson r.",
+          "approach": "imperfect positive correlation",
+          "question": "For x=(1,2,3), y=(2,1,3), find the Pearson correlation coefficient.",
           "choices": [
             {
               "key": "A",
-              "text": "1"
-            },
-            {
-              "key": "B",
-              "text": "0"
-            },
-            {
-              "key": "C",
               "text": "−0.5"
             },
             {
+              "key": "B",
+              "text": "1"
+            },
+            {
+              "key": "C",
+              "text": "0"
+            },
+            {
               "key": "D",
-              "text": "−1"
+              "text": "0.5"
             }
           ],
           "correctChoice": "D",
           "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "r=Sxy/√(Sxx Syy)",
-          "howToApproach": "Negative linear association: Recognize exact descending linear relation y=10−2x.",
-          "howToUseFormula": "Recognize exact descending linear relation y=10−2x.",
+          "howToApproach": "Compute centered products for data that are not collinear.",
+          "howToUseFormula": "Compute centered products for data that are not collinear.",
           "solutionSteps": [
-            "Every centered y is −2 times centered x",
-            "numerator=−2Sxx, denominator=2Sxx."
+            "Means x̄=2 and ȳ=2",
+            "deviations x=(−1,0,1), y=(0,−1,1)",
+            "Sxy=1",
+            "Sxx=Syy=2",
+            "r=1/2."
           ],
-          "finalAnswer": "−1",
-          "commonMistake": "A negative slope gives negative perfect correlation.",
+          "finalAnswer": "0.5",
+          "commonMistake": "A positive association need not be a perfect linear correlation.",
           "verification": {
-            "method": "internal derivation and separate answer-option comparison",
-            "evidence": "Derived result matches keyed option; the four choices were reviewed in a separate pass for competing answers. External review has not been performed.",
+            "method": "internal derivation and option comparison after method-diversity revision",
+            "evidence": "Means x̄=2 and ȳ=2; deviations x=(−1,0,1), y=(0,−1,1); Sxy=1; Sxx=Syy=2; r=1/2.",
+            "externalReviewer": "not performed",
             "reviewDate": "2026-12-16"
           },
           "revealAfterSelection": [
@@ -4166,7 +4172,8 @@
             "solutionSteps",
             "finalAnswer",
             "commonMistake"
-          ]
+          ],
+          "previousQuestion": "For x=(1,2,3,4), y=(8,6,4,2), find Pearson r."
         },
         {
           "id": "F189-3",
