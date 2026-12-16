@@ -136,3 +136,26 @@
 #tab-vault #ve-vault-summary-row #vault-count-badge{position:static;display:inline-flex;flex:0 0 auto;margin-left:auto;padding:4px 8px;white-space:nowrap;font-size:12px!important;line-height:1.35}
 #tab-vault[data-vault-view]:not([data-vault-view="MENU"]) #ve-vault-summary-row{display:none!important}
 @media(max-width:480px){#tab-vault #ve-vault-summary-row{flex-wrap:wrap;gap:4px 8px}#tab-vault #ve-vault-summary-row #ve-vault-review-notice{flex:1 1 160px}#tab-vault #ve-vault-summary-row #vault-count-badge{margin-left:auto}}
+
+/* Use available reading width for formula and symbol definitions. */
+#vault-list .ve-formula-overview{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}
+#vault-list .ve-formula-overview>.ve-vault-symbols{margin:0}
+#vault-list .ve-formula-overview .ve-vault-symbols dl>div{padding:4px 0}
+#vault-list .ve-formula-study-sections{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+#vault-list .ve-formula-study-sections>.ve-handbook-section{margin:0;min-width:0}
+#vault-list .ve-formula-study-sections>.ve-handbook-section>summary{padding:7px 6px;min-height:44px}
+#vault-list .ve-formula-study-sections>.ve-vault-practice-actions{margin:4px 0}
+@media(min-width:1024px){
+  #main-app-shell:has(#tab-vault:not(.hidden)) #screen-container>div:first-child{width:100%;max-width:1120px}
+  #tab-vault .ve-handbook-layout{grid-template-columns:minmax(175px,23%) minmax(0,1fr);gap:12px}
+  #vault-list .ve-formula-overview:has(>.ve-vault-symbols){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  #vault-list .ve-formula-overview .ve-vault-symbols dl{grid-template-columns:minmax(0,1fr)}
+  #vault-list .ve-formula-study-sections{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  #vault-list .ve-formula-study-sections>:not(.ve-handbook-section),#vault-list .ve-formula-study-sections>.ve-handbook-section[open]{grid-column:1/-1}
+}
+@media(max-width:520px){
+  #vault-list .ve-formula-overview .ve-vault-symbols dl{grid-template-columns:minmax(0,1fr)}
+}
+.ve-vault-practice-dialog .ve-practice-header{position:sticky;top:0;z-index:2;background:#0b1b31;padding:4px 0 9px;border-bottom:1px solid #29425e}
+.ve-vault-practice-dialog .ve-practice-header .ve-practice-back{min-height:44px;padding:7px 10px}
+@media(max-width:380px){.ve-vault-practice-dialog .ve-practice-header{gap:6px!important}.ve-vault-practice-dialog .ve-practice-header h2{font-size:16px!important}}
