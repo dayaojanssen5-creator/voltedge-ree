@@ -1,0 +1,2732 @@
+{
+  "schemaVersion": 1,
+  "sourceVaultBlob": "e3484e87c1ddc8b29baa084e2fe423a3efa2c50b",
+  "questionCount": 50,
+  "status": "legacy examples internally recalculated and converted; external review and integration pending",
+  "entries": [
+    {
+      "cat": "ESAS",
+      "topic": "Materials",
+      "title": "Maximum transverse shear stress in solid beams",
+      "questions": [
+        {
+          "id": "F151-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A solid rectangular beam carries transverse shear 4000 N across area 0.02 m². Find maximum shear stress.",
+          "question": "A solid rectangular beam carries transverse shear 4000 N across area 0.02 m². Find maximum shear stress.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.20 MPa"
+            },
+            {
+              "key": "B",
+              "text": "0.30 MPa"
+            },
+            {
+              "key": "C",
+              "text": "0.60 MPa"
+            },
+            {
+              "key": "D",
+              "text": "0.03 MPa"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "τmax=3V/(2A) for rectangular section",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Maximum transverse shear stress in solid beams relationship.",
+          "howToUseFormula": "Apply τmax=3V/(2A) for rectangular section using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "3×4000/(2×0.02)=300000 Pa=0.30 MPa."
+          ],
+          "finalAnswer": "0.30 MPa",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "3×4000/(2×0.02)=300000 Pa=0.30 MPa.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Fluids",
+      "title": "Buoyant force and floating fraction",
+      "questions": [
+        {
+          "id": "F152-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A freely floating block has density 600 kg/m³ in water of density 1000 kg/m³. Find submerged fraction.",
+          "question": "A freely floating block has density 600 kg/m³ in water of density 1000 kg/m³. Find submerged fraction.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "60%"
+            },
+            {
+              "key": "B",
+              "text": "40%"
+            },
+            {
+              "key": "C",
+              "text": "100%"
+            },
+            {
+              "key": "D",
+              "text": "166.67%"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Vsub/Vtotal=ρbody/ρfluid",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Buoyant force and floating fraction relationship.",
+          "howToUseFormula": "Apply Vsub/Vtotal=ρbody/ρfluid using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "600/1000=0.60."
+          ],
+          "finalAnswer": "60%",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "600/1000=0.60.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Economics",
+      "title": "Perpetuity present worth",
+      "questions": [
+        {
+          "id": "F153-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An end-of-year perpetuity pays ₱6000 each year at effective annual interest 5%. Find present worth.",
+          "question": "An end-of-year perpetuity pays ₱6000 each year at effective annual interest 5%. Find present worth.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱30,000"
+            },
+            {
+              "key": "B",
+              "text": "₱6,300"
+            },
+            {
+              "key": "C",
+              "text": "₱126,000"
+            },
+            {
+              "key": "D",
+              "text": "₱120,000"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "P=A/i for perpetual year-end payments",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Perpetuity present worth relationship.",
+          "howToUseFormula": "Apply P=A/i for perpetual year-end payments using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "6000/0.05=120000."
+          ],
+          "finalAnswer": "₱120,000",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "6000/0.05=120000.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Economics",
+      "title": "Annuity due present and future worth",
+      "questions": [
+        {
+          "id": "F154-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Three beginning-of-year payments of ₱1000 occur at t=0,1,2, at 10% annual interest. Find present and future value at t=3.",
+          "question": "Three payments of ₱1000 occur at t=0,1,2 years, with 10% effective annual interest. Find present value at t=0 and future value at t=3.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "P0=₱2486.85; F3=₱3310"
+            },
+            {
+              "key": "B",
+              "text": "P0=₱3000; F3=₱3300"
+            },
+            {
+              "key": "C",
+              "text": "P0=₱2735.54; F3=₱3641"
+            },
+            {
+              "key": "D",
+              "text": "P0=₱3641; F3=₱2735.54"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "P0=Σ At/(1+i)^t; F3=Σ At(1+i)^(3−t)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Annuity due present and future worth relationship.",
+          "howToUseFormula": "Apply P0=Σ At/(1+i)^t; F3=Σ At(1+i)^(3−t) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "P0=1000(1+1/1.1+1/1.1²)=2735.53719",
+            "F3=1000(1.1³+1.1²+1.1)=3641."
+          ],
+          "finalAnswer": "P0=₱2735.54; F3=₱3641",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "P0=1000(1+1/1.1+1/1.1²)=2735.53719; F3=1000(1.1³+1.1²+1.1)=3641.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Economics",
+      "title": "Capital recovery and sinking fund factors",
+      "questions": [
+        {
+          "id": "F155-1",
+          "origin": "original Vault example",
+          "originalQuestion": "At 10% annually for two years, find equal end-year deposits to accumulate ₱2100.",
+          "question": "At 10% annually for two years, find equal end-year deposits to accumulate ₱2100.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱1050 per year"
+            },
+            {
+              "key": "B",
+              "text": "₱1000 per year"
+            },
+            {
+              "key": "C",
+              "text": "₱1100 per year"
+            },
+            {
+              "key": "D",
+              "text": "₱950 per year"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "A=Fi/[(1+i)^n−1]",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Capital recovery and sinking fund factors relationship.",
+          "howToUseFormula": "Apply A=Fi/[(1+i)^n−1] using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "2100×0.1/(1.1²−1)=210/0.21=1000."
+          ],
+          "finalAnswer": "₱1000 per year",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2100×0.1/(1.1²−1)=210/0.21=1000.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Algebra",
+      "title": "Equal-distance average speed",
+      "questions": [
+        {
+          "id": "F156-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Travel equal distances at 40 and 60 km/h. Find average speed.",
+          "question": "Travel equal distances at 40 and 60 km/h. Find average speed.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "48 km/h"
+            },
+            {
+              "key": "B",
+              "text": "50 km/h"
+            },
+            {
+              "key": "C",
+              "text": "40 km/h"
+            },
+            {
+              "key": "D",
+              "text": "60 km/h"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "vavg=2v1v2/(v1+v2) for equal distances",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Equal-distance average speed relationship.",
+          "howToUseFormula": "Apply vavg=2v1v2/(v1+v2) for equal distances using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "2×40×60/(40+60)=48."
+          ],
+          "finalAnswer": "48 km/h",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2×40×60/(40+60)=48.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Statistics",
+      "title": "Quadratic mean (root mean square)",
+      "questions": [
+        {
+          "id": "F157-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Find RMS of 3 and 4.",
+          "question": "Find RMS of 3 and 4.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3.5"
+            },
+            {
+              "key": "B",
+              "text": "5"
+            },
+            {
+              "key": "C",
+              "text": "12.5"
+            },
+            {
+              "key": "D",
+              "text": "3.5355"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "RMS=√(Σxi²/n)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Quadratic mean (root mean square) relationship.",
+          "howToUseFormula": "Apply RMS=√(Σxi²/n) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "√[(9+16)/2]=√12.5=3.53553."
+          ],
+          "finalAnswer": "3.5355",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "√[(9+16)/2]=√12.5=3.53553.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Radius of curvature of a graph",
+      "questions": [
+        {
+          "id": "F158-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Find radius of curvature of y=x² at x=0.",
+          "question": "Find radius of curvature of y=x² at x=0.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "0"
+            },
+            {
+              "key": "C",
+              "text": "0.5"
+            },
+            {
+              "key": "D",
+              "text": "1"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "R=(1+y′²)^(3/2)/magnitude(y″)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Radius of curvature of a graph relationship.",
+          "howToUseFormula": "Apply R=(1+y′²)^(3/2)/magnitude(y″) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "At x=0, y′=0 and y″=2",
+            "R=1/2."
+          ],
+          "finalAnswer": "0.5",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "At x=0, y′=0 and y″=2; R=1/2.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Differential equations",
+      "title": "Newton's law of cooling",
+      "questions": [
+        {
+          "id": "F159-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An object at 80°C cools in a 20°C room with k=0.1/min. Find temperature after 10 min.",
+          "question": "An object initially at 80°C cools according to Newton's law in a constant 20°C room with k=0.1/min. Find its temperature after 10 min.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "29.43°C"
+            },
+            {
+              "key": "B",
+              "text": "42.07°C"
+            },
+            {
+              "key": "C",
+              "text": "49.43°C"
+            },
+            {
+              "key": "D",
+              "text": "60.00°C"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "T=Ta+(T0−Ta)e^(−kt)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Newton's law of cooling relationship.",
+          "howToUseFormula": "Apply T=Ta+(T0−Ta)e^(−kt) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "20+60e⁻¹=42.0728°C."
+          ],
+          "finalAnswer": "42.07°C",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "20+60e⁻¹=42.0728°C.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Linear algebra",
+      "title": "Eigenvalues of a square matrix",
+      "questions": [
+        {
+          "id": "F160-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Find eigenvalues of a diagonal 2×2 matrix with diagonal entries 2 and 5.",
+          "question": "Find eigenvalues of a diagonal 2×2 matrix with diagonal entries 2 and 5.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2 and 5"
+            },
+            {
+              "key": "B",
+              "text": "−2 and −5"
+            },
+            {
+              "key": "C",
+              "text": "0 and 7"
+            },
+            {
+              "key": "D",
+              "text": "1 and 10"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Eigenvalues of diagonal matrix are diagonal elements",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Eigenvalues of a square matrix relationship.",
+          "howToUseFormula": "Apply Eigenvalues of diagonal matrix are diagonal elements using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Characteristic equation (2−λ)(5−λ)=0."
+          ],
+          "finalAnswer": "2 and 5",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Characteristic equation (2−λ)(5−λ)=0.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Gradient and directional derivative",
+      "questions": [
+        {
+          "id": "F161-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Find directional derivative of f=x²+y² at (1,2) along unit vector (0,1).",
+          "question": "Find directional derivative of f=x²+y² at (1,2) along unit vector (0,1).",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "√20"
+            },
+            {
+              "key": "C",
+              "text": "6"
+            },
+            {
+              "key": "D",
+              "text": "4"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Du f=∇f·u",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Gradient and directional derivative relationship.",
+          "howToUseFormula": "Apply Du f=∇f·u using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "∇f at (1,2)=(2,4)",
+            "dot with (0,1)=4."
+          ],
+          "finalAnswer": "4",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "∇f at (1,2)=(2,4); dot with (0,1)=4.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Calculus",
+      "title": "Divergence and curl of a vector field",
+      "questions": [
+        {
+          "id": "F162-1",
+          "origin": "original Vault example",
+          "originalQuestion": "For F=(2x,3y,4z), find divergence and curl.",
+          "question": "For F=(2x,3y,4z), find divergence and curl.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Divergence=0; curl=(2,3,4)"
+            },
+            {
+              "key": "B",
+              "text": "Divergence=9; curl=(2,3,4)"
+            },
+            {
+              "key": "C",
+              "text": "Divergence=9; curl=(0,0,0)"
+            },
+            {
+              "key": "D",
+              "text": "Divergence=24; curl=(0,0,0)"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "∇·F=sum of diagonal partials; ∇×F=cross-partial differences",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Divergence and curl of a vector field relationship.",
+          "howToUseFormula": "Apply ∇·F=sum of diagonal partials; ∇×F=cross-partial differences using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Divergence=2+3+4=9",
+            "all cross-partials are zero."
+          ],
+          "finalAnswer": "Divergence=9; curl=(0,0,0)",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Divergence=2+3+4=9; all cross-partials are zero.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Probability",
+      "title": "Conditional probability and multiplication rule",
+      "questions": [
+        {
+          "id": "F163-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Given P(A∩B)=0.12 and P(B)=0.30, find P(A|B).",
+          "question": "Given P(A∩B)=0.12 and P(B)=0.30, find P(A|B).",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.036"
+            },
+            {
+              "key": "B",
+              "text": "0.40"
+            },
+            {
+              "key": "C",
+              "text": "0.18"
+            },
+            {
+              "key": "D",
+              "text": "2.50"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "P(A given B)=P(A∩B)/P(B)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Conditional probability and multiplication rule relationship.",
+          "howToUseFormula": "Apply P(A given B)=P(A∩B)/P(B) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "0.12/0.30=0.40."
+          ],
+          "finalAnswer": "0.40",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "0.12/0.30=0.40.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Probability",
+      "title": "Poisson distribution",
+      "questions": [
+        {
+          "id": "F164-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Independent events occur at mean 2 per hour under a Poisson model. Find probability of zero in one hour.",
+          "question": "Independent events occur at mean 2 per hour under a Poisson model. Find probability of zero in one hour.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "e⁻²≈0.1353"
+            },
+            {
+              "key": "B",
+              "text": "0.2707"
+            },
+            {
+              "key": "C",
+              "text": "1−e⁻²≈0.8647"
+            },
+            {
+              "key": "D",
+              "text": "0.5"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "P(X=k)=e^(−λ)λ^k/k!",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Poisson distribution relationship.",
+          "howToUseFormula": "Apply P(X=k)=e^(−λ)λ^k/k! using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "λ=2,k=0",
+            "e⁻²×1/1=0.135335."
+          ],
+          "finalAnswer": "e⁻²≈0.1353",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "λ=2,k=0; e⁻²×1/1=0.135335.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Probability",
+      "title": "Multinomial distribution",
+      "questions": [
+        {
+          "id": "F165-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Three independent trials have category probabilities 0.2,0.3,0.5. Find probability of one result in each category.",
+          "question": "Three independent trials have category probabilities 0.2,0.3,0.5. Find probability of one result in each category.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.03"
+            },
+            {
+              "key": "B",
+              "text": "0.36"
+            },
+            {
+              "key": "C",
+              "text": "0.50"
+            },
+            {
+              "key": "D",
+              "text": "0.18"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "P=n!/(∏ni!) ×∏pi^ni",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Multinomial distribution relationship.",
+          "howToUseFormula": "Apply P=n!/(∏ni!) ×∏pi^ni using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "3!×0.2×0.3×0.5=6×0.03=0.18."
+          ],
+          "finalAnswer": "0.18",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "3!×0.2×0.3×0.5=6×0.03=0.18.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "Thevenin and Norton source equivalence",
+      "questions": [
+        {
+          "id": "F166-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A linear network has open-circuit voltage 18 V and short-circuit current 3 A. Find equivalent resistance.",
+          "question": "A linear network has open-circuit terminal voltage 18 V and short-circuit current 3 A directed from its positive terminal into the short. Find Thévenin equivalent resistance.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "54 Ω"
+            },
+            {
+              "key": "B",
+              "text": "1/6 Ω"
+            },
+            {
+              "key": "C",
+              "text": "6 Ω"
+            },
+            {
+              "key": "D",
+              "text": "15 Ω"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "Rth=Voc/Isc for consistent port references and nonzero Isc",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Thevenin and Norton source equivalence relationship.",
+          "howToUseFormula": "Apply Rth=Voc/Isc for consistent port references and nonzero Isc using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "18/3=6 Ω."
+          ],
+          "finalAnswer": "6 Ω",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "18/3=6 Ω.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electronics",
+      "title": "Ideal full-wave bridge rectifier average voltage",
+      "questions": [
+        {
+          "id": "F167-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An ideal bridge receives a sinusoid with peak 20 V. Find mean output.",
+          "question": "An ideal unfiltered full-wave bridge rectifier with resistive load receives a sinusoidal input of peak 20 V. Find mean output over one period.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "14.142 V"
+            },
+            {
+              "key": "B",
+              "text": "12.732 V"
+            },
+            {
+              "key": "C",
+              "text": "20 V"
+            },
+            {
+              "key": "D",
+              "text": "0 V"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "Vdc=2Vm/π for ideal unfiltered full-wave rectification",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Ideal full-wave bridge rectifier average voltage relationship.",
+          "howToUseFormula": "Apply Vdc=2Vm/π for ideal unfiltered full-wave rectification using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "2×20/π=12.732395 V."
+          ],
+          "finalAnswer": "12.732 V",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2×20/π=12.732395 V.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electronic communications",
+      "title": "AM modulation index and sidebands",
+      "questions": [
+        {
+          "id": "F168-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Envelope maximum and minimum are 8 V and 2 V. Find modulation index.",
+          "question": "A conventional single-tone AM wave without overmodulation has envelope maximum 8 V and minimum 2 V. Find modulation index.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.6 or 60%"
+            },
+            {
+              "key": "B",
+              "text": "0.75 or 75%"
+            },
+            {
+              "key": "C",
+              "text": "0.25 or 25%"
+            },
+            {
+              "key": "D",
+              "text": "1.0 or 100%"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "m=(Vmax−Vmin)/(Vmax+Vmin)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate AM modulation index and sidebands relationship.",
+          "howToUseFormula": "Apply m=(Vmax−Vmin)/(Vmax+Vmin) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "(8−2)/(8+2)=6/10=0.6."
+          ],
+          "finalAnswer": "0.6 or 60%",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "(8−2)/(8+2)=6/10=0.6.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Industrial electronics",
+      "title": "Ideal buck converter duty ratio",
+      "questions": [
+        {
+          "id": "F169-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An ideal buck converts 48 V to 12 V. Find duty ratio.",
+          "question": "An ideal buck converter operates in continuous conduction and steady state with 48 V input and 12 V output. Find duty ratio.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.75 or 75%"
+            },
+            {
+              "key": "B",
+              "text": "0.50 or 50%"
+            },
+            {
+              "key": "C",
+              "text": "0.125 or 12.5%"
+            },
+            {
+              "key": "D",
+              "text": "0.25 or 25%"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "D=Vo/Vin for ideal CCM buck",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Ideal buck converter duty ratio relationship.",
+          "howToUseFormula": "Apply D=Vo/Vin for ideal CCM buck using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "12/48=0.25."
+          ],
+          "finalAnswer": "0.25 or 25%",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "12/48=0.25.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electrical apparatus and devices",
+      "title": "Circuit breaker three-phase apparent interrupting power",
+      "questions": [
+        {
+          "id": "F170-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A symmetrical fault is 10 kA at 13.8 kV. Find fault MVA.",
+          "question": "A balanced symmetrical three-phase fault has RMS line current 10 kA at an 13.8 kV line-to-line voltage basis. Find apparent fault power in MVA.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "138 MVA"
+            },
+            {
+              "key": "B",
+              "text": "79.674 MVA"
+            },
+            {
+              "key": "C",
+              "text": "239.023 MVA"
+            },
+            {
+              "key": "D",
+              "text": "414 MVA"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "Ssc=√3 VLL Isc",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Circuit breaker three-phase apparent interrupting power relationship.",
+          "howToUseFormula": "Apply Ssc=√3 VLL Isc using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "√3×13.8×10=239.023 MVA."
+          ],
+          "finalAnswer": "239.023 MVA",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "√3×13.8×10=239.023 MVA.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Instrumentation",
+      "title": "Measurement error and percentage error",
+      "questions": [
+        {
+          "id": "F171-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An instrument reads 102 V when reference is 100 V. Find signed percentage error.",
+          "question": "An instrument reads 102 V when reference is 100 V. Find signed percentage error.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−2%"
+            },
+            {
+              "key": "B",
+              "text": "+2%"
+            },
+            {
+              "key": "C",
+              "text": "+1.96%"
+            },
+            {
+              "key": "D",
+              "text": "+0.02%"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "e%=100(measured−reference)/reference",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Measurement error and percentage error relationship.",
+          "howToUseFormula": "Apply e%=100(measured−reference)/reference using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "100(102−100)/100=2%."
+          ],
+          "finalAnswer": "+2%",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "100(102−100)/100=2%.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Instrumentation",
+      "title": "Current transformer ratio (ideal)",
+      "questions": [
+        {
+          "id": "F172-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 200:5 A CT carries 120 A primary. Find ideal secondary current.",
+          "question": "A 200:5 A CT carries 120 A primary. Find ideal secondary current.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3 A"
+            },
+            {
+              "key": "B",
+              "text": "5 A"
+            },
+            {
+              "key": "C",
+              "text": "120 A"
+            },
+            {
+              "key": "D",
+              "text": "1.2 A"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Is=Ip×(rated Is/rated Ip)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Current transformer ratio (ideal) relationship.",
+          "howToUseFormula": "Apply Is=Ip×(rated Is/rated Ip) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "120×5/200=3 A."
+          ],
+          "finalAnswer": "3 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "120×5/200=3 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Feedback control systems",
+      "title": "Negative-feedback closed-loop gain",
+      "questions": [
+        {
+          "id": "F173-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Forward gain 12 and feedback gain 0.25. Find closed-loop gain.",
+          "question": "Forward gain 12 and feedback gain 0.25. Find closed-loop gain.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4"
+            },
+            {
+              "key": "B",
+              "text": "12"
+            },
+            {
+              "key": "C",
+              "text": "48"
+            },
+            {
+              "key": "D",
+              "text": "3"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "T=G/(1+GH)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Negative-feedback closed-loop gain relationship.",
+          "howToUseFormula": "Apply T=G/(1+GH) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "12/(1+12×0.25)=12/4=3."
+          ],
+          "finalAnswer": "3",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "12/(1+12×0.25)=12/4=3.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Feedback control systems",
+      "title": "Second-order damping ratio and natural frequency",
+      "questions": [
+        {
+          "id": "F174-1",
+          "origin": "original Vault example",
+          "originalQuestion": "For denominator s²+6s+25 find ωn and ζ.",
+          "question": "For denominator s²+6s+25 find ωn and ζ.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "ωn=25 rad/s; ζ=0.12"
+            },
+            {
+              "key": "B",
+              "text": "ωn=5 rad/s; ζ=1.2"
+            },
+            {
+              "key": "C",
+              "text": "ωn=5 rad/s; ζ=0.6"
+            },
+            {
+              "key": "D",
+              "text": "ωn=6 rad/s; ζ=0.5"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "ωn=√c; ζ=b/(2ωn) for s²+bs+c",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Second-order damping ratio and natural frequency relationship.",
+          "howToUseFormula": "Apply ωn=√c; ζ=b/(2ωn) for s²+bs+c using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "ωn=√25=5",
+            "ζ=6/(2×5)=0.6."
+          ],
+          "finalAnswer": "ωn=5 rad/s; ζ=0.6",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "ωn=√25=5; ζ=6/(2×5)=0.6.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Research methods",
+      "title": "Relative experimental discrepancy",
+      "questions": [
+        {
+          "id": "F175-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Measured efficiency is 0.72 and reference is 0.80. Find relative discrepancy.",
+          "question": "Measured efficiency is 0.72 and reference is 0.80. Find relative discrepancy.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8%"
+            },
+            {
+              "key": "B",
+              "text": "10%"
+            },
+            {
+              "key": "C",
+              "text": "11.11%"
+            },
+            {
+              "key": "D",
+              "text": "90%"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "Discrepancy=100 magnitude(obs−ref)/magnitude(ref)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Relative experimental discrepancy relationship.",
+          "howToUseFormula": "Apply Discrepancy=100 magnitude(obs−ref)/magnitude(ref) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "100×0.08/0.80=10%."
+          ],
+          "finalAnswer": "10%",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "100×0.08/0.80=10%.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Three-phase distribution transformer rated current",
+      "questions": [
+        {
+          "id": "F176-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 500 kVA three-phase transformer has 400 V secondary. Find rated line current.",
+          "question": "A 500 kVA three-phase transformer has 400 V secondary. Find rated line current.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "721.69 A"
+            },
+            {
+              "key": "B",
+              "text": "1250 A"
+            },
+            {
+              "key": "C",
+              "text": "416.67 A"
+            },
+            {
+              "key": "D",
+              "text": "2165.06 A"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "IL=S/(√3 VLL)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Three-phase distribution transformer rated current relationship.",
+          "howToUseFormula": "Apply IL=S/(√3 VLL) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "500000/(√3×400)=721.6878 A."
+          ],
+          "finalAnswer": "721.69 A",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "500000/(√3×400)=721.6878 A.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Chemistry",
+      "title": "Battery charge and stored energy estimate",
+      "questions": [
+        {
+          "id": "F177-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A battery rated 12 V, 20 Ah has what nominal energy?",
+          "question": "A battery rated 12 V, 20 Ah has what nominal energy?",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "240 W"
+            },
+            {
+              "key": "B",
+              "text": "20 Wh"
+            },
+            {
+              "key": "C",
+              "text": "32 Wh"
+            },
+            {
+              "key": "D",
+              "text": "240 Wh"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "Enom≈Vnom×Ah",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Battery charge and stored energy estimate relationship.",
+          "howToUseFormula": "Apply Enom≈Vnom×Ah using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "12×20=240 Wh."
+          ],
+          "finalAnswer": "240 Wh",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "12×20=240 Wh.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Chemistry",
+      "title": "Solar cell conversion efficiency",
+      "questions": [
+        {
+          "id": "F178-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Irradiance 800 W/m² on 2 m² yields 240 W. Find efficiency.",
+          "question": "Irradiance 800 W/m² on 2 m² yields 240 W. Find efficiency.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "30%"
+            },
+            {
+              "key": "B",
+              "text": "7.5%"
+            },
+            {
+              "key": "C",
+              "text": "15%"
+            },
+            {
+              "key": "D",
+              "text": "60%"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "η=Pout/(GA)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Solar cell conversion efficiency relationship.",
+          "howToUseFormula": "Apply η=Pout/(GA) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "240/(800×2)=0.15."
+          ],
+          "finalAnswer": "15%",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "240/(800×2)=0.15.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Physics",
+      "title": "Thin lens equation and signed magnification",
+      "questions": [
+        {
+          "id": "F179-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A converging lens f=10 cm has object 30 cm away. Find image distance.",
+          "question": "A converging thin lens with focal length +10 cm has a real object 30 cm away. Use the real-is-positive convention and find signed image distance.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−15 cm"
+            },
+            {
+              "key": "B",
+              "text": "15 cm"
+            },
+            {
+              "key": "C",
+              "text": "7.5 cm"
+            },
+            {
+              "key": "D",
+              "text": "40 cm"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "1/di=1/f−1/do",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Thin lens equation and signed magnification relationship.",
+          "howToUseFormula": "Apply 1/di=1/f−1/do using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "1/10−1/30=1/15",
+            "di=15 cm."
+          ],
+          "finalAnswer": "15 cm",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1/10−1/30=1/15; di=15 cm.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Computer programming",
+      "title": "Unsigned binary positional value",
+      "questions": [
+        {
+          "id": "F180-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Convert binary 10110 to decimal.",
+          "question": "Convert binary 10110 to decimal.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "22"
+            },
+            {
+              "key": "B",
+              "text": "26"
+            },
+            {
+              "key": "C",
+              "text": "18"
+            },
+            {
+              "key": "D",
+              "text": "24"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "N=Σ bi2^i",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Unsigned binary positional value relationship.",
+          "howToUseFormula": "Apply N=Σ bi2^i using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "10110₂=16+0+4+2+0=22."
+          ],
+          "finalAnswer": "22",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "10110₂=16+0+4+2+0=22.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Microprocessor systems",
+      "title": "Clock period and instruction execution time",
+      "questions": [
+        {
+          "id": "F181-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 20 MHz processor executes a task in 1000 clock cycles. Find execution time.",
+          "question": "A 20 MHz processor executes a task in 1000 clock cycles. Find execution time.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "20 μs"
+            },
+            {
+              "key": "B",
+              "text": "50 ns"
+            },
+            {
+              "key": "C",
+              "text": "0.5 ms"
+            },
+            {
+              "key": "D",
+              "text": "50 μs"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "t=Ncycles/f",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Clock period and instruction execution time relationship.",
+          "howToUseFormula": "Apply t=Ncycles/f using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "1000/(20×10⁶)=5×10⁻⁵ s=50 μs."
+          ],
+          "finalAnswer": "50 μs",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "1000/(20×10⁶)=5×10⁻⁵ s=50 μs.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Logic circuits and switching theory",
+      "title": "Boolean identities and De Morgan laws",
+      "questions": [
+        {
+          "id": "F182-1",
+          "origin": "original Vault example",
+          "originalQuestion": "For A=1 and B=0 find NOT(A AND B).",
+          "question": "For Boolean inputs A=1 and B=0, evaluate NOT(A AND B).",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0"
+            },
+            {
+              "key": "B",
+              "text": "A"
+            },
+            {
+              "key": "C",
+              "text": "1"
+            },
+            {
+              "key": "D",
+              "text": "B"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "NAND=NOT(A AND B)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Boolean identities and De Morgan laws relationship.",
+          "howToUseFormula": "Apply NAND=NOT(A AND B) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "A AND B=1 AND 0=0",
+            "NOT 0=1."
+          ],
+          "finalAnswer": "1",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "A AND B=1 AND 0=0; NOT 0=1.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Microprocessor systems",
+      "title": "Ideal ADC quantization step",
+      "questions": [
+        {
+          "id": "F183-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A 10-bit ADC has a 5 V input span. Find quantization step.",
+          "question": "An ideal 10-bit ADC has a 5 V input span. Using quantization step Δ=span/2^N, find Δ.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "5 mV"
+            },
+            {
+              "key": "B",
+              "text": "4.8828125 mV"
+            },
+            {
+              "key": "C",
+              "text": "9.765625 mV"
+            },
+            {
+              "key": "D",
+              "text": "0.48828125 mV"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "Δ=span/2^N (stipulated)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Ideal ADC quantization step relationship.",
+          "howToUseFormula": "Apply Δ=span/2^N (stipulated) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "5/1024=0.0048828125 V."
+          ],
+          "finalAnswer": "4.8828125 mV",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "5/1024=0.0048828125 V.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Environmental science",
+      "title": "Pollutant mass flow rate",
+      "questions": [
+        {
+          "id": "F184-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Water flows at 2 L/s with concentration 15 mg/L. Find pollutant mass flow.",
+          "question": "Water flows at 2 L/s with concentration 15 mg/L. Find pollutant mass flow.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "30 mg/s"
+            },
+            {
+              "key": "B",
+              "text": "7.5 mg/s"
+            },
+            {
+              "key": "C",
+              "text": "0.03 mg/s"
+            },
+            {
+              "key": "D",
+              "text": "300 mg/s"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "ṁ=CQ",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Pollutant mass flow rate relationship.",
+          "howToUseFormula": "Apply ṁ=CQ using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "15 mg/L×2 L/s=30 mg/s."
+          ],
+          "finalAnswer": "30 mg/s",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "15 mg/L×2 L/s=30 mg/s.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Materials",
+      "title": "Thermal expansion and constrained stress",
+      "questions": [
+        {
+          "id": "F185-1",
+          "origin": "original Vault example",
+          "originalQuestion": "A free 2 m steel bar with α=12×10⁻⁶/K is heated 50 K. Find elongation.",
+          "question": "A free 2 m steel bar with α=12×10⁻⁶/K is heated 50 K. Find elongation.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.12 mm"
+            },
+            {
+              "key": "B",
+              "text": "12 mm"
+            },
+            {
+              "key": "C",
+              "text": "0.6 mm"
+            },
+            {
+              "key": "D",
+              "text": "1.2 mm"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "ΔL=αLΔT",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Thermal expansion and constrained stress relationship.",
+          "howToUseFormula": "Apply ΔL=αLΔT using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "12×10⁻⁶×2×50=0.0012 m."
+          ],
+          "finalAnswer": "1.2 mm",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "12×10⁻⁶×2×50=0.0012 m.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Project management",
+      "title": "PERT expected activity duration and variance",
+      "questions": [
+        {
+          "id": "F186-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Activity estimates are 2, 5, 8 days. Find expected duration and variance.",
+          "question": "PERT activity estimates are optimistic 2, most likely 5 and pessimistic 8 days. Find standard PERT expected duration and variance.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "5 days; 6 days²"
+            },
+            {
+              "key": "B",
+              "text": "5 days; 36 days²"
+            },
+            {
+              "key": "C",
+              "text": "5 days; 1 day²"
+            },
+            {
+              "key": "D",
+              "text": "6 days; 1 day²"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "te=(a+4m+b)/6; variance=[(b−a)/6]²",
+          "howToApproach": "Identify the requested quantity and choose the appropriate PERT expected activity duration and variance relationship.",
+          "howToUseFormula": "Apply te=(a+4m+b)/6; variance=[(b−a)/6]² using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "(2+20+8)/6=5 days",
+            "[(8−2)/6]²=1 day²."
+          ],
+          "finalAnswer": "5 days; 1 day²",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "(2+20+8)/6=5 days; [(8−2)/6]²=1 day².",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Project management",
+      "title": "Critical path total float",
+      "questions": [
+        {
+          "id": "F187-1",
+          "origin": "original Vault example",
+          "originalQuestion": "An activity begins at earliest day 4 and latest day 7. Find total float.",
+          "question": "An activity has earliest start day 4 and latest start day 7. Find total float.",
+          "revision": "clarified standalone assumptions",
+          "choices": [
+            {
+              "key": "A",
+              "text": "11 days"
+            },
+            {
+              "key": "B",
+              "text": "3 days"
+            },
+            {
+              "key": "C",
+              "text": "4 days"
+            },
+            {
+              "key": "D",
+              "text": "7 days"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "TF=LS−ES",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Critical path total float relationship.",
+          "howToUseFormula": "Apply TF=LS−ES using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "7−4=3 days."
+          ],
+          "finalAnswer": "3 days",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "7−4=3 days.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Technopreneurship",
+      "title": "Contribution margin and operating profit",
+      "questions": [
+        {
+          "id": "F188-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Sell 100 units at ₱80, variable cost ₱50 each and fixed costs ₱1,000. Find operating profit.",
+          "question": "Sell 100 units at ₱80, variable cost ₱50 each and fixed costs ₱1,000. Find operating profit.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱2000"
+            },
+            {
+              "key": "B",
+              "text": "₱3000"
+            },
+            {
+              "key": "C",
+              "text": "₱8000"
+            },
+            {
+              "key": "D",
+              "text": "₱5000"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "Profit=Q(p−v)−F",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Contribution margin and operating profit relationship.",
+          "howToUseFormula": "Apply Profit=Q(p−v)−F using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "100(80−50)−1000=3000−1000=2000."
+          ],
+          "finalAnswer": "₱2000",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "100(80−50)−1000=3000−1000=2000.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Engineering data analysis",
+      "title": "Pearson correlation coefficient",
+      "questions": [
+        {
+          "id": "F189-1",
+          "origin": "original Vault example",
+          "originalQuestion": "For x=(1,2,3) and y=(2,4,6), find r.",
+          "question": "For x=(1,2,3) and y=(2,4,6), find r.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−1"
+            },
+            {
+              "key": "B",
+              "text": "0"
+            },
+            {
+              "key": "C",
+              "text": "0.5"
+            },
+            {
+              "key": "D",
+              "text": "1"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "r=Sxy/√(Sxx Syy)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Pearson correlation coefficient relationship.",
+          "howToUseFormula": "Apply r=Sxy/√(Sxx Syy) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "Centered x values (−1,0,1), y (−2,0,2)",
+            "Sxy=4, Sxx=2, Syy=8",
+            "r=4/4=1."
+          ],
+          "finalAnswer": "1",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "Centered x values (−1,0,1), y (−2,0,2); Sxy=4, Sxx=2, Syy=8; r=4/4=1.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Engineering data analysis",
+      "title": "Simple least-squares linear regression",
+      "questions": [
+        {
+          "id": "F190-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Data (1,3),(2,5),(3,7). Find fitted line.",
+          "question": "Data (1,3),(2,5),(3,7). Find fitted line.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "ŷ=2+x"
+            },
+            {
+              "key": "B",
+              "text": "ŷ=2x"
+            },
+            {
+              "key": "C",
+              "text": "ŷ=1+2x"
+            },
+            {
+              "key": "D",
+              "text": "ŷ=3+x"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "b=Sxy/Sxx; a=ȳ−bx̄",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Simple least-squares linear regression relationship.",
+          "howToUseFormula": "Apply b=Sxy/Sxx; a=ȳ−bx̄ using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "x̄=2,ȳ=5",
+            "Sxy=4,Sxx=2",
+            "b=2,a=1."
+          ],
+          "finalAnswer": "ŷ=1+2x",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "x̄=2,ȳ=5; Sxy=4,Sxx=2; b=2,a=1.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Engineering data analysis",
+      "title": "Confidence interval for population mean (unknown variance)",
+      "questions": [
+        {
+          "id": "F191-1",
+          "origin": "original Vault example",
+          "originalQuestion": "n=25, mean 40, s=5, and t critical 2.064. Find margin of error.",
+          "question": "n=25, mean 40, s=5, and t critical 2.064. Find margin of error.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10.32"
+            },
+            {
+              "key": "B",
+              "text": "2.064"
+            },
+            {
+              "key": "C",
+              "text": "0.4128"
+            },
+            {
+              "key": "D",
+              "text": "5"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "ME=t* s/√n",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Confidence interval for population mean (unknown variance) relationship.",
+          "howToUseFormula": "Apply ME=t* s/√n using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "2.064×5/5=2.064."
+          ],
+          "finalAnswer": "2.064",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "2.064×5/5=2.064.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Engineering data analysis",
+      "title": "One-sample t statistic",
+      "questions": [
+        {
+          "id": "F192-1",
+          "origin": "original Vault example",
+          "originalQuestion": "n=16, sample mean 52, SD 8, null mean 48. Find t.",
+          "question": "n=16, sample mean 52, SD 8, null mean 48. Find t.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "0.5"
+            },
+            {
+              "key": "C",
+              "text": "−2"
+            },
+            {
+              "key": "D",
+              "text": "8"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "t=(x̄−μ0)/(s/√n)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate One-sample t statistic relationship.",
+          "howToUseFormula": "Apply t=(x̄−μ0)/(s/√n) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "(52−48)/(8/4)=4/2=2."
+          ],
+          "finalAnswer": "2",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "(52−48)/(8/4)=4/2=2.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Engineering data analysis",
+      "title": "One-way ANOVA F statistic",
+      "questions": [
+        {
+          "id": "F193-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Three groups, 15 observations, SSB=40, SSW=24. Find F.",
+          "question": "Three groups, 15 observations, SSB=40, SSW=24. Find F.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "5/3"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "20"
+            },
+            {
+              "key": "D",
+              "text": "10"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "F=(SSB/dfB)/(SSW/dfW)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate One-way ANOVA F statistic relationship.",
+          "howToUseFormula": "Apply F=(SSB/dfB)/(SSW/dfW) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "dfB=3−1=2",
+            "dfW=15−3=12",
+            "MSB=20, MSW=2",
+            "F=10."
+          ],
+          "finalAnswer": "10",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "dfB=3−1=2; dfW=15−3=12; MSB=20, MSW=2; F=10.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Numerical methods",
+      "title": "Bisection root iteration",
+      "questions": [
+        {
+          "id": "F194-1",
+          "origin": "original Vault example",
+          "originalQuestion": "For f(x)=x²−2 on [1,2], find first midpoint and next bracket.",
+          "question": "For f(x)=x²−2 on [1,2], find first midpoint and next bracket.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Midpoint 1.5; next [1.5,2]"
+            },
+            {
+              "key": "B",
+              "text": "Midpoint 1; next [1,2]"
+            },
+            {
+              "key": "C",
+              "text": "Midpoint 1.5; next [1,1.5]"
+            },
+            {
+              "key": "D",
+              "text": "Midpoint 2; next [1,2]"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "m=(a+b)/2; retain opposite-sign endpoints",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Bisection root iteration relationship.",
+          "howToUseFormula": "Apply m=(a+b)/2; retain opposite-sign endpoints using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "m=1.5",
+            "f(1)=−1, f(1.5)=0.25",
+            "retain [1,1.5]."
+          ],
+          "finalAnswer": "Midpoint 1.5; next [1,1.5]",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "m=1.5; f(1)=−1, f(1.5)=0.25; retain [1,1.5].",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Numerical methods",
+      "title": "Newton-Raphson iteration",
+      "questions": [
+        {
+          "id": "F195-1",
+          "origin": "original Vault example",
+          "originalQuestion": "For f(x)=x²−10, start at x0=3. Find next estimate.",
+          "question": "For f(x)=x²−10, start at x0=3. Find next estimate.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3.333333"
+            },
+            {
+              "key": "B",
+              "text": "3.166667"
+            },
+            {
+              "key": "C",
+              "text": "2.833333"
+            },
+            {
+              "key": "D",
+              "text": "3.000000"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "xnext=x−f(x)/f′(x)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Newton-Raphson iteration relationship.",
+          "howToUseFormula": "Apply xnext=x−f(x)/f′(x) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "f(3)=−1, f′(3)=6",
+            "3−(−1)/6=19/6."
+          ],
+          "finalAnswer": "3.166667",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "f(3)=−1, f′(3)=6; 3−(−1)/6=19/6.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Numerical methods",
+      "title": "Secant method iteration",
+      "questions": [
+        {
+          "id": "F196-1",
+          "origin": "original Vault example",
+          "originalQuestion": "For f(x)=x²−4 use x0=1, x1=3. Find x2.",
+          "question": "For f(x)=x²−4 use x0=1, x1=3. Find x2.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.75"
+            },
+            {
+              "key": "B",
+              "text": "2.25"
+            },
+            {
+              "key": "C",
+              "text": "2.00"
+            },
+            {
+              "key": "D",
+              "text": "1.50"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "x2=x1−f(x1)(x1−x0)/(f(x1)−f(x0))",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Secant method iteration relationship.",
+          "howToUseFormula": "Apply x2=x1−f(x1)(x1−x0)/(f(x1)−f(x0)) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "f(1)=−3,f(3)=5",
+            "3−5(3−1)/(5+3)=1.75."
+          ],
+          "finalAnswer": "1.75",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "f(1)=−3,f(3)=5; 3−5(3−1)/(5+3)=1.75.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Numerical methods",
+      "title": "Composite trapezoidal quadrature",
+      "questions": [
+        {
+          "id": "F197-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Approximate integral of x² from 0 to 2 using n=2.",
+          "question": "Approximate integral of x² from 0 to 2 using n=2.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8/3"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "4"
+            },
+            {
+              "key": "D",
+              "text": "3"
+            }
+          ],
+          "correctChoice": "D",
+          "formula": "T=h[(f0+fn)/2+Σ interior f]",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Composite trapezoidal quadrature relationship.",
+          "howToUseFormula": "Apply T=h[(f0+fn)/2+Σ interior f] using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "h=1",
+            "f0=0,f1=1,f2=4",
+            "T=1[(0+4)/2+1]=3."
+          ],
+          "finalAnswer": "3",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "h=1; f0=0,f1=1,f2=4; T=1[(0+4)/2+1]=3.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Numerical methods",
+      "title": "Composite Simpson one-third quadrature",
+      "questions": [
+        {
+          "id": "F198-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Integrate x² from 0 to 2 with n=2.",
+          "question": "Integrate x² from 0 to 2 with n=2.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "8/3"
+            },
+            {
+              "key": "D",
+              "text": "4"
+            }
+          ],
+          "correctChoice": "C",
+          "formula": "S=(h/3)(f0+4f1+f2)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Composite Simpson one-third quadrature relationship.",
+          "howToUseFormula": "Apply S=(h/3)(f0+4f1+f2) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "h=1",
+            "(0+4+4)/3=8/3."
+          ],
+          "finalAnswer": "8/3",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "h=1; (0+4+4)/3=8/3.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Numerical methods",
+      "title": "Euler method for ordinary differential equations",
+      "questions": [
+        {
+          "id": "F199-1",
+          "origin": "original Vault example",
+          "originalQuestion": "For y′=x+y, y(0)=1, use h=0.1 to estimate y(0.1).",
+          "question": "For y′=x+y, y(0)=1, use h=0.1 to estimate y(0.1).",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.2"
+            },
+            {
+              "key": "B",
+              "text": "1.1"
+            },
+            {
+              "key": "C",
+              "text": "1.0"
+            },
+            {
+              "key": "D",
+              "text": "0.9"
+            }
+          ],
+          "correctChoice": "B",
+          "formula": "y1=y0+h f(x0,y0)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Euler method for ordinary differential equations relationship.",
+          "howToUseFormula": "Apply y1=y0+h f(x0,y0) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "f(0,1)=1",
+            "y1=1+0.1×1=1.1."
+          ],
+          "finalAnswer": "1.1",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "f(0,1)=1; y1=1+0.1×1=1.1.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    },
+    {
+      "cat": "MATH",
+      "topic": "Numerical methods",
+      "title": "Linear interpolation",
+      "questions": [
+        {
+          "id": "F200-1",
+          "origin": "original Vault example",
+          "originalQuestion": "Values at x=2 and 6 are 10 and 30. Estimate at x=3.",
+          "question": "Values at x=2 and 6 are 10 and 30. Estimate at x=3.",
+          "revision": "retained",
+          "choices": [
+            {
+              "key": "A",
+              "text": "15"
+            },
+            {
+              "key": "B",
+              "text": "20"
+            },
+            {
+              "key": "C",
+              "text": "25"
+            },
+            {
+              "key": "D",
+              "text": "12.5"
+            }
+          ],
+          "correctChoice": "A",
+          "formula": "y=y0+(y1−y0)(x−x0)/(x1−x0)",
+          "howToApproach": "Identify the requested quantity and choose the appropriate Linear interpolation relationship.",
+          "howToUseFormula": "Apply y=y0+(y1−y0)(x−x0)/(x1−x0) using the stated conditions; see substitution below.",
+          "solutionSteps": [
+            "10+20(3−2)/(6−2)=15."
+          ],
+          "finalAnswer": "15",
+          "verification": {
+            "method": "internal recalculation and comparison to answer options",
+            "evidence": "10+20(3−2)/(6−2)=15.",
+            "externalReviewer": "not performed"
+          },
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
+          "revealAfterSelection": [
+            "correctChoice",
+            "howToApproach",
+            "formula",
+            "howToUseFormula",
+            "solutionSteps",
+            "finalAnswer"
+          ]
+        }
+      ]
+    }
+  ]
+}
