@@ -1,13 +1,19 @@
 """Offline symbolic pilot; fixed equations only, no user expression parsing."""
 import sympy as s
 import math
+# The offline solver uses an independent symbolic algorithm with shared trusted formulas.
+if __package__ in (None, ''):
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from api._knowledge import v3_equations as eq
 v,i,r,p=s.symbols('v i r p', positive=True)
-MODELS={'dc':('single-ohmic-resistor',(v,i,r,p),(v-i*r,p-v*i,p-i**2*r,p-v**2/r))}
+MODELS={'dc':('single-ohmic-resistor',(v,i,r,p),(v-eq.ohm_voltage(i,r),p-eq.dc_power(v,i),p-eq.power_from_current(i,r),p-eq.power_from_voltage(v,r)))}
 
 ns,nr,slip,pg,pc,pm=s.symbols('ns nr slip pg pc pm', positive=True)
-MODELS['induction']=('steady-motoring',(ns,nr,slip,pg,pc,pm),(slip*ns-ns+nr,pc-pg*slip,pg-pc-pm))
+MODELS['induction']=('steady-motoring',(ns,nr,slip,pg,pc,pm),(nr-eq.motor_rotor_speed(ns,slip),pc-eq.rotor_copper_power(pg,slip),pg-pc-pm))
 voltage,current,apparent,real,pf,reactive=s.symbols('v i s p pf q', positive=True)
-MODELS['threePhase']=('balanced-rms-lagging-load',(voltage,current,apparent,real,pf,reactive),(apparent-s.sqrt(3)*voltage*current,real-apparent*pf,apparent**2-real**2-reactive**2))
+MODELS['threePhase']=('balanced-rms-lagging-load',(voltage,current,apparent,real,pf,reactive),(apparent-eq.balanced_apparent_power(voltage,current,s.sqrt(3)),real-eq.real_power(apparent,pf),eq.power_triangle_residual(apparent,real,reactive)))
 
 current,hours,charge,voltage,energy=s.symbols('current hours charge voltage energy',positive=True)
 MODELS['battery']=('constant-current-nominal-voltage',(current,hours,charge,voltage,energy),(charge-current*hours,energy-voltage*charge))
@@ -20,12 +26,12 @@ MODELS['clock']=('constant-clock',(f,period,cycles,time),(period*f-1,time-cycles
 def register(name, assumption, names, build):
     variables=s.symbols(names,positive=True)
     MODELS[name]=(assumption,variables,build(*variables))
-register('transformer','ideal-transformer','vp vs np ns ip isec',lambda vp,vs,np,ns,ip,isec:(vp*ns-vs*np,vp*ip-vs*isec))
+register('transformer','ideal-transformer','vp vs np ns ip isec',lambda vp,vs,np,ns,ip,isec:(eq.transformer_voltage_residual(vp,vs,np,ns),eq.dc_power(vp,ip)-eq.dc_power(vs,isec)))
 register('resonance','ideal-series-lc','f l c',lambda f,l,c:(4*s.pi**2*f**2*l*c-1,))
-register('hydro','steady-net-head','rho g flow head eta power',lambda rho,g,flow,head,eta,power:(power-rho*g*flow*head*eta,))
+register('hydro','steady-net-head','rho g flow head eta power',lambda rho,g,flow,head,eta,power:(power-eq.hydraulic_power(rho,g,flow,head)*eta,))
 register('breakEven','constant-unit-economics','fixed price variable units revenue cost',lambda fixed,price,variable,units,revenue,cost:(revenue-price*units,cost-fixed-variable*units,revenue-cost))
 register('thermal','heat-engine','heat work rejected eta',lambda heat,work,rejected,eta:(heat-work-rejected,work-heat*eta))
-register('arithmetic','positive-arithmetic-sequence','first last count step total',lambda first,last,count,step,total:(last-first-(count-1)*step,2*total-count*(first+last)))
+register('arithmetic','positive-arithmetic-sequence','first last count step total',lambda first,last,count,step,total:(last-eq.arithmetic_nth(first,count,step),eq.arithmetic_sum_residual(total,count,first,last)))
 
 def solve(model, assumption, given, target):
     if model not in MODELS: return {'status':'unsupported'}
