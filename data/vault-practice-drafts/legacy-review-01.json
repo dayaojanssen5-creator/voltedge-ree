@@ -1856,7 +1856,7 @@
           ],
           "correctChoice": "C",
           "formula": "N=ceil(EA/[F CU LLF])",
-          "howToApproach": "Apply the Lumen Method (Indoor Lighting Design) model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Convert required illuminance into total useful lumens; divide by the maintained output of a complete two-lamp luminaire. Round the count upward.",
           "howToUseFormula": "Divide by lamps per fixture only if using lumens per lamp; round up. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "12000/(3000×0.6×0.8)=8.3333",
@@ -1879,7 +1879,7 @@
             "commonMistake"
           ],
           "commonMistake": "Divide by lamps per fixture only if using lumens per lamp; round up.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -1914,7 +1914,7 @@
           ],
           "correctChoice": "B",
           "formula": "τ=RC",
-          "howToApproach": "Apply the RC & RL First-Order Transient Response model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Use the equivalent resistance seen by the capacitor, not an arbitrary branch resistance; convert kilo-ohms and microfarads before multiplying.",
           "howToUseFormula": "Use post-switch equivalent resistance seen by storage element; initial state may not be zero. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2000×50×10⁻⁶=0.1 s."
@@ -1936,7 +1936,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use post-switch equivalent resistance seen by storage element; initial state may not be zero.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -1971,7 +1971,7 @@
           ],
           "correctChoice": "A",
           "formula": "W=½LI²",
-          "howToApproach": "Apply the Energy Stored in Inductor & Capacitor model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Use the inductor current immediately before opening the switch; stored magnetic energy depends on its square, not on the switch voltage.",
           "howToUseFormula": "Convert mH and μF; current or voltage is squared. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "0.5×0.2×25=2.5 J."
@@ -1993,7 +1993,7 @@
             "commonMistake"
           ],
           "commonMistake": "Convert mH and μF; current or voltage is squared.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2028,7 +2028,7 @@
           ],
           "correctChoice": "D",
           "formula": "Φ=NI/ℜ",
-          "howToApproach": "Apply the Magnetic Circuit Ohm's Law & Reluctance model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Compute magnetomotive force from turns times current, then divide by reluctance; the linear-core assumption permits a constant reluctance.",
           "howToUseFormula": "Air gaps can dominate reluctance; constant permeability assumes linear material. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "400/200000=0.002 Wb."
@@ -2050,7 +2050,7 @@
             "commonMistake"
           ],
           "commonMistake": "Air gaps can dominate reluctance; constant permeability assumes linear material.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2085,7 +2085,7 @@
           ],
           "correctChoice": "C",
           "formula": "IC1=IC2; P1+P2=100",
-          "howToApproach": "Apply the Economic Dispatch (Equal Incremental Cost) model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Eliminate P2 using the 100 MW balance, equate the incremental costs, then recover P2. Equal incremental cost, not equal output, minimizes this unconstrained convex cost.",
           "howToUseFormula": "Equal incremental cost alone ignores losses and generator limits. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "10+0.02P1=8+0.04(100−P1)",
@@ -2109,7 +2109,7 @@
             "commonMistake"
           ],
           "commonMistake": "Equal incremental cost alone ignores losses and generator limits.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2144,7 +2144,7 @@
           ],
           "correctChoice": "B",
           "formula": "LF=E/(T MD); DF=MD/connected load",
-          "howToApproach": "Apply the Load Factor, Demand Factor & Diversity Factor model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Convert energy over 24 hours to average demand for load factor; separately compare peak demand with connected load for demand factor.",
           "howToUseFormula": "Average, coincident peak and connected load are different denominators. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "720/(24×50)=0.6",
@@ -2167,7 +2167,7 @@
             "commonMistake"
           ],
           "commonMistake": "Average, coincident peak and connected load are different denominators.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2202,7 +2202,7 @@
           ],
           "correctChoice": "A",
           "formula": "δ∝1/√f in good-conductor approximation",
-          "howToApproach": "Apply the Skin Effect & DC-to-AC Resistance Ratio model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Compare skin depths as a ratio so unchanged permeability and conductivity cancel; quadrupling frequency halves depth.",
           "howToUseFormula": "Skin depth alone does not give AC-to-DC resistance ratio. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "√(50/200)=0.5."
@@ -2224,7 +2224,7 @@
             "commonMistake"
           ],
           "commonMistake": "Skin depth alone does not give AC-to-DC resistance ratio.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2259,7 +2259,7 @@
           ],
           "correctChoice": "D",
           "formula": "Sauto=Stwo Vhigh/Vseries",
-          "howToApproach": "Apply the Autotransformer Rating Advantage model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Identify the 40 V series winding from the voltage difference; its winding-current limit sets the higher terminal kVA rating.",
           "howToUseFormula": "Use the actual shared and series winding ratings; equal terminal voltages make the ideal ratio singular. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "10×240/(240−200)=60 kVA."
@@ -2281,7 +2281,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use the actual shared and series winding ratings; equal terminal voltages make the ideal ratio singular.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2474,7 +2474,7 @@
           ],
           "correctChoice": "B",
           "formula": "VD=2KIL/CM",
-          "howToApproach": "Apply the PEC Voltage Drop (Single-Phase & Three-Phase) model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Use the stipulated resistive model with the one-way length; the factor two accounts for the return conductor. This is not a code compliance determination.",
           "howToUseFormula": "Use one-way length and matching K units; approximation neglects reactance. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2×12×20×50/10000=2.4 V."
@@ -2496,7 +2496,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use one-way length and matching K units; approximation neglects reactance.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2531,7 +2531,7 @@
           ],
           "correctChoice": "A",
           "formula": "Icond=1.25 FLC; Ibound=2.5 FLC (stipulated)",
-          "howToApproach": "Apply the PEC Motor Branch Circuit Conductor & OCPD model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Apply the two given multipliers independently to FLC; distinguish minimum conductor ampacity from the breaker upper bound, before standard-size selection.",
           "howToUseFormula": "Do not confuse conductor minimum with protective-device maximum; confirm official code. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "1.25×20=25",
@@ -2554,7 +2554,7 @@
             "commonMistake"
           ],
           "commonMistake": "Do not confuse conductor minimum with protective-device maximum; confirm official code.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2589,7 +2589,7 @@
           ],
           "correctChoice": "D",
           "formula": "Imin=1.25 Ic+Inc (stipulated)",
-          "howToApproach": "Apply the PEC Continuous vs. Non-Continuous Load Sizing model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Apply the stipulated 125% only to the continuous portion, then add the full noncontinuous portion.",
           "howToUseFormula": "Do not apply multiplier to all loads indiscriminately; verify code and exceptions. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1.25×16+5=25 A."
@@ -2611,7 +2611,7 @@
             "commonMistake"
           ],
           "commonMistake": "Do not apply multiplier to all loads indiscriminately; verify code and exceptions.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2803,7 +2803,7 @@
           ],
           "correctChoice": "B",
           "formula": "F=A[(1+i)^n−1]/i",
-          "howToApproach": "Apply the Uniform Series (Annuity) Present & Future Worth model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Draw deposits at years 1, 2 and 3; accumulate the first two for two and one years respectively, while the last earns no interest yet.",
           "howToUseFormula": "Ordinary annuity pays at period end; beginning payments need annuity-due factor. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "5000(1.331−1)/0.1=16550."
@@ -2825,7 +2825,7 @@
             "commonMistake"
           ],
           "commonMistake": "Ordinary annuity pays at period end; beginning payments need annuity-due factor.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2860,7 +2860,7 @@
           ],
           "correctChoice": "A",
           "formula": "D=(C−S)/n",
-          "howToApproach": "Apply the Straight-Line & Declining Balance Depreciation model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Remove salvage from acquisition cost to obtain the depreciable base, then spread it equally across five years.",
           "howToUseFormula": "Depreciation cannot reduce book value below applicable salvage floor. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "(120000−20000)/5=20000."
@@ -2882,7 +2882,7 @@
             "commonMistake"
           ],
           "commonMistake": "Depreciation cannot reduce book value below applicable salvage floor.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2917,7 +2917,7 @@
           ],
           "correctChoice": "D",
           "formula": "QBE=F/(p−v)",
-          "howToApproach": "Apply the Break-Even Point (Engineering Economy) model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Calculate contribution per unit as selling price less variable cost; divide fixed costs by that contribution, not by selling price.",
           "howToUseFormula": "Contribution margin must be positive; round units up if indivisible. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "60000/(500−300)=300."
@@ -2939,7 +2939,7 @@
             "commonMistake"
           ],
           "commonMistake": "Contribution margin must be positive; round units up if indivisible.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2974,7 +2974,7 @@
           ],
           "correctChoice": "C",
           "formula": "ΔU=Q−Wby",
-          "howToApproach": "Apply the Ideal Gas Law & First Law of Thermodynamics model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Adopt heat entering and work done by the gas as positive; subtract outgoing work from incoming heat under the stated closed-system assumptions.",
           "howToUseFormula": "Use absolute pressure and kelvin; first-law sign convention matters. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "300−120=180 kJ."
@@ -2996,7 +2996,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use absolute pressure and kelvin; first-law sign convention matters.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3031,7 +3031,7 @@
           ],
           "correctChoice": "B",
           "formula": "W=P1V1 ln(V2/V1)",
-          "howToApproach": "Apply the Polytropic, Isothermal & Adiabatic Processes model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Recognize constant temperature gives PV constant; integrate P dV as P1V1 times the natural logarithm of the expansion ratio.",
           "howToUseFormula": "n=1 requires logarithmic work; adiabatic exponent equals gamma only under appropriate conditions. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "200×0.1×ln2=13.8629 kJ."
@@ -3053,7 +3053,7 @@
             "commonMistake"
           ],
           "commonMistake": "n=1 requires logarithmic work; adiabatic exponent equals gamma only under appropriate conditions.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3088,7 +3088,7 @@
           ],
           "correctChoice": "A",
           "formula": "ηCarnot=1−Tc/Th",
-          "howToApproach": "Apply the Carnot Heat Engine & Refrigerator COP model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Use the cold-to-hot absolute-temperature ratio to find rejected heat fraction; subtract from unity for reversible engine efficiency.",
           "howToUseFormula": "Use kelvin, not Celsius; refrigerator and heat-pump COP differ. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1−300/600=0.5."
@@ -3110,7 +3110,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use kelvin, not Celsius; refrigerator and heat-pump COP differ.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3302,7 +3302,7 @@
           ],
           "correctChoice": "C",
           "formula": "hf=fD(L/D)v²/(2g)",
-          "howToApproach": "Apply the Darcy-Weisbach Pipe Head Loss & Reynolds Number model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Form the dimensionless length-to-diameter ratio and multiply by the velocity head and Darcy friction factor; do not substitute the Fanning factor.",
           "howToUseFormula": "Use Darcy, not Fanning friction factor; dynamic and kinematic viscosity differ. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "0.02×500×4/19.62=2.03874 m."
@@ -3324,7 +3324,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use Darcy, not Fanning friction factor; dynamic and kinematic viscosity differ.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3359,7 +3359,7 @@
           ],
           "correctChoice": "B",
           "formula": "ΔL=FL/(AE)",
-          "howToApproach": "Apply the Strength of Materials: Axial Stress, Strain & Hooke's Law model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Convert area to square metres and modulus to pascals; divide tensile force by axial stiffness AE/L to find extension.",
           "howToUseFormula": "Use consistent cross-sectional units and linear-elastic assumptions. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "40000×2/(400×10⁻⁶×200×10⁹)=0.001 m."
@@ -3381,7 +3381,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use consistent cross-sectional units and linear-elastic assumptions.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3416,7 +3416,7 @@
           ],
           "correctChoice": "A",
           "formula": "τmax=16T/(πd³)",
-          "howToApproach": "Apply the Torsion in Circular Shafts & Beam Bending Stress model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Use the solid circular shaft section relation with diameter in metres; maximum shear occurs at the outer surface, and diameter is cubed.",
           "howToUseFormula": "Use polar J for torsion and area I for bending; twist in radians. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "16×100/(π×0.04³)=7.95775×10⁶ Pa."
@@ -3438,7 +3438,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use polar J for torsion and area I for bending; twist in radians.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3631,7 +3631,7 @@
           ],
           "correctChoice": "C",
           "formula": "Favg=m(v−u)/Δt",
-          "howToApproach": "Apply the Work, Kinetic Energy & Impulse-Momentum model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Find signed momentum change using final minus initial velocity in the same direction; divide by elapsed time for average net force.",
           "howToUseFormula": "Impulse uses net force averaged over time; energy and momentum are distinct. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2(7−3)/2=4 N."
@@ -3653,7 +3653,7 @@
             "commonMistake"
           ],
           "commonMistake": "Impulse uses net force averaged over time; energy and momentum are distinct.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3688,7 +3688,7 @@
           ],
           "correctChoice": "B",
           "formula": "M1V1=M2V2",
-          "howToApproach": "Apply the Chemistry: Molarity, Molality & Dilution model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Conserve solute moles during dilution; use the same volume units on both sides and solve for stock volume, not added water.",
           "howToUseFormula": "Molarity uses solution volume; molality uses solvent mass; pH depends on activity. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "V1=0.2×250/1.0=50 mL."
@@ -3710,7 +3710,7 @@
             "commonMistake"
           ],
           "commonMistake": "Molarity uses solution volume; molality uses solvent mass; pH depends on activity.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -4064,7 +4064,7 @@
           ],
           "correctChoice": "C",
           "formula": "C=B log₂(1+SNR)",
-          "howToApproach": "Apply the Shannon-Hartley Channel Capacity & Decibels model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Use the linear SNR directly, add one, and take log base two; multiply by bandwidth in hertz for bits per second.",
           "howToUseFormula": "Convert SNR dB to linear before capacity; voltage dB assumes equal impedances. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "3000 log₂16=12000 bit/s."
@@ -4086,7 +4086,7 @@
             "commonMistake"
           ],
           "commonMistake": "Convert SNR dB to linear before capacity; voltage dB assumes equal impedances.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     }
