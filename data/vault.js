@@ -586,7 +586,12 @@ const vaultData = [
     "note": "Match voltage magnitude, frequency, phase sequence and phase angle before paralleling.",
     "trap": "Lamp methods indicate synchronizing conditions.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/alternator-synchronization.html",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://www.engineeringdevotion.com/electrical-machines/lecture/alternator-synchronization.html",
+    "sourceAuditScope": "Voltage magnitude, frequency, phase angle and rotation must agree for normal paralleling. Actual limits are installation-specific."
   },
   {
     "type": "THEORY",
@@ -2486,16 +2491,20 @@ const vaultData = [
     "calc": "log₂(x) = ln(x) ÷ ln(2) on scientific calculators.",
     "note": "Voltage ratio dB expression represents power ratio only for equal resistive impedances. +3.0103 dB doubles power. Shannon capacity assumes an additive white Gaussian noise channel; B in Hz and S/N a linear power ratio, not dB. Reference: Suggested textbook for further verification: Haykin, Communication Systems.",
     "topic": "Electronics",
-    "technicalReview": "2026-12-10: formula and conditions reviewed for study use; not an independent certification.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
     "reviewReference": "Suggested textbook for further verification: Haykin, Communication Systems",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "AWGN capacity with linear SNR; power dB uses 10 log10, voltage ratio represents power dB via 20 log10 only for equal resistive impedances.",
     "practiceQ": "A channel has bandwidth 3000 Hz and linear signal-to-noise power ratio 15. Find its theoretical Shannon capacity.",
     "howToUse": "C=3000 log₂(1+15)=3000×4=12,000 bit/s.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Convert SNR dB to linear before capacity; voltage dB assumes equal impedances."
+    "trap": "Convert SNR dB to linear before capacity; voltage dB assumes equal impedances.",
+    "formulaEvidenceReferences": [
+      "https://archive.cdc.gov/www_cdc_gov/niosh/mining/content/emergencymanagementandresponse/commtracking/advcommtrackingtutorial2.html",
+      "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Book%3A_Electromagnetics_II_%28Ellingson%29/03%3A_Wave_Propagation_in_General_Media/3.08%3A_Decibel_Scale_for_Power_Ratio"
+    ]
   },
   {
     "type": "FORMULA",
@@ -2970,14 +2979,18 @@ const vaultData = [
     "formula": "$$h_{rc}=H-h_{cc}-h_{fc},\\quad CR=\\frac{5h_c(L+W)}{LW}$$",
     "note": "Use relevant cavity height for CCR, RCR or FCR; all lengths in same unit.",
     "calc": "5 × 0.75 × (8+6) ÷ (8×6) = 1.09375",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Rectangular cavity perimeter 2(L+W) in 2.5h perimeter/area gives 5h(L+W)/(LW). Cavity height subtraction follows stacked ceiling, room and floor cavity geometry.",
     "practiceQ": "An 8 m by 6 m room has a room cavity height of 0.75 m between luminaire and work plane. Find room cavity ratio.",
     "howToUse": "RCR=5×0.75×(8+6)/(8×6)=1.094.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use cavity height, not room height automatically; keep all lengths consistent."
+    "trap": "Use cavity height, not room height automatically; keep all lengths consistent.",
+    "formulaEvidenceReferences": [
+      "https://www2.elliottelectric.com/StaticPages/ElectricalReferences/Guides/indoor-lighting-level-number-of-light-fixtures-zonal-cavity.aspx"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3114,14 +3127,18 @@ const vaultData = [
     "formula": "$$y=\\frac{w\\ell^2}{8H},\\quad T=\\sqrt{H^2+(w\\ell/2)^2}$$",
     "note": "Parabolic approximation, w N/m horizontal length, H horizontal tension N; sag in m.",
     "calc": "10 × 100² ÷ (8 × 10000) = 1.25 m",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "For parabolic approximation with uniform load per horizontal length, equilibrium gives vertical end reaction wℓ/2 and midspan sag wℓ²/(8H). End tension is resultant of vertical reaction and H.",
     "practiceQ": "An overhead conductor spans 100 m between level supports, with uniform weight 10 N/m and horizontal tension 10 kN. Estimate parabolic midspan sag.",
     "howToUse": "y=10×100²/(8×10,000)=1.25 m; assumes small sag.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use horizontal tension, not support tension, in the parabolic sag formula."
+    "trap": "Use horizontal tension, not support tension, in the parabolic sag formula.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electric-power-systems/lecture/chapter-5-overhead-line-construction-and-conductors.html"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3506,14 +3523,18 @@ const vaultData = [
     "formula": "$$V_{\\rm rms}=\\sqrt{V_0^2+\\sum V_n^2},\\quad P=V_0I_0+\\sum V_nI_n\\cos\\phi_n$$",
     "note": "Harmonic amplitudes here are RMS; true PF=P/(Vrms Irms). Related method: Waveform RMS and average. Harmonic root-sum-square assumes orthogonal components over a common period; retain the distinct real-power equation.",
     "calc": "√(10²+30²+40²) = 50.99 V",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Integer harmonics orthogonal over a complete common period. RMS squared sums component RMS squares; average voltage-current product retains DC and same-order products times cos relative phase.",
     "practiceQ": "A periodic voltage has 10 V DC, a 30 V RMS fundamental and a 40 V RMS third harmonic. Find total RMS voltage over a full period.",
     "howToUse": "Vrms=√(10²+30²+40²)=√2600=50.99 V.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Use RMS harmonic components; real power pairs equal-frequency components."
+    "trap": "Use RMS harmonic components; real power pairs equal-frequency components.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electric-circuits/solved-problems/single-phase-ac-power.html"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3674,14 +3695,18 @@ const vaultData = [
     "formula": "$$a_{\\rm lap}=mP,\\quad a_{\\rm wave}=2m,\\quad I_c=I_a/a$$",
     "note": "m winding multiplicity; P poles; balanced parallel paths.",
     "calc": "40 ÷ 4 = 10 A per path",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Simplex lap P paths, simplex wave two; multiplicity m scales each path count. Equal-current ideal paths divide Ia/a.",
     "practiceQ": "A four-pole simplex lap-wound DC machine carries 40 A armature current. Assuming equal division, find current in each parallel path.",
     "howToUse": "a=P=4; Ic=40/4=10 A.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Multiplicity changes parallel paths; lap and wave formulas differ."
+    "trap": "Multiplicity changes parallel paths; lap and wave formulas differ.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electrical-machines/lecture/lap-wave-winding.html"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -3691,14 +3716,19 @@ const vaultData = [
     "formula": "$$P_h\\propto fB_m^n,\\quad P_e\\propto f^2B_m^2t^2$$",
     "note": "Fixed geometry/material; n empirical, often 1.6 in exercises; t lamination thickness.",
     "calc": "At fixed flux, doubling frequency doubles hysteresis and quadruples eddy loss.",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Empirical Steinmetz exponent and classical thin-lamination eddy model at fixed material and volume. Frequency comparison at fixed peak B, not fixed applied voltage.",
     "practiceQ": "A magnetic core operates at unchanged peak flux density and lamination thickness. Frequency doubles from 50 Hz to 100 Hz. Estimate the change in hysteresis and classical eddy-current losses.",
     "howToUse": "Ph∝f, so Ph doubles; Pe∝f², so Pe quadruples, under the stated scaling assumptions.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "Frequency and flux must be varied consistently; exponent is material dependent."
+    "trap": "Frequency and flux must be varied consistently; exponent is material dependent.",
+    "formulaEvidenceReferences": [
+      "https://www.engineeringdevotion.com/electrical-machines/lecture/hysteresis-loss.html",
+      "https://www.engineeringdevotion.com/electrical-machines/lecture/eddy-current-loss.html"
+    ],
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -4123,7 +4153,12 @@ const vaultData = [
     "note": "An n-wire system requires n−1 wattmeter elements with suitable reference to measure total power.",
     "trap": "Two-wattmeter PF-angle formula requires balanced sinusoidal load.",
     "formula": "",
-    "calc": ""
+    "calc": "",
+    "theoryVerification": "source-crosschecked",
+    "theoryVerificationReference": "https://www.yokogawa.com/ph/library/resources/media-publications/electric-motor-power-measurement-and-analysis/",
+    "sourceAuditDate": "2026-12-16",
+    "sourceAuditReference": "https://www.yokogawa.com/ph/library/resources/media-publications/electric-motor-power-measurement-and-analysis/",
+    "sourceAuditScope": "For n current-carrying wires and common voltage reference on one wire, n−1 elements suffice. No balanced-load assumption required."
   },
   {
     "type": "THEORY",
@@ -5055,11 +5090,17 @@ const vaultData = [
     "title": "Millman's theorem (parallel voltage-source branches)",
     "formula": "$$V=\\frac{\\sum_i E_i/R_i}{\\sum_i 1/R_i}$$",
     "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification.",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "equation-crosschecked",
     "trap": "Source polarities matter; include all branch conductances and only applicable topology.",
     "practiceQ": "Two parallel branches have same-polarity 12 V and 6 V sources, each with 3 Ω series resistance. Find unloaded common-node voltage.",
     "howToUse": "V=(12/3+6/3)/(1/3+1/3)=9 V.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidenceReferences": [
+      "https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/millmans-theorem-revisited/"
+    ],
+    "formulaEvidenceScope": "Common-node KCL sum (Ei−V)/Ri=0 gives conductance-weighted voltage for unloaded node; common polarity reference required.",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -5567,10 +5608,14 @@ const vaultData = [
     "howToUse": "e=2 V; percent error=2%.",
     "prcTosGroup": "EE-H",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group H (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "Reference value must be nonzero; signed and absolute errors differ."
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
+    "trap": "Reference value must be nonzero; signed and absolute errors differ.",
+    "formulaEvidenceReferences": [
+      "https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures"
+    ],
+    "formulaEvidenceScope": "Measured minus reference defines signed discrepancy for this convention; divide by nonzero reference and multiply 100 for signed relative percentage. Not percent uncertainty."
   },
   {
     "type": "FORMULA",
@@ -5644,10 +5689,15 @@ const vaultData = [
     "howToUse": "100×0.08/0.80=10%.",
     "prcTosGroup": "EE-H",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, EE group H (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "Use absolute reference in denominator; zero reference makes percentage undefined."
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
+    "trap": "Use absolute reference in denominator; zero reference makes percentage undefined.",
+    "formulaEvidenceReferences": [
+      "https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures",
+      "https://openstax.org/books/calculus-volume-1/pages/4-2-linear-approximations-and-differentials"
+    ],
+    "formulaEvidenceScope": "Magnitude of observed-minus-reference error divided by magnitude of nonzero reference, expressed as percentage; differs from symmetric percent difference."
   },
   {
     "type": "FORMULA",
@@ -5748,10 +5798,14 @@ const vaultData = [
     "howToUse": "16+4+2=22.",
     "prcTosGroup": "ESAS-C",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group C (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "Unsigned formula is not two’s-complement signed conversion."
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
+    "trap": "Unsigned formula is not two’s-complement signed conversion.",
+    "formulaEvidenceReferences": [
+      "https://www.allaboutcircuits.com/textbook/digital/chpt-1/decimal-versus-binary-numeration/"
+    ],
+    "formulaEvidenceScope": "Binary place weights 2^k; all bits one gives geometric sum 2^n−1. No signed representation."
   },
   {
     "type": "FORMULA",
@@ -5764,10 +5818,14 @@ const vaultData = [
     "howToUse": "1000/20,000,000=50 μs.",
     "prcTosGroup": "ESAS-C",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group C (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "Use cycles, not instruction count unless cycles per instruction are known."
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
+    "trap": "Use cycles, not instruction count unless cycles per instruction are known.",
+    "formulaEvidenceReferences": [
+      "https://ic.unicamp.br/en/~rodolfo/mc732/slides/C01-abstractions-technology/"
+    ],
+    "formulaEvidenceScope": "Constant frequency in cycles/s has reciprocal period; total cycle count times period gives execution time, independent of how many cycles each instruction needs."
   },
   {
     "type": "FORMULA",
@@ -5821,10 +5879,15 @@ const vaultData = [
     "howToUse": "15×2=30 mg/s.",
     "prcTosGroup": "ESAS-D",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group D (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "Match concentration and volumetric flow units before multiplying."
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
+    "trap": "Match concentration and volumetric flow units before multiplying.",
+    "formulaEvidenceReferences": [
+      "https://echo.epa.gov/help/loading-tool/custom-search/custom-search-results-help",
+      "https://www.clinicalbiostats.com/tutorials/undergraduate-mathematics-calculus-i/pollutant-load-from-flow-and-concentration/"
+    ],
+    "formulaEvidenceScope": "Representative concentration mass/volume times volumetric flow volume/time gives mass/time, with matching units; integrate over time for total load."
   },
   {
     "type": "FORMULA",
@@ -5859,10 +5922,15 @@ const vaultData = [
     "howToUse": "te=(2+20+8)/6=5 days; variance=((8−2)/6)²=1 day².",
     "prcTosGroup": "ESAS-J",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group J (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "PERT estimates are model assumptions; variance is squared time."
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
+    "trap": "PERT estimates are model assumptions; variance is squared time.",
+    "formulaEvidenceReferences": [
+      "https://neuralprojectinstitute.com/project-management/pert-chart/",
+      "https://www.pmi.org/learning/library/time-variance-critical-path-planning-1959"
+    ],
+    "formulaEvidenceScope": "Conventional three-estimate PERT approximation, weighted mean (a+4m+b)/6 and variance ((b−a)/6)^2; not exact variance for every beta distribution."
   },
   {
     "type": "FORMULA",
@@ -5875,10 +5943,15 @@ const vaultData = [
     "howToUse": "TF=7−4=3 days.",
     "prcTosGroup": "ESAS-J",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group J (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "Float comes from consistent forward and backward passes, not task duration alone."
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "technicalReview": "Reference cross-check and equation derivation recorded; independent human review pending. Not PRC endorsement.",
+    "trap": "Float comes from consistent forward and backward passes, not task duration alone.",
+    "formulaEvidenceReferences": [
+      "https://eng.libretexts.org/Courses/Prince_Georges_Community_College/INT_2840%3A_Systems_Analysis_and_Project_Management_V2/04%3A_Project_Planning_Scheduling_and_Control/4.07%3A_Critical_Path_Analysis",
+      "https://www.orchesia.com/en/resources/solutions-and-methods/pert-formula-and-critical-path-calculation"
+    ],
+    "formulaEvidenceScope": "Standard deterministic duration network: EF=ES+d and LF=LS+d, so total float LS−ES=LF−EF. Consistent scheduling time origin required."
   },
   {
     "type": "FORMULA",
