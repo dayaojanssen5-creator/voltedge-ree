@@ -20,9 +20,16 @@
         "note": "X is primary turns.",
         "residual": 0,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(X)−(150×480/120)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 0,
+          "simulatedRoot": 600
+        }
       }
     },
     "F6-5": {
@@ -56,9 +63,16 @@
         "note": "0<X≤1; select positive loading.",
         "residual": 0,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(640X²)−(160)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 0,
+          "simulatedRoot": 0.5
+        }
       }
     },
     "F7-4": {
@@ -148,9 +162,16 @@
         "note": "X>0.01 m; direct exponential rearrangement is faster.",
         "residual": 3.861147512829177e-14,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(0.0556/ln(X/0.01))−(0.01112)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 1.736073271570889e-11,
+          "simulatedRoot": 1.4841315910257655
+        }
       }
     },
     "F17-4": {
@@ -200,9 +221,16 @@
         "note": "X≥0; direct logarithm is usually faster.",
         "residual": 1.1989058634753746e-9,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(40×e^(−X/3))−(10)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 8.648290533097061e-11,
+          "simulatedRoot": 4.158883083359672
+        }
       }
     },
     "F25-2": {
@@ -284,9 +312,16 @@
         "note": "Use absolute pressure in Pa.",
         "residual": 0.0000025080007617361844,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(X×8.314×300)−(300000×0.1)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 8.360004972030588e-11,
+          "simulatedRoot": 12.027904738994467
+        }
       }
     },
     "F39-3": {
@@ -304,9 +339,16 @@
         "note": "X is final absolute pressure.",
         "residual": 1.077609113053768e-8,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(X×2^1.3)−(200)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 5.388036885780969e-11,
+          "simulatedRoot": 81.22523963562355
+        }
       }
     },
     "F39-4": {
@@ -340,9 +382,16 @@
         "note": "X is maximum pipe length.",
         "residual": 0,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(0.02×(X/0.1)×4/20)−(2)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 0,
+          "simulatedRoot": 50
+        }
       }
     },
     "F44-2": {
@@ -360,9 +409,16 @@
         "note": "X is positive diameter in millimetres.",
         "residual": 9.615951057639904e-8,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "((50×10^6)×(X/1000)^3)−(1600)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 2.003318277397183e-11,
+          "simulatedRoot": 31.748021039363987
+        }
       }
     },
     "F44-3": {
@@ -396,9 +452,16 @@
         "note": "Convert the result to kHz.",
         "residual": 1.8189894035458565e-12,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(X×ln(16)/ln(2))−(12000)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 0,
+          "simulatedRoot": 3000
+        }
       }
     },
     "F8-3": {
@@ -410,9 +473,16 @@
         "note": "X is impedance in per unit.",
         "residual": 0,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(X×(20²/100))−(2)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 0,
+          "simulatedRoot": 0.5
+        }
       },
       "mode": "COMP",
       "technique": "Direct numerical calculation",
@@ -430,9 +500,16 @@
         "note": "X is positive imaginary coefficient of Z0.",
         "residual": -8.881784197001252e-16,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(3/(0.1+0.1+X))−(5)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 1.3877787807814457e-16,
+          "simulatedRoot": 0.39999999999999997
+        }
       }
     },
     "F11-2": {
@@ -444,9 +521,16 @@
         "note": "Check pole count is an even integer.",
         "residual": 0,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(1000X)−(120×50)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 0,
+          "simulatedRoot": 6
+        }
       },
       "mode": "COMP",
       "technique": "Direct numerical calculation",
@@ -464,9 +548,16 @@
         "note": "X is slip as a fraction.",
         "residual": 0,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(15000X)−(600)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 0,
+          "simulatedRoot": 0.04
+        }
       },
       "mode": "COMP",
       "technique": "Direct numerical calculation",
@@ -484,9 +575,16 @@
         "note": "X is the internal phase EMF; Q is signed in var.",
         "residual": 0,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(3×100×(X−100)/5)−(−1200)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 0,
+          "simulatedRoot": 80
+        }
       },
       "mode": "COMP",
       "technique": "Direct numerical calculation",
@@ -504,9 +602,16 @@
         "note": "X is initial lumens per luminaire.",
         "residual": 0,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(10×X×0.8×0.75)−(400×60)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 1.1368683772161603e-16,
+          "simulatedRoot": 3999.9999999999995
+        }
       },
       "mode": "COMP",
       "technique": "Direct numerical calculation",
@@ -524,9 +629,16 @@
         "note": "X is turns; round only if the problem requires a practical integer.",
         "residual": 0,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(2X)−(0.0015×400000)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 0,
+          "simulatedRoot": 300
+        }
       },
       "mode": "COMP",
       "technique": "Direct numerical calculation",
@@ -544,9 +656,16 @@
         "note": "X is common winding current magnitude for this connection.",
         "residual": 0,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(X+24000/240)−(24000/200)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 0,
+          "simulatedRoot": 20
+        }
       },
       "mode": "COMP",
       "technique": "Direct numerical calculation",
@@ -564,9 +683,16 @@
         "note": "Stipulated classroom voltage-drop model, not code sizing.",
         "residual": 0,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(3X)−(2×12×30×100)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 0,
+          "simulatedRoot": 24000
+        }
       },
       "mode": "COMP",
       "technique": "Direct numerical calculation",
@@ -584,9 +710,16 @@
         "note": "X>−1; convert decimal to percent.",
         "residual": 3.637978807091713e-12,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(20000×(1+X)²)−(24200)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 1.3877787807814457e-16,
+          "simulatedRoot": 0.09999999999999999
+        }
       },
       "mode": "COMP",
       "technique": "Direct numerical calculation",
@@ -604,9 +737,16 @@
         "note": "X is the year-end deposit.",
         "residual": 3.637978807091713e-11,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(X×((1.1³−1)/0.1))−(33100)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 1.0913936421275138e-15,
+          "simulatedRoot": 9999.999999999989
+        }
       },
       "mode": "COMP",
       "technique": "Direct numerical calculation",
@@ -624,9 +764,16 @@
         "note": "Selling price must exceed variable cost.",
         "residual": 0,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(1000×(X−120))−(80000)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 0,
+          "simulatedRoot": 200
+        }
       }
     },
     "F47-5": {
@@ -638,9 +785,16 @@
         "note": "X is solute mass.",
         "residual": 0,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(X/74.5)−(0.4×0.25)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 1.1921857982552017e-16,
+          "simulatedRoot": 7.450000000000001
+        }
       },
       "mode": "COMP",
       "technique": "Direct numerical calculation",
@@ -658,9 +812,16 @@
         "note": "X is capacitance in μF; avoid solving at tiny SI values.",
         "residual": 5.588418616753188e-11,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "((2×π×400)²×0.05×(X×10^(−6)))−(1)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 5.588410836839282e-11,
+          "simulatedRoot": 3.166286988823055
+        }
       }
     },
     "F5-4": {
@@ -672,9 +833,16 @@
         "note": "Positive internal resistance.",
         "residual": 0,
         "mode": "COMP",
-        "canon": "Enter equation in COMP; press SHIFT → SOLVE and enter initial X when requested.",
-        "casio": "Enter equation in COMP; press SHIFT → SOLVE, follow variable prompts, and start with the stated X estimate.",
-        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "One root at a time; check the residual and physical domain. If the model cannot converge, use the direct worked solution. Not tested on a physical calculator.",
+        "zeroForm": "(4×X×9)−(12²)",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 0,
+          "simulatedRoot": 4
+        }
       }
     },
     "F7-5": {
@@ -1646,9 +1814,16 @@
         "note": "X=P1; P2=100−X. Verify both incremental costs equal 10.6666667 and check output limits.",
         "residual": 0,
         "mode": "COMP",
-        "canon": "Enter the equation in COMP and invoke SHIFT SOLVE; use X=50 as the starting estimate.",
-        "casio": "Enter the equation in COMP and invoke SHIFT SOLVE; follow the variable prompts and use X=50.",
-        "caution": "Use the direct expression if faster; the physical device procedure is not tested. A root may violate generator limits."
+        "canon": "MODE → 1 (COMP). Enter the equation, or enter the zero-form expression with the ALPHA X variable. Invoke SHIFT SOLVE, supply the stated initial X when prompted, then confirm. Check the solution and residual.",
+        "casio": "MODE → 1 (COMP). Enter the zero-form expression using ALPHA X. Press SHIFT → CALC (SOLVE), set the initial X at its prompt, then invoke SHIFT → CALC (SOLVE) again with X selected to solve. Check the result by substitution.",
+        "caution": "Use the direct expression if faster; the physical device procedure is not tested. A root may violate generator limits.",
+        "zeroForm": "(10+0.02X)−(8+0.04(100−X))",
+        "verification": {
+          "status": "manual-and-numeric-simulation",
+          "physicalTest": false,
+          "relativeError": 9.99946792036189e-13,
+          "simulatedRoot": 33.33333333333333
+        }
       }
     },
     "F30-3": {
