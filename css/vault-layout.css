@@ -81,3 +81,37 @@
 #tab-vault #vault-list .ve-vault-formula-row mjx-container > svg{max-width:none!important}
 #tab-vault #vault-list .ve-calculator-input{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
 @media(max-width:480px){#tab-vault #vault-list .math-sheet-box.ve-centered-formula{padding:8px 10px;font-size:16px!important}#tab-vault #vault-list .ve-vault-formula-row{gap:2px 10px}}
+
+/* Shared Vault reader refinements: EE, ESAS, Math and private library. */
+#tab-vault #vault-list .math-sheet-box.ve-centered-formula{
+  display:grid;gap:8px;background:#e7edf4;border:1px solid #b9c9d9;border-left:3px solid #e6ab26;border-radius:12px;
+  padding:10px;overflow:hidden;text-align:center;line-height:1.4
+}
+#tab-vault #vault-list .ve-vault-formula-row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-items:stretch}
+#tab-vault #vault-list .ve-vault-formula-row.ve-vault-formula-group{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+#tab-vault #vault-list .ve-vault-formula-piece{
+  display:grid;align-content:center;justify-items:stretch;min-width:0;max-width:100%;padding:9px 8px;
+  background:#fff;border:1px solid #d5dfe9;border-radius:8px;overflow-x:auto;
+}
+#tab-vault #vault-list .ve-vault-formula-piece .ve-standalone-equation{margin:0;padding:0}
+#tab-vault #vault-list .ve-vault-formula-piece mjx-container{margin:4px auto!important}
+#tab-vault #vault-list .ve-vault-related-back{
+  display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #477092;border-radius:9px;
+  color:#b9ddff;background:#0c2139;font-size:14px;font-weight:600;text-align:left
+}
+#tab-vault #vault-list .ve-vault-related-link{min-height:44px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#tab-vault #vault-list .ve-vault-related-back:focus-visible,
+.ve-vault-practice-dialog button:focus-visible{outline:2px solid #fbbf24;outline-offset:3px}
+.ve-vault-practice-dialog .ve-practice-counter{font-size:13px;font-weight:700;color:#9ec7f0;letter-spacing:.02em;line-height:1.35}
+.ve-vault-practice-dialog .ve-practice-question{font-size:clamp(16px,2.2vw,18px);font-weight:500;line-height:1.55;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ve-vault-practice-dialog .ve-practice-choice{display:grid!important;grid-template-columns:28px minmax(0,1fr);align-items:start;column-gap:8px;min-height:44px;padding:10px 12px!important;font-size:16px!important;font-weight:400!important;line-height:1.45}
+.ve-vault-practice-dialog .ve-practice-letter{font-weight:700;color:#b9d4ef;line-height:1.45}
+.ve-vault-practice-dialog .ve-practice-choice-value{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ve-vault-practice-dialog .ve-practice-choice-value small{display:block;font-size:12px;font-weight:600;margin-top:4px}
+.ve-vault-practice-dialog .ve-practice-back{font-size:14px!important;white-space:normal;flex-shrink:0}
+@media(max-width:520px){
+ #tab-vault #vault-list .ve-vault-formula-row.ve-vault-formula-group{grid-template-columns:minmax(0,1fr)}
+ #tab-vault #vault-list .math-sheet-box.ve-centered-formula{padding:7px;gap:6px}
+ #tab-vault #vault-list .ve-vault-formula-piece{padding:7px 5px}
+ .ve-vault-practice-dialog .ve-practice-choice{grid-template-columns:23px minmax(0,1fr);column-gap:6px;padding:9px 10px!important}
+}
