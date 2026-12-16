@@ -5700,7 +5700,9 @@ function veAnswersAgree(question,a,b) {
         !document.getElementById('ve-vault-library')?.classList.contains('hidden') &&
         !document.getElementById('main-app-shell')?.classList.contains('hidden');
     }
+    let veVaultDetailGeneration=0;
     function veClearVaultResults(){
+      veVaultDetailGeneration++;
       clearTimeout(veVaultSearchTimer);veVaultSearchTimer=null;
       veVaultResults=[];veVaultRendered=0;
       const list=document.getElementById('vault-list');
@@ -6256,6 +6258,18 @@ function veAnswersAgree(question,a,b) {
       veVaultBrowseStage='reader';veVaultShowCatalogue();
       const start=Math.max(0,Math.min(position,veVaultResults.length-1)),end=start+1;
       const selected=veVaultResults[start];veHandbookSelected=veHandbookKey(selected);veHandbookRemember(selected);veSyncVaultReturnButton();
+      const generation=++veVaultDetailGeneration;
+      if((selected.type||(isApplicableField(selected.formula)?'FORMULA':'THEORY'))==='FORMULA'&&window.veEnsureVaultDetailAssets&&!window.veVaultDetailReady?.()){
+        const uid=getActiveUser()?.id,key=veHandbookSelected;
+        veVaultRendered=start;
+        const pager=document.getElementById('ve-handbook-pager');if(pager)pager.hidden=true;
+        document.getElementById('ve-handbook-topics')?.replaceChildren();
+        try{window.MathJax?.typesetClear?.([list]);}catch{}
+        const notice=document.createElement('p');notice.className='text-sm text-slate-300 p-3';notice.setAttribute('role','status');notice.textContent='Loading formula details…';list.replaceChildren(notice);
+        const current=()=>generation===veVaultDetailGeneration&&!!uid&&getActiveUser()?.id===uid&&veVaultLibraryVisible()&&veVaultBrowseStage==='reader'&&veVaultResults[start]&&veHandbookKey(veVaultResults[start])===key;
+        window.veEnsureVaultDetailAssets().then(()=>{if(current())veHandbookShow(start,focus);}).catch(()=>{if(!current())return;notice.textContent='Formula details could not load. ';const retry=document.createElement('button');retry.type='button';retry.className='text-amber-300 underline';retry.textContent='Retry';retry.onclick=()=>{if(current())veHandbookShow(start,focus);};notice.append(retry);});
+        return;
+      }
       try{window.MathJax?.typesetClear?.([list]);}catch{}list.replaceChildren();
       const batch=document.createElement('div');
       batch.className='space-y-3';
