@@ -924,9 +924,73 @@
       "expected": "32/3",
       "angleMode": "not angle-dependent",
       "note": "The integrand is even and nonnegative over [−2,2]; use symmetry to halve the work. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F139-5": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "24×0.75×45÷60 =; Ans×3600",
+      "expected": "13.5 Wh = 48,600 J",
+      "angleMode": "not angle-dependent",
+      "note": "First expression yields Wh; multiply by 3600 to get joules. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F140-3": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "−20×2÷(2+3)",
+      "expected": "−8 V",
+      "angleMode": "not angle-dependent",
+      "note": "Measure from the positive terminal to the midpoint; do not report the midpoint-to-negative voltage. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F141-3": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "9×0.2÷(0.2+0.4) =; 9−Ans",
+      "expected": "3 A through 0.2 S; 6 A through 0.4 S",
+      "angleMode": "not angle-dependent",
+      "note": "Use conductance weights and conservation of total current. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F143-2": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "(12÷4−6÷2)÷(1÷4+1÷2)",
+      "expected": "0 V",
+      "angleMode": "not angle-dependent",
+      "note": "Use signed source voltage in conductance-weighted nodal formula. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F143-4": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "2×(8×(1÷4+1÷2+1÷8)−12÷4)",
+      "expected": "8 V",
+      "angleMode": "not angle-dependent",
+      "note": "Isolate the unknown fixed source voltage from the nodal equation. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F143-5": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "(10÷5+1)÷(1÷5+1÷10)",
+      "expected": "10 V",
+      "angleMode": "not angle-dependent",
+      "note": "Injected current is positive in the numerator. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F144-3": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "0.32×10^(−3)÷(400×10^(−6))",
+      "expected": "0.8 T",
+      "angleMode": "not angle-dependent",
+      "note": "Convert mm² using 10^−6, not 10^−3. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F146-1": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "30÷5²; 10÷5; √((10÷5)²−(30÷5²)²)",
+      "expected": "R=1.2 Ω; Z=2 Ω; X=1.6 Ω",
+      "angleMode": "not angle-dependent",
+      "note": "All short-circuit measurements must refer to the same winding side. Arithmetic independently evaluated; physical keys not tested."
     }
   },
-  "count": 113,
+  "count": 121,
   "eligibilityReviews": {
     "F102-1": {
       "status": "guide-added",
@@ -1331,7 +1395,103 @@
     "F138-5": {
       "status": "no-dedicated-shortcut-needed",
       "reason": "Improper integral convergence or exact limit requires analytical one-sided/infinite-limit reasoning; finite calculator integration may mislead."
+    },
+    "F139-5": {
+      "status": "guide-added",
+      "reason": "First expression yields Wh; multiply by 3600 to get joules."
+    },
+    "F140-3": {
+      "status": "guide-added",
+      "reason": "Measure from the positive terminal to the midpoint; do not report the midpoint-to-negative voltage."
+    },
+    "F141-3": {
+      "status": "guide-added",
+      "reason": "Use conductance weights and conservation of total current."
+    },
+    "F143-2": {
+      "status": "guide-added",
+      "reason": "Use signed source voltage in conductance-weighted nodal formula."
+    },
+    "F143-4": {
+      "status": "guide-added",
+      "reason": "Isolate the unknown fixed source voltage from the nodal equation."
+    },
+    "F143-5": {
+      "status": "guide-added",
+      "reason": "Injected current is positive in the numerator."
+    },
+    "F144-3": {
+      "status": "guide-added",
+      "reason": "Convert mm² using 10^−6, not 10^−3."
+    },
+    "F146-1": {
+      "status": "guide-added",
+      "reason": "All short-circuit measurements must refer to the same winding side."
+    },
+    "F139-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Straight Ohm's law or power identity; simple substitution."
+    },
+    "F139-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Straight Ohm's law or power identity; simple substitution."
+    },
+    "F139-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Straight Ohm's law or power identity; simple substitution."
+    },
+    "F139-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Straight Ohm's law or power identity; simple substitution."
+    },
+    "F141-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple branch-current subtraction, voltage and resistance calculation."
+    },
+    "F142-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "KCL/KVL signs and a simple linear equation; no iterative solver needed."
+    },
+    "F142-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "KCL/KVL signs and a simple linear equation; no iterative solver needed."
+    },
+    "F142-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "KCL/KVL signs and a simple linear equation; no iterative solver needed."
+    },
+    "F144-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct flux multiplication or exact cos 60° factor."
+    },
+    "F144-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct flux multiplication or exact cos 60° factor."
+    },
+    "F145-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Zero-back-EMF current is one division under stipulated condition."
+    },
+    "F147-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact open-delta ratio; cancel identical unit rating."
+    },
+    "F148-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct acceleration/force or spring force/energy products."
+    },
+    "F149-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct acceleration/force or spring force/energy products."
+    },
+    "F150-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct modulus unit conversion or inverse stiffness ratio."
+    },
+    "F150-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct modulus unit conversion or inverse stiffness ratio."
     }
   },
-  "eligibilityReviewCount": 101
+  "eligibilityReviewCount": 125
 }
