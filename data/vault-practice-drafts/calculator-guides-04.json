@@ -769,7 +769,262 @@
       "mode": "COMP",
       "technique": "Apply y←1.5y twice. The calculator's Ans function can repeat the multiplication; this is Euler approximation, not exact solution.",
       "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+    },
+    "F154-1": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "1000×(1+1÷1.1+1÷1.1²) =; Ans×1.1³",
+      "expected": "P0=₱2735.54; F3=₱3641",
+      "angleMode": "not angle-dependent",
+      "note": "Time zero payment is included. Retain unrounded present worth before calculating F3. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F156-3": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "(30+60)÷(30÷30+60÷60)",
+      "expected": "45 km/h",
+      "angleMode": "not angle-dependent",
+      "note": "Average speed is total distance divided by total travel time, not generally the arithmetic mean. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F157-2": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "√(0.75×2²+0.25×6²)",
+      "expected": "√12 V",
+      "angleMode": "not angle-dependent",
+      "note": "Use duty fractions as mean-square weights. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F159-3": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "ln((100−20)÷(60−20))÷5",
+      "expected": "ln 2/5 min⁻¹",
+      "angleMode": "not angle-dependent",
+      "note": "Subtract ambient first; coefficient is about 0.138629 per minute. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F166-2": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "30×10÷(5+10); 1÷(1÷5+1÷10)",
+      "expected": "20 V in series with 10/3 Ω",
+      "angleMode": "not angle-dependent",
+      "note": "Turn off the ideal voltage source when computing port resistance. Arithmetic independently evaluated; physical keys not tested."
+    },
+    "F166-4": {
+      "mode": "COMP",
+      "technique": "Compact direct calculation",
+      "input": "1÷(1÷6+1÷12)",
+      "expected": "4 Ω",
+      "angleMode": "not angle-dependent",
+      "note": "Keep the dependent source active; combine conductance contributions under the 1 V test. Arithmetic independently evaluated; physical keys not tested."
     }
   },
-  "count": 96
+  "count": 102,
+  "eligibilityReviews": {
+    "F154-1": {
+      "status": "guide-added",
+      "reason": "Time zero payment is included. Retain unrounded present worth before calculating F3."
+    },
+    "F156-3": {
+      "status": "guide-added",
+      "reason": "Average speed is total distance divided by total travel time, not generally the arithmetic mean."
+    },
+    "F157-2": {
+      "status": "guide-added",
+      "reason": "Use duty fractions as mean-square weights."
+    },
+    "F159-3": {
+      "status": "guide-added",
+      "reason": "Subtract ambient first; coefficient is about 0.138629 per minute."
+    },
+    "F166-2": {
+      "status": "guide-added",
+      "reason": "Turn off the ideal voltage source when computing port resistance."
+    },
+    "F166-4": {
+      "status": "guide-added",
+      "reason": "Keep the dependent source active; combine conductance contributions under the 1 V test."
+    },
+    "F151-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact shear ratio or conceptual maximum location."
+    },
+    "F151-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact shear ratio or conceptual maximum location."
+    },
+    "F152-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single buoyancy-density division."
+    },
+    "F154-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Two simple discounted payments or exact annuity timing factor."
+    },
+    "F154-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Two simple discounted payments or exact annuity timing factor."
+    },
+    "F155-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Conceptual factor selection."
+    },
+    "F157-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Isolate squared unknown and choose nonnegative exact root."
+    },
+    "F158-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical curvature formula, exact radical or zero curvature; no numeric differentiation needed."
+    },
+    "F158-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical curvature formula, exact radical or zero curvature; no numeric differentiation needed."
+    },
+    "F158-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical curvature formula, exact radical or zero curvature; no numeric differentiation needed."
+    },
+    "F160-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Eigenvalues of triangular/diagonal matrix are diagonal entries."
+    },
+    "F160-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Eigenvalues of triangular/diagonal matrix are diagonal entries."
+    },
+    "F161-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical gradient and elementary unit-vector dot product or magnitude."
+    },
+    "F161-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical gradient and elementary unit-vector dot product or magnitude."
+    },
+    "F161-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical gradient and elementary unit-vector dot product or magnitude."
+    },
+    "F161-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical gradient and elementary unit-vector dot product or magnitude."
+    },
+    "F161-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical gradient and elementary unit-vector dot product or magnitude."
+    },
+    "F162-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical divergence/curl and direct component derivatives; calculator not a symbolic proof."
+    },
+    "F162-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical divergence/curl and direct component derivatives; calculator not a symbolic proof."
+    },
+    "F162-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical divergence/curl and direct component derivatives; calculator not a symbolic proof."
+    },
+    "F162-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical divergence/curl and direct component derivatives; calculator not a symbolic proof."
+    },
+    "F162-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical divergence/curl and direct component derivatives; calculator not a symbolic proof."
+    },
+    "F163-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple probability product with appropriate dependence or conditional rule."
+    },
+    "F163-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple probability product with appropriate dependence or conditional rule."
+    },
+    "F163-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple probability product with appropriate dependence or conditional rule."
+    },
+    "F164-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact Poisson complement; leave exponential form."
+    },
+    "F165-4": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct expectation product or exact zero-count probability power."
+    },
+    "F165-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct expectation product or exact zero-count probability power."
+    },
+    "F166-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple Norton/Thevenin conversion ratio and current divider."
+    },
+    "F166-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple Norton/Thevenin conversion ratio and current divider."
+    },
+    "F167-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Exact rectifier conversion in terms of π."
+    },
+    "F168-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple sideband addition/subtraction or double modulating frequency."
+    },
+    "F168-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Simple sideband addition/subtraction or double modulating frequency."
+    },
+    "F169-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct ideal CCM duty ratio or inverse."
+    },
+    "F169-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct ideal CCM duty ratio or inverse."
+    },
+    "F170-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "At equal current the fault-power ratio is voltage ratio."
+    },
+    "F171-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct percent error interval or signed multiplier."
+    },
+    "F171-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Direct percent error interval or signed multiplier."
+    },
+    "F172-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single ideal turns ratio."
+    },
+    "F173-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Analytical feedback limit; numerical sampling not proof."
+    },
+    "F174-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Identify coefficients and classify damping using simple arithmetic."
+    },
+    "F174-2": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Identify coefficients and classify damping using simple arithmetic."
+    },
+    "F174-3": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Identify coefficients and classify damping using simple arithmetic."
+    },
+    "F174-5": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Identify coefficients and classify damping using simple arithmetic."
+    },
+    "F175-1": {
+      "status": "no-dedicated-shortcut-needed",
+      "reason": "Single relative discrepancy calculation."
+    }
+  },
+  "eligibilityReviewCount": 51
 }
