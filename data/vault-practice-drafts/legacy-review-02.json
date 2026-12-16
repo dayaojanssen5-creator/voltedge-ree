@@ -35,7 +35,7 @@
           ],
           "correctChoice": "B",
           "formula": "r=√(x²+y²); θ=atan2(y,x)",
-          "howToApproach": "Apply the Complex Number Polar & Rectangular Conversion model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Treat real and imaginary impedance as perpendicular components; find the hypotenuse and quadrant-aware phase angle in degrees.",
           "howToUseFormula": "Use atan2 or quadrant correction; zero complex number has no defined angle. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "r=√(9+16)=5",
@@ -58,7 +58,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use atan2 or quadrant correction; zero complex number has no defined angle.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -93,7 +93,7 @@
           ],
           "correctChoice": "A",
           "formula": "zⁿ=rⁿ∠nθ",
-          "howToApproach": "Apply the De Moivre's Theorem & Euler's Formula model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Raise magnitude to the third power and triple the phase; convert the resulting polar value at 90 degrees to rectangular components.",
           "howToUseFormula": "Euler exponential uses radians; fractional complex powers require branch handling. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "2³=8",
@@ -117,7 +117,7 @@
             "commonMistake"
           ],
           "commonMistake": "Euler exponential uses radians; fractional complex powers require branch handling.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -152,7 +152,7 @@
           ],
           "correctChoice": "D",
           "formula": "Set h(t)=0 and factor quadratic",
-          "howToApproach": "Apply the Quadratic Formula & Discriminant model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Set height to zero, divide by the common coefficient and factor; reject the negative time because the question asks for the physical future crossing.",
           "howToUseFormula": "Require a≠0; keep both roots unless domain excludes one. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "−5t²+15t+20=0 gives t²−3t−4=(t−4)(t+1)=0",
@@ -175,7 +175,7 @@
             "commonMistake"
           ],
           "commonMistake": "Require a≠0; keep both roots unless domain excludes one.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -210,7 +210,7 @@
           ],
           "correctChoice": "C",
           "formula": "Sn=n[2a+(n−1)d]/2",
-          "howToApproach": "Apply the Arithmetic & Geometric Progressions (AP & GP) model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Identify an arithmetic progression from the constant daily increment; find the seventh term and multiply the average of first and last by seven.",
           "howToUseFormula": "Infinite geometric sum requires |r|<1; r=1 needs separate finite sum. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "a7=10+6×3=28",
@@ -233,7 +233,7 @@
             "commonMistake"
           ],
           "commonMistake": "Infinite geometric sum requires |r|<1; r=1 needs separate finite sum.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -268,7 +268,7 @@
           ],
           "correctChoice": "B",
           "formula": "c²=a²+b²−2ab cos C",
-          "howToApproach": "Apply the Law of Sines, Law of Cosines & Triangle Area model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "The two known sides enclose the given angle, so use the cosine law rather than the sine law; take the positive square root.",
           "howToUseFormula": "SSA sine-law case may have two solutions; check triangle inequalities. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "25+64−80×0.5=49",
@@ -291,7 +291,7 @@
             "commonMistake"
           ],
           "commonMistake": "SSA sine-law case may have two solutions; check triangle inequalities.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -326,7 +326,7 @@
           ],
           "correctChoice": "A",
           "formula": "sin2θ=2sinθcosθ",
-          "howToApproach": "Apply the Trigonometric Double-Angle & Half-Angle Identities model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Recover positive cosine from the first-quadrant condition before applying the double-angle product; do not assume the sine alone determines its sign.",
           "howToUseFormula": "Half-angle square root sign depends on quadrant. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "First quadrant cosθ=4/5",
@@ -349,7 +349,7 @@
             "commonMistake"
           ],
           "commonMistake": "Half-angle square root sign depends on quadrant.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -384,7 +384,7 @@
           ],
           "correctChoice": "D",
           "formula": "Circle: (x−h)²+(y−k)²=r²",
-          "howToApproach": "Apply the Conic Sections: Circle, Parabola, Ellipse & Hyperbola model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Translate each coordinate by the center, retaining the sign of the negative y-coordinate; square the radius for the right-hand side.",
           "howToUseFormula": "Ellipse c²=a²−b² assumes a is semimajor; hyperbola uses sum. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "h=3,k=−2,r=5",
@@ -407,7 +407,7 @@
             "commonMistake"
           ],
           "commonMistake": "Ellipse c²=a²−b² assumes a is semimajor; hyperbola uses sum.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -600,7 +600,7 @@
           ],
           "correctChoice": "B",
           "formula": "dv/dt=3(2t+1)²×2",
-          "howToApproach": "Apply the Derivatives of Common Functions & Chain Rule model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Differentiate the outer cube and multiply by the inner derivative of 2t+1; substitute time only after differentiating.",
           "howToUseFormula": "Include inner derivative; real log requires positive argument. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "At t=2, derivative=6×5²=150 V/s."
@@ -622,7 +622,7 @@
             "commonMistake"
           ],
           "commonMistake": "Include inner derivative; real log requires positive argument.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -657,7 +657,7 @@
           ],
           "correctChoice": "A",
           "formula": "L’Hôpital for 0/0",
-          "howToApproach": "Apply the L'Hôpital's Rule for Indeterminate Limits model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Recognize a zero-over-zero limit in radians; differentiate numerator and denominator separately, then evaluate the resulting cosine limit.",
           "howToUseFormula": "Apply only to valid indeterminate ratio and satisfy theorem hypotheses. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "Derivative ratio cos x/1 tends to 1 at x=0."
@@ -679,7 +679,7 @@
             "commonMistake"
           ],
           "commonMistake": "Apply only to valid indeterminate ratio and satisfy theorem hypotheses.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -714,7 +714,7 @@
           ],
           "correctChoice": "D",
           "formula": "∫u dv=uv−∫v du",
-          "howToApproach": "Apply the Standard Integration Formulas & Integration by Parts model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Choose t as the factor to differentiate and the exponential as the factor to integrate; integration by parts leaves a simpler exponential integral.",
           "howToUseFormula": "Choose u,dv to simplify; include integration constant. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "u=t,dv=e^t dt",
@@ -737,7 +737,7 @@
             "commonMistake"
           ],
           "commonMistake": "Choose u,dv to simplify; include integration constant.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -772,7 +772,7 @@
           ],
           "correctChoice": "C",
           "formula": "IF=e^(2t); (IF y)′=6IF",
-          "howToApproach": "Apply the First-Order Linear Differential Equation model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Multiply by the integrating factor e^(2t) so the left side is a product derivative; integrate and use the initial value to fix the constant.",
           "howToUseFormula": "Write in standard linear form first and apply initial condition after integration. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "Integrate e^(2t)y=3e^(2t)+C",
@@ -795,7 +795,7 @@
             "commonMistake"
           ],
           "commonMistake": "Write in standard linear form first and apply initial condition after integration.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -1149,7 +1149,7 @@
           ],
           "correctChoice": "D",
           "formula": "W=F·d",
-          "howToApproach": "Apply the Vector Dot Product & Cross Product model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Work is the dot product, so multiply corresponding force and displacement components and retain the negative y contribution.",
           "howToUseFormula": "Dot gives scalar; cross product is ordered vector with right-hand orientation. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "3×2+4×(−1)+0=2 J."
@@ -1171,7 +1171,7 @@
             "commonMistake"
           ],
           "commonMistake": "Dot gives scalar; cross product is ordered vector with right-hand orientation.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -1370,7 +1370,7 @@
           ],
           "correctChoice": "B",
           "formula": "C(n,r)=n!/[r!(n−r)!]",
-          "howToApproach": "Apply the Permutations, Combinations & Binomial Probability model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Order is irrelevant, so count combinations; cancel the factorial ratio before multiplying to avoid unnecessary large numbers.",
           "howToUseFormula": "Order matters for permutations; binomial needs fixed independent trials. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "8×7×6/(3×2×1)=56."
@@ -1392,7 +1392,7 @@
             "commonMistake"
           ],
           "commonMistake": "Order matters for permutations; binomial needs fixed independent trials.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -1427,7 +1427,7 @@
           ],
           "correctChoice": "A",
           "formula": "z=(x−μ)/σ",
-          "howToApproach": "Apply the Normal Distribution Z-Score & Sample Variance model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Subtract population mean from observed life and divide by population standard deviation; the positive sign indicates above-average life.",
           "howToUseFormula": "Use n−1 for sample variance; population Z uses population standard deviation. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "(1150−1000)/100=1.5."
@@ -1449,7 +1449,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use n−1 for sample variance; population Z uses population standard deviation.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -1484,7 +1484,7 @@
           ],
           "correctChoice": "D",
           "formula": "MSCP=Φ/(4π)",
-          "howToApproach": "Apply the Luminous flux and solid angle model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "An isotropic source distributes flux over 4π steradians; divide lumens by solid angle to obtain candela.",
           "howToUseFormula": "Use steradians, not degrees; 2π and 4π represent different solid angles. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "628/(4π)=49.97465 cd."
@@ -1506,7 +1506,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use steradians, not degrees; 2π and 4π represent different solid angles.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2330,7 +2330,7 @@
           ],
           "correctChoice": "B",
           "formula": "N=ceil(EA Wf/[K P n CU MF])",
-          "howToApproach": "Apply the Floodlighting lumen estimate model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Find required maintained lumens over the full rectangular area, include waste factor, and divide by maintained lamp output; round luminaires upward.",
           "howToUseFormula": "Do not count lamp efficacy or maintenance factor twice; round fixtures up. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "75×42×16×1.2/(20×1000×1×0.4×0.77)=9.81818",
@@ -2353,7 +2353,7 @@
             "commonMistake"
           ],
           "commonMistake": "Do not count lamp efficacy or maintenance factor twice; round fixtures up.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2388,7 +2388,7 @@
           ],
           "correctChoice": "A",
           "formula": "CR=5hc(L+W)/(LW)",
-          "howToApproach": "Apply the Cavity ratio and mounting height model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Use height between luminaire and work plane, not full ceiling height; insert room perimeter-related sum and floor area into the cavity ratio.",
           "howToUseFormula": "Use cavity height, not room height automatically; keep all lengths consistent. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "5×0.75×14/48=1.09375."
@@ -2410,7 +2410,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use cavity height, not room height automatically; keep all lengths consistent.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2445,7 +2445,7 @@
           ],
           "correctChoice": "D",
           "formula": "MF=LLD×LDD×RSDD×LBO",
-          "howToApproach": "Apply the Spacing and maintenance factors model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Treat the four depreciation/survival factors as successive retained fractions and multiply, rather than averaging or adding them.",
           "howToUseFormula": "Multiply decimal loss factors; spacing ratio is not absolute spacing. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "0.9×0.95×0.95×1=0.81225."
@@ -2467,7 +2467,7 @@
             "commonMistake"
           ],
           "commonMistake": "Multiply decimal loss factors; spacing ratio is not absolute spacing.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2502,7 +2502,7 @@
           ],
           "correctChoice": "C",
           "formula": "MD=ΣnP DF; I=MD/(V PF)",
-          "howToApproach": "Apply the Grouped demand and current model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Calculate demand watts for each group using quantity and its own demand factor, sum, then divide by single-phase voltage at unity PF.",
           "howToUseFormula": "Current formula shown is single-phase; balanced three-phase needs √3 and line voltage. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "MD=4500+5200=9700 W",
@@ -2525,7 +2525,7 @@
             "commonMistake"
           ],
           "commonMistake": "Current formula shown is single-phase; balanced three-phase needs √3 and line voltage.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2560,7 +2560,7 @@
           ],
           "correctChoice": "B",
           "formula": "Iz=Ibase DF CF",
-          "howToApproach": "Apply the Corrected conductor ampacity model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Apply both derating factors multiplicatively to the base ampacity; this is the stipulated correction, not a complete conductor selection.",
           "howToUseFormula": "Correction factors reduce allowable ampacity; divide required current by their product. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "30×0.80×0.82=19.68 A."
@@ -2582,7 +2582,7 @@
             "commonMistake"
           ],
           "commonMistake": "Correction factors reduce allowable ampacity; divide required current by their product.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2617,7 +2617,7 @@
           ],
           "correctChoice": "A",
           "formula": "Ds2=√(Ds d)",
-          "howToApproach": "Apply the Bundled conductor equivalent GMR model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "For a two-subconductor bundle use the geometric mean of individual GMR and spacing, with both lengths in the same units.",
           "howToUseFormula": "Use sub-conductor GMR and correct bundle geometry; not physical radius. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "√(0.01×0.4)=0.0632456 m."
@@ -2639,7 +2639,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use sub-conductor GMR and correct bundle geometry; not physical radius.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2674,7 +2674,7 @@
           ],
           "correctChoice": "D",
           "formula": "L=2×10⁻⁷ ln(Dm/Ds) H/m",
-          "howToApproach": "Apply the Line inductance and reactance model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Take the natural log of the dimensionless GMD/GMR ratio; compute H/m then multiply by 1000 for H/km and convert to mH.",
           "howToUseFormula": "Convert line length to meters for H/m; use natural log. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2×10⁻⁷ ln400=1.19829×10⁻⁶ H/m=1.19829 mH/km."
@@ -2696,7 +2696,7 @@
             "commonMistake"
           ],
           "commonMistake": "Convert line length to meters for H/m; use natural log.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2890,7 +2890,7 @@
           ],
           "correctChoice": "B",
           "formula": "C′=2πε0 εr/ln(b/a)",
-          "howToApproach": "Apply the Underground cable insulation and capacitance model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Use the coaxial capacitance expression with absolute permittivity and the natural log of outer-to-inner radius ratio; the result is per metre.",
           "howToUseFormula": "Insulation resistance is radial; capacitance per length differs from total. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2π×8.854×10⁻¹²×3/ln2=2.4078×10⁻¹⁰ F/m."
@@ -2912,7 +2912,7 @@
             "commonMistake"
           ],
           "commonMistake": "Insulation resistance is radial; capacitance per length differs from total.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -2947,7 +2947,7 @@
           ],
           "correctChoice": "A",
           "formula": "y=wℓ²/(8H)",
-          "howToApproach": "Apply the Level-support sag and tension model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Use the parabolic approximation for level supports and horizontal tension in newtons; square the full span, not half-span.",
           "howToUseFormula": "Use horizontal tension, not support tension, in the parabolic sag formula. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "10×100²/(8×10000)=1.25 m."
@@ -2969,7 +2969,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use horizontal tension, not support tension, in the parabolic sag formula.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3004,7 +3004,7 @@
           ],
           "correctChoice": "D",
           "formula": "y=(H/w)[cosh(wℓ/(2H))−1]",
-          "howToApproach": "Apply the Exact catenary sag and length model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Set catenary parameter a=H/w and evaluate cosh of half-span divided by a; retain enough digits to distinguish exact sag from parabolic sag.",
           "howToUseFormula": "Use cosh/sinh, not ordinary cosine/sine; valid for level supports. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "a=1000 m",
@@ -3028,7 +3028,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use cosh/sinh, not ordinary cosine/sine; valid for level supports.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3063,7 +3063,7 @@
           ],
           "correctChoice": "C",
           "formula": "VR%=(VNL−VFL)/VFL×100",
-          "howToApproach": "Apply the Transmission voltage regulation and efficiency model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Take the receiving-voltage difference at the same sending conditions and divide by full-load receiving voltage, not no-load voltage.",
           "howToUseFormula": "Compare voltage magnitudes and receiving/sending real power, not kVA. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "(110−100)/100×100=10%."
@@ -3085,7 +3085,7 @@
             "commonMistake"
           ],
           "commonMistake": "Compare voltage magnitudes and receiving/sending real power, not kVA.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3120,7 +3120,7 @@
           ],
           "correctChoice": "B",
           "formula": "CF=E/(KT)",
-          "howToApproach": "Apply the Capacity, utilization and plant use factors model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Compare generated energy with the maximum possible energy from nameplate MW over the full 24 hours.",
           "howToUseFormula": "Use hours consistent with energy units; operating time differs from total period. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1200/(100×24)=0.5."
@@ -3142,7 +3142,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use hours consistent with energy units; operating time differs from total period.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3177,7 +3177,7 @@
           ],
           "correctChoice": "A",
           "formula": "P=ρgQHnetη",
-          "howToApproach": "Apply the Hydroelectric power model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Compute hydraulic power using net head and volumetric flow; multiply by overall efficiency once to obtain electrical output.",
           "howToUseFormula": "Use net head after losses; flow in m³/s, efficiency as decimal. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "1000×9.81×2×10×0.8=156960 W."
@@ -3199,7 +3199,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use net head after losses; flow in m³/s, efficiency as decimal.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3234,7 +3234,7 @@
           ],
           "correctChoice": "D",
           "formula": "HR=3600/η",
-          "howToApproach": "Apply the Thermal efficiency and heat rate model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "One kWh of electric output equals 3600 kJ; divide that by thermal efficiency to find required fuel heat input.",
           "howToUseFormula": "Heat rate uses fractional efficiency, not percent; kJ/kWh differs from Btu/kWh. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "3600/0.40=9000."
@@ -3256,7 +3256,7 @@
             "commonMistake"
           ],
           "commonMistake": "Heat rate uses fractional efficiency, not percent; kJ/kWh differs from Btu/kWh.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3291,7 +3291,7 @@
           ],
           "correctChoice": "C",
           "formula": "C=C0+cd MD+ce E",
-          "howToApproach": "Apply the Two-part and three-part tariffs model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Compute fixed, peak-demand and energy charges separately using their matching units, then sum without adding unstated taxes.",
           "howToUseFormula": "Demand charge uses maximum demand, energy charge uses kWh. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "100+50×20+8×300=3500."
@@ -3313,7 +3313,7 @@
             "commonMistake"
           ],
           "commonMistake": "Demand charge uses maximum demand, energy charge uses kWh.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3348,7 +3348,7 @@
           ],
           "correctChoice": "B",
           "formula": "R=R0(1+αΔT)",
-          "howToApproach": "Apply the Conductor resistance and temperature model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Use the temperature rise relative to the reference, not absolute temperature; multiply reference resistance by the linear correction.",
           "howToUseFormula": "Use the temperature coefficient at the stated reference temperature, and convert area units to m² when using resistivity. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "10(1+0.004×30)=11.2."
@@ -3370,7 +3370,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use the temperature coefficient at the stated reference temperature, and convert area units to m² when using resistivity.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3405,7 +3405,7 @@
           ],
           "correctChoice": "A",
           "formula": "Rp=R1R2/(R1+R2)",
-          "howToApproach": "Apply the Series and parallel resistance model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "For two parallel resistors use product over sum; check the equivalent is less than the smaller branch resistance.",
           "howToUseFormula": "Parallel equivalent of positive resistors is smaller than the smallest branch. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "6×3/9=2."
@@ -3427,7 +3427,7 @@
             "commonMistake"
           ],
           "commonMistake": "Parallel equivalent of positive resistors is smaller than the smallest branch.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3462,7 +3462,7 @@
           ],
           "correctChoice": "D",
           "formula": "W=I²Rt",
-          "howToApproach": "Apply the Joule heating and electrolysis model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Convert one minute to 60 seconds; compute heating power I²R and multiply by elapsed time for joules.",
           "howToUseFormula": "Use seconds and amperes; electrolysis needs correct electron count and current efficiency assumption. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "2²×5×60=1200."
@@ -3484,7 +3484,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use seconds and amperes; electrolysis needs correct electron count and current efficiency assumption.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3519,7 +3519,7 @@
           ],
           "correctChoice": "C",
           "formula": "F=k magnitude(q1q2)/r²",
-          "howToApproach": "Apply the Coulomb force and electric potential model to the quantity requested. Establish the intermediate quantities in the order shown below.",
+          "howToApproach": "Convert both microcoulomb charges to coulombs and square the separation; identical charge signs imply repulsion.",
           "howToUseFormula": "Force magnitude is unsigned; potential retains charge sign. Apply the relationships in the order shown in the worked steps.",
           "solutionSteps": [
             "9×10⁹×10⁻⁶×2×10⁻⁶/(0.1²)=1.8 N",
@@ -3542,7 +3542,7 @@
             "commonMistake"
           ],
           "commonMistake": "Force magnitude is unsigned; potential retains charge sign.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3577,7 +3577,7 @@
           ],
           "correctChoice": "B",
           "formula": "C=ε0 A/d",
-          "howToApproach": "Apply the Capacitance geometry model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Convert the plate gap from millimetres to metres and use vacuum permittivity; report the small result in picofarads.",
           "howToUseFormula": "Use absolute permittivity; isolated sphere formula is not spherical capacitor pair. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "8.854×10⁻¹²×0.02/0.001=177.08 pF."
@@ -3599,7 +3599,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use absolute permittivity; isolated sphere formula is not spherical capacitor pair.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -3796,7 +3796,7 @@
           ],
           "correctChoice": "D",
           "formula": "Cs=(1/C1+1/C2)⁻¹",
-          "howToApproach": "Apply the Capacitor combinations and pressure model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Series capacitors share charge; add reciprocal capacitances and invert, checking the result is below the smaller value.",
           "howToUseFormula": "Capacitance series sum is reciprocal; pressure assumes applicable electrostatic geometry. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "(1/6+1/3)⁻¹=2 μF."
@@ -3818,7 +3818,7 @@
             "commonMistake"
           ],
           "commonMistake": "Capacitance series sum is reciprocal; pressure assumes applicable electrostatic geometry.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     },
@@ -4175,7 +4175,7 @@
           ],
           "correctChoice": "A",
           "formula": "Vrms=√(V0²+V1²+V3²)",
-          "howToApproach": "Apply the Harmonic RMS and real power model to the quantity requested. Isolate the unknown before substitution.",
+          "howToApproach": "Square the DC and each harmonic RMS component and sum before taking the root; orthogonality over a full period removes cross terms.",
           "howToUseFormula": "Use RMS harmonic components; real power pairs equal-frequency components. Use the stated relationship with the problem's units and assumptions.",
           "solutionSteps": [
             "√(100+900+1600)=√2600=50.9902."
@@ -4197,7 +4197,7 @@
             "commonMistake"
           ],
           "commonMistake": "Use RMS harmonic components; real power pairs equal-frequency components.",
-          "guidanceReview": "topic-specific trap and general method guidance; individual teaching review pending"
+          "guidanceReview": "question-specific method guidance; topic or question-specific trap"
         }
       ]
     }
