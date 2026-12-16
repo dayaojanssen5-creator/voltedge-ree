@@ -5538,7 +5538,7 @@ function veAnswersAgree(question,a,b) {
             const m=part.slice(end).match(/^(?:[+\-−]?(?:\d+(?:\.\d+)?|\.\d+)|[+\-−]?[A-Za-zΑ-Ωα-ω][₀-₉ᵢₖₙₘ]*)/u);
             if(m){exponent=m[0];end+=m[0].length;}
           }
-          if(!exponent||/[\n<>\\^]/.test(exponent)){result+='^';continue;}
+          if(!exponent||/[\n<>\\^]/.test(exponent)){result+=part.slice(j,end);j=end-1;continue;}
           const token='\uE100'+powers.length+'\uE101';powers.push(exponent);result+=token;j=end-1;
         }
         return result;
