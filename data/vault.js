@@ -3444,14 +3444,18 @@ const vaultData = [
     "formula": "$$\\omega_0=\\frac1{\\sqrt{LC}},\\quad Q=R\\sqrt{\\frac CL}$$",
     "note": "Ideal parallel R,L,C branches. Coil series resistance requires a different model.",
     "calc": "1000 × √(1E−6/0.01) = 10",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-10",
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
     "formulaEvidence": "",
-    "formulaEvidenceScope": "No new direct equation-level external confirmation in this audit; existing technical review and suggested references retained.",
+    "formulaEvidenceScope": "Parallel Q expression confirmed. For ideal separate R, L and C branches, imaginary admittance omega C minus 1/(omega L) vanishes at 1/sqrt(LC); Q=R sqrt(C/L). Example 10.",
     "practiceQ": "An ideal parallel RLC circuit has R=1000 Ω, L=0.01 H and C=1 μF. Find its quality factor.",
     "howToUse": "Q=R√(C/L)=1000√(10⁻⁶/0.01)=10.",
     "exampleStatus": "original-study-example-review-pending",
-    "trap": "This Q assumes a resistor in parallel with ideal L and C, not coil series loss."
+    "trap": "This Q assumes a resistor in parallel with ideal L and C, not coil series loss.",
+    "formulaEvidenceReferences": [
+      "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_%28Fiore%29/08%3A_Resonance/8.3%3A_Parallel_Resonance"
+    ],
+    "technicalReview": "Equation source cross-check and independent derivation recorded; human technical review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -5119,11 +5123,17 @@ const vaultData = [
     "title": "Equal-distance average speed",
     "formula": "$$v_{\\rm avg}=\\frac{2v_1v_2}{v_1+v_2}$$",
     "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification.",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "equation-crosschecked",
     "trap": "Harmonic mean shortcut requires equal distances, not equal times.",
     "practiceQ": "Travel equal distances at 40 and 60 km/h. Find average speed.",
     "howToUse": "2×40×60/(40+60)=48 km/h.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidenceReferences": [
+      "https://openstax.org/books/university-physics-volume-1/pages/3-2-instantaneous-velocity-and-speed"
+    ],
+    "formulaEvidenceScope": "Average speed is total distance over total time. For equal positive distances d, 2d/(d/v1+d/v2)=2v1v2/(v1+v2); 40 and 60 yield 48.",
+    "technicalReview": "Equation source cross-check and independent derivation recorded; human technical review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -5132,11 +5142,17 @@ const vaultData = [
     "title": "Quadratic mean (root mean square)",
     "formula": "$$x_{\\rm rms}=\\sqrt{\\frac{1}{n}\\sum_{i=1}^n x_i^2}$$",
     "note": "Study formula. Original worked example and usage guide are provided for learning; see reference status for independent technical verification. Related method: Waveform RMS and average. This is the discrete equally weighted RMS, not a replacement for the continuous-time integral.",
-    "formulaVerification": "external-check-pending",
+    "formulaVerification": "equation-crosschecked",
     "trap": "Square first, average second, root last; RMS is nonnegative.",
     "practiceQ": "Find RMS of 3 and 4.",
     "howToUse": "√[(9+16)/2]=√12.5≈3.5355.",
-    "exampleStatus": "original-study-example-review-pending"
+    "exampleStatus": "original-study-example-review-pending",
+    "formulaVerificationDate": "2026-12-16",
+    "formulaEvidenceReferences": [
+      "https://openstax.org/books/college-physics-2e/pages/20-5-alternating-current-versus-direct-current"
+    ],
+    "formulaEvidenceScope": "RMS definition is square root of arithmetic mean of squared observations; for 3 and 4, sqrt(12.5)=3.53553.",
+    "technicalReview": "Equation source cross-check and independent derivation recorded; human technical review pending. Not PRC endorsement."
   },
   {
     "type": "FORMULA",
@@ -5679,10 +5695,14 @@ const vaultData = [
     "howToUse": "100(80−50)−1000=₱2,000.",
     "prcTosGroup": "ESAS-J",
     "reviewReference": "PRC Resolution 40 s. 2024, Annex A, ESAS group J (scope only): https://prc.gov.ph/sites/default/files/2024-40%20Annex%20A.pdf",
-    "formulaVerification": "external-check-pending",
-    "formulaVerificationDate": "2026-12-11",
-    "technicalReview": "Original study entry, checked by standard mathematical relationship and numerical example; PRC topic alignment is not PRC endorsement. Independent technical source verification pending.",
-    "trap": "Contribution margin excludes fixed cost per unit; use same time period."
+    "formulaVerification": "equation-crosschecked",
+    "formulaVerificationDate": "2026-12-16",
+    "technicalReview": "Equation source cross-check and independent derivation recorded; human technical review pending. Not PRC endorsement.",
+    "trap": "Contribution margin excludes fixed cost per unit; use same time period.",
+    "formulaEvidenceReferences": [
+      "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars"
+    ],
+    "formulaEvidenceScope": "Contribution margin is sales less variable cost; subtract fixed cost for pretax operating income. Constant unit price and variable cost model gives Q(p-v)-F; example 2000."
   },
   {
     "type": "FORMULA",
