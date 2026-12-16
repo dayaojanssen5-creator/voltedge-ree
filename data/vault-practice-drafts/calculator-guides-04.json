@@ -210,37 +210,72 @@
     "F160-2": {
       "mode": "EQN",
       "technique": "Compute characteristic polynomial λ²−4λ+3=0; enter coefficients 1,−4,3 and check both eigenvalues.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "modelModes": {
+        "canon": "MODE → 5 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "casio": "MODE → MODE → MODE → 1 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F160-5": {
       "mode": "EQN",
       "technique": "Enter characteristic coefficients 1,−7,12; verify roots 3 and 4.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "modelModes": {
+        "canon": "MODE → 5 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "casio": "MODE → MODE → MODE → 1 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F189-2": {
       "mode": "STAT/REG",
       "technique": "Linear regression mode; enter pairs (1,2),(2,1),(3,3), then read correlation r. Expected 0.5.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "modelModes": {
+        "canon": "MODE → 3 (STAT); select 1-variable statistics or linear regression as required.",
+        "casio": "MODE → MODE → 2 (REG); select linear regression.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F190-2": {
       "mode": "STAT/REG",
       "technique": "Linear regression mode; enter (0,1),(1,2),(2,5); read intercept 2/3 and slope 2.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "modelModes": {
+        "canon": "MODE → 3 (STAT); select 1-variable statistics or linear regression as required.",
+        "casio": "MODE → MODE → 2 (REG); select linear regression.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F180-2": {
       "mode": "BASE",
       "technique": "Select decimal input, enter 45, then switch to binary; check 101101.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "modelModes": {
+        "canon": "MODE → 4 (BASE); choose the specified input and output bases.",
+        "casio": "MODE → MODE → 3 (BASE); choose the specified input and output bases.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F180-1": {
       "mode": "BASE",
       "technique": "Select binary input, enter 10110, then switch to decimal; check 22.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "modelModes": {
+        "canon": "MODE → 4 (BASE); choose the specified input and output bases.",
+        "casio": "MODE → MODE → 3 (BASE); choose the specified input and output bases.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F173-4": {
       "mode": "CPLX/CMPLX",
       "technique": "Use calculator i for engineering j; enter 4/(1+i); result 2−2i.",
-      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested."
+      "note": "Model function is manual-based; exact menu navigation and physical-device execution have not been tested.",
+      "modelModes": {
+        "canon": "MODE → 2 (CPLX); use i for the imaginary unit.",
+        "casio": "MODE → 2 (CMPLX); use i for the imaginary unit.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F151-2": {
       "mode": "COMP",
@@ -765,7 +800,12 @@
     "F160-4": {
       "mode": "EQN (if complex roots supported)",
       "technique": "Use characteristic polynomial λ²+1=0. If polynomial mode does not return complex roots, derive ±i analytically.",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "modelModes": {
+        "canon": "MODE → 5 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "casio": "MODE → MODE → MODE → 1 (EQN); select polynomial degree or simultaneous unknown count as required.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F164-2": {
       "mode": "COMP",
@@ -795,7 +835,12 @@
     "F194-3": {
       "mode": "COMP / TABLE",
       "technique": "Compute midpoint (1+1.5)/2, evaluate its residual x²−2, then retain the half with opposite endpoint signs. Do not use SOLVE to bypass the requested iteration.",
-      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
+      "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested.",
+      "modelModes": {
+        "canon": "MODE → 1 (COMP); TABLE is optional, not necessary.",
+        "casio": "MODE → 1 (COMP); this model does not have TABLE mode.",
+        "note": "Mode selection checked against manufacturer manuals. Complete physical keypress sequence and hardware result not tested."
+      }
     },
     "F197-2": {
       "mode": "COMP",
