@@ -1,0 +1,40 @@
+/* Scoped Vault layout, independent of Home and Quiz. */
+#tab-vault [hidden],#tab-vault .hidden{display:none!important}
+#tab-vault{font-size:16px;line-height:1.5;min-width:0}
+#ve-vault-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;text-align:left}
+#ve-vault-header h2{font-size:clamp(20px,4.8vw,24px)!important;line-height:1.25}
+#ve-vault-role,#ve-vault-review-notice{font-size:14px!important;line-height:1.45}
+#vault-count-badge{font-size:12px!important;white-space:normal;max-width:100%;font-family:inherit}
+#ve-vault-exam-topics{min-height:60px;padding:12px!important;gap:10px!important}
+#ve-vault-exam-topics strong{font-size:16px!important}
+#ve-vault-exam-topics span.block{font-size:14px!important}
+#ve-vault-menu{gap:10px!important;align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr))}
+#ve-vault-menu>button{min-width:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:5px;min-height:88px;padding:12px!important;text-align:left;overflow-wrap:anywhere}
+#ve-vault-menu>button>strong{font-size:15px!important;line-height:1.35!important}
+#ve-vault-menu>button>p{font-size:14px!important;line-height:1.4!important;margin:0!important}
+#ve-vault-menu>button>span{font-size:12px!important;line-height:1.35}
+#ve-vault-menu>details{padding:12px!important}
+#ve-vault-menu>details summary{font-size:15px!important;line-height:1.4;min-height:30px}
+#ve-vault-menu>details p,#ve-vault-menu>details a{font-size:14px!important;line-height:1.5}
+#ve-vault-back{display:grid;gap:10px;justify-items:start}
+#ve-vault-back>button{font-size:14px!important;min-height:44px}
+#ve-vault-back h3{font-size:20px!important;line-height:1.3!important;margin:0!important}
+#ve-vault-ethics{font-size:14px!important;margin:0!important}
+#vault-search,#tab-vault select,#ve-vault-notation input,#ve-vault-convert input,#ve-vault-engineering input{font-size:16px!important;min-height:44px}
+#ve-vault-library>p{font-size:13px!important;line-height:1.45}
+#vault-list .ve-vault-reader-card{padding:14px!important;min-width:0;overflow-wrap:anywhere}
+#vault-list .ve-vault-reader-card h4{font-size:18px!important;line-height:1.35!important}
+#vault-list .ve-vault-reader-card>div:first-child span{font-size:12px!important;line-height:1.35;font-family:inherit}
+#vault-list .ve-vault-study-copy,#vault-list .ve-solution-line,#vault-list .ve-theory-answer,#vault-list .ve-theory-trap{font-size:16px!important;line-height:1.55!important}
+#vault-list .ve-handbook-section>summary{font-size:16px!important;line-height:1.4!important;padding:11px 2px;min-height:44px}
+#vault-list .ve-handbook-section-body,#vault-list .ve-handbook-section-body p,#vault-list .ve-handbook-models p{font-size:15px!important;line-height:1.55!important}
+#vault-list .ve-handbook-section-body .ve-handbook-note,#vault-list .ve-vault-reference,#vault-list .ve-vault-reference summary,#vault-list .ve-vault-reference a{font-size:13px!important;line-height:1.45!important}
+#vault-list .ve-vault-practice-actions{display:grid;gap:8px;margin:12px 0}
+#vault-list .ve-handbook-practice{display:block;width:100%;padding:11px 12px;min-height:44px;border:1px solid #365171;border-radius:9px;background:#0d2037;text-align:left;font-size:14px!important;line-height:1.4;white-space:normal}
+#vault-list .ve-handbook-practice-primary{border-color:#329b80;background:#123b36;color:#9cebd1}
+#vault-list .ve-handbook-pager,.ve-handbook-pager{font-size:14px!important;gap:8px}
+#worked-solutions-list p,#worked-solutions-list .ve-solution-line,#worked-solutions-list .ve-calculator-input{font-size:15px!important;line-height:1.55;overflow-wrap:anywhere}
+#worked-solutions-list h3,#worked-solutions-list h4{font-size:17px!important;line-height:1.4}
+#ve-vault-notation p,#ve-vault-convert p,#ve-vault-notation label,#ve-vault-convert label,#ve-vault-engineering label{font-size:15px!important;line-height:1.5}
+@media(max-width:359px){#ve-vault-menu{grid-template-columns:minmax(0,1fr)}#ve-vault-menu>details{grid-column:1}#ve-vault-header{align-items:flex-start}}
+@media(min-width:1024px){#ve-vault-menu>button{min-height:100px;padding:16px!important}#ve-vault-menu>button>strong{font-size:17px!important}#ve-vault-menu>button>p{font-size:15px!important}#vault-list .ve-vault-reader-card{padding:20px!important}#vault-list .ve-vault-practice-actions{grid-template-columns:repeat(2,minmax(0,1fr))}#vault-list .ve-vault-practice-actions>button:only-child{grid-column:1/-1}}
