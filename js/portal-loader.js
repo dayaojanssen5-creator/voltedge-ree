@@ -61,10 +61,39 @@
       .finally(()=>trigger?.removeAttribute('aria-busy'));
   };
   try{
-    const views=await Promise.all(['/views/quiz.html?v=owner-mock-1','/views/mock-exam.html?v=quiz-reopen-1'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('View unavailable');return r.text();}));
-    for(let i=0;i<views.length;i++){const t=document.createElement('template');t.innerHTML=views[i].trim();const expected=i?'tab-mock':'tab-quiz';if(t.content.firstElementChild?.id!==expected)throw Error('Invalid view');document.getElementById(i?'ve-mock-mount':'ve-quiz-mount').replaceWith(t.content);}
+    // Quiz markup remains eager until its synchronous initialization is decoupled.
+    const readView=async(url,id)=>{const response=await fetch(url);if(!response.ok)throw Error('View unavailable');const t=document.createElement('template');t.innerHTML=(await response.text()).trim();if(t.content.firstElementChild?.id!==id)throw Error('Invalid view');return t.content.firstElementChild;};
+    const quiz=await readView('/views/quiz.html?v=owner-mock-1','tab-quiz');
+    document.getElementById('ve-quiz-mount').replaceWith(quiz);
+    // Keep a lightweight route target; board-pilot itself requires the full view.
+    const mockStub=document.createElement('section');mockStub.id='tab-mock';mockStub.className='hidden space-y-3.5';
+    const mockStatus=document.createElement('div');mockStatus.id='ve-board-pilot';mockStatus.setAttribute('role','status');mockStatus.className='text-sm text-slate-300 p-3';
+    mockStub.append(mockStatus);document.getElementById('ve-mock-mount').replaceWith(mockStub);
+    let mockPromise=null;
+    const mockVisible=()=>!document.getElementById('tab-mock')?.classList.contains('hidden');
+    const mockAllowed=()=>!!currentAuthUser?.id&&['owner','beta','regular'].includes(veAccountRole);
+    const lazyMock=()=>{
+      if(!mockAllowed()||!mockVisible())return;
+      if(mockPromise)return mockPromise;
+      mockStatus.textContent='Loading Mock Exam…';
+      mockPromise=(async()=>{
+        const view=await readView('/views/mock-exam.html?v=quiz-reopen-1','tab-mock');
+        view.classList.toggle('hidden',!mockVisible());mockStub.replaceWith(view);
+        try{
+          await loadScript('/js/board-pilot.js?v=quiz-reopen-1');
+          if(window.veShowBoardPilot===lazyMock)throw Error('Mock Exam initialization unavailable');
+        }catch(error){mockStub.classList.toggle('hidden',view.classList.contains('hidden'));view.replaceWith(mockStub);throw error;}
+        // Use the current authenticated account, not the account that requested the asset.
+        if(mockAllowed())window.veShowBoardPilot();else window.veResetBoardPilot?.();
+      })().catch(()=>{
+        mockPromise=null;mockStatus.textContent='Could not load Mock Exam. ';
+        const retry=document.createElement('button');retry.type='button';retry.className='underline text-amber-300';retry.textContent='Retry';retry.onclick=lazyMock;mockStatus.append(retry);
+      });
+      return mockPromise;
+    };
+    window.veShowBoardPilot=lazyMock;window.veResetBoardPilot=()=>{};
     // App initialization depends on these scripts; preserve execution order.
-    const core=['/js/formula-guide-renderer.js?v=persistent-timer-1','/data/vault.js?v=reader-5','/js/scan-access.js?v=owner-scan-lock-1','/js/app.js?v=performance-2','/js/owner-users.js','/js/board-pilot.js?v=quiz-reopen-1','/js/mock-monitor.js?v=owner-mock-1'];
+    const core=['/js/formula-guide-renderer.js?v=persistent-timer-1','/data/vault.js?v=reader-5','/js/scan-access.js?v=owner-scan-lock-1','/js/app.js?v=performance-2','/js/owner-users.js','/js/mock-monitor.js?v=owner-mock-1'];
     // Downloads may overlap; app still starts only after all required definitions are available.
     for(const src of core)await loadScript(src);
     setInterval(()=>{const u=getActiveUser();if(u&&veExpireDeck(u)){persistUserProfile(u).catch(()=>{});renderExerciseQuestions(u);}},30000);
