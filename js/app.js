@@ -1994,6 +1994,25 @@ function formatVaultFormulaText(source){
     function veCompletedStats(user){const stats={MATH:{attempts:0,correct:0},ESAS:{attempts:0,correct:0},EE:{attempts:0,correct:0}};for(const a of Object.values(veEvaluatedAnswers(user))){if(stats[a.subject]){stats[a.subject].attempts++;if(a.pickedCorrect)stats[a.subject].correct++;}}return stats;}
     function veDeckExpired(items){if(!Array.isArray(items)||!items.length)return false;const m=String(items[0].id||'').match(/__(\d{13})_[a-z0-9]+$/);return !m||Date.now()-Number(m[1])>=86400000;}
     function veExpireDeck(user){if(!user||!veDeckExpired(user.dailyItems))return false;user.dailyItems=[];user.dailyQuestionIds=[];user.dailyReviewedIds=[];exerciseDeckOpened=false;Object.keys(exerciseSessionChoicesCache).forEach(k=>delete exerciseSessionChoicesCache[k]);return true;}
+    // Readiness is a practice estimate, not an official prediction of licensure results.
+    function veReadinessEstimate(stats){
+      const weights={MATH:.25,ESAS:.30,EE:.45};
+      const rates=Object.create(null);
+      for(const subject of Object.keys(weights)){
+        const a=Number(stats?.[subject]?.attempts),c=Number(stats?.[subject]?.correct);
+        rates[subject]=Number.isInteger(a)&&a>=50&&Number.isInteger(c)&&c>=0&&c<=a?100*c/a:null;
+      }
+      const covered=Object.values(rates).filter(v=>v!==null).length;
+      if(covered<3)return {rating:null,covered,benchmark:null,rates};
+      const rating=Object.keys(weights).reduce((sum,k)=>sum+weights[k]*rates[k],0);
+      return {rating,covered,benchmark:rating>=70&&Object.values(rates).every(v=>v>=50),rates};
+    }
+    function veTopicEvidence(attempts,correct){
+      const pct=attempts>0?100*correct/attempts:null;
+      const state=attempts<10?'Preliminary':pct<50?'Needs improvement':pct<70?'Review more':'Stronger topic';
+      const color=attempts<10?'#94a3b8':pct<50?'#fda4af':pct<70?'#fcd34d':'#86efac';
+      return {pct,state,color};
+    }
     function computeAnalyticsBreakdown(user) {
       const answers = veEvaluatedAnswers(user);
       const allKnownItems = [
@@ -2010,32 +2029,31 @@ function formatVaultFormulaText(source){
         MATH: { FORMULA: { attempts: 0, correct: 0 }, THEORY: { attempts: 0, correct: 0 } },
         EE:   { FORMULA: { attempts: 0, correct: 0 }, THEORY: { attempts: 0, correct: 0 } }
       };
-      const byTopic = {};
+      const byTopic = Object.create(null);
 
       Object.entries(answers).forEach(([id, ans]) => {
         if (!ans || typeof ans.pickedCorrect !== 'boolean') return;
-        const meta = itemMap.get(id) || {};
-        const subj = ['ESAS', 'MATH', 'EE'].includes(ans.subject || meta.subject)
-          ? (ans.subject || meta.subject)
-          : 'EE';
-        const isTheory = (ans.itemType || meta.itemType) === 'THEORY' ||
-          (!ans.itemType && !meta.itemType && !isApplicableField(meta.formula) && !isApplicableField(meta.calculator));
+        const meta = itemMap.get(id) || itemMap.get(ans.originalItemId) || {};
+        const subj = ans.subject || meta.subject;
+        if(!['ESAS','MATH','EE'].includes(subj))return;
+        const isTheory = classifyExerciseItem({...meta,...ans,question:ans.question||meta.question,quizType:ans.itemType||meta.quizType})==='THEORY';
         const mode = isTheory ? 'THEORY' : 'FORMULA';
         const topic = ans.topic || meta.topic || `[${subj === 'EE' ? 'EE Prof' : subj} • General Review]`;
 
         bySubjMode[subj][mode].attempts += 1;
         if (ans.pickedCorrect) bySubjMode[subj][mode].correct += 1;
 
-        if (!byTopic[topic]) {
-          byTopic[topic] = {
+        const topicKey=veMasteryTopic({subject:subj,topic});
+        if (!byTopic[topicKey]) {
+          byTopic[topicKey] = {
             topic,
             subject: subj,
             FORMULA: { attempts: 0, correct: 0 },
             THEORY: { attempts: 0, correct: 0 }
           };
         }
-        byTopic[topic][mode].attempts += 1;
-        if (ans.pickedCorrect) byTopic[topic][mode].correct += 1;
+        byTopic[topicKey][mode].attempts += 1;
+        if (ans.pickedCorrect) byTopic[topicKey][mode].correct += 1;
       });
 
       const totalSolving = { attempts: 0, correct: 0 };
@@ -2131,11 +2149,12 @@ function formatVaultFormulaText(source){
       if (!user) return;
       veHybridRenderStats();
       veCoachRender(user);
+      veRenderStudyTime(user);
       const { bySubjMode, byTopic, totalSolving, totalTheory } = computeAnalyticsBreakdown(user);
 
-      const topics = Object.values(byTopic).map(t => ({topic:t.topic, subject:t.subject, attempts:t.FORMULA.attempts+t.THEORY.attempts, correct:t.FORMULA.correct+t.THEORY.correct})).filter(t=>t.attempts>=3).sort((a,b)=>a.correct/a.attempts-b.correct/b.attempts);
+      const topics = Object.values(byTopic).map(t => ({topic:t.topic, subject:t.subject, attempts:t.FORMULA.attempts+t.THEORY.attempts, correct:t.FORMULA.correct+t.THEORY.correct})).filter(t=>t.attempts>=10&&t.correct/t.attempts<.7).sort((a,b)=>a.correct/a.attempts-b.correct/b.attempts||b.attempts-a.attempts);
       const rec = document.getElementById('adaptive-recommendation');
-      if (rec) rec.textContent = topics.length ? `Recommended review: ${topics[0].topic} (${Math.round(100*topics[0].correct/topics[0].attempts)}% across ${topics[0].attempts} attempts). New quizzes prioritize missed topics while keeping the random mix.` : 'Answer at least three questions in a topic to unlock personalized recommendations.';
+      if (rec) rec.textContent = topics.length ? `Recommended review: ${topics[0].topic} (${Math.round(100*topics[0].correct/topics[0].attempts)}% across ${topics[0].attempts} attempts). New quizzes prioritize missed topics while keeping the random mix.` : 'Weak-topic recommendations require at least 10 evaluated answers in a topic and accuracy below 70%.';
       const solvPct = totalSolving.attempts > 0 ? Math.round((totalSolving.correct / totalSolving.attempts) * 100) : null;
       const theoPct = totalTheory.attempts > 0 ? Math.round((totalTheory.correct / totalTheory.attempts) * 100) : null;
 
@@ -2168,7 +2187,8 @@ function formatVaultFormulaText(source){
         if (solvPct == null && theoPct == null) {
           domBadge.textContent = 'Take a quiz to detect strength';
         } else if (solvPct != null && theoPct != null) {
-          if (solvPct - theoPct >= 8) domBadge.textContent = `Stronger in Solving (${solvPct}% vs ${theoPct}%)`;
+          if(totalSolving.attempts<10||totalTheory.attempts<10)domBadge.textContent='Preliminary comparison · At least 10 evaluated answers per type needed';
+          else if (solvPct - theoPct >= 8) domBadge.textContent = `Stronger in Solving (${solvPct}% vs ${theoPct}%)`;
           else if (theoPct - solvPct >= 8) domBadge.textContent = `Stronger in Theoretical (${theoPct}% vs ${solvPct}%)`;
           else domBadge.textContent = `Balanced Strength (${solvPct}% Solv • ${theoPct}% Theo)`;
         } else if (solvPct != null) {
@@ -2220,16 +2240,19 @@ function formatVaultFormulaText(source){
       const topicFilter = document.getElementById('analytics-topic-subject-filter')?.value || 'ALL';
       const topicListEl = document.getElementById('analytics-topic-breakdown-list');
       if (topicListEl) {
-        const topics = Object.values(byTopic).filter(t => topicFilter === 'ALL' || t.subject === topicFilter);
+        const count=t=>t.FORMULA.attempts+t.THEORY.attempts;
+        const accuracy=t=>(t.FORMULA.correct+t.THEORY.correct)/Math.max(1,count(t));
+        const topics = Object.values(byTopic).filter(t => topicFilter === 'ALL' || t.subject === topicFilter).sort((a,b)=>Number(count(b)>=10)-Number(count(a)>=10)||accuracy(a)-accuracy(b)||count(b)-count(a));
         if (!topics.length) {
           topicListEl.innerHTML = `<div class="text-center py-5 text-xs text-slate-400 bg-[#0A192F] border border-[#1E3A5F] rounded-xl">Answer questions in the Exercise Quiz to see per-topic Theoretical vs. Solving strengths.</div>`;
         } else {
           topicListEl.innerHTML = topics.map(t => {
             const sAcc = t.FORMULA.attempts > 0 ? `${t.FORMULA.correct}/${t.FORMULA.attempts} (${Math.round((t.FORMULA.correct / t.FORMULA.attempts) * 100)}%)` : '—';
             const tAcc = t.THEORY.attempts > 0 ? `${t.THEORY.correct}/${t.THEORY.attempts} (${Math.round((t.THEORY.correct / t.THEORY.attempts) * 100)}%)` : '—';
+            const evidence=veTopicEvidence(count(t),t.FORMULA.correct+t.THEORY.correct);
             return `
-              <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 flex items-center justify-between gap-2 flex-wrap">
-                <div class="text-xs font-semibold text-white">${escapeHtml(t.topic)}</div>
+              <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 flex items-center justify-between gap-2 flex-wrap" style="border-left:3px solid ${evidence.color}">
+                <div class="min-w-0"><div class="text-sm font-semibold text-white">${escapeHtml(t.topic)}</div><div class="text-xs" style="color:${evidence.color}">${t.subject} · ${evidence.state} · ${count(t)} evaluated answers</div></div>
                 <div class="flex items-center gap-2 text-[10px] font-mono-code">
                   <span class="px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30">Solv: ${sAcc}</span>
                   <span class="px-2 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-400/30">Theo: ${tAcc}</span>
@@ -2267,17 +2290,19 @@ function formatVaultFormulaText(source){
         }
       });
 
-      const avg = total >= 10 && den ? num / den : null;
+      const readiness=veReadinessEstimate(user.subjectStats);
+      const avg=readiness.rating;
       const homeBadge = document.getElementById('home-avg-badge');
       const projEl = document.getElementById('projected-rating');
       const ringEl = document.getElementById('ring-progress');
 
       if (homeBadge) {
-        homeBadge.textContent = avg == null ? 'Complete a 50-item quiz' : `${avg.toFixed(1)}% Estimate`;
+        homeBadge.textContent = avg == null ? `${readiness.covered}/3 subjects evaluated` : `${avg.toFixed(1)}% Estimate`;
       }
       const veRing=document.getElementById('ve-home-ring');const veValue=document.getElementById('ve-home-ring-value');if(veRing)veRing.style.setProperty('--ve-angle',`${avg==null?0:Math.max(0,Math.min(100,avg))*3.6}deg`);if(veValue)veValue.textContent=avg==null?'—':`${avg.toFixed(1)}%`;
       if (projEl) {
         projEl.textContent = avg == null ? '—' : `${avg.toFixed(1)}%`;
+        const note=document.getElementById('ve-readiness-evidence');if(note)note.textContent=avg==null?`${readiness.covered}/3 subjects have 50 evaluated answers. Complete all three before estimating readiness.`:readiness.benchmark?'Meets the practice benchmark (70% weighted; at least 50% each). Not a passing guarantee.':'Below the practice benchmark: 70% weighted and at least 50% in each subject.';
       }
       if (ringEl) {
         const clamped = avg == null ? 0 : Math.max(0, Math.min(100, avg));
@@ -5304,6 +5329,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     async function confirmLogout() {
+      veStudyOwner=null;veStudyLastActivity=0;
       veReleaseScanPreview();
       document.getElementById('ocr-preview-img')?.classList.add('hidden');
       veResetRole();
@@ -5328,6 +5354,40 @@ function veAnswersAgree(question,a,b) {
       document.getElementById('auth-screen').classList.remove('hidden');
     }
 
+    // Study time is an approximate foreground activity count on this browser, not an exam timer.
+    const veStudyPages=['quiz','mock','vault'];
+    const veStudyIdleMs=90000,veStudyBucketMs=10000;
+    let veStudyLastActivity=0,veStudyOwner=null;
+    function veStudyDate(ms){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));}
+    function veStudyEligible({uid,owner,visible,focused,page,lastActivity,now}){
+      return !!uid&&uid===owner&&visible&&focused&&veStudyPages.includes(page)&&now>=lastActivity&&now-lastActivity<=veStudyIdleMs;
+    }
+    function veStudyRead(uid,day){
+      try{const values=JSON.parse(localStorage.getItem('ve-study-v1:'+uid+':'+day)||'[]');return new Set(Array.isArray(values)?values.filter(n=>Number.isInteger(n)&&n>=0):[]);}catch{return new Set();}
+    }
+    function veStudyRecord(uid,now){
+      const day=veStudyDate(now),buckets=veStudyRead(uid,day);buckets.add(Math.floor(now/veStudyBucketMs));
+      try{localStorage.setItem('ve-study-v1:'+uid+':'+day,JSON.stringify([...buckets]));}catch{}
+    }
+    function veRenderStudyTime(user){
+      const el=document.getElementById('ve-study-today');if(!el||!user?.id)return;
+      const seconds=veStudyRead(user.id,veStudyDate(Date.now())).size*10;
+      el.textContent=Math.floor(seconds/60)+' min '+seconds%60+' sec';
+    }
+    function veStudyInteraction(){
+      const uid=getActiveUser()?.id||null;
+      veStudyOwner=uid;veStudyLastActivity=uid?Date.now():0;
+    }
+    for(const evt of ['pointerdown','keydown','scroll','touchstart'])window.addEventListener(evt,veStudyInteraction,{passive:true});
+    document.addEventListener('visibilitychange',()=>{veStudyLastActivity=0;});
+    window.addEventListener('blur',()=>{veStudyLastActivity=0;});
+    setInterval(()=>{
+      const user=getActiveUser(),now=Date.now();
+      if(!user?.id)return;
+      const page=veStudyPages.find(p=>!document.getElementById('tab-'+p)?.classList.contains('hidden')&&document.getElementById('tab-'+p));
+      if(veStudyEligible({uid:user.id,owner:veStudyOwner,visible:!document.hidden,focused:document.hasFocus(),page,lastActivity:veStudyLastActivity,now}))veStudyRecord(user.id,now);
+      if(!document.getElementById('tab-analytics')?.classList.contains('hidden'))veRenderStudyTime(user);
+    },veStudyBucketMs);
     function veRouteTab(){return location.pathname==='/quiz.html'?'quiz':location.pathname==='/mock-exam.html'?'mock':'home';}
     window.addEventListener('popstate',()=>{if(getActiveUser())switchTab(veRouteTab(),false);});
     function switchTab(tabName, updateRoute=true) {
@@ -5339,6 +5399,7 @@ function veAnswersAgree(question,a,b) {
       });
       const activeSection = document.getElementById(`tab-${tabName}`);
       activeSection.classList.remove('hidden');
+      if(veStudyPages.includes(tabName))veStudyInteraction();
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === (tabName==='mock'?'quiz':tabName));
       });
