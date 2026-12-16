@@ -1,4 +1,4 @@
-/* Quantity labels for existing source equations. Ohm rearrangements and general average speed are algebraically equivalent study additions. */
+/* Compact quantity labels for all Foundation topics; see original formula conditions. */
 globalThis.VE_VAULT_EQUATION_LABELS = {
   "Balanced Three-Phase Power (Line Values)": [
     {
@@ -596,8 +596,28 @@ globalThis.VE_VAULT_EQUATION_LABELS = {
   ],
   "Arithmetic & Geometric Progressions (AP & GP)": [
     {
-      "label": "Arithmetic term · Arithmetic sum · Geometric term · Infinite geometric sum · Finite geometric sum",
-      "formula": "$$a_n = a_1 + (n-1)d, \\quad S_n = \\frac{n}{2}(a_1 + a_n); \\quad g_n = g_1 r^{n-1}, \\quad S_\\infty = \\frac{g_1}{1 - r}$$\n$$S_n=g_1\\frac{1-r^n}{1-r}\\quad(r\\ne1),\\qquad S_n=ng_1\\quad(r=1)$$"
+      "label": "Arithmetic term",
+      "formula": "$$a_n=a_1+(n-1)d$$"
+    },
+    {
+      "label": "Arithmetic sum",
+      "formula": "$$S_n=\\frac n2(a_1+a_n)$$"
+    },
+    {
+      "label": "Geometric term",
+      "formula": "$$g_n=g_1r^{n-1}$$"
+    },
+    {
+      "label": "Infinite geometric sum",
+      "formula": "$$S_\\infty=\\frac{g_1}{1-r}$$"
+    },
+    {
+      "label": "Finite sum · r ≠ 1",
+      "formula": "$$S_n=g_1\\frac{1-r^n}{1-r}\\quad(r\\ne1)$$"
+    },
+    {
+      "label": "Finite sum · r = 1",
+      "formula": "$$S_n=ng_1\\quad(r=1)$$"
     }
   ],
   "Law of Sines, Law of Cosines & Triangle Area": [
@@ -1210,8 +1230,12 @@ globalThis.VE_VAULT_EQUATION_LABELS = {
   ],
   "Hysteresis and eddy current loss scaling": [
     {
-      "label": "Hysteresis scaling · Eddy-current scaling",
-      "formula": "$$P_h\\propto fB_m^n,\\quad P_e\\propto f^2B_m^2t^2$$"
+      "label": "Hysteresis scaling",
+      "formula": "$$P_h\\propto fB_m^n$$"
+    },
+    {
+      "label": "Eddy-current scaling",
+      "formula": "$$P_e\\propto f^2B_m^2t^2$$"
     }
   ],
   "Magnetic force and coil torque": [
@@ -1472,8 +1496,56 @@ globalThis.VE_VAULT_EQUATION_LABELS = {
   ],
   "Right Triangle and Fundamental Trigonometric Identities": [
     {
-      "label": "Sine · Cosine · Tangent · Cosecant · Secant · Cotangent · Pythagorean identity · Secant identity · Cosecant identity · Odd sine · Even cosine · Odd tangent · Degree-radian conversion",
-      "formula": "$$\\sin\\theta=\\frac{O}{H},\\quad\\cos\\theta=\\frac{A}{H},\\quad\\tan\\theta=\\frac{O}{A}$$\n$$\\csc\\theta=\\frac1{\\sin\\theta},\\quad\\sec\\theta=\\frac1{\\cos\\theta},\\quad\\cot\\theta=\\frac1{\\tan\\theta}$$\n$$\\sin^2\\theta+\\cos^2\\theta=1$$\n$$1+\\tan^2\\theta=\\sec^2\\theta,\\quad1+\\cot^2\\theta=\\csc^2\\theta$$\n$$\\sin(-\\theta)=-\\sin\\theta,\\quad\\cos(-\\theta)=\\cos\\theta,\\quad\\tan(-\\theta)=-\\tan\\theta$$\n$$\\theta_{\\rm rad}=\\frac{\\pi\\theta_{\\rm deg}}{180}$$"
+      "label": "Sine",
+      "formula": "$$\\sin\\theta=\\frac{O}{H}$$"
+    },
+    {
+      "label": "Cosine",
+      "formula": "$$\\cos\\theta=\\frac{A}{H}$$"
+    },
+    {
+      "label": "Tangent",
+      "formula": "$$\\tan\\theta=\\frac{O}{A}$$"
+    },
+    {
+      "label": "Cosecant",
+      "formula": "$$\\csc\\theta=\\frac1{\\sin\\theta}$$"
+    },
+    {
+      "label": "Secant",
+      "formula": "$$\\sec\\theta=\\frac1{\\cos\\theta}$$"
+    },
+    {
+      "label": "Cotangent",
+      "formula": "$$\\cot\\theta=\\frac1{\\tan\\theta}$$"
+    },
+    {
+      "label": "Pythagorean identity",
+      "formula": "$$\\sin^2\\theta+\\cos^2\\theta=1$$"
+    },
+    {
+      "label": "Secant identity",
+      "formula": "$$1+\\tan^2\\theta=\\sec^2\\theta$$"
+    },
+    {
+      "label": "Cosecant identity",
+      "formula": "$$1+\\cot^2\\theta=\\csc^2\\theta$$"
+    },
+    {
+      "label": "Odd sine",
+      "formula": "$$\\sin(-\\theta)=-\\sin\\theta$$"
+    },
+    {
+      "label": "Even cosine",
+      "formula": "$$\\cos(-\\theta)=\\cos\\theta$$"
+    },
+    {
+      "label": "Odd tangent",
+      "formula": "$$\\tan(-\\theta)=-\\tan\\theta$$"
+    },
+    {
+      "label": "Degree-radian conversion",
+      "formula": "$$\\theta_{\\rm rad}=\\frac{\\pi\\theta_{\\rm deg}}{180}$$"
     }
   ],
   "Sum and Difference Identities": [
@@ -1556,8 +1628,40 @@ globalThis.VE_VAULT_EQUATION_LABELS = {
   ],
   "Basic Antiderivatives and U-Substitution": [
     {
-      "label": "Power antiderivative · Logarithmic antiderivative · Exponential antiderivative · Sine antiderivative · Cosine antiderivative · Secant-square integral · Cosecant-square integral · Inverse sine integral · Substitution rule",
-      "formula": "$$\\int x^n dx=\\frac{x^{n+1}}{n+1}+C,\\quad n\\ne-1$$\n$$\\int\\frac{dx}{x}=\\ln|x|+C,\\quad\\int e^x dx=e^x+C$$\n$$\\int\\sin x\\,dx=-\\cos x+C,\\quad\\int\\cos x\\,dx=\\sin x+C$$\n$$\\int\\sec^2 x\\,dx=\\tan x+C,\\quad\\int\\csc^2 x\\,dx=-\\cot x+C$$\n$$\\int\\frac{dx}{\\sqrt{a^2-x^2}}=\\arcsin(x/a)+C$$\n$$\\int f(g(x))g'(x)\\,dx=\\int f(u)\\,du,\\quad u=g(x)$$"
+      "label": "Power antiderivative",
+      "formula": "$$\\int x^n dx=\\frac{x^{n+1}}{n+1}+C,\\quad n\\ne-1$$"
+    },
+    {
+      "label": "Logarithmic antiderivative",
+      "formula": "$$\\int\\frac{dx}{x}=\\ln|x|+C$$"
+    },
+    {
+      "label": "Exponential antiderivative",
+      "formula": "$$\\int e^x dx=e^x+C$$"
+    },
+    {
+      "label": "Sine antiderivative",
+      "formula": "$$\\int\\sin x\\,dx=-\\cos x+C$$"
+    },
+    {
+      "label": "Cosine antiderivative",
+      "formula": "$$\\int\\cos x\\,dx=\\sin x+C$$"
+    },
+    {
+      "label": "Secant-square integral",
+      "formula": "$$\\int\\sec^2 x\\,dx=\\tan x+C$$"
+    },
+    {
+      "label": "Cosecant-square integral",
+      "formula": "$$\\int\\csc^2 x\\,dx=-\\cot x+C$$"
+    },
+    {
+      "label": "Inverse sine integral",
+      "formula": "$$\\int\\frac{dx}{\\sqrt{a^2-x^2}}=\\arcsin(x/a)+C$$"
+    },
+    {
+      "label": "Substitution rule",
+      "formula": "$$\\int f(g(x))g'(x)\\,dx=\\int f(u)\\,du,\\quad u=g(x)$$"
     }
   ],
   "Trigonometric Substitution and Partial Fractions": [
