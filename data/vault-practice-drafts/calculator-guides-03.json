@@ -908,7 +908,7 @@
     "F143-3": {
       "mode": "COMP",
       "technique": "Evaluate node voltage, then divide the result by 9 for load current.",
-      "input": "(18/3+9/6)/(1/3+1/6+1/9)",
+      "input": "(18/3+9/6)/(1/3+1/6+1/9) =; Ans÷9",
       "expected": "V≈12.273 V; IL≈1.364 A",
       "note": "Use the matching function if present on your calculator model; exact physical key sequence not tested."
     },
@@ -933,7 +933,7 @@
     "F102-3": {
       "mode": "COMP",
       "technique": "Direct compact calculator expression",
-      "input": "230×8×cos(45)÷1000; −230×8×sin(45)÷1000",
+      "input": "230×8×cos(45)÷1000; −230×8×sin(45)÷1000; cos(45)",
       "expected": "P=1.301 kW; Q=−1.301 kVAR; PF=0.7071 leading",
       "angleMode": "DEG",
       "note": "DEG; leading current yields negative Q. Arithmetic independently evaluated; physical keys not tested."
@@ -941,7 +941,7 @@
     "F102-4": {
       "mode": "COMP",
       "technique": "Direct compact calculator expression",
-      "input": "(2−1)×√(1−0.8²)÷0.8 =; 3÷√(3²+Ans²)",
+      "input": "2+1; (2−1)×√(1−0.8²)÷0.8 =; 3÷√(3²+Ans²)",
       "expected": "3+j0.75 kVA; PF=0.9701 lagging",
       "angleMode": "not angle-dependent",
       "note": "First result net Q=0.75 kVAR; retain its sign. Arithmetic independently evaluated; physical keys not tested."
@@ -949,7 +949,7 @@
     "F102-5": {
       "mode": "COMP",
       "technique": "Direct compact calculator expression",
-      "input": "100²÷(10²+5²) =; Ans×10; recompute current squared then Ans×(−5); √(800²+400²)",
+      "input": "100²÷(10²+5²)×10; 100²÷(10²+5²)×(−5); √(800²+400²)",
       "expected": "P=800 W; Q=−400 var; |S|=894.427 VA",
       "angleMode": "not angle-dependent",
       "note": "Reuse current squared; capacitive reactance gives negative Q. Arithmetic independently evaluated; physical keys not tested."
