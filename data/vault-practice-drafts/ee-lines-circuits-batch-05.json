@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "84 worked and internally recalculated; separate distractor review, external review and integration pending",
+  "status": "84 worked, internally recalculated and choice-reviewed; external review and integration pending",
   "sourceVaultBlob": "e3484e87c1ddc8b29baa084e2fe423a3efa2c50b",
   "createdDate": "2026-12-16",
   "questionCount": 84,
@@ -35,7 +35,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Φ=IΩ",
           "howToApproach": "Solid angle flux: Use constant intensity over the specified solid angle.",
           "howToUseFormula": "Use constant intensity over the specified solid angle.",
@@ -45,10 +45,11 @@
           "finalAnswer": "60 lm",
           "commonMistake": "Do not assume full sphere.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "120×0.5=60 lm.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -83,7 +84,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Imean=Φhemisphere/(2π)",
           "howToApproach": "Hemisphere mean intensity: Use hemispherical rather than spherical solid angle.",
           "howToUseFormula": "Use hemispherical rather than spherical solid angle.",
@@ -93,10 +94,11 @@
           "finalAnswer": "200 cd",
           "commonMistake": "Full sphere subtends 4π sr.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "400π/(2π)=200 cd.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -140,7 +142,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "E=NF CU MF/(A Wf)",
           "howToApproach": "Reverse illuminance: Compute maintained flux using all stated factors.",
           "howToUseFormula": "Compute maintained flux using all stated factors.",
@@ -150,10 +152,11 @@
           "finalAnswer": "150 lx",
           "commonMistake": "Do not count waste factor twice.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "10×15000×0.6×0.8/(400×1.2)=150 lx.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -188,7 +191,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "K=EA Wf/(N P CU MF)",
           "howToApproach": "Reverse lamp efficacy: Solve efficacy from desired illuminance.",
           "howToUseFormula": "Solve efficacy from desired illuminance.",
@@ -198,10 +201,11 @@
           "finalAnswer": "30 lm/W",
           "commonMistake": "Use initial lamp power, not maintained lumens.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "100×100×1.2/(5×200×0.5×0.8)=30 lm/W.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -245,7 +249,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "hrc=H−hcc−hfc",
           "howToApproach": "Height decomposition: Subtract both ceiling and floor cavity heights.",
           "howToUseFormula": "Subtract both ceiling and floor cavity heights.",
@@ -255,10 +259,11 @@
           "finalAnswer": "2.2 m",
           "commonMistake": "Mounting height is measured above workplane.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "3.5−0.5−0.8=2.2 m.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -293,7 +298,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "hc=CR LW/[5(L+W)]",
           "howToApproach": "Reverse cavity design: Invert cavity ratio formula.",
           "howToUseFormula": "Invert cavity ratio formula.",
@@ -303,10 +308,11 @@
           "finalAnswer": "2 m",
           "commonMistake": "Use consistent length units.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "3×10×5/[5(10+5)]=2 m.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -350,7 +356,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Smax=SHR×Hm",
           "howToApproach": "Maximum spacing: Apply maximum spacing criterion.",
           "howToUseFormula": "Apply maximum spacing criterion.",
@@ -360,10 +366,11 @@
           "finalAnswer": "3 m",
           "commonMistake": "Do not use ceiling height if workplane is elevated.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "1.2×2.5=3 m.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -398,7 +405,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "CU=Φworkplane/Φreference",
           "howToApproach": "Utilization factor: Compare received and reference emitted flux.",
           "howToUseFormula": "Compare received and reference emitted flux.",
@@ -408,10 +415,11 @@
           "finalAnswer": "0.6",
           "commonMistake": "CU is a dimensionless ratio.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "6000/10000=0.6.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -455,7 +463,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "I=P/(V PF)",
           "howToApproach": "Nonunity PF: Use single-phase real power and PF.",
           "howToUseFormula": "Use single-phase real power and PF.",
@@ -465,10 +473,11 @@
           "finalAnswer": "40 A",
           "commonMistake": "Real power is not apparent power.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "8000/(250×0.8)=40 A.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -503,7 +512,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "I=S/V",
           "howToApproach": "VA demand basis: Apparent demand already includes PF.",
           "howToUseFormula": "Apparent demand already includes PF.",
@@ -513,10 +522,11 @@
           "finalAnswer": "20 A",
           "commonMistake": "Do not divide by an extra PF.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "4600/230=20 A.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -551,7 +561,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "DF=MD/(nPrated)",
           "howToApproach": "Reverse demand factor: Compare demand to total connected load.",
           "howToUseFormula": "Compare demand to total connected load.",
@@ -561,10 +571,11 @@
           "finalAnswer": "0.6",
           "commonMistake": "Apply to all three units.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "9/(3×5)=0.6.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -599,7 +610,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Q=P tanθ; S=√(Ptotal²+Qtotal²); I=S/V",
           "howToApproach": "Aggregate with distinct PF: Add complex powers before calculating supply current.",
           "howToUseFormula": "Add complex powers before calculating supply current.",
@@ -612,10 +623,11 @@
           "finalAnswer": "76.16 A",
           "commonMistake": "Do not add current magnitudes from different phase angles.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "P=6+8=14 kW; Q=8×0.75=6 kVAR; S=√232=15.23155 kVA; I=76.1577 A.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -659,7 +671,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Ibase=Irequired/(DF CF)",
           "howToApproach": "Reverse base ampacity: Invert both correction factors.",
           "howToUseFormula": "Invert both correction factors.",
@@ -669,10 +681,11 @@
           "finalAnswer": "80 A",
           "commonMistake": "Corrected capacity is smaller than base for factors below 1.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "48/(0.8×0.75)=80 A.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -707,7 +720,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Iz=Ibase CF",
           "howToApproach": "Single factor: Only given ambient factor applies.",
           "howToUseFormula": "Only given ambient factor applies.",
@@ -717,10 +730,11 @@
           "finalAnswer": "43 A",
           "commonMistake": "Do not invent a grouping factor.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "50×0.86=43 A.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -755,7 +769,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "DFmin=Irequired/(Ibase CF)",
           "howToApproach": "Reverse grouping factor: Solve minimum permissible factor.",
           "howToUseFormula": "Solve minimum permissible factor.",
@@ -765,10 +779,11 @@
           "finalAnswer": "0.75",
           "commonMistake": "Grouping factor is not protective-device rating.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "60/(100×0.8)=0.75.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -803,7 +818,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Ibase,min=Irequired/(DF CF)",
           "howToApproach": "Candidate selection: Calculate threshold and select smallest qualifying candidate.",
           "howToUseFormula": "Calculate threshold and select smallest qualifying candidate.",
@@ -815,10 +830,11 @@
           "finalAnswer": "70 A",
           "commonMistake": "Do not round downward below threshold.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "50/0.72=69.444 A; 70×0.72=50.4 A qualifies; 60×0.72=43.2 A does not.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -862,7 +878,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Ds3=(Ds d²)^(1/3)",
           "howToApproach": "Three subconductors: Use symmetric equilateral bundle formula.",
           "howToUseFormula": "Use symmetric equilateral bundle formula.",
@@ -872,10 +888,11 @@
           "finalAnswer": "0.1260 m",
           "commonMistake": "Use individual GMR for inductance.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "(0.008×0.5²)^(1/3)=0.125992 m.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -910,7 +927,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Ds4=(√2 Ds d³)^(1/4)",
           "howToApproach": "Square four bundle: Square geometry includes diagonal √2d.",
           "howToUseFormula": "Square geometry includes diagonal √2d.",
@@ -920,10 +937,11 @@
           "finalAnswer": "0.1734 m",
           "commonMistake": "Use fourth root and diagonal spacing.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "(√2×0.01×0.4³)^(1/4)=0.1734498 m.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -958,7 +976,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "d=Ds2²/Ds",
           "howToApproach": "Reverse spacing: Invert geometric mean relation.",
           "howToUseFormula": "Invert geometric mean relation.",
@@ -968,10 +986,11 @@
           "finalAnswer": "0.64 m",
           "commonMistake": "Square the bundle GMR first.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "0.08²/0.01=0.64 m.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1006,7 +1025,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "req=√(r d)",
           "howToApproach": "Capacitance radius distinction: For ideal bundled capacitance use physical radius.",
           "howToUseFormula": "For ideal bundled capacitance use physical radius.",
@@ -1016,10 +1035,11 @@
           "finalAnswer": "0.07906 m",
           "commonMistake": "Do not use inductive GMR.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "√(0.0125×0.5)=0.0790569 m.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1063,7 +1083,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "X=2πf Ltotal",
           "howToApproach": "Reactance from inductance: Multiply per-km inductance by line length.",
           "howToUseFormula": "Multiply per-km inductance by line length.",
@@ -1074,10 +1094,11 @@
           "finalAnswer": "6.283 Ω",
           "commonMistake": "Use total phase inductance.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "Ltotal=0.001×20=0.02 H; X=2π×50×0.02=6.283 Ω.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1112,7 +1133,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Dm=Ds exp(L/(2×10⁻⁷))",
           "howToApproach": "Reverse geometry: Convert H/km to H/m before exponentiation.",
           "howToUseFormula": "Convert H/km to H/m before exponentiation.",
@@ -1124,10 +1145,11 @@
           "finalAnswer": "0.5460 m",
           "commonMistake": "Use natural exponential.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "L=0.8×10⁻⁶ H/m; exponent=4; Dm=0.01e⁴=0.545982 m.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1162,7 +1184,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "ΔL=2×10⁻⁷ ln(Dsold/Dsnew)",
           "howToApproach": "GMR change: Compare logarithms at fixed GMD.",
           "howToUseFormula": "Compare logarithms at fixed GMD.",
@@ -1172,10 +1194,11 @@
           "finalAnswer": "−0.13863 mH/km",
           "commonMistake": "Doubling GMR decreases L.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "ΔL=−2×10⁻⁷ ln2 H/m=−0.138629 mH/km.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1210,7 +1233,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "X2/X1=f2/f1 at fixed L",
           "howToApproach": "Frequency scaling: Reactance is proportional to frequency.",
           "howToUseFormula": "Reactance is proportional to frequency.",
@@ -1220,10 +1243,11 @@
           "finalAnswer": "12 Ω",
           "commonMistake": "Inductance itself is stipulated unchanged.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "10×60/50=12 Ω.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1267,7 +1291,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "ΓV=(ZL−Zc)/(ZL+Zc); Vterminal=Vi(1+ΓV)",
           "howToApproach": "Open termination: Open termination is the infinite impedance limit.",
           "howToUseFormula": "Open termination is the infinite impedance limit.",
@@ -1278,10 +1302,11 @@
           "finalAnswer": "60 V",
           "commonMistake": "Open-end voltage doubles, not current.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "ΓV→+1; Vterminal=30(1+1)=60 V.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1316,7 +1341,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "ΓV=−1 at short; Ir=−ΓV Ii",
           "howToApproach": "Short circuit current: Current reference is incident direction.",
           "howToUseFormula": "Current reference is incident direction.",
@@ -1328,10 +1353,11 @@
           "finalAnswer": "0.4 A",
           "commonMistake": "Short-circuit voltage cancels, current adds.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "Ii=10/50=0.2 A; Ir=+0.2 A; total=0.4 A.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1375,7 +1401,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Rradial=ρ ln(b/a)/(2πℓ)",
           "howToApproach": "Radial insulation resistance: Use radial insulation resistance and entire cable length.",
           "howToUseFormula": "Use radial insulation resistance and entire cable length.",
@@ -1385,10 +1411,11 @@
           "finalAnswer": "1.103 GΩ",
           "commonMistake": "Not longitudinal conductor resistance.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "10¹² ln2/(2π×100)=1.10318×10⁹ Ω.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1423,7 +1450,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "C′=2πε/ln(b/a)",
           "howToApproach": "Reverse geometry: Compare given expression with coax formula.",
           "howToUseFormula": "Compare given expression with coax formula.",
@@ -1434,10 +1461,11 @@
           "finalAnswer": "3",
           "commonMistake": "The log argument is a radius ratio.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "ln(b/a)=ln3; b/a=3.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1472,7 +1500,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "C=C′ℓ",
           "howToApproach": "Length effect: Total capacitance scales with cable length.",
           "howToUseFormula": "Total capacitance scales with cable length.",
@@ -1482,10 +1510,11 @@
           "finalAnswer": "20 nF",
           "commonMistake": "Convert pF to nF correctly.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "80 pF/m×250 m=20000 pF=20 nF.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1520,7 +1549,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Cn=Cs+3Cc",
           "howToApproach": "Three-core equivalent: Use stated symmetric three-core equivalent.",
           "howToUseFormula": "Use stated symmetric three-core equivalent.",
@@ -1530,10 +1559,11 @@
           "finalAnswer": "0.5 μF/km",
           "commonMistake": "Use only for specified cable model.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "0.2+3×0.1=0.5 μF/km.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1577,7 +1607,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "H=wℓ²/(8y)",
           "howToApproach": "Reverse horizontal tension: Invert parabolic sag approximation.",
           "howToUseFormula": "Invert parabolic sag approximation.",
@@ -1587,10 +1617,11 @@
           "finalAnswer": "10 kN",
           "commonMistake": "Use span squared.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "8×200²/(8×4)=10000 N=10 kN.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1625,7 +1656,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "T=√(H²+V²)",
           "howToApproach": "Support tension: Horizontal and vertical tension components are perpendicular.",
           "howToUseFormula": "Horizontal and vertical tension components are perpendicular.",
@@ -1635,10 +1666,11 @@
           "finalAnswer": "13 kN",
           "commonMistake": "Do not add components directly.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "√(12²+5²)=13 kN.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1673,7 +1705,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "y∝ℓ² at fixed H,w",
           "howToApproach": "Span scaling: Compare new and old span.",
           "howToUseFormula": "Compare new and old span.",
@@ -1683,10 +1715,11 @@
           "finalAnswer": "2.25",
           "commonMistake": "Sag increases quadratically.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "1.5²=2.25.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1721,7 +1754,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "ℓ=√(8Hy/w)",
           "howToApproach": "Reverse span: Solve parabolic sag equation for span.",
           "howToUseFormula": "Solve parabolic sag equation for span.",
@@ -1731,10 +1764,11 @@
           "finalAnswer": "100 m",
           "commonMistake": "Take square root.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "√(8×5000×2.5/10)=100 m.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1778,7 +1812,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Lc=2a sinh(ℓ/(2a)), a=H/w",
           "howToApproach": "Exact length: Use hyperbolic sine, not circular sine.",
           "howToUseFormula": "Use hyperbolic sine, not circular sine.",
@@ -1790,10 +1824,11 @@
           "finalAnswer": "117.520 m",
           "commonMistake": "Cable length exceeds horizontal span.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "a=50; argument=1; Lc=100 sinh1=117.5201 m.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1828,7 +1863,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "yexact=a(cosh u−1); yparabolic=a u²/2",
           "howToApproach": "Sag comparison: For positive u, higher even-power terms of cosh are positive.",
           "howToUseFormula": "For positive u, higher even-power terms of cosh are positive.",
@@ -1839,10 +1874,11 @@
           "finalAnswer": "Exact sag is larger",
           "commonMistake": "Models use different physical weight conventions; comparison is mathematical for equal parameter values.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "cosh u−1=u²/2+u⁴/24+⋯; exact model gives larger sag for same numerical parameters.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1877,7 +1913,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "y=a(cosh u−1)",
           "howToApproach": "Reverse sag parameter: Use given a and dimensionless argument.",
           "howToUseFormula": "Use given a and dimensionless argument.",
@@ -1887,10 +1923,11 @@
           "finalAnswer": "12.763 m",
           "commonMistake": "Do not replace cosh with cosine.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "100(cosh0.5−1)=12.7626 m.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1925,7 +1962,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "T=H cosh u",
           "howToApproach": "Support tension exact: Use exact catenary support tension.",
           "howToUseFormula": "Use exact catenary support tension.",
@@ -1936,10 +1973,11 @@
           "finalAnswer": "6.25 kN",
           "commonMistake": "Support tension exceeds horizontal component.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "cosh(ln2)=(2+1/2)/2=1.25; T=5×1.25=6.25 kN.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -1983,7 +2021,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "VR%=(VNL−VFL)/VFL×100",
           "howToApproach": "Negative voltage regulation: Use full-load reference and signed difference.",
           "howToUseFormula": "Use full-load reference and signed difference.",
@@ -1993,10 +2031,11 @@
           "finalAnswer": "−5%",
           "commonMistake": "Negative regulation is possible.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "(95−100)/100×100=−5%.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2031,7 +2070,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "η=PR/PS",
           "howToApproach": "Real power efficiency: Use real powers measured at both ends.",
           "howToUseFormula": "Use real powers measured at both ends.",
@@ -2041,10 +2080,11 @@
           "finalAnswer": "95%",
           "commonMistake": "Do not use voltage ratio for efficiency.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "11.4/12=0.95=95%.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2079,7 +2119,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Ploss=PR/η−PR",
           "howToApproach": "Reverse power loss: Recover sending power then subtract output.",
           "howToUseFormula": "Recover sending power then subtract output.",
@@ -2090,10 +2130,11 @@
           "finalAnswer": "1 MW",
           "commonMistake": "Ten percent of input, not output, is lost.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "PS=9/0.9=10 MW; loss=10−9=1 MW.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2128,7 +2169,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "VR,NL=VS/A at IR=0",
           "howToApproach": "No-load ABCD voltage: Use no-load ABCD voltage relation.",
           "howToUseFormula": "Use no-load ABCD voltage relation.",
@@ -2138,10 +2179,11 @@
           "finalAnswer": "125 kV",
           "commonMistake": "Divide by A, not multiply.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "120/0.96=125 kV.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2185,7 +2227,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "UF=MD/K",
           "howToApproach": "Utilization factor: Compare maximum demand with rated capacity.",
           "howToUseFormula": "Compare maximum demand with rated capacity.",
@@ -2195,10 +2237,11 @@
           "finalAnswer": "0.75",
           "commonMistake": "Utilization uses peak demand, not energy.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "60/80=0.75.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2233,7 +2276,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "PUF=E/(K tactive)",
           "howToApproach": "Plant use factor: Use actual operating time.",
           "howToUseFormula": "Use actual operating time.",
@@ -2243,10 +2286,11 @@
           "finalAnswer": "0.8",
           "commonMistake": "Do not use all calendar hours.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "400/(50×10)=0.8.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2281,7 +2325,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "OF=tactive/T",
           "howToApproach": "Operating factor: Use operating time fraction.",
           "howToUseFormula": "Use operating time fraction.",
@@ -2291,10 +2335,11 @@
           "finalAnswer": "0.75",
           "commonMistake": "Operating factor does not depend on generated energy.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "18/24=0.75.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2329,7 +2374,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "CF=PUF×OF",
           "howToApproach": "Factor identity: Combine operating fraction and use factor.",
           "howToUseFormula": "Combine operating fraction and use factor.",
@@ -2339,10 +2384,11 @@
           "finalAnswer": "0.6",
           "commonMistake": "Do not add factors.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "0.8×0.75=0.6.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2386,7 +2432,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Q=P/(ρgHnetη)",
           "howToApproach": "Reverse flow: Solve hydroelectric power equation for flow.",
           "howToUseFormula": "Solve hydroelectric power equation for flow.",
@@ -2396,10 +2442,11 @@
           "finalAnswer": "0.5 m³/s",
           "commonMistake": "Convert kW to W.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "78480/(1000×9.81×20×0.8)=0.5 m³/s.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2434,7 +2481,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "P=ρgQ(Hgross−Hloss)η",
           "howToApproach": "Gross versus net head: Subtract head loss before finding output.",
           "howToUseFormula": "Subtract head loss before finding output.",
@@ -2445,10 +2492,11 @@
           "finalAnswer": "200 kW",
           "commonMistake": "Do not use gross head directly.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "Hnet=25 m; P=1000×10×1×25×0.8=200000 W.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2492,7 +2540,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "η=3600/HR",
           "howToApproach": "Reverse heat rate: One kWh equals 3600 kJ.",
           "howToUseFormula": "One kWh equals 3600 kJ.",
@@ -2502,10 +2550,11 @@
           "finalAnswer": "40%",
           "commonMistake": "Compare energies in same units.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "3600/9000=0.4=40%.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2540,7 +2589,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Qin=HR×E",
           "howToApproach": "Fuel heat input: Multiply heat rate by output energy.",
           "howToUseFormula": "Multiply heat rate by output energy.",
@@ -2550,10 +2599,11 @@
           "finalAnswer": "4000 MJ",
           "commonMistake": "Convert kJ to MJ.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "8000×500=4000000 kJ=4000 MJ.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2597,7 +2647,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "C=cd MD+ce E",
           "howToApproach": "Two-part energy charge: Use stipulated tariff components.",
           "howToUseFormula": "Use stipulated tariff components.",
@@ -2607,10 +2657,11 @@
           "finalAnswer": "₱2400",
           "commonMistake": "No fixed charge specified.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "120×10+6×200=2400 pesos.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2645,7 +2696,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "E=(C−C0−Cd)/ce",
           "howToApproach": "Reverse energy use: Remove fixed and demand charges.",
           "howToUseFormula": "Remove fixed and demand charges.",
@@ -2655,10 +2706,11 @@
           "finalAnswer": "400 kWh",
           "commonMistake": "Do not divide entire bill by energy rate.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "(3500−100−600)/7=400 kWh.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2693,7 +2745,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "S=P/PF; C=cd S+ce E",
           "howToApproach": "KVA demand basis: Demand charge is based on kVA in this exercise.",
           "howToUseFormula": "Demand charge is based on kVA in this exercise.",
@@ -2704,10 +2756,11 @@
           "finalAnswer": "₱1500",
           "commonMistake": "Do not use kW as billing demand.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "S=8/0.8=10 kVA; C=100×10+5×100=1500 pesos.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2742,7 +2795,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Average cost=C/E",
           "howToApproach": "Effective unit cost: Allocate total bill over energy use.",
           "howToUseFormula": "Allocate total bill over energy use.",
@@ -2752,10 +2805,11 @@
           "finalAnswer": "₱8/kWh",
           "commonMistake": "Average billed cost is not necessarily marginal tariff.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "2400/300=8 pesos/kWh.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2799,7 +2853,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "W=V²t/R",
           "howToApproach": "Voltage based heating: Use resistive heating at fixed voltage.",
           "howToUseFormula": "Use resistive heating at fixed voltage.",
@@ -2809,10 +2863,11 @@
           "finalAnswer": "1200 J",
           "commonMistake": "Use squared voltage.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "20²×30/10=1200 J.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2847,7 +2902,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "t=W/P",
           "howToApproach": "Reverse heating time: Convert energy to joules.",
           "howToUseFormula": "Convert energy to joules.",
@@ -2857,10 +2912,11 @@
           "finalAnswer": "60 s",
           "commonMistake": "Do not confuse watts and joules.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "3000/50=60 s.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2895,7 +2951,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "m=MIt/(nF)",
           "howToApproach": "Electrolysis mass: Use Faraday law with stipulated 100% efficiency.",
           "howToUseFormula": "Use Faraday law with stipulated 100% efficiency.",
@@ -2905,10 +2961,11 @@
           "finalAnswer": "3.175 g",
           "commonMistake": "Copper deposition here transfers two electrons per ion.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "63.5×9.65×1000/(2×96500)=3.175 g.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -2943,7 +3000,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "mactual=ηcurrent mideal",
           "howToApproach": "Current efficiency: Scale ideal mass by current efficiency.",
           "howToUseFormula": "Scale ideal mass by current efficiency.",
@@ -2953,10 +3010,11 @@
           "finalAnswer": "8 g",
           "commonMistake": "Do not divide by efficiency.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "0.8×10=8 g.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3000,7 +3058,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "F=k magnitude(q1q2)/r²",
           "howToApproach": "Attractive force: Use charge magnitudes for force and signs for direction.",
           "howToUseFormula": "Use charge magnitudes for force and signs for direction.",
@@ -3011,10 +3069,11 @@
           "finalAnswer": "0.6 N, attractive",
           "commonMistake": "Magnitude is nonnegative.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "9×10⁹×2×10⁻⁶×3×10⁻⁶/0.3²=0.6 N; opposite signs attract.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3049,7 +3108,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "r=√(k magnitude(q1q2)/F)",
           "howToApproach": "Reverse charge separation: Rearrange inverse-square law.",
           "howToUseFormula": "Rearrange inverse-square law.",
@@ -3059,10 +3118,11 @@
           "finalAnswer": "0.1 m",
           "commonMistake": "Take square root.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "√(9×10⁹×10⁻¹²/0.9)=0.1 m.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3097,7 +3157,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "V=Σkq/r",
           "howToApproach": "Potential superposition: Potential is scalar; add signed contributions.",
           "howToUseFormula": "Potential is scalar; add signed contributions.",
@@ -3107,10 +3167,11 @@
           "finalAnswer": "0 V",
           "commonMistake": "Zero potential does not imply zero electric field.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "9×10⁹(2×10⁻⁹/0.2−10⁻⁹/0.1)=0 V.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3145,7 +3206,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "F∝1/ε",
           "howToApproach": "Dielectric medium: In uniform linear dielectric, effective Coulomb constant scales inversely with εr.",
           "howToUseFormula": "In uniform linear dielectric, effective Coulomb constant scales inversely with εr.",
@@ -3155,10 +3216,11 @@
           "finalAnswer": "1/4",
           "commonMistake": "Fixed charges and geometry assumed.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "Fnew/Fold=1/4.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3202,7 +3264,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "C=εr Cair",
           "howToApproach": "Dielectric plate design: Entire plate gap filled with linear dielectric.",
           "howToUseFormula": "Entire plate gap filled with linear dielectric.",
@@ -3212,10 +3274,11 @@
           "finalAnswer": "500 pF",
           "commonMistake": "Do not divide by relative permittivity.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "5×100=500 pF.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3250,7 +3313,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "C=4πε0 r",
           "howToApproach": "Isolated sphere: Isolated sphere relative to infinity.",
           "howToUseFormula": "Isolated sphere relative to infinity.",
@@ -3260,10 +3323,11 @@
           "finalAnswer": "11.13 pF",
           "commonMistake": "Sphere capacitance is proportional to radius.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "4π×8.854×10⁻¹²×0.1=11.126 pF.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3298,7 +3362,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "C=2πεℓ/ln(b/a)",
           "howToApproach": "Coax capacitance geometry: Use homogeneous coax capacitance formula.",
           "howToUseFormula": "Use homogeneous coax capacitance formula.",
@@ -3308,10 +3372,11 @@
           "finalAnswer": "125.66 pF",
           "commonMistake": "Use natural logarithm.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "2π×10⁻¹¹×2/ln e=125.664 pF.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3346,7 +3411,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "d=ε0 A/C",
           "howToApproach": "Reverse plate spacing: Convert pF to F.",
           "howToUseFormula": "Convert pF to F.",
@@ -3356,10 +3421,11 @@
           "finalAnswer": "1 mm",
           "commonMistake": "Do not confuse area with length.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "8.854×10⁻¹²×0.01/(88.54×10⁻¹²)=0.001 m.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3403,7 +3469,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "εr,eff=Σεri Ai/A",
           "howToApproach": "Side-by-side regions: Side-by-side equal-thickness regions behave as parallel capacitances.",
           "howToUseFormula": "Side-by-side equal-thickness regions behave as parallel capacitances.",
@@ -3413,10 +3479,11 @@
           "finalAnswer": "4",
           "commonMistake": "Series-layer rule does not apply here.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "(2+6)/2=4.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3451,7 +3518,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "εr,eff=(Σdi)/(Σdi/εri)",
           "howToApproach": "Reverse effective series permittivity: Normal-to-field layers are series capacitances.",
           "howToUseFormula": "Normal-to-field layers are series capacitances.",
@@ -3461,10 +3528,11 @@
           "finalAnswer": "4",
           "commonMistake": "Do not use arithmetic mean 4.5.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "2d/(d/3+d/6)=4.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3508,7 +3576,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Ceq=ΣCi in parallel",
           "howToApproach": "Parallel capacitance: Parallel capacitors share voltage.",
           "howToUseFormula": "Parallel capacitors share voltage.",
@@ -3518,10 +3586,11 @@
           "finalAnswer": "12 μF",
           "commonMistake": "Do not use reciprocal series formula.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "2+4+6=12 μF.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3556,21 +3625,22 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Cp=C1+C2; Cs=Cp C3/(Cp+C3)",
           "howToApproach": "Mixed combination: Reduce parallel combination first.",
           "howToUseFormula": "Reduce parallel combination first.",
           "solutionSteps": [
-            "Cp=2+4=6 μF",
-            "6∥series 6 gives 36/12=3 μF."
+            "Cp=2+4=6 μF.",
+            "The two 6 μF capacitances are in series: Ceq=6×6/(6+6)=3 μF."
           ],
           "finalAnswer": "3 μF",
           "commonMistake": "Do not add series capacitances directly.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
-            "evidence": "Cp=2+4=6 μF; 6∥series 6 gives 36/12=3 μF.",
+            "method": "internal derivation and separate answer-option comparison",
+            "evidence": "Cp=2+4=6 μF. The two 6 μF capacitances are in series: Ceq=6×6/(6+6)=3 μF.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3605,7 +3675,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "p=εE²/2",
           "howToApproach": "Electric pressure: Use field magnitude in V/m and permittivity in F/m.",
           "howToUseFormula": "Use field magnitude in V/m and permittivity in F/m.",
@@ -3615,10 +3685,11 @@
           "finalAnswer": "4.427 Pa",
           "commonMistake": "Do not omit one-half.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "8.854×10⁻¹²×(10⁶)²/2=4.427 Pa.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3653,7 +3724,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "1/Cx=1/Ceq−1/Cknown",
           "howToApproach": "Reverse series capacitance: Solve reciprocal series equation.",
           "howToUseFormula": "Solve reciprocal series equation.",
@@ -3664,10 +3735,11 @@
           "finalAnswer": "6 μF",
           "commonMistake": "Series equivalent is less than each individual capacitor.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "1/4−1/12=1/6 per μF; Cx=6 μF.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3711,7 +3783,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "s²+(R/L)s+1/(LC)=0",
           "howToApproach": "Overdamped roots: Construct source-free series characteristic equation.",
           "howToUseFormula": "Construct source-free series characteristic equation.",
@@ -3722,10 +3794,11 @@
           "finalAnswer": "−1 and −4 s⁻¹",
           "commonMistake": "Both real negative roots indicate overdamping.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "s²+5s+4=(s+1)(s+4); roots −1,−4 s⁻¹.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3760,7 +3833,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "ωd=√(ω0²−α²)",
           "howToApproach": "Damped frequency: Check underdamped condition α<ω0.",
           "howToUseFormula": "Check underdamped condition α<ω0.",
@@ -3770,10 +3843,11 @@
           "finalAnswer": "4 rad/s",
           "commonMistake": "Do not subtract frequencies linearly.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "√(25−9)=4 rad/s.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3817,7 +3891,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Vavg=Σwi Vi; Vrms=√(Σwi Vi²)",
           "howToApproach": "Offset waveform: Use half-period weights and signed mean.",
           "howToUseFormula": "Use half-period weights and signed mean.",
@@ -3828,10 +3902,11 @@
           "finalAnswer": "4 V average; √52 V RMS",
           "commonMistake": "RMS uses squared values, average uses signed values.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "Vavg=(10−2)/2=4 V; mean square=(100+4)/2=52 V².",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3866,7 +3941,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Vavg=2Vm/π",
           "howToApproach": "Rectified sine average: Full-wave rectification makes sine magnitude nonnegative.",
           "howToUseFormula": "Full-wave rectification makes sine magnitude nonnegative.",
@@ -3876,10 +3951,11 @@
           "finalAnswer": "100 V",
           "commonMistake": "Do not use RMS factor 1/√2.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "2(50π)/π=100 V.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3923,7 +3999,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "P=Σ Vn In cosφn",
           "howToApproach": "Orthogonal real power: Only equal-frequency components contribute to average real power.",
           "howToUseFormula": "Only equal-frequency components contribute to average real power.",
@@ -3933,10 +4009,11 @@
           "finalAnswer": "120 W",
           "commonMistake": "Do not add apparent powers as real power.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "100×2×cos60°+20×1=100+20=120 W.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -3971,7 +4048,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "P=V0 I0+Σ Vn In cosφn",
           "howToApproach": "DC real power: DC term plus AC real-power terms.",
           "howToUseFormula": "DC term plus AC real-power terms.",
@@ -3981,10 +4058,11 @@
           "finalAnswer": "20 W",
           "commonMistake": "Quadrature term averages to zero.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "10×2+20×3×cos90°=20 W.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -4019,7 +4097,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "PF=P/(Vrms Irms)",
           "howToApproach": "True PF with harmonics: Use true power factor including distortion.",
           "howToUseFormula": "Use true power factor including distortion.",
@@ -4029,10 +4107,11 @@
           "finalAnswer": "0.7",
           "commonMistake": "True PF need not equal fundamental displacement factor.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "350/(100×5)=0.7.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -4067,7 +4146,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "V3=√(Vrms²−V1²)",
           "howToApproach": "Reverse harmonic component: Orthogonal harmonics combine by mean square.",
           "howToUseFormula": "Orthogonal harmonics combine by mean square.",
@@ -4077,10 +4156,11 @@
           "finalAnswer": "30 V",
           "commonMistake": "Do not subtract magnitudes directly.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "√(2500−1600)=30 V.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -4124,7 +4204,7 @@
             }
           ],
           "correctChoice": "D",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "ω0=1/√(LC)",
           "howToApproach": "Parallel resonant frequency: For ideal parallel RLC, susceptances cancel.",
           "howToUseFormula": "For ideal parallel RLC, susceptances cancel.",
@@ -4134,10 +4214,11 @@
           "finalAnswer": "1000 rad/s",
           "commonMistake": "Do not convert to Hz unless requested.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "1/√(0.1×10⁻⁵)=1000 rad/s.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -4172,7 +4253,7 @@
             }
           ],
           "correctChoice": "C",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "R=Q√(L/C)",
           "howToApproach": "Reverse parallel resistance: Invert ideal parallel Q formula.",
           "howToUseFormula": "Invert ideal parallel Q formula.",
@@ -4182,10 +4263,11 @@
           "finalAnswer": "200 Ω",
           "commonMistake": "Parallel Q increases with R.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "10√(0.04/0.0001)=200 Ω.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -4220,7 +4302,7 @@
             }
           ],
           "correctChoice": "B",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Is=V/R at parallel resonance",
           "howToApproach": "Resonant source current: Inductor and capacitor currents cancel at source.",
           "howToUseFormula": "Inductor and capacitor currents cancel at source.",
@@ -4230,10 +4312,11 @@
           "finalAnswer": "0.5 A",
           "commonMistake": "Ideal resonance does not eliminate resistor current.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "100/200=0.5 A.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -4268,7 +4351,7 @@
             }
           ],
           "correctChoice": "A",
-          "status": "worked-and-internally-recalculated; independent option review pending",
+          "status": "internally-recalculated-and-choice-reviewed; external review and integration pending",
           "formula": "Q=R√(C/L)",
           "howToApproach": "Q scaling: At fixed C,L, Q is directly proportional to parallel R.",
           "howToUseFormula": "At fixed C,L, Q is directly proportional to parallel R.",
@@ -4278,10 +4361,11 @@
           "finalAnswer": "2",
           "commonMistake": "Series RLC Q scales inversely with R, unlike parallel.",
           "verification": {
-            "method": "internal derivation and keyed-answer comparison",
+            "method": "internal derivation and separate answer-option comparison",
             "evidence": "Qnew/Qold=2.",
             "reviewDate": "2026-12-16",
-            "externalReviewer": "not performed"
+            "externalReviewer": "not performed",
+            "optionReview": "All four displayed choices compared against derived result; no competing correct choice identified in this internal pass."
           },
           "revealAfterSelection": [
             "correctChoice",
@@ -4304,6 +4388,10 @@
       "F85-3",
       "F79-5",
       "F99-5"
+    ],
+    "optionReviewRefinements": [
+      "F97-3"
     ]
-  }
+  },
+  "internalReviewCount": 84
 }
