@@ -1,0 +1,4046 @@
+{
+  "schemaVersion": 1,
+  "status": "question-writing phase only; solutions, independent review and integration pending",
+  "sourceVaultBlob": "e3484e87c1ddc8b29baa084e2fe423a3efa2c50b",
+  "createdDate": "2026-12-16",
+  "questionCount": 146,
+  "entries": [
+    {
+      "cat": "EE",
+      "topic": "Transformers",
+      "title": "Transformer EMF Equation & Turns Ratio",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F6-4",
+          "approach": "reverse turns design",
+          "question": "An ideal 480/120 V transformer has 150 secondary turns. Find primary turns.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "37.5"
+            },
+            {
+              "key": "B",
+              "text": "450"
+            },
+            {
+              "key": "C",
+              "text": "600"
+            },
+            {
+              "key": "D",
+              "text": "1200"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F6-5",
+          "approach": "flux limit",
+          "question": "A sinusoidal 60 Hz winding of 250 turns has RMS EMF 333 V. Find peak core flux.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2.5 mWb"
+            },
+            {
+              "key": "B",
+              "text": "5 mWb"
+            },
+            {
+              "key": "C",
+              "text": "10 mWb"
+            },
+            {
+              "key": "D",
+              "text": "20 mWb"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Transformers",
+      "title": "Transformer Voltage Regulation & Efficiency",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F7-2",
+          "approach": "leading regulation",
+          "question": "A transformer has 2% equivalent resistance and 4% reactance on its rated base. Estimate full-load regulation at 0.8 leading PF using the linear approximation.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4.0%"
+            },
+            {
+              "key": "B",
+              "text": "−0.8%"
+            },
+            {
+              "key": "C",
+              "text": "0.8%"
+            },
+            {
+              "key": "D",
+              "text": "2.4%"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F7-3",
+          "approach": "maximum efficiency loading",
+          "question": "Core loss is 160 W and rated copper loss is 640 W. At what fraction of rated current is efficiency maximum for constant PF and voltage?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.50"
+            },
+            {
+              "key": "B",
+              "text": "0.25"
+            },
+            {
+              "key": "C",
+              "text": "0.75"
+            },
+            {
+              "key": "D",
+              "text": "0.80"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F7-4",
+          "approach": "partial load efficiency",
+          "question": "A 20 kVA transformer operates at half load and unity PF. Core loss is 100 W and rated copper loss 400 W. Find efficiency.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "95.24%"
+            },
+            {
+              "key": "B",
+              "text": "99.01%"
+            },
+            {
+              "key": "C",
+              "text": "96.15%"
+            },
+            {
+              "key": "D",
+              "text": "98.04%"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F7-5",
+          "approach": "reverse regulation",
+          "question": "A transformer has 240 V secondary at no load and 230 V at full load with fixed primary voltage. Find regulation based on full-load voltage.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4.17%"
+            },
+            {
+              "key": "B",
+              "text": "−4.35%"
+            },
+            {
+              "key": "C",
+              "text": "4.35%"
+            },
+            {
+              "key": "D",
+              "text": "8.70%"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Per-Unit Impedance Base Conversion",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F8-2",
+          "approach": "voltage and power base change",
+          "question": "An impedance is 0.10 pu on 10 MVA, 10 kV base. Convert to 20 MVA, 20 kV base.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.05 pu"
+            },
+            {
+              "key": "B",
+              "text": "0.20 pu"
+            },
+            {
+              "key": "C",
+              "text": "0.40 pu"
+            },
+            {
+              "key": "D",
+              "text": "0.80 pu"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F8-3",
+          "approach": "ohms to pu",
+          "question": "A balanced three-phase system uses 100 MVA and 20 kV line-to-line bases. Convert a per-phase 2 Ω impedance to pu.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2.00 pu"
+            },
+            {
+              "key": "B",
+              "text": "0.10 pu"
+            },
+            {
+              "key": "C",
+              "text": "0.25 pu"
+            },
+            {
+              "key": "D",
+              "text": "0.50 pu"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F8-4",
+          "approach": "base propagation",
+          "question": "A 33/11 kV ideal transformer has a 30 kV line voltage base on its high side. Find the consistent low-side voltage base.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "11 kV"
+            },
+            {
+              "key": "B",
+              "text": "9 kV"
+            },
+            {
+              "key": "C",
+              "text": "10 kV"
+            },
+            {
+              "key": "D",
+              "text": "90 kV"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F8-5",
+          "approach": "reverse actual current",
+          "question": "A 25 MVA, 10 kV three-phase base has line current 0.8 pu. Find actual line current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2.000 kA"
+            },
+            {
+              "key": "B",
+              "text": "1.155 kA"
+            },
+            {
+              "key": "C",
+              "text": "1.443 kA"
+            },
+            {
+              "key": "D",
+              "text": "0.667 kA"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Symmetrical Three-Phase Fault Current",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F9-2",
+          "approach": "fault MVA",
+          "question": "A 50 MVA base system has prefault voltage 1 pu and positive-sequence Thevenin reactance j0.25 pu. Find bolted three-phase fault MVA.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12.5 MVA"
+            },
+            {
+              "key": "B",
+              "text": "100 MVA"
+            },
+            {
+              "key": "C",
+              "text": "250 MVA"
+            },
+            {
+              "key": "D",
+              "text": "200 MVA"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F9-3",
+          "approach": "resistance in network",
+          "question": "A bus has prefault voltage 1 pu and Thevenin impedance 0.06+j0.08 pu. Find magnitude of bolted three-phase fault current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12.5 pu"
+            },
+            {
+              "key": "B",
+              "text": "16.667 pu"
+            },
+            {
+              "key": "C",
+              "text": "10 pu"
+            },
+            {
+              "key": "D",
+              "text": "7.143 pu"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F9-4",
+          "approach": "fault impedance",
+          "question": "A balanced three-phase fault has per-phase fault impedance 0.05 pu resistive, source impedance j0.12 pu and prefault voltage 1 pu. Find current magnitude.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8.333 pu"
+            },
+            {
+              "key": "B",
+              "text": "7.692 pu"
+            },
+            {
+              "key": "C",
+              "text": "5.882 pu"
+            },
+            {
+              "key": "D",
+              "text": "20 pu"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F9-5",
+          "approach": "reverse source impedance",
+          "question": "An 11 kV line-to-line bus delivers 10 kA RMS during a bolted balanced fault. Find per-phase Thevenin impedance magnitude.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.635 Ω"
+            },
+            {
+              "key": "B",
+              "text": "1.100 Ω"
+            },
+            {
+              "key": "C",
+              "text": "1.905 Ω"
+            },
+            {
+              "key": "D",
+              "text": "0.367 Ω"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Single Line-to-Ground (SLG) Fault Current",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F10-4",
+          "approach": "sequence to phase current",
+          "question": "For a phase-a-to-ground fault, each sequence current is −j2 pu. Find phase-a fault current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−j2 pu"
+            },
+            {
+              "key": "B",
+              "text": "j6 pu"
+            },
+            {
+              "key": "C",
+              "text": "−j6 pu"
+            },
+            {
+              "key": "D",
+              "text": "0 pu"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F10-5",
+          "approach": "grounding impact",
+          "question": "With Vf=1 pu and Z1=Z2=j0.1 pu, increasing Z0 from j0.1 to j0.4 pu changes bolted SLG current by what factor?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "0.5"
+            },
+            {
+              "key": "C",
+              "text": "0.25"
+            },
+            {
+              "key": "D",
+              "text": "0.75"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Induction motors",
+      "title": "Synchronous Speed & Induction Motor Slip",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F11-2",
+          "approach": "reverse pole count",
+          "question": "A 50 Hz induction motor has synchronous speed 1000 rpm. Find its pole count.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4"
+            },
+            {
+              "key": "B",
+              "text": "6"
+            },
+            {
+              "key": "C",
+              "text": "8"
+            },
+            {
+              "key": "D",
+              "text": "12"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F11-3",
+          "approach": "rotor speed from rotor frequency",
+          "question": "A 60 Hz, six-pole induction motor has rotor frequency 3 Hz in normal motoring. Find rotor speed.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1140 rpm"
+            },
+            {
+              "key": "B",
+              "text": "1200 rpm"
+            },
+            {
+              "key": "C",
+              "text": "1170 rpm"
+            },
+            {
+              "key": "D",
+              "text": "1260 rpm"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F11-4",
+          "approach": "generating sign",
+          "question": "A 4-pole, 60 Hz induction machine runs at 1836 rpm. Find signed slip.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2%"
+            },
+            {
+              "key": "B",
+              "text": "−4%"
+            },
+            {
+              "key": "C",
+              "text": "4%"
+            },
+            {
+              "key": "D",
+              "text": "−2%"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F11-5",
+          "approach": "rotor frequency at standstill",
+          "question": "A 50 Hz, eight-pole induction motor is locked at zero speed. Find rotor electrical frequency and slip.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0 Hz; 0"
+            },
+            {
+              "key": "B",
+              "text": "6.25 Hz; 1"
+            },
+            {
+              "key": "C",
+              "text": "50 Hz; 1"
+            },
+            {
+              "key": "D",
+              "text": "50 Hz; 0"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Induction motors",
+      "title": "Induction Motor Power Flow & Torque",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F12-2",
+          "approach": "shaft power losses",
+          "question": "A motor develops 18 kW mechanical power internally and has 1.2 kW rotational losses. Find shaft output.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "16.8 kW"
+            },
+            {
+              "key": "B",
+              "text": "19.2 kW"
+            },
+            {
+              "key": "C",
+              "text": "18 kW"
+            },
+            {
+              "key": "D",
+              "text": "15.6 kW"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F12-3",
+          "approach": "air gap torque",
+          "question": "Air-gap power is 30 kW and synchronous speed is 1500 rpm. Find developed electromagnetic torque.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "200.0 N·m"
+            },
+            {
+              "key": "B",
+              "text": "95.5 N·m"
+            },
+            {
+              "key": "C",
+              "text": "286.5 N·m"
+            },
+            {
+              "key": "D",
+              "text": "191.0 N·m"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F12-4",
+          "approach": "reverse slip from losses",
+          "question": "Rotor copper loss is 600 W and developed mechanical power is 14.4 kW. Find slip.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4.167%"
+            },
+            {
+              "key": "B",
+              "text": "2.5%"
+            },
+            {
+              "key": "C",
+              "text": "4%"
+            },
+            {
+              "key": "D",
+              "text": "6%"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F12-5",
+          "approach": "efficiency chain",
+          "question": "Input power is 25 kW; stator losses 1 kW; slip 5%; rotational losses 0.8 kW. Find overall efficiency.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "91.2%"
+            },
+            {
+              "key": "B",
+              "text": "88%"
+            },
+            {
+              "key": "C",
+              "text": "95%"
+            },
+            {
+              "key": "D",
+              "text": "84.8%"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "DC machines",
+      "title": "DC Generator EMF & Motor Back-EMF",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F13-2",
+          "approach": "wave winding EMF",
+          "question": "A 6-pole simplex wave-wound DC generator has 400 conductors, flux 0.015 Wb/pole, speed 1000 rpm. Find generated EMF.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100 V"
+            },
+            {
+              "key": "B",
+              "text": "150 V"
+            },
+            {
+              "key": "C",
+              "text": "600 V"
+            },
+            {
+              "key": "D",
+              "text": "300 V"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F13-3",
+          "approach": "motor back EMF",
+          "question": "A DC motor draws armature current 20 A from 220 V with armature resistance 0.5 Ω. Neglect brush drop. Find back EMF.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "230 V"
+            },
+            {
+              "key": "B",
+              "text": "220 V"
+            },
+            {
+              "key": "C",
+              "text": "210 V"
+            },
+            {
+              "key": "D",
+              "text": "10 V"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F13-4",
+          "approach": "generator terminal voltage",
+          "question": "A DC generator has generated EMF 250 V, armature resistance 0.2 Ω and current 40 A. Neglect brush drop. Find terminal voltage.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "258 V"
+            },
+            {
+              "key": "B",
+              "text": "242 V"
+            },
+            {
+              "key": "C",
+              "text": "250 V"
+            },
+            {
+              "key": "D",
+              "text": "8 V"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F13-5",
+          "approach": "reverse speed",
+          "question": "A DC generator produces 180 V at 900 rpm and unchanged flux. At what speed will it produce 240 V?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1200 rpm"
+            },
+            {
+              "key": "B",
+              "text": "675 rpm"
+            },
+            {
+              "key": "C",
+              "text": "1050 rpm"
+            },
+            {
+              "key": "D",
+              "text": "1350 rpm"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Synchronous machines",
+      "title": "Synchronous Generator Real & Reactive Power",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F14-4",
+          "approach": "reverse power angle",
+          "question": "A cylindrical-rotor generator has E=V=100 V RMS per phase, Xs=5 Ω, negligible resistance. Find stable power angle for total real output 3 kW.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "60°"
+            },
+            {
+              "key": "B",
+              "text": "45°"
+            },
+            {
+              "key": "C",
+              "text": "30°"
+            },
+            {
+              "key": "D",
+              "text": "90°"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F14-5",
+          "approach": "underexcited reactive sign",
+          "question": "A synchronous generator has E=80 V, V=100 V phase RMS, Xs=5 Ω, δ=0. Find total signed reactive output.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.2 kVAR"
+            },
+            {
+              "key": "B",
+              "text": "−1.2 kVAR"
+            },
+            {
+              "key": "C",
+              "text": "−0.4 kVAR"
+            },
+            {
+              "key": "D",
+              "text": "0 kVAR"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Transmission Line ABCD Parameters",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F15-2",
+          "approach": "nominal pi constants",
+          "question": "A nominal π line has total Z=j20 Ω and total Y=j0.01 S. Find ABCD parameter A.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.1"
+            },
+            {
+              "key": "B",
+              "text": "0.9"
+            },
+            {
+              "key": "C",
+              "text": "0.8"
+            },
+            {
+              "key": "D",
+              "text": "1.0"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F15-3",
+          "approach": "reciprocity",
+          "question": "A reciprocal two-port has A=D=2, B=3 Ω. Find C using AD−BC=1.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1 S"
+            },
+            {
+              "key": "B",
+              "text": "4/3 S"
+            },
+            {
+              "key": "C",
+              "text": "3 S"
+            },
+            {
+              "key": "D",
+              "text": "1/3 S"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F15-4",
+          "approach": "receiving current inversion",
+          "question": "A short line has series resistance 4 Ω. Sending voltage is 120 V and receiving voltage is 100 V, both in phase. Find receiving current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "30 A"
+            },
+            {
+              "key": "B",
+              "text": "25 A"
+            },
+            {
+              "key": "C",
+              "text": "20 A"
+            },
+            {
+              "key": "D",
+              "text": "5 A"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F15-5",
+          "approach": "nominal T constant",
+          "question": "A nominal T line has total Z=j10 Ω and Y=j0.02 S. Find B=Z(1+ZY/4).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "j10.5 Ω"
+            },
+            {
+              "key": "B",
+              "text": "j9 Ω"
+            },
+            {
+              "key": "C",
+              "text": "j9.5 Ω"
+            },
+            {
+              "key": "D",
+              "text": "j10 Ω"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Geometric Mean Radius (GMR) & GMD",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F16-2",
+          "approach": "unequal phase spacing",
+          "question": "A fully transposed three-phase line has spacings 2, 4 and 8 m. Find phase GMD.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4 m"
+            },
+            {
+              "key": "B",
+              "text": "4.667 m"
+            },
+            {
+              "key": "C",
+              "text": "14 m"
+            },
+            {
+              "key": "D",
+              "text": "2 m"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F16-3",
+          "approach": "reverse solid radius",
+          "question": "A solid round conductor has GMR 7.788 mm. Using GMR=0.7788r, find physical radius.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "6.065 mm"
+            },
+            {
+              "key": "B",
+              "text": "7.788 mm"
+            },
+            {
+              "key": "C",
+              "text": "12.84 mm"
+            },
+            {
+              "key": "D",
+              "text": "10 mm"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F16-4",
+          "approach": "two-wire bundle",
+          "question": "A two-subconductor bundle has individual GMR 0.01 m and separation 0.40 m. Find equivalent bundle GMR for inductance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.004 m"
+            },
+            {
+              "key": "B",
+              "text": "0.205 m"
+            },
+            {
+              "key": "C",
+              "text": "0.06325 m"
+            },
+            {
+              "key": "D",
+              "text": "0.1265 m"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F16-5",
+          "approach": "asymmetric spacing change",
+          "question": "A transposed line doubles only one of its three phase distances. By what factor does GMD increase?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "√2"
+            },
+            {
+              "key": "B",
+              "text": "∛2"
+            },
+            {
+              "key": "C",
+              "text": "2"
+            },
+            {
+              "key": "D",
+              "text": "4"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Transmission Line Capacitance to Neutral",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F17-2",
+          "approach": "radius versus GMR",
+          "question": "A line has Dm=4 m and solid radius 0.02 m. With C=0.0556/ln(Dm/r) μF/km, find capacitance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.00928 μF/km"
+            },
+            {
+              "key": "B",
+              "text": "0.02416 μF/km"
+            },
+            {
+              "key": "C",
+              "text": "0.0556 μF/km"
+            },
+            {
+              "key": "D",
+              "text": "0.01049 μF/km"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F17-3",
+          "approach": "reverse spacing",
+          "question": "If C=0.0556/ln(Dm/r) μF/km, r=0.01 m and C=0.01112 μF/km, find Dm.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.500 m"
+            },
+            {
+              "key": "B",
+              "text": "0.050 m"
+            },
+            {
+              "key": "C",
+              "text": "1.484 m"
+            },
+            {
+              "key": "D",
+              "text": "2.718 m"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F17-4",
+          "approach": "charging current",
+          "question": "A balanced 50 Hz line at 100 kV line voltage has total capacitance to neutral 1 μF per phase. Find phase charging current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "31.42 A"
+            },
+            {
+              "key": "B",
+              "text": "18.14 A"
+            },
+            {
+              "key": "C",
+              "text": "10.47 A"
+            },
+            {
+              "key": "D",
+              "text": "54.41 A"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F17-5",
+          "approach": "total charging VAR",
+          "question": "A balanced 60 Hz line has 2 μF total capacitance per phase and 50 kV line voltage. Find total charging reactive power magnitude.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.885 MVAR"
+            },
+            {
+              "key": "B",
+              "text": "0.628 MVAR"
+            },
+            {
+              "key": "C",
+              "text": "5.655 MVAR"
+            },
+            {
+              "key": "D",
+              "text": "0.377 MVAR"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Surge Impedance & SIL (Surge Impedance Loading)",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F18-4",
+          "approach": "LC characteristic impedance",
+          "question": "A lossless line has L=1 mH/km and C=10 nF/km. Find characteristic impedance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100 Ω"
+            },
+            {
+              "key": "B",
+              "text": "31.62 Ω"
+            },
+            {
+              "key": "C",
+              "text": "316.23 Ω"
+            },
+            {
+              "key": "D",
+              "text": "1000 Ω"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F18-5",
+          "approach": "voltage scaling",
+          "question": "A lossless line with fixed characteristic impedance increases operating line voltage from 100 kV to 150 kV. By what factor does SIL increase?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.5"
+            },
+            {
+              "key": "B",
+              "text": "2.25"
+            },
+            {
+              "key": "C",
+              "text": "3"
+            },
+            {
+              "key": "D",
+              "text": "0.667"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Symmetrical Components Operator \"a\"",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F20-2",
+          "approach": "operator algebra",
+          "question": "For a=e^(j120°), simplify 1+a+a².",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0"
+            },
+            {
+              "key": "B",
+              "text": "1"
+            },
+            {
+              "key": "C",
+              "text": "−1"
+            },
+            {
+              "key": "D",
+              "text": "3"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F20-3",
+          "approach": "positive sequence phase",
+          "question": "A balanced positive-sequence set has Va=100∠0° V, using a=e^(j120°). Find Vb.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100∠120° V"
+            },
+            {
+              "key": "B",
+              "text": "100∠−60° V"
+            },
+            {
+              "key": "C",
+              "text": "100∠0° V"
+            },
+            {
+              "key": "D",
+              "text": "100∠−120° V"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F20-4",
+          "approach": "zero sequence extraction",
+          "question": "Phase currents are Ia=6 A, Ib=3 A, Ic=0 A, all real in a common reference. Find I0.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "9 A"
+            },
+            {
+              "key": "B",
+              "text": "6 A"
+            },
+            {
+              "key": "C",
+              "text": "3 A"
+            },
+            {
+              "key": "D",
+              "text": "1 A"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F20-5",
+          "approach": "negative sequence phase",
+          "question": "For a balanced negative-sequence current set with Ia=20∠0° A and a=e^(j120°), find Ib.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "20∠−120° A"
+            },
+            {
+              "key": "B",
+              "text": "20∠120° A"
+            },
+            {
+              "key": "C",
+              "text": "20∠60° A"
+            },
+            {
+              "key": "D",
+              "text": "20∠0° A"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Illumination: Inverse Square & Cosine Law",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F21-4",
+          "approach": "reverse intensity",
+          "question": "A point source directly above a horizontal desk is 2 m away. What downward intensity produces 150 lx?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "300 cd"
+            },
+            {
+              "key": "B",
+              "text": "75 cd"
+            },
+            {
+              "key": "C",
+              "text": "1200 cd"
+            },
+            {
+              "key": "D",
+              "text": "600 cd"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F21-5",
+          "approach": "multiple source superposition",
+          "question": "Two point lights each provide 80 lx and 45 lx at a work point. Neglect reflections. Find total illuminance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "35 lx"
+            },
+            {
+              "key": "B",
+              "text": "62.5 lx"
+            },
+            {
+              "key": "C",
+              "text": "125 lx"
+            },
+            {
+              "key": "D",
+              "text": "85 lx"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Illumination",
+      "title": "Lumen Method (Indoor Lighting Design)",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F22-2",
+          "approach": "reverse lumen rating",
+          "question": "A 60 m² room needs 400 lx with 10 luminaires, CU=0.8 and LLF=0.75. Find minimum initial lumens per luminaire.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2400 lm"
+            },
+            {
+              "key": "B",
+              "text": "3200 lm"
+            },
+            {
+              "key": "C",
+              "text": "4000 lm"
+            },
+            {
+              "key": "D",
+              "text": "5000 lm"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F22-3",
+          "approach": "maintained illumination",
+          "question": "Twelve 2000 lm luminaires serve a 48 m² room, CU=0.6, LLF=0.8. Find maintained average illuminance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "500 lx"
+            },
+            {
+              "key": "B",
+              "text": "240 lx"
+            },
+            {
+              "key": "C",
+              "text": "300 lx"
+            },
+            {
+              "key": "D",
+              "text": "400 lx"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F22-4",
+          "approach": "maintenance factor change",
+          "question": "With fixed area, lamps and CU, LLF decreases from 0.9 to 0.6. By what factor does maintained illumination change?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "2/3"
+            },
+            {
+              "key": "B",
+              "text": "3/2"
+            },
+            {
+              "key": "C",
+              "text": "1/3"
+            },
+            {
+              "key": "D",
+              "text": "0.9"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F22-5",
+          "approach": "whole fixture count",
+          "question": "A room requires 15,000 maintained lumens at the workplane. Each fixture supplies 3200 initial lm, CU=0.7 and LLF=0.8. Minimum whole fixtures?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8"
+            },
+            {
+              "key": "B",
+              "text": "5"
+            },
+            {
+              "key": "C",
+              "text": "12"
+            },
+            {
+              "key": "D",
+              "text": "9"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Circuits",
+      "title": "RC & RL First-Order Transient Response",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F23-2",
+          "approach": "RC charging",
+          "question": "An initially uncharged capacitor charges toward 20 V with τ=2 s. Find voltage at t=2 s.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "7.358 V"
+            },
+            {
+              "key": "B",
+              "text": "12.642 V"
+            },
+            {
+              "key": "C",
+              "text": "20 V"
+            },
+            {
+              "key": "D",
+              "text": "10 V"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F23-3",
+          "approach": "RC discharge time",
+          "question": "A capacitor discharges from 40 V to 10 V with τ=3 s. Find time.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4.159 s"
+            },
+            {
+              "key": "B",
+              "text": "2.079 s"
+            },
+            {
+              "key": "C",
+              "text": "6 s"
+            },
+            {
+              "key": "D",
+              "text": "12 s"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F23-4",
+          "approach": "RL initial slope",
+          "question": "An initially zero-current 0.5 H inductor in series with a resistor is switched to ideal 12 V DC. Find di/dt at t=0+.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "6 A/s"
+            },
+            {
+              "key": "B",
+              "text": "0 A/s"
+            },
+            {
+              "key": "C",
+              "text": "12 A/s"
+            },
+            {
+              "key": "D",
+              "text": "24 A/s"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F23-5",
+          "approach": "nonzero initial condition",
+          "question": "An RL current starts at 2 A and approaches 10 A with τ=0.1 s. Find current at t=0.1 s.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "5.057 A"
+            },
+            {
+              "key": "B",
+              "text": "3.679 A"
+            },
+            {
+              "key": "C",
+              "text": "7.057 A"
+            },
+            {
+              "key": "D",
+              "text": "8.000 A"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Electromagnetics",
+      "title": "Magnetic Circuit Ohm's Law & Reluctance",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F25-2",
+          "approach": "geometric reluctance",
+          "question": "A uniform core has l=0.5 m, cross section 0.001 m² and absolute permeability 0.002 H/m. Find reluctance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "250 A-turn/Wb"
+            },
+            {
+              "key": "B",
+              "text": "1000000 A-turn/Wb"
+            },
+            {
+              "key": "C",
+              "text": "1000 A-turn/Wb"
+            },
+            {
+              "key": "D",
+              "text": "250000 A-turn/Wb"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F25-3",
+          "approach": "series magnetic circuit",
+          "question": "Two series sections have reluctances 100000 and 300000 A-turn/Wb. MMF is 800 A-turn. Find flux.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8 mWb"
+            },
+            {
+              "key": "B",
+              "text": "4 mWb"
+            },
+            {
+              "key": "C",
+              "text": "2 mWb"
+            },
+            {
+              "key": "D",
+              "text": "0.5 mWb"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F25-4",
+          "approach": "reverse winding turns",
+          "question": "A linear magnetic circuit requires 1.5 mWb flux with reluctance 400000 A-turn/Wb. Current is 2 A. Find turns.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "600"
+            },
+            {
+              "key": "B",
+              "text": "300"
+            },
+            {
+              "key": "C",
+              "text": "150"
+            },
+            {
+              "key": "D",
+              "text": "1200"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F25-5",
+          "approach": "air gap dominance",
+          "question": "A core has reluctance 100000 A-turn/Wb and an added series air gap has 900000 A-turn/Wb. At fixed MMF, find ratio of new flux to original.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.1"
+            },
+            {
+              "key": "B",
+              "text": "0.9"
+            },
+            {
+              "key": "C",
+              "text": "10"
+            },
+            {
+              "key": "D",
+              "text": "0.5"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power plant engineering",
+      "title": "Economic Dispatch (Equal Incremental Cost)",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F26-2",
+          "approach": "equal incremental costs",
+          "question": "Two lossless generators have IC1=6+0.04P1 and IC2=8+0.02P2. For demand 100 MW and no limits, find P1 and P2.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "P1=50 MW; P2=50 MW"
+            },
+            {
+              "key": "B",
+              "text": "P1=33.333 MW; P2=66.667 MW"
+            },
+            {
+              "key": "C",
+              "text": "P1=66.667 MW; P2=33.333 MW"
+            },
+            {
+              "key": "D",
+              "text": "P1=75 MW; P2=25 MW"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F26-3",
+          "approach": "binding upper limit",
+          "question": "Two generators have IC1=4+0.02P1, IC2=8+0.02P2; 100 MW demand, P1 max 70 MW, P2 max 100 MW, zero minima. Find optimum dispatch.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "P1=50 MW; P2=50 MW"
+            },
+            {
+              "key": "B",
+              "text": "P1=70 MW; P2=30 MW"
+            },
+            {
+              "key": "C",
+              "text": "P1=100 MW; P2=0 MW"
+            },
+            {
+              "key": "D",
+              "text": "P1=30 MW; P2=70 MW"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F26-4",
+          "approach": "reverse marginal cost",
+          "question": "For unconstrained dispatch, IC1=5+0.03P1, IC2=7+0.01P2. If common marginal cost is 8 cost units/MWh, find total demand.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "200 MW"
+            },
+            {
+              "key": "B",
+              "text": "100 MW"
+            },
+            {
+              "key": "C",
+              "text": "150 MW"
+            },
+            {
+              "key": "D",
+              "text": "300 MW"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F26-5",
+          "approach": "cost comparison",
+          "question": "Two generators can each serve 1 additional MW without limits; incremental costs are 12 and 16 cost units/MWh. Neglect losses. Which should receive the incremental demand?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "Generator 2, higher incremental cost"
+            },
+            {
+              "key": "B",
+              "text": "Split equally regardless of cost"
+            },
+            {
+              "key": "C",
+              "text": "Neither; shut both down"
+            },
+            {
+              "key": "D",
+              "text": "Generator 1, lower incremental cost"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power plant engineering",
+      "title": "Load Factor, Demand Factor & Diversity Factor",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F27-2",
+          "approach": "diversity factor",
+          "question": "Individual peak demands are 30, 40 and 50 kW; coincident group peak is 80 kW. Find diversity factor.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.667"
+            },
+            {
+              "key": "B",
+              "text": "1.5"
+            },
+            {
+              "key": "C",
+              "text": "1.25"
+            },
+            {
+              "key": "D",
+              "text": "2"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F27-3",
+          "approach": "reverse energy",
+          "question": "A facility has daily peak demand 80 kW and load factor 0.75. Find daily energy use.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1440 kWh"
+            },
+            {
+              "key": "B",
+              "text": "1920 kWh"
+            },
+            {
+              "key": "C",
+              "text": "60 kWh"
+            },
+            {
+              "key": "D",
+              "text": "1080 kWh"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F27-4",
+          "approach": "reverse connected load",
+          "question": "Maximum demand is 45 kW and demand factor is 0.6. Find connected load.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "27 kW"
+            },
+            {
+              "key": "B",
+              "text": "60 kW"
+            },
+            {
+              "key": "C",
+              "text": "90 kW"
+            },
+            {
+              "key": "D",
+              "text": "75 kW"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F27-5",
+          "approach": "group peak planning",
+          "question": "Sum of individual maximum demands is 240 kW and diversity factor 1.6. Find coincident group maximum.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "384 kW"
+            },
+            {
+              "key": "B",
+              "text": "240 kW"
+            },
+            {
+              "key": "C",
+              "text": "150 kW"
+            },
+            {
+              "key": "D",
+              "text": "90 kW"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Skin Effect & DC-to-AC Resistance Ratio",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F28-2",
+          "approach": "material conductivity",
+          "question": "At fixed frequency and permeability, conductivity increases by factor 9. What is new skin depth relative to original?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1/3"
+            },
+            {
+              "key": "B",
+              "text": "1/9"
+            },
+            {
+              "key": "C",
+              "text": "3"
+            },
+            {
+              "key": "D",
+              "text": "9"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F28-3",
+          "approach": "frequency design",
+          "question": "At fixed material properties, what frequency multiplier reduces skin depth to one-quarter?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "8"
+            },
+            {
+              "key": "D",
+              "text": "16"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Transformers",
+      "title": "Autotransformer Rating Advantage",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F29-2",
+          "approach": "reverse winding rating",
+          "question": "An ideal additive autotransformer uses 100 V common and 25 V series windings. If its terminal rating is 25 kVA, find underlying two-winding kVA rating.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "20 kVA"
+            },
+            {
+              "key": "B",
+              "text": "6.25 kVA"
+            },
+            {
+              "key": "C",
+              "text": "25 kVA"
+            },
+            {
+              "key": "D",
+              "text": "5 kVA"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F29-3",
+          "approach": "series winding current",
+          "question": "A 240/200 V additive ideal autotransformer supplies 48 kVA to the 200 V side. Find high-side current through its 40 V series winding.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "240 A"
+            },
+            {
+              "key": "B",
+              "text": "1200 A"
+            },
+            {
+              "key": "C",
+              "text": "200 A"
+            },
+            {
+              "key": "D",
+              "text": "40 A"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F29-4",
+          "approach": "common winding current",
+          "question": "For an ideal 240/200 V additive autotransformer supplying 24 kVA to its 200 V side, find magnitude of common winding current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100 A"
+            },
+            {
+              "key": "B",
+              "text": "20 A"
+            },
+            {
+              "key": "C",
+              "text": "120 A"
+            },
+            {
+              "key": "D",
+              "text": "220 A"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F29-5",
+          "approach": "voltage ratio advantage",
+          "question": "Two ideal additive designs have voltage ratings 120/100 V and 240/100 V, each with identical two-winding kVA rating. Which has larger autotransformer kVA advantage?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "120/100 V design"
+            },
+            {
+              "key": "B",
+              "text": "240/100 V design"
+            },
+            {
+              "key": "C",
+              "text": "Both equal"
+            },
+            {
+              "key": "D",
+              "text": "Neither; advantage is always unity"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "EE",
+      "topic": "Power systems",
+      "title": "Line-to-Line Fault Current (Symmetrical)",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F30-4",
+          "approach": "sequence relationship",
+          "question": "For a bolted b-c fault with no ground connection, what is I0 and the relationship between I1 and I2?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "I0=I1; I2=I1"
+            },
+            {
+              "key": "B",
+              "text": "I0=0; I2=I1"
+            },
+            {
+              "key": "C",
+              "text": "I0=0; I2=−I1"
+            },
+            {
+              "key": "D",
+              "text": "I0=I1; I2=0"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F30-5",
+          "approach": "reverse sequence impedance",
+          "question": "For a bolted b-c fault, prefault voltage is 1 pu, Z1=j0.1 pu and faulted phase current magnitude is √3/0.4 pu. Find Z2 assuming purely reactive impedances.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "j0.4 pu"
+            },
+            {
+              "key": "B",
+              "text": "j0.3 pu"
+            },
+            {
+              "key": "C",
+              "text": "j0.1 pu"
+            },
+            {
+              "key": "D",
+              "text": "j0.5 pu"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "PEC formulas",
+      "title": "PEC Voltage Drop (Single-Phase & Three-Phase)",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F31-2",
+          "approach": "three-phase resistive drop",
+          "question": "Using classroom approximation VD=√3 KIL/CM, with K=12 Ω-cmil/ft, I=25 A, one-way L=100 ft, CM=12000, find three-phase drop.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "5 V"
+            },
+            {
+              "key": "B",
+              "text": "4.330 V"
+            },
+            {
+              "key": "C",
+              "text": "2.5 V"
+            },
+            {
+              "key": "D",
+              "text": "8.660 V"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F31-3",
+          "approach": "reverse conductor size",
+          "question": "Using single-phase VD=2KIL/CM, K=12, I=30 A, L=100 ft, maximum VD=3 V. Find minimum circular-mil area under this model.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "24000 cmil"
+            },
+            {
+              "key": "B",
+              "text": "12000 cmil"
+            },
+            {
+              "key": "C",
+              "text": "36000 cmil"
+            },
+            {
+              "key": "D",
+              "text": "48000 cmil"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F31-4",
+          "approach": "percentage drop",
+          "question": "A 230 V circuit has calculated voltage drop 4.6 V. Find percent drop.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.02%"
+            },
+            {
+              "key": "B",
+              "text": "4.6%"
+            },
+            {
+              "key": "C",
+              "text": "5%"
+            },
+            {
+              "key": "D",
+              "text": "2%"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F31-5",
+          "approach": "length constraint",
+          "question": "Under the stated resistive single-phase model K=12, I=20 A, CM=12000 and maximum drop 2.4 V, find maximum one-way length.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "120 ft"
+            },
+            {
+              "key": "B",
+              "text": "30 ft"
+            },
+            {
+              "key": "C",
+              "text": "60 ft"
+            },
+            {
+              "key": "D",
+              "text": "100 ft"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "PEC formulas",
+      "title": "PEC Motor Branch Circuit Conductor & OCPD",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F32-2",
+          "approach": "conductor sizing assumption",
+          "question": "For a classroom exercise assume motor branch conductor minimum is 125% of FLC. FLC=32 A. Find minimum ampacity.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "40 A"
+            },
+            {
+              "key": "B",
+              "text": "32 A"
+            },
+            {
+              "key": "C",
+              "text": "25.6 A"
+            },
+            {
+              "key": "D",
+              "text": "80 A"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F32-3",
+          "approach": "breaker sizing assumption",
+          "question": "Assume an inverse-time breaker classroom upper bound of 250% FLC with no exceptions or rounding. FLC=18 A. Find calculated bound.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "22.5 A"
+            },
+            {
+              "key": "B",
+              "text": "18 A"
+            },
+            {
+              "key": "C",
+              "text": "36 A"
+            },
+            {
+              "key": "D",
+              "text": "45 A"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F32-4",
+          "approach": "reverse ampacity",
+          "question": "Under a classroom 125% multiplier, a conductor has allowable ampacity 50 A. What maximum motor FLC satisfies this simplified condition?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "62.5 A"
+            },
+            {
+              "key": "B",
+              "text": "50 A"
+            },
+            {
+              "key": "C",
+              "text": "40 A"
+            },
+            {
+              "key": "D",
+              "text": "25 A"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F32-5",
+          "approach": "separate sizing bases",
+          "question": "For classroom FLC=24 A, use 125% conductor ampacity and 250% breaker bound. Find both calculated values before standard size selection.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "60 A conductor; 30 A breaker"
+            },
+            {
+              "key": "B",
+              "text": "30 A conductor; 60 A breaker"
+            },
+            {
+              "key": "C",
+              "text": "24 A conductor; 60 A breaker"
+            },
+            {
+              "key": "D",
+              "text": "30 A conductor; 30 A breaker"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "PEC formulas",
+      "title": "PEC Continuous vs. Non-Continuous Load Sizing",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F33-2",
+          "approach": "continuous load only",
+          "question": "Assume a classroom rule of 125% continuous load plus 100% noncontinuous load. A 24 A continuous load operates alone. Find computed minimum.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "24 A"
+            },
+            {
+              "key": "B",
+              "text": "19.2 A"
+            },
+            {
+              "key": "C",
+              "text": "48 A"
+            },
+            {
+              "key": "D",
+              "text": "30 A"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F33-3",
+          "approach": "reverse allowable continuous load",
+          "question": "Under the same stated classroom factors, allowable ampacity is 40 A and noncontinuous load is 10 A. Find maximum continuous load.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "30 A"
+            },
+            {
+              "key": "B",
+              "text": "32 A"
+            },
+            {
+              "key": "C",
+              "text": "24 A"
+            },
+            {
+              "key": "D",
+              "text": "37.5 A"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F33-4",
+          "approach": "classification sensitivity",
+          "question": "Using 125% continuous and 100% noncontinuous, a 12 A load is reclassified from noncontinuous to continuous. How much does calculated minimum increase?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12 A"
+            },
+            {
+              "key": "B",
+              "text": "3 A"
+            },
+            {
+              "key": "C",
+              "text": "15 A"
+            },
+            {
+              "key": "D",
+              "text": "2.4 A"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F33-5",
+          "approach": "mixed load comparison",
+          "question": "Under stated classroom factors, circuit A has 20 A continuous and 5 A noncontinuous; B has 10 A continuous and 15 A noncontinuous. Which requires higher calculated minimum?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "A by 2.5 A"
+            },
+            {
+              "key": "B",
+              "text": "B by 2.5 A"
+            },
+            {
+              "key": "C",
+              "text": "Equal"
+            },
+            {
+              "key": "D",
+              "text": "A by 10 A"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Economics",
+      "title": "Compound Interest & Future/Present Worth",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F34-4",
+          "approach": "nominal periodic compounding",
+          "question": "₱10,000 is invested for one year at nominal 8% compounded quarterly. Find final balance.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱10,800.00"
+            },
+            {
+              "key": "B",
+              "text": "₱10,200.00"
+            },
+            {
+              "key": "C",
+              "text": "₱10,824.32"
+            },
+            {
+              "key": "D",
+              "text": "₱10,832.87"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F34-5",
+          "approach": "reverse interest rate",
+          "question": "₱20,000 becomes ₱24,200 after two years of annual compounding with no cash flows. Find effective annual rate.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "21%"
+            },
+            {
+              "key": "B",
+              "text": "10%"
+            },
+            {
+              "key": "C",
+              "text": "10.5%"
+            },
+            {
+              "key": "D",
+              "text": "11%"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Economics",
+      "title": "Uniform Series (Annuity) Present & Future Worth",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F35-2",
+          "approach": "ordinary annuity present worth",
+          "question": "Four year-end payments of ₱10,000 are discounted at 10% annually. Find present worth.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱40,000.00"
+            },
+            {
+              "key": "B",
+              "text": "₱31,698.65"
+            },
+            {
+              "key": "C",
+              "text": "₱34,868.52"
+            },
+            {
+              "key": "D",
+              "text": "₱46,410.00"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F35-3",
+          "approach": "reverse sinking deposit",
+          "question": "What equal year-end deposit for three years at 10% annually accumulates ₱33,100 immediately after third deposit?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱10,000"
+            },
+            {
+              "key": "B",
+              "text": "₱11,033.33"
+            },
+            {
+              "key": "C",
+              "text": "₱9,000"
+            },
+            {
+              "key": "D",
+              "text": "₱12,100"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F35-4",
+          "approach": "zero interest boundary",
+          "question": "Six equal year-end deposits of ₱2,000 earn zero interest. Find future worth after sixth deposit.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱10,000"
+            },
+            {
+              "key": "B",
+              "text": "₱2,000"
+            },
+            {
+              "key": "C",
+              "text": "₱14,000"
+            },
+            {
+              "key": "D",
+              "text": "₱12,000"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F35-5",
+          "approach": "delayed payment present worth",
+          "question": "Two ₱11,000 payments occur at ends of years 2 and 3. Annual discount rate is 10%. Find value at time zero.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱19,090.91"
+            },
+            {
+              "key": "B",
+              "text": "₱20,000.00"
+            },
+            {
+              "key": "C",
+              "text": "₱17,355.37"
+            },
+            {
+              "key": "D",
+              "text": "₱22,000.00"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Economics",
+      "title": "Straight-Line & Declining Balance Depreciation",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F36-2",
+          "approach": "book value straight line",
+          "question": "A ₱100,000 asset has ₱10,000 salvage and six-year straight-line life. Find book value after four full years.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱40,000"
+            },
+            {
+              "key": "B",
+              "text": "₱60,000"
+            },
+            {
+              "key": "C",
+              "text": "₱25,000"
+            },
+            {
+              "key": "D",
+              "text": "₱33,333.33"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F36-3",
+          "approach": "declining balance",
+          "question": "A ₱80,000 asset depreciates at 20% per year on opening book value. No salvage floor is reached. Find book value after three years.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱32,000"
+            },
+            {
+              "key": "B",
+              "text": "₱64,000"
+            },
+            {
+              "key": "C",
+              "text": "₱51,200"
+            },
+            {
+              "key": "D",
+              "text": "₱40,960"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F36-4",
+          "approach": "reverse rate",
+          "question": "An asset declines from ₱100,000 to ₱64,000 in two years at constant declining-balance rate. Find annual rate.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "36%"
+            },
+            {
+              "key": "B",
+              "text": "18%"
+            },
+            {
+              "key": "C",
+              "text": "20%"
+            },
+            {
+              "key": "D",
+              "text": "40%"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F36-5",
+          "approach": "salvage floor",
+          "question": "A ₱50,000 asset has salvage floor ₱15,000 and opening year book value ₱18,000. Declining balance rate is 25%, capped at salvage. Find depreciation for this year.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱4,500"
+            },
+            {
+              "key": "B",
+              "text": "₱3,000"
+            },
+            {
+              "key": "C",
+              "text": "₱15,000"
+            },
+            {
+              "key": "D",
+              "text": "₱1,500"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Economics",
+      "title": "Break-Even Point (Engineering Economy)",
+      "targetCount": 3,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F37-2",
+          "approach": "reverse selling price",
+          "question": "Fixed cost is ₱80,000, variable cost ₱120/unit and target break-even volume 1000 units. Find selling price.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "₱80"
+            },
+            {
+              "key": "B",
+              "text": "₱120"
+            },
+            {
+              "key": "C",
+              "text": "₱280"
+            },
+            {
+              "key": "D",
+              "text": "₱200"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F37-3",
+          "approach": "target profit",
+          "question": "Fixed costs ₱40,000, selling price ₱250, variable cost ₱150. How many whole units are needed for at least ₱15,000 profit?",
+          "choices": [
+            {
+              "key": "A",
+              "text": "400"
+            },
+            {
+              "key": "B",
+              "text": "150"
+            },
+            {
+              "key": "C",
+              "text": "550"
+            },
+            {
+              "key": "D",
+              "text": "220"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Thermodynamics",
+      "title": "Ideal Gas Law & First Law of Thermodynamics",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F38-2",
+          "approach": "ideal gas volume",
+          "question": "Two moles of ideal gas at 300 K and 100 kPa absolute occupy what volume? Use R=8.314 J/(mol·K).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.024942 m³"
+            },
+            {
+              "key": "B",
+              "text": "49.884 m³"
+            },
+            {
+              "key": "C",
+              "text": "0.049884 m³"
+            },
+            {
+              "key": "D",
+              "text": "0.0049884 m³"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F38-3",
+          "approach": "reverse heat",
+          "question": "A closed system's internal energy decreases by 80 kJ while it does 120 kJ work on surroundings; neglect KE/PE. Find net heat into system.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−200 kJ"
+            },
+            {
+              "key": "B",
+              "text": "40 kJ"
+            },
+            {
+              "key": "C",
+              "text": "200 kJ"
+            },
+            {
+              "key": "D",
+              "text": "−40 kJ"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F38-4",
+          "approach": "rigid vessel",
+          "question": "A rigid closed vessel receives 75 kJ heat and no other work; neglect KE/PE. Find internal energy change.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "75 kJ"
+            },
+            {
+              "key": "B",
+              "text": "0 kJ"
+            },
+            {
+              "key": "C",
+              "text": "−75 kJ"
+            },
+            {
+              "key": "D",
+              "text": "150 kJ"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F38-5",
+          "approach": "absolute pressure conversion",
+          "question": "A gas has gauge pressure 200 kPa at ambient 100 kPa, temperature 300 K and volume 0.1 m³. Find moles using R=8.314 J/(mol·K).",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8.019 mol"
+            },
+            {
+              "key": "B",
+              "text": "4.009 mol"
+            },
+            {
+              "key": "C",
+              "text": "120.28 mol"
+            },
+            {
+              "key": "D",
+              "text": "12.028 mol"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Thermodynamics",
+      "title": "Polytropic, Isothermal & Adiabatic Processes",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F39-2",
+          "approach": "constant pressure work",
+          "question": "A closed gas expands from 0.2 to 0.5 m³ at constant 150 kPa. Find boundary work by gas.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "75 kJ"
+            },
+            {
+              "key": "B",
+              "text": "45 kJ"
+            },
+            {
+              "key": "C",
+              "text": "30 kJ"
+            },
+            {
+              "key": "D",
+              "text": "−45 kJ"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F39-3",
+          "approach": "polytropic pressure",
+          "question": "A gas follows PV^1.3=constant from P1=200 kPa, V1=0.1 m³ to V2=0.2 m³. Find P2.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "81.23 kPa"
+            },
+            {
+              "key": "B",
+              "text": "100 kPa"
+            },
+            {
+              "key": "C",
+              "text": "400 kPa"
+            },
+            {
+              "key": "D",
+              "text": "65 kPa"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F39-4",
+          "approach": "adiabatic temperature",
+          "question": "An ideal gas with γ=1.4 is reversibly adiabatically compressed from 300 K to half its volume. Find final temperature.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "600 K"
+            },
+            {
+              "key": "B",
+              "text": "227.36 K"
+            },
+            {
+              "key": "C",
+              "text": "420 K"
+            },
+            {
+              "key": "D",
+              "text": "395.85 K"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F39-5",
+          "approach": "polytropic work",
+          "question": "A process with n=2 goes from P1=400 kPa, V1=0.1 m³ to P2=100 kPa, V2=0.2 m³. Find boundary work by gas.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−20 kJ"
+            },
+            {
+              "key": "B",
+              "text": "60 kJ"
+            },
+            {
+              "key": "C",
+              "text": "20 kJ"
+            },
+            {
+              "key": "D",
+              "text": "40 kJ"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Thermodynamics",
+      "title": "Carnot Heat Engine & Refrigerator COP",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F40-2",
+          "approach": "refrigerator COP",
+          "question": "A reversible refrigerator operates between 270 K cold and 300 K hot reservoirs. Find COP.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "9"
+            },
+            {
+              "key": "B",
+              "text": "10"
+            },
+            {
+              "key": "C",
+              "text": "0.9"
+            },
+            {
+              "key": "D",
+              "text": "0.1"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F40-3",
+          "approach": "heat pump COP",
+          "question": "A reversible heat pump operates between 280 K and 320 K. Find heating COP.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "7"
+            },
+            {
+              "key": "B",
+              "text": "0.875"
+            },
+            {
+              "key": "C",
+              "text": "0.125"
+            },
+            {
+              "key": "D",
+              "text": "8"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F40-4",
+          "approach": "reverse temperature",
+          "question": "A reversible heat engine has efficiency 40% and hot reservoir at 750 K. Find cold reservoir temperature.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "300 K"
+            },
+            {
+              "key": "B",
+              "text": "1250 K"
+            },
+            {
+              "key": "C",
+              "text": "450 K"
+            },
+            {
+              "key": "D",
+              "text": "600 K"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F40-5",
+          "approach": "work from heat",
+          "question": "A reversible engine absorbs 900 kJ at 600 K and rejects heat at 400 K. Find work output.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "600 kJ"
+            },
+            {
+              "key": "B",
+              "text": "300 kJ"
+            },
+            {
+              "key": "C",
+              "text": "900 kJ"
+            },
+            {
+              "key": "D",
+              "text": "450 kJ"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Fluids",
+      "title": "Fluid Mechanics: Continuity & Bernoulli Equation",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F41-4",
+          "approach": "elevation pressure tradeoff",
+          "question": "Water flows at equal speeds through two points with no losses. Point 2 is 5 m higher than point 1. Find p1−p2 for ρ=1000 kg/m³, g=9.81 m/s².",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−49.05 kPa"
+            },
+            {
+              "key": "B",
+              "text": "5 kPa"
+            },
+            {
+              "key": "C",
+              "text": "98.1 kPa"
+            },
+            {
+              "key": "D",
+              "text": "49.05 kPa"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F41-5",
+          "approach": "ideal tank efflux",
+          "question": "A large open tank drains through a small opening 2 m below its free surface. Ignore losses and use g=9.81 m/s². Find exit speed.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "19.62 m/s"
+            },
+            {
+              "key": "B",
+              "text": "4.429 m/s"
+            },
+            {
+              "key": "C",
+              "text": "6.264 m/s"
+            },
+            {
+              "key": "D",
+              "text": "3.132 m/s"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Fluids",
+      "title": "Darcy-Weisbach Pipe Head Loss & Reynolds Number",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F42-2",
+          "approach": "flow regime",
+          "question": "Water has kinematic viscosity 1×10⁻⁶ m²/s, pipe diameter 0.02 m, mean speed 0.05 m/s. Find Reynolds number.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100"
+            },
+            {
+              "key": "B",
+              "text": "10000"
+            },
+            {
+              "key": "C",
+              "text": "1000"
+            },
+            {
+              "key": "D",
+              "text": "2000"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F42-3",
+          "approach": "laminar friction factor",
+          "question": "For fully developed circular-pipe laminar flow at Re=1600, find Darcy friction factor f=64/Re.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.01"
+            },
+            {
+              "key": "B",
+              "text": "0.04"
+            },
+            {
+              "key": "C",
+              "text": "0.025"
+            },
+            {
+              "key": "D",
+              "text": "0.16"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F42-4",
+          "approach": "reverse pipe length",
+          "question": "A pipe has Darcy f=0.02, D=0.1 m, speed 2 m/s, g=10 m/s². Maximum friction head is 2 m. Find length.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "50 m"
+            },
+            {
+              "key": "B",
+              "text": "100 m"
+            },
+            {
+              "key": "C",
+              "text": "25 m"
+            },
+            {
+              "key": "D",
+              "text": "20 m"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F42-5",
+          "approach": "head to pressure",
+          "question": "Water loses 4 m friction head in a level constant-diameter pipe. Find pressure loss for ρ=1000 kg/m³ and g=9.81 m/s².",
+          "choices": [
+            {
+              "key": "A",
+              "text": "4 kPa"
+            },
+            {
+              "key": "B",
+              "text": "9.81 kPa"
+            },
+            {
+              "key": "C",
+              "text": "392.4 kPa"
+            },
+            {
+              "key": "D",
+              "text": "39.24 kPa"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Materials",
+      "title": "Strength of Materials: Axial Stress, Strain & Hooke's Law",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F43-2",
+          "approach": "stress",
+          "question": "A 60 kN tensile force acts on area 300 mm². Find average axial stress.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "20 MPa"
+            },
+            {
+              "key": "B",
+              "text": "200 MPa"
+            },
+            {
+              "key": "C",
+              "text": "180 MPa"
+            },
+            {
+              "key": "D",
+              "text": "0.2 MPa"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F43-3",
+          "approach": "strain measurement",
+          "question": "A 1.5 m rod elongates 0.9 mm. Find engineering strain.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.0006"
+            },
+            {
+              "key": "B",
+              "text": "0.006"
+            },
+            {
+              "key": "C",
+              "text": "0.06"
+            },
+            {
+              "key": "D",
+              "text": "0.00006"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F43-4",
+          "approach": "reverse allowable force",
+          "question": "A rod has area 250 mm² and allowable tensile stress 120 MPa. Find maximum axial force under uniform stress.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "48 kN"
+            },
+            {
+              "key": "B",
+              "text": "12 kN"
+            },
+            {
+              "key": "C",
+              "text": "300 kN"
+            },
+            {
+              "key": "D",
+              "text": "30 kN"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F43-5",
+          "approach": "modulus from test",
+          "question": "A rod has tensile stress 150 MPa and elastic strain 0.00075. Find Young's modulus.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "112.5 GPa"
+            },
+            {
+              "key": "B",
+              "text": "20 GPa"
+            },
+            {
+              "key": "C",
+              "text": "200 GPa"
+            },
+            {
+              "key": "D",
+              "text": "2 GPa"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Materials",
+      "title": "Torsion in Circular Shafts & Beam Bending Stress",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F44-2",
+          "approach": "reverse shaft diameter",
+          "question": "A solid circular shaft transmits 100π N·m. Maximum shear stress is 50 MPa. Using τ=16T/(πd³), find required diameter.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "46.416 mm"
+            },
+            {
+              "key": "B",
+              "text": "40 mm"
+            },
+            {
+              "key": "C",
+              "text": "58.480 mm"
+            },
+            {
+              "key": "D",
+              "text": "32 mm"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F44-3",
+          "approach": "angle of twist",
+          "question": "A circular shaft has T=200 N·m, L=1.5 m, G=80 GPa and J=2.5×10⁻⁷ m⁴. Find elastic twist in radians.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.15 rad"
+            },
+            {
+              "key": "B",
+              "text": "0.0015 rad"
+            },
+            {
+              "key": "C",
+              "text": "1.5 rad"
+            },
+            {
+              "key": "D",
+              "text": "0.015 rad"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F44-4",
+          "approach": "bending stress",
+          "question": "A beam section has bending moment 6 kN·m, I=8×10⁻⁶ m⁴ and outer-fiber distance 0.04 m. Find maximum bending stress.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3 MPa"
+            },
+            {
+              "key": "B",
+              "text": "75 MPa"
+            },
+            {
+              "key": "C",
+              "text": "30 MPa"
+            },
+            {
+              "key": "D",
+              "text": "300 MPa"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F44-5",
+          "approach": "reverse section modulus",
+          "question": "A beam must carry bending moment 12 kN·m at allowable bending stress 100 MPa. Find minimum section modulus.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.2×10⁻⁵ m³"
+            },
+            {
+              "key": "B",
+              "text": "1.2×10⁻⁴ m³"
+            },
+            {
+              "key": "C",
+              "text": "8.33×10⁻³ m³"
+            },
+            {
+              "key": "D",
+              "text": "0.12 m³"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Mechanics",
+      "title": "Projectile Motion (Range & Max Height)",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F45-4",
+          "approach": "flight time",
+          "question": "A projectile launched on level ground has vertical initial speed 15 m/s and returns to launch elevation. Ignore drag, g=10 m/s². Find total flight time.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.5 s"
+            },
+            {
+              "key": "B",
+              "text": "6 s"
+            },
+            {
+              "key": "C",
+              "text": "2 s"
+            },
+            {
+              "key": "D",
+              "text": "3 s"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F45-5",
+          "approach": "horizontal launch",
+          "question": "A ball leaves a 20 m high ledge horizontally at 8 m/s. Ignore drag, g=10 m/s². Find horizontal distance before ground impact.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "8 m"
+            },
+            {
+              "key": "B",
+              "text": "32 m"
+            },
+            {
+              "key": "C",
+              "text": "16 m"
+            },
+            {
+              "key": "D",
+              "text": "20 m"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Mechanics",
+      "title": "Work, Kinetic Energy & Impulse-Momentum",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F46-2",
+          "approach": "work energy",
+          "question": "A 4 kg object accelerates from rest to 5 m/s. Find net work.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "100 J"
+            },
+            {
+              "key": "B",
+              "text": "20 J"
+            },
+            {
+              "key": "C",
+              "text": "50 J"
+            },
+            {
+              "key": "D",
+              "text": "10 J"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F46-3",
+          "approach": "impulse vector reversal",
+          "question": "A 0.2 kg ball moving east at 10 m/s rebounds west at 15 m/s. Find signed impulse with east positive.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1 N·s"
+            },
+            {
+              "key": "B",
+              "text": "−5 N·s"
+            },
+            {
+              "key": "C",
+              "text": "5 N·s"
+            },
+            {
+              "key": "D",
+              "text": "−1 N·s"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F46-4",
+          "approach": "friction stopping distance",
+          "question": "A 5 kg block moves at 6 m/s and stops under constant opposing friction 15 N. Find stopping distance on level ground.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "6 m"
+            },
+            {
+              "key": "B",
+              "text": "12 m"
+            },
+            {
+              "key": "C",
+              "text": "3 m"
+            },
+            {
+              "key": "D",
+              "text": "2 m"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F46-5",
+          "approach": "inelastic momentum",
+          "question": "A 2 kg cart moving 6 m/s hits and sticks to a stationary 4 kg cart on a frictionless track. Find shared speed.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "3 m/s"
+            },
+            {
+              "key": "B",
+              "text": "4 m/s"
+            },
+            {
+              "key": "C",
+              "text": "6 m/s"
+            },
+            {
+              "key": "D",
+              "text": "2 m/s"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Chemistry",
+      "title": "Chemistry: Molarity, Molality & Dilution",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F47-2",
+          "approach": "molarity preparation",
+          "question": "Dissolve 5.85 g NaCl (molar mass 58.5 g/mol) to final solution volume 0.5 L. Find molarity.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.1 mol/L"
+            },
+            {
+              "key": "B",
+              "text": "0.2 mol/L"
+            },
+            {
+              "key": "C",
+              "text": "0.5 mol/L"
+            },
+            {
+              "key": "D",
+              "text": "2 mol/L"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F47-3",
+          "approach": "molality",
+          "question": "Dissolve 18 g glucose (180 g/mol) in 0.2 kg water. Find molality.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.5 mol/kg"
+            },
+            {
+              "key": "B",
+              "text": "0.1 mol/kg"
+            },
+            {
+              "key": "C",
+              "text": "2 mol/kg"
+            },
+            {
+              "key": "D",
+              "text": "0.09 mol/kg"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F47-4",
+          "approach": "mix solutions",
+          "question": "Mix 200 mL of 0.5 M and 300 mL of 1.0 M solutions of same solute; volumes additive. Find final molarity.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.75 M"
+            },
+            {
+              "key": "B",
+              "text": "1.5 M"
+            },
+            {
+              "key": "C",
+              "text": "0.4 M"
+            },
+            {
+              "key": "D",
+              "text": "0.8 M"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F47-5",
+          "approach": "reverse solute mass",
+          "question": "Prepare 0.25 L of 0.4 M KCl solution (molar mass 74.5 g/mol). Find required solute mass.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "29.8 g"
+            },
+            {
+              "key": "B",
+              "text": "18.625 g"
+            },
+            {
+              "key": "C",
+              "text": "7.45 g"
+            },
+            {
+              "key": "D",
+              "text": "74.5 g"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Electronics",
+      "title": "BJT Transistor Bias & Current Gain",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F48-4",
+          "approach": "alpha beta conversion",
+          "question": "A forward-active BJT has β=49. Find common-base current gain α.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "0.98"
+            },
+            {
+              "key": "B",
+              "text": "0.49"
+            },
+            {
+              "key": "C",
+              "text": "1.02"
+            },
+            {
+              "key": "D",
+              "text": "0.02"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F48-5",
+          "approach": "collector resistor saturation check",
+          "question": "An NPN low-side switch has VCC=5 V, RC=1 kΩ, assumed VCE(sat)=0.2 V, base current 0.1 mA and active-region β=100. Compare active-predicted current to load-limited current.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10 mA predicted; 10 mA limited; active"
+            },
+            {
+              "key": "B",
+              "text": "4.8 mA predicted; 10 mA limited; active"
+            },
+            {
+              "key": "C",
+              "text": "0.1 mA predicted; 4.8 mA limited; cutoff"
+            },
+            {
+              "key": "D",
+              "text": "10 mA predicted; 4.8 mA limited; saturation expected"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Electronics",
+      "title": "Operational Amplifier Gain (Inverting & Non-Inverting)",
+      "targetCount": 5,
+      "existingCountAtDraft": 3,
+      "questions": [
+        {
+          "id": "F49-4",
+          "approach": "voltage follower",
+          "question": "An ideal voltage follower operates linearly with input −1.8 V. Find output.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "1.8 V"
+            },
+            {
+              "key": "B",
+              "text": "0 V"
+            },
+            {
+              "key": "C",
+              "text": "−3.6 V"
+            },
+            {
+              "key": "D",
+              "text": "−1.8 V"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F49-5",
+          "approach": "output clipping",
+          "question": "An inverting amplifier has ideal gain −10, input 0.8 V and stipulated output limits ±5 V. Under a hard-clipping model find output.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "−8 V"
+            },
+            {
+              "key": "B",
+              "text": "5 V"
+            },
+            {
+              "key": "C",
+              "text": "−5 V"
+            },
+            {
+              "key": "D",
+              "text": "0.8 V"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    },
+    {
+      "cat": "ESAS",
+      "topic": "Electronics",
+      "title": "Shannon-Hartley Channel Capacity & Decibels",
+      "targetCount": 5,
+      "existingCountAtDraft": 1,
+      "questions": [
+        {
+          "id": "F50-2",
+          "approach": "dB to linear",
+          "question": "A channel SNR is 20 dB as a power ratio. Find linear SNR.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "10"
+            },
+            {
+              "key": "B",
+              "text": "20"
+            },
+            {
+              "key": "C",
+              "text": "100"
+            },
+            {
+              "key": "D",
+              "text": "200"
+            }
+          ],
+          "correctChoice": "C",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F50-3",
+          "approach": "reverse bandwidth",
+          "question": "Shannon capacity is 12 kbit/s and linear SNR=15. Find required bandwidth in ideal model.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "12 kHz"
+            },
+            {
+              "key": "B",
+              "text": "3 kHz"
+            },
+            {
+              "key": "C",
+              "text": "4 kHz"
+            },
+            {
+              "key": "D",
+              "text": "0.8 kHz"
+            }
+          ],
+          "correctChoice": "B",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F50-4",
+          "approach": "reverse SNR",
+          "question": "A channel with B=2 kHz has Shannon capacity 6 kbit/s. Find linear SNR.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "7"
+            },
+            {
+              "key": "B",
+              "text": "8"
+            },
+            {
+              "key": "C",
+              "text": "3"
+            },
+            {
+              "key": "D",
+              "text": "15"
+            }
+          ],
+          "correctChoice": "A",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        },
+        {
+          "id": "F50-5",
+          "approach": "decibel cascade",
+          "question": "Two cascaded power gains are +12 dB and −5 dB. Find overall gain in dB.",
+          "choices": [
+            {
+              "key": "A",
+              "text": "17 dB"
+            },
+            {
+              "key": "B",
+              "text": "−7 dB"
+            },
+            {
+              "key": "C",
+              "text": "−60 dB"
+            },
+            {
+              "key": "D",
+              "text": "7 dB"
+            }
+          ],
+          "correctChoice": "D",
+          "status": "question-and-options-drafted; answer and solution verification pending"
+        }
+      ]
+    }
+  ]
+}
