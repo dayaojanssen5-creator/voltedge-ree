@@ -3,6 +3,10 @@
     "api/solve.js": {
       "maxDuration": 60,
       "includeFiles": "{index.html,data/vault.js,data/formula-guides/*.js}"
+    },
+    "api/vault-practice.js": {
+      "maxDuration": 15,
+      "includeFiles": "data/vault-practice-drafts/*.json"
     }
   },
   "crons": [
@@ -19,6 +23,13 @@
     {
       "source": "/mock-exam.html",
       "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/data/vault-practice-drafts/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
