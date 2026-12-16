@@ -1638,10 +1638,10 @@
     "F1-4": {
       "mode": "COMP",
       "technique": "Avoid inverse trigonometry",
-      "input": "18÷0.6 =; −18×√(1−0.6²)÷0.6",
+      "input": "−18×√(1−0.6²)÷0.6; 18÷0.6",
       "angleMode": "not angle-dependent",
       "expected": "Q=−24 kVAR; |S|=30 kVA",
-      "note": "Leading means negative reactive power. Numerical result independently recalculated; physical keys not tested."
+      "note": "First display Q=−24 kVAR; second display |S|=30 kVA. Leading means negative reactive power. Numerical result independently recalculated; physical keys not tested."
     },
     "F1-5": {
       "mode": "COMP",
