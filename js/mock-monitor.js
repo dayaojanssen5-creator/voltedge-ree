@@ -1,6 +1,6 @@
 (function(){
 let seq=0;
-const allowed=()=>!!currentAuthUser?.id&&veAccountRole==='owner';
+const allowed=()=>!!currentAuthUser?.id&&(veAccountRole==='owner'||!!globalThis.veDesignDemo);
 const nodes=()=>Array.from(document.querySelectorAll('[data-ve-mock-monitor]'));
 const pct=v=>v==null?'—':Number(v).toFixed(1)+'%';
 function set(n,k,v){const x=n.querySelector('[data-mock="'+k+'"]');if(x)x.textContent=v;}
@@ -11,7 +11,7 @@ window.veRefreshMockMonitor=async()=>{
  const token=++seq,uid=currentAuthUser.id;
  for(const n of nodes()){n.hidden=false;set(n,'status','Refreshing…');}
  try{
- const {data,error}=await supabaseClient.rpc('ve_board_pilot_stats');
+ const {data,error}=globalThis.veDesignDemo?{data:{latest:null,average:null,highest:null,completed:0,subjects:[],history:[]},error:null}:await supabaseClient.rpc('ve_board_pilot_stats');
  if(token!==seq||!allowed()||uid!==currentAuthUser.id)return;
  if(error||!data)throw Error('Unavailable');
  for(const n of nodes()){

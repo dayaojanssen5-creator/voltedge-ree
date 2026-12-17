@@ -18,7 +18,7 @@ globalThis.veAcceptVaultData=function(items){if(!veVaultDataReady&&Array.isArray
     }
     let supabaseClient = null;
     try {
-      if (window.supabase && typeof window.supabase.createClient === 'function') {
+      if (!globalThis.veDesignDemo && window.supabase && typeof window.supabase.createClient === 'function') {
         supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       }
     } catch (e) {
@@ -4224,7 +4224,7 @@ function veAnswersAgree(question,a,b) {
       }
     }
     async function loadUserIntoPortal(user) {
-      await veLoadRole();
+      if(globalThis.veDesignDemo){veAccountRole='regular';veEngAccessUI();veScanAccessUI();document.getElementById('ve-owner-mock-switch').hidden=false;document.getElementById('ve-account-role').textContent='Design preview · Demo';}else await veLoadRole();
       if(veExpireDeck(user))await persistUserProfile(user);
       user = await syncUserStreakOnLogin(user);
       const localState = readLocalExerciseQuizState(user);
@@ -4284,6 +4284,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     function requestLogout() {
+      if(globalThis.veDesignDemo){location.assign('/');return;}
       document.getElementById('logout-modal').classList.remove('hidden');
     }
 
@@ -5180,6 +5181,12 @@ function veAnswersAgree(question,a,b) {
     (async () => {
       let startupTimer;
       try {
+        if(globalThis.veDesignDemo){
+          currentAuthUser={id:'voltedge-design-demo',email:'demo@example.invalid',user_metadata:{name:'Demo Reviewer'}};
+          const profile=mapRowToProfile(null,currentAuthUser);profile.streak=6;profile.lastActiveDate=getLocalDateKey();profile.lastStreakAwardDate=getLocalDateKey();
+          profile.workedItems=[{id:'demo-worked-1',subject:'EE',question:'A 120 V DC source is connected to a 30 Ω resistor. Find the current.',answer:'4 A',keypoints:'Given: V = 120 V; R = 30 Ω.',formula:'I = V/R',steps:'I = 120/30 = 4 A.',calculator:'Enter 120 ÷ 30; press equals.'}];
+          await loadUserIntoPortal(profile);document.getElementById('ve-session-loading').hidden=true;document.getElementById('ve-vault-role').textContent='Design preview · Demo';return;
+        }
         restoreLastLoginEmail();
         if (!supabaseClient || !supabaseClient.auth) {veSessionRestoreFailed();return;}
         startupTimer=setTimeout(()=>{if(!veRestoreAbandoned&&!document.getElementById('ve-session-loading').hidden)veSessionRestoreFailed();},15000);

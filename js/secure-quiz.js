@@ -8,6 +8,7 @@
   function button(parent,label,fn,disabled=false){const b=add(parent,'button',label,'rounded-lg border border-[#1E3A5F] bg-[#0A192F] px-3 py-2 text-sm font-semibold text-slate-200');b.type='button';b.disabled=disabled;b.onclick=fn;return b;}
   function status(message){const el=$('ve-quiz-eval-note');if(el)el.textContent=message;}
   async function request(body,u=uid()){
+    if(globalThis.veDesignDemo)return globalThis.veDesignDemo.quizRequest(body);
     const {data:{session}}=await supabaseClient.auth.getSession();
     if(!session?.access_token||session.user.id!==u)throw Error('Sign in again.');
     const res=await fetch('/api/quiz',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(18000)});
@@ -132,7 +133,7 @@
     if(statsTask){if(!force)return statsTask;return statsTask.then(()=>{if(g===generation&&ownerMatches(u))return refreshStats(true);});}
     if(!force&&stats?.uid===u&&Date.now()-statsAt<30000){paintStats();return;}
     const revision=statsRevision;
-    statsTask=request({action:'stats'},u).then(data=>{if(g!==generation||!ownerMatches(u)||revision!==statsRevision)return;stats={uid:u,data};statsAt=Date.now();set('ve-secure-stats-status','Based on completed server-graded quizzes. Legacy results are retained separately.');paintStats();syncRatingDisplay(getActiveUser());}).catch(()=>{if(g===generation&&ownerMatches(u))set('ve-secure-stats-status','Verified Quiz statistics unavailable. Legacy estimates are not certified.');}).finally(()=>{if(g===generation)statsTask=null;});
+    statsTask=request({action:'stats'},u).then(data=>{if(g!==generation||!ownerMatches(u)||revision!==statsRevision)return;stats={uid:u,data};statsAt=Date.now();set('ve-secure-stats-status',globalThis.veDesignDemo?'Demo results only · not recorded or server-graded.':'Based on completed server-graded quizzes. Legacy results are retained separately.');paintStats();syncRatingDisplay(getActiveUser());}).catch(()=>{if(g===generation&&ownerMatches(u))set('ve-secure-stats-status','Verified Quiz statistics unavailable. Legacy estimates are not certified.');}).finally(()=>{if(g===generation)statsTask=null;});
     return statsTask;
   }
   function subjectStats(u){
