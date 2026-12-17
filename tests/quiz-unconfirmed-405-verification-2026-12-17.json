@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-17",
+  "bankBlobSha": "3d9f11fb79a6546135b8a42e532ad11fcd697b87",
+  "inventory": 1500,
+  "source": {
+    "originalAuthored": 1095,
+    "unconfirmed": 405
+  },
+  "pendingBySubject": {
+    "ESAS": {
+      "theory": 125
+    },
+    "MATH": {
+      "theory": 122
+    },
+    "EE": {
+      "theory": 125,
+      "solving": 33
+    }
+  },
+  "exactNormalizedQuestionDuplicates": 0,
+  "missingRequiredContent": [],
+  "duplicateChoiceIds": [],
+  "numericalEvidence": [
+    {
+      "id": "ve-study-ee-0001",
+      "stored": "192 W",
+      "recomputed": 192,
+      "absoluteError": 0,
+      "closestChoice": "192 W"
+    },
+    {
+      "id": "ve-study-ee-0002",
+      "stored": "10 Ω",
+      "recomputed": 10,
+      "absoluteError": 0,
+      "closestChoice": "10 Ω"
+    },
+    {
+      "id": "ve-study-ee-0003",
+      "stored": "14 V",
+      "recomputed": 14,
+      "absoluteError": 0,
+      "closestChoice": "14 V"
+    },
+    {
+      "id": "ve-study-ee-0004",
+      "stored": "9 A",
+      "recomputed": 9,
+      "absoluteError": 0,
+      "closestChoice": "9 A"
+    },
+    {
+      "id": "ve-study-ee-0005",
+      "stored": "289 W",
+      "recomputed": 289,
+      "absoluteError": 0,
+      "closestChoice": "289 W"
+    },
+    {
+      "id": "ve-study-ee-0006",
+      "stored": "300 W",
+      "recomputed": 300,
+      "absoluteError": 0,
+      "closestChoice": "300 W"
+    },
+    {
+      "id": "ve-study-ee-0007",
+      "stored": "7.5 A",
+      "recomputed": 7.5,
+      "absoluteError": 0,
+      "closestChoice": "7.5 A"
+    },
+    {
+      "id": "ve-retired-quiz-10271",
+      "stored": "850.1149 W",
+      "recomputed": 850.1149425287356,
+      "absoluteError": 0.00004252873554833059,
+      "closestChoice": "850.1149 W"
+    },
+    {
+      "id": "ve-retired-quiz-10272",
+      "stored": "35.14677 kW",
+      "recomputed": 35.14677498718766,
+      "absoluteError": 0.000004987187665506099,
+      "closestChoice": "35.14677 kW"
+    },
+    {
+      "id": "ve-retired-quiz-10282",
+      "stored": "5.733508",
+      "recomputed": 5.7335076346148455,
+      "absoluteError": 3.6538515413298e-7,
+      "closestChoice": "5.733508"
+    },
+    {
+      "id": "ve-retired-quiz-10285",
+      "stored": "56.93769 V",
+      "recomputed": 56.93769294445342,
+      "absoluteError": 0.0000029444534135336653,
+      "closestChoice": "56.93769 V"
+    },
+    {
+      "id": "ve-retired-quiz-10286",
+      "stored": "858.7651 W",
+      "recomputed": 858.7650816181689,
+      "absoluteError": 0.000018381831068836618,
+      "closestChoice": "858.7651 W"
+    },
+    {
+      "id": "ve-retired-quiz-10287",
+      "stored": "37.4123 kW",
+      "recomputed": 37.412297443487745,
+      "absoluteError": 0.0000025565122570014864,
+      "closestChoice": "37.4123 kW"
+    },
+    {
+      "id": "ve-retired-quiz-10288",
+      "stored": "63.19738 kvar",
+      "recomputed": 63.19738422317049,
+      "absoluteError": 0.000004223170485317951,
+      "closestChoice": "63.19738 kvar"
+    },
+    {
+      "id": "ve-retired-quiz-10297",
+      "stored": "5.59017",
+      "recomputed": 5.590169943749474,
+      "absoluteError": 5.625052601487823e-8,
+      "closestChoice": "5.59017"
+    },
+    {
+      "id": "ve-retired-quiz-10300",
+      "stored": "37.92723 V",
+      "recomputed": 37.92723352971346,
+      "absoluteError": 0.000003529713460181938,
+      "closestChoice": "37.92723 V"
+    },
+    {
+      "id": "ve-gen04-ee-001",
+      "stored": "3 mWb",
+      "recomputed": 3,
+      "absoluteError": 0,
+      "closestChoice": "3 mWb"
+    },
+    {
+      "id": "ve-gen04-ee-002",
+      "stored": "30 V",
+      "recomputed": 30,
+      "absoluteError": 0,
+      "closestChoice": "30 V"
+    },
+    {
+      "id": "ve-gen04-ee-003",
+      "stored": "17.8125 kW",
+      "recomputed": 17.8125,
+      "absoluteError": 0,
+      "closestChoice": "17.8125 kW"
+    },
+    {
+      "id": "ve-gen04-ee-005",
+      "stored": "5.2486 kA",
+      "recomputed": 5.2486388108147795,
+      "absoluteError": 0.00003881081477974391,
+      "closestChoice": "5.2486 kA"
+    },
+    {
+      "id": "ve-gen04-ee-006",
+      "stored": "3819.7186 N·m",
+      "recomputed": 3819.7186342054883,
+      "absoluteError": 0.00003420548819121905,
+      "closestChoice": "3819.7186 N·m"
+    },
+    {
+      "id": "ve-gen04-ee-007",
+      "stored": "40.11 kW",
+      "recomputed": 40.11,
+      "absoluteError": 0,
+      "closestChoice": "40.11 kW"
+    },
+    {
+      "id": "ve-gen04-ee-009",
+      "stored": "57.735 %",
+      "recomputed": 57.735026918962575,
+      "absoluteError": 0.000026918962575450678,
+      "closestChoice": "57.735 %"
+    },
+    {
+      "id": "ve-gen04-ee-011",
+      "stored": "29910 Ω",
+      "recomputed": 29910,
+      "absoluteError": 0,
+      "closestChoice": "29910 Ω"
+    },
+    {
+      "id": "ve-gen04-ee-012",
+      "stored": "-15 rad/s",
+      "recomputed": -15,
+      "absoluteError": 0,
+      "closestChoice": "-15 rad/s"
+    },
+    {
+      "id": "ve-gen04-ee-013",
+      "stored": "20.1246 kVA",
+      "recomputed": 20.12461179749811,
+      "absoluteError": 0.000011797498107313231,
+      "closestChoice": "20.1246 kVA"
+    },
+    {
+      "id": "ve-gen04-ee-014",
+      "stored": "60 V",
+      "recomputed": 60,
+      "absoluteError": 0,
+      "closestChoice": "60 V"
+    },
+    {
+      "id": "ve-gen04-ee-015",
+      "stored": "4.3233 A",
+      "recomputed": 4.323323583816936,
+      "absoluteError": 0.00002358381693667866,
+      "closestChoice": "4.3233 A"
+    },
+    {
+      "id": "ve-gen04-ee-016",
+      "stored": "60 %",
+      "recomputed": 60,
+      "absoluteError": 0,
+      "closestChoice": "60 %"
+    },
+    {
+      "id": "ve-gen04-ee-017",
+      "stored": "202.7138 kW",
+      "recomputed": 202.71384,
+      "absoluteError": 0.000040000000012696546,
+      "closestChoice": "202.7138 kW"
+    },
+    {
+      "id": "ve-gen04-ee-018",
+      "stored": "104 lx",
+      "recomputed": 104,
+      "absoluteError": 0,
+      "closestChoice": "104 lx"
+    },
+    {
+      "id": "ve-gen04-ee-019",
+      "stored": "-2.6 V",
+      "recomputed": -2.6,
+      "absoluteError": 0,
+      "closestChoice": "-2.6 V"
+    },
+    {
+      "id": "ve-gen04-ee-020",
+      "stored": "21.6076 V",
+      "recomputed": 21.60759158777055,
+      "absoluteError": 0.000008412229451693065,
+      "closestChoice": "21.6076 V"
+    }
+  ],
+  "editorialFlags": [
+    {
+      "id": "ve-stage-theory-math-matrix-5",
+      "reason": "Specify square matrix when defining trace."
+    },
+    {
+      "id": "ve-stage-theory-math-stats-9",
+      "reason": "Include fixed number of trials explicitly in answer."
+    },
+    {
+      "id": "ve-stage-theory-esas-mech-4",
+      "relatedId": "ve-stage-theory-esas-mech-5",
+      "reason": "Check overlapping conceptual coverage rather than exact text only."
+    }
+  ],
+  "referencesForPrinciples": [
+    "https://openstax.org/books/university-physics-volume-2/pages/15-key-equations",
+    "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power"
+  ],
+  "limitations": [
+    "33 existing numerical items independently recalculated; no source clearance or rewriting performed.",
+    "372 theory items structurally screened, not fully individually source-verified.",
+    "Reference links support selected general principles only, not question provenance.",
+    "No full regression, deployment, physical calculator testing, or public release approval."
+  ]
+}
