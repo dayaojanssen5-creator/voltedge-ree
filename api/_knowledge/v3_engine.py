@@ -14,7 +14,7 @@ UNITS = {'J':('energy',1),'eV':('energy',1.602176634e-19),
  '%':('fraction',.01),'pu':('fraction',1),'1':('fraction',1)}
 # Spellings accepted by the V3 interpretation/evidence layers. Keep SI prefix
 # case intact: mΩ and MΩ must never be conflated.
-ALIASES={'cm/sec':'cm/s','m/sec':'m/s','ohm':'Ω','ohms':'Ω','V rms':'V','Vrms':'V','vrms':'V','v rms':'V','Volts':'V','volts':'V','volt':'V','amperes':'A','ampere':'A','amps':'A','uA':'µA','uF':'µF','percent':'%','Ωs':'Ω','hours':'h','hour':'h','seconds':'s','second':'s','turn':'turns','pole':'poles','m^3/s':'m³/s','mm^2':'mm²','m^2':'m²','cm^2':'cm²','kg/m^3':'kg/m³','m/s^2':'m/s²','ohm*m':'Ω·m','ohm·m':'Ω·m','Ω m':'Ω·m','dimensionless':'1','unitless':'1'}
+ALIASES={'microfarad':'µF','microfarads':'µF','microampere':'µA','microamperes':'µA','nanofarad':'nF','nanofarads':'nF','picofarad':'pF','picofarads':'pF','millijoule':'mJ','millijoules':'mJ','kiloohm':'kΩ','kiloohms':'kΩ','milliampere':'mA','milliamperes':'mA','cm/sec':'cm/s','m/sec':'m/s','ohm':'Ω','ohms':'Ω','V rms':'V','Vrms':'V','vrms':'V','v rms':'V','Volts':'V','volts':'V','volt':'V','amperes':'A','ampere':'A','amps':'A','uA':'µA','uF':'µF','percent':'%','Ωs':'Ω','hours':'h','hour':'h','seconds':'s','second':'s','turn':'turns','pole':'poles','m^3/s':'m³/s','mm^2':'mm²','m^2':'m²','cm^2':'cm²','kg/m^3':'kg/m³','m/s^2':'m/s²','ohm*m':'Ω·m','ohm·m':'Ω·m','Ω m':'Ω·m','dimensionless':'1','unitless':'1'}
 
 def unit(u):
     if not isinstance(u,str): raise ValueError('unit required')

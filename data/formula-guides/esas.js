@@ -1,4 +1,3 @@
-/* Original study cues; not independent technical certification. */
 (globalThis.VE_FORMULA_STUDY ||= {})["ESAS"] = {
   "PEC Voltage Drop (Single-Phase & Three-Phase)": "Use single-phase two-wire or balanced three-phase voltage-drop coefficient; K resistivity in Ω-cmil per chosen length unit, I A, L one-way length, CM circular mils. Resistive approximation only.",
   "PEC Motor Branch Circuit Conductor & OCPD": "Use applicable code edition and motor category; 125% FLC for minimum conductor ampacity, 250% for typical inverse-time breaker maximum before applicable exceptions; not installation approval.",
@@ -45,5 +44,8 @@
   "Critical path total float": "Use latest minus earliest start or finish for total float; earliest finish equals earliest start plus duration; compute network times first.",
   "Contribution margin and operating profit": "Unit selling price p minus variable cost v gives contribution; multiply by units Q and subtract fixed cost F for profit.",
   "Hydraulic pump shaft input power": "Determine whether the equipment consumes or produces hydraulic power. For a pump, compute fluid power ρgQH and divide by pump efficiency; divide again by motor efficiency only for electrical input. Convert W to kW at the end. Q=ηPshaft/(ρgH); H=ηPshaft/(ρgQ); η=ρgQH/Pshaft. At η=1 shaft and hydraulic power coincide; η=0 cannot be inverted.",
-  "Electron work function and equivalent escape speed": "Identify whether the question explicitly asks the classical escape-speed equivalent of work function or the photoelectric effect. For the former convert Φ to joules, use electron mass and square root. For photoelectrons use the stated photon energy minus the work function. Φ=mv²/2 under the same assumption; actual photoelectron maximum KE=hf−Φ and threshold speed is zero. Direct V3 model currently solves speed only."
+  "Electron work function and equivalent escape speed": "Identify whether the question explicitly asks the classical escape-speed equivalent of work function or the photoelectric effect. For the former convert Φ to joules, use electron mass and square root. For photoelectrons use the stated photon energy minus the work function. Φ=mv²/2 under the same assumption; actual photoelectron maximum KE=hf−Φ and threshold speed is zero. Direct V3 model currently solves speed only.",
+  "BJT Transistor Bias & Current Gain": "IE, IB, IC amperes; KCL for emitter current; β common-emitter gain, α common-base gain under active-region assumptions.",
+  "Operational Amplifier Gain (Inverting & Non-Inverting)": "Identify input to minus terminal for inverting gain −Rf/Rin; plus terminal for noninverting gain 1+Rf/R1; resistors Ω, ideal negative feedback.",
+  "Shannon-Hartley Channel Capacity & Decibels": "B Hz and linear S/N give capacity bits/s; power ratio uses 10 log10; voltage ratio uses 20 log10 only at equal impedance."
 };

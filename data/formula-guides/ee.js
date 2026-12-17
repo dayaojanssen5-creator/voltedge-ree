@@ -1,4 +1,3 @@
-/* Original study cues; not independent technical certification. */
 (globalThis.VE_FORMULA_STUDY ||= {})["EE"] = {
   "Balanced Three-Phase Power (Line Values)": "P real W, Q reactive var, S apparent VA; VL line volts, IL line amperes, θ phase angle. Use P for useful power, Q for reactive demand, S for equipment rating. Identify connection and whether impedance is resistive; balanced delta has line current √3 times phase current, while wye has equal phase and line current. Rφ=√3VL/IL; VL=IL Rφ/√3. Wye uses Vφ=VL/√3 and IL=Iφ. Unbalanced or reactive cases require other methods.",
   "Two-Wattmeter Method (Power & Angle)": "W1 and W2 signed wattmeter readings (W); sum for total real power, ratio for phase angle under balanced load. Use atan2 or check quadrant.",
@@ -101,9 +100,6 @@
   "Second-order damping ratio and natural frequency": "Match denominator to standard second-order form for natural frequency rad/s and damping ratio; K DC gain for given normalized numerator.",
   "Relative experimental discrepancy": "Use absolute observed-reference difference over nonzero absolute reference ×100 for magnitude of relative discrepancy.",
   "Three-phase distribution transformer rated current": "Balanced three-phase rated apparent VA divided by √3 times line-line volts gives line amperes.",
-  "BJT Transistor Bias & Current Gain": "IE, IB, IC amperes; KCL for emitter current; β common-emitter gain, α common-base gain under active-region assumptions.",
-  "Operational Amplifier Gain (Inverting & Non-Inverting)": "Identify input to minus terminal for inverting gain −Rf/Rin; plus terminal for noninverting gain 1+Rf/R1; resistors Ω, ideal negative feedback.",
-  "Shannon-Hartley Channel Capacity & Decibels": "B Hz and linear S/N give capacity bits/s; power ratio uses 10 log10; voltage ratio uses 20 log10 only at equal impedance.",
   "Ideal half-wave rectifier": "Ideal diode, sinusoidal input, unfiltered resistive load; Vm is peak. Do not use full-wave equations.",
   "Zener shunt regulator": "Assume Zener regulation; check current range and device power rating. Insufficient Zener current invalidates assumed regulation.",
   "Rectifier capacitor ripple": "Small ripple, approximately constant load current, capacitor input filter. Convert μF to F; not RMS ripple.",

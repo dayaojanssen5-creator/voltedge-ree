@@ -18,10 +18,13 @@ def _read(root, relative):
 
 
 def _json_wrapper(text, prefix, kind):
-    start = text.find(prefix)
-    if start < 0:
+    text = text.strip()
+    if not text.startswith(prefix):
         raise ValueError('missing knowledge wrapper')
-    payload = text[start + len(prefix):].strip()
+    payload = text[len(prefix):].strip()
+    suffix = 'globalThis.veAcceptVaultData?.(vaultData);'
+    if prefix == 'const vaultData = ' and payload.endswith(suffix):
+        payload = payload[:-len(suffix)].strip()
     if not payload.endswith(';'):
         raise ValueError('invalid knowledge wrapper')
     result = json.loads(payload[:-1])

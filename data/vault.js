@@ -1046,7 +1046,7 @@ const vaultData = [
   },
   {
     "type": "THEORY",
-    "cat": "EE",
+    "cat": "ESAS",
     "topic": "Electronics 1",
     "title": "Diode bias",
     "answer": "Forward bias generally permits conduction; reverse bias blocks until breakdown.",
@@ -2069,7 +2069,7 @@ const vaultData = [
   },
   {
     "type": "FORMULA",
-    "cat": "EE",
+    "cat": "ESAS",
     "title": "BJT Transistor Bias & Current Gain",
     "formula": "$$I_E = I_B + I_C, \\quad I_C = \\beta I_B = \\alpha I_E, \\quad \\beta = \\frac{\\alpha}{1 - \\alpha}$$",
     "calc": "Active silicon BJT base-emitter drop V_BE ≈ 0.7 V.",
@@ -2089,7 +2089,7 @@ const vaultData = [
   },
   {
     "type": "FORMULA",
-    "cat": "EE",
+    "cat": "ESAS",
     "title": "Operational Amplifier Gain (Inverting & Non-Inverting)",
     "formula": "$$A_{v,\\text{inv}} = -\\frac{R_f}{R_{\\text{in}}}, \\quad A_{v,\\text{non-inv}} = 1 + \\frac{R_f}{R_1}$$",
     "calc": "Ideal virtual short applies under stable negative feedback in linear operation (not saturation); input currents are zero in the ideal model.",
@@ -2109,7 +2109,7 @@ const vaultData = [
   },
   {
     "type": "FORMULA",
-    "cat": "EE",
+    "cat": "ESAS",
     "title": "Shannon-Hartley Channel Capacity & Decibels",
     "formula": "$$C = B \\log_2\\left(1 + \\frac{S}{N}\\right), \\quad \\text{dB}_P = 10\\log_{10}\\left(\\frac{P_2}{P_1}\\right), \\quad \\text{dB}_V = 20\\log_{10}\\left(\\frac{V_2}{V_1}\\right)$$",
     "calc": "log₂(x) = ln(x) ÷ ln(2) on scientific calculators.",

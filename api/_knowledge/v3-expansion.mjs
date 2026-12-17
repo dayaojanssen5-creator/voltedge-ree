@@ -94,7 +94,9 @@ function namedClausePlan(stem){
  return plan(schema.id,schema.target.name,givens,required[1]==='percent'?'%':required[1]);
 }
 
-const allRules=[...rules,...variants];
+// Maximum ideal heat-engine efficiency is Carnot efficiency; absolute temperatures only.
+const idealMaximumRule=[make('An ideal heat engine operates between reservoirs at '+N+'\\s*K and '+N+'\\s*K\\. (?:Find|Determine|Calculate) (?:its|the) maximum thermal efficiency(?: in percent)?'),m=>plan('carnot_efficiency','carnot_efficiency',{hot_temperature:q(String(Math.max(Number(m[1]),Number(m[2]))),'K'),cold_temperature:q(String(Math.min(Number(m[1]),Number(m[2]))),'K')},'%')];
+const allRules=[...rules,...variants,idealMaximumRule];
 export function expansionPlan(question){
  if(typeof question!=='string'||question.length>2200)return null;
  const raw=question.normalize('NFC').replace(/μ/g,'µ');
