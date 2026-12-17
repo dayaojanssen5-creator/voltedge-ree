@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/main.css?v=grouped-hub-1">
+  <link rel="stylesheet" href="/css/main.css?v=mobile-reader-2">
 
 
 
@@ -666,14 +666,14 @@
             </div>
 
             <!-- SUBJECT FILTER -->
-            <div class="flex gap-1.5 overflow-x-auto pb-0.5">
+            <div class="ve-vault-subjects flex gap-1.5 overflow-x-auto pb-0.5">
               <button onclick="setVaultCategory('ALL')" class="vault-cat-btn active px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950 shrink-0">All Subjects</button>
               <button onclick="setVaultCategory('EE')" class="vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">EE Prof (45%)</button>
               <button onclick="setVaultCategory('ESAS')" class="vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">ESAS &amp; PEC (30%)</button>
               <button onclick="setVaultCategory('MATH')" class="vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Math (25%)</button>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="ve-vault-filters flex flex-wrap items-center gap-2">
               <span id="vault-count-badge" class="text-sm font-semibold text-amber-300">— matching items</span><label for="vault-topic" class="text-sm text-slate-300">Topic</label>
               <select id="vault-topic" onchange="filterVault()" class="min-w-0 flex-1 bg-[#112240] border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs text-white"><option value="">All Topics</option></select>
               <button type="button" onclick="document.getElementById('vault-search').value='';document.getElementById('vault-topic').value='';filterVault()" class="px-3 py-2 rounded-lg border border-[#1E3A5F] text-xs text-amber-300">Clear search</button>
@@ -694,7 +694,7 @@
             <div class="ve-page-heading"><h2 class="font-heading font-extrabold text-white">Account &amp; Readiness</h2></div>
 
             
-            <section data-ve-mock-monitor hidden class="bg-[#112240] border border-violet-400/30 rounded-2xl p-4 space-y-3"><div class="flex items-center justify-between gap-2"><h3 class="font-bold text-violet-300">Mock Exam Analytics</h3><button type="button" onclick="veRefreshMockMonitor()" class="text-xs text-sky-300">Refresh</button></div><p class="text-xs text-slate-400" data-mock="status">—</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Latest</p><strong class="text-lg text-violet-300" data-mock="latest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Average</p><strong class="text-lg text-violet-300" data-mock="average">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Highest</p><strong class="text-lg text-violet-300" data-mock="highest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Completed</p><strong class="text-lg text-violet-300" data-mock="completed">—</strong></div></div><p class="text-xs text-amber-300" data-mock="active">—</p><h4 class="text-xs font-bold text-white">Subject performance</h4><div data-mock="subjects"></div><details><summary class="text-xs font-bold text-white cursor-pointer">Recent completed exams (up to 20)</summary><div data-mock="history"></div></details><p class="text-[10px] text-slate-400">Elapsed time includes pauses. New timed exams save answers to the server. Unsynced answers may be lost at the deadline. Pilot scores are separate from projected board readiness.</p><button type="button" onclick="switchTab('mock')" class="text-xs text-violet-300">Open Mock Exam →</button></section>
+            
 
             <div class="ve-inline-heading"><h3 class="font-bold text-white">Quiz Evaluation</h3><details class="ve-inline-info"><summary>ⓘ PRC Passing Criteria</summary><p>70% weighted average · Minimum 50% per subject. Review estimates are not official ratings.</p></details></div><p id="ve-secure-stats-status" class="text-sm text-slate-400" role="status">Verified Quiz results not loaded yet.</p>
 <!-- OVERALL PROJECTED RATING + THEORETICAL VS SOLVING SUMMARY -->
@@ -743,6 +743,7 @@
               </div>
             </div>
 
+            <details data-ve-mock-monitor hidden class="ve-mock-fold bg-[#112240] border border-violet-400/30 rounded-2xl p-3"><summary>Mock Exam Analytics</summary><div class="space-y-3"><div class="flex items-center justify-between gap-2"><span class="text-xs text-slate-400">Exam statistics</span><button type="button" onclick="veRefreshMockMonitor()" class="text-xs text-sky-300">Refresh</button></div><p class="text-xs text-slate-400" data-mock="status">—</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Latest</p><strong class="text-lg text-violet-300" data-mock="latest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Average</p><strong class="text-lg text-violet-300" data-mock="average">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Highest</p><strong class="text-lg text-violet-300" data-mock="highest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Completed</p><strong class="text-lg text-violet-300" data-mock="completed">—</strong></div></div><p class="text-xs text-amber-300" data-mock="active">—</p><h4 class="text-xs font-bold text-white">Subject performance</h4><div data-mock="subjects"></div><details><summary class="text-xs font-bold text-white cursor-pointer">Recent completed exams (up to 20)</summary><div data-mock="history"></div></details><p class="text-[10px] text-slate-400">Elapsed time includes pauses. New timed exams save answers to the server. Unsynced answers may be lost at the deadline. Pilot scores are separate from projected board readiness.</p><button type="button" onclick="switchTab('mock')" class="text-xs text-violet-300">Open Mock Exam →</button></div></details>
             <!-- SUBJECT-BY-SUBJECT CIRCULAR GAUGE CARDS (SOLVING & THEORETICAL) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <!-- SOLVING CARD -->
