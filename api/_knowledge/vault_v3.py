@@ -18,7 +18,7 @@ def _read(root, relative):
 
 
 def _json_wrapper(text, prefix, kind):
-    text = text.strip()
+    text = re.sub(r'^(?:/\*[\s\S]*?\*/\s*)+', '', text.strip())
     if not text.startswith(prefix):
         raise ValueError('missing knowledge wrapper')
     payload = text[len(prefix):].strip()

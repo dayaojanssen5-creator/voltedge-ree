@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {isOwnerStudyReference,ownerMethodCandidateContext} from './method-bank.js';
 const ACCESS=/role|private|access|owner|beta|tier|visibility|permission/i;
 const CATS=['EE','ESAS','MATH'];
-const literal=(raw,prefix)=>{const text=raw.trim();if(!text.startsWith(prefix))throw Error('missing Vault wrapper');let payload=text.slice(prefix.length).trim();const suffix='globalThis.veAcceptVaultData?.(vaultData);';if(prefix==='const vaultData = '&&payload.endsWith(suffix))payload=payload.slice(0,-suffix.length).trim();if(!payload.endsWith(';'))throw Error('invalid Vault wrapper');return JSON.parse(payload.slice(0,-1));};
+const literal=(raw,prefix)=>{const text=raw.trim().replace(/^(?:\/\*[\s\S]*?\*\/\s*)+/,'');if(!text.startsWith(prefix))throw Error('missing Vault wrapper');let payload=text.slice(prefix.length).trim();const suffix='globalThis.veAcceptVaultData?.(vaultData);';if(prefix==='const vaultData = '&&payload.endsWith(suffix))payload=payload.slice(0,-suffix.length).trim();if(!payload.endsWith(';'))throw Error('invalid Vault wrapper');return JSON.parse(payload.slice(0,-1));};
 export async function loadV3VaultCatalog(root=process.cwd()){
  try{
   const read=async path=>{const raw=await readFile(join(root,path),'utf8');if(Buffer.byteLength(raw)>4_000_000)throw Error('oversize source');return raw;};

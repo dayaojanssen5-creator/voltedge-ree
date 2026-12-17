@@ -27,6 +27,15 @@ class VaultTests(unittest.TestCase):
         m.load_vault.cache_clear()
         m._lookup_registered.cache_clear()
         self.tmp.cleanup()
+    def test_public_wrapper_with_comment_and_callback(self):
+        self.put('data/vault.js', '/* static metadata */\nconst vaultData = '+json.dumps(self.entries)+';\nglobalThis.veAcceptVaultData?.(vaultData);\n')
+        guide = self.root / 'data/formula-guides/math.js'
+        guide.write_text('/* Original study cues */\n'+guide.read_text(encoding='utf-8'), encoding='utf-8')
+        self.assertEqual(len(m.load_vault(self.root)['entries']),3)
+        with self.assertRaises(ValueError):
+            m._json_wrapper('alert(1); const vaultData = [];', 'const vaultData = ', list)
+        with self.assertRaises(ValueError):
+            m._json_wrapper('const vaultData = []; alert(1);', 'const vaultData = ', list)
     def test_all_categories(self):
         catalog=m.load_vault(self.root)
         self.assertEqual({e['cat'] for e in catalog['entries']},set(m.CATS))
