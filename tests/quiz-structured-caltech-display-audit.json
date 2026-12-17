@@ -1,0 +1,13 @@
+{
+  "scope": "Quiz-only display compatibility; no integration of provenance-held candidates",
+  "structuredCalTechChecks": 6,
+  "regression": {
+    "checks": 5562,
+    "sessions": 27,
+    "answered": 1350
+  },
+  "limits": [
+    "Browser and physical calculator not tested",
+    "35 local structured guides remain associated with source-held candidate questions"
+  ]
+}

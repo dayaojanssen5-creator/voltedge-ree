@@ -1840,7 +1840,11 @@ function calculatorSymbols(value = '') {
       const section=(title,value)=>isApplicableField(value)?`<div class="space-y-1"><div class="text-xs font-bold text-amber-300">${title}</div><div class="math-sheet-box ve-fit-solution text-sm">${formatSolutionText(value)}</div></div>`:'';
       const expression=isApplicableField(item.formula)?item.formula:item.formulaReminder?.expression;
       const name=item.formulaName || item.subtopic || item.topic;
-      const calc=typeof item.calTech==='string'?item.calTech:(typeof item.calculator==='string'?item.calculator:'');
+      const guide=item.calTech;
+      const calc=typeof guide==='string'?guide:(guide && typeof guide==='object' && typeof guide.input==='string' && typeof guide.expected==='string' ? [
+        guide.technique,guide.mode?'Mode: '+guide.mode:'',guide.angleMode?'Angle mode: '+guide.angleMode:'',
+        guide.input,'Expected: '+guide.expected,guide.caution,guide.verification?'Verification: '+guide.verification:''
+      ].filter(x=>typeof x==='string'&&x.trim()).join('\n'):(typeof item.calculator==='string'?item.calculator:''));
       const calcHtml=classifyExerciseItem(item)==='SOLVING' && isApplicableField(calc)?`<details class="rounded-xl border border-[#1E3A5F] p-3"><summary class="cursor-pointer text-sm font-semibold text-purple-300">CalTech</summary><div class="pt-2 text-sm text-slate-200 break-words">${formatCalculatorText(calc)}</div></details>`:'';
       return `<div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 text-sm font-bold text-emerald-300">Correct answer: ${escapeHtml(String(item.answer??''))}</div>
       ${isApplicableField(expression)?section('Formula used',[name,expression].filter(Boolean).join('\\n')):''}
