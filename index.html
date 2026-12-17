@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/main.css?v=mobile-reader-2">
-  <link rel="stylesheet" href="/css/study-refinement.css?v=1">
+  <link rel="stylesheet" href="/css/study-refinement.css?v=2">
 
 
 
@@ -418,13 +418,10 @@
                     <span class="text-[10px] text-slate-400">Shortcuts: <kbd class="kbd-badge">1-4</kbd> Answer • <kbd class="kbd-badge">R</kbd> Breakdown</span>
                   </div>
                   <h3 class="font-heading font-extrabold text-base text-white">Practice &amp; Assessment</h3>
-                  <div class="ve-regular-modes" role="group" aria-label="Quiz question type">
-                    <button type="button" data-quiz-mode="THEORY" aria-pressed="false" onclick="vePickQuizMode('THEORY')"><strong>Theory</strong><small>50 theory</small></button>
-                    <button type="button" data-quiz-mode="SOLVING" aria-pressed="false" onclick="vePickQuizMode('SOLVING')"><strong>Solving</strong><small>50 solving</small></button>
-                    <button type="button" data-quiz-mode="MIXED" aria-pressed="true" onclick="vePickQuizMode('MIXED')"><strong>Mixed</strong><small>35 + 15</small></button>
-                  </div><p id="ve-regular-mode-note" class="text-xs text-slate-400">35 solving + 15 theory · Solutions after answering</p>
+
                 </div>
 
+                <h4 class="ve-quiz-step">01 · Choose subject</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <button type="button" id="gate-subj-ESAS" onclick="previewGateSubject('ESAS')"
                     class="gate-subj-card text-left p-3.5 rounded-xl border border-[#1E3A5F] bg-[#0A192F] hover:border-sky-400/60 transition space-y-1">
@@ -454,6 +451,12 @@
                   </button>
                 </div>
 
+                <h4 class="ve-quiz-step">02 · Question type</h4>
+                  <div class="ve-regular-modes" role="group" aria-label="Quiz question type">
+                    <button type="button" data-quiz-mode="THEORY" aria-pressed="false" onclick="vePickQuizMode('THEORY')"><strong>Theory</strong><small>50 theory</small></button>
+                    <button type="button" data-quiz-mode="SOLVING" aria-pressed="false" onclick="vePickQuizMode('SOLVING')"><strong>Solving</strong><small>50 solving</small></button>
+                    <button type="button" data-quiz-mode="MIXED" aria-pressed="true" onclick="vePickQuizMode('MIXED')"><strong>Mixed</strong><small>35 + 15</small></button>
+                  </div><p id="ve-regular-mode-note" class="text-xs text-slate-400">35 solving + 15 theory · Solutions after answering</p>
                 <button type="button" id="open-selected-exercise-btn" disabled onclick="openExerciseDeckWithSelectedSubject()"
                   class="w-full py-3 rounded-xl bg-[#0A192F] border border-[#1E3A5F] text-slate-500 font-heading font-extrabold text-xs uppercase tracking-wide transition cursor-not-allowed">
                   Select a subject to start
@@ -736,7 +739,7 @@
               <div id="analytics-topic-breakdown-list" class="space-y-2"></div>
             </div>
 
-            <div class="bg-[#112240] border border-[#1E3A5F] rounded-xl p-3 space-y-2.5">
+            <div id="ve-account-settings" class="bg-[#112240] border border-[#1E3A5F] rounded-xl p-3 space-y-2.5">
               <div class="flex items-center gap-3">
                 <div id="profile-initials" class="w-11 h-11 rounded-full bg-amber-400/20 border border-amber-400 text-amber-400 font-heading font-extrabold flex items-center justify-center text-sm shrink-0">EE</div>
                 <div class="min-w-0">

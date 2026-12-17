@@ -21,11 +21,11 @@ export default async function handler(req,res){
    if(!identity.ok)return res.status(401).json({error:'Sign in again'});
    const user=await identity.json();
    if(!user.id||!user.email_confirmed_at||user.is_anonymous===true||Date.parse(user.banned_until||'')>Date.now())return res.status(403).json({error:'Verified account required'});
-   // Closed preview until content approval and the explicit server release switch.
-   if(process.env.VE_SECURE_QUIZ_RELEASE!=='true'){
+   // Stable Quiz is released to all verified accounts. Explicit false retains emergency owner-only mode.
+   if(process.env.VE_SECURE_QUIZ_RELEASE==='false'){
      const role=await fetch(base+'/rest/v1/ve_account_roles?select=role&user_id=eq.'+encodeURIComponent(user.id),{headers:{apikey:key,Authorization:'Bearer '+key},signal:AbortSignal.timeout(3500)});
      if(!role.ok)return res.status(503).json({error:'Quiz role check unavailable'});
-     if(!(await role.json()).some(r=>r.role==='owner'))return res.status(503).json({error:'The verified Quiz update is not released yet.'});
+     if(!(await role.json()).some(r=>r.role==='owner'))return res.status(503).json({error:'Quiz is temporarily under maintenance.'});
    }
    const r=await fetch(base+'/rest/v1/rpc/ve_secure_regular_quiz',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},signal:AbortSignal.timeout(8000),body:JSON.stringify({p_user:user.id,p_action:action,p_subject:['start','coach'].includes(action)?b.subject:null,p_type:action==='start'?b.type:action==='coach'?b.topic:null,p_attempt:['page','answer'].includes(action)?b.attempt:null,p_page:page,p_position:action==='answer'?b.position:null,p_choice:action==='answer'?b.choice:null})});
    if(!r.ok){const e=await r.json().catch(()=>({}));const safe=e.code==='23514'&&['Finish your current quiz','A full approved 50-item quiz is not available','Answer locked','Attempt complete'].includes(e.message)?e.message:'Quiz action could not be completed. Resume to refresh.';return res.status(e.code==='42501'?403:e.code==='22023'?400:e.code==='23514'?409:503).json({error:safe});}

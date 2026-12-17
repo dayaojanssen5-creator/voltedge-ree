@@ -35,3 +35,15 @@
  #ve-vault-convert>details,#ve-vault-convert>p:last-child{grid-column:1/-1}
 }
 @media(max-width:359px){.ve-unit-categories{grid-template-columns:repeat(2,minmax(0,1fr))}#ve-vault-engineering #ve-eng-fields{grid-template-columns:1fr}}
+
+/* Align assessment navigation and account controls with content width. */
+#tab-quiz>.ve-quiz-switcher,#tab-quiz>#ve-quiz-eval-note,#tab-quiz>aside,#tab-mock>.ve-quiz-switcher{max-width:1000px;margin-inline:auto}
+#tab-quiz>.ve-quiz-switcher,#tab-mock>.ve-quiz-switcher{width:100%}
+#exercise-level-gate .ve-quiz-step{font-size:13px;color:#cbd5e1;font-weight:700;margin-bottom:4px}
+#exercise-level-gate .gate-subj-card{display:flex;flex-direction:column;justify-content:flex-start;gap:5px}
+#exercise-level-gate .gate-subj-card>div{width:100%;flex-wrap:wrap;gap:4px}
+#exercise-level-gate #ve-regular-mode-note{font-size:13px}
+#ve-account-settings{width:100%;max-width:900px;margin-inline:auto}
+#ve-account-settings summary{font-size:14px;min-height:40px;line-height:1.5}
+#ve-account-settings label,#ve-account-settings select{font-size:13px}
+#ve-account-settings details>div>a,#ve-account-settings details>div>button{min-height:40px;font-size:13px}

@@ -19,10 +19,10 @@ test('staged SQL has no clock-based unfinished unlock',()=>{
   assert.match(sql,/if locked then/);
   assert.doesNotMatch(sql,/locked := false|86400 seconds/);
 });
-async function invoke(path,req,steps=[]){
+async function invoke(path,req,steps=[],env={}){
   const calls=[];
   const fetch=async (url,opts)=>{calls.push({url,opts});if(!steps.length)throw Error('unexpected fetch');return steps.shift();};
-  const handler=new Function('fetch','process','AbortSignal',read(path).replace('export default','return'))(fetch,{env:{SUPABASE_SERVICE_ROLE_KEY:'mock',SUPABASE_URL:'https://example.invalid'}},AbortSignal);
+  const handler=new Function('fetch','process','AbortSignal',read(path).replace('export default','return'))(fetch,{env:{SUPABASE_SERVICE_ROLE_KEY:'mock',SUPABASE_URL:'https://example.invalid',...env}},AbortSignal);
   let status,body;const headers={};const res={setHeader(k,v){headers[k]=v;},status(v){status=v;return this;},json(v){body=v;return this;}};
   await handler(req,res);return {status,body,headers,calls};
 }
@@ -36,9 +36,19 @@ for(const path of ['api/quiz.js','api/vault-practice.js','api/owner-quiz.js']){
    assert.match(r.headers['Cache-Control'],/no-store/);
  });
 }
-test('secure Quiz release gate rejects Regular account before RPC',async()=>{
- const r=await invoke('api/quiz.js',request({action:'start',subject:'EE',type:'MIXED'}),[reply(identity),reply([{role:'regular'}])]);
+test('stable Quiz accepts verified account and binds RPC to authenticated identity',async()=>{
+ const r=await invoke('api/quiz.js',request({action:'start',subject:'EE',type:'MIXED',p_user:'other-user'}),[reply(identity),reply({ok:true})]);
+ assert.equal(r.status,200);assert.equal(r.calls.length,2);
+ assert.match(r.calls[1].url,/ve_secure_regular_quiz$/);
+ assert.equal(JSON.parse(r.calls[1].opts.body).p_user,identity.id);
+});
+test('explicit maintenance switch preserves owner-only gate',async()=>{
+ const r=await invoke('api/quiz.js',request({action:'start',subject:'EE',type:'MIXED'}),[reply(identity),reply([{role:'regular'}])],{VE_SECURE_QUIZ_RELEASE:'false'});
  assert.equal(r.status,503);assert.equal(r.calls.length,2);
+});
+test('stable Quiz rejects unverified identity',async()=>{
+ const r=await invoke('api/quiz.js',request({action:'resume'}),[reply({id:'test-user'})]);
+ assert.equal(r.status,403);assert.equal(r.calls.length,1);
 });
 test('owner quiz refuses unverified identity before RPC',async()=>{
  const r=await invoke('api/owner-quiz.js',request({action:'resume'}),[reply({id:'test-user'})]);
