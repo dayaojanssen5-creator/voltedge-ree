@@ -1,4 +1,4 @@
-/* Original practice bank; numerical relation checks and conceptual review. Preview candidate. */
+/* Archived Quiz candidate bank; 21 theory clarifications, not production-approved. */
 globalThis.VE_QUIZ_STAGE_BANK = {
   "ESAS": [
     {
@@ -5661,20 +5661,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-esas-mech-9",
       "subject": "ESAS",
       "topic": "Engineering Mechanics",
-      "question": "Why may a body's normal reaction differ from its weight?",
-      "answer": "Other vertical forces or acceleration can affect balance",
+      "question": "Why may the magnitude of a surface's normal force on a body differ from its weight?",
+      "answer": "Other forces, surface orientation or acceleration can affect the normal force",
       "distractors": [
         "Gravity is always zero",
         "Normal force always points down",
         "All bodies have equal mass"
       ],
-      "solution": "Vertical force balance determines reaction.",
+      "solution": "Apply Newton's second law along the surface normal; weight need not act wholly along that direction, and other forces may contribute.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-mech",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-esas-mech-10",
@@ -6003,20 +6003,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-esas-fluid-5",
       "subject": "ESAS",
       "topic": "Fluid Mechanics",
-      "question": "At fixed density, what increases gauge pressure beneath a free liquid surface?",
+      "question": "For a static liquid of constant positive density and gravity with its free surface open to the atmosphere, what increases gauge pressure below the surface?",
       "answer": "Increasing depth",
       "distractors": [
         "Reducing depth",
         "Reducing gravity",
         "Moving above the surface"
       ],
-      "solution": "p=ρgh.",
+      "solution": "Gauge pressure is ρgh; the positive constants ρ and g make it increase with depth h.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-fluid",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-esas-fluid-6",
@@ -6098,20 +6098,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-esas-fluid-10",
       "subject": "ESAS",
       "topic": "Fluid Mechanics",
-      "question": "A pipe narrows while rising with negligible losses. Why can static pressure fall?",
+      "question": "A pipe narrows and rises along a streamline in steady incompressible flow with negligible losses and no shaft energy transfer. Why does static pressure fall?",
       "answer": "Velocity and elevation energy terms can both rise",
       "distractors": [
         "Continuity requires pressure rise everywhere",
         "Elevation is irrelevant",
         "No fluid can flow"
       ],
-      "solution": "The Bernoulli terms exchange energy.",
+      "solution": "Continuity raises speed in the narrower section. Bernoulli gives p2−p1=−ρ(v2²−v1²)/2−ρg(z2−z1), which is negative.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-fluid",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-esas-fluid-11",
@@ -7029,20 +7029,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-esas-proj-6",
       "subject": "ESAS",
       "topic": "Project Management",
-      "question": "What does a predecessor activity mean?",
-      "answer": "An activity required before a dependent activity under its relationship",
+      "question": "In dependency-based project scheduling, what does a predecessor activity represent?",
+      "answer": "An activity whose start or finish constrains another activity under the specified dependency",
       "distractors": [
         "Always the last project task",
         "An unrelated activity",
         "A completed project"
       ],
-      "solution": "Dependencies specify sequencing.",
+      "solution": "A dependency can link a predecessor's start or finish to a successor's start or finish; finish-to-start is only one type.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-proj",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-esas-proj-7",
@@ -7200,20 +7200,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-esas-safety-5",
       "subject": "ESAS",
       "topic": "Electrical safety",
-      "question": "What is the meaning of de-energized equipment?",
-      "answer": "Its hazardous energy supply has been isolated and safe state established as applicable",
+      "question": "Which statement best distinguishes equipment that has been de-energized from equipment verified safe for electrical servicing?",
+      "answer": "Removing electrical supply alone does not establish a verified safe work condition",
       "distractors": [
-        "It is always safe simply because a switch is off",
-        "It operates above rated voltage",
-        "Its protective conductors are disconnected"
+        "Turning a control switch off always proves safe isolation",
+        "A disconnected protective conductor establishes safe servicing",
+        "A zero operating current guarantees absence of voltage"
       ],
-      "solution": "Isolation and verification are essential.",
+      "solution": "Isolation alone does not rule out stored energy, induced voltage or backfeed. Qualified personnel must follow applicable isolation and verification procedures before servicing.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-safety",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-esas-safety-6",
@@ -7238,20 +7238,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-esas-safety-7",
       "subject": "ESAS",
       "topic": "Electrical safety",
-      "question": "What should be checked after isolation before electrical servicing?",
-      "answer": "Absence of hazardous voltage using applicable safe procedure",
+      "question": "After electrical isolation, what additional verification is necessary before qualified personnel treat exposed parts as de-energized for servicing?",
+      "answer": "Verify absence of hazardous voltage using applicable safe procedures",
       "distractors": [
         "Only the switch label",
         "Only ambient temperature",
         "Only the equipment color"
       ],
-      "solution": "Isolation status must be verified.",
+      "solution": "Qualified personnel must verify the actual de-energized condition, including possible backfeed or induced voltage. This is one part of the applicable safety procedure, not the entire procedure.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-safety",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-esas-safety-8",
@@ -13200,20 +13200,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-math-algebra-1",
       "subject": "MATH",
       "topic": "Algebra and Complex Numbers",
-      "question": "What distinguishes a linear equation in one unknown?",
-      "answer": "Only first-power unknown terms with constant coefficients",
+      "question": "After simplification, what distinguishes a first-degree linear equation in one real unknown x?",
+      "answer": "It has the form ax+b=0 with a≠0",
       "distractors": [
-        "A squared unknown",
-        "An exponential unknown",
-        "An unknown in every denominator"
+        "It must contain x² with nonzero coefficient",
+        "It must have the unknown in an exponent",
+        "It must have the unknown in a denominator after simplification"
       ],
-      "solution": "A linear equation has form ax+b=0.",
+      "solution": "A nonzero coefficient of x makes the equation first-degree and gives the unique solution x=−b/a.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-algebra",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-math-algebra-2",
@@ -13390,39 +13390,39 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-math-algebra-11",
       "subject": "MATH",
       "topic": "Algebra and Complex Numbers",
-      "question": "Why do complex integer roots require multiple argument branches?",
+      "question": "Why do nth roots of a nonzero complex number, for integer n>1, involve distinct argument branches?",
       "answer": "Full rotations yield distinct root angles after division",
       "distractors": [
         "Complex numbers have no magnitude",
         "Every root is real",
         "All branches give one root"
       ],
-      "solution": "Root angles account for 2π multiples.",
+      "solution": "If z has argument θ, the n roots have arguments (θ+2πk)/n for k=0,...,n−1. They differ by 2π/n.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-algebra",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-math-trig-1",
       "subject": "MATH",
       "topic": "Trigonometry",
-      "question": "Which ratio is opposite leg divided by hypotenuse?",
+      "question": "For an acute angle in a right triangle, which trigonometric ratio equals the opposite leg divided by the hypotenuse?",
       "answer": "Sine",
       "distractors": [
         "Cosine",
         "Tangent",
         "Cotangent"
       ],
-      "solution": "This is the definition of sine.",
+      "solution": "The sine of the selected acute angle is opposite-leg length divided by hypotenuse length.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-trig",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-math-trig-2",
@@ -13865,20 +13865,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-math-integral-3",
       "subject": "MATH",
       "topic": "Calculus 2 — Integral",
-      "question": "What geometric quantity does integrating a nonnegative continuous function give?",
+      "question": "What geometric quantity is given by the definite integral of a nonnegative continuous function over a finite interval [a,b], where a<b?",
       "answer": "Area between graph and horizontal axis",
       "distractors": [
         "Arc length",
         "Maximum height",
         "Average slope"
       ],
-      "solution": "Nonnegative signed area equals area.",
+      "solution": "The integral accumulates nonnegative vertical strip areas between a and b.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-integral",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-math-integral-4",
@@ -14853,20 +14853,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-math-geometry-3",
       "subject": "MATH",
       "topic": "Analytic Geometry",
-      "question": "What is a straight line's slope?",
+      "question": "How is the slope of a nonvertical straight line calculated from two distinct points on it?",
       "answer": "Vertical change divided by horizontal change",
       "distractors": [
         "Length divided by area",
         "Always positive",
         "Its y-intercept"
       ],
-      "solution": "Slope is rise over run for nonvertical lines.",
+      "solution": "m=(y2−y1)/(x2−x1), with x2≠x1.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-geometry",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-math-geometry-4",
@@ -15043,20 +15043,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-math-complex-3",
       "subject": "MATH",
       "topic": "Engineering Mathematics for EE",
-      "question": "What is a complex number's argument?",
+      "question": "What is an argument of a nonzero complex number?",
       "answer": "Angular direction in the complex plane",
       "distractors": [
         "Its squared magnitude",
         "Its real part",
         "Its reciprocal always"
       ],
-      "solution": "Argument is a phase angle.",
+      "solution": "It is an angle from the positive real axis to the nonzero number's radius vector, defined modulo 2π. Zero has no defined argument.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-complex",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-math-complex-4",
@@ -15081,39 +15081,39 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-math-complex-5",
       "subject": "MATH",
       "topic": "Engineering Mathematics for EE",
-      "question": "What is the real part of a+jb?",
+      "question": "For z=a+jb, where a and b are real and j²=−1, which expression gives Re(z) for all a and b?",
       "answer": "a",
       "distractors": [
         "b",
-        "j",
-        "a+b"
+        "jb",
+        "a+jb"
       ],
-      "solution": "a is the real component.",
+      "solution": "The real coordinate is a; the imaginary coordinate coefficient is b.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-complex",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-math-complex-6",
       "subject": "MATH",
       "topic": "Engineering Mathematics for EE",
-      "question": "What is the imaginary component coefficient of a+jb?",
+      "question": "For z=a+jb, where a and b are real and j²=−1, which expression gives Im(z) for all a and b?",
       "answer": "b",
       "distractors": [
         "a",
-        "j²",
+        "jb",
         "a−b"
       ],
-      "solution": "b multiplies j.",
+      "solution": "The imaginary part is the real coefficient b, not the product jb.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-complex",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-math-complex-7",
@@ -20967,20 +20967,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-ee-dc-5",
       "subject": "EE",
       "topic": "Electric Circuits 1",
-      "question": "Which positive parallel branch has larger current at common voltage?",
+      "question": "Two positive resistances are connected in parallel across the same nonzero DC voltage. Which branch carries the greater current magnitude?",
       "answer": "Lower resistance",
       "distractors": [
         "Higher resistance",
         "Higher power rating necessarily",
         "Both regardless of resistance"
       ],
-      "solution": "I=V/R.",
+      "solution": "At fixed voltage magnitude, |I|=|V|/R; the smaller positive resistance has greater current.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-dc",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-ee-dc-6",
@@ -21043,20 +21043,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-ee-dc-9",
       "subject": "EE",
       "topic": "Electric Circuits 1",
-      "question": "What happens to the output of a resistive divider when a finite positive load is placed across the lower resistor?",
+      "question": "A voltage divider has a fixed positive DC input and two positive resistors. What happens to the output across the lower resistor when a finite positive load is connected in parallel with it?",
       "answer": "It falls",
       "distractors": [
         "It rises",
         "It remains exactly fixed",
         "It becomes the input voltage"
       ],
-      "solution": "The effective lower-leg resistance decreases.",
+      "solution": "The load reduces the effective lower resistance Rb. With Rt>0, Vout=Vin Rb/(Rt+Rb) decreases.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-dc",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-ee-dc-10",
@@ -21176,20 +21176,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-ee-ac-5",
       "subject": "EE",
       "topic": "Electric Circuits 2",
-      "question": "At fixed AC frequency, how does increasing L affect XL?",
+      "question": "At fixed positive sinusoidal frequency, how does increasing ideal inductance L affect XL?",
       "answer": "Increases it",
       "distractors": [
         "Decreases it",
         "No change",
         "Makes it negative"
       ],
-      "solution": "XL=2πfL.",
+      "solution": "XL=2πfL, so at fixed f>0 reactance increases with L.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-ac",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-ee-ac-6",
@@ -21214,20 +21214,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-ee-ac-7",
       "subject": "EE",
       "topic": "Electric Circuits 2",
-      "question": "At fixed RMS voltage and real power, what does reducing true PF cause?",
+      "question": "For a single-phase load at fixed nonzero RMS voltage and fixed positive real power, what does reducing positive true power factor cause?",
       "answer": "Higher RMS current",
       "distractors": [
         "Lower RMS current",
         "Higher frequency",
         "Zero real power"
       ],
-      "solution": "PF=P/(VI).",
+      "solution": "I=P/(V PF). With P and V fixed and positive, a smaller positive PF requires more RMS current.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-ac",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-ee-ac-8",
@@ -21442,20 +21442,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-ee-xfmr-8",
       "subject": "EE",
       "topic": "Electrical Machines 1",
-      "question": "At unchanged sinusoidal voltage and frequency, reducing primary turns causes what?",
+      "question": "For a transformer in sinusoidal steady state, neglect winding voltage drop. At fixed nonzero RMS primary voltage and frequency, what happens to peak linked core flux if primary turns are reduced?",
       "answer": "Greater peak core flux",
       "distractors": [
         "Smaller peak core flux",
         "Zero core flux",
         "No change in peak flux"
       ],
-      "solution": "V≈4.44fNΦmax.",
+      "solution": "Faraday induction gives Vrms≈(2π/√2)fNΦmax. Holding voltage and frequency fixed makes flux inversely proportional to turns.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-xfmr",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-ee-xfmr-9",
@@ -22981,39 +22981,39 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "id": "ve-stage-theory-ee-light-6",
       "subject": "EE",
       "topic": "Illumination",
-      "question": "What quantity is commonly used for correlated color temperature?",
+      "question": "Which unit is used for correlated color temperature (CCT)?",
       "answer": "Kelvin",
       "distractors": [
         "Lux",
         "Ohm",
         "Ampere"
       ],
-      "solution": "CCT is expressed in kelvin.",
+      "solution": "CCT describes a temperature on the kelvin scale, denoted K.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-light",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-ee-light-7",
       "subject": "EE",
       "topic": "Illumination",
-      "question": "Why does direct illuminance from an ideal point source fall as distance increases?",
+      "question": "For a point source of fixed directional intensity, why does direct illuminance on a normally oriented surface decrease as distance increases?",
       "answer": "Inverse-square spreading of intensity",
       "distractors": [
         "Flux must grow with distance",
         "Intensity becomes negative",
         "Distance does not matter"
       ],
-      "solution": "E=I/r² for normal incidence.",
+      "solution": "At normal incidence E=I/d². Doubling distance reduces illuminance to one quarter.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-light",
-      "verification": "concept-and-choice-review"
+      "verification": "clarified-concept-reference-checked"
     },
     {
       "id": "ve-stage-theory-ee-light-8",
