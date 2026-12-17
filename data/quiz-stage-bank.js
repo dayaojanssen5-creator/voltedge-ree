@@ -8,28 +8,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "easy",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "A 12 kg body accelerates at 2.5 m/s² on a horizontal surface. Find the net horizontal force.",
-      "answer": "30 N",
+      "question": "A 14 kg inspection cart speeds up uniformly from 2 to 8 m/s in 3 s. Determine its net horizontal force. Choose the closest value.",
+      "answer": "28 N",
       "distractors": [
-        "4.8 N",
-        "14.5 N",
-        "120 N"
+        "84 N",
+        "140 N",
+        "9.33 N"
       ],
-      "solution": "F=ma=12×2.5=30 N.",
+      "solution": "Use F=m(v−u)/t.\nSubstitute: 14×(8-2)/3 = 28 N.\nFinal answer: 28 N.",
       "masteryStage": 1,
       "formulaName": "Newton's second law",
-      "formula": "F=ma",
-      "formulaApplication": "Net force, constant mass",
+      "formula": "F=m(v−u)/t",
+      "formulaApplication": "Use change in velocity.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "12×2.5",
-        "expected": "30 N",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "14×(8-2)/3",
+        "expected": "28 N",
+        "caution": "Use change in velocity.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Use change in velocity.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-study-esas-0002",
@@ -38,28 +42,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "A 4 kg object initially at rest falls through 5 m without air resistance. Use g=9.81 m/s². Find kinetic energy immediately before impact.",
-      "answer": "196.2 J",
+      "question": "A 6 kg package slides down a smooth ramp from rest through a vertical height of 3 m. Use g=9.81 m/s². Find its kinetic energy at the bottom. Choose the closest value.",
+      "answer": "176.58 J",
       "distractors": [
-        "98.1 J",
-        "39.24 J",
-        "784.8 J"
+        "58.86 J",
+        "19.62 J",
+        "353.16 J"
       ],
-      "solution": "Energy conservation: KE=mgh=4×9.81×5=196.2 J.",
+      "solution": "Use K=mgh.\nSubstitute: 6×9.81×3 = 176.58 J.\nFinal answer: 176.58 J.",
       "masteryStage": 3,
       "formulaName": "Mechanical energy conservation",
-      "formula": "KE=mgh",
-      "formulaApplication": "Free fall from rest, no losses",
+      "formula": "K=mgh",
+      "formulaApplication": "Use vertical height, not ramp length.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "4×9.81×5",
-        "expected": "196.2 J",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "6×9.81×3",
+        "expected": "176.58 J",
+        "caution": "Use vertical height, not ramp length.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Use vertical height, not ramp length.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-study-esas-0003",
@@ -68,28 +76,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Water flows steadily through a full pipe at 2 m/s. The diameter is reduced from 100 mm to 50 mm. Find the speed in the smaller pipe, assuming incompressible flow.",
-      "answer": "8 m/s",
+      "question": "An incompressible liquid flows steadily in a 120 mm pipe at 1.8 m/s before a reducer to 60 mm. Find downstream mean speed. Choose the closest value.",
+      "answer": "7.2 m/s",
       "distractors": [
-        "4 m/s",
-        "1 m/s",
-        "0.5 m/s"
+        "3.6 m/s",
+        "0.45 m/s",
+        "0.9 m/s"
       ],
-      "solution": "A1v1=A2v2; A1/A2=(100/50)²=4, so v2=8 m/s. Common mistake: using diameter ratio instead of area ratio.",
+      "solution": "Use v₂=v₁(D₁/D₂)².\nSubstitute: 1.8×(120/60)^2 = 7.2 m/s.\nFinal answer: 7.2 m/s.",
       "masteryStage": 3,
       "formulaName": "Continuity equation",
-      "formula": "v₂=v₁(d₁/d₂)²",
-      "formulaApplication": "Steady incompressible circular pipe flow",
+      "formula": "v₂=v₁(D₁/D₂)²",
+      "formulaApplication": "Area varies with diameter squared.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "2×(100/50)²",
-        "expected": "8 m/s",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "1.8×(120/60)^2",
+        "expected": "7.2 m/s",
+        "caution": "Area varies with diameter squared.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Area varies with diameter squared.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-study-esas-0004",
@@ -98,28 +110,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "easy",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "A closed system absorbs 600 kJ of heat and performs 230 kJ of work on its surroundings. Neglect kinetic and potential energy changes. Find the internal energy change.",
-      "answer": "+370 kJ",
+      "question": "During a piston-cylinder process, 460 kJ enters as heat and 175 kJ leaves as work. Neglect kinetic and potential energy changes. Find the internal energy change. Choose the closest value.",
+      "answer": "285 kJ",
       "distractors": [
-        "+830 kJ",
-        "−370 kJ",
-        "−830 kJ"
+        "635 kJ",
+        "-285 kJ",
+        "175 kJ"
       ],
-      "solution": "With work by the system positive, ΔU=Q−W=600−230=370 kJ.",
+      "solution": "Use ΔU=Q−W.\nSubstitute: 460-175 = 285 kJ.\nFinal answer: 285 kJ.",
       "masteryStage": 1,
       "formulaName": "First law of thermodynamics",
       "formula": "ΔU=Q−W",
-      "formulaApplication": "Closed system, work by system positive",
+      "formulaApplication": "Work output is positive in Q−W.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "600−230",
-        "expected": "+370 kJ",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "460-175",
+        "expected": "285 kJ",
+        "caution": "Work output is positive in Q−W.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Work output is positive in Q−W.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-study-esas-0005",
@@ -128,28 +144,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "A deposit earns 12% nominal annual interest compounded monthly. Find the effective annual rate to two decimal places.",
-      "answer": "12.68%",
+      "question": "A savings account quotes 8% nominal annual interest compounded quarterly. Calculate effective annual interest in percent. Choose the closest value.",
+      "answer": "8.243216 %",
       "distractors": [
-        "12.00%",
-        "1.00%",
-        "13.44%"
+        "8 %",
+        "2 %",
+        "8.16 %"
       ],
-      "solution": "i=(1+0.12/12)^12−1=0.126825. Common mistake: using nominal annual rate directly.",
+      "solution": "Use i_eff=(1+r/m)^m−1.\nSubstitute: 100×((1+0.08/4)^4-1) = 8.243216 %.\nFinal answer: 8.243216 %.",
       "masteryStage": 3,
       "formulaName": "Effective annual interest",
-      "formula": "i_eff=(1+j/m)^m−1",
-      "formulaApplication": "Nominal annual rate compounded m times annually",
+      "formula": "i_eff=(1+r/m)^m−1",
+      "formulaApplication": "Divide nominal rate by periods per year.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "100×((1+0.12/12)^12−1)",
-        "expected": "12.68%",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "100×((1+0.08/4)^4-1)",
+        "expected": "8.243216 %",
+        "caution": "Divide nominal rate by periods per year.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Divide nominal rate by periods per year.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-study-esas-0006",
@@ -158,28 +178,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "easy",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "An equipment purchase costs ₱80,000 with a ₱10,000 salvage value after 7 years. Determine straight-line annual depreciation.",
-      "answer": "₱10,000",
+      "question": "A workshop buys a lathe for ₱96,000 with ₱12,000 residual value after six years. Find annual straight-line depreciation. Choose the closest value.",
+      "answer": "14000 PHP/year",
       "distractors": [
-        "₱11,428.57",
-        "₱12,857.14",
-        "₱70,000"
+        "16000 PHP/year",
+        "18000 PHP/year",
+        "12000 PHP/year"
       ],
-      "solution": "Annual depreciation=(80,000−10,000)/7=₱10,000.",
+      "solution": "Use D=(C−S)/n.\nSubstitute: (96000-12000)/6 = 14000 PHP/year.\nFinal answer: 14000 PHP/year.",
       "masteryStage": 1,
       "formulaName": "Straight-line depreciation",
       "formula": "D=(C−S)/n",
-      "formulaApplication": "Constant annual depreciation",
+      "formulaApplication": "Subtract residual value before dividing.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "(80000−10000)/7",
-        "expected": "₱10,000",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "(96000-12000)/6",
+        "expected": "14000 PHP/year",
+        "caution": "Subtract residual value before dividing.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Subtract residual value before dividing.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-study-esas-0007",
@@ -188,28 +212,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "easy",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "A uniform steel rod of cross-sectional area 200 mm² carries 30 kN axial tension. Find the average normal tensile stress.",
+      "question": "A tie rod with a 240 mm² cross section supports a concentric tensile load of 36 kN. Find average axial stress. Choose the closest value.",
       "answer": "150 MPa",
       "distractors": [
         "15 MPa",
-        "6 MPa",
-        "600 MPa"
+        "8640 MPa",
+        "0.15 MPa"
       ],
-      "solution": "σ=30,000 N/200 mm²=150 N/mm²=150 MPa.",
+      "solution": "Use σ=F/A.\nSubstitute: 36000/240 = 150 MPa.\nFinal answer: 150 MPa.",
       "masteryStage": 1,
       "formulaName": "Axial normal stress",
       "formula": "σ=F/A",
-      "formulaApplication": "Uniform axial load",
+      "formulaApplication": "One N/mm² equals one MPa.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "30000/200",
+        "input": "36000/240",
         "expected": "150 MPa",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "caution": "One N/mm² equals one MPa.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "One N/mm² equals one MPa.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-study-esas-0008",
@@ -275,28 +303,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "easy",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "An investment of ₱23000 earns 7.6% effective annual interest for 4 years. Find future value. (Choose the closest value.)",
-      "answer": "30830.24 PHP",
+      "question": "A maintenance reserve of ₱18,500 is invested for three years at 6% effective annual interest with no withdrawals. Find its accumulated value. Choose the closest value.",
+      "answer": "22033.796 PHP",
       "distractors": [
-        "29992 PHP",
-        "17158.48 PHP",
-        "28652.64 PHP"
+        "21830 PHP",
+        "19610 PHP",
+        "18500 PHP"
       ],
-      "solution": "F = P(1+i)ⁿ = 23000(1 + 7.6/100)^4 PHP. Closest answer: 30830.24 PHP.",
+      "solution": "Use F=P(1+i)^n.\nSubstitute: 18500×1.06^3 = 22033.796 PHP.\nFinal answer: 22033.796 PHP.",
       "masteryStage": 1,
       "formulaName": "Compound future value",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "Single initial deposit",
+      "formulaApplication": "Use compound rather than simple interest.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "23000×1.076^4",
-        "expected": "30830.24 PHP",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "18500×1.06^3",
+        "expected": "22033.796 PHP",
+        "caution": "Use compound rather than simple interest.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Use compound rather than simple interest.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10872",
@@ -305,28 +337,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "easy",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Equipment costs ₱115000, salvage ₱11500, life 10 years. Find annual straight-line depreciation. (Choose the closest value.)",
-      "answer": "10350 PHP/year",
+      "question": "A compressor costs ₱144,000 and has ₱24,000 residual value over eight years. Calculate annual straight-line depreciation. Choose the closest value.",
+      "answer": "15000 PHP/year",
       "distractors": [
-        "11500 PHP/year",
-        "12650 PHP/year",
-        "12109.5 PHP/year"
+        "18000 PHP/year",
+        "21000 PHP/year",
+        "3000 PHP/year"
       ],
-      "solution": "Annual straight-line depreciation = (cost − salvage)/life = (115000 − 11500)/10 PHP/year. Closest answer: 10350 PHP/year.",
+      "solution": "Use D=(C−S)/n.\nSubstitute: (144000-24000)/8 = 15000 PHP/year.\nFinal answer: 15000 PHP/year.",
       "masteryStage": 1,
       "formulaName": "Straight-line depreciation",
       "formula": "D=(C−S)/n",
-      "formulaApplication": "Constant annual depreciation",
+      "formulaApplication": "Depreciable cost excludes residual value.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "(115000−11500)/10",
-        "expected": "10350 PHP/year",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "(144000-24000)/8",
+        "expected": "15000 PHP/year",
+        "caution": "Depreciable cost excludes residual value.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Depreciable cost excludes residual value.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10873",
@@ -335,28 +371,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Deposit ₱2300 at each year-end for 6 years at 7.3% annual interest. Find future worth immediately after last deposit. (Choose the closest value.)",
-      "answer": "16577.45 PHP",
+      "question": "A technician deposits ₱3,500 at each year-end for four years. At 5% effective annual interest, find the fund immediately after the last deposit. Choose the closest value.",
+      "answer": "15085.438 PHP",
       "distractors": [
-        "10862.24 PHP",
-        "13800 PHP",
-        "3510.154 PHP"
+        "14000 PHP",
+        "15750 PHP",
+        "14700 PHP"
       ],
-      "solution": "Ordinary annuity future value F = A[(1+i)ⁿ−1]/i, i = 7.3/100; F = 2300[(1+i)^6−1]/i PHP. Closest answer: 16577.45 PHP.",
+      "solution": "Use F=A[(1+i)^n−1]/i.\nSubstitute: 3500×(1.05^4-1)/0.05 = 15085.438 PHP.\nFinal answer: 15085.438 PHP.",
       "masteryStage": 3,
       "formulaName": "Ordinary annuity future value",
       "formula": "F=A[(1+i)^n−1]/i",
-      "formulaApplication": "Equal year-end deposits",
+      "formulaApplication": "Year-end payments form an ordinary annuity.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "2300×(1.073^6−1)/0.073",
-        "expected": "16577.45 PHP",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "3500×(1.05^4-1)/0.05",
+        "expected": "15085.438 PHP",
+        "caution": "Year-end payments form an ordinary annuity.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Year-end payments form an ordinary annuity.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10886",
@@ -365,28 +405,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "easy",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "An investment of ₱24000 earns 7.8% effective annual interest for 5 years. Find future value. (Choose the closest value.)",
-      "answer": "34938.56 PHP",
+      "question": "A laboratory sets aside ₱27,000 for an instrument, earning 4% effective annually for six years. Find future worth. Choose the closest value.",
+      "answer": "34163.613 PHP",
       "distractors": [
-        "32410.54 PHP",
-        "33360 PHP",
-        "16486.08 PHP"
+        "33480 PHP",
+        "28080 PHP",
+        "27000 PHP"
       ],
-      "solution": "F = P(1+i)ⁿ = 24000(1 + 7.8/100)^5 PHP. Closest answer: 34938.56 PHP.",
+      "solution": "Use F=P(1+i)^n.\nSubstitute: 27000×1.04^6 = 34163.613 PHP.\nFinal answer: 34163.613 PHP.",
       "masteryStage": 1,
       "formulaName": "Compound future value",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "Single initial deposit",
+      "formulaApplication": "Apply six compounding periods.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "24000×1.078^5",
-        "expected": "34938.56 PHP",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "27000×1.04^6",
+        "expected": "34163.613 PHP",
+        "caution": "Apply six compounding periods.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Apply six compounding periods.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10887",
@@ -395,28 +439,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "easy",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Equipment costs ₱120000, salvage ₱12000, life 11 years. Find annual straight-line depreciation. (Choose the closest value.)",
-      "answer": "9818.182 PHP/year",
+      "question": "A test bench costs ₱150,000 and can be sold for ₱30,000 after ten years. Determine annual straight-line depreciation. Choose the closest value.",
+      "answer": "12000 PHP/year",
       "distractors": [
-        "10909.09 PHP/year",
-        "12000 PHP/year",
-        "10800 PHP/year"
+        "15000 PHP/year",
+        "18000 PHP/year",
+        "3000 PHP/year"
       ],
-      "solution": "Annual straight-line depreciation = (cost − salvage)/life = (120000 − 12000)/11 PHP/year. Closest answer: 9818.182 PHP/year.",
+      "solution": "Use D=(C−S)/n.\nSubstitute: (150000-30000)/10 = 12000 PHP/year.\nFinal answer: 12000 PHP/year.",
       "masteryStage": 1,
       "formulaName": "Straight-line depreciation",
       "formula": "D=(C−S)/n",
-      "formulaApplication": "Constant annual depreciation",
+      "formulaApplication": "Divide depreciable value by useful life.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "(120000−12000)/11",
-        "expected": "9818.182 PHP/year",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "(150000-30000)/10",
+        "expected": "12000 PHP/year",
+        "caution": "Divide depreciable value by useful life.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Divide depreciable value by useful life.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10888",
@@ -425,28 +473,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Deposit ₱2400 at each year-end for 7 years at 7.4% annual interest. Find future worth immediately after last deposit. (Choose the closest value.)",
-      "answer": "21025.17 PHP",
+      "question": "A shop deposits ₱4,200 at each year-end for five years into a fund earning 4% effective annually. Find the balance after the last deposit. Choose the closest value.",
+      "answer": "22748.555 PHP",
       "distractors": [
-        "16800 PHP",
-        "12755.86 PHP",
-        "3955.863 PHP"
+        "21000 PHP",
+        "23658.5 PHP",
+        "21840 PHP"
       ],
-      "solution": "Ordinary annuity future value F = A[(1+i)ⁿ−1]/i, i = 7.4/100; F = 2400[(1+i)^7−1]/i PHP. Closest answer: 21025.17 PHP.",
+      "solution": "Use F=A[(1+i)^n−1]/i.\nSubstitute: 4200×(1.04^5-1)/0.04 = 22748.555 PHP.\nFinal answer: 22748.555 PHP.",
       "masteryStage": 3,
       "formulaName": "Ordinary annuity future value",
       "formula": "F=A[(1+i)^n−1]/i",
-      "formulaApplication": "Equal year-end deposits",
+      "formulaApplication": "The final payment earns no interest before the requested date.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "2400×(1.074^7−1)/0.074",
-        "expected": "21025.17 PHP",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "4200×(1.04^5-1)/0.04",
+        "expected": "22748.555 PHP",
+        "caution": "The final payment earns no interest before the requested date.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "The final payment earns no interest before the requested date.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10889",
@@ -455,28 +507,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "A mass 16 kg of ideal air at 370 K occupies 2.4 m³. With R=287 J/(kg·K), find absolute pressure. (Choose the closest value.)",
-      "answer": "707.9333 kPa",
+      "question": "A rigid vessel holds 2.4 kg of ideal air at 325 K in 0.8 m³. Take R=287 J/(kg·K). Find absolute pressure in kPa. Choose the closest value.",
+      "answer": "279.825 kPa",
       "distractors": [
-        "4077.696 kPa",
-        "707933.3 kPa",
-        "44.24583 kPa"
+        "93.275 kPa",
+        "223.86 kPa",
+        "0.279825 kPa"
       ],
-      "solution": "Ideal gas law P = mRT/V = 16 × 287 × 370/2.4 Pa; divide by 1000 to obtain kPa. Closest answer: 707.9333 kPa.",
+      "solution": "Use p=mRT/V.\nSubstitute: 2.4×287×325/0.8/1000 = 279.825 kPa.\nFinal answer: 279.825 kPa.",
       "masteryStage": 3,
       "formulaName": "Ideal gas law",
-      "formula": "P=mRT/V",
-      "formulaApplication": "Absolute pressure using consistent units",
+      "formula": "p=mRT/V",
+      "formulaApplication": "Use absolute temperature and convert Pa to kPa.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "16×287×370/2.4/1000",
-        "expected": "707.9333 kPa",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "2.4×287×325/0.8/1000",
+        "expected": "279.825 kPa",
+        "caution": "Use absolute temperature and convert Pa to kPa.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Use absolute temperature and convert Pa to kPa.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10890",
@@ -485,28 +541,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "easy",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "A reversible heat engine operates between 640 K and 294 K. Determine maximum thermal efficiency. (Choose the closest value.)",
-      "answer": "54.0625 %",
+      "question": "A reversible engine receives heat at 750 K and rejects heat at 300 K. Determine thermal efficiency in percent. Choose the closest value.",
+      "answer": "60 %",
       "distractors": [
-        "217.6871 %",
-        "45.9375 %",
-        "117.6871 %"
+        "40 %",
+        "150 %",
+        "71.43 %"
       ],
-      "solution": "Carnot efficiency = 100(1 − Tc/Th) = 100(1 − 294/640) percent; both temperatures are absolute. Closest answer: 54.0625 %.",
+      "solution": "Use η=1−T_c/T_h.\nSubstitute: 100×(1-300/750) = 60 %.\nFinal answer: 60 %.",
       "masteryStage": 1,
       "formulaName": "Carnot efficiency",
-      "formula": "η=1−Tc/Th",
-      "formulaApplication": "Reversible engine; absolute temperatures",
+      "formula": "η=1−T_c/T_h",
+      "formulaApplication": "Use absolute reservoir temperatures.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "100×(1−294/640)",
-        "expected": "54.0625 %",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "100×(1-300/750)",
+        "expected": "60 %",
+        "caution": "Use absolute reservoir temperatures.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Use absolute reservoir temperatures.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10891",
@@ -515,28 +575,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "easy",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "A closed system receives 120 kJ heat and does 24 kJ work. Neglect kinetic/potential changes. Find internal energy increase. (Choose the closest value.)",
-      "answer": "96 kJ",
+      "question": "A sealed working fluid rejects 45 kJ of heat while a piston performs 110 kJ of work on it. Neglect kinetic and potential energy changes. Determine ΔU. Choose the closest value.",
+      "answer": "65 kJ",
       "distractors": [
-        "144 kJ",
-        "-96 kJ",
-        "120 kJ"
+        "-155 kJ",
+        "155 kJ",
+        "-65 kJ"
       ],
-      "solution": "First law for the closed system: ΔU = Q − W = 120 − 24 kJ (work done by the system is positive). Closest answer: 96 kJ.",
+      "solution": "Use ΔU=Q−W.\nSubstitute: -45-(-110) = 65 kJ.\nFinal answer: 65 kJ.",
       "masteryStage": 1,
       "formulaName": "First law of thermodynamics",
       "formula": "ΔU=Q−W",
-      "formulaApplication": "Closed system, work by system positive",
+      "formulaApplication": "Heat rejection and work input are negative in Q−W.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "120−24",
-        "expected": "96 kJ",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "-45-(-110)",
+        "expected": "65 kJ",
+        "caution": "Heat rejection and work input are negative in Q−W.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Heat rejection and work input are negative in Q−W.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-20155",
@@ -11855,22 +11919,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-001",
-      "question": "A machine costs ₱180,000, has ₱20,000 salvage after 8 years, and uses sum-of-years-digits depreciation. Find depreciation in year 2. Choose the closest value if rounding is needed.",
-      "answer": "31111.1111 PHP",
+      "question": "A packaging machine costs ₱240,000 with ₱30,000 residual value over six years. Using sum-of-years-digits depreciation, find year-three expense. Choose the closest value.",
+      "answer": "40000 PHP",
       "distractors": [
-        "20000 PHP",
-        "8888.8889 PHP",
-        "35555.5556 PHP"
+        "30000 PHP",
+        "50000 PHP",
+        "35000 PHP"
       ],
-      "formula": "D_y=(C−S)(n−y+1)/(n(n+1)/2)",
-      "solution": "Depreciable amount=₱180,000−₱20,000=₱160,000. Sum of years digits=8(9)/2=36. Year 2 weight=7/36. Depreciation=160000(7/36)=₱31,111.1111.\nFinal answer: 31111.1111 PHP.",
-      "calTechStatus": "not physically checked in this batch",
+      "formula": "D_k=(n−k+1)(C−S)/[n(n+1)/2]",
+      "solution": "Use D_k=(n−k+1)(C−S)/[n(n+1)/2].\nSubstitute: (6-3+1)×(240000-30000)/(6×7/2) = 40000 PHP.\nFinal answer: 40000 PHP.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 3,
       "methodFamily": "gen04-esas-001",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Engineering Economics",
+      "formulaApplication": "Use remaining life at the start of year three.",
+      "commonTrap": "Use remaining life at the start of year three.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "(6-3+1)×(240000-30000)/(6×7/2)",
+        "expected": "40000 PHP",
+        "caution": "Use remaining life at the start of year three.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-002",
@@ -11880,22 +11956,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-002",
-      "question": "An investment requires ₱90,000 now and returns ₱25,000 at each year-end for five years. At 8% effective annual discount rate, find net present value. Choose the closest value if rounding is needed.",
-      "answer": "9817.7509 PHP",
+      "question": "A retrofit costs ₱60,000 now and returns ₱19,000 at each of the next four year-ends. At a 5% effective annual discount rate, find net present value. Choose the closest value.",
+      "answer": "7373.0596 PHP",
       "distractors": [
-        "35000 PHP",
-        "-4927.1004 PHP",
-        "99817.7509 PHP"
+        "16000 PHP",
+        "-60000 PHP",
+        "76000 PHP"
       ],
-      "formula": "NPV=A[1−(1+i)^−n]/i−C",
-      "solution": "NPV=−90000+25000[1−(1.08)⁻⁵]/0.08=₱9,817.7509. The five payments occur at year-end.\nFinal answer: 9817.7509 PHP.",
-      "calTechStatus": "not physically checked in this batch",
+      "formula": "NPV=−C+A[1−(1+i)^−n]/i",
+      "solution": "Use NPV=−C+A[1−(1+i)^−n]/i.\nSubstitute: -60000+19000×(1-1.05^(-4))/0.05 = 7373.0596 PHP.\nFinal answer: 7373.0596 PHP.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 4,
       "methodFamily": "gen04-esas-002",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Engineering Economics",
+      "formulaApplication": "Discount the future receipts before subtracting cost.",
+      "commonTrap": "Discount the future receipts before subtracting cost.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "-60000+19000×(1-1.05^(-4))/0.05",
+        "expected": "7373.0596 PHP",
+        "caution": "Discount the future receipts before subtracting cost.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-003",
@@ -11905,22 +11993,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-003",
-      "question": "A 12 kg crate is sliding horizontally in the direction of a horizontal 85 N pulling force. The kinetic friction coefficient is 0.25 and g=9.81 m/s². Find its acceleration. Choose the closest value if rounding is needed.",
-      "answer": "4.6308 m/s²",
+      "question": "A 20 kg trolley slides right on a level surface while a 100 N horizontal force pulls right. Given μ_k=0.20 and g=9.81 m/s², find acceleration. Choose the closest value.",
+      "answer": "3.038 m/s²",
       "distractors": [
-        "7.0833 m/s²",
-        "2.4525 m/s²",
-        "9.5358 m/s²"
+        "5 m/s²",
+        "6.962 m/s²",
+        "1.962 m/s²"
       ],
       "formula": "a=(F−μ_kmg)/m",
-      "solution": "Normal force N=mg. Kinetic friction = 0.25(12)(9.81)=29.43 N. Net force = 85−29.43=55.57 N; a=55.57/12=4.6308333 m/s².\nFinal answer: 4.6308 m/s².",
-      "calTechStatus": "not physically checked in this batch",
+      "solution": "Use a=(F−μ_kmg)/m.\nSubstitute: (100-0.2×20×9.81)/20 = 3.038 m/s².\nFinal answer: 3.038 m/s².",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-003",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Mechanics",
+      "formulaApplication": "Friction opposes sliding.",
+      "commonTrap": "Friction opposes sliding.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "(100-0.2×20×9.81)/20",
+        "expected": "3.038 m/s²",
+        "caution": "Friction opposes sliding.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-004",
@@ -11930,22 +12030,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-004",
-      "question": "A 0.6 kg ball traveling at 14 m/s rebounds straight back at 9 m/s. Find magnitude of impulse. Choose the closest value if rounding is needed.",
-      "answer": "13.8 N·s",
+      "question": "A 0.4 kg ball strikes a wall at 16 m/s and rebounds along the same line at 11 m/s. Find impulse magnitude. Choose the closest value.",
+      "answer": "10.8 N·s",
       "distractors": [
-        "3 N·s",
-        "8.4 N·s",
-        "5.4 N·s"
+        "2 N·s",
+        "6.4 N·s",
+        "4.4 N·s"
       ],
-      "formula": "J=m(v_f−v_i)",
-      "solution": "Take initial direction positive: v_i=14, v_f=−9; J=−13.8 N·s; magnitude 13.8.\nFinal answer: 13.8 N·s.",
-      "calTechStatus": "not physically checked in this batch",
+      "formula": "|J|=m|v_f−v_i|",
+      "solution": "Use |J|=m|v_f−v_i|.\nSubstitute: 0.4×(16+11) = 10.8 N·s.\nFinal answer: 10.8 N·s.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 3,
       "methodFamily": "gen04-esas-004",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Mechanics",
+      "formulaApplication": "The final and initial velocities have opposite signs.",
+      "commonTrap": "The final and initial velocities have opposite signs.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "0.4×(16+11)",
+        "expected": "10.8 N·s",
+        "caution": "The final and initial velocities have opposite signs.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-007",
@@ -11955,7 +12067,7 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-007",
-      "question": "A steel bar 1.8 m long elongates 0.54 mm under axial load. Find engineering strain in microstrain. Choose the closest value if rounding is needed.",
+      "question": "A 2.5 m metal specimen stretches 0.75 mm. Find axial engineering strain in microstrain. Choose the closest value.",
       "answer": "300 µε",
       "distractors": [
         "30 µε",
@@ -11963,14 +12075,26 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.0003 µε"
       ],
       "formula": "ε=ΔL/L",
-      "solution": "L=1800 mm; ε=0.54/1800=0.0003=300 µε.\nFinal answer: 300 µε.",
-      "calTechStatus": "not physically checked in this batch",
+      "solution": "Use ε=ΔL/L.\nSubstitute: 0.00075/2.5×1e6 = 300 µε.\nFinal answer: 300 µε.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-007",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Strength of Materials",
+      "formulaApplication": "Convert length units before multiplying by one million.",
+      "commonTrap": "Convert length units before multiplying by one million.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "0.00075/2.5×1e6",
+        "expected": "300 µε",
+        "caution": "Convert length units before multiplying by one million.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-008",
@@ -11980,22 +12104,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-008",
-      "question": "A heat pump extracts heat from outdoors at 8 kW and consumes 2.5 kW electrical input. Assume steady operation and no other energy transfers. Find its heating COP. Choose the closest value if rounding is needed.",
-      "answer": "4.2",
+      "question": "A heat pump absorbs 9 kW from outdoor air while consuming 3 kW. With no other energy transfers at steady state, calculate heating COP. Choose the closest value.",
+      "answer": "4",
       "distractors": [
-        "3.2",
-        "0.3125",
-        "10.5"
+        "3",
+        "0.25",
+        "12"
       ],
       "formula": "COP_H=(Q_L+W)/W",
-      "solution": "Energy balance: Q̇_H=Q̇_L+Ẇ=8+2.5=10.5 kW. COP_H=Q̇_H/Ẇ=10.5/2.5=4.2 (dimensionless).\nFinal answer: 4.2.",
-      "calTechStatus": "not physically checked in this batch",
+      "solution": "Use COP_H=(Q_L+W)/W.\nSubstitute: (9+3)/3 = 4.\nFinal answer: 4.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-008",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Thermodynamics",
+      "formulaApplication": "Heating COP includes absorbed heat and work.",
+      "commonTrap": "Heating COP includes absorbed heat and work.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "(9+3)/3",
+        "expected": "4",
+        "caution": "Heating COP includes absorbed heat and work.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-010",
@@ -12005,22 +12141,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-010",
-      "question": "A flat insulation layer 0.08 m thick has constant thermal conductivity k=0.045 W/(m·K), area 12 m², and a steady face temperature difference of 25 K. Assume one-dimensional conduction with no internal heat generation or edge effects. Find conduction heat rate. Choose the closest value if rounding is needed.",
-      "answer": "168.75 W",
+      "question": "A 0.10 m thick panel of conductivity 0.06 W/(m·K) has area 8 m² and a 30 K steady temperature difference. Assume one-dimensional conduction and negligible edge losses. Find heat transfer rate. Choose the closest value.",
+      "answer": "144 W",
       "distractors": [
-        "1.08 W",
-        "14.0625 W",
-        "6666.6667 W"
+        "14.4 W",
+        "1.44 W",
+        "24 W"
       ],
       "formula": "Q̇=kAΔT/L",
-      "solution": "Fourier conduction: Q̇=kAΔT/L=0.045(12)(25)/0.08=168.75 W.\nFinal answer: 168.75 W.",
-      "calTechStatus": "not physically checked in this batch",
+      "solution": "Use Q̇=kAΔT/L.\nSubstitute: 0.06×8×30/0.1 = 144 W.\nFinal answer: 144 W.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-010",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Heat Transfer",
+      "formulaApplication": "Divide by thickness in metres.",
+      "commonTrap": "Divide by thickness in metres.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "0.06×8×30/0.1",
+        "expected": "144 W",
+        "caution": "Divide by thickness in metres.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-012",
@@ -12030,22 +12178,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-012",
-      "question": "A pump delivers water at 0.024 m³/s against total dynamic head 32 m. Pump efficiency is 72%. Use ρ=1000 kg/m³, g=9.81 m/s². Find shaft input power in kW. Choose the closest value if rounding is needed.",
-      "answer": "10.464 kW",
+      "question": "A water pump supplies 0.018 m³/s against 25 m total head at 75% efficiency. Use ρ=1000 kg/m³ and g=9.81 m/s². Find shaft input power in kW. Choose the closest value.",
+      "answer": "5.886 kW",
       "distractors": [
-        "7.5341 kW",
-        "5.4245 kW",
-        "1.0667 kW"
+        "4.4145 kW",
+        "3.310875 kW",
+        "5886 kW"
       ],
       "formula": "P_in=ρgQH/η",
-      "solution": "Hydraulic power=1000(9.81)(0.024)(32) W; divide by 0.72 and 1000.\nFinal answer: 10.464 kW.",
-      "calTechStatus": "match verified Vault guide during review",
+      "solution": "Use P_in=ρgQH/η.\nSubstitute: 1000×9.81×0.018×25/0.75/1000 = 5.886 kW.\nFinal answer: 5.886 kW.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 4,
       "methodFamily": "gen04-esas-012",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Fluid Mechanics",
+      "formulaApplication": "Divide hydraulic power by efficiency.",
+      "commonTrap": "Divide hydraulic power by efficiency.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "1000×9.81×0.018×25/0.75/1000",
+        "expected": "5.886 kW",
+        "caution": "Divide hydraulic power by efficiency.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-013",
@@ -12055,22 +12215,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-013",
-      "question": "Find molarity of a solution containing 0.35 mol of NaCl in a final volume of 700 mL. Choose the closest value if rounding is needed.",
-      "answer": "0.5 mol/L",
+      "question": "A prepared solution contains 0.48 mol of solute in a final volume of 800 mL. Determine molarity. Choose the closest value.",
+      "answer": "0.6 mol/L",
       "distractors": [
-        "0.245 mol/L",
-        "2 mol/L",
-        "500 mol/L"
+        "0.384 mol/L",
+        "0.0006 mol/L",
+        "1.667 mol/L"
       ],
-      "formula": "M=n/V",
-      "solution": "V=0.700 L; M=0.35/0.700=0.5 mol/L.\nFinal answer: 0.5 mol/L.",
-      "calTechStatus": "match verified Vault guide during review",
+      "formula": "M=n/V_L",
+      "solution": "Use M=n/V_L.\nSubstitute: 0.48/0.8 = 0.6 mol/L.\nFinal answer: 0.6 mol/L.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-013",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Chemistry",
+      "formulaApplication": "Use litres of final solution.",
+      "commonTrap": "Use litres of final solution.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "0.48/0.8",
+        "expected": "0.6 mol/L",
+        "caution": "Use litres of final solution.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-014",
@@ -12080,22 +12252,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-014",
-      "question": "For an ideal dilute strong monoprotic acid with hydrogen ion concentration 2.5 × 10⁻⁴ mol/L, estimate pH using concentration in place of activity. Choose the closest value if rounding is needed.",
-      "answer": "3.6021",
+      "question": "In an ideal dilute aqueous solution, approximate hydrogen ion activity by a concentration of 4.0×10⁻⁵ mol/L. Calculate pH. Choose the closest value.",
+      "answer": "4.39794",
       "distractors": [
-        "-3.6021",
-        "4",
-        "2.5"
+        "5.60206",
+        "-4.39794",
+        "9.60206"
       ],
-      "formula": "pH≈−log₁₀[H⁺]",
-      "solution": "pH≈−log₁₀(2.5×10⁻⁴).\nFinal answer: 3.6021.",
-      "calTechStatus": "match verified Vault guide during review",
+      "formula": "pH=−log₁₀[H⁺]",
+      "solution": "Use pH=−log₁₀[H⁺].\nSubstitute: -log(4e-5) = 4.39794.\nFinal answer: 4.39794.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 3,
       "methodFamily": "gen04-esas-014",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Chemistry",
+      "formulaApplication": "Use negative base-10 logarithm.",
+      "commonTrap": "Use negative base-10 logarithm.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "-log(4e-5)",
+        "expected": "4.39794",
+        "caution": "Use negative base-10 logarithm.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-015",
@@ -12105,7 +12289,7 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-015",
-      "question": "A metal sample has mass 405 g and volume 150 cm³. Find density in kg/m³. Choose the closest value if rounding is needed.",
+      "question": "A material coupon has mass 540 g and volume 200 cm³. Find density in kg/m³. Choose the closest value.",
       "answer": "2700 kg/m³",
       "distractors": [
         "2.7 kg/m³",
@@ -12113,14 +12297,26 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "27000 kg/m³"
       ],
       "formula": "ρ=m/V",
-      "solution": "ρ=405/150=2.7 g/cm³=2700 kg/m³.\nFinal answer: 2700 kg/m³.",
-      "calTechStatus": "match verified Vault guide during review",
+      "solution": "Use ρ=m/V.\nSubstitute: 0.54/(200e-6) = 2700 kg/m³.\nFinal answer: 2700 kg/m³.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-015",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Materials Science",
+      "formulaApplication": "Convert cm³ to m³.",
+      "commonTrap": "Convert cm³ to m³.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "0.54/(200e-6)",
+        "expected": "2700 kg/m³",
+        "caution": "Convert cm³ to m³.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-016",
@@ -12130,22 +12326,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-016",
-      "question": "An ideal 5 V logic source drives a red LED with approximate forward drop 1.9 V. A 220 Ω series resistor limits the current. Find LED current in mA. Choose the closest value if rounding is needed.",
-      "answer": "14.0909 mA",
+      "question": "An ideal 6 V DC source drives an LED with constant 2.1 V forward drop through a 330 Ω resistor. Estimate current in mA. Choose the closest value.",
+      "answer": "11.818182 mA",
       "distractors": [
-        "22.7273 mA",
-        "8.6364 mA",
-        "31.3636 mA"
+        "18.1818 mA",
+        "6.3636 mA",
+        "0.011818 mA"
       ],
-      "formula": "I=(V_s−V_F)/R",
-      "solution": "I=(5−1.9)/220 A; multiply by 1000.\nFinal answer: 14.0909 mA.",
-      "calTechStatus": "match verified Vault guide during review",
+      "formula": "I=(V_s−V_f)/R",
+      "solution": "Use I=(V_s−V_f)/R.\nSubstitute: (6-2.1)/330×1000 = 11.818182 mA.\nFinal answer: 11.818182 mA.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-016",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Electronics",
+      "formulaApplication": "Subtract LED forward drop before using Ohm's law.",
+      "commonTrap": "Subtract LED forward drop before using Ohm's law.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "(6-2.1)/330×1000",
+        "expected": "11.818182 mA",
+        "caution": "Subtract LED forward drop before using Ohm's law.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-017",
@@ -12155,22 +12363,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-017",
-      "question": "Convert binary 10110110₂ to its unsigned decimal value. Choose the closest value if rounding is needed.",
-      "answer": "182",
+      "question": "An unsigned register contains binary 11001001. Find its decimal value. Choose the closest value.",
+      "answer": "201",
       "distractors": [
-        "166",
-        "180",
-        "91"
+        "193",
+        "209",
+        "137"
       ],
       "formula": "N=Σb_k2^k",
-      "solution": "N=128+32+16+4+2=182.\nFinal answer: 182.",
-      "calTechStatus": "match verified Vault guide during review",
+      "solution": "Use N=Σb_k2^k.\nSubstitute: 128+64+8+1 = 201.\nFinal answer: 201.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-017",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Digital Logic",
+      "formulaApplication": "Count positions from zero at the right.",
+      "commonTrap": "Count positions from zero at the right.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "128+64+8+1",
+        "expected": "201",
+        "caution": "Count positions from zero at the right.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-018",
@@ -12180,22 +12400,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-018",
-      "question": "A rotating disk has moment of inertia 0.36 kg·m² and angular speed 25 rad/s. Find rotational kinetic energy. Choose the closest value if rounding is needed.",
-      "answer": "112.5 J",
+      "question": "A flywheel has moment of inertia 0.48 kg·m² and rotates at 30 rad/s. Find rotational kinetic energy. Choose the closest value.",
+      "answer": "216 J",
       "distractors": [
-        "225 J",
-        "9 J",
-        "4.5 J"
+        "432 J",
+        "14.4 J",
+        "7.2 J"
       ],
-      "formula": "K=½Iω²",
-      "solution": "K=0.5(0.36)(25²)=112.5 J.\nFinal answer: 112.5 J.",
-      "calTechStatus": "match verified Vault guide during review",
+      "formula": "K=Jω²/2",
+      "solution": "Use K=Jω²/2.\nSubstitute: 0.5×0.48×30^2 = 216 J.\nFinal answer: 216 J.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 3,
       "methodFamily": "gen04-esas-018",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Engineering Mechanics",
+      "formulaApplication": "Square angular speed in rad/s.",
+      "commonTrap": "Square angular speed in rad/s.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "0.5×0.48×30^2",
+        "expected": "216 J",
+        "caution": "Square angular speed in rad/s.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-019",
@@ -12205,22 +12437,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-019",
-      "question": "A facility replaces equipment drawing 4.8 kW with equipment drawing 3.1 kW for 1600 operating hours per year. Find annual electrical energy saved. Choose the closest value if rounding is needed.",
-      "answer": "2720 kWh",
+      "question": "A ventilator upgrade reduces electrical input from 5.6 kW to 3.8 kW for 2,100 operating hours annually. Estimate annual electrical energy saved. Choose the closest value.",
+      "answer": "3780 kWh",
       "distractors": [
-        "4960 kWh",
-        "7680 kWh",
-        "1.7 kWh"
+        "11760 kWh",
+        "7980 kWh",
+        "1.8 kWh"
       ],
       "formula": "ΔE=(P_old−P_new)t",
-      "solution": "ΔE=(4.8−3.1)(1600)=2720 kWh.\nFinal answer: 2720 kWh.",
-      "calTechStatus": "match verified Vault guide during review",
+      "solution": "Use ΔE=(P_old−P_new)t.\nSubstitute: (5.6-3.8)×2100 = 3780 kWh.\nFinal answer: 3780 kWh.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-019",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Environmental Engineering",
+      "formulaApplication": "Multiply the power difference by operating hours.",
+      "commonTrap": "Multiply the power difference by operating hours.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "(5.6-3.8)×2100",
+        "expected": "3780 kWh",
+        "caution": "Multiply the power difference by operating hours.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-020",
@@ -12230,22 +12474,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-esas-020",
-      "question": "A sound wave travels at 344 m/s with frequency 860 Hz. Find wavelength. Choose the closest value if rounding is needed.",
-      "answer": "0.4 m",
+      "question": "A tone travels through air at 343 m/s with frequency 490 Hz. Find wavelength. Choose the closest value.",
+      "answer": "0.7 m",
       "distractors": [
-        "2.5 m",
-        "295840 m",
-        "0.8 m"
+        "1.42857 m",
+        "0.49 m",
+        "168070 m"
       ],
       "formula": "λ=v/f",
-      "solution": "λ=344/860=0.4 m.\nFinal answer: 0.4 m.",
-      "calTechStatus": "match verified Vault guide during review",
+      "solution": "Use λ=v/f.\nSubstitute: 343/490 = 0.7 m.\nFinal answer: 0.7 m.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-020",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Physics: Waves",
+      "formulaApplication": "Wavelength is wave speed divided by frequency.",
+      "commonTrap": "Wavelength is wave speed divided by frequency.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "343/490",
+        "expected": "0.7 m",
+        "caution": "Wavelength is wave speed divided by frequency.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-esas-021",

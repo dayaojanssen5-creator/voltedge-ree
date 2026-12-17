@@ -1,0 +1,249 @@
+{
+  "base": "c988511745840cde6f6217e32400dd98eb8fac20",
+  "batch": "ESAS numerical source replacement",
+  "rewritten": 32,
+  "source": {
+    "original-authored": 1060,
+    "provenance-unconfirmed": 440
+  },
+  "inventory": {
+    "ESAS": 500,
+    "MATH": 500,
+    "EE": 500
+  },
+  "remainingSolving": 68,
+  "remainingTheory": 372,
+  "exactNormalizedDuplicates": 0,
+  "regression": {
+    "checks": 5565,
+    "sessions": 27
+  },
+  "physicalCalculatorTesting": "pending",
+  "publicRelease": "blocked",
+  "evidence": [
+    {
+      "id": "ve-study-esas-0001",
+      "expr": "14*(8-2)/3",
+      "expected": 28,
+      "computed": 28,
+      "answer": "28 N"
+    },
+    {
+      "id": "ve-study-esas-0002",
+      "expr": "6*9.81*3",
+      "expected": 176.58,
+      "computed": 176.57999999999998,
+      "answer": "176.58 J"
+    },
+    {
+      "id": "ve-study-esas-0003",
+      "expr": "1.8*(120/60)**2",
+      "expected": 7.2,
+      "computed": 7.2,
+      "answer": "7.2 m/s"
+    },
+    {
+      "id": "ve-study-esas-0004",
+      "expr": "460-175",
+      "expected": 285,
+      "computed": 285,
+      "answer": "285 kJ"
+    },
+    {
+      "id": "ve-study-esas-0005",
+      "expr": "100*((1+0.08/4)**4-1)",
+      "expected": 8.243216,
+      "computed": 8.243215999999997,
+      "answer": "8.243216 %"
+    },
+    {
+      "id": "ve-study-esas-0006",
+      "expr": "(96000-12000)/6",
+      "expected": 14000,
+      "computed": 14000,
+      "answer": "14000 PHP/year"
+    },
+    {
+      "id": "ve-study-esas-0007",
+      "expr": "36000/240",
+      "expected": 150,
+      "computed": 150,
+      "answer": "150 MPa"
+    },
+    {
+      "id": "ve-retired-quiz-10871",
+      "expr": "18500*1.06**3",
+      "expected": 22033.796,
+      "computed": 22033.796000000002,
+      "answer": "22033.796 PHP"
+    },
+    {
+      "id": "ve-retired-quiz-10872",
+      "expr": "(144000-24000)/8",
+      "expected": 15000,
+      "computed": 15000,
+      "answer": "15000 PHP/year"
+    },
+    {
+      "id": "ve-retired-quiz-10873",
+      "expr": "3500*(1.05**4-1)/0.05",
+      "expected": 15085.4375,
+      "computed": 15085.437500000016,
+      "answer": "15085.438 PHP"
+    },
+    {
+      "id": "ve-retired-quiz-10886",
+      "expr": "27000*1.04**6",
+      "expected": 34163.613499392,
+      "computed": 34163.61349939201,
+      "answer": "34163.613 PHP"
+    },
+    {
+      "id": "ve-retired-quiz-10887",
+      "expr": "(150000-30000)/10",
+      "expected": 12000,
+      "computed": 12000,
+      "answer": "12000 PHP/year"
+    },
+    {
+      "id": "ve-retired-quiz-10888",
+      "expr": "4200*(1.04**5-1)/0.04",
+      "expected": 22748.554752,
+      "computed": 22748.55475200001,
+      "answer": "22748.555 PHP"
+    },
+    {
+      "id": "ve-retired-quiz-10889",
+      "expr": "2.4*287*325/0.8/1000",
+      "expected": 279.825,
+      "computed": 279.82499999999993,
+      "answer": "279.825 kPa"
+    },
+    {
+      "id": "ve-retired-quiz-10890",
+      "expr": "100*(1-300/750)",
+      "expected": 60,
+      "computed": 60,
+      "answer": "60 %"
+    },
+    {
+      "id": "ve-retired-quiz-10891",
+      "expr": "-45-(-110)",
+      "expected": 65,
+      "computed": 65,
+      "answer": "65 kJ"
+    },
+    {
+      "id": "ve-gen04-esas-001",
+      "expr": "(6-3+1)*(240000-30000)/(6*7/2)",
+      "expected": 40000,
+      "computed": 40000,
+      "answer": "40000 PHP"
+    },
+    {
+      "id": "ve-gen04-esas-002",
+      "expr": "-60000+19000*(1-1.05**(-4))/0.05",
+      "expected": 7373.05958,
+      "computed": 7373.059579084889,
+      "answer": "7373.0596 PHP"
+    },
+    {
+      "id": "ve-gen04-esas-003",
+      "expr": "(100-0.2*20*9.81)/20",
+      "expected": 3.038,
+      "computed": 3.038,
+      "answer": "3.038 m/s²"
+    },
+    {
+      "id": "ve-gen04-esas-004",
+      "expr": "0.4*(16+11)",
+      "expected": 10.8,
+      "computed": 10.8,
+      "answer": "10.8 N·s"
+    },
+    {
+      "id": "ve-gen04-esas-007",
+      "expr": "0.00075/2.5*1e6",
+      "expected": 300,
+      "computed": 300,
+      "answer": "300 µε"
+    },
+    {
+      "id": "ve-gen04-esas-008",
+      "expr": "(9+3)/3",
+      "expected": 4,
+      "computed": 4,
+      "answer": "4"
+    },
+    {
+      "id": "ve-gen04-esas-010",
+      "expr": "0.06*8*30/0.1",
+      "expected": 144,
+      "computed": 143.99999999999997,
+      "answer": "144 W"
+    },
+    {
+      "id": "ve-gen04-esas-012",
+      "expr": "1000*9.81*0.018*25/0.75/1000",
+      "expected": 5.886,
+      "computed": 5.886,
+      "answer": "5.886 kW"
+    },
+    {
+      "id": "ve-gen04-esas-013",
+      "expr": "0.48/0.8",
+      "expected": 0.6,
+      "computed": 0.6,
+      "answer": "0.6 mol/L"
+    },
+    {
+      "id": "ve-gen04-esas-014",
+      "expr": "-Math.log10(4e-5)",
+      "expected": 4.397940009,
+      "computed": 4.3979400086720375,
+      "answer": "4.39794"
+    },
+    {
+      "id": "ve-gen04-esas-015",
+      "expr": "0.54/(200e-6)",
+      "expected": 2700,
+      "computed": 2700,
+      "answer": "2700 kg/m³"
+    },
+    {
+      "id": "ve-gen04-esas-016",
+      "expr": "(6-2.1)/330*1000",
+      "expected": 11.8181818,
+      "computed": 11.818181818181818,
+      "answer": "11.818182 mA"
+    },
+    {
+      "id": "ve-gen04-esas-017",
+      "expr": "128+64+8+1",
+      "expected": 201,
+      "computed": 201,
+      "answer": "201"
+    },
+    {
+      "id": "ve-gen04-esas-018",
+      "expr": "0.5*0.48*30**2",
+      "expected": 216,
+      "computed": 216,
+      "answer": "216 J"
+    },
+    {
+      "id": "ve-gen04-esas-019",
+      "expr": "(5.6-3.8)*2100",
+      "expected": 3780,
+      "computed": 3779.9999999999995,
+      "answer": "3780 kWh"
+    },
+    {
+      "id": "ve-gen04-esas-020",
+      "expr": "343/490",
+      "expected": 0.7,
+      "computed": 0.7,
+      "answer": "0.7 m"
+    }
+  ]
+}
