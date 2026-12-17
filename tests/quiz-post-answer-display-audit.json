@@ -1,0 +1,13 @@
+{
+  "scope": "Isolated Quiz-only code and formula metadata, not production release",
+  "parent": "1cc92cda22d2213eed54e0adb28f90b573649e77",
+  "formulaRows": 810,
+  "formulaTemplates": 45,
+  "checks": 11,
+  "limits": [
+    "No browser or authenticated test",
+    "Client-side bank still contains answer data; hidden UI is not security boundary",
+    "Physical CalTech testing and local candidate provenance pending",
+    "No changes to Vault or Scan"
+  ]
+}

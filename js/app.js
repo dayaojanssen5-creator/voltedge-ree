@@ -1797,10 +1797,12 @@ function calculatorSymbols(value = '') {
       if (toggleBtn) {
         toggleBtn.disabled = false;
         toggleBtn.dataset.locked = 'false';
+        toggleBtn.classList.remove('hidden');
         toggleBtn.className = 'w-full py-2 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-amber-300 font-bold text-xs transition cursor-pointer';
         toggleBtn.textContent = 'Hide Answer & Breakdown ▲';
       }
-      if (box && box.classList.contains('hidden')) {
+      if (box) {
+        box.innerHTML = veQuizLearningHtml(item,true);
         box.classList.remove('hidden');
         typesetMath(box);
       }
@@ -1830,6 +1832,26 @@ function calculatorSymbols(value = '') {
       await markExerciseQuestionReviewed(itemId);
     }
 
+
+    // Regular Quiz feedback only. The solution markup is not created before an answer.
+    // The question bank is client-side; this is a display gate, not server-side secrecy.
+    function veQuizLearningHtml(item, answered) {
+      if (answered !== true || !item) return '';
+      const section=(title,value)=>isApplicableField(value)?`<div class="space-y-1"><div class="text-xs font-bold text-amber-300">${title}</div><div class="math-sheet-box ve-fit-solution text-sm">${formatSolutionText(value)}</div></div>`:'';
+      const expression=isApplicableField(item.formula)?item.formula:item.formulaReminder?.expression;
+      const name=item.formulaName || item.subtopic || item.topic;
+      const calc=typeof item.calTech==='string'?item.calTech:(typeof item.calculator==='string'?item.calculator:'');
+      const calcHtml=classifyExerciseItem(item)==='SOLVING' && isApplicableField(calc)?`<details class="rounded-xl border border-[#1E3A5F] p-3"><summary class="cursor-pointer text-sm font-semibold text-purple-300">CalTech</summary><div class="pt-2 text-sm text-slate-200 break-words">${formatCalculatorText(calc)}</div></details>`:'';
+      return `<div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 text-sm font-bold text-emerald-300">Correct answer: ${escapeHtml(String(item.answer??''))}</div>
+      ${isApplicableField(expression)?section('Formula used',[name,expression].filter(Boolean).join('\\n')):''}
+      ${section('When to use it',item.formulaApplication)}
+      ${section(classifyExerciseItem(item)==='THEORY'?'Explanation':'Step-by-step solution',isApplicableField(item.solution)?item.solution:[item.steps,item.answer?'Answer: '+item.answer:''].filter(Boolean).join('\\n'))}
+      ${section('Shortcut formula',item.shortcut)}
+      ${calcHtml}
+      ${section('Common mistakes',item.commonTrap||item.commonMistakes||item.keypoints)}
+      ${Array.isArray(item.vaultFormulaTitles)&&item.vaultFormulaTitles.length?section('Related Vault topic',item.vaultFormulaTitles.join(' • ')):''}`;
+    }
+
     async function toggleExerciseAnswer(itemId, idx) {
       const activeUser = getActiveUser();
       const committedSubj = normalizeSubject(activeUser?.dailySubject || activeExerciseSubject);
@@ -1839,9 +1861,7 @@ function calculatorSymbols(value = '') {
         return;
       }
 
-      const hasAnswered =
-        (activeUser?.dailyReviewedIds || []).includes(itemId) ||
-        Boolean(activeUser?.dailyAnswers?.[itemId]);
+      const hasAnswered = typeof activeUser?.dailyAnswers?.[itemId]?.pickedCorrect === 'boolean';
       if (!hasAnswered) {
         showToast('Pick an answer first (A, B, C, or D) to unlock the solution!');
         return;
@@ -1973,7 +1993,7 @@ function calculatorSymbols(value = '') {
         const badgeColor = item.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
                            item.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
                            'text-amber-400 bg-amber-400/15';
-        const isDone = reviewedSet.has(item.id) || Boolean(savedAnswers[item.id]);
+        const isDone = typeof savedAnswers[item.id]?.pickedCorrect === 'boolean';
         const isConceptual = classifyExerciseItem(item)==='THEORY';
         const options = buildChoicesForItem(item, distractorPool);
         const savedPick = savedAnswers[item.id];
@@ -2045,7 +2065,7 @@ function calculatorSymbols(value = '') {
           </div>
 
           <p class="text-xs text-white font-semibold leading-relaxed">${formatQuestionInline(item.question)}</p>
-          ${Array.isArray(item.vaultFormulaTitles) && item.vaultFormulaTitles.length ? '<p class="text-[10px] text-sky-300">Related Vault formula: '+escapeHtml(item.vaultFormulaTitles.join(' • '))+' · '+escapeHtml(item.methodMatchKind==='formula-overlap'?'Formula overlap':'Possible topic match')+'</p>' : ''}
+
 
           <div id="exercise-choices-${idx}" class="space-y-2">
             ${choicesHtml}
@@ -2055,51 +2075,12 @@ function calculatorSymbols(value = '') {
 
           <button type="button" id="exercise-toggle-btn-${idx}" ${isDone ? '' : 'disabled'}
             onclick="toggleExerciseAnswer('${escapeHtml(item.id)}', ${idx})"
-            class="${toggleBtnClass}">
+            class="${toggleBtnClass}${isDone ? '' : ' hidden'}">
             ${toggleBtnLabel}
           </button>
 
-          <div id="exercise-detail-${idx}" class="${isDone ? '' : 'hidden'} space-y-2.5 pt-2 border-t border-[#1E3A5F]">
-            <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 text-xs font-mono-code font-bold text-emerald-300">
-              Right Answer: ${escapeHtml(item.answer)}
-            </div>
-
-            ${isApplicableField(item.formula) ? `
-            <div class="space-y-1">
-              <div class="text-[10px] font-bold uppercase text-amber-400">Formula</div>
-              <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(item.formula)}</div>
-            </div>` : ''}
-
-            ${isApplicableField(item.shortcut) ? `
-            <div class="space-y-1">
-              <div class="text-[10px] font-bold uppercase text-emerald-400">⚡ Shortcut Formula</div>
-              <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(item.shortcut)}</div>
-            </div>` : ''}
-
-            ${isApplicableField(item.keypoints) ? `
-            <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
-              <div class="text-[10px] font-bold uppercase text-sky-400">Keypoint</div>
-              <div class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.keypoints)}</div>
-            </div>` : ''}
-
-            <div class="space-y-1">
-              <div class="text-[10px] font-bold uppercase text-emerald-400">Solution</div>
-              <div class="math-sheet-box ve-fit-solution text-xs">
-                ${formatSolutionText(
-                  isApplicableField(item.solution)
-                    ? item.solution
-                    : [item.steps, item.answer ? `Answer: ${item.answer}` : ''].filter(Boolean).join('\n')
-                )}
-              </div>
-            </div>
-
-            ${isApplicableField(item.calculator) ? `
-            <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 space-y-1">
-              <div class="text-[10px] font-bold uppercase text-purple-300">Calculator Input</div>
-              <div class="text-[11px] font-mono-code text-slate-300 leading-relaxed">${formatCalculatorText(item.calculator)}</div>
-            </div>` : ''}
-          </div>
-          ${item.sourceStatus && itemType === 'THEORY' ? `<p class="text-[10px] text-slate-400">${escapeHtml(item.note || '')}</p>` : ''}
+          <div id="exercise-detail-${idx}" class="${isDone ? '' : 'hidden'} space-y-2.5 pt-2 border-t border-[#1E3A5F]">${veQuizLearningHtml(item,isDone)}</div>
+          ${isDone && item.sourceStatus && isConceptual ? `<p class="text-[10px] text-slate-400">${escapeHtml(item.note || '')}</p>` : ''}
         `;
         list.appendChild(card);
       });

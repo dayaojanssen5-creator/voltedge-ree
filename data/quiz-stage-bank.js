@@ -1,4 +1,4 @@
-/* Isolated candidate bank; no production approval. */
+/* Candidate bank; no production approval. */
 globalThis.VE_QUIZ_STAGE_BANK = {
   "ESAS": [
     {
@@ -392,7 +392,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15 N"
       ],
       "solution": "F=ma=12 N. Answer: 12 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-2",
@@ -411,7 +414,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25 N"
       ],
       "solution": "F=ma=20 N. Answer: 20 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-3",
@@ -430,7 +436,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "37.5 N"
       ],
       "solution": "F=ma=30 N. Answer: 30 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-4",
@@ -449,7 +458,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "52.5 N"
       ],
       "solution": "F=ma=42 N. Answer: 42 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-5",
@@ -468,7 +480,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "70 N"
       ],
       "solution": "F=ma=56 N. Answer: 56 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-6",
@@ -487,7 +502,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "90 N"
       ],
       "solution": "F=ma=72 N. Answer: 72 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-7",
@@ -506,7 +524,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "112.5 N"
       ],
       "solution": "F=ma=90 N. Answer: 90 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-8",
@@ -525,7 +546,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "137.5 N"
       ],
       "solution": "F=ma=110 N. Answer: 110 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-9",
@@ -544,7 +568,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "165 N"
       ],
       "solution": "F=ma=132 N. Answer: 132 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-10",
@@ -563,7 +590,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "195 N"
       ],
       "solution": "F=ma=156 N. Answer: 156 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-11",
@@ -582,7 +612,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "227.5 N"
       ],
       "solution": "F=ma=182 N. Answer: 182 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-12",
@@ -601,7 +634,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "262.5 N"
       ],
       "solution": "F=ma=210 N. Answer: 210 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-13",
@@ -620,7 +656,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "300 N"
       ],
       "solution": "F=ma=240 N. Answer: 240 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-14",
@@ -639,7 +678,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "340 N"
       ],
       "solution": "F=ma=272 N. Answer: 272 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-15",
@@ -658,7 +700,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "382.5 N"
       ],
       "solution": "F=ma=306 N. Answer: 306 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-16",
@@ -677,7 +722,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "427.5 N"
       ],
       "solution": "F=ma=342 N. Answer: 342 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-17",
@@ -696,7 +744,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "475 N"
       ],
       "solution": "F=ma=380 N. Answer: 380 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-1-18",
@@ -715,7 +766,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "525 N"
       ],
       "solution": "F=ma=420 N. Answer: 420 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-1",
@@ -734,7 +788,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "690 N"
       ],
       "solution": "F=24×23=552 N. Answer: 552 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-2",
@@ -753,7 +810,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "750 N"
       ],
       "solution": "F=25×24=600 N. Answer: 600 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-3",
@@ -772,7 +832,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "812.5 N"
       ],
       "solution": "F=26×25=650 N. Answer: 650 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-4",
@@ -791,7 +854,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "877.5 N"
       ],
       "solution": "F=27×26=702 N. Answer: 702 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-5",
@@ -810,7 +876,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "945 N"
       ],
       "solution": "F=28×27=756 N. Answer: 756 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-6",
@@ -829,7 +898,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1015 N"
       ],
       "solution": "F=29×28=812 N. Answer: 812 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-7",
@@ -848,7 +920,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1087.5 N"
       ],
       "solution": "F=30×29=870 N. Answer: 870 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-8",
@@ -867,7 +942,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1162.5 N"
       ],
       "solution": "F=31×30=930 N. Answer: 930 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-9",
@@ -886,7 +964,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1240 N"
       ],
       "solution": "F=32×31=992 N. Answer: 992 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-10",
@@ -905,7 +986,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1320 N"
       ],
       "solution": "F=33×32=1056 N. Answer: 1056 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-11",
@@ -924,7 +1008,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1402.5 N"
       ],
       "solution": "F=34×33=1122 N. Answer: 1122 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-12",
@@ -943,7 +1030,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1487.5 N"
       ],
       "solution": "F=35×34=1190 N. Answer: 1190 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-13",
@@ -962,7 +1052,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1575 N"
       ],
       "solution": "F=36×35=1260 N. Answer: 1260 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-14",
@@ -981,7 +1074,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1665 N"
       ],
       "solution": "F=37×36=1332 N. Answer: 1332 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-15",
@@ -1000,7 +1096,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1757.5 N"
       ],
       "solution": "F=38×37=1406 N. Answer: 1406 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-16",
@@ -1019,7 +1118,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1852.5 N"
       ],
       "solution": "F=39×38=1482 N. Answer: 1482 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-17",
@@ -1038,7 +1140,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1950 N"
       ],
       "solution": "F=40×39=1560 N. Answer: 1560 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-2-18",
@@ -1057,7 +1162,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2050 N"
       ],
       "solution": "F=41×40=1640 N. Answer: 1640 N",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force for constant mass."
     },
     {
       "id": "ve-stage-mech-3-1",
@@ -1076,7 +1184,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3.75 m/s²"
       ],
       "solution": "a=F/m=3 m/s². Answer: 3 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-2",
@@ -1095,7 +1206,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5 m/s²"
       ],
       "solution": "a=F/m=4 m/s². Answer: 4 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-3",
@@ -1114,7 +1228,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6.25 m/s²"
       ],
       "solution": "a=F/m=5 m/s². Answer: 5 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-4",
@@ -1133,7 +1250,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7.5 m/s²"
       ],
       "solution": "a=F/m=6 m/s². Answer: 6 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-5",
@@ -1152,7 +1272,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "8.75 m/s²"
       ],
       "solution": "a=F/m=7 m/s². Answer: 7 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-6",
@@ -1171,7 +1294,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10 m/s²"
       ],
       "solution": "a=F/m=8 m/s². Answer: 8 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-7",
@@ -1190,7 +1316,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "11.25 m/s²"
       ],
       "solution": "a=F/m=9 m/s². Answer: 9 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-8",
@@ -1209,7 +1338,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12.5 m/s²"
       ],
       "solution": "a=F/m=10 m/s². Answer: 10 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-9",
@@ -1228,7 +1360,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13.75 m/s²"
       ],
       "solution": "a=F/m=11 m/s². Answer: 11 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-10",
@@ -1247,7 +1382,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15 m/s²"
       ],
       "solution": "a=F/m=12 m/s². Answer: 12 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-11",
@@ -1266,7 +1404,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16.25 m/s²"
       ],
       "solution": "a=F/m=13 m/s². Answer: 13 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-12",
@@ -1285,7 +1426,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "17.5 m/s²"
       ],
       "solution": "a=F/m=14 m/s². Answer: 14 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-13",
@@ -1304,7 +1448,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18.75 m/s²"
       ],
       "solution": "a=F/m=15 m/s². Answer: 15 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-14",
@@ -1323,7 +1470,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20 m/s²"
       ],
       "solution": "a=F/m=16 m/s². Answer: 16 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-15",
@@ -1342,7 +1492,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "21.25 m/s²"
       ],
       "solution": "a=F/m=17 m/s². Answer: 17 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-16",
@@ -1361,7 +1514,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22.5 m/s²"
       ],
       "solution": "a=F/m=18 m/s². Answer: 18 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-17",
@@ -1380,7 +1536,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "23.75 m/s²"
       ],
       "solution": "a=F/m=19 m/s². Answer: 19 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-3-18",
@@ -1399,7 +1558,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25 m/s²"
       ],
       "solution": "a=F/m=20 m/s². Answer: 20 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=F/m",
+      "formulaApplication": "Acceleration from net force and mass."
     },
     {
       "id": "ve-stage-mech-4-1",
@@ -1418,7 +1580,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3.75 m/s²"
       ],
       "solution": "Fnet=24−12=12 N; a=Fnet/m=3. Answer: 3 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-2",
@@ -1437,7 +1602,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5 m/s²"
       ],
       "solution": "Fnet=40−20=20 N; a=Fnet/m=4. Answer: 4 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-3",
@@ -1456,7 +1624,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6.25 m/s²"
       ],
       "solution": "Fnet=60−30=30 N; a=Fnet/m=5. Answer: 5 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-4",
@@ -1475,7 +1646,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7.5 m/s²"
       ],
       "solution": "Fnet=84−42=42 N; a=Fnet/m=6. Answer: 6 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-5",
@@ -1494,7 +1668,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "8.75 m/s²"
       ],
       "solution": "Fnet=112−56=56 N; a=Fnet/m=7. Answer: 7 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-6",
@@ -1513,7 +1690,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10 m/s²"
       ],
       "solution": "Fnet=144−72=72 N; a=Fnet/m=8. Answer: 8 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-7",
@@ -1532,7 +1712,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "11.25 m/s²"
       ],
       "solution": "Fnet=180−90=90 N; a=Fnet/m=9. Answer: 9 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-8",
@@ -1551,7 +1734,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12.5 m/s²"
       ],
       "solution": "Fnet=220−110=110 N; a=Fnet/m=10. Answer: 10 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-9",
@@ -1570,7 +1756,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13.75 m/s²"
       ],
       "solution": "Fnet=264−132=132 N; a=Fnet/m=11. Answer: 11 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-10",
@@ -1589,7 +1778,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15 m/s²"
       ],
       "solution": "Fnet=312−156=156 N; a=Fnet/m=12. Answer: 12 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-11",
@@ -1608,7 +1800,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16.25 m/s²"
       ],
       "solution": "Fnet=364−182=182 N; a=Fnet/m=13. Answer: 13 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-12",
@@ -1627,7 +1822,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "17.5 m/s²"
       ],
       "solution": "Fnet=420−210=210 N; a=Fnet/m=14. Answer: 14 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-13",
@@ -1646,7 +1844,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18.75 m/s²"
       ],
       "solution": "Fnet=480−240=240 N; a=Fnet/m=15. Answer: 15 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-14",
@@ -1665,7 +1866,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20 m/s²"
       ],
       "solution": "Fnet=544−272=272 N; a=Fnet/m=16. Answer: 16 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-15",
@@ -1684,7 +1888,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "21.25 m/s²"
       ],
       "solution": "Fnet=612−306=306 N; a=Fnet/m=17. Answer: 17 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-16",
@@ -1703,7 +1910,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22.5 m/s²"
       ],
       "solution": "Fnet=684−342=342 N; a=Fnet/m=18. Answer: 18 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-17",
@@ -1722,7 +1932,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "23.75 m/s²"
       ],
       "solution": "Fnet=760−380=380 N; a=Fnet/m=19. Answer: 19 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-4-18",
@@ -1741,7 +1954,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25 m/s²"
       ],
       "solution": "Fnet=840−420=420 N; a=Fnet/m=20. Answer: 20 m/s²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Newton's second law",
+      "formula": "a=(F_push−F_friction)/m",
+      "formulaApplication": "Collinear opposing horizontal forces."
     },
     {
       "id": "ve-stage-mech-5-1",
@@ -1760,7 +1976,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "90 J"
       ],
       "solution": "Net work=(24−12)×6=72 J. By work–energy, this equals final KE. Answer: 72 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-2",
@@ -1779,7 +1998,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "175 J"
       ],
       "solution": "Net work=(40−20)×7=140 J. By work–energy, this equals final KE. Answer: 140 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-3",
@@ -1798,7 +2020,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "300 J"
       ],
       "solution": "Net work=(60−30)×8=240 J. By work–energy, this equals final KE. Answer: 240 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-4",
@@ -1817,7 +2042,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "472.5 J"
       ],
       "solution": "Net work=(84−42)×9=378 J. By work–energy, this equals final KE. Answer: 378 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-5",
@@ -1836,7 +2064,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "700 J"
       ],
       "solution": "Net work=(112−56)×10=560 J. By work–energy, this equals final KE. Answer: 560 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-6",
@@ -1855,7 +2086,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "990 J"
       ],
       "solution": "Net work=(144−72)×11=792 J. By work–energy, this equals final KE. Answer: 792 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-7",
@@ -1874,7 +2108,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1350 J"
       ],
       "solution": "Net work=(180−90)×12=1080 J. By work–energy, this equals final KE. Answer: 1080 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-8",
@@ -1893,7 +2130,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1787.5 J"
       ],
       "solution": "Net work=(220−110)×13=1430 J. By work–energy, this equals final KE. Answer: 1430 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-9",
@@ -1912,7 +2152,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2310 J"
       ],
       "solution": "Net work=(264−132)×14=1848 J. By work–energy, this equals final KE. Answer: 1848 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-10",
@@ -1931,7 +2174,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2925 J"
       ],
       "solution": "Net work=(312−156)×15=2340 J. By work–energy, this equals final KE. Answer: 2340 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-11",
@@ -1950,7 +2196,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3640 J"
       ],
       "solution": "Net work=(364−182)×16=2912 J. By work–energy, this equals final KE. Answer: 2912 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-12",
@@ -1969,7 +2218,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4462.5 J"
       ],
       "solution": "Net work=(420−210)×17=3570 J. By work–energy, this equals final KE. Answer: 3570 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-13",
@@ -1988,7 +2240,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5400 J"
       ],
       "solution": "Net work=(480−240)×18=4320 J. By work–energy, this equals final KE. Answer: 4320 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-14",
@@ -2007,7 +2262,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6460 J"
       ],
       "solution": "Net work=(544−272)×19=5168 J. By work–energy, this equals final KE. Answer: 5168 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-15",
@@ -2026,7 +2284,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7650 J"
       ],
       "solution": "Net work=(612−306)×20=6120 J. By work–energy, this equals final KE. Answer: 6120 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-16",
@@ -2045,7 +2306,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "8977.5 J"
       ],
       "solution": "Net work=(684−342)×21=7182 J. By work–energy, this equals final KE. Answer: 7182 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-17",
@@ -2064,7 +2328,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10450 J"
       ],
       "solution": "Net work=(760−380)×22=8360 J. By work–energy, this equals final KE. Answer: 8360 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-mech-5-18",
@@ -2083,7 +2350,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12075 J"
       ],
       "solution": "Net work=(840−420)×23=9660 J. By work–energy, this equals final KE. Answer: 9660 J",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Work–energy theorem",
+      "formula": "ΔKE=(F_push−F_friction)d",
+      "formulaApplication": "Constant opposing forces along displacement."
     },
     {
       "id": "ve-stage-econ-1-1",
@@ -2102,7 +2372,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1375 PHP"
       ],
       "solution": "I=P×0.10=1100 PHP. Answer: 1100 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-2",
@@ -2121,7 +2394,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1500 PHP"
       ],
       "solution": "I=P×0.10=1200 PHP. Answer: 1200 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-3",
@@ -2140,7 +2416,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1625 PHP"
       ],
       "solution": "I=P×0.10=1300 PHP. Answer: 1300 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-4",
@@ -2159,7 +2438,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1750 PHP"
       ],
       "solution": "I=P×0.10=1400 PHP. Answer: 1400 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-5",
@@ -2178,7 +2460,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1875 PHP"
       ],
       "solution": "I=P×0.10=1500 PHP. Answer: 1500 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-6",
@@ -2197,7 +2482,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2000 PHP"
       ],
       "solution": "I=P×0.10=1600 PHP. Answer: 1600 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-7",
@@ -2216,7 +2504,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2125 PHP"
       ],
       "solution": "I=P×0.10=1700 PHP. Answer: 1700 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-8",
@@ -2235,7 +2526,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2250 PHP"
       ],
       "solution": "I=P×0.10=1800 PHP. Answer: 1800 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-9",
@@ -2254,7 +2548,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2375 PHP"
       ],
       "solution": "I=P×0.10=1900 PHP. Answer: 1900 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-10",
@@ -2273,7 +2570,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2500 PHP"
       ],
       "solution": "I=P×0.10=2000 PHP. Answer: 2000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-11",
@@ -2292,7 +2592,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2625 PHP"
       ],
       "solution": "I=P×0.10=2100 PHP. Answer: 2100 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-12",
@@ -2311,7 +2614,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2750 PHP"
       ],
       "solution": "I=P×0.10=2200 PHP. Answer: 2200 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-13",
@@ -2330,7 +2636,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2875 PHP"
       ],
       "solution": "I=P×0.10=2300 PHP. Answer: 2300 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-14",
@@ -2349,7 +2658,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3000 PHP"
       ],
       "solution": "I=P×0.10=2400 PHP. Answer: 2400 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-15",
@@ -2368,7 +2680,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3125 PHP"
       ],
       "solution": "I=P×0.10=2500 PHP. Answer: 2500 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-16",
@@ -2387,7 +2702,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3250 PHP"
       ],
       "solution": "I=P×0.10=2600 PHP. Answer: 2600 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-17",
@@ -2406,7 +2724,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3375 PHP"
       ],
       "solution": "I=P×0.10=2700 PHP. Answer: 2700 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-1-18",
@@ -2425,7 +2746,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3500 PHP"
       ],
       "solution": "I=P×0.10=2800 PHP. Answer: 2800 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-1",
@@ -2444,7 +2768,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3875 PHP"
       ],
       "solution": "I=31000×0.10=3100 PHP. Answer: 3100 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-2",
@@ -2463,7 +2790,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4000 PHP"
       ],
       "solution": "I=32000×0.10=3200 PHP. Answer: 3200 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-3",
@@ -2482,7 +2812,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4125 PHP"
       ],
       "solution": "I=33000×0.10=3300 PHP. Answer: 3300 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-4",
@@ -2501,7 +2834,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4250 PHP"
       ],
       "solution": "I=34000×0.10=3400 PHP. Answer: 3400 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-5",
@@ -2520,7 +2856,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4375 PHP"
       ],
       "solution": "I=35000×0.10=3500 PHP. Answer: 3500 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-6",
@@ -2539,7 +2878,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4500 PHP"
       ],
       "solution": "I=36000×0.10=3600 PHP. Answer: 3600 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-7",
@@ -2558,7 +2900,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4625 PHP"
       ],
       "solution": "I=37000×0.10=3700 PHP. Answer: 3700 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-8",
@@ -2577,7 +2922,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4750 PHP"
       ],
       "solution": "I=38000×0.10=3800 PHP. Answer: 3800 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-9",
@@ -2596,7 +2944,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4875 PHP"
       ],
       "solution": "I=39000×0.10=3900 PHP. Answer: 3900 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-10",
@@ -2615,7 +2966,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5000 PHP"
       ],
       "solution": "I=40000×0.10=4000 PHP. Answer: 4000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-11",
@@ -2634,7 +2988,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5125 PHP"
       ],
       "solution": "I=41000×0.10=4100 PHP. Answer: 4100 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-12",
@@ -2653,7 +3010,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5250 PHP"
       ],
       "solution": "I=42000×0.10=4200 PHP. Answer: 4200 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-13",
@@ -2672,7 +3032,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5375 PHP"
       ],
       "solution": "I=43000×0.10=4300 PHP. Answer: 4300 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-14",
@@ -2691,7 +3054,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5500 PHP"
       ],
       "solution": "I=44000×0.10=4400 PHP. Answer: 4400 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-15",
@@ -2710,7 +3076,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5625 PHP"
       ],
       "solution": "I=45000×0.10=4500 PHP. Answer: 4500 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-16",
@@ -2729,7 +3098,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5750 PHP"
       ],
       "solution": "I=46000×0.10=4600 PHP. Answer: 4600 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-17",
@@ -2748,7 +3120,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5875 PHP"
       ],
       "solution": "I=47000×0.10=4700 PHP. Answer: 4700 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-2-18",
@@ -2767,7 +3142,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6000 PHP"
       ],
       "solution": "I=48000×0.10=4800 PHP. Answer: 4800 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "I=Pit",
+      "formulaApplication": "Interest on original principal."
     },
     {
       "id": "ve-stage-econ-3-1",
@@ -2786,7 +3164,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13750 PHP"
       ],
       "solution": "P=I/0.10=11000 PHP. Answer: 11000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-2",
@@ -2805,7 +3186,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15000 PHP"
       ],
       "solution": "P=I/0.10=12000 PHP. Answer: 12000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-3",
@@ -2824,7 +3208,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16250 PHP"
       ],
       "solution": "P=I/0.10=13000 PHP. Answer: 13000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-4",
@@ -2843,7 +3230,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "17500 PHP"
       ],
       "solution": "P=I/0.10=14000 PHP. Answer: 14000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-5",
@@ -2862,7 +3252,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18750 PHP"
       ],
       "solution": "P=I/0.10=15000 PHP. Answer: 15000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-6",
@@ -2881,7 +3274,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20000 PHP"
       ],
       "solution": "P=I/0.10=16000 PHP. Answer: 16000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-7",
@@ -2900,7 +3296,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "21250 PHP"
       ],
       "solution": "P=I/0.10=17000 PHP. Answer: 17000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-8",
@@ -2919,7 +3318,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22500 PHP"
       ],
       "solution": "P=I/0.10=18000 PHP. Answer: 18000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-9",
@@ -2938,7 +3340,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "23750 PHP"
       ],
       "solution": "P=I/0.10=19000 PHP. Answer: 19000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-10",
@@ -2957,7 +3362,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25000 PHP"
       ],
       "solution": "P=I/0.10=20000 PHP. Answer: 20000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-11",
@@ -2976,7 +3384,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "26250 PHP"
       ],
       "solution": "P=I/0.10=21000 PHP. Answer: 21000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-12",
@@ -2995,7 +3406,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "27500 PHP"
       ],
       "solution": "P=I/0.10=22000 PHP. Answer: 22000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-13",
@@ -3014,7 +3428,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "28750 PHP"
       ],
       "solution": "P=I/0.10=23000 PHP. Answer: 23000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-14",
@@ -3033,7 +3450,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "30000 PHP"
       ],
       "solution": "P=I/0.10=24000 PHP. Answer: 24000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-15",
@@ -3052,7 +3472,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "31250 PHP"
       ],
       "solution": "P=I/0.10=25000 PHP. Answer: 25000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-16",
@@ -3071,7 +3494,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "32500 PHP"
       ],
       "solution": "P=I/0.10=26000 PHP. Answer: 26000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-17",
@@ -3090,7 +3516,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "33750 PHP"
       ],
       "solution": "P=I/0.10=27000 PHP. Answer: 27000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-3-18",
@@ -3109,7 +3538,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "35000 PHP"
       ],
       "solution": "P=I/0.10=28000 PHP. Answer: 28000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Simple interest",
+      "formula": "P=I/(it)",
+      "formulaApplication": "Recover principal from known simple interest."
     },
     {
       "id": "ve-stage-econ-4-1",
@@ -3128,7 +3560,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18301.25 PHP"
       ],
       "solution": "F=11000(1.10)^3. Answer: 14641 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-2",
@@ -3147,7 +3582,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "21961.5 PHP"
       ],
       "solution": "F=12000(1.10)^4. Answer: 17569.2 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-3",
@@ -3166,7 +3604,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "19662.5 PHP"
       ],
       "solution": "F=13000(1.10)^2. Answer: 15730 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-4",
@@ -3185,7 +3626,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "23292.5 PHP"
       ],
       "solution": "F=14000(1.10)^3. Answer: 18634 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-5",
@@ -3204,7 +3648,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "27451.875 PHP"
       ],
       "solution": "F=15000(1.10)^4. Answer: 21961.5 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-6",
@@ -3223,7 +3670,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "24200 PHP"
       ],
       "solution": "F=16000(1.10)^2. Answer: 19360 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-7",
@@ -3242,7 +3692,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "28283.75 PHP"
       ],
       "solution": "F=17000(1.10)^3. Answer: 22627 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-8",
@@ -3261,7 +3714,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "32942.25 PHP"
       ],
       "solution": "F=18000(1.10)^4. Answer: 26353.8 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-9",
@@ -3280,7 +3736,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "28737.5 PHP"
       ],
       "solution": "F=19000(1.10)^2. Answer: 22990 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-10",
@@ -3299,7 +3758,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "33275 PHP"
       ],
       "solution": "F=20000(1.10)^3. Answer: 26620 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-11",
@@ -3318,7 +3780,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "38432.625 PHP"
       ],
       "solution": "F=21000(1.10)^4. Answer: 30746.1 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-12",
@@ -3337,7 +3802,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "33275 PHP"
       ],
       "solution": "F=22000(1.10)^2. Answer: 26620 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-13",
@@ -3356,7 +3824,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "38266.25 PHP"
       ],
       "solution": "F=23000(1.10)^3. Answer: 30613 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-14",
@@ -3375,7 +3846,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "43923 PHP"
       ],
       "solution": "F=24000(1.10)^4. Answer: 35138.4 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-15",
@@ -3394,7 +3868,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "37812.5 PHP"
       ],
       "solution": "F=25000(1.10)^2. Answer: 30250 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-16",
@@ -3413,7 +3890,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "43257.5 PHP"
       ],
       "solution": "F=26000(1.10)^3. Answer: 34606 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-17",
@@ -3432,7 +3912,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "49413.375 PHP"
       ],
       "solution": "F=27000(1.10)^4. Answer: 39530.7 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-4-18",
@@ -3451,7 +3934,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "42350 PHP"
       ],
       "solution": "F=28000(1.10)^2. Answer: 33880 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound interest",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "One initial deposit, fixed effective periodic rate."
     },
     {
       "id": "ve-stage-econ-5-1",
@@ -3470,7 +3956,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "26620 PHP"
       ],
       "solution": "First deposit earns 3 periods, second 2: F=11000(1.10)^3+5500(1.10)^2. Answer: 21296 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-2",
@@ -3489,7 +3978,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "31944 PHP"
       ],
       "solution": "First deposit earns 4 periods, second 3: F=12000(1.10)^4+6000(1.10)^3. Answer: 25555.2 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-3",
@@ -3508,7 +4000,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "28600 PHP"
       ],
       "solution": "First deposit earns 2 periods, second 1: F=13000(1.10)^2+6500(1.10)^1. Answer: 22880 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-4",
@@ -3527,7 +4022,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "33880 PHP"
       ],
       "solution": "First deposit earns 3 periods, second 2: F=14000(1.10)^3+7000(1.10)^2. Answer: 27104 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-5",
@@ -3546,7 +4044,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "39930 PHP"
       ],
       "solution": "First deposit earns 4 periods, second 3: F=15000(1.10)^4+7500(1.10)^3. Answer: 31944 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-6",
@@ -3565,7 +4066,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "35200 PHP"
       ],
       "solution": "First deposit earns 2 periods, second 1: F=16000(1.10)^2+8000(1.10)^1. Answer: 28160 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-7",
@@ -3584,7 +4088,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "41140 PHP"
       ],
       "solution": "First deposit earns 3 periods, second 2: F=17000(1.10)^3+8500(1.10)^2. Answer: 32912 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-8",
@@ -3603,7 +4110,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "47916 PHP"
       ],
       "solution": "First deposit earns 4 periods, second 3: F=18000(1.10)^4+9000(1.10)^3. Answer: 38332.8 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-9",
@@ -3622,7 +4132,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "41800 PHP"
       ],
       "solution": "First deposit earns 2 periods, second 1: F=19000(1.10)^2+9500(1.10)^1. Answer: 33440 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-10",
@@ -3641,7 +4154,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "48400 PHP"
       ],
       "solution": "First deposit earns 3 periods, second 2: F=20000(1.10)^3+10000(1.10)^2. Answer: 38720 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-11",
@@ -3660,7 +4176,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "55902 PHP"
       ],
       "solution": "First deposit earns 4 periods, second 3: F=21000(1.10)^4+10500(1.10)^3. Answer: 44721.6 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-12",
@@ -3679,7 +4198,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "48400 PHP"
       ],
       "solution": "First deposit earns 2 periods, second 1: F=22000(1.10)^2+11000(1.10)^1. Answer: 38720 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-13",
@@ -3698,7 +4220,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "55660 PHP"
       ],
       "solution": "First deposit earns 3 periods, second 2: F=23000(1.10)^3+11500(1.10)^2. Answer: 44528 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-14",
@@ -3717,7 +4242,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "63888 PHP"
       ],
       "solution": "First deposit earns 4 periods, second 3: F=24000(1.10)^4+12000(1.10)^3. Answer: 51110.4 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-15",
@@ -3736,7 +4264,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "55000 PHP"
       ],
       "solution": "First deposit earns 2 periods, second 1: F=25000(1.10)^2+12500(1.10)^1. Answer: 44000 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-16",
@@ -3755,7 +4286,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "62920 PHP"
       ],
       "solution": "First deposit earns 3 periods, second 2: F=26000(1.10)^3+13000(1.10)^2. Answer: 50336 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-17",
@@ -3774,7 +4308,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "71874 PHP"
       ],
       "solution": "First deposit earns 4 periods, second 3: F=27000(1.10)^4+13500(1.10)^3. Answer: 57499.2 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-econ-5-18",
@@ -3793,7 +4330,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "61600 PHP"
       ],
       "solution": "First deposit earns 2 periods, second 1: F=28000(1.10)^2+14000(1.10)^1. Answer: 49280 PHP",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Compound cash-flow accumulation",
+      "formula": "F=ΣP_k(1+i)^(n−k)",
+      "formulaApplication": "Move deposits to the same future date."
     },
     {
       "id": "ve-stage-fluid-1-1",
@@ -3812,7 +4352,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.099 m³/s"
       ],
       "solution": "Q=Av=0.03×3. Answer: 0.09 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-2",
@@ -3831,7 +4374,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.176 m³/s"
       ],
       "solution": "Q=Av=0.04×4. Answer: 0.16 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-3",
@@ -3850,7 +4396,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.275 m³/s"
       ],
       "solution": "Q=Av=0.05×5. Answer: 0.25 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-4",
@@ -3869,7 +4418,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.396 m³/s"
       ],
       "solution": "Q=Av=0.06×6. Answer: 0.36 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-5",
@@ -3888,7 +4440,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.539 m³/s"
       ],
       "solution": "Q=Av=0.07×7. Answer: 0.49 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-6",
@@ -3907,7 +4462,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.704 m³/s"
       ],
       "solution": "Q=Av=0.08×8. Answer: 0.64 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-7",
@@ -3926,7 +4484,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.891 m³/s"
       ],
       "solution": "Q=Av=0.09×9. Answer: 0.81 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-8",
@@ -3945,7 +4506,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1.25 m³/s"
       ],
       "solution": "Q=Av=0.1×10. Answer: 1 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-9",
@@ -3964,7 +4528,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1.5125 m³/s"
       ],
       "solution": "Q=Av=0.11×11. Answer: 1.21 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-10",
@@ -3983,7 +4550,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1.8 m³/s"
       ],
       "solution": "Q=Av=0.12×12. Answer: 1.44 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-11",
@@ -4002,7 +4572,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.1125 m³/s"
       ],
       "solution": "Q=Av=0.13×13. Answer: 1.69 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-12",
@@ -4021,7 +4594,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.45 m³/s"
       ],
       "solution": "Q=Av=0.14×14. Answer: 1.96 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-13",
@@ -4040,7 +4616,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.8125 m³/s"
       ],
       "solution": "Q=Av=0.15×15. Answer: 2.25 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-14",
@@ -4059,7 +4638,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3.2 m³/s"
       ],
       "solution": "Q=Av=0.16×16. Answer: 2.56 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-15",
@@ -4078,7 +4660,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3.6125 m³/s"
       ],
       "solution": "Q=Av=0.17×17. Answer: 2.89 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-16",
@@ -4097,7 +4682,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4.05 m³/s"
       ],
       "solution": "Q=Av=0.18×18. Answer: 3.24 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-17",
@@ -4116,7 +4704,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4.5125 m³/s"
       ],
       "solution": "Q=Av=0.19×19. Answer: 3.61 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-1-18",
@@ -4135,7 +4726,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5 m³/s"
       ],
       "solution": "Q=Av=0.2×20. Answer: 4 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-1",
@@ -4154,7 +4748,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6.6125 m³/s"
       ],
       "solution": "Q=Av=5.2900 m³/s. Answer: 5.29 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-2",
@@ -4173,7 +4770,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7.2 m³/s"
       ],
       "solution": "Q=Av=5.7600 m³/s. Answer: 5.76 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-3",
@@ -4192,7 +4792,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7.8125 m³/s"
       ],
       "solution": "Q=Av=6.2500 m³/s. Answer: 6.25 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-4",
@@ -4211,7 +4814,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "8.45 m³/s"
       ],
       "solution": "Q=Av=6.7600 m³/s. Answer: 6.76 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-5",
@@ -4230,7 +4836,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "9.1125 m³/s"
       ],
       "solution": "Q=Av=7.2900 m³/s. Answer: 7.29 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-6",
@@ -4249,7 +4858,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "9.8 m³/s"
       ],
       "solution": "Q=Av=7.8400 m³/s. Answer: 7.84 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-7",
@@ -4268,7 +4880,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10.5125 m³/s"
       ],
       "solution": "Q=Av=8.4100 m³/s. Answer: 8.41 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-8",
@@ -4287,7 +4902,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "11.25 m³/s"
       ],
       "solution": "Q=Av=9.0000 m³/s. Answer: 9 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-9",
@@ -4306,7 +4924,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12.0125 m³/s"
       ],
       "solution": "Q=Av=9.6100 m³/s. Answer: 9.61 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-10",
@@ -4325,7 +4946,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12.8 m³/s"
       ],
       "solution": "Q=Av=10.2400 m³/s. Answer: 10.24 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-11",
@@ -4344,7 +4968,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13.6125 m³/s"
       ],
       "solution": "Q=Av=10.8900 m³/s. Answer: 10.89 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-12",
@@ -4363,7 +4990,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "14.45 m³/s"
       ],
       "solution": "Q=Av=11.5600 m³/s. Answer: 11.56 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-13",
@@ -4382,7 +5012,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15.3125 m³/s"
       ],
       "solution": "Q=Av=12.2500 m³/s. Answer: 12.25 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-14",
@@ -4401,7 +5034,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16.2 m³/s"
       ],
       "solution": "Q=Av=12.9600 m³/s. Answer: 12.96 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-15",
@@ -4420,7 +5056,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "17.1125 m³/s"
       ],
       "solution": "Q=Av=13.6900 m³/s. Answer: 13.69 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-16",
@@ -4439,7 +5078,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18.05 m³/s"
       ],
       "solution": "Q=Av=14.4400 m³/s. Answer: 14.44 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-17",
@@ -4458,7 +5100,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "19.0125 m³/s"
       ],
       "solution": "Q=Av=15.2100 m³/s. Answer: 15.21 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-2-18",
@@ -4477,7 +5122,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20 m³/s"
       ],
       "solution": "Q=Av=16.0000 m³/s. Answer: 16 m³/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "Q=Av",
+      "formulaApplication": "Mean normal speed through cross section."
     },
     {
       "id": "ve-stage-fluid-3-1",
@@ -4496,7 +5144,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3.75 m/s"
       ],
       "solution": "v=Q/A=3 m/s. Answer: 3 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-2",
@@ -4515,7 +5166,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5 m/s"
       ],
       "solution": "v=Q/A=4 m/s. Answer: 4 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-3",
@@ -4534,7 +5188,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6.25 m/s"
       ],
       "solution": "v=Q/A=5 m/s. Answer: 5 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-4",
@@ -4553,7 +5210,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7.5 m/s"
       ],
       "solution": "v=Q/A=6 m/s. Answer: 6 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-5",
@@ -4572,7 +5232,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "8.75 m/s"
       ],
       "solution": "v=Q/A=7 m/s. Answer: 7 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-6",
@@ -4591,7 +5254,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10 m/s"
       ],
       "solution": "v=Q/A=8 m/s. Answer: 8 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-7",
@@ -4610,7 +5276,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "11.25 m/s"
       ],
       "solution": "v=Q/A=9 m/s. Answer: 9 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-8",
@@ -4629,7 +5298,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12.5 m/s"
       ],
       "solution": "v=Q/A=10 m/s. Answer: 10 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-9",
@@ -4648,7 +5320,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13.75 m/s"
       ],
       "solution": "v=Q/A=11 m/s. Answer: 11 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-10",
@@ -4667,7 +5342,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15 m/s"
       ],
       "solution": "v=Q/A=12 m/s. Answer: 12 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-11",
@@ -4686,7 +5364,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16.25 m/s"
       ],
       "solution": "v=Q/A=13 m/s. Answer: 13 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-12",
@@ -4705,7 +5386,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "17.5 m/s"
       ],
       "solution": "v=Q/A=14 m/s. Answer: 14 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-13",
@@ -4724,7 +5408,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18.75 m/s"
       ],
       "solution": "v=Q/A=15 m/s. Answer: 15 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-14",
@@ -4743,7 +5430,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20 m/s"
       ],
       "solution": "v=Q/A=16 m/s. Answer: 16 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-15",
@@ -4762,7 +5452,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "21.25 m/s"
       ],
       "solution": "v=Q/A=17 m/s. Answer: 17 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-16",
@@ -4781,7 +5474,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22.5 m/s"
       ],
       "solution": "v=Q/A=18 m/s. Answer: 18 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-17",
@@ -4800,7 +5496,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "23.75 m/s"
       ],
       "solution": "v=Q/A=19 m/s. Answer: 19 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-3-18",
@@ -4819,7 +5518,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25 m/s"
       ],
       "solution": "v=Q/A=20 m/s. Answer: 20 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Volume flow rate",
+      "formula": "v=Q/A",
+      "formulaApplication": "Mean speed from volume flow and area."
     },
     {
       "id": "ve-stage-fluid-4-1",
@@ -4838,7 +5540,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7.5 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=6 m/s. Answer: 6 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-2",
@@ -4857,7 +5562,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=8 m/s. Answer: 8 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-3",
@@ -4876,7 +5584,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12.5 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=10 m/s. Answer: 10 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-4",
@@ -4895,7 +5606,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=12 m/s. Answer: 12 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-5",
@@ -4914,7 +5628,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "17.5 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=14 m/s. Answer: 14 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-6",
@@ -4933,7 +5650,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=16 m/s. Answer: 16 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-7",
@@ -4952,7 +5672,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22.5 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=18 m/s. Answer: 18 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-8",
@@ -4971,7 +5694,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=20 m/s. Answer: 20 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-9",
@@ -4990,7 +5716,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "27.5 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=22 m/s. Answer: 22 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-10",
@@ -5009,7 +5738,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "30 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=24 m/s. Answer: 24 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-11",
@@ -5028,7 +5760,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "32.5 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=26 m/s. Answer: 26 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-12",
@@ -5047,7 +5782,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "35 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=28 m/s. Answer: 28 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-13",
@@ -5066,7 +5804,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "37.5 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=30 m/s. Answer: 30 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-14",
@@ -5085,7 +5826,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "40 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=32 m/s. Answer: 32 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-15",
@@ -5104,7 +5848,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "42.5 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=34 m/s. Answer: 34 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-16",
@@ -5123,7 +5870,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "45 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=36 m/s. Answer: 36 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-17",
@@ -5142,7 +5892,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "47.5 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=38 m/s. Answer: 38 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-4-18",
@@ -5161,7 +5914,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "50 m/s"
       ],
       "solution": "A₁v₁=A₂v₂; v₂=2v₁=40 m/s. Answer: 40 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity equation",
+      "formula": "A₁v₁=A₂v₂",
+      "formulaApplication": "Steady incompressible flow, no branch or leak."
     },
     {
       "id": "ve-stage-fluid-5-1",
@@ -5180,7 +5936,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5.625 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=4.5 m/s. Answer: 4.5 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-2",
@@ -5199,7 +5958,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7.5 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=6 m/s. Answer: 6 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-3",
@@ -5218,7 +5980,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "9.375 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=7.5 m/s. Answer: 7.5 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-4",
@@ -5237,7 +6002,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "11.25 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=9 m/s. Answer: 9 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-5",
@@ -5256,7 +6024,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13.125 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=10.5 m/s. Answer: 10.5 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-6",
@@ -5275,7 +6046,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=12 m/s. Answer: 12 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-7",
@@ -5294,7 +6068,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16.875 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=13.5 m/s. Answer: 13.5 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-8",
@@ -5313,7 +6090,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18.75 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=15 m/s. Answer: 15 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-9",
@@ -5332,7 +6112,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20.625 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=16.5 m/s. Answer: 16.5 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-10",
@@ -5351,7 +6134,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22.5 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=18 m/s. Answer: 18 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-11",
@@ -5370,7 +6156,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "24.375 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=19.5 m/s. Answer: 19.5 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-12",
@@ -5389,7 +6178,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "26.25 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=21 m/s. Answer: 21 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-13",
@@ -5408,7 +6200,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "28.125 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=22.5 m/s. Answer: 22.5 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-14",
@@ -5427,7 +6222,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "30 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=24 m/s. Answer: 24 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-15",
@@ -5446,7 +6244,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "31.875 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=25.5 m/s. Answer: 25.5 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-16",
@@ -5465,7 +6266,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "33.75 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=27 m/s. Answer: 27 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-17",
@@ -5484,7 +6288,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "35.625 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=28.5 m/s. Answer: 28.5 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-fluid-5-18",
@@ -5503,7 +6310,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "37.5 m/s"
       ],
       "solution": "Q₂=0.75Av; v₂=Q₂/(A/2)=1.5v=30 m/s. Answer: 30 m/s",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Continuity at a junction",
+      "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
+      "formulaApplication": "Steady incompressible branch flow."
     },
     {
       "id": "ve-stage-theory-esas-mech-1",
@@ -8570,7 +9380,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3.75"
       ],
       "solution": "x=(18−6)/4=3. Answer: 3",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-2",
@@ -8589,7 +9402,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5"
       ],
       "solution": "x=(27−7)/5=4. Answer: 4",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-3",
@@ -8608,7 +9424,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6.25"
       ],
       "solution": "x=(38−8)/6=5. Answer: 5",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-4",
@@ -8627,7 +9446,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7.5"
       ],
       "solution": "x=(51−9)/7=6. Answer: 6",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-5",
@@ -8646,7 +9468,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "8.75"
       ],
       "solution": "x=(66−10)/8=7. Answer: 7",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-6",
@@ -8665,7 +9490,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10"
       ],
       "solution": "x=(83−11)/9=8. Answer: 8",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-7",
@@ -8684,7 +9512,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "11.25"
       ],
       "solution": "x=(102−12)/10=9. Answer: 9",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-8",
@@ -8703,7 +9534,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12.5"
       ],
       "solution": "x=(123−13)/11=10. Answer: 10",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-9",
@@ -8722,7 +9556,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13.75"
       ],
       "solution": "x=(146−14)/12=11. Answer: 11",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-10",
@@ -8741,7 +9578,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15"
       ],
       "solution": "x=(171−15)/13=12. Answer: 12",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-11",
@@ -8760,7 +9600,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16.25"
       ],
       "solution": "x=(198−16)/14=13. Answer: 13",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-12",
@@ -8779,7 +9622,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "17.5"
       ],
       "solution": "x=(227−17)/15=14. Answer: 14",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-13",
@@ -8798,7 +9644,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18.75"
       ],
       "solution": "x=(258−18)/16=15. Answer: 15",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-14",
@@ -8817,7 +9666,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20"
       ],
       "solution": "x=(291−19)/17=16. Answer: 16",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-15",
@@ -8836,7 +9688,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "21.25"
       ],
       "solution": "x=(326−20)/18=17. Answer: 17",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-16",
@@ -8855,7 +9710,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22.5"
       ],
       "solution": "x=(363−21)/19=18. Answer: 18",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-17",
@@ -8874,7 +9732,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "23.75"
       ],
       "solution": "x=(402−22)/20=19. Answer: 19",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-1-18",
@@ -8893,7 +9754,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25"
       ],
       "solution": "x=(443−23)/21=20. Answer: 20",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-1",
@@ -8912,7 +9776,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "28.75"
       ],
       "solution": "Subtract 26, divide by 24: x=23. Answer: 23",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-2",
@@ -8931,7 +9798,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "30"
       ],
       "solution": "Subtract 27, divide by 25: x=24. Answer: 24",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-3",
@@ -8950,7 +9820,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "31.25"
       ],
       "solution": "Subtract 28, divide by 26: x=25. Answer: 25",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-4",
@@ -8969,7 +9842,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "32.5"
       ],
       "solution": "Subtract 29, divide by 27: x=26. Answer: 26",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-5",
@@ -8988,7 +9864,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "33.75"
       ],
       "solution": "Subtract 30, divide by 28: x=27. Answer: 27",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-6",
@@ -9007,7 +9886,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "35"
       ],
       "solution": "Subtract 31, divide by 29: x=28. Answer: 28",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-7",
@@ -9026,7 +9908,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "36.25"
       ],
       "solution": "Subtract 32, divide by 30: x=29. Answer: 29",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-8",
@@ -9045,7 +9930,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "37.5"
       ],
       "solution": "Subtract 33, divide by 31: x=30. Answer: 30",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-9",
@@ -9064,7 +9952,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "38.75"
       ],
       "solution": "Subtract 34, divide by 32: x=31. Answer: 31",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-10",
@@ -9083,7 +9974,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "40"
       ],
       "solution": "Subtract 35, divide by 33: x=32. Answer: 32",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-11",
@@ -9102,7 +9996,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "41.25"
       ],
       "solution": "Subtract 36, divide by 34: x=33. Answer: 33",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-12",
@@ -9121,7 +10018,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "42.5"
       ],
       "solution": "Subtract 37, divide by 35: x=34. Answer: 34",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-13",
@@ -9140,7 +10040,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "43.75"
       ],
       "solution": "Subtract 38, divide by 36: x=35. Answer: 35",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-14",
@@ -9159,7 +10062,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "45"
       ],
       "solution": "Subtract 39, divide by 37: x=36. Answer: 36",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-15",
@@ -9178,7 +10084,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "46.25"
       ],
       "solution": "Subtract 40, divide by 38: x=37. Answer: 37",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-16",
@@ -9197,7 +10106,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "47.5"
       ],
       "solution": "Subtract 41, divide by 39: x=38. Answer: 38",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-17",
@@ -9216,7 +10128,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "48.75"
       ],
       "solution": "Subtract 42, divide by 40: x=39. Answer: 39",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-2-18",
@@ -9235,7 +10150,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "50"
       ],
       "solution": "Subtract 43, divide by 41: x=40. Answer: 40",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "x=(c−b)/a",
+      "formulaApplication": "Solve ax+b=c for nonzero a."
     },
     {
       "id": "ve-stage-linear-3-1",
@@ -9254,7 +10172,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5"
       ],
       "solution": "a=(18−6)/3=4. Answer: 4",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-2",
@@ -9273,7 +10194,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6.25"
       ],
       "solution": "a=(27−7)/4=5. Answer: 5",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-3",
@@ -9292,7 +10216,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7.5"
       ],
       "solution": "a=(38−8)/5=6. Answer: 6",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-4",
@@ -9311,7 +10238,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "8.75"
       ],
       "solution": "a=(51−9)/6=7. Answer: 7",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-5",
@@ -9330,7 +10260,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10"
       ],
       "solution": "a=(66−10)/7=8. Answer: 8",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-6",
@@ -9349,7 +10282,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "11.25"
       ],
       "solution": "a=(83−11)/8=9. Answer: 9",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-7",
@@ -9368,7 +10304,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12.5"
       ],
       "solution": "a=(102−12)/9=10. Answer: 10",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-8",
@@ -9387,7 +10326,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13.75"
       ],
       "solution": "a=(123−13)/10=11. Answer: 11",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-9",
@@ -9406,7 +10348,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15"
       ],
       "solution": "a=(146−14)/11=12. Answer: 12",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-10",
@@ -9425,7 +10370,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16.25"
       ],
       "solution": "a=(171−15)/12=13. Answer: 13",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-11",
@@ -9444,7 +10392,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "17.5"
       ],
       "solution": "a=(198−16)/13=14. Answer: 14",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-12",
@@ -9463,7 +10414,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18.75"
       ],
       "solution": "a=(227−17)/14=15. Answer: 15",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-13",
@@ -9482,7 +10436,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20"
       ],
       "solution": "a=(258−18)/15=16. Answer: 16",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-14",
@@ -9501,7 +10458,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "21.25"
       ],
       "solution": "a=(291−19)/16=17. Answer: 17",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-15",
@@ -9520,7 +10480,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22.5"
       ],
       "solution": "a=(326−20)/17=18. Answer: 18",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-16",
@@ -9539,7 +10502,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "23.75"
       ],
       "solution": "a=(363−21)/18=19. Answer: 19",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-17",
@@ -9558,7 +10524,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25"
       ],
       "solution": "a=(402−22)/19=20. Answer: 20",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-3-18",
@@ -9577,7 +10546,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "26.25"
       ],
       "solution": "a=(443−23)/20=21. Answer: 21",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Linear equation",
+      "formula": "a=(c−b)/x",
+      "formulaApplication": "Solve unknown coefficient for nonzero x."
     },
     {
       "id": "ve-stage-linear-4-1",
@@ -9596,7 +10568,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3.75"
       ],
       "solution": "Subtract equations: (4−1)x=9; x=3. Answer: 3",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-2",
@@ -9615,7 +10590,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5"
       ],
       "solution": "Subtract equations: (5−1)x=16; x=4. Answer: 4",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-3",
@@ -9634,7 +10612,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6.25"
       ],
       "solution": "Subtract equations: (6−1)x=25; x=5. Answer: 5",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-4",
@@ -9653,7 +10634,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7.5"
       ],
       "solution": "Subtract equations: (7−1)x=36; x=6. Answer: 6",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-5",
@@ -9672,7 +10656,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "8.75"
       ],
       "solution": "Subtract equations: (8−1)x=49; x=7. Answer: 7",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-6",
@@ -9691,7 +10678,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10"
       ],
       "solution": "Subtract equations: (9−1)x=64; x=8. Answer: 8",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-7",
@@ -9710,7 +10700,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "11.25"
       ],
       "solution": "Subtract equations: (10−1)x=81; x=9. Answer: 9",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-8",
@@ -9729,7 +10722,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12.5"
       ],
       "solution": "Subtract equations: (11−1)x=100; x=10. Answer: 10",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-9",
@@ -9748,7 +10744,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13.75"
       ],
       "solution": "Subtract equations: (12−1)x=121; x=11. Answer: 11",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-10",
@@ -9767,7 +10766,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15"
       ],
       "solution": "Subtract equations: (13−1)x=144; x=12. Answer: 12",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-11",
@@ -9786,7 +10788,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16.25"
       ],
       "solution": "Subtract equations: (14−1)x=169; x=13. Answer: 13",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-12",
@@ -9805,7 +10810,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "17.5"
       ],
       "solution": "Subtract equations: (15−1)x=196; x=14. Answer: 14",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-13",
@@ -9824,7 +10832,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18.75"
       ],
       "solution": "Subtract equations: (16−1)x=225; x=15. Answer: 15",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-14",
@@ -9843,7 +10854,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20"
       ],
       "solution": "Subtract equations: (17−1)x=256; x=16. Answer: 16",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-15",
@@ -9862,7 +10876,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "21.25"
       ],
       "solution": "Subtract equations: (18−1)x=289; x=17. Answer: 17",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-16",
@@ -9881,7 +10898,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22.5"
       ],
       "solution": "Subtract equations: (19−1)x=324; x=18. Answer: 18",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-17",
@@ -9900,7 +10920,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "23.75"
       ],
       "solution": "Subtract equations: (20−1)x=361; x=19. Answer: 19",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-4-18",
@@ -9919,7 +10942,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25"
       ],
       "solution": "Subtract equations: (21−1)x=400; x=20. Answer: 20",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Elimination",
+      "formula": "x=(d−c)/(a−1)",
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
     },
     {
       "id": "ve-stage-linear-5-1",
@@ -9938,7 +10964,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6.25 units"
       ],
       "solution": "L+W=8; LW=(64−34)/2=15; roots of t²−8t+15=0 are 3, 5. Answer: 5 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-2",
@@ -9957,7 +10986,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7.5 units"
       ],
       "solution": "L+W=10; LW=(100−52)/2=24; roots of t²−10t+24=0 are 4, 6. Answer: 6 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-3",
@@ -9976,7 +11008,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "8.75 units"
       ],
       "solution": "L+W=12; LW=(144−74)/2=35; roots of t²−12t+35=0 are 5, 7. Answer: 7 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-4",
@@ -9995,7 +11030,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10 units"
       ],
       "solution": "L+W=14; LW=(196−100)/2=48; roots of t²−14t+48=0 are 6, 8. Answer: 8 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-5",
@@ -10014,7 +11052,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "11.25 units"
       ],
       "solution": "L+W=16; LW=(256−130)/2=63; roots of t²−16t+63=0 are 7, 9. Answer: 9 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-6",
@@ -10033,7 +11074,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12.5 units"
       ],
       "solution": "L+W=18; LW=(324−164)/2=80; roots of t²−18t+80=0 are 8, 10. Answer: 10 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-7",
@@ -10052,7 +11096,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13.75 units"
       ],
       "solution": "L+W=20; LW=(400−202)/2=99; roots of t²−20t+99=0 are 9, 11. Answer: 11 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-8",
@@ -10071,7 +11118,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15 units"
       ],
       "solution": "L+W=22; LW=(484−244)/2=120; roots of t²−22t+120=0 are 10, 12. Answer: 12 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-9",
@@ -10090,7 +11140,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16.25 units"
       ],
       "solution": "L+W=24; LW=(576−290)/2=143; roots of t²−24t+143=0 are 11, 13. Answer: 13 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-10",
@@ -10109,7 +11162,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "17.5 units"
       ],
       "solution": "L+W=26; LW=(676−340)/2=168; roots of t²−26t+168=0 are 12, 14. Answer: 14 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-11",
@@ -10128,7 +11184,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18.75 units"
       ],
       "solution": "L+W=28; LW=(784−394)/2=195; roots of t²−28t+195=0 are 13, 15. Answer: 15 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-12",
@@ -10147,7 +11206,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20 units"
       ],
       "solution": "L+W=30; LW=(900−452)/2=224; roots of t²−30t+224=0 are 14, 16. Answer: 16 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-13",
@@ -10166,7 +11228,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "21.25 units"
       ],
       "solution": "L+W=32; LW=(1024−514)/2=255; roots of t²−32t+255=0 are 15, 17. Answer: 17 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-14",
@@ -10185,7 +11250,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22.5 units"
       ],
       "solution": "L+W=34; LW=(1156−580)/2=288; roots of t²−34t+288=0 are 16, 18. Answer: 18 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-15",
@@ -10204,7 +11272,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "23.75 units"
       ],
       "solution": "L+W=36; LW=(1296−650)/2=323; roots of t²−36t+323=0 are 17, 19. Answer: 19 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-16",
@@ -10223,7 +11294,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25 units"
       ],
       "solution": "L+W=38; LW=(1444−724)/2=360; roots of t²−38t+360=0 are 18, 20. Answer: 20 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-17",
@@ -10242,7 +11316,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "26.25 units"
       ],
       "solution": "L+W=40; LW=(1600−802)/2=399; roots of t²−40t+399=0 are 19, 21. Answer: 21 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-linear-5-18",
@@ -10261,7 +11338,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "27.5 units"
       ],
       "solution": "L+W=42; LW=(1764−884)/2=440; roots of t²−42t+440=0 are 20, 22. Answer: 22 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Rectangle and quadratic relations",
+      "formula": "L+W=P/2; L²+W²=d²",
+      "formulaApplication": "Recover sides from perimeter and diagonal."
     },
     {
       "id": "ve-stage-trig-1-1",
@@ -10280,7 +11360,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18.75 units"
       ],
       "solution": "√(9²+12²)=15. Answer: 15 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-2",
@@ -10299,7 +11382,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25 units"
       ],
       "solution": "√(12²+16²)=20. Answer: 20 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-3",
@@ -10318,7 +11404,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "31.25 units"
       ],
       "solution": "√(15²+20²)=25. Answer: 25 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-4",
@@ -10337,7 +11426,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "37.5 units"
       ],
       "solution": "√(18²+24²)=30. Answer: 30 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-5",
@@ -10356,7 +11448,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "43.75 units"
       ],
       "solution": "√(21²+28²)=35. Answer: 35 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-6",
@@ -10375,7 +11470,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "50 units"
       ],
       "solution": "√(24²+32²)=40. Answer: 40 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-7",
@@ -10394,7 +11492,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "56.25 units"
       ],
       "solution": "√(27²+36²)=45. Answer: 45 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-8",
@@ -10413,7 +11514,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "62.5 units"
       ],
       "solution": "√(30²+40²)=50. Answer: 50 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-9",
@@ -10432,7 +11536,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "68.75 units"
       ],
       "solution": "√(33²+44²)=55. Answer: 55 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-10",
@@ -10451,7 +11558,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "75 units"
       ],
       "solution": "√(36²+48²)=60. Answer: 60 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-11",
@@ -10470,7 +11580,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "81.25 units"
       ],
       "solution": "√(39²+52²)=65. Answer: 65 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-12",
@@ -10489,7 +11602,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "87.5 units"
       ],
       "solution": "√(42²+56²)=70. Answer: 70 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-13",
@@ -10508,7 +11624,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "93.75 units"
       ],
       "solution": "√(45²+60²)=75. Answer: 75 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-14",
@@ -10527,7 +11646,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "100 units"
       ],
       "solution": "√(48²+64²)=80. Answer: 80 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-15",
@@ -10546,7 +11668,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "106.25 units"
       ],
       "solution": "√(51²+68²)=85. Answer: 85 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-16",
@@ -10565,7 +11690,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "112.5 units"
       ],
       "solution": "√(54²+72²)=90. Answer: 90 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-17",
@@ -10584,7 +11712,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "118.75 units"
       ],
       "solution": "√(57²+76²)=95. Answer: 95 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-1-18",
@@ -10603,7 +11734,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "125 units"
       ],
       "solution": "√(60²+80²)=100. Answer: 100 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-1",
@@ -10622,7 +11756,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "143.75 units"
       ],
       "solution": "Pythagorean theorem gives 115. Answer: 115 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-2",
@@ -10641,7 +11778,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "150 units"
       ],
       "solution": "Pythagorean theorem gives 120. Answer: 120 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-3",
@@ -10660,7 +11800,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "156.25 units"
       ],
       "solution": "Pythagorean theorem gives 125. Answer: 125 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-4",
@@ -10679,7 +11822,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "162.5 units"
       ],
       "solution": "Pythagorean theorem gives 130. Answer: 130 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-5",
@@ -10698,7 +11844,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "168.75 units"
       ],
       "solution": "Pythagorean theorem gives 135. Answer: 135 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-6",
@@ -10717,7 +11866,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "175 units"
       ],
       "solution": "Pythagorean theorem gives 140. Answer: 140 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-7",
@@ -10736,7 +11888,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "181.25 units"
       ],
       "solution": "Pythagorean theorem gives 145. Answer: 145 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-8",
@@ -10755,7 +11910,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "187.5 units"
       ],
       "solution": "Pythagorean theorem gives 150. Answer: 150 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-9",
@@ -10774,7 +11932,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "193.75 units"
       ],
       "solution": "Pythagorean theorem gives 155. Answer: 155 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-10",
@@ -10793,7 +11954,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "200 units"
       ],
       "solution": "Pythagorean theorem gives 160. Answer: 160 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-11",
@@ -10812,7 +11976,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "206.25 units"
       ],
       "solution": "Pythagorean theorem gives 165. Answer: 165 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-12",
@@ -10831,7 +11998,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "212.5 units"
       ],
       "solution": "Pythagorean theorem gives 170. Answer: 170 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-13",
@@ -10850,7 +12020,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "218.75 units"
       ],
       "solution": "Pythagorean theorem gives 175. Answer: 175 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-14",
@@ -10869,7 +12042,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "225 units"
       ],
       "solution": "Pythagorean theorem gives 180. Answer: 180 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-15",
@@ -10888,7 +12064,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "231.25 units"
       ],
       "solution": "Pythagorean theorem gives 185. Answer: 185 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-16",
@@ -10907,7 +12086,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "237.5 units"
       ],
       "solution": "Pythagorean theorem gives 190. Answer: 190 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-17",
@@ -10926,7 +12108,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "243.75 units"
       ],
       "solution": "Pythagorean theorem gives 195. Answer: 195 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-2-18",
@@ -10945,7 +12130,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "250 units"
       ],
       "solution": "Pythagorean theorem gives 200. Answer: 200 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "c=√(a²+b²)",
+      "formulaApplication": "Find hypotenuse of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-1",
@@ -10964,7 +12152,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15 units"
       ],
       "solution": "√(15²−9²)=12. Answer: 12 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-2",
@@ -10983,7 +12174,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20 units"
       ],
       "solution": "√(20²−12²)=16. Answer: 16 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-3",
@@ -11002,7 +12196,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25 units"
       ],
       "solution": "√(25²−15²)=20. Answer: 20 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-4",
@@ -11021,7 +12218,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "30 units"
       ],
       "solution": "√(30²−18²)=24. Answer: 24 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-5",
@@ -11040,7 +12240,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "35 units"
       ],
       "solution": "√(35²−21²)=28. Answer: 28 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-6",
@@ -11059,7 +12262,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "40 units"
       ],
       "solution": "√(40²−24²)=32. Answer: 32 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-7",
@@ -11078,7 +12284,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "45 units"
       ],
       "solution": "√(45²−27²)=36. Answer: 36 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-8",
@@ -11097,7 +12306,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "50 units"
       ],
       "solution": "√(50²−30²)=40. Answer: 40 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-9",
@@ -11116,7 +12328,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "55 units"
       ],
       "solution": "√(55²−33²)=44. Answer: 44 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-10",
@@ -11135,7 +12350,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "60 units"
       ],
       "solution": "√(60²−36²)=48. Answer: 48 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-11",
@@ -11154,7 +12372,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "65 units"
       ],
       "solution": "√(65²−39²)=52. Answer: 52 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-12",
@@ -11173,7 +12394,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "70 units"
       ],
       "solution": "√(70²−42²)=56. Answer: 56 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-13",
@@ -11192,7 +12416,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "75 units"
       ],
       "solution": "√(75²−45²)=60. Answer: 60 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-14",
@@ -11211,7 +12438,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "80 units"
       ],
       "solution": "√(80²−48²)=64. Answer: 64 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-15",
@@ -11230,7 +12460,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "85 units"
       ],
       "solution": "√(85²−51²)=68. Answer: 68 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-16",
@@ -11249,7 +12482,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "90 units"
       ],
       "solution": "√(90²−54²)=72. Answer: 72 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-17",
@@ -11268,7 +12504,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "95 units"
       ],
       "solution": "√(95²−57²)=76. Answer: 76 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-3-18",
@@ -11287,7 +12526,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "100 units"
       ],
       "solution": "√(100²−60²)=80. Answer: 80 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Pythagorean theorem",
+      "formula": "b=√(c²−a²)",
+      "formulaApplication": "Find a missing leg of a right triangle."
     },
     {
       "id": "ve-stage-trig-4-1",
@@ -11306,7 +12548,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "9 units"
       ],
       "solution": "Equal area gives altitude=9×12/15=7.2. Answer: 7.2 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-2",
@@ -11325,7 +12570,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12 units"
       ],
       "solution": "Equal area gives altitude=12×16/20=9.6. Answer: 9.6 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-3",
@@ -11344,7 +12592,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15 units"
       ],
       "solution": "Equal area gives altitude=15×20/25=12. Answer: 12 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-4",
@@ -11363,7 +12614,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18 units"
       ],
       "solution": "Equal area gives altitude=18×24/30=14.4. Answer: 14.4 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-5",
@@ -11382,7 +12636,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "21 units"
       ],
       "solution": "Equal area gives altitude=21×28/35=16.8. Answer: 16.8 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-6",
@@ -11401,7 +12658,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "24 units"
       ],
       "solution": "Equal area gives altitude=24×32/40=19.2. Answer: 19.2 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-7",
@@ -11420,7 +12680,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "27 units"
       ],
       "solution": "Equal area gives altitude=27×36/45=21.6. Answer: 21.6 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-8",
@@ -11439,7 +12702,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "30 units"
       ],
       "solution": "Equal area gives altitude=30×40/50=24. Answer: 24 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-9",
@@ -11458,7 +12724,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "33 units"
       ],
       "solution": "Equal area gives altitude=33×44/55=26.4. Answer: 26.4 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-10",
@@ -11477,7 +12746,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "36 units"
       ],
       "solution": "Equal area gives altitude=36×48/60=28.8. Answer: 28.8 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-11",
@@ -11496,7 +12768,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "39 units"
       ],
       "solution": "Equal area gives altitude=39×52/65=31.2. Answer: 31.2 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-12",
@@ -11515,7 +12790,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "42 units"
       ],
       "solution": "Equal area gives altitude=42×56/70=33.6. Answer: 33.6 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-13",
@@ -11534,7 +12812,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "45 units"
       ],
       "solution": "Equal area gives altitude=45×60/75=36. Answer: 36 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-14",
@@ -11553,7 +12834,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "48 units"
       ],
       "solution": "Equal area gives altitude=48×64/80=38.4. Answer: 38.4 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-15",
@@ -11572,7 +12856,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "51 units"
       ],
       "solution": "Equal area gives altitude=51×68/85=40.8. Answer: 40.8 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-16",
@@ -11591,7 +12878,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "54 units"
       ],
       "solution": "Equal area gives altitude=54×72/90=43.2. Answer: 43.2 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-17",
@@ -11610,7 +12900,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "57 units"
       ],
       "solution": "Equal area gives altitude=57×76/95=45.6. Answer: 45.6 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-4-18",
@@ -11629,7 +12922,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "60 units"
       ],
       "solution": "Equal area gives altitude=60×80/100=48. Answer: 48 units",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Right triangle area",
+      "formula": "h=ab/c",
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
     },
     {
       "id": "ve-stage-trig-5-1",
@@ -11648,7 +12944,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "50.625 m²"
       ],
       "solution": "Whole area=54; the small similar triangle has one-quarter area; remaining area=3/4×54=40.5. Answer: 40.5 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-2",
@@ -11667,7 +12966,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "90 m²"
       ],
       "solution": "Whole area=96; the small similar triangle has one-quarter area; remaining area=3/4×96=72. Answer: 72 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-3",
@@ -11686,7 +12988,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "140.625 m²"
       ],
       "solution": "Whole area=150; the small similar triangle has one-quarter area; remaining area=3/4×150=112.5. Answer: 112.5 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-4",
@@ -11705,7 +13010,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "202.5 m²"
       ],
       "solution": "Whole area=216; the small similar triangle has one-quarter area; remaining area=3/4×216=162. Answer: 162 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-5",
@@ -11724,7 +13032,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "275.625 m²"
       ],
       "solution": "Whole area=294; the small similar triangle has one-quarter area; remaining area=3/4×294=220.5. Answer: 220.5 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-6",
@@ -11743,7 +13054,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "360 m²"
       ],
       "solution": "Whole area=384; the small similar triangle has one-quarter area; remaining area=3/4×384=288. Answer: 288 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-7",
@@ -11762,7 +13076,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "455.625 m²"
       ],
       "solution": "Whole area=486; the small similar triangle has one-quarter area; remaining area=3/4×486=364.5. Answer: 364.5 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-8",
@@ -11781,7 +13098,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "562.5 m²"
       ],
       "solution": "Whole area=600; the small similar triangle has one-quarter area; remaining area=3/4×600=450. Answer: 450 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-9",
@@ -11800,7 +13120,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "680.625 m²"
       ],
       "solution": "Whole area=726; the small similar triangle has one-quarter area; remaining area=3/4×726=544.5. Answer: 544.5 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-10",
@@ -11819,7 +13142,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "810 m²"
       ],
       "solution": "Whole area=864; the small similar triangle has one-quarter area; remaining area=3/4×864=648. Answer: 648 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-11",
@@ -11838,7 +13164,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "950.625 m²"
       ],
       "solution": "Whole area=1014; the small similar triangle has one-quarter area; remaining area=3/4×1014=760.5. Answer: 760.5 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-12",
@@ -11857,7 +13186,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1102.5 m²"
       ],
       "solution": "Whole area=1176; the small similar triangle has one-quarter area; remaining area=3/4×1176=882. Answer: 882 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-13",
@@ -11876,7 +13208,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1265.625 m²"
       ],
       "solution": "Whole area=1350; the small similar triangle has one-quarter area; remaining area=3/4×1350=1012.5. Answer: 1012.5 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-14",
@@ -11895,7 +13230,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1440 m²"
       ],
       "solution": "Whole area=1536; the small similar triangle has one-quarter area; remaining area=3/4×1536=1152. Answer: 1152 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-15",
@@ -11914,7 +13252,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1625.625 m²"
       ],
       "solution": "Whole area=1734; the small similar triangle has one-quarter area; remaining area=3/4×1734=1300.5. Answer: 1300.5 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-16",
@@ -11933,7 +13274,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1822.5 m²"
       ],
       "solution": "Whole area=1944; the small similar triangle has one-quarter area; remaining area=3/4×1944=1458. Answer: 1458 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-17",
@@ -11952,7 +13296,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2030.625 m²"
       ],
       "solution": "Whole area=2166; the small similar triangle has one-quarter area; remaining area=3/4×2166=1624.5. Answer: 1624.5 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-trig-5-18",
@@ -11971,7 +13318,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2250 m²"
       ],
       "solution": "Whole area=2400; the small similar triangle has one-quarter area; remaining area=3/4×2400=1800. Answer: 1800 m²",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Similar triangles",
+      "formula": "A_trapezoid=3ab/8",
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
     },
     {
       "id": "ve-stage-prob-1-1",
@@ -11990,7 +13340,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.3"
       ],
       "solution": "P(red)=3/11. Answer: 0.27272727",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-2",
@@ -12009,7 +13362,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.33846154"
       ],
       "solution": "P(red)=4/13. Answer: 0.30769231",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-3",
@@ -12028,7 +13384,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.36666667"
       ],
       "solution": "P(red)=5/15. Answer: 0.33333333",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-4",
@@ -12047,7 +13406,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.38823529"
       ],
       "solution": "P(red)=6/17. Answer: 0.35294118",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-5",
@@ -12066,7 +13428,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.40526316"
       ],
       "solution": "P(red)=7/19. Answer: 0.36842105",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-6",
@@ -12085,7 +13450,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.41904762"
       ],
       "solution": "P(red)=8/21. Answer: 0.38095238",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-7",
@@ -12104,7 +13472,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.43043478"
       ],
       "solution": "P(red)=9/23. Answer: 0.39130435",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-8",
@@ -12123,7 +13494,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.44"
       ],
       "solution": "P(red)=10/25. Answer: 0.4",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-9",
@@ -12142,7 +13516,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.44814815"
       ],
       "solution": "P(red)=11/27. Answer: 0.40740741",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-10",
@@ -12161,7 +13538,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.45517241"
       ],
       "solution": "P(red)=12/29. Answer: 0.4137931",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-11",
@@ -12180,7 +13560,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.46129032"
       ],
       "solution": "P(red)=13/31. Answer: 0.41935484",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-12",
@@ -12199,7 +13582,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.46666667"
       ],
       "solution": "P(red)=14/33. Answer: 0.42424242",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-13",
@@ -12218,7 +13604,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.47142857"
       ],
       "solution": "P(red)=15/35. Answer: 0.42857143",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-14",
@@ -12237,7 +13626,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.47567568"
       ],
       "solution": "P(red)=16/37. Answer: 0.43243243",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-15",
@@ -12256,7 +13648,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.47948718"
       ],
       "solution": "P(red)=17/39. Answer: 0.43589744",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-16",
@@ -12275,7 +13670,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.48292683"
       ],
       "solution": "P(red)=18/41. Answer: 0.43902439",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-17",
@@ -12294,7 +13692,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.48604651"
       ],
       "solution": "P(red)=19/43. Answer: 0.44186047",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-1-18",
@@ -12313,7 +13714,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.48888889"
       ],
       "solution": "P(red)=20/45. Answer: 0.44444444",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(R)=r/(r+b)",
+      "formulaApplication": "One uniformly drawn ball."
     },
     {
       "id": "ve-stage-prob-2-1",
@@ -12332,7 +13736,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.49607843"
       ],
       "solution": "P=23/51. Answer: 0.45098039",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-2",
@@ -12351,7 +13758,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.49811321"
       ],
       "solution": "P=24/53. Answer: 0.45283019",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-3",
@@ -12370,7 +13780,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.5"
       ],
       "solution": "P=25/55. Answer: 0.45454545",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-4",
@@ -12389,7 +13802,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.50175439"
       ],
       "solution": "P=26/57. Answer: 0.45614035",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-5",
@@ -12408,7 +13824,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.50338983"
       ],
       "solution": "P=27/59. Answer: 0.45762712",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-6",
@@ -12427,7 +13846,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.50491803"
       ],
       "solution": "P=28/61. Answer: 0.45901639",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-7",
@@ -12446,7 +13868,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.50634921"
       ],
       "solution": "P=29/63. Answer: 0.46031746",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-8",
@@ -12465,7 +13890,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.50769231"
       ],
       "solution": "P=30/65. Answer: 0.46153846",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-9",
@@ -12484,7 +13912,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.50895522"
       ],
       "solution": "P=31/67. Answer: 0.46268657",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-10",
@@ -12503,7 +13934,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.51014493"
       ],
       "solution": "P=32/69. Answer: 0.46376812",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-11",
@@ -12522,7 +13956,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.51126761"
       ],
       "solution": "P=33/71. Answer: 0.46478873",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-12",
@@ -12541,7 +13978,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.51232877"
       ],
       "solution": "P=34/73. Answer: 0.46575342",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-13",
@@ -12560,7 +14000,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.51333333"
       ],
       "solution": "P=35/75. Answer: 0.46666667",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-14",
@@ -12579,7 +14022,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.51428571"
       ],
       "solution": "P=36/77. Answer: 0.46753247",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-15",
@@ -12598,7 +14044,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.51518987"
       ],
       "solution": "P=37/79. Answer: 0.46835443",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-16",
@@ -12617,7 +14066,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.51604938"
       ],
       "solution": "P=38/81. Answer: 0.4691358",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-17",
@@ -12636,7 +14088,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.51686747"
       ],
       "solution": "P=39/83. Answer: 0.46987952",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-2-18",
@@ -12655,7 +14110,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.51764706"
       ],
       "solution": "P=40/85. Answer: 0.47058824",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Classical probability",
+      "formula": "P(M)=m/N",
+      "formulaApplication": "One uniformly selected item."
     },
     {
       "id": "ve-stage-prob-3-1",
@@ -12674,7 +14132,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10 balls"
       ],
       "solution": "Red=3; remaining=11−3=8. Answer: 8 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-2",
@@ -12693,7 +14154,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "11.25 balls"
       ],
       "solution": "Red=4; remaining=13−4=9. Answer: 9 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-3",
@@ -12712,7 +14176,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12.5 balls"
       ],
       "solution": "Red=5; remaining=15−5=10. Answer: 10 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-4",
@@ -12731,7 +14198,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13.75 balls"
       ],
       "solution": "Red=6; remaining=17−6=11. Answer: 11 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-5",
@@ -12750,7 +14220,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15 balls"
       ],
       "solution": "Red=7; remaining=19−7=12. Answer: 12 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-6",
@@ -12769,7 +14242,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16.25 balls"
       ],
       "solution": "Red=8; remaining=21−8=13. Answer: 13 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-7",
@@ -12788,7 +14264,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "17.5 balls"
       ],
       "solution": "Red=9; remaining=23−9=14. Answer: 14 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-8",
@@ -12807,7 +14286,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18.75 balls"
       ],
       "solution": "Red=10; remaining=25−10=15. Answer: 15 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-9",
@@ -12826,7 +14308,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20 balls"
       ],
       "solution": "Red=11; remaining=27−11=16. Answer: 16 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-10",
@@ -12845,7 +14330,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "21.25 balls"
       ],
       "solution": "Red=12; remaining=29−12=17. Answer: 17 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-11",
@@ -12864,7 +14352,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22.5 balls"
       ],
       "solution": "Red=13; remaining=31−13=18. Answer: 18 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-12",
@@ -12883,7 +14374,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "23.75 balls"
       ],
       "solution": "Red=14; remaining=33−14=19. Answer: 19 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-13",
@@ -12902,7 +14396,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25 balls"
       ],
       "solution": "Red=15; remaining=35−15=20. Answer: 20 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-14",
@@ -12921,7 +14418,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "26.25 balls"
       ],
       "solution": "Red=16; remaining=37−16=21. Answer: 21 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-15",
@@ -12940,7 +14440,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "27.5 balls"
       ],
       "solution": "Red=17; remaining=39−17=22. Answer: 22 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-16",
@@ -12959,7 +14462,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "28.75 balls"
       ],
       "solution": "Red=18; remaining=41−18=23. Answer: 23 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-17",
@@ -12978,7 +14484,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "30 balls"
       ],
       "solution": "Red=19; remaining=43−19=24. Answer: 24 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-3-18",
@@ -12997,7 +14506,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "31.25 balls"
       ],
       "solution": "Red=20; remaining=45−20=25. Answer: 25 balls",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Complement count",
+      "formula": "N_not=N[1−P(R)]",
+      "formulaApplication": "Count complement from total and event probability."
     },
     {
       "id": "ve-stage-prob-4-1",
@@ -13016,7 +14528,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.06"
       ],
       "solution": "P=(3/11)((3-1)/(11-1)). Answer: 0.054545455",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-2",
@@ -13035,7 +14550,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.084615385"
       ],
       "solution": "P=(4/13)((4-1)/(13-1)). Answer: 0.076923077",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-3",
@@ -13054,7 +14572,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.1047619"
       ],
       "solution": "P=(5/15)((5-1)/(15-1)). Answer: 0.095238095",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-4",
@@ -13073,7 +14594,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.12132353"
       ],
       "solution": "P=(6/17)((6-1)/(17-1)). Answer: 0.11029412",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-5",
@@ -13092,7 +14616,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.13508772"
       ],
       "solution": "P=(7/19)((7-1)/(19-1)). Answer: 0.12280702",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-6",
@@ -13111,7 +14638,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.14666667"
       ],
       "solution": "P=(8/21)((8-1)/(21-1)). Answer: 0.13333333",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-7",
@@ -13130,7 +14660,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.15652174"
       ],
       "solution": "P=(9/23)((9-1)/(23-1)). Answer: 0.14229249",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-8",
@@ -13149,7 +14682,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.165"
       ],
       "solution": "P=(10/25)((10-1)/(25-1)). Answer: 0.15",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-9",
@@ -13168,7 +14704,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.17236467"
       ],
       "solution": "P=(11/27)((11-1)/(27-1)). Answer: 0.15669516",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-10",
@@ -13187,7 +14726,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.17881773"
       ],
       "solution": "P=(12/29)((12-1)/(29-1)). Answer: 0.16256158",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-11",
@@ -13206,7 +14748,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.18451613"
       ],
       "solution": "P=(13/31)((13-1)/(31-1)). Answer: 0.16774194",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-12",
@@ -13225,7 +14770,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.18958333"
       ],
       "solution": "P=(14/33)((14-1)/(33-1)). Answer: 0.17234848",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-13",
@@ -13244,7 +14792,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.19411765"
       ],
       "solution": "P=(15/35)((15-1)/(35-1)). Answer: 0.17647059",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-14",
@@ -13263,7 +14814,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.1981982"
       ],
       "solution": "P=(16/37)((16-1)/(37-1)). Answer: 0.18018018",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-15",
@@ -13282,7 +14836,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.20188934"
       ],
       "solution": "P=(17/39)((17-1)/(39-1)). Answer: 0.18353576",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-16",
@@ -13301,7 +14858,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.2052439"
       ],
       "solution": "P=(18/41)((18-1)/(41-1)). Answer: 0.18658537",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-17",
@@ -13320,7 +14880,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.20830565"
       ],
       "solution": "P=(19/43)((19-1)/(43-1)). Answer: 0.18936877",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-4-18",
@@ -13339,7 +14902,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.21111111"
       ],
       "solution": "P=(20/45)((20-1)/(45-1)). Answer: 0.19191919",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional multiplication",
+      "formula": "P(RR)=r(r−1)/[N(N−1)]",
+      "formulaApplication": "Two draws without replacement."
     },
     {
       "id": "ve-stage-prob-5-1",
@@ -13358,7 +14924,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.12222222"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=3(3-1)/[11(11-1)−8(8-1)]. Answer: 0.11111111",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-2",
@@ -13377,7 +14946,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.15714286"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=4(4-1)/[13(13-1)−9(9-1)]. Answer: 0.14285714",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-3",
@@ -13396,7 +14968,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.18333333"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=5(5-1)/[15(15-1)−10(10-1)]. Answer: 0.16666667",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-4",
@@ -13415,7 +14990,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.2037037"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=6(6-1)/[17(17-1)−11(11-1)]. Answer: 0.18518519",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-5",
@@ -13434,7 +15012,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.22"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=7(7-1)/[19(19-1)−12(12-1)]. Answer: 0.2",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-6",
@@ -13453,7 +15034,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.23333333"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=8(8-1)/[21(21-1)−13(13-1)]. Answer: 0.21212121",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-7",
@@ -13472,7 +15056,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.24444444"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=9(9-1)/[23(23-1)−14(14-1)]. Answer: 0.22222222",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-8",
@@ -13491,7 +15078,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.25384615"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=10(10-1)/[25(25-1)−15(15-1)]. Answer: 0.23076923",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-9",
@@ -13510,7 +15100,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.26190476"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=11(11-1)/[27(27-1)−16(16-1)]. Answer: 0.23809524",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-10",
@@ -13529,7 +15122,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.26888889"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=12(12-1)/[29(29-1)−17(17-1)]. Answer: 0.24444444",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-11",
@@ -13548,7 +15144,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.275"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=13(13-1)/[31(31-1)−18(18-1)]. Answer: 0.25",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-12",
@@ -13567,7 +15166,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.28039216"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=14(14-1)/[33(33-1)−19(19-1)]. Answer: 0.25490196",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-13",
@@ -13586,7 +15188,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.28518519"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=15(15-1)/[35(35-1)−20(20-1)]. Answer: 0.25925926",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-14",
@@ -13605,7 +15210,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.28947368"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=16(16-1)/[37(37-1)−21(21-1)]. Answer: 0.26315789",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-15",
@@ -13624,7 +15232,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.29333333"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=17(17-1)/[39(39-1)−22(22-1)]. Answer: 0.26666667",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-16",
@@ -13643,7 +15254,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.2968254"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=18(18-1)/[41(41-1)−23(23-1)]. Answer: 0.26984127",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-17",
@@ -13662,7 +15276,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.3"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=19(19-1)/[43(43-1)−24(24-1)]. Answer: 0.27272727",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-prob-5-18",
@@ -13681,7 +15298,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.30289855"
       ],
       "solution": "P(RR | ≥1R)=P(RR)/(1−P(BB))=20(20-1)/[45(45-1)−25(25-1)]. Answer: 0.27536232",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Conditional probability",
+      "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
+      "formulaApplication": "Two draws without replacement conditioned on at least one red."
     },
     {
       "id": "ve-stage-theory-math-algebra-1",
@@ -16733,7 +18353,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3.75 A"
       ],
       "solution": "I=V/R=12/4=3 A. Answer: 3 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-2",
@@ -16752,7 +18375,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5 A"
       ],
       "solution": "I=V/R=20/5=4 A. Answer: 4 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-3",
@@ -16771,7 +18397,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6.25 A"
       ],
       "solution": "I=V/R=30/6=5 A. Answer: 5 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-4",
@@ -16790,7 +18419,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7.5 A"
       ],
       "solution": "I=V/R=42/7=6 A. Answer: 6 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-5",
@@ -16809,7 +18441,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "8.75 A"
       ],
       "solution": "I=V/R=56/8=7 A. Answer: 7 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-6",
@@ -16828,7 +18463,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10 A"
       ],
       "solution": "I=V/R=72/9=8 A. Answer: 8 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-7",
@@ -16847,7 +18485,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "11.25 A"
       ],
       "solution": "I=V/R=90/10=9 A. Answer: 9 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-8",
@@ -16866,7 +18507,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12.5 A"
       ],
       "solution": "I=V/R=110/11=10 A. Answer: 10 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-9",
@@ -16885,7 +18529,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13.75 A"
       ],
       "solution": "I=V/R=132/12=11 A. Answer: 11 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-10",
@@ -16904,7 +18551,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15 A"
       ],
       "solution": "I=V/R=156/13=12 A. Answer: 12 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-11",
@@ -16923,7 +18573,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16.25 A"
       ],
       "solution": "I=V/R=182/14=13 A. Answer: 13 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-12",
@@ -16942,7 +18595,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "17.5 A"
       ],
       "solution": "I=V/R=210/15=14 A. Answer: 14 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-13",
@@ -16961,7 +18617,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18.75 A"
       ],
       "solution": "I=V/R=240/16=15 A. Answer: 15 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-14",
@@ -16980,7 +18639,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20 A"
       ],
       "solution": "I=V/R=272/17=16 A. Answer: 16 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-15",
@@ -16999,7 +18661,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "21.25 A"
       ],
       "solution": "I=V/R=306/18=17 A. Answer: 17 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-16",
@@ -17018,7 +18683,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22.5 A"
       ],
       "solution": "I=V/R=342/19=18 A. Answer: 18 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-17",
@@ -17037,7 +18705,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "23.75 A"
       ],
       "solution": "I=V/R=380/20=19 A. Answer: 19 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-1-18",
@@ -17056,7 +18727,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25 A"
       ],
       "solution": "I=V/R=420/21=20 A. Answer: 20 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-1",
@@ -17075,7 +18749,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "31.25 A"
       ],
       "solution": "I=600/24=25 A. Answer: 25 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-2",
@@ -17094,7 +18771,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "32.5 A"
       ],
       "solution": "I=650/25=26 A. Answer: 26 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-3",
@@ -17113,7 +18793,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "33.75 A"
       ],
       "solution": "I=702/26=27 A. Answer: 27 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-4",
@@ -17132,7 +18815,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "35 A"
       ],
       "solution": "I=756/27=28 A. Answer: 28 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-5",
@@ -17151,7 +18837,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "36.25 A"
       ],
       "solution": "I=812/28=29 A. Answer: 29 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-6",
@@ -17170,7 +18859,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "37.5 A"
       ],
       "solution": "I=870/29=30 A. Answer: 30 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-7",
@@ -17189,7 +18881,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "38.75 A"
       ],
       "solution": "I=930/30=31 A. Answer: 31 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-8",
@@ -17208,7 +18903,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "40 A"
       ],
       "solution": "I=992/31=32 A. Answer: 32 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-9",
@@ -17227,7 +18925,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "41.25 A"
       ],
       "solution": "I=1056/32=33 A. Answer: 33 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-10",
@@ -17246,7 +18947,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "42.5 A"
       ],
       "solution": "I=1122/33=34 A. Answer: 34 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-11",
@@ -17265,7 +18969,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "43.75 A"
       ],
       "solution": "I=1190/34=35 A. Answer: 35 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-12",
@@ -17284,7 +18991,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "45 A"
       ],
       "solution": "I=1260/35=36 A. Answer: 36 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-13",
@@ -17303,7 +19013,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "46.25 A"
       ],
       "solution": "I=1332/36=37 A. Answer: 37 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-14",
@@ -17322,7 +19035,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "47.5 A"
       ],
       "solution": "I=1406/37=38 A. Answer: 38 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-15",
@@ -17341,7 +19057,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "48.75 A"
       ],
       "solution": "I=1482/38=39 A. Answer: 39 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-16",
@@ -17360,7 +19079,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "50 A"
       ],
       "solution": "I=1560/39=40 A. Answer: 40 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-17",
@@ -17379,7 +19101,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "51.25 A"
       ],
       "solution": "I=1640/40=41 A. Answer: 41 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-2-18",
@@ -17398,7 +19123,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "52.5 A"
       ],
       "solution": "I=1722/41=42 A. Answer: 42 A",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "I=V/R",
+      "formulaApplication": "Ideal DC voltage applied across resistor."
     },
     {
       "id": "ve-stage-dc-3-1",
@@ -17417,7 +19145,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5 Ω"
       ],
       "solution": "R=V/I=12/3=4 Ω. Answer: 4 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-2",
@@ -17436,7 +19167,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6.25 Ω"
       ],
       "solution": "R=V/I=20/4=5 Ω. Answer: 5 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-3",
@@ -17455,7 +19189,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7.5 Ω"
       ],
       "solution": "R=V/I=30/5=6 Ω. Answer: 6 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-4",
@@ -17474,7 +19211,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "8.75 Ω"
       ],
       "solution": "R=V/I=42/6=7 Ω. Answer: 7 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-5",
@@ -17493,7 +19233,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10 Ω"
       ],
       "solution": "R=V/I=56/7=8 Ω. Answer: 8 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-6",
@@ -17512,7 +19255,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "11.25 Ω"
       ],
       "solution": "R=V/I=72/8=9 Ω. Answer: 9 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-7",
@@ -17531,7 +19277,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12.5 Ω"
       ],
       "solution": "R=V/I=90/9=10 Ω. Answer: 10 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-8",
@@ -17550,7 +19299,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13.75 Ω"
       ],
       "solution": "R=V/I=110/10=11 Ω. Answer: 11 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-9",
@@ -17569,7 +19321,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15 Ω"
       ],
       "solution": "R=V/I=132/11=12 Ω. Answer: 12 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-10",
@@ -17588,7 +19343,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16.25 Ω"
       ],
       "solution": "R=V/I=156/12=13 Ω. Answer: 13 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-11",
@@ -17607,7 +19365,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "17.5 Ω"
       ],
       "solution": "R=V/I=182/13=14 Ω. Answer: 14 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-12",
@@ -17626,7 +19387,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18.75 Ω"
       ],
       "solution": "R=V/I=210/14=15 Ω. Answer: 15 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-13",
@@ -17645,7 +19409,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20 Ω"
       ],
       "solution": "R=V/I=240/15=16 Ω. Answer: 16 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-14",
@@ -17664,7 +19431,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "21.25 Ω"
       ],
       "solution": "R=V/I=272/16=17 Ω. Answer: 17 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-15",
@@ -17683,7 +19453,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22.5 Ω"
       ],
       "solution": "R=V/I=306/17=18 Ω. Answer: 18 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-16",
@@ -17702,7 +19475,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "23.75 Ω"
       ],
       "solution": "R=V/I=342/18=19 Ω. Answer: 19 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-17",
@@ -17721,7 +19497,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25 Ω"
       ],
       "solution": "R=V/I=380/19=20 Ω. Answer: 20 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-3-18",
@@ -17740,7 +19519,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "26.25 Ω"
       ],
       "solution": "R=V/I=420/20=21 Ω. Answer: 21 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ohm's law",
+      "formula": "R=V/I",
+      "formulaApplication": "Resistance from voltage and nonzero current."
     },
     {
       "id": "ve-stage-dc-4-1",
@@ -17759,7 +19541,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "135 W"
       ],
       "solution": "Rt=4+8=12 Ω; I=36/12=3 A; P=I²Rt=108 W. Answer: 108 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-2",
@@ -17778,7 +19563,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "300 W"
       ],
       "solution": "Rt=5+10=15 Ω; I=60/15=4 A; P=I²Rt=240 W. Answer: 240 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-3",
@@ -17797,7 +19585,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "562.5 W"
       ],
       "solution": "Rt=6+12=18 Ω; I=90/18=5 A; P=I²Rt=450 W. Answer: 450 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-4",
@@ -17816,7 +19607,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "945 W"
       ],
       "solution": "Rt=7+14=21 Ω; I=126/21=6 A; P=I²Rt=756 W. Answer: 756 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-5",
@@ -17835,7 +19629,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1470 W"
       ],
       "solution": "Rt=8+16=24 Ω; I=168/24=7 A; P=I²Rt=1176 W. Answer: 1176 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-6",
@@ -17854,7 +19651,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2160 W"
       ],
       "solution": "Rt=9+18=27 Ω; I=216/27=8 A; P=I²Rt=1728 W. Answer: 1728 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-7",
@@ -17873,7 +19673,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3037.5 W"
       ],
       "solution": "Rt=10+20=30 Ω; I=270/30=9 A; P=I²Rt=2430 W. Answer: 2430 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-8",
@@ -17892,7 +19695,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4125 W"
       ],
       "solution": "Rt=11+22=33 Ω; I=330/33=10 A; P=I²Rt=3300 W. Answer: 3300 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-9",
@@ -17911,7 +19717,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5445 W"
       ],
       "solution": "Rt=12+24=36 Ω; I=396/36=11 A; P=I²Rt=4356 W. Answer: 4356 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-10",
@@ -17930,7 +19739,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7020 W"
       ],
       "solution": "Rt=13+26=39 Ω; I=468/39=12 A; P=I²Rt=5616 W. Answer: 5616 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-11",
@@ -17949,7 +19761,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "8872.5 W"
       ],
       "solution": "Rt=14+28=42 Ω; I=546/42=13 A; P=I²Rt=7098 W. Answer: 7098 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-12",
@@ -17968,7 +19783,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "11025 W"
       ],
       "solution": "Rt=15+30=45 Ω; I=630/45=14 A; P=I²Rt=8820 W. Answer: 8820 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-13",
@@ -17987,7 +19805,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13500 W"
       ],
       "solution": "Rt=16+32=48 Ω; I=720/48=15 A; P=I²Rt=10800 W. Answer: 10800 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-14",
@@ -18006,7 +19827,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16320 W"
       ],
       "solution": "Rt=17+34=51 Ω; I=816/51=16 A; P=I²Rt=13056 W. Answer: 13056 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-15",
@@ -18025,7 +19849,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "19507.5 W"
       ],
       "solution": "Rt=18+36=54 Ω; I=918/54=17 A; P=I²Rt=15606 W. Answer: 15606 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-16",
@@ -18044,7 +19871,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "23085 W"
       ],
       "solution": "Rt=19+38=57 Ω; I=1026/57=18 A; P=I²Rt=18468 W. Answer: 18468 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-17",
@@ -18063,7 +19893,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "27075 W"
       ],
       "solution": "Rt=20+40=60 Ω; I=1140/60=19 A; P=I²Rt=21660 W. Answer: 21660 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-4-18",
@@ -18082,7 +19915,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "31500 W"
       ],
       "solution": "Rt=21+42=63 Ω; I=1260/63=20 A; P=I²Rt=25200 W. Answer: 25200 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series resistance and power",
+      "formula": "P=V²/(R₁+R₂)",
+      "formulaApplication": "Total power of resistors in series."
     },
     {
       "id": "ve-stage-dc-5-1",
@@ -18101,7 +19937,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "45 W"
       ],
       "solution": "Rp=8 Ω; I=36/12=3 A; each branch carries 1.5 A; Pbranch=(I/2)²(16)=36 W. Answer: 36 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-2",
@@ -18120,7 +19959,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "100 W"
       ],
       "solution": "Rp=10 Ω; I=60/15=4 A; each branch carries 2 A; Pbranch=(I/2)²(20)=80 W. Answer: 80 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-3",
@@ -18139,7 +19981,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "187.5 W"
       ],
       "solution": "Rp=12 Ω; I=90/18=5 A; each branch carries 2.5 A; Pbranch=(I/2)²(24)=150 W. Answer: 150 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-4",
@@ -18158,7 +20003,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "315 W"
       ],
       "solution": "Rp=14 Ω; I=126/21=6 A; each branch carries 3 A; Pbranch=(I/2)²(28)=252 W. Answer: 252 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-5",
@@ -18177,7 +20025,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "490 W"
       ],
       "solution": "Rp=16 Ω; I=168/24=7 A; each branch carries 3.5 A; Pbranch=(I/2)²(32)=392 W. Answer: 392 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-6",
@@ -18196,7 +20047,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "720 W"
       ],
       "solution": "Rp=18 Ω; I=216/27=8 A; each branch carries 4 A; Pbranch=(I/2)²(36)=576 W. Answer: 576 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-7",
@@ -18215,7 +20069,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1012.5 W"
       ],
       "solution": "Rp=20 Ω; I=270/30=9 A; each branch carries 4.5 A; Pbranch=(I/2)²(40)=810 W. Answer: 810 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-8",
@@ -18234,7 +20091,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1375 W"
       ],
       "solution": "Rp=22 Ω; I=330/33=10 A; each branch carries 5 A; Pbranch=(I/2)²(44)=1100 W. Answer: 1100 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-9",
@@ -18253,7 +20113,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1815 W"
       ],
       "solution": "Rp=24 Ω; I=396/36=11 A; each branch carries 5.5 A; Pbranch=(I/2)²(48)=1452 W. Answer: 1452 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-10",
@@ -18272,7 +20135,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2340 W"
       ],
       "solution": "Rp=26 Ω; I=468/39=12 A; each branch carries 6 A; Pbranch=(I/2)²(52)=1872 W. Answer: 1872 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-11",
@@ -18291,7 +20157,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2957.5 W"
       ],
       "solution": "Rp=28 Ω; I=546/42=13 A; each branch carries 6.5 A; Pbranch=(I/2)²(56)=2366 W. Answer: 2366 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-12",
@@ -18310,7 +20179,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3675 W"
       ],
       "solution": "Rp=30 Ω; I=630/45=14 A; each branch carries 7 A; Pbranch=(I/2)²(60)=2940 W. Answer: 2940 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-13",
@@ -18329,7 +20201,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4500 W"
       ],
       "solution": "Rp=32 Ω; I=720/48=15 A; each branch carries 7.5 A; Pbranch=(I/2)²(64)=3600 W. Answer: 3600 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-14",
@@ -18348,7 +20223,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5440 W"
       ],
       "solution": "Rp=34 Ω; I=816/51=16 A; each branch carries 8 A; Pbranch=(I/2)²(68)=4352 W. Answer: 4352 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-15",
@@ -18367,7 +20245,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6502.5 W"
       ],
       "solution": "Rp=36 Ω; I=918/54=17 A; each branch carries 8.5 A; Pbranch=(I/2)²(72)=5202 W. Answer: 5202 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-16",
@@ -18386,7 +20267,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7695 W"
       ],
       "solution": "Rp=38 Ω; I=1026/57=18 A; each branch carries 9 A; Pbranch=(I/2)²(76)=6156 W. Answer: 6156 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-17",
@@ -18405,7 +20289,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "9025 W"
       ],
       "solution": "Rp=40 Ω; I=1140/60=19 A; each branch carries 9.5 A; Pbranch=(I/2)²(80)=7220 W. Answer: 7220 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-dc-5-18",
@@ -18424,7 +20311,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10500 W"
       ],
       "solution": "Rp=42 Ω; I=1260/63=20 A; each branch carries 10 A; Pbranch=(I/2)²(84)=8400 W. Answer: 8400 W",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Series-parallel circuit power",
+      "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
+      "formulaApplication": "Identical parallel branches after series resistance."
     },
     {
       "id": "ve-stage-xfmr-1-1",
@@ -18443,7 +20333,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "45 V"
       ],
       "solution": "Vs=Vp Ns/Np=36 V. Answer: 36 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-2",
@@ -18462,7 +20355,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "60 V"
       ],
       "solution": "Vs=Vp Ns/Np=48 V. Answer: 48 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-3",
@@ -18481,7 +20377,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "75 V"
       ],
       "solution": "Vs=Vp Ns/Np=60 V. Answer: 60 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-4",
@@ -18500,7 +20399,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "90 V"
       ],
       "solution": "Vs=Vp Ns/Np=72 V. Answer: 72 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-5",
@@ -18519,7 +20421,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "105 V"
       ],
       "solution": "Vs=Vp Ns/Np=84 V. Answer: 84 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-6",
@@ -18538,7 +20443,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "120 V"
       ],
       "solution": "Vs=Vp Ns/Np=96 V. Answer: 96 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-7",
@@ -18557,7 +20465,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "135 V"
       ],
       "solution": "Vs=Vp Ns/Np=108 V. Answer: 108 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-8",
@@ -18576,7 +20487,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "150 V"
       ],
       "solution": "Vs=Vp Ns/Np=120 V. Answer: 120 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-9",
@@ -18595,7 +20509,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "165 V"
       ],
       "solution": "Vs=Vp Ns/Np=132 V. Answer: 132 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-10",
@@ -18614,7 +20531,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "180 V"
       ],
       "solution": "Vs=Vp Ns/Np=144 V. Answer: 144 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-11",
@@ -18633,7 +20553,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "195 V"
       ],
       "solution": "Vs=Vp Ns/Np=156 V. Answer: 156 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-12",
@@ -18652,7 +20575,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "210 V"
       ],
       "solution": "Vs=Vp Ns/Np=168 V. Answer: 168 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-13",
@@ -18671,7 +20597,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "225 V"
       ],
       "solution": "Vs=Vp Ns/Np=180 V. Answer: 180 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-14",
@@ -18690,7 +20619,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "240 V"
       ],
       "solution": "Vs=Vp Ns/Np=192 V. Answer: 192 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-15",
@@ -18709,7 +20641,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "255 V"
       ],
       "solution": "Vs=Vp Ns/Np=204 V. Answer: 204 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-16",
@@ -18728,7 +20663,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "270 V"
       ],
       "solution": "Vs=Vp Ns/Np=216 V. Answer: 216 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-17",
@@ -18747,7 +20685,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "285 V"
       ],
       "solution": "Vs=Vp Ns/Np=228 V. Answer: 228 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-1-18",
@@ -18766,7 +20707,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "300 V"
       ],
       "solution": "Vs=Vp Ns/Np=240 V. Answer: 240 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-1",
@@ -18785,7 +20729,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "345 V"
       ],
       "solution": "Vs=2760(23/230)=276 V. Answer: 276 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-2",
@@ -18804,7 +20751,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "360 V"
       ],
       "solution": "Vs=2880(24/240)=288 V. Answer: 288 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-3",
@@ -18823,7 +20773,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "375 V"
       ],
       "solution": "Vs=3000(25/250)=300 V. Answer: 300 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-4",
@@ -18842,7 +20795,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "390 V"
       ],
       "solution": "Vs=3120(26/260)=312 V. Answer: 312 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-5",
@@ -18861,7 +20817,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "405 V"
       ],
       "solution": "Vs=3240(27/270)=324 V. Answer: 324 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-6",
@@ -18880,7 +20839,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "420 V"
       ],
       "solution": "Vs=3360(28/280)=336 V. Answer: 336 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-7",
@@ -18899,7 +20861,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "435 V"
       ],
       "solution": "Vs=3480(29/290)=348 V. Answer: 348 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-8",
@@ -18918,7 +20883,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "450 V"
       ],
       "solution": "Vs=3600(30/300)=360 V. Answer: 360 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-9",
@@ -18937,7 +20905,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "465 V"
       ],
       "solution": "Vs=3720(31/310)=372 V. Answer: 372 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-10",
@@ -18956,7 +20927,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "480 V"
       ],
       "solution": "Vs=3840(32/320)=384 V. Answer: 384 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-11",
@@ -18975,7 +20949,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "495 V"
       ],
       "solution": "Vs=3960(33/330)=396 V. Answer: 396 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-12",
@@ -18994,7 +20971,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "510 V"
       ],
       "solution": "Vs=4080(34/340)=408 V. Answer: 408 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-13",
@@ -19013,7 +20993,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "525 V"
       ],
       "solution": "Vs=4200(35/350)=420 V. Answer: 420 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-14",
@@ -19032,7 +21015,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "540 V"
       ],
       "solution": "Vs=4320(36/360)=432 V. Answer: 432 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-15",
@@ -19051,7 +21037,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "555 V"
       ],
       "solution": "Vs=4440(37/370)=444 V. Answer: 444 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-16",
@@ -19070,7 +21059,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "570 V"
       ],
       "solution": "Vs=4560(38/380)=456 V. Answer: 456 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-17",
@@ -19089,7 +21081,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "585 V"
       ],
       "solution": "Vs=4680(39/390)=468 V. Answer: 468 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-2-18",
@@ -19108,7 +21103,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "600 V"
       ],
       "solution": "Vs=4800(40/400)=480 V. Answer: 480 V",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Vs/Vp=Ns/Np",
+      "formulaApplication": "Ideal RMS voltage transformation."
     },
     {
       "id": "ve-stage-xfmr-3-1",
@@ -19127,7 +21125,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "37.5 turns"
       ],
       "solution": "Np=Ns Vp/Vs=30 turns. Answer: 30 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-2",
@@ -19146,7 +21147,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "50 turns"
       ],
       "solution": "Np=Ns Vp/Vs=40 turns. Answer: 40 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-3",
@@ -19165,7 +21169,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "62.5 turns"
       ],
       "solution": "Np=Ns Vp/Vs=50 turns. Answer: 50 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-4",
@@ -19184,7 +21191,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "75 turns"
       ],
       "solution": "Np=Ns Vp/Vs=60 turns. Answer: 60 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-5",
@@ -19203,7 +21213,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "87.5 turns"
       ],
       "solution": "Np=Ns Vp/Vs=70 turns. Answer: 70 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-6",
@@ -19222,7 +21235,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "100 turns"
       ],
       "solution": "Np=Ns Vp/Vs=80 turns. Answer: 80 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-7",
@@ -19241,7 +21257,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "112.5 turns"
       ],
       "solution": "Np=Ns Vp/Vs=90 turns. Answer: 90 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-8",
@@ -19260,7 +21279,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "125 turns"
       ],
       "solution": "Np=Ns Vp/Vs=100 turns. Answer: 100 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-9",
@@ -19279,7 +21301,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "137.5 turns"
       ],
       "solution": "Np=Ns Vp/Vs=110 turns. Answer: 110 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-10",
@@ -19298,7 +21323,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "150 turns"
       ],
       "solution": "Np=Ns Vp/Vs=120 turns. Answer: 120 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-11",
@@ -19317,7 +21345,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "162.5 turns"
       ],
       "solution": "Np=Ns Vp/Vs=130 turns. Answer: 130 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-12",
@@ -19336,7 +21367,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "175 turns"
       ],
       "solution": "Np=Ns Vp/Vs=140 turns. Answer: 140 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-13",
@@ -19355,7 +21389,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "187.5 turns"
       ],
       "solution": "Np=Ns Vp/Vs=150 turns. Answer: 150 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-14",
@@ -19374,7 +21411,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "200 turns"
       ],
       "solution": "Np=Ns Vp/Vs=160 turns. Answer: 160 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-15",
@@ -19393,7 +21433,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "212.5 turns"
       ],
       "solution": "Np=Ns Vp/Vs=170 turns. Answer: 170 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-16",
@@ -19412,7 +21455,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "225 turns"
       ],
       "solution": "Np=Ns Vp/Vs=180 turns. Answer: 180 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-17",
@@ -19431,7 +21477,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "237.5 turns"
       ],
       "solution": "Np=Ns Vp/Vs=190 turns. Answer: 190 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-3-18",
@@ -19450,7 +21499,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "250 turns"
       ],
       "solution": "Np=Ns Vp/Vs=200 turns. Answer: 200 turns",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer turns ratio",
+      "formula": "Np=Ns Vp/Vs",
+      "formulaApplication": "Recover primary turns from voltage ratio."
     },
     {
       "id": "ve-stage-xfmr-4-1",
@@ -19469,7 +21521,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=36 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-2",
@@ -19488,7 +21543,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=48 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-3",
@@ -19507,7 +21565,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=60 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-4",
@@ -19526,7 +21587,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=72 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-5",
@@ -19545,7 +21609,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=84 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-6",
@@ -19564,7 +21631,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=96 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-7",
@@ -19583,7 +21653,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=108 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-8",
@@ -19602,7 +21675,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=120 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-9",
@@ -19621,7 +21697,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=132 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-10",
@@ -19640,7 +21719,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=144 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-11",
@@ -19659,7 +21741,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=156 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-12",
@@ -19678,7 +21763,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=168 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-13",
@@ -19697,7 +21785,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=180 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-14",
@@ -19716,7 +21807,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=192 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-15",
@@ -19735,7 +21829,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=204 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-16",
@@ -19754,7 +21851,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=216 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-17",
@@ -19773,7 +21873,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=228 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-4-18",
@@ -19792,7 +21895,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2.4 A"
       ],
       "solution": "Vs=240 V; Is=Vs/R=12 A; Ip=Is/10=1.2 A.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Ideal transformer current ratio",
+      "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
     },
     {
       "id": "ve-stage-xfmr-5-1",
@@ -19811,7 +21917,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4500 Ω"
       ],
       "solution": "Vs=36 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=3600 Ω. Answer: 3600 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-2",
@@ -19830,7 +21939,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6000 Ω"
       ],
       "solution": "Vs=48 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=4800 Ω. Answer: 4800 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-3",
@@ -19849,7 +21961,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7500 Ω"
       ],
       "solution": "Vs=60 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=6000 Ω. Answer: 6000 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-4",
@@ -19868,7 +21983,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "9000 Ω"
       ],
       "solution": "Vs=72 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=7200 Ω. Answer: 7200 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-5",
@@ -19887,7 +22005,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10500 Ω"
       ],
       "solution": "Vs=84 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=8400 Ω. Answer: 8400 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-6",
@@ -19906,7 +22027,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12000 Ω"
       ],
       "solution": "Vs=96 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=9600 Ω. Answer: 9600 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-7",
@@ -19925,7 +22049,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13500 Ω"
       ],
       "solution": "Vs=108 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=10800 Ω. Answer: 10800 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-8",
@@ -19944,7 +22071,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15000 Ω"
       ],
       "solution": "Vs=120 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=12000 Ω. Answer: 12000 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-9",
@@ -19963,7 +22093,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16500 Ω"
       ],
       "solution": "Vs=132 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=13200 Ω. Answer: 13200 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-10",
@@ -19982,7 +22115,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18000 Ω"
       ],
       "solution": "Vs=144 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=14400 Ω. Answer: 14400 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-11",
@@ -20001,7 +22137,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "19500 Ω"
       ],
       "solution": "Vs=156 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=15600 Ω. Answer: 15600 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-12",
@@ -20020,7 +22159,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "21000 Ω"
       ],
       "solution": "Vs=168 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=16800 Ω. Answer: 16800 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-13",
@@ -20039,7 +22181,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22500 Ω"
       ],
       "solution": "Vs=180 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=18000 Ω. Answer: 18000 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-14",
@@ -20058,7 +22203,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "24000 Ω"
       ],
       "solution": "Vs=192 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=19200 Ω. Answer: 19200 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-15",
@@ -20077,7 +22225,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "25500 Ω"
       ],
       "solution": "Vs=204 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=20400 Ω. Answer: 20400 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-16",
@@ -20096,7 +22247,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "27000 Ω"
       ],
       "solution": "Vs=216 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=21600 Ω. Answer: 21600 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-17",
@@ -20115,7 +22269,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "28500 Ω"
       ],
       "solution": "Vs=228 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=22800 Ω. Answer: 22800 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-xfmr-5-18",
@@ -20134,7 +22291,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "30000 Ω"
       ],
       "solution": "Vs=240 V; Is=1 A; Ip=0.1 A; Rin=Vp/Ip=24000 Ω. Answer: 24000 Ω",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reflected impedance",
+      "formula": "Rin=a²RL",
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
     },
     {
       "id": "ve-stage-ac-1-1",
@@ -20153,7 +22313,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "412.5 VA"
       ],
       "solution": "S=VI=330 VA. Answer: 330 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-2",
@@ -20172,7 +22335,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "600 VA"
       ],
       "solution": "S=VI=480 VA. Answer: 480 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-3",
@@ -20191,7 +22357,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "812.5 VA"
       ],
       "solution": "S=VI=650 VA. Answer: 650 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-4",
@@ -20210,7 +22379,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1050 VA"
       ],
       "solution": "S=VI=840 VA. Answer: 840 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-5",
@@ -20229,7 +22401,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1312.5 VA"
       ],
       "solution": "S=VI=1050 VA. Answer: 1050 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-6",
@@ -20248,7 +22423,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1600 VA"
       ],
       "solution": "S=VI=1280 VA. Answer: 1280 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-7",
@@ -20267,7 +22445,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1912.5 VA"
       ],
       "solution": "S=VI=1530 VA. Answer: 1530 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-8",
@@ -20286,7 +22467,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2250 VA"
       ],
       "solution": "S=VI=1800 VA. Answer: 1800 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-9",
@@ -20305,7 +22489,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2612.5 VA"
       ],
       "solution": "S=VI=2090 VA. Answer: 2090 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-10",
@@ -20324,7 +22511,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3000 VA"
       ],
       "solution": "S=VI=2400 VA. Answer: 2400 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-11",
@@ -20343,7 +22533,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3412.5 VA"
       ],
       "solution": "S=VI=2730 VA. Answer: 2730 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-12",
@@ -20362,7 +22555,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3850 VA"
       ],
       "solution": "S=VI=3080 VA. Answer: 3080 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-13",
@@ -20381,7 +22577,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4312.5 VA"
       ],
       "solution": "S=VI=3450 VA. Answer: 3450 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-14",
@@ -20400,7 +22599,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4800 VA"
       ],
       "solution": "S=VI=3840 VA. Answer: 3840 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-15",
@@ -20419,7 +22621,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5312.5 VA"
       ],
       "solution": "S=VI=4250 VA. Answer: 4250 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-16",
@@ -20438,7 +22643,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "5850 VA"
       ],
       "solution": "S=VI=4680 VA. Answer: 4680 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-17",
@@ -20457,7 +22665,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6412.5 VA"
       ],
       "solution": "S=VI=5130 VA. Answer: 5130 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-1-18",
@@ -20476,7 +22687,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7000 VA"
       ],
       "solution": "S=VI=5600 VA. Answer: 5600 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-1",
@@ -20495,7 +22709,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "8912.5 VA"
       ],
       "solution": "S=310×23=7130 VA. Answer: 7130 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-2",
@@ -20514,7 +22731,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "9600 VA"
       ],
       "solution": "S=320×24=7680 VA. Answer: 7680 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-3",
@@ -20533,7 +22753,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10312.5 VA"
       ],
       "solution": "S=330×25=8250 VA. Answer: 8250 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-4",
@@ -20552,7 +22775,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "11050 VA"
       ],
       "solution": "S=340×26=8840 VA. Answer: 8840 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-5",
@@ -20571,7 +22797,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "11812.5 VA"
       ],
       "solution": "S=350×27=9450 VA. Answer: 9450 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-6",
@@ -20590,7 +22819,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12600 VA"
       ],
       "solution": "S=360×28=10080 VA. Answer: 10080 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-7",
@@ -20609,7 +22841,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13412.5 VA"
       ],
       "solution": "S=370×29=10730 VA. Answer: 10730 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-8",
@@ -20628,7 +22863,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "14250 VA"
       ],
       "solution": "S=380×30=11400 VA. Answer: 11400 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-9",
@@ -20647,7 +22885,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "15112.5 VA"
       ],
       "solution": "S=390×31=12090 VA. Answer: 12090 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-10",
@@ -20666,7 +22907,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16000 VA"
       ],
       "solution": "S=400×32=12800 VA. Answer: 12800 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-11",
@@ -20685,7 +22929,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16912.5 VA"
       ],
       "solution": "S=410×33=13530 VA. Answer: 13530 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-12",
@@ -20704,7 +22951,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "17850 VA"
       ],
       "solution": "S=420×34=14280 VA. Answer: 14280 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-13",
@@ -20723,7 +22973,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "18812.5 VA"
       ],
       "solution": "S=430×35=15050 VA. Answer: 15050 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-14",
@@ -20742,7 +22995,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "19800 VA"
       ],
       "solution": "S=440×36=15840 VA. Answer: 15840 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-15",
@@ -20761,7 +23017,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20812.5 VA"
       ],
       "solution": "S=450×37=16650 VA. Answer: 16650 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-16",
@@ -20780,7 +23039,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "21850 VA"
       ],
       "solution": "S=460×38=17480 VA. Answer: 17480 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-17",
@@ -20799,7 +23061,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22912.5 VA"
       ],
       "solution": "S=470×39=18330 VA. Answer: 18330 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-2-18",
@@ -20818,7 +23083,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "24000 VA"
       ],
       "solution": "S=480×40=19200 VA. Answer: 19200 VA",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Apparent power",
+      "formula": "S=Vrms Irms",
+      "formulaApplication": "Single-phase RMS voltage and current."
     },
     {
       "id": "ve-stage-ac-3-1",
@@ -20837,7 +23105,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.95"
       ],
       "solution": "PF=P/(VI)=231/330=0.7.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-2",
@@ -20856,7 +23127,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.99"
       ],
       "solution": "PF=P/(VI)=384/480=0.8.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-3",
@@ -20875,7 +23149,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.95"
       ],
       "solution": "PF=P/(VI)=585/650=0.9.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-4",
@@ -20894,7 +23171,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.95"
       ],
       "solution": "PF=P/(VI)=504/840=0.6.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-5",
@@ -20913,7 +23193,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.95"
       ],
       "solution": "PF=P/(VI)=735/1050=0.7.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-6",
@@ -20932,7 +23215,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.99"
       ],
       "solution": "PF=P/(VI)=1024/1280=0.8.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-7",
@@ -20951,7 +23237,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.95"
       ],
       "solution": "PF=P/(VI)=1377/1530=0.9.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-8",
@@ -20970,7 +23259,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.95"
       ],
       "solution": "PF=P/(VI)=1080/1800=0.6.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-9",
@@ -20989,7 +23281,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.95"
       ],
       "solution": "PF=P/(VI)=1463/2090=0.7.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-10",
@@ -21008,7 +23303,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.99"
       ],
       "solution": "PF=P/(VI)=1920/2400=0.8.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-11",
@@ -21027,7 +23325,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.95"
       ],
       "solution": "PF=P/(VI)=2457/2730=0.9.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-12",
@@ -21046,7 +23347,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.95"
       ],
       "solution": "PF=P/(VI)=1848/3080=0.6.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-13",
@@ -21065,7 +23369,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.95"
       ],
       "solution": "PF=P/(VI)=2415/3450=0.7.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-14",
@@ -21084,7 +23391,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.99"
       ],
       "solution": "PF=P/(VI)=3072/3840=0.8.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-15",
@@ -21103,7 +23413,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.95"
       ],
       "solution": "PF=P/(VI)=3825/4250=0.9.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-16",
@@ -21122,7 +23435,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.95"
       ],
       "solution": "PF=P/(VI)=2808/4680=0.6.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-17",
@@ -21141,7 +23457,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.95"
       ],
       "solution": "PF=P/(VI)=3591/5130=0.7.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-3-18",
@@ -21160,7 +23479,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.99"
       ],
       "solution": "PF=P/(VI)=4480/5600=0.8.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Power factor",
+      "formula": "PF=P/(Vrms Irms)",
+      "formulaApplication": "Single-phase true power factor."
     },
     {
       "id": "ve-stage-ac-4-1",
@@ -21179,7 +23501,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "247.5 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=198 var. Answer: 198 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-2",
@@ -21198,7 +23523,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "360 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=288 var. Answer: 288 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-3",
@@ -21217,7 +23545,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "487.5 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=390 var. Answer: 390 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-4",
@@ -21236,7 +23567,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "630 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=504 var. Answer: 504 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-5",
@@ -21255,7 +23589,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "787.5 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=630 var. Answer: 630 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-6",
@@ -21274,7 +23611,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "960 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=768 var. Answer: 768 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-7",
@@ -21293,7 +23633,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1147.5 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=918 var. Answer: 918 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-8",
@@ -21312,7 +23655,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1350 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=1080 var. Answer: 1080 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-9",
@@ -21331,7 +23677,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1567.5 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=1254 var. Answer: 1254 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-10",
@@ -21350,7 +23699,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1800 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=1440 var. Answer: 1440 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-11",
@@ -21369,7 +23721,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2047.5 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=1638 var. Answer: 1638 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-12",
@@ -21388,7 +23743,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2310 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=1848 var. Answer: 1848 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-13",
@@ -21407,7 +23765,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2587.5 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=2070 var. Answer: 2070 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-14",
@@ -21426,7 +23787,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "2880 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=2304 var. Answer: 2304 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-15",
@@ -21445,7 +23809,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3187.5 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=2550 var. Answer: 2550 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-16",
@@ -21464,7 +23831,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3510 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=2808 var. Answer: 2808 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-17",
@@ -21483,7 +23853,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3847.5 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=3078 var. Answer: 3078 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-4-18",
@@ -21502,7 +23875,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4200 var"
       ],
       "solution": "sinφ=√(1−0.8²)=0.6; Q=VI sinφ=3360 var. Answer: 3360 var",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive power",
+      "formula": "Q=VI√(1−PF²)",
+      "formulaApplication": "Single-phase sinusoidal inductive load."
     },
     {
       "id": "ve-stage-ac-5-1",
@@ -21521,7 +23897,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=330−165=165 var; Snew=√(440²+165²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-2",
@@ -21540,7 +23919,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=360−180=180 var; Snew=√(480²+180²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-3",
@@ -21559,7 +23941,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=390−195=195 var; Snew=√(520²+195²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-4",
@@ -21578,7 +23963,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=420−210=210 var; Snew=√(560²+210²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-5",
@@ -21597,7 +23985,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=450−225=225 var; Snew=√(600²+225²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-6",
@@ -21616,7 +24007,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=480−240=240 var; Snew=√(640²+240²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-7",
@@ -21635,7 +24029,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=510−255=255 var; Snew=√(680²+255²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-8",
@@ -21654,7 +24051,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=540−270=270 var; Snew=√(720²+270²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-9",
@@ -21673,7 +24073,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=570−285=285 var; Snew=√(760²+285²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-10",
@@ -21692,7 +24095,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=600−300=300 var; Snew=√(800²+300²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-11",
@@ -21711,7 +24117,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=630−315=315 var; Snew=√(840²+315²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-12",
@@ -21730,7 +24139,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=660−330=330 var; Snew=√(880²+330²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-13",
@@ -21749,7 +24161,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=690−345=345 var; Snew=√(920²+345²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-14",
@@ -21768,7 +24183,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=720−360=360 var; Snew=√(960²+360²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-15",
@@ -21787,7 +24205,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=750−375=375 var; Snew=√(1000²+375²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-16",
@@ -21806,7 +24227,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=780−390=390 var; Snew=√(1040²+390²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-17",
@@ -21825,7 +24249,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=810−405=405 var; Snew=√(1080²+405²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-ac-5-18",
@@ -21844,7 +24271,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1"
       ],
       "solution": "Qnew=840−420=420 var; Snew=√(1120²+420²); PF=P/Snew=0.93632918.",
-      "verification": "independent-relation-check"
+      "verification": "independent-relation-check",
+      "formulaName": "Reactive compensation",
+      "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
+      "formulaApplication": "Fixed real power with ideal shunt capacitor."
     },
     {
       "id": "ve-stage-theory-ee-dc-1",
