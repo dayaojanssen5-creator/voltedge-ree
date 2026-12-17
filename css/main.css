@@ -653,3 +653,67 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
   #main-app-shell #screen-container>div:first-child{width:100%;max-width:1120px;margin-inline:auto;}
   #main-app-shell #screen-container>div:first-child>:is(#tab-guide,#tab-quiz,#tab-vault,#tab-analytics,#tab-mock){width:100%;min-width:0;box-sizing:border-box;}
 }
+
+/* Non-Scan release: compact hierarchy, readable study content and balanced wide layouts. */
+#tab-quiz .ve-quiz-switcher{margin-bottom:0}
+#tab-quiz #ve-quiz-eval-note{margin-top:6px!important;line-height:1.45;font-size:12px}
+#tab-quiz>aside{margin-top:3px!important;padding:0 2px 2px;font-size:12px;line-height:1.45}
+#tab-quiz #guide-exercise-panel{margin-top:9px!important}
+#tab-vault>.ve-page-heading{margin:2px 0 8px!important}
+#tab-vault #ve-vault-hub-heading{margin:6px 0 4px!important}
+#tab-vault #ve-vault-menu:not(.hidden){gap:8px}
+#tab-vault #ve-vault-menu>button:not([hidden]){display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;min-height:72px;padding:10px 12px;gap:4px;text-align:left;line-height:1.4}
+#tab-vault #ve-vault-menu>button>strong{font-size:14px;line-height:1.3}
+#tab-vault #ve-vault-menu>button>p{font-size:12px;line-height:1.4;margin:0}
+#tab-vault #ve-vault-menu>button>span{font-size:12px;line-height:1.35}
+#tab-vault #ve-vault-back:not(.hidden){display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:4px!important}
+#tab-vault #ve-vault-back h3{flex-basis:100%;margin:2px 0!important;font-size:17px;line-height:1.4}
+#tab-vault #ve-vault-back>button{min-height:36px;padding:7px 12px;font-size:13px}
+#tab-vault .ve-vault-related-back{border:1px solid #38617e;border-radius:9px;color:#7dd3fc;background:#112240;max-width:100%;overflow-wrap:anywhere;text-align:left}
+#tab-vault .ve-vault-related-back[hidden]{display:none!important}
+#tab-vault #ve-vault-library:not(.hidden),#tab-vault #guide-solutions-panel:not(.hidden){margin-top:8px!important}
+#tab-vault .ve-handbook-entry{font-size:14px;line-height:1.45;padding:9px 7px}
+#tab-vault .ve-handbook-nav>summary{font-size:14px}
+#tab-vault .ve-handbook-group>summary{font-size:14px;line-height:1.45}
+#tab-vault #vault-list h4{font-size:17px;line-height:1.4}
+#tab-vault #vault-list .ve-vault-related-link{margin-top:3px;padding:7px 10px;min-height:40px}
+#tab-vault #vault-list .ve-handbook-section-body .ve-handbook-note{margin:2px 0 5px}
+#tab-vault #worked-solutions-list>div{padding:14px;min-width:0}
+#tab-vault #worked-solutions-list .ve-saved-question{font-size:16px;line-height:1.65}
+#tab-vault #worked-solutions-list .ve-saved-question mjx-container:not([display="true"]){margin-inline:.12em}
+#tab-vault #worked-solutions-list .math-sheet-box{font-size:15px!important;line-height:1.65;max-width:100%;overflow-x:auto}
+#tab-vault #worked-solutions-list .ve-fit-solution{width:100%!important;max-width:100%!important;margin:6px 0!important;padding:12px 14px;text-align:left}
+#tab-vault #worked-solutions-list .ve-solution-line,#tab-vault #worked-solutions-list .ve-calculator-input,#tab-vault #worked-solutions-list .text-slate-300:not(button){font-size:14px!important;line-height:1.6}
+#tab-vault #worked-solutions-list .text-amber-400.font-mono-code{font-size:13px}
+#tab-vault #worked-solutions-list .uppercase{font-size:12px}
+#tab-home>.ve-review,#tab-home>[data-ve-mock-monitor]:not([hidden]){display:flex!important;flex-direction:column;align-items:stretch;gap:4px}
+#tab-home>.ve-review>.ve-resume,#tab-home>[data-ve-mock-monitor]>.ve-resume{width:100%;min-height:44px;margin-top:auto!important;align-self:stretch}
+#tab-home>.ve-review>.ve-home-top{margin-bottom:8px}
+#tab-home>.ve-review>h3{margin:4px 0!important}
+#tab-home>.ve-review>.ve-home-track{margin:6px 0!important}
+@media(min-width:768px){
+  #main-app-shell:has(#tab-home:not(.hidden),#tab-quiz:not(.hidden),#tab-vault:not(.hidden),#tab-analytics:not(.hidden),#tab-mock:not(.hidden)) #screen-container>div:first-child{width:100%;max-width:1440px}
+  #main-app-shell>header>div,#main-app-shell>nav>div{max-width:1440px}
+  #tab-home .ve-home-card h3{font-size:18px}
+  #tab-home .ve-home-muted{font-size:15px}
+  #tab-home .ve-home-kicker{font-size:13px}
+  #tab-quiz .ve-quiz-switch>span{font-size:15px}
+  #tab-quiz .ve-quiz-switch>small{font-size:12px}
+  #tab-quiz #ve-quiz-eval-note,#tab-quiz>aside{font-size:13px}
+  #tab-vault .ve-page-heading h2,#tab-analytics .ve-page-heading h2{font-size:26px}
+  #tab-vault .ve-page-heading p{font-size:15px}
+  #tab-vault #ve-vault-menu>button:not([hidden]){min-height:78px;padding:13px 16px}
+  #tab-vault #ve-vault-menu>button>strong{font-size:16px}
+  #tab-vault #ve-vault-menu>button>p{font-size:14px}
+  #tab-vault #vault-list h4{font-size:19px}
+  #tab-vault #vault-search,#tab-vault #vault-topic,#tab-vault .vault-cat-btn{font-size:14px}
+  #tab-vault #worked-solutions-list .ve-saved-question{font-size:18px}
+  #tab-vault #worked-solutions-list .math-sheet-box{font-size:17px!important}
+  #tab-vault #worked-solutions-list .ve-solution-line,#tab-vault #worked-solutions-list .ve-calculator-input,#tab-vault #worked-solutions-list .text-slate-300:not(button){font-size:16px!important}
+  #tab-vault #vault-list .math-sheet-box.ve-centered-formula{font-size:20px!important}
+}
+@media(min-width:1024px){
+  #tab-vault .ve-handbook-layout{grid-template-columns:minmax(240px,26%) minmax(0,1fr)}
+  #tab-vault .ve-handbook-entry{font-size:15px}
+}
+@media(max-width:380px){#tab-vault #ve-vault-menu>button:not([hidden]){padding:9px;min-height:76px}#tab-vault #ve-vault-menu>button>strong{font-size:13px}}

@@ -19,7 +19,7 @@
  document.querySelectorAll('[data-ve-practice-panel]').forEach(other=>{if(other!==p){other.hidden=true;other.replaceChildren();}});
  const g=++generation,uid=currentAuthUser?.id;const alive=()=>g===generation&&p.isConnected&&uid===currentAuthUser?.id&&veCanUsePractice();
  const args={subject:root.dataset.subject,topic:root.dataset.topic,title:root.dataset.title};
- function header(){p.replaceChildren();btn(p,'‹ Back to topic',()=>{generation++;p.hidden=true;p.replaceChildren();});}
+ function header(){p.replaceChildren();btn(p,'‹ Back to topic',()=>{generation++;p.hidden=true;p.replaceChildren();if(trigger?.isConnected)trigger.focus({preventScroll:true});});}
  function error(e){if(!alive())return;header();add(p,'p',e.message,'text-sm text-amber-300');btn(p,'Retry',()=>open(trigger,action));}
  function render(v){
  if(!alive())return;header();

@@ -21,7 +21,7 @@
     if(!stats||stats.uid!==uid())return;
     const today=Math.max(0,Number(stats.data.todayAnswered)||0),a=stats.data.active;
     set('ve-home-goal-count',Math.min(today,10)+' / 10');bar('ve-home-goal-bar',today*10);
-    if(use(getActiveUser())){const n=Number(a?.answered)||0;set('home-exercise-progress',n+' / 50');set('ve-home-review-pct',Math.round(n*2)+'%');bar('ve-home-review-bar',n*2);set('ve-review-subject',a?a.subject+' · '+a.type:'Choose a subject · Quiz');}
+    if(use(getActiveUser())){const n=Number(a?.answered)||0;set('home-exercise-progress',n+' / 50');set('ve-home-review-pct',Math.round(n*2)+'%');bar('ve-home-review-bar',n*2);set('ve-review-subject',a?a.subject+' · '+a.type:'Choose your subject and question type');set('home-exercise-cta',a?'Continue Quiz →':'Start Quiz →');}
   }
   function mistakeRecords(deck,now=new Date().toISOString()){
     if(!deck?.attempt||!['EE','ESAS','MATH'].includes(deck.subject))return [];
@@ -46,11 +46,11 @@
       const n=Math.max(0,Math.min(50,Number(state.answered)||0));
       set('exercise-reviewed-count',n+' / 50 Answered');bar('exercise-progress-bar',2*n);
       set('home-exercise-progress',n+' / 50');set('ve-home-review-pct',2*n+'%');bar('ve-home-review-bar',2*n);
-      set('ve-review-subject',state.subject+' · '+state.type);
+      set('ve-review-subject',state.subject+' · '+state.type);set('home-exercise-cta','Continue Quiz →');
     }else if(stats?.uid===uid()){paintStats();return;}
     else{
       set('home-exercise-progress','— / 50');set('ve-home-review-pct','—');bar('ve-home-review-bar',0);
-      set('ve-review-subject','Choose a subject · Quiz');
+      set('ve-review-subject','Choose your subject and question type');set('home-exercise-cta','Open Quiz →');
       set('ve-home-goal-count','— / 10');bar('ve-home-goal-bar',0);
     }
     if(!stats||stats.uid!==uid()){set('ve-home-goal-count','— / 10');bar('ve-home-goal-bar',0);}
