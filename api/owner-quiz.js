@@ -1,16 +1,17 @@
 export default async function handler(req,res){
-  res.setHeader('Cache-Control','no-store');
+  res.setHeader('Cache-Control','no-store, private');
+  res.setHeader('X-Content-Type-Options','nosniff');
   if(req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
   const token=/^Bearer ([^\s]+)$/.exec(req.headers.authorization||'')?.[1];
   if(!token)return res.status(401).json({error:'Sign in required'});
   const key=process.env.SUPABASE_SERVICE_ROLE_KEY;
   if(!key)return res.status(503).json({error:'Quiz service unavailable'});
-  const base='https://lfiujwlvkwmydpvusvxa.supabase.co';
+  const base=(process.env.SUPABASE_URL||'https://lfiujwlvkwmydpvusvxa.supabase.co').replace(/\/$/,'');
   try{
     const u=await fetch(base+'/auth/v1/user',{headers:{apikey:key,Authorization:'Bearer '+token},signal:AbortSignal.timeout(6000)});
     if(!u.ok)return res.status(401).json({error:'Sign in required'});
     const user=await u.json();
-    if(!user.id)return res.status(401).json({error:'Sign in required'});
+    if(!user.id||!user.email_confirmed_at||user.is_anonymous===true||Date.parse(user.banned_until||'')>Date.now())return res.status(403).json({error:'Verified account required'});
     let body;try{body=typeof req.body==='string'?JSON.parse(req.body):req.body;}catch{return res.status(400).json({error:'Invalid JSON'});}
     const action=body?.action;
     if(!['start','resume','answer'].includes(action))return res.status(400).json({error:'Invalid action'});

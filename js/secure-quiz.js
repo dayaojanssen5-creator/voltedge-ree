@@ -101,7 +101,7 @@
   }
   async function run(body){
     if(busy||!uid())return null;
-    const u=uid(),g=generation;busy=true;render();
+    const u=uid(),g=generation;let failure=null;busy=true;render();
     try{
       const data=await request(body,u);
       if(g!==generation||!ownerMatches(u))return null;
@@ -113,8 +113,8 @@
       if(state.attempt){const n=state.answered||0;set('home-exercise-progress',n+' / 50');set('ve-home-review-pct',Math.round(n*2)+'%');bar('ve-home-review-bar',n*2);}
       if(body.action==='answer'||body.action==='start'){statsAt=0;statsRevision++;if(state?.completed)refreshStats(true);}
       return data;
-    }catch(e){if(g===generation&&ownerMatches(u)){status(e.message||'Could not load Quiz.');showToast(e.message||'Could not load Quiz.');}return null;}
-    finally{if(g===generation){busy=false;render();}}
+    }catch(e){if(g===generation&&ownerMatches(u)){failure=e.message||'Could not load Quiz.';showToast(failure);}return null;}
+    finally{if(g===generation){busy=false;render();if(failure)status(failure);}}
   }
   function picker(){
     if(busy||locked()){showToast('Finish the current set before choosing another.');return;}

@@ -887,9 +887,9 @@ function calculatorSymbols(value = '') {
       return m ? Number(m[1]) : null;
     }
     function veHasUnfinishedCloudQuiz(items, answers, now = Date.now()) {
-      const opened = veQuizOpenedAt(items);
+      // Locked legacy attempts must be finished, not abandoned by waiting.
       return Array.isArray(items) && items.length>0 &&
-        (opened === null ? String(items[0]?.quizLockVersion)==='1' : now-opened<86400000) &&
+        (String(items[0]?.quizLockVersion)==='1' || veQuizOpenedAt(items)!==null) &&
         items.some(item => typeof answers?.[item?.id]?.pickedCorrect !== 'boolean');
     }
     function veDeckExpired(items, answers, now = Date.now()) {

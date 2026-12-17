@@ -16,6 +16,7 @@
  function btn(p,t,fn){const b=add(p,'button',t,'rounded-lg border border-slate-600 px-3 py-2 text-sm text-slate-100');b.type='button';b.onclick=fn;return b;}
  async function open(trigger,action){
  const root=trigger.closest('[data-ve-practice-root]'),p=root?.querySelector('[data-ve-practice-panel]');if(!p||!veCanUsePractice())return;
+ document.querySelectorAll('[data-ve-practice-panel]').forEach(other=>{if(other!==p){other.hidden=true;other.replaceChildren();}});
  const g=++generation,uid=currentAuthUser?.id;const alive=()=>g===generation&&p.isConnected&&uid===currentAuthUser?.id&&veCanUsePractice();
  const args={subject:root.dataset.subject,topic:root.dataset.topic,title:root.dataset.title};
  function header(){p.replaceChildren();btn(p,'‹ Back to topic',()=>{generation++;p.hidden=true;p.replaceChildren();});}
