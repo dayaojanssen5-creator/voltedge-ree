@@ -6126,25 +6126,28 @@ function veAnswersAgree(question,a,b) {
       const password = document.getElementById('login-password').value;
 
       if (btn) btn.disabled = true;
-      const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
-
-      if (error || !data.user) {
+      let data,error;
+      try { ({data,error}=await supabaseClient.auth.signInWithPassword({email,password})); }
+      catch (err) {
+        if(btn)btn.disabled=false;
+        console.error('Sign-in request failed:',err);
+        showAuthError('Could not connect to the sign-in service. Please retry.');
+        return;
+      }
+      if (error || !data?.user) {
         if (btn) btn.disabled = false;
         showAuthError(error?.message || 'Invalid email or password.');
         return;
       }
 
       currentAuthUser = data.user;
-      localStorage.setItem(STORAGE_LAST_EMAIL_KEY, email);
-
+      try { localStorage.setItem(STORAGE_LAST_EMAIL_KEY,email); } catch {}
       try {
         const profile = await fetchOrCreateProfile(data.user);
         await loadUserIntoPortal(profile);
       } catch (err) {
-        showAuthError(err.message || 'Could not load profile.');
+        console.error('Authenticated portal initialization failed:',err);
+        showAuthError('Signed in, but the portal could not load. Refresh to retry.');
       } finally {
         if (btn) btn.disabled = false;
       }
@@ -6334,7 +6337,7 @@ function veAnswersAgree(question,a,b) {
       veResetRole(!!preservedClock);const uid=currentAuthUser?.id;if(!uid||!supabaseClient){veClockRoleRefresh=null;veSolveClockClear();return;}
       try{const {data,error}=await supabaseClient.from('ve_account_roles').select('role').eq('user_id',uid).maybeSingle();
       if(currentAuthUser?.id!==uid)return;if(error)throw error;
-      veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veEngAccessUI();veScanAccessUI();veOwnerQuizMount();
+      veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veEngAccessUI();veScanAccessUI();veRunPortalSection('Owner Quiz',veOwnerQuizMount);
       veClockRoleRefresh=null;
       if(!veSolveClockAllowed())veSolveClockClear();else if(veSolveClock)veSolveClockPaint();
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner · Development',beta:'Beta · Experimental',regular:'Regular · Stable'}[veAccountRole]);
@@ -6380,6 +6383,14 @@ function veAnswersAgree(question,a,b) {
       const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const v=k=>date.find(p=>p.type===k).value;const day=v('year')+'-'+v('month')+'-'+v('day');
       try{const [g,u]=await Promise.all([supabaseClient.from('ve_ai_daily_global').select('attempts').eq('day',day).maybeSingle(),supabaseClient.from('ve_ai_daily_user').select('attempts,scans').eq('day',day).eq('user_id',uid).maybeSingle()]);if(currentAuthUser?.id!==uid||veAccountRole!=='owner')return;if(g.error||u.error)throw Error('Usage unavailable');const stats=veHybridStore('stats',uid)||{};el.textContent='Global provider attempts: '+(g.data?.attempts||0)+' / 300\nMy scan starts: '+(u.data?.scans||0)+' / 30\nMy provider attempts: '+(u.data?.attempts||0)+' / 360\nLocal solutions (browser): '+((Number(stats.localTyped)||0)+(Number(stats.localPhoto)||0));}catch{if(currentAuthUser?.id===uid)el.textContent='Could not load server usage. Refresh to retry.';}
     }
+    // Nonessential views must not make a valid authenticated session unusable.
+    function veRunPortalSection(label, render) {
+      try { render(); return true; }
+      catch (error) {
+        console.error('VoltEdge '+label+' initialization failed:',error);
+        return false;
+      }
+    }
     async function loadUserIntoPortal(user) {
       await veLoadRole();
       if(veExpireDeck(user))await persistUserProfile(user);
@@ -6423,17 +6434,21 @@ function veAnswersAgree(question,a,b) {
 
       syncRatingDisplay(user);
 
-      renderWorkedSolutions(user);
-      renderExerciseQuestions(user);
-      filterVault();
-      refreshPrcCountdown();
+      const unavailableSections=[];
+      for(const [label,render] of [['Saved solutions',()=>renderWorkedSolutions(user)],['Quiz',()=>renderExerciseQuestions(user)],['Vault',()=>filterVault()],['Countdown',()=>refreshPrcCountdown()]]){
+        if(!veRunPortalSection(label,render))unavailableSections.push(label);
+      }
 
       document.getElementById('auth-screen').classList.add('hidden');
       const appShell = document.getElementById('main-app-shell');
       appShell.classList.remove('hidden');
       // Animate individual tab views, not the shell: a transformed ancestor breaks fixed navigation.
       appShell.classList.remove('animate-view');
-      switchTab(veRouteTab(),false);
+      if(!veRunPortalSection('Navigation',()=>switchTab(veRouteTab(),false))){
+        veRunPortalSection('Home navigation',()=>switchTab('home',false));
+        unavailableSections.push('Requested page');
+      }
+      if(unavailableSections.length)showToast('Some sections could not load: '+unavailableSections.join(', ')+'. Refresh to retry.');
     }
 
     function requestLogout() {
