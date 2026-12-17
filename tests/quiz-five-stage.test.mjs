@@ -29,7 +29,10 @@ function run(api,bank,assert){
    assert(counts.THEORY===(mode==='THEORY'?50:mode==='MIXED'?15:0),'theory quota');
    results.push({subject,mode,pattern,answered:n,...counts});
   }
-  const family=items.filter(q=>q.quizType==='SOLVING'&&q.methodFamily===items.find(q=>q.quizType==='SOLVING'&&q.methodFamily).methodFamily);
+  // Select a genuine five-stage family, not the first arbitrary solved question.
+  const families=[...new Set(items.filter(q=>q.quizType==='SOLVING').map(q=>q.methodFamily).filter(Boolean))];
+  const family=families.map(f=>items.filter(q=>q.quizType==='SOLVING'&&q.methodFamily===f)).find(rows=>[1,2,3,4,5].every(stage=>rows.some(q=>q.masteryStage===stage))&&rows.filter(q=>q.masteryStage===5).length>=2);
+  assert(!!family,'five-stage family available');
   const u={dailyAnswers:{},dailyItems:[]},key=api.veMasteryTopic(family[0]);let n=0;
   const record=(q,ok)=>{n++;u.dailyAnswers['test'+n]={...q,masteryVersion:2,pickedCorrect:ok,answeredAt:new Date(1700000000000+n*1000).toISOString()};};
   for(let stage=1;stage<=5;stage++){const q=api.veChooseStageQuestion(family,u,'SOLVING');assert(q?.masteryStage===stage,'foundation-to-challenge');record(q,true);}

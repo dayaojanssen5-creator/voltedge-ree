@@ -1,0 +1,20 @@
+{
+  "source": {
+    "provenance-unconfirmed": 472,
+    "original-authored": 1028
+  },
+  "displayItemsTested": 1500,
+  "regression": {
+    "sessions": 27,
+    "assertions": 5565
+  },
+  "variantPreferenceTest": "passed",
+  "preanswerDOMAnswerAttributeRemoved": true,
+  "releasePreflight": "blocked: no rows have final approved status",
+  "responsiveChanges": "sm breakpoint padding, min-w-0, wrapping long learning text; actual browser viewport testing not performed",
+  "limits": [
+    "Client bank still includes answers; UI hiding is not secure server-side withholding.",
+    "Release preflight is a standalone script, not wired to a production deployment pipeline.",
+    "No physical calculator or authenticated browser testing."
+  ]
+}

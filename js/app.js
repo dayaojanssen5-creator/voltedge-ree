@@ -1534,14 +1534,15 @@ function calculatorSymbols(value = '') {
       const states=veMasteryStates(user), deck=user.dailyItems||[], answers=user.dailyAnswers||{};
       const finished=deck.filter(q=>typeof answers[q.id]?.pickedCorrect==='boolean');
       const used=new Set(finished.map(q=>veMasteryIdentity(q,q.id)));
+      const variantCounts=new Map();for(const q of finished){if(q.variantGroup)variantCounts.set(q.variantGroup,(variantCounts.get(q.variantGroup)||0)+1);}
       const prev=finished.slice().reverse().find(q=>classifyExerciseItem(q)===kind);
       const lastKey=prev?veMasteryTopic(prev):null, lastState=lastKey?states.get(lastKey):null;
       const historical=new Set(Object.values(answers).filter(a=>a&&typeof a.pickedCorrect==='boolean').map(a=>veMasteryIdentity(a,a.originalItemId)));
-      const items=veUniqueQuizItems(pool).filter(q=>classifyExerciseItem(q)===kind&&!used.has(veMasteryIdentity(q,q.id))).map(q=>{const key=veMasteryTopic(q),state=states.get(key)||veStageState();return {q,key,state,stage:veStage(q),fresh:!historical.has(veMasteryIdentity(q,q.id)),tie:Math.random()};}).filter(x=>x.stage<=x.state.stage);
+      const items=veUniqueQuizItems(pool).filter(q=>classifyExerciseItem(q)===kind&&!used.has(veMasteryIdentity(q,q.id))).map(q=>{const key=veMasteryTopic(q),state=states.get(key)||veStageState();return {q,key,state,stage:veStage(q),fresh:!historical.has(veMasteryIdentity(q,q.id)),variantCount:q.variantGroup?(variantCounts.get(q.variantGroup)||0):0,tie:Math.random()};}).filter(x=>x.stage<=x.state.stage);
       // Prefer exact-stage, unfinished topic sequences; lower-stage material is
       // review only and cannot advance the learner past an unavailable stage.
       const exact=items.filter(x=>x.stage===x.state.stage),candidates=exact.length?exact:items;
-      candidates.sort((a,b)=>Number(b.key===lastKey&&!lastState?.mastered)-Number(a.key===lastKey&&!lastState?.mastered)||Number(a.state.mastered)-Number(b.state.mastered)||Number(b.fresh)-Number(a.fresh)||a.state.attempts-b.state.attempts||b.stage-a.stage||b.state.missed-a.state.missed||a.tie-b.tie);
+      candidates.sort((a,b)=>Number(b.key===lastKey&&!lastState?.mastered)-Number(a.key===lastKey&&!lastState?.mastered)||Number(a.state.mastered)-Number(b.state.mastered)||Number(b.fresh)-Number(a.fresh)||a.variantCount-b.variantCount||a.state.attempts-b.state.attempts||b.stage-a.stage||b.state.missed-a.state.missed||a.tie-b.tie);
       return candidates[0]?.q||null;
     }
     function vePrepareNextStageItem(user,pool){
@@ -1744,9 +1745,13 @@ function calculatorSymbols(value = '') {
       }
 
       const readyDeck=activeUser.dailyItems||[];if(readyDeck[0]?.masteryVersion===2){const next=readyDeck.find(q=>typeof activeUser.dailyAnswers?.[q.id]?.pickedCorrect!=='boolean');if(!next||next.id!==itemId||next.stageReady!==true||readyDeck[idx]?.id!==itemId||!['A','B','C','D'].includes(chosenLetter))return;}
+      const candidateItems = [...(Array.isArray(activeUser.dailyItems)?activeUser.dailyItems:[]),...(Array.isArray(activeUser.workedItems)?activeUser.workedItems:[])];
+      const item=candidateItems.find(i=>i.id===itemId);
+      if(!item||!['A','B','C','D'].includes(chosenLetter))return;
       const choicesContainer = document.getElementById(`exercise-choices-${idx}`);
       const feedbackEl = document.getElementById(`exercise-feedback-${idx}`);
-      if (!choicesContainer) return;
+      if (!choicesContainer || !choicesContainer.querySelector(`button[data-letter="${chosenLetter}"]`)) return;
+      const acceptedChoices=buildChoicesForItem(item,candidateItems);
 
       const buttons = choicesContainer.querySelectorAll('button');
       let pickedCorrect = false;
@@ -1754,7 +1759,7 @@ function calculatorSymbols(value = '') {
 
       buttons.forEach(btn => {
         const letter = btn.dataset.letter;
-        const isCorrect = btn.dataset.correct === 'true';
+        const isCorrect = acceptedChoices.find(opt=>opt.letter===letter)?.isCorrect === true;
         btn.disabled = true;
 
         if (letter === chosenLetter) {
@@ -1774,12 +1779,6 @@ function calculatorSymbols(value = '') {
           btn.className = 'w-full text-left px-3 py-2.5 rounded-xl border border-[#1E3A5F]/60 bg-[#0A192F]/50 text-slate-400 text-xs flex items-center justify-between gap-2 opacity-70';
         }
       });
-
-      const candidateItems = [
-        ...(Array.isArray(activeUser?.dailyItems) ? activeUser.dailyItems : []),
-        ...(Array.isArray(activeUser?.workedItems) ? activeUser.workedItems : [])
-      ];
-      const item = candidateItems.find(i => i.id === itemId);
 
       if (feedbackEl) {
         feedbackEl.classList.remove('hidden');
@@ -1837,7 +1836,7 @@ function calculatorSymbols(value = '') {
     // The question bank is client-side; this is a display gate, not server-side secrecy.
     function veQuizLearningHtml(item, answered) {
       if (answered !== true || !item) return '';
-      const section=(title,value)=>isApplicableField(value)?`<div class="space-y-1"><div class="text-xs font-bold text-amber-300">${title}</div><div class="math-sheet-box ve-fit-solution text-sm">${formatSolutionText(value)}</div></div>`:'';
+      const section=(title,value)=>isApplicableField(value)?`<div class="space-y-1 min-w-0"><div class="text-xs font-bold text-amber-300">${title}</div><div class="math-sheet-box ve-fit-solution text-sm break-words">${formatSolutionText(value)}</div></div>`:'';
       const expression=isApplicableField(item.formula)?item.formula:item.formulaReminder?.expression;
       const name=item.formulaName || item.subtopic || item.topic;
       const guide=item.calTech;
@@ -1845,11 +1844,11 @@ function calculatorSymbols(value = '') {
         guide.technique,guide.mode?'Mode: '+guide.mode:'',guide.angleMode?'Angle mode: '+guide.angleMode:'',
         guide.input,'Expected: '+guide.expected,guide.caution,guide.verification?'Verification: '+guide.verification:''
       ].filter(x=>typeof x==='string'&&x.trim()).join('\n'):(typeof item.calculator==='string'?item.calculator:''));
-      const calcHtml=classifyExerciseItem(item)==='SOLVING' && isApplicableField(calc)?`<details class="rounded-xl border border-[#1E3A5F] p-3"><summary class="cursor-pointer text-sm font-semibold text-purple-300">CalTech</summary><div class="pt-2 text-sm text-slate-200 break-words">${formatCalculatorText(calc)}</div></details>`:'';
+      const calcHtml=classifyExerciseItem(item)==='SOLVING' && isApplicableField(calc)?`<details class="rounded-xl border border-[#1E3A5F] p-3 min-w-0"><summary class="cursor-pointer text-sm font-semibold text-purple-300">CalTech</summary><div class="pt-2 text-sm text-slate-200 break-words">${formatCalculatorText(calc)}</div></details>`:'';
       return `<div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 text-sm font-bold text-emerald-300">Correct answer: ${escapeHtml(String(item.answer??''))}</div>
-      ${isApplicableField(expression)?section('Formula used',[name,expression].filter(Boolean).join('\\n')):''}
+      ${isApplicableField(expression)?section('Formula used',[name,expression].filter(Boolean).join('\n')):''}
       ${section('When to use it',item.formulaApplication)}
-      ${section(classifyExerciseItem(item)==='THEORY'?'Explanation':'Step-by-step solution',isApplicableField(item.solution)?item.solution:[item.steps,item.answer?'Answer: '+item.answer:''].filter(Boolean).join('\\n'))}
+      ${section(classifyExerciseItem(item)==='THEORY'?'Explanation':'Step-by-step solution',isApplicableField(item.solution)?item.solution:[item.steps,item.answer?'Answer: '+item.answer:''].filter(Boolean).join('\n'))}
       ${section('Shortcut formula',item.shortcut)}
       ${calcHtml}
       ${section('Common mistakes',item.commonTrap||item.commonMistakes||item.keypoints)}
@@ -1993,7 +1992,7 @@ function calculatorSymbols(value = '') {
 
       const stagedDeck=dailyItems[0]?.masteryVersion===2;const nextPending=stagedDeck?dailyItems.findIndex(q=>typeof savedAnswers[q.id]?.pickedCorrect!=='boolean'):-1;
       dailyItems.forEach((item, idx) => {
-        if(stagedDeck&&!savedAnswers[item.id]&&(idx!==nextPending||!item.stageReady))return;
+        if(stagedDeck&&typeof savedAnswers[item.id]?.pickedCorrect!=='boolean'&&(idx!==nextPending||!item.stageReady))return;
         const badgeColor = item.subject === 'EE' ? 'text-emerald-400 bg-emerald-500/15' :
                            item.subject === 'ESAS' ? 'text-sky-400 bg-sky-500/15' :
                            'text-amber-400 bg-amber-400/15';
@@ -2032,7 +2031,7 @@ function calculatorSymbols(value = '') {
           }
 
           return `
-            <button type="button" data-letter="${escapeHtml(opt.letter)}" data-correct="${opt.isCorrect}" data-text="${escapeHtml(opt.text)}"
+            <button type="button" data-letter="${escapeHtml(opt.letter)}" data-text="${escapeHtml(opt.text)}"
               onclick="selectExerciseChoice('${escapeHtml(item.id)}', ${idx}, '${escapeHtml(opt.letter)}')"
               class="w-full text-left px-3 py-2.5 rounded-xl border border-[#1E3A5F] bg-[#0A192F] hover:border-amber-400/60 hover:bg-[#162C52] text-slate-200 text-xs transition flex items-center justify-between gap-2">
               <span class="flex items-center gap-2.5 min-w-0">
@@ -2053,7 +2052,7 @@ function calculatorSymbols(value = '') {
           : '🔒 Pick an answer first to view solution';
 
         const card = document.createElement('div');
-        card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3';
+        card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-3 sm:p-4 space-y-3 min-w-0';
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-1.5 flex-wrap">
