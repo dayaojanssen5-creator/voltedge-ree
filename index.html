@@ -274,6 +274,64 @@
           <!-- TAB 1: HOME -->
           <section id="tab-home" class="animate-view">
             <link rel="stylesheet" href="/css/home.css?v=desktop-dashboard-2">
+            <style id="ve-home-desktop-alignment">
+              /* Home only: aligned equal-size desktop cards; mobile rules unchanged. */
+              @media (min-width: 900px) {
+                #tab-home:not(.hidden) {
+                  grid-template-columns: repeat(2,minmax(0,1fr));
+                  grid-template-areas: "count ready" "stats goal" "topics topics" "review review";
+                  align-items: stretch;
+                  gap: 16px;
+                }
+                #tab-home > :is(.ve-countdown,.ve-ready) {
+                  align-self: stretch;
+                  box-sizing: border-box;
+                  min-width: 0;
+                  min-height: 0;
+                  margin: 0;
+                  padding: 16px;
+                }
+                #tab-home .ve-countdown {
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: flex-start;
+                  gap: 4px;
+                }
+                #tab-home .ve-countdown .ve-home-clock {
+                  margin-top: auto;
+                  padding-top: 12px;
+                  gap: 8px;
+                }
+                #tab-home .ve-countdown .ve-home-clock > div {
+                  padding: 12px 3px;
+                  background: #0A192F;
+                  min-width: 0;
+                }
+                #tab-home .ve-ready {
+                  display: grid;
+                  grid-template-columns: 92px minmax(0,1fr);
+                  column-gap: 12px;
+                  row-gap: 5px;
+                  align-items: center;
+                  align-content: center;
+                }
+                #tab-home .ve-ready > :is(.ve-home-top,p) {grid-column: 1/-1;}
+                #tab-home .ve-ready > .ve-readiness-ring {
+                  grid-column: 1;
+                  grid-row: 3/6;
+                  width: 88px;
+                  height: 88px;
+                  margin: 6px 0;
+                }
+                #tab-home .ve-ready > .ve-readiness-ring > div {width: 76px;height: 76px;}
+                #tab-home .ve-ready > .ve-home-score {grid-column: 2;margin: 3px 0;min-width: 0;}
+                #tab-home .ve-ready > .ve-home-score > .ve-home-top {gap: 5px;font-size: 12px;}
+                #tab-home .ve-ready > .ve-home-score > .ve-home-top > span {min-width: 0;overflow-wrap: anywhere;}
+                #tab-home > #ve-home-exam-topics {grid-area: topics;}
+                #tab-home > [data-ve-mock-monitor]:not([hidden]) {grid-column: 1/-1;grid-row: auto;}
+                #tab-home > [data-ve-mock-monitor][hidden] {display: none!important;}
+              }
+            </style>
             <div class="ve-home-card ve-countdown">
               <div class="ve-home-top"><span class="ve-home-kicker">ROAD TO REE 2027</span><select id="exam-schedule-select" onchange="updateTargetExam()" class="ve-home-select">
                   <option value="2027-04-26T08:00:00+08:00">Apr 26, 2027</option>
