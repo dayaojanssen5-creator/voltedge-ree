@@ -1147,7 +1147,9 @@ function calculatorSymbols(value = '') {
     }
 
     function syncRatingDisplay(user) {
-      const displayStats=globalThis.veSecureQuiz?.subjectStats(user?.id)||veCompletedStats(user);
+      if(!user)return;
+      const certified=globalThis.veSecureQuiz?.subjectStats(user.id);
+      const displayStats=certified||veCompletedStats(user);
       const W = { MATH: 0.25, ESAS: 0.30, EE: 0.45 };
       const ids = { MATH: 'math', ESAS: 'esas', EE: 'ee' };
       let num = 0;
@@ -1172,13 +1174,14 @@ function calculatorSymbols(value = '') {
         }
       });
 
-      const avg = total >= 10 && den ? num / den : null;
+      const allSubjects=Object.keys(W).every(k=>Number(displayStats[k]?.attempts||0)>0);
+      const avg = allSubjects&&total>=10&&den>0.999 ? num / den : null;
       const homeBadge = document.getElementById('home-avg-badge');
       const projEl = document.getElementById('projected-rating');
       const ringEl = document.getElementById('ring-progress');
 
       if (homeBadge) {
-        homeBadge.textContent = avg == null ? 'Complete a 50-item quiz' : `${avg.toFixed(1)}% Estimate`;
+        homeBadge.textContent = avg == null ? 'Complete all three subjects' : `${avg.toFixed(1)}% ${certified?'Estimate':'Legacy estimate'}`;
       }
       const veRing=document.getElementById('ve-home-ring');const veValue=document.getElementById('ve-home-ring-value');if(veRing)veRing.style.setProperty('--ve-angle',`${avg==null?0:Math.max(0,Math.min(100,avg))*3.6}deg`);if(veValue)veValue.textContent=avg==null?'—':`${avg.toFixed(1)}%`;
       if (projEl) {
@@ -1952,6 +1955,8 @@ function calculatorSymbols(value = '') {
     }
 
     function updateExerciseProgressUI(user) {
+      if(!user)return;
+      if(globalThis.veSecureQuiz?.use(user)){globalThis.veSecureQuiz.paintProgress();return;}
       veExpireDeck(user);
       const dailyItems = Array.isArray(user.dailyItems) ? user.dailyItems : [];
       const validIds = dailyItems.length ? dailyItems.map(i => i.id) : (user.dailyQuestionIds || []);
@@ -4942,7 +4947,8 @@ function veAnswersAgree(question,a,b) {
         const summary=document.createElement('summary');summary.className='text-xs text-white font-bold cursor-pointer';summary.textContent=(a.subject||'Review')+' · '+(a.topic||item?.topic||'General review');card.append(summary);
         const question=document.createElement('p');question.className='text-xs text-slate-200';question.textContent=a.question||item?.question||'Original question unavailable in older history.';card.append(question);
         const chosen=document.createElement('p');chosen.className='text-xs text-rose-300';chosen.textContent='Your answer: '+(a.chosenText||'Unavailable');card.append(chosen);
-        const correct=document.createElement('p');correct.className='text-xs text-emerald-300';correct.textContent='Recorded correct answer: '+(a.correctAnswer||item?.answer||'Unavailable');card.append(correct);
+        const correct=document.createElement('p');correct.className='text-sm text-emerald-300';correct.textContent='Recorded correct answer: '+(a.correctAnswer||item?.answer||'Unavailable');card.append(correct);
+        if(a.solution){const steps=document.createElement('p');steps.className='text-sm text-slate-200 whitespace-pre-wrap break-words';steps.textContent=String(a.solution);card.append(steps);}
         const review=document.createElement('button');review.type='button';review.className='text-xs text-amber-300 underline';review.textContent='Browse subject formulas';review.onclick=()=>{veVaultView('FORMULA');setVaultCategory(['EE','ESAS','MATH'].includes(a.subject)?a.subject:'ALL');};card.append(review);panel.append(card);
       }
       if(misses.length>100){const p=document.createElement('p');p.className='text-xs text-slate-400';p.textContent='Showing latest 100 incorrect attempts; earlier history retained.';panel.append(p);}

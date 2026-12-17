@@ -23,6 +23,38 @@
     set('ve-home-goal-count',Math.min(today,10)+' / 10');bar('ve-home-goal-bar',today*10);
     if(use(getActiveUser())){const n=Number(a?.answered)||0;set('home-exercise-progress',n+' / 50');set('ve-home-review-pct',Math.round(n*2)+'%');bar('ve-home-review-bar',n*2);set('ve-review-subject',a?a.subject+' · '+a.type:'Choose a subject · Quiz');}
   }
+  function mistakeRecords(deck,now=new Date().toISOString()){
+    if(!deck?.attempt||!['EE','ESAS','MATH'].includes(deck.subject))return [];
+    return (deck.items||[]).filter(x=>Number.isInteger(x.selected)&&Number.isInteger(x.correctIndex)&&x.selected!==x.correctIndex&&Array.isArray(x.choices)&&typeof x.choices[x.selected]==='string'&&typeof x.choices[x.correctIndex]==='string').map(x=>{
+      const id='secure-quiz:'+deck.attempt+':'+x.position;
+      return {id,itemId:id,subject:deck.subject,topic:x.topic,question:x.prompt,chosenText:x.choices[x.selected],correctAnswer:x.choices[x.correctIndex],solution:x.explanation?.solution||'',pickedCorrect:false,source:'server-graded-quiz',at:now};
+    });
+  }
+  function archiveMistakes(deck,u){
+    if(!ownerMatches(u)||getActiveUser()?.id!==u)return;
+    const seen=new Set(veReadHistory(getActiveUser(),'mistake').map(x=>x.id));
+    for(const r of mistakeRecords(deck)){
+      if(seen.has(r.id))continue;
+      seen.add(r.id);
+      // Save only post-answer snapshots; notebook writes are separate from authoritative scoring.
+      veSaveVaultRecord('mistake',r).catch(()=>{});
+    }
+  }
+  function paintProgress(){
+    if(!use(getActiveUser()))return;
+    if(state?.attempt&&!state.completed){
+      const n=Math.max(0,Math.min(50,Number(state.answered)||0));
+      set('exercise-reviewed-count',n+' / 50 Answered');bar('exercise-progress-bar',2*n);
+      set('home-exercise-progress',n+' / 50');set('ve-home-review-pct',2*n+'%');bar('ve-home-review-bar',2*n);
+      set('ve-review-subject',state.subject+' · '+state.type);
+    }else if(stats?.uid===uid()){paintStats();return;}
+    else{
+      set('home-exercise-progress','— / 50');set('ve-home-review-pct','—');bar('ve-home-review-bar',0);
+      set('ve-review-subject','Choose a subject · Quiz');
+      set('ve-home-goal-count','— / 10');bar('ve-home-goal-bar',0);
+    }
+    if(!stats||stats.uid!==uid()){set('ve-home-goal-count','— / 10');bar('ve-home-goal-bar',0);}
+  }
   function render(){
     if(!use(getActiveUser()))return;
     const gate=$('exercise-level-gate'),head=$('exercise-deck-header-card'),list=$('exercise-questions-list');if(!gate||!head||!list)return;
@@ -75,6 +107,7 @@
       if(g!==generation||!ownerMatches(u))return null;
       if(body.action==='start'&&data.attempt!==state?.attempt)expanded.clear();
       state=data;pickerOpen=false;
+      archiveMistakes(state,u);
       if(data.subject){lastSubject=data.subject;lastType=data.type;selectedGateSubject=data.subject;selectedQuizMode=data.type;}
       if(body.action==='answer')expanded.add(body.position);
       if(state.attempt){const n=state.answered||0;set('home-exercise-progress',n+' / 50');set('ve-home-review-pct',Math.round(n*2)+'%');bar('ve-home-review-bar',n*2);}
@@ -116,5 +149,5 @@
   }
   async function coachPool(subject,topic){const u=uid();const data=await request({action:'coach',subject,topic},u);if(!ownerMatches(u))return [];return data.questions||[];}
   function reset(){generation++;statsRevision++;busy=false;state=null;stats=null;statsAt=0;statsTask=null;pickerOpen=false;lastSubject=null;lastType='MIXED';expanded.clear();const list=$('exercise-questions-list');if(list)list.replaceChildren();}
-  globalThis.veSecureQuiz={use,locked,render,enter,start,newSet,picker,refreshStats,subjectStats,breakdown,coachPool,reset};
+  globalThis.veSecureQuiz={use,locked,render,enter,start,newSet,picker,refreshStats,subjectStats,breakdown,coachPool,reset,paintProgress};
 })();
