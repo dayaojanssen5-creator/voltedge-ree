@@ -1,0 +1,1403 @@
+{
+  "scope": "Isolated candidate bank only; targeted manual overlap review, no exhaustive semantic or source certification. Original aliases and variants retained separately; never inflate accepted total.",
+  "parent": "de664508ed4608be35ca4d6a2dbcd9492738d403",
+  "added": [
+    {
+      "id": "ve-gen04-ee-011",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-011",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 29910
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-ee-012",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-012",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": -15
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-ee-013",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-013",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 20.12461179749811
+      },
+      "requestedStage": 4,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-ee-014",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-014",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 60
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-ee-015",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-015",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 4.323323583816936
+      },
+      "requestedStage": 4,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-ee-016",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-016",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 60
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-ee-017",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-017",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 202.71384000000003
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-ee-018",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-018",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 104
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-ee-019",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-019",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": -2.6
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-ee-020",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-020",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 21.60759158777055
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-ee-021",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-021",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "B",
+        "reason": "low air permeability raises reluctance"
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-ee-022",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-022",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "A",
+        "reason": "zone boundary current comparison"
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-ee-023",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-023",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "D",
+        "reason": "inductive shunt absorbs capacitive vars"
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-ee-025",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-025",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "B",
+        "reason": "maximum torque condition R2/s equals impedance magnitude"
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-ee-029",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-029",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "B",
+        "reason": "governor controls mechanical input"
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-ee-030",
+      "subject": "EE",
+      "priorAudit": {
+        "id": "ve-gen04-ee-030",
+        "subject": "EE",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "A",
+        "reason": "excess field can destroy insulation behavior"
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-esas-012",
+      "subject": "ESAS",
+      "priorAudit": {
+        "id": "ve-gen04-esas-012",
+        "subject": "ESAS",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 10.464
+      },
+      "requestedStage": 4,
+      "assignedStage": 4
+    },
+    {
+      "id": "ve-gen04-esas-013",
+      "subject": "ESAS",
+      "priorAudit": {
+        "id": "ve-gen04-esas-013",
+        "subject": "ESAS",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 0.5
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-esas-014",
+      "subject": "ESAS",
+      "priorAudit": {
+        "id": "ve-gen04-esas-014",
+        "subject": "ESAS",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 3.6020599913279625
+      },
+      "requestedStage": 3,
+      "assignedStage": 3
+    },
+    {
+      "id": "ve-gen04-esas-015",
+      "subject": "ESAS",
+      "priorAudit": {
+        "id": "ve-gen04-esas-015",
+        "subject": "ESAS",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 2700
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-esas-016",
+      "subject": "ESAS",
+      "priorAudit": {
+        "id": "ve-gen04-esas-016",
+        "subject": "ESAS",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 14.090909090909092
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-esas-017",
+      "subject": "ESAS",
+      "priorAudit": {
+        "id": "ve-gen04-esas-017",
+        "subject": "ESAS",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 182
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-esas-018",
+      "subject": "ESAS",
+      "priorAudit": {
+        "id": "ve-gen04-esas-018",
+        "subject": "ESAS",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 112.5
+      },
+      "requestedStage": 3,
+      "assignedStage": 3
+    },
+    {
+      "id": "ve-gen04-esas-019",
+      "subject": "ESAS",
+      "priorAudit": {
+        "id": "ve-gen04-esas-019",
+        "subject": "ESAS",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 2719.9999999999995
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-esas-020",
+      "subject": "ESAS",
+      "priorAudit": {
+        "id": "ve-gen04-esas-020",
+        "subject": "ESAS",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 0.4
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-esas-021",
+      "subject": "ESAS",
+      "priorAudit": {
+        "id": "ve-gen04-esas-021",
+        "subject": "ESAS",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "D",
+        "reason": "ideal gas U depends on T"
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-esas-022",
+      "subject": "ESAS",
+      "priorAudit": {
+        "id": "ve-gen04-esas-022",
+        "subject": "ESAS",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "C",
+        "reason": "radiation propagates in vacuum"
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-esas-023",
+      "subject": "ESAS",
+      "priorAudit": {
+        "id": "ve-gen04-esas-023",
+        "subject": "ESAS",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "B",
+        "reason": "maximum feasible NPV at common discount rate"
+      },
+      "requestedStage": 3,
+      "assignedStage": 3
+    },
+    {
+      "id": "ve-gen04-esas-026",
+      "subject": "ESAS",
+      "priorAudit": {
+        "id": "ve-gen04-esas-026",
+        "subject": "ESAS",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "C",
+        "reason": "zero resultant force and moment"
+      },
+      "requestedStage": 2,
+      "assignedStage": 2
+    },
+    {
+      "id": "ve-gen04-esas-028",
+      "subject": "ESAS",
+      "priorAudit": {
+        "id": "ve-gen04-esas-028",
+        "subject": "ESAS",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "A",
+        "reason": "dislocation interaction impedes slip"
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-esas-030",
+      "subject": "ESAS",
+      "priorAudit": {
+        "id": "ve-gen04-esas-030",
+        "subject": "ESAS",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "C",
+        "reason": "large gain and negative feedback minimize input difference"
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-math-011",
+      "subject": "MATH",
+      "priorAudit": {
+        "id": "ve-gen04-math-011",
+        "subject": "MATH",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 0.09090909090909091
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-math-012",
+      "subject": "MATH",
+      "priorAudit": {
+        "id": "ve-gen04-math-012",
+        "subject": "MATH",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 90
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-math-013",
+      "subject": "MATH",
+      "priorAudit": {
+        "id": "ve-gen04-math-013",
+        "subject": "MATH",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 2.23606797749979
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-math-014",
+      "subject": "MATH",
+      "priorAudit": {
+        "id": "ve-gen04-math-014",
+        "subject": "MATH",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 0.4666666666666667
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-math-015",
+      "subject": "MATH",
+      "priorAudit": {
+        "id": "ve-gen04-math-015",
+        "subject": "MATH",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 11.25
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-math-016",
+      "subject": "MATH",
+      "priorAudit": {
+        "id": "ve-gen04-math-016",
+        "subject": "MATH",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 2.1666666666666665
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-math-017",
+      "subject": "MATH",
+      "priorAudit": {
+        "id": "ve-gen04-math-017",
+        "subject": "MATH",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 6
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-math-018",
+      "subject": "MATH",
+      "priorAudit": {
+        "id": "ve-gen04-math-018",
+        "subject": "MATH",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 1
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-math-019",
+      "subject": "MATH",
+      "priorAudit": {
+        "id": "ve-gen04-math-019",
+        "subject": "MATH",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 904.7786842338604
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-math-020",
+      "subject": "MATH",
+      "priorAudit": {
+        "id": "ve-gen04-math-020",
+        "subject": "MATH",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "independently derived from stem: pass",
+        "theory": "not re-reviewed",
+        "new_content_review": true,
+        "computed": 13.5
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-math-022",
+      "subject": "MATH",
+      "priorAudit": {
+        "id": "ve-gen04-math-022",
+        "subject": "MATH",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "C",
+        "reason": "tan denominator cosine vanishes"
+      },
+      "requestedStage": 2,
+      "assignedStage": 2
+    },
+    {
+      "id": "ve-gen04-math-027",
+      "subject": "MATH",
+      "priorAudit": {
+        "id": "ve-gen04-math-027",
+        "subject": "MATH",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "B",
+        "reason": "cross product orthogonal to both"
+      },
+      "requestedStage": 2,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-math-028",
+      "subject": "MATH",
+      "priorAudit": {
+        "id": "ve-gen04-math-028",
+        "subject": "MATH",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "A",
+        "reason": "positive disjoint probabilities contradict independence"
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    },
+    {
+      "id": "ve-gen04-math-029",
+      "subject": "MATH",
+      "priorAudit": {
+        "id": "ve-gen04-math-029",
+        "subject": "MATH",
+        "archive_versions": 1,
+        "flags": [],
+        "arithmetic": "not rederived",
+        "theory": "individual concept and all four choices reviewed: pass",
+        "new_content_review": true,
+        "expected_key": "D",
+        "reason": "quadratic local convergence near simple root"
+      },
+      "requestedStage": 3,
+      "assignedStage": 1
+    }
+  ],
+  "retired": [
+    {
+      "item": {
+        "id": "ve-stage-theory-esas-fluid-2",
+        "subject": "ESAS",
+        "topic": "Fluid Mechanics",
+        "question": "What is the SI pressure unit?",
+        "answer": "Pascal",
+        "distractors": [
+          "Joule",
+          "Newton per meter",
+          "Watt"
+        ],
+        "solution": "Pa=N/m².",
+        "quizType": "THEORY",
+        "itemType": "THEORY",
+        "masteryStage": 1,
+        "difficulty": "easy",
+        "methodFamily": "concept-fluid",
+        "verification": "concept-and-choice-review"
+      },
+      "retained": "ve-retired-quiz-20212",
+      "reason": "Same core theory question; preserve as inactive alias."
+    },
+    {
+      "item": {
+        "id": "ve-stage-theory-math-stats-5",
+        "subject": "MATH",
+        "topic": "Probability, Statistics and Data Analysis",
+        "question": "What property defines independent events?",
+        "answer": "Joint probability equals product of marginal probabilities",
+        "distractors": [
+          "They cannot both occur",
+          "They always occur together",
+          "Their probabilities are equal"
+        ],
+        "solution": "Independence gives P(A∩B)=P(A)P(B).",
+        "quizType": "THEORY",
+        "itemType": "THEORY",
+        "masteryStage": 2,
+        "difficulty": "easy",
+        "methodFamily": "concept-stats",
+        "verification": "concept-and-choice-review"
+      },
+      "retained": "ve-study-math-0010",
+      "reason": "Same core theory question; preserve as inactive alias."
+    },
+    {
+      "item": {
+        "id": "ve-stage-theory-math-stats-7",
+        "subject": "MATH",
+        "topic": "Probability, Statistics and Data Analysis",
+        "question": "Why is zero Pearson correlation insufficient to prove independence?",
+        "answer": "Nonlinear dependence can remain",
+        "distractors": [
+          "Pearson captures every dependence",
+          "Zero correlation means zero variance",
+          "Independent variables always correlate positively"
+        ],
+        "solution": "Pearson measures linear association.",
+        "quizType": "THEORY",
+        "itemType": "THEORY",
+        "masteryStage": 3,
+        "difficulty": "medium",
+        "methodFamily": "concept-stats",
+        "verification": "concept-and-choice-review"
+      },
+      "retained": "ve-retired-quiz-20150",
+      "reason": "Same core theory question; preserve as inactive alias."
+    },
+    {
+      "item": {
+        "id": "ve-stage-theory-math-num-7",
+        "subject": "MATH",
+        "topic": "Numerical Methods and Analysis",
+        "question": "Why require continuity and opposite endpoint signs for a standard bisection bracket?",
+        "answer": "They guarantee at least one zero between endpoints",
+        "distractors": [
+          "They guarantee exactly one root always",
+          "They make function constant",
+          "They eliminate every iteration"
+        ],
+        "solution": "Intermediate value theorem gives existence.",
+        "quizType": "THEORY",
+        "itemType": "THEORY",
+        "masteryStage": 2,
+        "difficulty": "easy",
+        "methodFamily": "concept-num",
+        "verification": "concept-and-choice-review"
+      },
+      "retained": "ve-study-math-0009",
+      "reason": "Same core theory question; preserve as inactive alias."
+    },
+    {
+      "item": {
+        "id": "ve-stage-theory-ee-dc-3",
+        "subject": "EE",
+        "topic": "Electric Circuits 1",
+        "question": "What quantity must agree in all components of an unbranched series path?",
+        "answer": "Current",
+        "distractors": [
+          "Voltage drop",
+          "Resistance",
+          "Power"
+        ],
+        "solution": "Conservation of charge gives common current.",
+        "quizType": "THEORY",
+        "itemType": "THEORY",
+        "masteryStage": 1,
+        "difficulty": "easy",
+        "methodFamily": "concept-dc",
+        "verification": "concept-and-choice-review"
+      },
+      "retained": "ve-study-ee-0008",
+      "reason": "Same core theory question; preserve as inactive alias."
+    },
+    {
+      "item": {
+        "id": "ve-stage-theory-ee-control-1",
+        "subject": "EE",
+        "topic": "Electronics",
+        "question": "What conversion is made by an AC rectifier?",
+        "answer": "AC to unidirectional output",
+        "distractors": [
+          "DC to AC",
+          "AC to mechanical rotation",
+          "DC to magnetic torque"
+        ],
+        "solution": "Rectification establishes a one-polarity output.",
+        "quizType": "THEORY",
+        "itemType": "THEORY",
+        "masteryStage": 1,
+        "difficulty": "easy",
+        "methodFamily": "concept-control",
+        "verification": "concept-and-choice-review"
+      },
+      "retained": "ve-retired-quiz-20099",
+      "reason": "Same core theory question; preserve as inactive alias."
+    }
+  ],
+  "variants": [
+    {
+      "item": {
+        "id": "ve-gen04-ee-024",
+        "subject": "EE",
+        "topic": "Transformers",
+        "stage": 3,
+        "difficulty": "medium",
+        "itemType": "THEORY",
+        "quizType": "THEORY",
+        "methodId": "gen04-ee-024",
+        "question": "Why are transformer voltage ratio and current ratio approximately reciprocal in an ideal two-winding transformer?",
+        "answer": "Input and output apparent power are equal in the ideal model.",
+        "distractors": [
+          "Winding currents always have the same magnitude.",
+          "The winding with more turns always carries greater current.",
+          "The frequency changes inversely with turns."
+        ],
+        "choices": {
+          "A": "The winding with more turns always carries greater current.",
+          "B": "The frequency changes inversely with turns.",
+          "C": "Input and output apparent power are equal in the ideal model.",
+          "D": "Winding currents always have the same magnitude."
+        },
+        "correctChoice": "C",
+        "formula": null,
+        "solution": "For an ideal transformer, V₁I₁=V₂I₂ in magnitude and V₁/V₂=N₁/N₂; hence I₁/I₂=N₂/N₁. Frequency is unchanged.",
+        "calTechStatus": "not applicable unless a relevant guide exists",
+        "reviewStatus": "generated-draft-not-accepted"
+      },
+      "retained": "ve-stage-theory-ee-xfmr-7",
+      "reason": "Same inverse current/voltage ratio under ideal power balance."
+    },
+    {
+      "item": {
+        "id": "ve-gen04-ee-026",
+        "subject": "EE",
+        "topic": "Power Electronics",
+        "stage": 3,
+        "difficulty": "medium",
+        "itemType": "THEORY",
+        "quizType": "THEORY",
+        "methodId": "gen04-ee-026",
+        "question": "In a continuous-conduction buck converter, what provides a path for inductor current during the main switch off interval?",
+        "answer": "The freewheeling diode or synchronous switch.",
+        "distractors": [
+          "The input switch remains continuously on.",
+          "The load is disconnected until the next cycle.",
+          "The inductor current instantly falls to zero."
+        ],
+        "choices": {
+          "A": "The freewheeling diode or synchronous switch.",
+          "B": "The input switch remains continuously on.",
+          "C": "The load is disconnected until the next cycle.",
+          "D": "The inductor current instantly falls to zero."
+        },
+        "correctChoice": "A",
+        "formula": null,
+        "solution": "Inductor current cannot change instantaneously. The freewheel path maintains current while the inductor releases stored magnetic energy.",
+        "calTechStatus": "not applicable unless a relevant guide exists",
+        "reviewStatus": "generated-draft-not-accepted"
+      },
+      "retained": "ve-stage-theory-ee-control-6",
+      "reason": "Same inductive current continuity/freewheeling principle; retain contextual variant."
+    },
+    {
+      "item": {
+        "id": "ve-gen04-ee-027",
+        "subject": "EE",
+        "topic": "Control Systems",
+        "stage": 3,
+        "difficulty": "medium",
+        "itemType": "THEORY",
+        "quizType": "THEORY",
+        "methodId": "gen04-ee-027",
+        "question": "What does a right-half-plane closed-loop pole imply for a continuous-time minimal linear time-invariant system?",
+        "answer": "An unstable natural response.",
+        "distractors": [
+          "An asymptotically stable natural response.",
+          "A natural response that must remain constant.",
+          "A guarantee of zero steady-state error."
+        ],
+        "choices": {
+          "A": "An asymptotically stable natural response.",
+          "B": "A natural response that must remain constant.",
+          "C": "A guarantee of zero steady-state error.",
+          "D": "An unstable natural response."
+        },
+        "correctChoice": "D",
+        "formula": null,
+        "solution": "A pole with positive real part contributes a growing exponential mode. In a minimal LTI realization this makes the system unstable.",
+        "calTechStatus": "not applicable unless a relevant guide exists",
+        "reviewStatus": "generated-draft-not-accepted"
+      },
+      "retained": "ve-stage-theory-ee-control-9",
+      "reason": "Same right-half-plane pole stability principle."
+    },
+    {
+      "item": {
+        "id": "ve-gen04-ee-028",
+        "subject": "EE",
+        "topic": "Electrical Measurements",
+        "stage": 2,
+        "difficulty": "easy",
+        "itemType": "THEORY",
+        "quizType": "THEORY",
+        "methodId": "gen04-ee-028",
+        "question": "Why should a conventional current transformer secondary not be opened while its primary carries current?",
+        "answer": "Dangerously high secondary voltage and core flux may develop.",
+        "distractors": [
+          "The primary current must instantly become zero.",
+          "The CT automatically becomes an ideal open-circuit voltmeter.",
+          "The system frequency is doubled."
+        ],
+        "choices": {
+          "A": "The CT automatically becomes an ideal open-circuit voltmeter.",
+          "B": "The system frequency is doubled.",
+          "C": "Dangerously high secondary voltage and core flux may develop.",
+          "D": "The primary current must instantly become zero."
+        },
+        "correctChoice": "C",
+        "formula": null,
+        "solution": "With the secondary open, its counteracting ampere-turns disappear; flux and induced voltage can become dangerous. Follow qualified-person procedures and use proper CT shorting arrangements.",
+        "calTechStatus": "not applicable unless a relevant guide exists",
+        "reviewStatus": "generated-draft-not-accepted"
+      },
+      "retained": "ve-stage-theory-ee-protect-6",
+      "reason": "Same open-CT-secondary hazard."
+    },
+    {
+      "item": {
+        "id": "ve-gen04-esas-011",
+        "subject": "ESAS",
+        "topic": "Fluid Mechanics",
+        "stage": 3,
+        "difficulty": "medium",
+        "itemType": "FORMULA",
+        "quizType": "SOLVING",
+        "methodId": "gen04-esas-011",
+        "question": "Water flows at 3.5 m/s through a pipe of internal diameter 80 mm. Find volumetric flow in L/s. Choose the closest value if rounding is needed.",
+        "answer": "17.5929 L/s",
+        "distractors": [
+          "70.3717 L/s",
+          "280 L/s",
+          "0.0176 L/s"
+        ],
+        "choices": {
+          "A": "0.0176 L/s",
+          "B": "17.5929 L/s",
+          "C": "70.3717 L/s",
+          "D": "280 L/s"
+        },
+        "correctChoice": "B",
+        "formula": "Q=Av=πD²v/4",
+        "solution": "D=0.08 m; Q=π(0.08²)(3.5)/4 m³/s; multiply by 1000.\nFinal answer: 17.5929 L/s.",
+        "calTechStatus": "match verified Vault guide during review",
+        "reviewStatus": "generated-draft-not-accepted"
+      },
+      "retained": "ve-stage-fluid-1-1",
+      "reason": "Q=Av with added circular-area conversion; retain as variant for scaling."
+    },
+    {
+      "item": {
+        "id": "ve-gen04-esas-024",
+        "subject": "ESAS",
+        "topic": "Fluid Mechanics",
+        "stage": 3,
+        "difficulty": "medium",
+        "itemType": "THEORY",
+        "quizType": "THEORY",
+        "methodId": "gen04-esas-024",
+        "question": "What does a Reynolds number compare?",
+        "answer": "Inertial effects with viscous effects.",
+        "distractors": [
+          "Pressure with absolute temperature.",
+          "Fluid weight with heat transfer rate.",
+          "Kinetic energy with electrical energy."
+        ],
+        "choices": {
+          "A": "Inertial effects with viscous effects.",
+          "B": "Pressure with absolute temperature.",
+          "C": "Fluid weight with heat transfer rate.",
+          "D": "Kinetic energy with electrical energy."
+        },
+        "correctChoice": "A",
+        "formula": null,
+        "solution": "Re=ρvL/µ is a dimensionless measure of the relative importance of inertia and viscosity. Appropriate transition ranges depend on flow geometry.",
+        "calTechStatus": "not applicable unless a relevant guide exists",
+        "reviewStatus": "generated-draft-not-accepted"
+      },
+      "retained": "ve-stage-theory-esas-fluid-8",
+      "reason": "Same Reynolds-number definition."
+    },
+    {
+      "item": {
+        "id": "ve-gen04-esas-025",
+        "subject": "ESAS",
+        "topic": "Strength of Materials",
+        "stage": 2,
+        "difficulty": "easy",
+        "itemType": "THEORY",
+        "quizType": "THEORY",
+        "methodId": "gen04-esas-025",
+        "question": "What distinguishes elastic deformation from plastic deformation?",
+        "answer": "Elastic deformation is recovered on unloading, while plastic deformation leaves a permanent strain.",
+        "distractors": [
+          "Elastic deformation always causes fracture.",
+          "Plastic deformation is always completely recovered on unloading.",
+          "Only plastic deformation can occur in metals."
+        ],
+        "choices": {
+          "A": "Elastic deformation always causes fracture.",
+          "B": "Plastic deformation is always completely recovered on unloading.",
+          "C": "Only plastic deformation can occur in metals.",
+          "D": "Elastic deformation is recovered on unloading, while plastic deformation leaves a permanent strain."
+        },
+        "correctChoice": "D",
+        "formula": null,
+        "solution": "Elastic strain is recoverable under ordinary idealized loading. Plastic strain remains after unloading, excluding time-dependent effects.",
+        "calTechStatus": "not applicable unless a relevant guide exists",
+        "reviewStatus": "generated-draft-not-accepted"
+      },
+      "retained": "ve-stage-theory-esas-strength-3",
+      "reason": "Same recoverability criterion."
+    },
+    {
+      "item": {
+        "id": "ve-gen04-esas-027",
+        "subject": "ESAS",
+        "topic": "Chemistry",
+        "stage": 2,
+        "difficulty": "easy",
+        "itemType": "THEORY",
+        "quizType": "THEORY",
+        "methodId": "gen04-esas-027",
+        "question": "Which change is oxidation in a redox reaction?",
+        "answer": "Loss of electrons.",
+        "distractors": [
+          "Gain of electrons.",
+          "An unchanged oxidation number by definition.",
+          "Gain of neutrons without electron transfer."
+        ],
+        "choices": {
+          "A": "Gain of neutrons without electron transfer.",
+          "B": "Loss of electrons.",
+          "C": "Gain of electrons.",
+          "D": "An unchanged oxidation number by definition."
+        },
+        "correctChoice": "B",
+        "formula": null,
+        "solution": "Oxidation is electron loss or an increase in oxidation number; reduction is electron gain or a decrease in oxidation number.",
+        "calTechStatus": "not applicable unless a relevant guide exists",
+        "reviewStatus": "generated-draft-not-accepted"
+      },
+      "retained": "ve-stage-theory-esas-chem-5",
+      "reason": "Same oxidation definition."
+    },
+    {
+      "item": {
+        "id": "ve-gen04-esas-029",
+        "subject": "ESAS",
+        "topic": "Digital Logic",
+        "stage": 2,
+        "difficulty": "easy",
+        "itemType": "THEORY",
+        "quizType": "THEORY",
+        "methodId": "gen04-esas-029",
+        "question": "What distinguishes a sequential logic circuit from a purely combinational logic circuit?",
+        "answer": "Its output may depend on stored state as well as present inputs.",
+        "distractors": [
+          "Its output depends only on present inputs.",
+          "It cannot contain logic gates.",
+          "It always produces analog output."
+        ],
+        "choices": {
+          "A": "Its output depends only on present inputs.",
+          "B": "It cannot contain logic gates.",
+          "C": "It always produces analog output.",
+          "D": "Its output may depend on stored state as well as present inputs."
+        },
+        "correctChoice": "D",
+        "formula": null,
+        "solution": "Sequential logic incorporates memory or state. Combinational logic is determined solely by current input values in the ideal Boolean model.",
+        "calTechStatus": "not applicable unless a relevant guide exists",
+        "reviewStatus": "generated-draft-not-accepted"
+      },
+      "retained": "ve-stage-theory-esas-comp-8",
+      "reason": "Same state dependence criterion."
+    },
+    {
+      "item": {
+        "id": "ve-gen04-math-021",
+        "subject": "MATH",
+        "topic": "Algebra",
+        "stage": 2,
+        "difficulty": "easy",
+        "itemType": "THEORY",
+        "quizType": "THEORY",
+        "methodId": "gen04-math-021",
+        "question": "Why must a candidate solution obtained by squaring both sides of an equation be checked in the original equation?",
+        "answer": "Squaring can introduce extraneous roots.",
+        "distractors": [
+          "Squaring always removes every real root.",
+          "Squaring preserves the sign of both expressions.",
+          "Every squared equation has exactly two solutions."
+        ],
+        "choices": {
+          "A": "Squaring always removes every real root.",
+          "B": "Squaring preserves the sign of both expressions.",
+          "C": "Every squared equation has exactly two solutions.",
+          "D": "Squaring can introduce extraneous roots."
+        },
+        "correctChoice": "D",
+        "formula": null,
+        "solution": "Squaring is not one-to-one on the reals: a and −a have equal squares. A solution of the squared equation may not satisfy the original sign condition.",
+        "calTechStatus": "not applicable unless a relevant guide exists",
+        "reviewStatus": "generated-draft-not-accepted"
+      },
+      "retained": "ve-stage-theory-math-algebra-6",
+      "reason": "Same extraneous-root principle after squaring."
+    },
+    {
+      "item": {
+        "id": "ve-gen04-math-023",
+        "subject": "MATH",
+        "topic": "Differential Calculus",
+        "stage": 3,
+        "difficulty": "medium",
+        "itemType": "THEORY",
+        "quizType": "THEORY",
+        "methodId": "gen04-math-023",
+        "question": "What can be concluded if a differentiable function has f′(c)=0 at an interior point?",
+        "answer": "The point is stationary; a local extremum is not guaranteed.",
+        "distractors": [
+          "The function necessarily has a strict local maximum.",
+          "The function necessarily has a strict local minimum.",
+          "The function is constant everywhere."
+        ],
+        "choices": {
+          "A": "The function is constant everywhere.",
+          "B": "The point is stationary; a local extremum is not guaranteed.",
+          "C": "The function necessarily has a strict local maximum.",
+          "D": "The function necessarily has a strict local minimum."
+        },
+        "correctChoice": "B",
+        "formula": null,
+        "solution": "A zero derivative indicates a horizontal tangent. For example, f(x)=x³ has f′(0)=0 but no local extremum there.",
+        "calTechStatus": "not applicable unless a relevant guide exists",
+        "reviewStatus": "generated-draft-not-accepted"
+      },
+      "retained": "ve-stage-theory-math-diff-7",
+      "reason": "Same stationary-versus-extremum distinction."
+    },
+    {
+      "item": {
+        "id": "ve-gen04-math-024",
+        "subject": "MATH",
+        "topic": "Integral Calculus",
+        "stage": 3,
+        "difficulty": "medium",
+        "itemType": "THEORY",
+        "quizType": "THEORY",
+        "methodId": "gen04-math-024",
+        "question": "What does a definite integral of a continuous function represent when the function takes both positive and negative values?",
+        "answer": "Signed net area between the graph and the horizontal axis.",
+        "distractors": [
+          "The sum of the absolute areas in all regions.",
+          "The maximum function value on the interval.",
+          "The average of the two endpoint derivatives."
+        ],
+        "choices": {
+          "A": "Signed net area between the graph and the horizontal axis.",
+          "B": "The sum of the absolute areas in all regions.",
+          "C": "The maximum function value on the interval.",
+          "D": "The average of the two endpoint derivatives."
+        },
+        "correctChoice": "A",
+        "formula": null,
+        "solution": "Positive regions contribute positively and negative regions negatively. Total geometric area requires integrating |f(x)|.",
+        "calTechStatus": "not applicable unless a relevant guide exists",
+        "reviewStatus": "generated-draft-not-accepted"
+      },
+      "retained": "ve-stage-theory-math-integral-6",
+      "reason": "Same signed accumulation/cancellation concept."
+    },
+    {
+      "item": {
+        "id": "ve-gen04-math-025",
+        "subject": "MATH",
+        "topic": "Differential Equations",
+        "stage": 3,
+        "difficulty": "medium",
+        "itemType": "THEORY",
+        "quizType": "THEORY",
+        "methodId": "gen04-math-025",
+        "question": "What makes a first-order ordinary differential equation separable?",
+        "answer": "It can be written as y′=g(x)h(y).",
+        "distractors": [
+          "It necessarily has constant coefficients.",
+          "It necessarily has no equilibrium solutions.",
+          "It contains a second derivative."
+        ],
+        "choices": {
+          "A": "It necessarily has constant coefficients.",
+          "B": "It necessarily has no equilibrium solutions.",
+          "C": "It contains a second derivative.",
+          "D": "It can be written as y′=g(x)h(y)."
+        },
+        "correctChoice": "D",
+        "formula": null,
+        "solution": "Where h(y)≠0, write dy/h(y)=g(x)dx and integrate. Equilibrium solutions with h(y)=0 must also be considered separately.",
+        "calTechStatus": "not applicable unless a relevant guide exists",
+        "reviewStatus": "generated-draft-not-accepted"
+      },
+      "retained": "ve-stage-theory-math-ode-7",
+      "reason": "Same separability definition."
+    },
+    {
+      "item": {
+        "id": "ve-gen04-math-026",
+        "subject": "MATH",
+        "topic": "Linear Algebra",
+        "stage": 3,
+        "difficulty": "medium",
+        "itemType": "THEORY",
+        "quizType": "THEORY",
+        "methodId": "gen04-math-026",
+        "question": "For a square real matrix A, what is equivalent to det(A)=0?",
+        "answer": "Its columns are linearly dependent.",
+        "distractors": [
+          "Its columns form a basis of the full coordinate space.",
+          "It has a unique inverse.",
+          "Its homogeneous system has only the zero solution."
+        ],
+        "choices": {
+          "A": "It has a unique inverse.",
+          "B": "Its homogeneous system has only the zero solution.",
+          "C": "Its columns are linearly dependent.",
+          "D": "Its columns form a basis of the full coordinate space."
+        },
+        "correctChoice": "C",
+        "formula": null,
+        "solution": "A zero determinant means A is singular, so its columns are linearly dependent and Ax=0 has a nonzero solution.",
+        "calTechStatus": "not applicable unless a relevant guide exists",
+        "reviewStatus": "generated-draft-not-accepted"
+      },
+      "retained": "ve-stage-theory-math-matrix-7",
+      "reason": "Same determinant/invertibility condition, reframed as column dependence; reserve for progression."
+    },
+    {
+      "item": {
+        "id": "ve-gen04-math-030",
+        "subject": "MATH",
+        "topic": "Laplace Transforms",
+        "stage": 3,
+        "difficulty": "medium",
+        "itemType": "THEORY",
+        "quizType": "THEORY",
+        "methodId": "gen04-math-030",
+        "question": "Why is the unilateral Laplace transform especially useful for linear constant-coefficient initial-value differential equations?",
+        "answer": "It converts differentiation into algebraic operations that incorporate initial conditions.",
+        "distractors": [
+          "It removes all initial conditions from the problem.",
+          "It applies only to periodic functions.",
+          "It converts every nonlinear equation into a linear equation."
+        ],
+        "choices": {
+          "A": "It applies only to periodic functions.",
+          "B": "It converts every nonlinear equation into a linear equation.",
+          "C": "It converts differentiation into algebraic operations that incorporate initial conditions.",
+          "D": "It removes all initial conditions from the problem."
+        },
+        "correctChoice": "C",
+        "formula": null,
+        "solution": "For example, L{y′}=sY(s)−y(0⁺) under the usual regularity assumptions. Derivative terms become algebraic expressions in s and initial values.",
+        "calTechStatus": "not applicable unless a relevant guide exists",
+        "reviewStatus": "generated-draft-not-accepted"
+      },
+      "retained": "ve-stage-theory-math-transform-8",
+      "reason": "Same derivative-to-algebra relation including initial values."
+    }
+  ],
+  "holds": [],
+  "test": {
+    "checks": 5562,
+    "sessions": 27,
+    "answered": 1350,
+    "counts": {
+      "ESAS": 428,
+      "MATH": 427,
+      "EE": 428
+    },
+    "added": 45,
+    "removedAliases": 6,
+    "variants": 15,
+    "held": 0,
+    "bySubject": {
+      "ESAS": {
+        "added": 15,
+        "removed": 1
+      },
+      "MATH": {
+        "added": 14,
+        "removed": 3
+      },
+      "EE": {
+        "added": 16,
+        "removed": 2
+      }
+    }
+  },
+  "retainedDistinct": [
+    {
+      "id": "ve-stage-theory-ee-lines-7",
+      "reason": "Asks line loss rather than current; distinct inference."
+    },
+    {
+      "id": "ve-stage-theory-esas-physics-6",
+      "reason": "Definition of mechanical power is distinct from identifying the SI watt."
+    }
+  ]
+}
