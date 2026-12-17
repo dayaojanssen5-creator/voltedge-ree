@@ -780,3 +780,34 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
  #ve-vault-menu #ve-hub-caltech>summary{font-size:15px}
 }
 @media(max-width:360px){#ve-vault-menu .ve-hub-grid{gap:7px}#ve-vault-menu .ve-hub-grid>button:not([hidden]){padding:10px}#ve-vault-menu .ve-hub-grid>button>strong{font-size:13px}}
+
+/* Mobile study reader: keep the equation near the top, without clipped filters. */
+#tab-analytics details.ve-mock-fold>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;color:#c4b5fd;font-weight:700;font-size:15px}
+#tab-analytics details.ve-mock-fold>summary::-webkit-details-marker{display:none}
+#tab-analytics details.ve-mock-fold>summary::after{content:'＋';font-size:18px;color:#94a3b8}
+#tab-analytics details.ve-mock-fold[open]>summary::after{content:'−'}
+#tab-analytics details.ve-mock-fold>div{margin-top:12px}
+#tab-analytics details.ve-mock-fold:not([open])>div{display:none}
+@media(max-width:767px){
+ #tab-vault:has(#ve-vault-back:not(.hidden))>.ve-page-heading{display:none!important}
+ #tab-vault #ve-vault-back:not(.hidden){margin-top:0!important;gap:5px 8px}
+ #tab-vault #ve-vault-back h3{font-size:18px;margin-top:3px!important}
+ #tab-vault #ve-vault-library:not(.hidden){margin-top:5px!important}
+ #tab-vault #ve-vault-library>p:first-child{font-size:12px!important;line-height:1.4;padding:7px 9px}
+ #tab-vault .ve-vault-subjects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible;padding-bottom:0}
+ #tab-vault .ve-vault-subjects>.vault-cat-btn{min-width:0;min-height:36px;white-space:normal;font-size:11px;line-height:1.3;padding:5px 3px}
+ #tab-vault .ve-vault-filters{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center}
+ #tab-vault .ve-vault-filters>#vault-count-badge{grid-column:1/3;font-size:13px}
+ #tab-vault .ve-vault-filters>label{grid-column:1;grid-row:2;font-size:12px}
+ #tab-vault .ve-vault-filters>#vault-topic{grid-column:2/4;grid-row:2;width:100%;min-width:0;font-size:13px}
+ #tab-vault .ve-vault-filters>button{grid-column:3;grid-row:1;font-size:12px;min-height:32px;padding:5px 9px}
+ #tab-vault .ve-handbook-nav{padding:5px 8px}
+ #tab-vault .ve-handbook-nav>summary{min-height:38px;padding:5px;font-size:14px}
+ #tab-vault .ve-handbook-nav>summary span{font-size:12px;margin-top:2px}
+ #tab-vault .ve-handbook-layout{gap:8px}
+ #tab-analytics>.ve-page-heading{margin:0 0 8px!important}
+ #tab-analytics>.ve-inline-heading{gap:6px}
+ #tab-analytics>.ve-inline-heading h3{font-size:16px}
+ #tab-analytics>.ve-inline-heading .ve-inline-info{font-size:12px}
+}
+@media(max-width:360px){#tab-vault .ve-vault-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}
