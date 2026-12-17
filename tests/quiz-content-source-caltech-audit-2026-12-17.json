@@ -1,0 +1,93 @@
+{
+  "inventory": 1500,
+  "bySubject": {
+    "ESAS": 500,
+    "MATH": 500,
+    "EE": 500
+  },
+  "exactNormalizedDuplicates": 0,
+  "distinctChoiceAndSolutionStructure": 1500,
+  "conceptReplacements": [
+    {
+      "id": "ve-orig-261217-ee-t-excite",
+      "overlap": "ve-stage-theory-ee-sync-9"
+    },
+    {
+      "id": "ve-orig-261217-ee-t-ferranti",
+      "overlap": "ve-stage-theory-ee-lines-9"
+    },
+    {
+      "id": "ve-orig-261217-ee-t-feedback",
+      "overlap": "ve-stage-theory-ee-control-5"
+    },
+    {
+      "id": "ve-orig-261217-ee-t-ctopen",
+      "overlap": "ve-stage-theory-ee-protect-6"
+    },
+    {
+      "id": "ve-orig-261217-ee-t-interrupt",
+      "overlap": "ve-stage-theory-ee-protect-9"
+    },
+    {
+      "id": "ve-orig-261217-esas-t-fatigue",
+      "overlap": "ve-stage-theory-esas-strength-7"
+    },
+    {
+      "id": "ve-orig-261217-esas-t-cav",
+      "overlap": "ve-stage-theory-esas-fluid-9"
+    },
+    {
+      "id": "ve-orig-261217-esas-t-catalyst",
+      "overlap": "ve-stage-theory-esas-chem-9"
+    },
+    {
+      "id": "ve-orig-261217-esas-t-float",
+      "overlap": "ve-stage-theory-esas-proj-7"
+    },
+    {
+      "id": "ve-stage-theory-esas-physics-1",
+      "overlap": "ve-stage-theory-esas-mech-3"
+    },
+    {
+      "id": "ve-orig-261217-math-t-laplin",
+      "overlap": "ve-stage-theory-math-transform-3"
+    },
+    {
+      "id": "ve-orig-261217-math-t-ellipse",
+      "overlap": "ve-stage-theory-math-geometry-9"
+    },
+    {
+      "id": "ve-orig-261217-math-t-rank",
+      "overlap": "ve-stage-theory-math-matrix-7"
+    },
+    {
+      "id": "ve-orig-261217-math-t-bisect",
+      "overlap": "ve-study-math-0009"
+    }
+  ],
+  "formulaFieldsAdded": 48,
+  "numericalFormulaCoverage": 1090,
+  "calculatorGuidesAdded": 43,
+  "calculatorGuidesChecked": 214,
+  "calculatorHolds": [],
+  "variantTagged": 990,
+  "practiceVariants": 894,
+  "sourceCounts": {
+    "originalAuthored": 218,
+    "provenanceHold": 1282
+  },
+  "referencePolicy": {
+    "law": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/4371",
+    "note": "RA 8293 section 175 distinguishes ideas and methods from protected expression. References are for checking principles, not blanket permission to reproduce exercise wording. No public release authorized."
+  },
+  "regression": {
+    "sessions": 27,
+    "assertions": 5562
+  },
+  "limits": [
+    "Concept screen includes targeted manual replacements and template grouping, not proof of absence of all semantic overlaps.",
+    "No physical calculator test, browser test or independent editorial certification.",
+    "Existing source eligibility must be resolved before release. Hold metadata is not enforced by the current client selection code.",
+    "No production branch update."
+  ]
+}

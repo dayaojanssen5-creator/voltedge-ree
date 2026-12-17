@@ -1,4 +1,4 @@
-/* Staged candidate bank; no production approval. */
+/* Staged audit inventory; not approved for release. */
 globalThis.VE_QUIZ_STAGE_BANK = {
   "ESAS": [
     {
@@ -16,7 +16,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "120 N"
       ],
       "solution": "F=ma=12×2.5=30 N.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "Newton's second law",
+      "formula": "F=ma",
+      "formulaApplication": "Net force, constant mass",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "12×2.5",
+        "expected": "30 N",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-esas-0002",
@@ -33,7 +46,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "784.8 J"
       ],
       "solution": "Energy conservation: KE=mgh=4×9.81×5=196.2 J.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Mechanical energy conservation",
+      "formula": "KE=mgh",
+      "formulaApplication": "Free fall from rest, no losses",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "4×9.81×5",
+        "expected": "196.2 J",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-esas-0003",
@@ -50,7 +76,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.5 m/s"
       ],
       "solution": "A1v1=A2v2; A1/A2=(100/50)²=4, so v2=8 m/s. Common mistake: using diameter ratio instead of area ratio.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Continuity equation",
+      "formula": "v₂=v₁(d₁/d₂)²",
+      "formulaApplication": "Steady incompressible circular pipe flow",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "2×(100/50)²",
+        "expected": "8 m/s",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-esas-0004",
@@ -67,7 +106,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "−830 kJ"
       ],
       "solution": "With work by the system positive, ΔU=Q−W=600−230=370 kJ.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "First law of thermodynamics",
+      "formula": "ΔU=Q−W",
+      "formulaApplication": "Closed system, work by system positive",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "600−230",
+        "expected": "+370 kJ",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-esas-0005",
@@ -84,7 +136,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "13.44%"
       ],
       "solution": "i=(1+0.12/12)^12−1=0.126825. Common mistake: using nominal annual rate directly.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Effective annual interest",
+      "formula": "i_eff=(1+j/m)^m−1",
+      "formulaApplication": "Nominal annual rate compounded m times annually",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "100×((1+0.12/12)^12−1)",
+        "expected": "12.68%",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-esas-0006",
@@ -101,7 +166,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "₱70,000"
       ],
       "solution": "Annual depreciation=(80,000−10,000)/7=₱10,000.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "Straight-line depreciation",
+      "formula": "D=(C−S)/n",
+      "formulaApplication": "Constant annual depreciation",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "(80000−10000)/7",
+        "expected": "₱10,000",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-esas-0007",
@@ -118,7 +196,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "600 MPa"
       ],
       "solution": "σ=30,000 N/200 mm²=150 N/mm²=150 MPa.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "Axial normal stress",
+      "formula": "σ=F/A",
+      "formulaApplication": "Uniform axial load",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "30000/200",
+        "expected": "150 MPa",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-esas-0008",
@@ -135,7 +226,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "Volume of the body"
       ],
       "solution": "Net vertical force is zero, so upward buoyancy equals weight.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-esas-0009",
@@ -152,7 +245,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "Shaft work"
       ],
       "solution": "Internal energy depends on state; heat and work depend on the path.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-esas-0010",
@@ -169,7 +264,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "Zero velocity at one instant"
       ],
       "solution": "Newton's second law for the center of mass: ΣF=ma.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10871",
@@ -186,7 +283,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "28652.64 PHP"
       ],
       "solution": "F = P(1+i)ⁿ = 23000(1 + 7.6/100)^4 PHP. Closest answer: 30830.24 PHP.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "Compound future value",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "Single initial deposit",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "23000×1.076^4",
+        "expected": "30830.24 PHP",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10872",
@@ -203,7 +313,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "12109.5 PHP/year"
       ],
       "solution": "Annual straight-line depreciation = (cost − salvage)/life = (115000 − 11500)/10 PHP/year. Closest answer: 10350 PHP/year.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "Straight-line depreciation",
+      "formula": "D=(C−S)/n",
+      "formulaApplication": "Constant annual depreciation",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "(115000−11500)/10",
+        "expected": "10350 PHP/year",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10873",
@@ -220,7 +343,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3510.154 PHP"
       ],
       "solution": "Ordinary annuity future value F = A[(1+i)ⁿ−1]/i, i = 7.3/100; F = 2300[(1+i)^6−1]/i PHP. Closest answer: 16577.45 PHP.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Ordinary annuity future value",
+      "formula": "F=A[(1+i)^n−1]/i",
+      "formulaApplication": "Equal year-end deposits",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "2300×(1.073^6−1)/0.073",
+        "expected": "16577.45 PHP",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10886",
@@ -237,7 +373,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "16486.08 PHP"
       ],
       "solution": "F = P(1+i)ⁿ = 24000(1 + 7.8/100)^5 PHP. Closest answer: 34938.56 PHP.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "Compound future value",
+      "formula": "F=P(1+i)^n",
+      "formulaApplication": "Single initial deposit",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "24000×1.078^5",
+        "expected": "34938.56 PHP",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10887",
@@ -254,7 +403,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "10800 PHP/year"
       ],
       "solution": "Annual straight-line depreciation = (cost − salvage)/life = (120000 − 12000)/11 PHP/year. Closest answer: 9818.182 PHP/year.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "Straight-line depreciation",
+      "formula": "D=(C−S)/n",
+      "formulaApplication": "Constant annual depreciation",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "(120000−12000)/11",
+        "expected": "9818.182 PHP/year",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10888",
@@ -271,7 +433,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3955.863 PHP"
       ],
       "solution": "Ordinary annuity future value F = A[(1+i)ⁿ−1]/i, i = 7.4/100; F = 2400[(1+i)^7−1]/i PHP. Closest answer: 21025.17 PHP.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Ordinary annuity future value",
+      "formula": "F=A[(1+i)^n−1]/i",
+      "formulaApplication": "Equal year-end deposits",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "2400×(1.074^7−1)/0.074",
+        "expected": "21025.17 PHP",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10889",
@@ -288,7 +463,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "44.24583 kPa"
       ],
       "solution": "Ideal gas law P = mRT/V = 16 × 287 × 370/2.4 Pa; divide by 1000 to obtain kPa. Closest answer: 707.9333 kPa.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Ideal gas law",
+      "formula": "P=mRT/V",
+      "formulaApplication": "Absolute pressure using consistent units",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "16×287×370/2.4/1000",
+        "expected": "707.9333 kPa",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10890",
@@ -305,7 +493,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "117.6871 %"
       ],
       "solution": "Carnot efficiency = 100(1 − Tc/Th) = 100(1 − 294/640) percent; both temperatures are absolute. Closest answer: 54.0625 %.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "Carnot efficiency",
+      "formula": "η=1−Tc/Th",
+      "formulaApplication": "Reversible engine; absolute temperatures",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "100×(1−294/640)",
+        "expected": "54.0625 %",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10891",
@@ -322,7 +523,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "120 kJ"
       ],
       "solution": "First law for the closed system: ΔU = Q − W = 120 − 24 kJ (work done by the system is positive). Closest answer: 96 kJ.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "First law of thermodynamics",
+      "formula": "ΔU=Q−W",
+      "formulaApplication": "Closed system, work by system positive",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "120−24",
+        "expected": "96 kJ",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-20155",
@@ -339,7 +553,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "Annual revenue minus variable cost"
       ],
       "solution": "Depreciable cost is purchase basis less salvage value.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-20211",
@@ -356,7 +572,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "Pascal"
       ],
       "solution": "Power is energy transferred per unit time.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-20212",
@@ -373,7 +591,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "Joule"
       ],
       "solution": "One pascal equals one newton per square meter.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-mech-1-1",
@@ -395,7 +615,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-mech-1-2",
@@ -417,7 +641,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-3",
@@ -439,7 +667,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-4",
@@ -461,7 +693,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-5",
@@ -483,7 +719,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-6",
@@ -505,7 +745,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-7",
@@ -527,7 +771,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-8",
@@ -549,7 +797,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-9",
@@ -571,7 +823,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-10",
@@ -593,7 +849,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-11",
@@ -615,7 +875,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-12",
@@ -637,7 +901,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-13",
@@ -659,7 +927,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-14",
@@ -681,7 +953,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-15",
@@ -703,7 +979,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-16",
@@ -725,7 +1005,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-17",
@@ -747,7 +1031,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-1-18",
@@ -769,7 +1057,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-1",
@@ -791,7 +1083,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-2",
@@ -813,7 +1109,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-3",
@@ -835,7 +1135,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-4",
@@ -857,7 +1161,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-5",
@@ -879,7 +1187,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-6",
@@ -901,7 +1213,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-7",
@@ -923,7 +1239,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-8",
@@ -945,7 +1265,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-9",
@@ -967,7 +1291,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-10",
@@ -989,7 +1317,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-11",
@@ -1011,7 +1343,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-12",
@@ -1033,7 +1369,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-13",
@@ -1055,7 +1395,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-14",
@@ -1077,7 +1421,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-15",
@@ -1099,7 +1447,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-16",
@@ -1121,7 +1473,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-17",
@@ -1143,7 +1499,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-2-18",
@@ -1165,7 +1525,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "F=ma",
-      "formulaApplication": "Net force for constant mass."
+      "formulaApplication": "Net force for constant mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-1",
@@ -1187,7 +1551,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-mech-3-2",
@@ -1209,7 +1577,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-3",
@@ -1231,7 +1603,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-4",
@@ -1253,7 +1629,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-5",
@@ -1275,7 +1655,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-6",
@@ -1297,7 +1681,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-7",
@@ -1319,7 +1707,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-8",
@@ -1341,7 +1733,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-9",
@@ -1363,7 +1759,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-10",
@@ -1385,7 +1785,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-11",
@@ -1407,7 +1811,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-12",
@@ -1429,7 +1837,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-13",
@@ -1451,7 +1863,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-14",
@@ -1473,7 +1889,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-15",
@@ -1495,7 +1915,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-16",
@@ -1517,7 +1941,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-17",
@@ -1539,7 +1967,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-3-18",
@@ -1561,7 +1993,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=F/m",
-      "formulaApplication": "Acceleration from net force and mass."
+      "formulaApplication": "Acceleration from net force and mass.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-1",
@@ -1583,7 +2019,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-mech-4-2",
@@ -1605,7 +2045,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-3",
@@ -1627,7 +2071,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-4",
@@ -1649,7 +2097,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-5",
@@ -1671,7 +2123,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-6",
@@ -1693,7 +2149,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-7",
@@ -1715,7 +2175,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-8",
@@ -1737,7 +2201,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-9",
@@ -1759,7 +2227,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-10",
@@ -1781,7 +2253,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-11",
@@ -1803,7 +2279,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-12",
@@ -1825,7 +2305,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-13",
@@ -1847,7 +2331,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-14",
@@ -1869,7 +2357,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-15",
@@ -1891,7 +2383,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-16",
@@ -1913,7 +2409,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-17",
@@ -1935,7 +2435,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-4-18",
@@ -1957,7 +2461,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Newton's second law",
       "formula": "a=(F_push−F_friction)/m",
-      "formulaApplication": "Collinear opposing horizontal forces."
+      "formulaApplication": "Collinear opposing horizontal forces.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-1",
@@ -1979,7 +2487,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-mech-5-2",
@@ -2001,7 +2513,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-3",
@@ -2023,7 +2539,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-4",
@@ -2045,7 +2565,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-5",
@@ -2067,7 +2591,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-6",
@@ -2089,7 +2617,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-7",
@@ -2111,7 +2643,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-8",
@@ -2133,7 +2669,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-9",
@@ -2155,7 +2695,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-10",
@@ -2177,7 +2721,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-11",
@@ -2199,7 +2747,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-12",
@@ -2221,7 +2773,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-13",
@@ -2243,7 +2799,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-14",
@@ -2265,7 +2825,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-15",
@@ -2287,7 +2851,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-16",
@@ -2309,7 +2877,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-17",
@@ -2331,7 +2903,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-mech-5-18",
@@ -2353,7 +2929,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Work–energy theorem",
       "formula": "ΔKE=(F_push−F_friction)d",
-      "formulaApplication": "Constant opposing forces along displacement."
+      "formulaApplication": "Constant opposing forces along displacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-mech-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-1",
@@ -2375,7 +2955,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-econ-1-2",
@@ -2397,7 +2981,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-3",
@@ -2419,7 +3007,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-4",
@@ -2441,7 +3033,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-5",
@@ -2463,7 +3059,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-6",
@@ -2485,7 +3085,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-7",
@@ -2507,7 +3111,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-8",
@@ -2529,7 +3137,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-9",
@@ -2551,7 +3163,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-10",
@@ -2573,7 +3189,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-11",
@@ -2595,7 +3215,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-12",
@@ -2617,7 +3241,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-13",
@@ -2639,7 +3267,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-14",
@@ -2661,7 +3293,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-15",
@@ -2683,7 +3319,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-16",
@@ -2705,7 +3345,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-17",
@@ -2727,7 +3371,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-1-18",
@@ -2749,7 +3397,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-1",
@@ -2771,7 +3423,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-2",
@@ -2793,7 +3449,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-3",
@@ -2815,7 +3475,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-4",
@@ -2837,7 +3501,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-5",
@@ -2859,7 +3527,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-6",
@@ -2881,7 +3553,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-7",
@@ -2903,7 +3579,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-8",
@@ -2925,7 +3605,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-9",
@@ -2947,7 +3631,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-10",
@@ -2969,7 +3657,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-11",
@@ -2991,7 +3683,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-12",
@@ -3013,7 +3709,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-13",
@@ -3035,7 +3735,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-14",
@@ -3057,7 +3761,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-15",
@@ -3079,7 +3787,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-16",
@@ -3101,7 +3813,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-17",
@@ -3123,7 +3839,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-2-18",
@@ -3145,7 +3865,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "I=Pit",
-      "formulaApplication": "Interest on original principal."
+      "formulaApplication": "Interest on original principal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-1",
@@ -3167,7 +3891,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-econ-3-2",
@@ -3189,7 +3917,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-3",
@@ -3211,7 +3943,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-4",
@@ -3233,7 +3969,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-5",
@@ -3255,7 +3995,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-6",
@@ -3277,7 +4021,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-7",
@@ -3299,7 +4047,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-8",
@@ -3321,7 +4073,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-9",
@@ -3343,7 +4099,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-10",
@@ -3365,7 +4125,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-11",
@@ -3387,7 +4151,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-12",
@@ -3409,7 +4177,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-13",
@@ -3431,7 +4203,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-14",
@@ -3453,7 +4229,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-15",
@@ -3475,7 +4255,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-16",
@@ -3497,7 +4281,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-17",
@@ -3519,7 +4307,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-3-18",
@@ -3541,7 +4333,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Simple interest",
       "formula": "P=I/(it)",
-      "formulaApplication": "Recover principal from known simple interest."
+      "formulaApplication": "Recover principal from known simple interest.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-1",
@@ -3563,7 +4359,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-econ-4-2",
@@ -3585,7 +4385,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-3",
@@ -3607,7 +4411,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-4",
@@ -3629,7 +4437,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-5",
@@ -3651,7 +4463,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-6",
@@ -3673,7 +4489,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-7",
@@ -3695,7 +4515,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-8",
@@ -3717,7 +4541,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-9",
@@ -3739,7 +4567,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-10",
@@ -3761,7 +4593,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-11",
@@ -3783,7 +4619,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-12",
@@ -3805,7 +4645,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-13",
@@ -3827,7 +4671,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-14",
@@ -3849,7 +4697,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-15",
@@ -3871,7 +4723,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-16",
@@ -3893,7 +4749,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-17",
@@ -3915,7 +4775,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-4-18",
@@ -3937,7 +4801,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound interest",
       "formula": "F=P(1+i)^n",
-      "formulaApplication": "One initial deposit, fixed effective periodic rate."
+      "formulaApplication": "One initial deposit, fixed effective periodic rate.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-1",
@@ -3959,7 +4827,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-econ-5-2",
@@ -3981,7 +4853,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-3",
@@ -4003,7 +4879,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-4",
@@ -4025,7 +4905,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-5",
@@ -4047,7 +4931,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-6",
@@ -4069,7 +4957,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-7",
@@ -4091,7 +4983,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-8",
@@ -4113,7 +5009,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-9",
@@ -4135,7 +5035,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-10",
@@ -4157,7 +5061,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-11",
@@ -4179,7 +5087,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-12",
@@ -4201,7 +5113,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-13",
@@ -4223,7 +5139,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-14",
@@ -4245,7 +5165,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-15",
@@ -4267,7 +5191,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-16",
@@ -4289,7 +5217,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-17",
@@ -4311,7 +5243,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-econ-5-18",
@@ -4333,7 +5269,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Compound cash-flow accumulation",
       "formula": "F=ΣP_k(1+i)^(n−k)",
-      "formulaApplication": "Move deposits to the same future date."
+      "formulaApplication": "Move deposits to the same future date.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-econ-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-1",
@@ -4355,7 +5295,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-fluid-1-2",
@@ -4377,7 +5321,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-3",
@@ -4399,7 +5347,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-4",
@@ -4421,7 +5373,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-5",
@@ -4443,7 +5399,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-6",
@@ -4465,7 +5425,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-7",
@@ -4487,7 +5451,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-8",
@@ -4509,7 +5477,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-9",
@@ -4531,7 +5503,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-10",
@@ -4553,7 +5529,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-11",
@@ -4575,7 +5555,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-12",
@@ -4597,7 +5581,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-13",
@@ -4619,7 +5607,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-14",
@@ -4641,7 +5633,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-15",
@@ -4663,7 +5659,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-16",
@@ -4685,7 +5685,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-17",
@@ -4707,7 +5711,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-1-18",
@@ -4729,7 +5737,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-1",
@@ -4751,7 +5763,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-2",
@@ -4773,7 +5789,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-3",
@@ -4795,7 +5815,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-4",
@@ -4817,7 +5841,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-5",
@@ -4839,7 +5867,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-6",
@@ -4861,7 +5893,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-7",
@@ -4883,7 +5919,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-8",
@@ -4905,7 +5945,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-9",
@@ -4927,7 +5971,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-10",
@@ -4949,7 +5997,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-11",
@@ -4971,7 +6023,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-12",
@@ -4993,7 +6049,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-13",
@@ -5015,7 +6075,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-14",
@@ -5037,7 +6101,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-15",
@@ -5059,7 +6127,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-16",
@@ -5081,7 +6153,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-17",
@@ -5103,7 +6179,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-2-18",
@@ -5125,7 +6205,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "Q=Av",
-      "formulaApplication": "Mean normal speed through cross section."
+      "formulaApplication": "Mean normal speed through cross section.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-1",
@@ -5147,7 +6231,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-fluid-3-2",
@@ -5169,7 +6257,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-3",
@@ -5191,7 +6283,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-4",
@@ -5213,7 +6309,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-5",
@@ -5235,7 +6335,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-6",
@@ -5257,7 +6361,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-7",
@@ -5279,7 +6387,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-8",
@@ -5301,7 +6413,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-9",
@@ -5323,7 +6439,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-10",
@@ -5345,7 +6465,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-11",
@@ -5367,7 +6491,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-12",
@@ -5389,7 +6517,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-13",
@@ -5411,7 +6543,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-14",
@@ -5433,7 +6569,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-15",
@@ -5455,7 +6595,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-16",
@@ -5477,7 +6621,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-17",
@@ -5499,7 +6647,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-3-18",
@@ -5521,7 +6673,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Volume flow rate",
       "formula": "v=Q/A",
-      "formulaApplication": "Mean speed from volume flow and area."
+      "formulaApplication": "Mean speed from volume flow and area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-1",
@@ -5543,7 +6699,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-fluid-4-2",
@@ -5565,7 +6725,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-3",
@@ -5587,7 +6751,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-4",
@@ -5609,7 +6777,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-5",
@@ -5631,7 +6803,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-6",
@@ -5653,7 +6829,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-7",
@@ -5675,7 +6855,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-8",
@@ -5697,7 +6881,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-9",
@@ -5719,7 +6907,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-10",
@@ -5741,7 +6933,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-11",
@@ -5763,7 +6959,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-12",
@@ -5785,7 +6985,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-13",
@@ -5807,7 +7011,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-14",
@@ -5829,7 +7037,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-15",
@@ -5851,7 +7063,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-16",
@@ -5873,7 +7089,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-17",
@@ -5895,7 +7115,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-4-18",
@@ -5917,7 +7141,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity equation",
       "formula": "A₁v₁=A₂v₂",
-      "formulaApplication": "Steady incompressible flow, no branch or leak."
+      "formulaApplication": "Steady incompressible flow, no branch or leak.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-1",
@@ -5939,7 +7167,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-fluid-5-2",
@@ -5961,7 +7193,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-3",
@@ -5983,7 +7219,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-4",
@@ -6005,7 +7245,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-5",
@@ -6027,7 +7271,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-6",
@@ -6049,7 +7297,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-7",
@@ -6071,7 +7323,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-8",
@@ -6093,7 +7349,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-9",
@@ -6115,7 +7375,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-10",
@@ -6137,7 +7401,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-11",
@@ -6159,7 +7427,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-12",
@@ -6181,7 +7453,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-13",
@@ -6203,7 +7479,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-14",
@@ -6225,7 +7505,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-15",
@@ -6247,7 +7531,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-16",
@@ -6269,7 +7557,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-17",
@@ -6291,7 +7583,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-fluid-5-18",
@@ -6313,7 +7609,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Continuity at a junction",
       "formula": "Q₂=Q_in−Q₁; v₂=Q₂/A₂",
-      "formulaApplication": "Steady incompressible branch flow."
+      "formulaApplication": "Steady incompressible branch flow.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-fluid-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-theory-esas-mech-1",
@@ -6332,7 +7632,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-mech",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-mech-2",
@@ -6351,7 +7653,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-mech",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-mech-3",
@@ -6370,7 +7674,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-mech",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-mech-4",
@@ -6389,7 +7695,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-mech",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-mech-5",
@@ -6408,7 +7716,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-mech",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-mech-6",
@@ -6427,7 +7737,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-mech",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-mech-7",
@@ -6446,7 +7758,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-mech",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-mech-8",
@@ -6465,7 +7779,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-mech",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-mech-9",
@@ -6484,7 +7800,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-mech",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-mech-10",
@@ -6503,7 +7821,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-mech",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-mech-11",
@@ -6522,7 +7842,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-mech",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-econ-1",
@@ -6541,7 +7863,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-econ",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-econ-2",
@@ -6560,7 +7884,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-econ",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-econ-3",
@@ -6579,7 +7905,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-econ",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-econ-4",
@@ -6598,7 +7926,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-econ",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-econ-5",
@@ -6617,7 +7947,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-econ",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-econ-6",
@@ -6636,7 +7968,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-econ",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-econ-7",
@@ -6655,7 +7989,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-econ",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-econ-8",
@@ -6674,7 +8010,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-econ",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-econ-9",
@@ -6693,7 +8031,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-econ",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-econ-10",
@@ -6712,7 +8052,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-econ",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-econ-11",
@@ -6731,7 +8073,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-econ",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-fluid-1",
@@ -6750,7 +8094,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-fluid",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-fluid-3",
@@ -6769,7 +8115,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-fluid",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-fluid-4",
@@ -6788,7 +8136,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-fluid",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-fluid-5",
@@ -6807,7 +8157,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-fluid",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-fluid-6",
@@ -6826,7 +8178,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-fluid",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-fluid-7",
@@ -6845,7 +8199,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-fluid",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-fluid-8",
@@ -6864,7 +8220,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-fluid",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-fluid-9",
@@ -6883,7 +8241,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-fluid",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-fluid-10",
@@ -6902,7 +8262,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-fluid",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-fluid-11",
@@ -6921,7 +8283,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-fluid",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-thermo-1",
@@ -6940,7 +8304,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-thermo",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-thermo-2",
@@ -6959,7 +8325,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-thermo",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-thermo-3",
@@ -6978,7 +8346,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-thermo",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-thermo-4",
@@ -6997,7 +8367,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-thermo",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-thermo-5",
@@ -7016,7 +8388,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-thermo",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-thermo-6",
@@ -7035,7 +8409,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-thermo",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-thermo-7",
@@ -7054,7 +8430,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-thermo",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-thermo-8",
@@ -7073,7 +8451,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-thermo",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-thermo-9",
@@ -7092,7 +8472,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-thermo",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-thermo-10",
@@ -7111,7 +8493,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-thermo",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-thermo-11",
@@ -7130,7 +8514,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-thermo",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-strength-1",
@@ -7149,7 +8535,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-strength",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-strength-2",
@@ -7168,7 +8556,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-strength",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-strength-3",
@@ -7187,7 +8577,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-strength",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-strength-4",
@@ -7206,7 +8598,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-strength",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-strength-5",
@@ -7225,7 +8619,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-strength",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-strength-6",
@@ -7244,7 +8640,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-strength",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-strength-7",
@@ -7263,7 +8661,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-strength",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-strength-8",
@@ -7282,7 +8682,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-strength",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-strength-9",
@@ -7301,7 +8703,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-strength",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-strength-10",
@@ -7320,7 +8724,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-strength",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-strength-11",
@@ -7339,7 +8745,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-strength",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-chem-1",
@@ -7358,7 +8766,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-chem",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-chem-2",
@@ -7377,7 +8787,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-chem",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-chem-3",
@@ -7396,7 +8808,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-chem",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-chem-4",
@@ -7415,7 +8829,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-chem",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-chem-5",
@@ -7434,7 +8850,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-chem",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-chem-6",
@@ -7453,7 +8871,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-chem",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-chem-7",
@@ -7472,7 +8892,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-chem",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-chem-8",
@@ -7491,7 +8913,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-chem",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-chem-9",
@@ -7510,7 +8934,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-chem",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-chem-10",
@@ -7529,7 +8955,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-chem",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comp-1",
@@ -7548,7 +8976,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-comp",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comp-2",
@@ -7567,7 +8997,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-comp",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comp-3",
@@ -7586,7 +9018,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-comp",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comp-4",
@@ -7605,7 +9039,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-comp",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comp-5",
@@ -7624,7 +9060,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-comp",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comp-6",
@@ -7643,7 +9081,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-comp",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comp-7",
@@ -7662,7 +9102,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-comp",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comp-8",
@@ -7681,7 +9123,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-comp",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comp-9",
@@ -7700,7 +9144,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-comp",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comp-10",
@@ -7719,7 +9165,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-comp",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-proj-1",
@@ -7738,7 +9186,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-proj",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-proj-2",
@@ -7757,7 +9207,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-proj",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-proj-3",
@@ -7776,7 +9228,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-proj",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-proj-4",
@@ -7795,7 +9249,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-proj",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-proj-5",
@@ -7814,7 +9270,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-proj",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-proj-6",
@@ -7833,7 +9291,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-proj",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-proj-7",
@@ -7852,7 +9312,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-proj",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-proj-8",
@@ -7871,7 +9333,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-proj",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-proj-9",
@@ -7890,7 +9354,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-proj",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-proj-10",
@@ -7909,7 +9375,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-proj",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-safety-1",
@@ -7928,7 +9396,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-safety",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-safety-2",
@@ -7947,7 +9417,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-safety",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-safety-3",
@@ -7966,7 +9438,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-safety",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-safety-4",
@@ -7985,7 +9459,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-safety",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-safety-5",
@@ -8004,7 +9480,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-safety",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-safety-6",
@@ -8023,7 +9501,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-safety",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-safety-7",
@@ -8042,7 +9522,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-safety",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-safety-8",
@@ -8061,7 +9543,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-safety",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-safety-9",
@@ -8080,7 +9564,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-safety",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-safety-10",
@@ -8099,26 +9585,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-safety",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-physics-1",
       "subject": "ESAS",
       "topic": "Physics and Energy",
-      "question": "What is the SI unit of energy?",
-      "answer": "Joule",
+      "question": "Which quantity remains unchanged in ideal elastic scattering of a photon from a stationary infinitely massive reflector?",
+      "answer": "Photon energy",
       "distractors": [
-        "Watt",
-        "Newton",
-        "Pascal"
+        "Photon momentum direction",
+        "Photon polarization in every geometry",
+        "Photon travel direction"
       ],
-      "solution": "Energy is measured in joules.",
+      "solution": "In the ideal stationary-reflector limit there is no energy transfer to the reflector; direction of momentum can change.",
       "quizType": "THEORY",
       "itemType": "THEORY",
       "masteryStage": 1,
       "difficulty": "easy",
-      "methodFamily": "concept-physics",
-      "verification": "concept-and-choice-review"
+      "methodFamily": "replacement-ve-stage-theory-esas-physics-1",
+      "verification": "Author concept review; independent editorial review pending.",
+      "commonTrap": "This is an idealized limit, not a statement about recoil from a finite mass.",
+      "sourceStatus": "original-authored",
+      "sourceProvenance": "Replacement authored 2026-12-17; no question-bank text reproduced.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-stage-theory-esas-physics-2",
@@ -8137,7 +9629,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-physics",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-physics-3",
@@ -8156,7 +9650,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-physics",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-physics-4",
@@ -8175,7 +9671,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-physics",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-physics-5",
@@ -8194,7 +9692,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-physics",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-physics-6",
@@ -8213,7 +9713,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-physics",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-physics-7",
@@ -8232,7 +9734,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-physics",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-physics-8",
@@ -8251,7 +9755,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-physics",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-physics-9",
@@ -8270,7 +9776,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-physics",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-physics-10",
@@ -8289,7 +9797,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-physics",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comms-1",
@@ -8308,7 +9818,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-comms",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comms-2",
@@ -8327,7 +9839,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-comms",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comms-3",
@@ -8346,7 +9860,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-comms",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comms-4",
@@ -8365,7 +9881,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-comms",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comms-5",
@@ -8384,7 +9902,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-comms",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comms-6",
@@ -8403,7 +9923,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-comms",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comms-7",
@@ -8422,7 +9944,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-comms",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comms-8",
@@ -8441,7 +9965,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-comms",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comms-9",
@@ -8460,7 +9986,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-comms",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-esas-comms-10",
@@ -8479,7 +10007,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-comms",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-001",
@@ -8502,7 +10032,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 3,
       "methodFamily": "gen04-esas-001",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-002",
@@ -8525,7 +10057,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 4,
       "methodFamily": "gen04-esas-002",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-003",
@@ -8548,7 +10082,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-003",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-004",
@@ -8571,7 +10107,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 3,
       "methodFamily": "gen04-esas-004",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-007",
@@ -8594,7 +10132,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-007",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-008",
@@ -8617,7 +10157,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-008",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-010",
@@ -8640,7 +10182,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-010",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-012",
@@ -8663,7 +10207,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 4,
       "methodFamily": "gen04-esas-012",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-013",
@@ -8686,7 +10232,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-013",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-014",
@@ -8709,7 +10257,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 3,
       "methodFamily": "gen04-esas-014",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-015",
@@ -8732,7 +10282,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-015",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-016",
@@ -8755,7 +10307,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-016",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-017",
@@ -8778,7 +10332,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-017",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-018",
@@ -8801,7 +10357,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 3,
       "methodFamily": "gen04-esas-018",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-019",
@@ -8824,7 +10382,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-019",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-020",
@@ -8847,7 +10407,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-020",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-021",
@@ -8870,7 +10432,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-021",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-022",
@@ -8893,7 +10457,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-022",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-023",
@@ -8916,7 +10482,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 3,
       "methodFamily": "gen04-esas-023",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-026",
@@ -8939,7 +10507,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 2,
       "methodFamily": "gen04-esas-026",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-028",
@@ -8962,7 +10532,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-028",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-esas-030",
@@ -8985,7 +10557,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-esas-030",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-orig-261217-esas-beam-1",
@@ -9016,11 +10590,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "12×2/6",
         "expected": "4 kN",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-beam",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-beam-2",
@@ -9051,11 +10628,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "20×3/8",
         "expected": "7.5 kN",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-beam",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-beam-3",
@@ -9086,11 +10666,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "18×5/9",
         "expected": "10 kN",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-beam",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-young-1",
@@ -9121,11 +10704,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "24×2×1000/(300×0.8)",
         "expected": "200 GPa",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-young",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-young-2",
@@ -9156,11 +10742,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "36×1.5×1000/(240×0.75)",
         "expected": "300 GPa",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-young",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-young-3",
@@ -9191,11 +10780,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "45×2.4×1000/(360×1.5)",
         "expected": "200 GPa",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-young",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-torsion-1",
@@ -9226,11 +10818,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "16×120×1000/(π×30³)",
         "expected": "22.6354 MPa",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-torsion",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-torsion-2",
@@ -9261,11 +10856,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "16×250×1000/(π×40³)",
         "expected": "19.8944 MPa",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-torsion",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-torsion-3",
@@ -9296,11 +10894,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "16×400×1000/(π×50³)",
         "expected": "16.2975 MPa",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-torsion",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-expand-1",
@@ -9331,11 +10932,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "12×10^−6×3×55×1000",
         "expected": "1.98 mm",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-expand",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-expand-2",
@@ -9366,11 +10970,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "23×10^−6×5×35×1000",
         "expected": "4.025 mm",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-expand",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-expand-3",
@@ -9401,11 +11008,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "17×10^−6×2.5×80×1000",
         "expected": "3.4 mm",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-expand",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-pressure-1",
@@ -9436,11 +11046,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "100+9.81×4",
         "expected": "139.24 kPa",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-pressure",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-pressure-2",
@@ -9471,11 +11084,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "101+9.81×7",
         "expected": "169.67 kPa",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-pressure",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-pressure-3",
@@ -9506,11 +11122,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "98+9.81×12",
         "expected": "215.72 kPa",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-pressure",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-buoy-1",
@@ -9541,11 +11160,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1000×9.81×0.025",
         "expected": "245.25 N",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-buoy",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-buoy-2",
@@ -9576,11 +11198,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "850×9.81×0.012",
         "expected": "100.062 N",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-buoy",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-buoy-3",
@@ -9611,11 +11236,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1025×9.81×0.04",
         "expected": "402.21 N",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-buoy",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-bern-1",
@@ -9628,7 +11256,7 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "methodFamily": "orig-ESAS-bern",
       "methodId": "orig-ESAS-bern",
-      "question": "Water speeds at sections 1 and 2 of a horizontal pipe are 2 and 6 m/s. Neglect losses and machinery, ρ=1000 kg/m³. Find P1−P2. Select the closest value.",
+      "question": "Water speeds at sections 1 and 2 of a horizontal pipe are 2 and 6 m/s. Assume steady incompressible flow; neglect losses and machinery, ρ=1000 kg/m³. Find P1−P2. Select the closest value.",
       "answer": "16 kPa",
       "distractors": [
         "8 kPa",
@@ -9646,11 +11274,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "(6²−2²)/2",
         "expected": "16 kPa",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-bern",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-bern-2",
@@ -9663,7 +11294,7 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "methodFamily": "orig-ESAS-bern",
       "methodId": "orig-ESAS-bern",
-      "question": "Water speeds at sections 1 and 2 of a horizontal pipe are 3 and 7 m/s. Neglect losses and machinery, ρ=1000 kg/m³. Find P1−P2. Select the closest value.",
+      "question": "Water speeds at sections 1 and 2 of a horizontal pipe are 3 and 7 m/s. Assume steady incompressible flow; neglect losses and machinery, ρ=1000 kg/m³. Find P1−P2. Select the closest value.",
       "answer": "20 kPa",
       "distractors": [
         "8 kPa",
@@ -9681,11 +11312,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "(7²−3²)/2",
         "expected": "20 kPa",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-bern",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-bern-3",
@@ -9698,7 +11332,7 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "methodFamily": "orig-ESAS-bern",
       "methodId": "orig-ESAS-bern",
-      "question": "Water speeds at sections 1 and 2 of a horizontal pipe are 4 and 10 m/s. Neglect losses and machinery, ρ=1000 kg/m³. Find P1−P2. Select the closest value.",
+      "question": "Water speeds at sections 1 and 2 of a horizontal pipe are 4 and 10 m/s. Assume steady incompressible flow; neglect losses and machinery, ρ=1000 kg/m³. Find P1−P2. Select the closest value.",
       "answer": "42 kPa",
       "distractors": [
         "18 kPa",
@@ -9716,11 +11350,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "(10²−4²)/2",
         "expected": "42 kPa",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-bern",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-heat-1",
@@ -9751,11 +11388,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "3×4.18×25",
         "expected": "313.5 kJ",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-heat",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-heat-2",
@@ -9786,11 +11426,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "6×0.9×40",
         "expected": "216 kJ",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-heat",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-heat-3",
@@ -9821,11 +11464,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "8×0.46×65",
         "expected": "239.2 kJ",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-heat",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-cop-1",
@@ -9856,11 +11502,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "9/3.5",
         "expected": "2.57143",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-cop",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-cop-2",
@@ -9891,11 +11540,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "12/4.5",
         "expected": "2.66667",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-cop",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-cop-3",
@@ -9926,11 +11578,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "5.5/2",
         "expected": "2.75",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-cop",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-work-1",
@@ -9943,7 +11598,7 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "methodFamily": "orig-ESAS-work",
       "methodId": "orig-ESAS-work",
-      "question": "A closed gas expands quasi-statically at 180 kPa from 0.25 to 0.7 m³. Find work done by the gas. Select the closest value.",
+      "question": "A closed gas expands quasi-statically at constant absolute pressure 180 kPa from 0.25 to 0.7 m³. Find work done by the gas. Select the closest value.",
       "answer": "81 kJ",
       "distractors": [
         "126 kJ",
@@ -9961,11 +11616,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "180×(0.7−0.25)",
         "expected": "81 kJ",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-work",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-work-2",
@@ -9978,7 +11636,7 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "methodFamily": "orig-ESAS-work",
       "methodId": "orig-ESAS-work",
-      "question": "A closed gas expands quasi-statically at 250 kPa from 0.4 to 1.2 m³. Find work done by the gas. Select the closest value.",
+      "question": "A closed gas expands quasi-statically at constant absolute pressure 250 kPa from 0.4 to 1.2 m³. Find work done by the gas. Select the closest value.",
       "answer": "200 kJ",
       "distractors": [
         "300 kJ",
@@ -9996,11 +11654,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "250×(1.2−0.4)",
         "expected": "200 kJ",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-work",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-work-3",
@@ -10013,7 +11674,7 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "methodFamily": "orig-ESAS-work",
       "methodId": "orig-ESAS-work",
-      "question": "A closed gas expands quasi-statically at 120 kPa from 0.3 to 0.9 m³. Find work done by the gas. Select the closest value.",
+      "question": "A closed gas expands quasi-statically at constant absolute pressure 120 kPa from 0.3 to 0.9 m³. Find work done by the gas. Select the closest value.",
       "answer": "72 kJ",
       "distractors": [
         "108 kJ",
@@ -10031,11 +11692,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "120×(0.9−0.3)",
         "expected": "72 kJ",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-work",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-conv-1",
@@ -10066,11 +11730,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "12×2.5×35",
         "expected": "1050 W",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-conv",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-conv-2",
@@ -10101,11 +11768,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "18×1.8×28",
         "expected": "907.2 W",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-conv",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-conv-3",
@@ -10136,11 +11806,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "25×3.2×18",
         "expected": "1440 W",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-conv",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-moles-1",
@@ -10171,11 +11844,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "36/18",
         "expected": "2 mol",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-moles",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-moles-2",
@@ -10206,11 +11882,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "88/44",
         "expected": "2 mol",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-moles",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-moles-3",
@@ -10241,11 +11920,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "117/58.5",
         "expected": "2 mol",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-moles",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-dilute-1",
@@ -10276,11 +11958,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "2×100/500",
         "expected": "0.4 mol/L",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-dilute",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-dilute-2",
@@ -10311,11 +11996,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1.5×150/600",
         "expected": "0.375 mol/L",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-dilute",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-dilute-3",
@@ -10346,11 +12034,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "0.8×250/1000",
         "expected": "0.2 mol/L",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-dilute",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-payback-1",
@@ -10381,11 +12072,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "90000/18000",
         "expected": "5 years",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-payback",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-payback-2",
@@ -10416,11 +12110,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "125000/25000",
         "expected": "5 years",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-payback",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-payback-3",
@@ -10451,11 +12148,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "84000/24000",
         "expected": "3.5 years",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-payback",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-break-1",
@@ -10486,11 +12186,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "120000/(80−50)",
         "expected": "4000 units",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-break",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-break-2",
@@ -10521,11 +12224,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "150000/(95−45)",
         "expected": "3000 units",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-break",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-break-3",
@@ -10556,11 +12262,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "96000/(70−46)",
         "expected": "4000 units",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-break",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-critical-1",
@@ -10587,7 +12296,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Use longest parallel path.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-critical",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-critical-2",
@@ -10614,7 +12326,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Use longest parallel path.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-critical",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-critical-3",
@@ -10641,7 +12356,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Use longest parallel path.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-critical",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-data-1",
@@ -10672,11 +12390,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "8×75/12",
         "expected": "50 s",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-data",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-data-2",
@@ -10707,11 +12428,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "8×120/20",
         "expected": "48 s",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-data",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-data-3",
@@ -10742,11 +12466,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "8×48/8",
         "expected": "48 s",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-data",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-photon-1",
@@ -10777,11 +12504,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "6.626×4/10",
         "expected": "2.6504 10⁻¹⁹ J",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-photon",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-photon-2",
@@ -10812,11 +12542,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "6.626×5/10",
         "expected": "3.313 10⁻¹⁹ J",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-photon",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-photon-3",
@@ -10847,11 +12580,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "6.626×6.5/10",
         "expected": "4.3069 10⁻¹⁹ J",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-photon",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-sound-1",
@@ -10882,11 +12618,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "10×log(1e-6/10^−12)",
         "expected": "60 dB",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-sound",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-sound-2",
@@ -10917,11 +12656,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "10×log(1e-5/10^−12)",
         "expected": "70 dB",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-sound",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-sound-3",
@@ -10952,11 +12694,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "10×log(1e-4/10^−12)",
         "expected": "80 dB",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-sound",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-gear-1",
@@ -10987,11 +12732,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1200×18/54",
         "expected": "400 rpm",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-gear",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-esas-gear-2",
@@ -11022,11 +12770,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "900×20/45",
         "expected": "400 rpm",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-gear",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-gear-3",
@@ -11057,11 +12808,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1500×24/60",
         "expected": "600 rpm",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-ESAS-gear",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-esas-t-ductile",
@@ -11083,7 +12837,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Stiffness concerns elastic strain.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-esas-t-fatigue",
@@ -11093,19 +12848,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "quizType": "THEORY",
       "difficulty": "easy",
       "masteryStage": 1,
-      "methodFamily": "orig-ESAS-t-fatigue",
-      "question": "What characterizes fatigue failure?",
-      "answer": "Crack initiation or growth under cyclic loading",
+      "methodFamily": "replacement-ve-orig-261217-esas-t-fatigue",
+      "question": "What is the purpose of a notch sensitivity factor in fatigue analysis?",
+      "answer": "Relate theoretical stress concentration to effective fatigue stress concentration",
       "distractors": [
-        "Uniform melting",
-        "Only a single static yield event",
-        "Reversible elastic strain without damage"
+        "Determine thermal expansion of an unrestrained bar",
+        "Convert mass density into specific heat",
+        "Determine ideal-gas pressure directly"
       ],
-      "solution": "Repeated stresses can initiate and grow cracks even below static strength.",
-      "commonTrap": "Static strength does not establish fatigue life.",
+      "solution": "Notch sensitivity describes how strongly a material's fatigue behavior responds to geometric stress concentration.",
+      "commonTrap": "The theoretical elastic concentration factor and fatigue factor are not always equal.",
       "sourceStatus": "original-authored",
-      "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "sourceProvenance": "Replacement authored 2026-12-17; no question-bank text reproduced.",
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-esas-t-creep",
@@ -11127,7 +12883,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "It differs from cyclic fatigue.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-esas-t-entropy",
@@ -11149,7 +12906,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "An isolated system differs from a subsystem.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-esas-t-latent",
@@ -11171,7 +12929,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Distinguish sensible and latent heat.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-esas-t-viscosity",
@@ -11193,7 +12952,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Density and viscosity are different.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-esas-t-cav",
@@ -11203,19 +12963,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "quizType": "THEORY",
       "difficulty": "easy",
       "masteryStage": 1,
-      "methodFamily": "orig-ESAS-t-cav",
-      "question": "What initiates vapor cavitation in a liquid?",
-      "answer": "Local pressure becomes sufficiently low relative to vapor pressure",
+      "methodFamily": "replacement-ve-orig-261217-esas-t-cav",
+      "question": "What does a minor-loss coefficient K represent in a conventional incompressible pipe-flow model?",
+      "answer": "Local head loss expressed as K times velocity head",
       "distractors": [
-        "Pressure always exceeds atmospheric pressure",
-        "Fluid becomes perfectly incompressible",
-        "Density becomes zero everywhere"
+        "Absolute fluid temperature",
+        "Pipe wall thickness divided by density",
+        "Pump rotational speed"
       ],
-      "solution": "Vapor cavities form at sufficiently low pressure and may collapse when pressure recovers.",
-      "commonTrap": "Not simply air entrainment.",
+      "solution": "A fitting or abrupt geometry change can be modeled by hL=K v²/(2g) with the appropriate reference velocity.",
+      "commonTrap": "The loss coefficient depends on fitting and flow conditions.",
       "sourceStatus": "original-authored",
-      "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "sourceProvenance": "Replacement authored 2026-12-17; no question-bank text reproduced.",
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-esas-t-catalyst",
@@ -11225,19 +12986,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "quizType": "THEORY",
       "difficulty": "easy",
       "masteryStage": 1,
-      "methodFamily": "orig-ESAS-t-catalyst",
-      "question": "What effect does a catalyst have on a reversible reaction at fixed temperature?",
-      "answer": "Speeds approach to equilibrium without changing equilibrium constant",
+      "methodFamily": "replacement-ve-orig-261217-esas-t-catalyst",
+      "question": "What distinguishes a buffer solution from an unbuffered solution of the same initial pH?",
+      "answer": "It resists pH change when limited amounts of acid or base are added",
       "distractors": [
-        "Permanently shifts equilibrium toward products",
-        "Changes conservation of atoms",
-        "Eliminates reverse reaction"
+        "It can absorb unlimited acid without change",
+        "Its hydrogen-ion activity is necessarily zero",
+        "It contains no dissolved species"
       ],
-      "solution": "Catalysts lower kinetic barriers in both directions without changing equilibrium thermodynamics.",
-      "commonTrap": "Distinguish reaction rate and equilibrium.",
+      "solution": "A suitable conjugate acid-base pair can consume small added amounts of acid or base; buffering capacity is finite.",
+      "commonTrap": "A buffer is not a guarantee of fixed pH for arbitrary additions.",
       "sourceStatus": "original-authored",
-      "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "sourceProvenance": "Replacement authored 2026-12-17; no question-bank text reproduced.",
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-esas-t-galvanic",
@@ -11259,7 +13021,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Oxidation is always at the anode regardless of cell type.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-esas-t-npv",
@@ -11281,7 +13044,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Positive NPV does not eliminate risk.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-esas-t-checksum",
@@ -11303,7 +13067,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Not encryption or guaranteed correction.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-esas-t-float",
@@ -11313,19 +13078,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "quizType": "THEORY",
       "difficulty": "easy",
       "masteryStage": 1,
-      "methodFamily": "orig-ESAS-t-float",
-      "question": "In a deterministic critical-path schedule with no imposed deadline, what does zero total float indicate?",
-      "answer": "Delay would delay earliest completion unless other scheduling changes occur",
+      "methodFamily": "replacement-ve-orig-261217-esas-t-float",
+      "question": "In earned value management, what does a cost performance index below one indicate when actual cost is positive?",
+      "answer": "Earned value is less than actual cost",
       "distractors": [
-        "Activity requires no resources",
-        "Activity has zero duration",
-        "Activity may be delayed indefinitely"
+        "Earned value exceeds actual cost",
+        "Schedule variance is necessarily zero",
+        "All project work is complete"
       ],
-      "solution": "Zero total float means no schedule slack relative to earliest completion.",
-      "commonTrap": "Zero float does not mean zero duration.",
+      "solution": "CPI=EV/AC. CPI<1 means the value of completed work is less than its actual cost.",
+      "commonTrap": "Cost performance and schedule performance are distinct.",
       "sourceStatus": "original-authored",
-      "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "sourceProvenance": "Replacement authored 2026-12-17; no question-bank text reproduced.",
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     }
   ],
   "MATH": [
@@ -11344,7 +13110,12 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "7"
       ],
       "solution": "Factor as (2x−1)(x−3)=0; roots 0.5 and 3.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "Quadratic factorization",
+      "formula": "(2x−1)(x−3)=0",
+      "formulaApplication": "Find larger real root",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-math-0002",
@@ -11361,7 +13132,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "52 km/h"
       ],
       "solution": "Total time=1.5+1=2.5 h. Average=120/2.5=48 km/h. Common mistake: arithmetic mean of speeds.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Average speed",
+      "formula": "v_avg=d_total/t_total",
+      "formulaApplication": "Unequal segment speeds",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "120/(60/40+60/60)",
+        "expected": "48 km/h",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-math-0003",
@@ -11378,7 +13162,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3 units"
       ],
       "solution": "Cosine law: c²=25+64−2×5×8×cos60°=49.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Law of cosines",
+      "formula": "c²=a²+b²−2ab cos C",
+      "formulaApplication": "Two sides and included angle",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "sqrt(5²+8²−2×5×8×0.5)",
+        "expected": "7 units",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-math-0004",
@@ -11395,7 +13192,12 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "4e"
       ],
       "solution": "Product rule gives f′=eˣ(2x+x²); at 1, f′=3e.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Product rule",
+      "formula": "f′=e^x(2x+x²)",
+      "formulaApplication": "Differentiate product then evaluate",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-math-0005",
@@ -11412,7 +13214,12 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "8"
       ],
       "solution": "The function is odd over symmetric limits; positive and negative contributions cancel. Common mistake: confusing signed integral with geometric area.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Odd-function integral",
+      "formula": "∫₋ₐᵃ f(x)dx=0",
+      "formulaApplication": "Odd continuous function on symmetric interval",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-math-0006",
@@ -11429,7 +13236,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "6"
       ],
       "solution": "det=4×5−3×2=14.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "2×2 determinant",
+      "formula": "det A=ad−bc",
+      "formulaApplication": "Two-by-two matrix",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "4×5−3×2",
+        "expected": "14",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-math-0007",
@@ -11446,7 +13266,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.271"
       ],
       "solution": "Binomial probability=3×0.1×0.9²=0.243.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Binomial probability",
+      "formula": "P(X=k)=C(n,k)p^k(1−p)^(n−k)",
+      "formulaApplication": "Independent Bernoulli trials",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "3×0.1×0.9²",
+        "expected": "0.243",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-math-0008",
@@ -11463,7 +13296,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "Always the curve's maximum"
       ],
       "solution": "The derivative is the instantaneous slope, when finite.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-math-0009",
@@ -11480,7 +13315,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "The interval length equals one"
       ],
       "solution": "Opposite endpoint signs and continuity imply a zero in the interval.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-math-0010",
@@ -11497,7 +13334,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "P(A)=P(B)"
       ],
       "solution": "Independence means the joint probability equals the product of the marginal probabilities.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10622",
@@ -11514,7 +13353,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "380"
       ],
       "solution": "det = ad − bc = 19 × 20 − 18 × 2. Closest answer: 344.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "2×2 determinant",
+      "formula": "det A=ad−bc",
+      "formulaApplication": "Two-by-two matrix",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "19×20−18×2",
+        "expected": "344",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10628",
@@ -11531,7 +13383,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "9"
       ],
       "solution": "Multiply numerator and denominator by the conjugate of the denominator. Real part = (ac + bd)/(c²+d²) = (18 × 2 + 19 × 3)/(2² + 3²). Closest answer: 7.153846.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Complex division real part",
+      "formula": "Re[(a+jb)/(c+jd)]=(ac+bd)/(c²+d²)",
+      "formulaApplication": "Nonzero complex denominator",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "(18×2+19×3)/(2²+3²)",
+        "expected": "7.153846",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10629",
@@ -11548,7 +13413,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "58.5235"
       ],
       "solution": "A×B = (Ay Bz − Az By, Az Bx − Ax Bz, Ax By − Ay Bx). Here |A×B| = √[(19 × 2 − 0 × 1)² + (0 × 0 − 18 × 2)² + (18 × 1 − 19 × 0)²]. Closest answer: 55.35341.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Cross product magnitude",
+      "formula": "|A×B|=√(Cx²+Cy²+Cz²)",
+      "formulaApplication": "Compute cross product components first",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "sqrt(38²+36²+18²)",
+        "expected": "55.35341",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10630",
@@ -11565,7 +13443,12 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "67"
       ],
       "solution": "Law of cosines: c = √(a²+b²−2ab cos θ) = √(31² + 36² − 2 × 31 × 36 × cos(51°)). Closest answer: 29.19515.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Law of cosines",
+      "formula": "c²=a²+b²−2ab cos C",
+      "formulaApplication": "Two sides and included angle",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10633",
@@ -11582,7 +13465,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "90.69714"
       ],
       "solution": "Geometric sum Sn = a(rⁿ−1)/(r−1) = 19(1.42^5−1)/(1.42−1). Closest answer: 215.9456.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Finite geometric series",
+      "formula": "S=a(r^n−1)/(r−1)",
+      "formulaApplication": "Constant ratio not equal to one",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "19×(1.42^5−1)/(1.42−1)",
+        "expected": "215.9456",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10635",
@@ -11599,7 +13495,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "395.8407 cubic units"
       ],
       "solution": "Cone volume = πr²h/3 = π × 18² × 21/3 cubic units. Closest answer: 7125.132 cubic units.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "Cone volume",
+      "formula": "V=πr²h/3",
+      "formulaApplication": "Right circular cone",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "π×18²×21/3",
+        "expected": "7125.132 cubic units",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10643",
@@ -11616,7 +13525,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "-0.92"
       ],
       "solution": "Multiply numerator and denominator by the conjugate of the denominator. Real part = (ac + bd)/(c²+d²) = (19 × 3 + 20 × 4)/(3² + 4²). Closest answer: 5.48.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Complex division real part",
+      "formula": "Re[(a+jb)/(c+jd)]=(ac+bd)/(c²+d²)",
+      "formulaApplication": "Nonzero complex denominator",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "(19×3+20×4)/(3²+4²)",
+        "expected": "5.48",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10644",
@@ -11633,7 +13555,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "99.46356"
       ],
       "solution": "A×B = (Ay Bz − Az By, Az Bx − Ax Bz, Ax By − Ay Bx). Here |A×B| = √[(20 × 3 − 0 × 2)² + (0 × 0 − 19 × 3)² + (19 × 2 − 20 × 0)²]. Closest answer: 91.06591.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Cross product magnitude",
+      "formula": "|A×B|=√(Cx²+Cy²+Cz²)",
+      "formulaApplication": "Compute cross product components first",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "sqrt(60²+57²+38²)",
+        "expected": "91.06591",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10645",
@@ -11650,7 +13585,12 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "69"
       ],
       "solution": "Law of cosines: c = √(a²+b²−2ab cos θ) = √(32² + 37² − 2 × 32 × 37 × cos(52°)). Closest answer: 30.57963.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Law of cosines",
+      "formula": "c²=a²+b²−2ab cos C",
+      "formulaApplication": "Two sides and included angle",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-20102",
@@ -11667,7 +13607,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "−c/a"
       ],
       "solution": "Vieta's formulas give the negative coefficient ratio.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-20103",
@@ -11684,7 +13626,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "Its discriminant is negative"
       ],
       "solution": "The quadratic formula has two distinct real square-root branches.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-20150",
@@ -11701,7 +13645,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "The variables are perfectly negatively correlated"
       ],
       "solution": "Zero covariance does not rule out nonlinear dependence.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-linear-1-1",
@@ -11723,7 +13669,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-linear-1-2",
@@ -11745,7 +13695,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-3",
@@ -11767,7 +13721,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-4",
@@ -11789,7 +13747,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-5",
@@ -11811,7 +13773,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-6",
@@ -11833,7 +13799,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-7",
@@ -11855,7 +13825,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-8",
@@ -11877,7 +13851,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-9",
@@ -11899,7 +13877,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-10",
@@ -11921,7 +13903,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-11",
@@ -11943,7 +13929,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-12",
@@ -11965,7 +13955,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-13",
@@ -11987,7 +13981,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-14",
@@ -12009,7 +14007,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-15",
@@ -12031,7 +14033,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-16",
@@ -12053,7 +14059,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-17",
@@ -12075,7 +14085,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-1-18",
@@ -12097,7 +14111,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-1",
@@ -12119,7 +14137,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-2",
@@ -12141,7 +14163,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-3",
@@ -12163,7 +14189,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-4",
@@ -12185,7 +14215,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-5",
@@ -12207,7 +14241,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-6",
@@ -12229,7 +14267,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-7",
@@ -12251,7 +14293,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-8",
@@ -12273,7 +14319,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-9",
@@ -12295,7 +14345,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-10",
@@ -12317,7 +14371,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-11",
@@ -12339,7 +14397,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-12",
@@ -12361,7 +14423,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-13",
@@ -12383,7 +14449,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-14",
@@ -12405,7 +14475,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-15",
@@ -12427,7 +14501,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-16",
@@ -12449,7 +14527,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-17",
@@ -12471,7 +14553,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-2-18",
@@ -12493,7 +14579,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "x=(c−b)/a",
-      "formulaApplication": "Solve ax+b=c for nonzero a."
+      "formulaApplication": "Solve ax+b=c for nonzero a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-1",
@@ -12515,7 +14605,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-linear-3-2",
@@ -12537,7 +14631,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-3",
@@ -12559,7 +14657,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-4",
@@ -12581,7 +14683,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-5",
@@ -12603,7 +14709,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-6",
@@ -12625,7 +14735,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-7",
@@ -12647,7 +14761,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-8",
@@ -12669,7 +14787,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-9",
@@ -12691,7 +14813,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-10",
@@ -12713,7 +14839,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-11",
@@ -12735,7 +14865,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-12",
@@ -12757,7 +14891,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-13",
@@ -12779,7 +14917,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-14",
@@ -12801,7 +14943,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-15",
@@ -12823,7 +14969,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-16",
@@ -12845,7 +14995,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-17",
@@ -12867,7 +15021,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-3-18",
@@ -12889,7 +15047,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Linear equation",
       "formula": "a=(c−b)/x",
-      "formulaApplication": "Solve unknown coefficient for nonzero x."
+      "formulaApplication": "Solve unknown coefficient for nonzero x.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-1",
@@ -12911,7 +15073,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-linear-4-2",
@@ -12933,7 +15099,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-3",
@@ -12955,7 +15125,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-4",
@@ -12977,7 +15151,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-5",
@@ -12999,7 +15177,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-6",
@@ -13021,7 +15203,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-7",
@@ -13043,7 +15229,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-8",
@@ -13065,7 +15255,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-9",
@@ -13087,7 +15281,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-10",
@@ -13109,7 +15307,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-11",
@@ -13131,7 +15333,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-12",
@@ -13153,7 +15359,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-13",
@@ -13175,7 +15385,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-14",
@@ -13197,7 +15411,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-15",
@@ -13219,7 +15437,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-16",
@@ -13241,7 +15463,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-17",
@@ -13263,7 +15489,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-4-18",
@@ -13285,7 +15515,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Elimination",
       "formula": "x=(d−c)/(a−1)",
-      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1."
+      "formulaApplication": "Subtract x+y=c from ax+y=d when a≠1.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-1",
@@ -13307,7 +15541,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-linear-5-2",
@@ -13329,7 +15567,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-3",
@@ -13351,7 +15593,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-4",
@@ -13373,7 +15619,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-5",
@@ -13395,7 +15645,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-6",
@@ -13417,7 +15671,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-7",
@@ -13439,7 +15697,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-8",
@@ -13461,7 +15723,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-9",
@@ -13483,7 +15749,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-10",
@@ -13505,7 +15775,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-11",
@@ -13527,7 +15801,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-12",
@@ -13549,7 +15827,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-13",
@@ -13571,7 +15853,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-14",
@@ -13593,7 +15879,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-15",
@@ -13615,7 +15905,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-16",
@@ -13637,7 +15931,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-17",
@@ -13659,7 +15957,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-linear-5-18",
@@ -13681,7 +15983,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Rectangle and quadratic relations",
       "formula": "L+W=P/2; L²+W²=d²",
-      "formulaApplication": "Recover sides from perimeter and diagonal."
+      "formulaApplication": "Recover sides from perimeter and diagonal.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-linear-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-1",
@@ -13703,7 +16009,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-trig-1-2",
@@ -13725,7 +16035,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-3",
@@ -13747,7 +16061,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-4",
@@ -13769,7 +16087,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-5",
@@ -13791,7 +16113,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-6",
@@ -13813,7 +16139,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-7",
@@ -13835,7 +16165,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-8",
@@ -13857,7 +16191,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-9",
@@ -13879,7 +16217,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-10",
@@ -13901,7 +16243,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-11",
@@ -13923,7 +16269,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-12",
@@ -13945,7 +16295,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-13",
@@ -13967,7 +16321,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-14",
@@ -13989,7 +16347,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-15",
@@ -14011,7 +16373,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-16",
@@ -14033,7 +16399,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-17",
@@ -14055,7 +16425,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-1-18",
@@ -14077,7 +16451,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-1",
@@ -14099,7 +16477,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-2",
@@ -14121,7 +16503,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-3",
@@ -14143,7 +16529,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-4",
@@ -14165,7 +16555,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-5",
@@ -14187,7 +16581,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-6",
@@ -14209,7 +16607,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-7",
@@ -14231,7 +16633,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-8",
@@ -14253,7 +16659,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-9",
@@ -14275,7 +16685,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-10",
@@ -14297,7 +16711,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-11",
@@ -14319,7 +16737,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-12",
@@ -14341,7 +16763,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-13",
@@ -14363,7 +16789,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-14",
@@ -14385,7 +16815,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-15",
@@ -14407,7 +16841,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-16",
@@ -14429,7 +16867,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-17",
@@ -14451,7 +16893,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-2-18",
@@ -14473,7 +16919,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "c=√(a²+b²)",
-      "formulaApplication": "Find hypotenuse of a right triangle."
+      "formulaApplication": "Find hypotenuse of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-1",
@@ -14495,7 +16945,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-trig-3-2",
@@ -14517,7 +16971,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-3",
@@ -14539,7 +16997,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-4",
@@ -14561,7 +17023,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-5",
@@ -14583,7 +17049,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-6",
@@ -14605,7 +17075,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-7",
@@ -14627,7 +17101,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-8",
@@ -14649,7 +17127,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-9",
@@ -14671,7 +17153,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-10",
@@ -14693,7 +17179,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-11",
@@ -14715,7 +17205,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-12",
@@ -14737,7 +17231,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-13",
@@ -14759,7 +17257,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-14",
@@ -14781,7 +17283,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-15",
@@ -14803,7 +17309,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-16",
@@ -14825,7 +17335,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-17",
@@ -14847,7 +17361,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-3-18",
@@ -14869,7 +17387,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Pythagorean theorem",
       "formula": "b=√(c²−a²)",
-      "formulaApplication": "Find a missing leg of a right triangle."
+      "formulaApplication": "Find a missing leg of a right triangle.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-1",
@@ -14891,7 +17413,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-trig-4-2",
@@ -14913,7 +17439,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-3",
@@ -14935,7 +17465,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-4",
@@ -14957,7 +17491,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-5",
@@ -14979,7 +17517,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-6",
@@ -15001,7 +17543,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-7",
@@ -15023,7 +17569,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-8",
@@ -15045,7 +17595,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-9",
@@ -15067,7 +17621,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-10",
@@ -15089,7 +17647,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-11",
@@ -15111,7 +17673,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-12",
@@ -15133,7 +17699,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-13",
@@ -15155,7 +17725,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-14",
@@ -15177,7 +17751,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-15",
@@ -15199,7 +17777,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-16",
@@ -15221,7 +17803,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-17",
@@ -15243,7 +17829,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-4-18",
@@ -15265,7 +17855,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Right triangle area",
       "formula": "h=ab/c",
-      "formulaApplication": "Equate areas using legs and hypotenuse as bases."
+      "formulaApplication": "Equate areas using legs and hypotenuse as bases.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-1",
@@ -15287,7 +17881,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-trig-5-2",
@@ -15309,7 +17907,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-3",
@@ -15331,7 +17933,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-4",
@@ -15353,7 +17959,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-5",
@@ -15375,7 +17985,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-6",
@@ -15397,7 +18011,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-7",
@@ -15419,7 +18037,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-8",
@@ -15441,7 +18063,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-9",
@@ -15463,7 +18089,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-10",
@@ -15485,7 +18115,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-11",
@@ -15507,7 +18141,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-12",
@@ -15529,7 +18167,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-13",
@@ -15551,7 +18193,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-14",
@@ -15573,7 +18219,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-15",
@@ -15595,7 +18245,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-16",
@@ -15617,7 +18271,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-17",
@@ -15639,7 +18297,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-trig-5-18",
@@ -15661,7 +18323,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Similar triangles",
       "formula": "A_trapezoid=3ab/8",
-      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area."
+      "formulaApplication": "Midpoint segment cuts off one quarter of right triangle area.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-trig-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-1",
@@ -15683,7 +18349,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-prob-1-2",
@@ -15705,7 +18375,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-3",
@@ -15727,7 +18401,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-4",
@@ -15749,7 +18427,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-5",
@@ -15771,7 +18453,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-6",
@@ -15793,7 +18479,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-7",
@@ -15815,7 +18505,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-8",
@@ -15837,7 +18531,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-9",
@@ -15859,7 +18557,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-10",
@@ -15881,7 +18583,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-11",
@@ -15903,7 +18609,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-12",
@@ -15925,7 +18635,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-13",
@@ -15947,7 +18661,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-14",
@@ -15969,7 +18687,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-15",
@@ -15991,7 +18713,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-16",
@@ -16013,7 +18739,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-17",
@@ -16035,7 +18765,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-1-18",
@@ -16057,7 +18791,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(R)=r/(r+b)",
-      "formulaApplication": "One uniformly drawn ball."
+      "formulaApplication": "One uniformly drawn ball.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-1",
@@ -16079,7 +18817,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-2",
@@ -16101,7 +18843,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-3",
@@ -16123,7 +18869,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-4",
@@ -16145,7 +18895,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-5",
@@ -16167,7 +18921,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-6",
@@ -16189,7 +18947,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-7",
@@ -16211,7 +18973,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-8",
@@ -16233,7 +18999,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-9",
@@ -16255,7 +19025,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-10",
@@ -16277,7 +19051,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-11",
@@ -16299,7 +19077,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-12",
@@ -16321,7 +19103,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-13",
@@ -16343,7 +19129,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-14",
@@ -16365,7 +19155,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-15",
@@ -16387,7 +19181,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-16",
@@ -16409,7 +19207,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-17",
@@ -16431,7 +19233,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-2-18",
@@ -16453,7 +19259,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Classical probability",
       "formula": "P(M)=m/N",
-      "formulaApplication": "One uniformly selected item."
+      "formulaApplication": "One uniformly selected item.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-1",
@@ -16475,7 +19285,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-prob-3-2",
@@ -16497,7 +19311,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-3",
@@ -16519,7 +19337,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-4",
@@ -16541,7 +19363,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-5",
@@ -16563,7 +19389,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-6",
@@ -16585,7 +19415,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-7",
@@ -16607,7 +19441,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-8",
@@ -16629,7 +19467,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-9",
@@ -16651,7 +19493,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-10",
@@ -16673,7 +19519,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-11",
@@ -16695,7 +19545,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-12",
@@ -16717,7 +19571,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-13",
@@ -16739,7 +19597,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-14",
@@ -16761,7 +19623,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-15",
@@ -16783,7 +19649,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-16",
@@ -16805,7 +19675,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-17",
@@ -16827,7 +19701,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-3-18",
@@ -16849,7 +19727,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Complement count",
       "formula": "N_not=N[1−P(R)]",
-      "formulaApplication": "Count complement from total and event probability."
+      "formulaApplication": "Count complement from total and event probability.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-1",
@@ -16871,7 +19753,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-prob-4-2",
@@ -16893,7 +19779,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-3",
@@ -16915,7 +19805,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-4",
@@ -16937,7 +19831,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-5",
@@ -16959,7 +19857,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-6",
@@ -16981,7 +19883,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-7",
@@ -17003,7 +19909,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-8",
@@ -17025,7 +19935,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-9",
@@ -17047,7 +19961,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-10",
@@ -17069,7 +19987,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-11",
@@ -17091,7 +20013,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-12",
@@ -17113,7 +20039,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-13",
@@ -17135,7 +20065,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-14",
@@ -17157,7 +20091,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-15",
@@ -17179,7 +20117,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-16",
@@ -17201,7 +20143,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-17",
@@ -17223,7 +20169,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-4-18",
@@ -17245,7 +20195,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional multiplication",
       "formula": "P(RR)=r(r−1)/[N(N−1)]",
-      "formulaApplication": "Two draws without replacement."
+      "formulaApplication": "Two draws without replacement.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-1",
@@ -17267,7 +20221,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-prob-5-2",
@@ -17289,7 +20247,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-3",
@@ -17311,7 +20273,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-4",
@@ -17333,7 +20299,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-5",
@@ -17355,7 +20325,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-6",
@@ -17377,7 +20351,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-7",
@@ -17399,7 +20377,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-8",
@@ -17421,7 +20403,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-9",
@@ -17443,7 +20429,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-10",
@@ -17465,7 +20455,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-11",
@@ -17487,7 +20481,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-12",
@@ -17509,7 +20507,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-13",
@@ -17531,7 +20533,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-14",
@@ -17553,7 +20559,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-15",
@@ -17575,7 +20585,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-16",
@@ -17597,7 +20611,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-17",
@@ -17619,7 +20637,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-prob-5-18",
@@ -17641,7 +20663,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Conditional probability",
       "formula": "P(RR | ≥1R)=r(r−1)/[N(N−1)−b(b−1)]",
-      "formulaApplication": "Two draws without replacement conditioned on at least one red."
+      "formulaApplication": "Two draws without replacement conditioned on at least one red.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-prob-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-theory-math-algebra-1",
@@ -17660,7 +20686,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-algebra",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-algebra-2",
@@ -17679,7 +20707,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-algebra",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-algebra-3",
@@ -17698,7 +20728,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-algebra",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-algebra-4",
@@ -17717,7 +20749,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-algebra",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-algebra-5",
@@ -17736,7 +20770,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-algebra",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-algebra-6",
@@ -17755,7 +20791,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-algebra",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-algebra-7",
@@ -17774,7 +20812,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-algebra",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-algebra-8",
@@ -17793,7 +20833,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-algebra",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-algebra-9",
@@ -17812,7 +20854,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-algebra",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-algebra-10",
@@ -17831,7 +20875,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-algebra",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-algebra-11",
@@ -17850,7 +20896,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-algebra",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-trig-1",
@@ -17869,7 +20917,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-trig",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-trig-2",
@@ -17888,7 +20938,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-trig",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-trig-3",
@@ -17907,7 +20959,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-trig",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-trig-4",
@@ -17926,7 +20980,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-trig",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-trig-5",
@@ -17945,7 +21001,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-trig",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-trig-6",
@@ -17964,7 +21022,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-trig",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-trig-7",
@@ -17983,7 +21043,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-trig",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-trig-8",
@@ -18002,7 +21064,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-trig",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-trig-9",
@@ -18021,7 +21085,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-trig",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-trig-10",
@@ -18040,7 +21106,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-trig",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-trig-11",
@@ -18059,7 +21127,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-trig",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-diff-1",
@@ -18078,7 +21148,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-diff",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-diff-2",
@@ -18097,7 +21169,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-diff",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-diff-3",
@@ -18116,7 +21190,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-diff",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-diff-4",
@@ -18135,7 +21211,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-diff",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-diff-5",
@@ -18154,7 +21232,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-diff",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-diff-6",
@@ -18173,7 +21253,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-diff",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-diff-7",
@@ -18192,7 +21274,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-diff",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-diff-8",
@@ -18211,7 +21295,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-diff",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-diff-9",
@@ -18230,7 +21316,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-diff",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-diff-10",
@@ -18249,7 +21337,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-diff",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-diff-11",
@@ -18268,7 +21358,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-diff",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-integral-1",
@@ -18287,7 +21379,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-integral",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-integral-2",
@@ -18306,7 +21400,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-integral",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-integral-3",
@@ -18325,7 +21421,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-integral",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-integral-4",
@@ -18344,7 +21442,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-integral",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-integral-5",
@@ -18363,7 +21463,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-integral",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-integral-6",
@@ -18382,7 +21484,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-integral",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-integral-7",
@@ -18401,7 +21505,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-integral",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-integral-8",
@@ -18420,7 +21526,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-integral",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-integral-9",
@@ -18439,7 +21547,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-integral",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-integral-10",
@@ -18458,7 +21568,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-integral",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-integral-11",
@@ -18477,7 +21589,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-integral",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-stats-1",
@@ -18496,7 +21610,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-stats",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-stats-2",
@@ -18515,7 +21631,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-stats",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-stats-3",
@@ -18534,7 +21652,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-stats",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-stats-4",
@@ -18553,7 +21673,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-stats",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-stats-6",
@@ -18572,7 +21694,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-stats",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-stats-8",
@@ -18591,7 +21715,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-stats",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-stats-9",
@@ -18610,7 +21736,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-stats",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-stats-10",
@@ -18629,7 +21757,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-stats",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-stats-11",
@@ -18648,7 +21778,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-stats",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-matrix-1",
@@ -18667,7 +21799,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-matrix",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-matrix-2",
@@ -18686,7 +21820,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-matrix",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-matrix-3",
@@ -18705,7 +21841,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-matrix",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-matrix-4",
@@ -18724,7 +21862,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-matrix",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-matrix-5",
@@ -18743,7 +21883,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-matrix",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-matrix-6",
@@ -18762,7 +21904,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-matrix",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-matrix-7",
@@ -18781,7 +21925,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-matrix",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-matrix-8",
@@ -18800,7 +21946,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-matrix",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-matrix-9",
@@ -18819,7 +21967,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-matrix",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-matrix-10",
@@ -18838,7 +21988,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-matrix",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-num-1",
@@ -18857,7 +22009,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-num",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-num-2",
@@ -18876,7 +22030,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-num",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-num-3",
@@ -18895,7 +22051,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-num",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-num-4",
@@ -18914,7 +22072,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-num",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-num-5",
@@ -18933,7 +22093,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-num",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-num-6",
@@ -18952,7 +22114,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-num",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-num-8",
@@ -18971,7 +22135,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-num",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-num-9",
@@ -18990,7 +22156,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-num",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-num-10",
@@ -19009,7 +22177,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-num",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-ode-1",
@@ -19028,7 +22198,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-ode",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-ode-2",
@@ -19047,7 +22219,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-ode",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-ode-3",
@@ -19066,7 +22240,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-ode",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-ode-4",
@@ -19085,7 +22261,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-ode",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-ode-5",
@@ -19104,7 +22282,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-ode",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-ode-6",
@@ -19123,7 +22303,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-ode",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-ode-7",
@@ -19142,7 +22324,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-ode",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-ode-8",
@@ -19161,7 +22345,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-ode",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-ode-9",
@@ -19180,7 +22366,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-ode",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-ode-10",
@@ -19199,7 +22387,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-ode",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-geometry-1",
@@ -19218,7 +22408,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-geometry",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-geometry-2",
@@ -19237,7 +22429,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-geometry",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-geometry-3",
@@ -19256,7 +22450,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-geometry",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-geometry-4",
@@ -19275,7 +22471,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-geometry",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-geometry-5",
@@ -19294,7 +22492,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-geometry",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-geometry-6",
@@ -19313,7 +22513,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-geometry",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-geometry-7",
@@ -19332,7 +22534,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-geometry",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-geometry-8",
@@ -19351,7 +22555,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-geometry",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-geometry-9",
@@ -19370,7 +22576,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-geometry",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-geometry-10",
@@ -19389,7 +22597,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-geometry",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-complex-1",
@@ -19408,7 +22618,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-complex",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-complex-2",
@@ -19427,7 +22639,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-complex",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-complex-3",
@@ -19446,7 +22660,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-complex",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-complex-4",
@@ -19465,7 +22681,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-complex",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-complex-5",
@@ -19484,7 +22702,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-complex",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-complex-6",
@@ -19503,7 +22723,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-complex",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-complex-7",
@@ -19522,7 +22744,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-complex",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-complex-8",
@@ -19541,7 +22765,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-complex",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-complex-9",
@@ -19560,7 +22786,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-complex",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-complex-10",
@@ -19579,7 +22807,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-complex",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-transform-1",
@@ -19598,7 +22828,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-transform",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-transform-2",
@@ -19617,7 +22849,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-transform",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-transform-3",
@@ -19636,7 +22870,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-transform",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-transform-4",
@@ -19655,7 +22891,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-transform",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-transform-5",
@@ -19674,7 +22912,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-transform",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-transform-6",
@@ -19693,7 +22933,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-transform",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-transform-7",
@@ -19712,7 +22954,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-transform",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-transform-8",
@@ -19731,7 +22975,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-transform",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-transform-9",
@@ -19750,7 +22996,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-transform",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-math-transform-10",
@@ -19769,7 +23017,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-transform",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-001",
@@ -19792,7 +23042,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-math-001",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-002",
@@ -19815,7 +23067,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 3,
       "methodFamily": "gen04-math-002",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-003",
@@ -19838,7 +23092,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 3,
       "methodFamily": "gen04-math-003",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-005",
@@ -19861,7 +23117,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-math-005",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-006",
@@ -19884,7 +23142,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-math-006",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-007",
@@ -19907,7 +23167,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 4,
       "methodFamily": "gen04-math-007",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-008",
@@ -19930,7 +23192,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-math-008",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-009",
@@ -19953,7 +23217,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 4,
       "methodFamily": "gen04-math-009",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-010",
@@ -19976,7 +23242,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-math-010",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-011",
@@ -19999,7 +23267,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-011",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-012",
@@ -20022,7 +23292,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-012",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-013",
@@ -20045,7 +23317,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-013",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-014",
@@ -20068,7 +23342,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-014",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-015",
@@ -20091,7 +23367,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-015",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-016",
@@ -20114,7 +23392,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-016",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-017",
@@ -20137,7 +23417,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-017",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-018",
@@ -20160,7 +23442,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-018",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-019",
@@ -20183,7 +23467,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-019",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-020",
@@ -20206,7 +23492,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-020",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-022",
@@ -20229,7 +23517,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 2,
       "methodFamily": "gen04-math-022",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-027",
@@ -20252,7 +23542,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-027",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-028",
@@ -20275,7 +23567,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-028",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-math-029",
@@ -20298,7 +23592,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-029",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-orig-261217-math-chain-1",
@@ -20329,11 +23625,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "3×2×(2×1+3)²",
         "expected": "150",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-chain",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-chain-2",
@@ -20364,11 +23663,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "3×3×(3×2+1)²",
         "expected": "441",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-chain",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-chain-3",
@@ -20399,11 +23701,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "3×4×(4×1+2)²",
         "expected": "432",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-chain",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-log-1",
@@ -20434,11 +23739,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "2/(2×1+5)",
         "expected": "0.285714",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-log",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-log-2",
@@ -20469,11 +23777,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "3/(3×2+4)",
         "expected": "0.3",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-log",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-log-3",
@@ -20504,11 +23815,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "5/(5×1+2)",
         "expected": "0.714286",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-log",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-product-1",
@@ -20536,14 +23850,17 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "exp(2×1)×(2×1+2×1²)",
+        "input": "e^(2×1)×(2×1+2×1²)",
         "expected": "29.5562",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-product",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-product-2",
@@ -20571,14 +23888,17 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "exp(3×1)×(2×1+3×1²)",
+        "input": "e^(3×1)×(2×1+3×1²)",
         "expected": "100.428",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-product",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-product-3",
@@ -20606,14 +23926,17 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "exp(0.5×2)×(2×2+0.5×2²)",
+        "input": "e^(0.5×2)×(2×2+0.5×2²)",
         "expected": "16.3097",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-product",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-intpow-1",
@@ -20644,11 +23967,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "6×2^(3+1)/(3+1)",
         "expected": "24",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-intpow",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-intpow-2",
@@ -20679,11 +24005,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "10×2^(4+1)/(4+1)",
         "expected": "64",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-intpow",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-intpow-3",
@@ -20714,11 +24043,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "8×3^(3+1)/(3+1)",
         "expected": "162",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-intpow",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-intexp-1",
@@ -20746,14 +24078,17 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "3/2×(exp(2×1)−1)",
+        "input": "3/2×(e^(2×1)−1)",
         "expected": "9.58358",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-intexp",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-intexp-2",
@@ -20781,14 +24116,17 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "4/1×(exp(1×2)−1)",
+        "input": "4/1×(e^(1×2)−1)",
         "expected": "25.5562",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-intexp",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-intexp-3",
@@ -20816,14 +24154,17 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "6/0.5×(exp(0.5×2)−1)",
+        "input": "6/0.5×(e^(0.5×2)−1)",
         "expected": "20.6194",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-intexp",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-disk-1",
@@ -20854,11 +24195,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "π×2²×3³/3",
         "expected": "113.097 unit³",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-disk",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-disk-2",
@@ -20889,11 +24233,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "π×3²×2³/3",
         "expected": "75.3982 unit³",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-disk",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-disk-3",
@@ -20924,11 +24271,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "π×4²×2³/3",
         "expected": "134.041 unit³",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-disk",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-proj-1",
@@ -20959,11 +24309,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "(3×2+4×1)/sqrt(2²+1²)",
         "expected": "4.47214",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-proj",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-proj-2",
@@ -20994,11 +24347,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "(4×3+2×2)/sqrt(3²+2²)",
         "expected": "4.4376",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-proj",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-proj-3",
@@ -21029,11 +24385,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "(5×2+1×3)/sqrt(2²+3²)",
         "expected": "3.60555",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-proj",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-dist-1",
@@ -21060,7 +24419,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Normalize by normal vector length.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-dist",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-dist-2",
@@ -21087,7 +24449,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Normalize by normal vector length.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-dist",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-dist-3",
@@ -21114,7 +24479,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Normalize by normal vector length.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-dist",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-parabola-1",
@@ -21145,11 +24513,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "12/4",
         "expected": "3",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-parabola",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-parabola-2",
@@ -21180,11 +24551,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "20/4",
         "expected": "5",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-parabola",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-parabola-3",
@@ -21215,11 +24589,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "28/4",
         "expected": "7",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-parabola",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-trace-1",
@@ -21250,11 +24627,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "4+7−3",
         "expected": "8",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-trace",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-trace-2",
@@ -21285,11 +24665,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "6+9−4",
         "expected": "11",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-trace",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-trace-3",
@@ -21320,11 +24703,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "8+11−5",
         "expected": "14",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-trace",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-decay-1",
@@ -21352,14 +24738,17 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "10×exp(−0.4×3)",
+        "input": "10×e^(−0.4×3)",
         "expected": "3.01194",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-decay",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-decay-2",
@@ -21387,14 +24776,17 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "15×exp(−0.3×4)",
+        "input": "15×e^(−0.3×4)",
         "expected": "4.51791",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-decay",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-decay-3",
@@ -21422,14 +24814,17 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "20×exp(−0.2×5)",
+        "input": "20×e^(−0.2×5)",
         "expected": "7.35759",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-decay",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-lapcos-1",
@@ -21447,7 +24842,7 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "distractors": [
         "0.230769",
         "0.0769231",
-        "-0.4"
+        "0.0923076"
       ],
       "formulaName": "Laplace cosine",
       "formula": "L{cos ωt}=s/(s²+ω²)",
@@ -21460,11 +24855,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "2/(2²+3²)",
         "expected": "0.153846",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-lapcos",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-lapcos-2",
@@ -21482,7 +24880,7 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "distractors": [
         "0.16",
         "0.04",
-        "-0.428571"
+        "0.072"
       ],
       "formulaName": "Laplace cosine",
       "formula": "L{cos ωt}=s/(s²+ω²)",
@@ -21495,11 +24893,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "3/(3²+4²)",
         "expected": "0.12",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-lapcos",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-lapcos-3",
@@ -21517,7 +24918,7 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "distractors": [
         "0.172414",
         "0.0344828",
-        "-0.0952381"
+        "0.0413793"
       ],
       "formulaName": "Laplace cosine",
       "formula": "L{cos ωt}=s/(s²+ω²)",
@@ -21530,11 +24931,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "2/(2²+5²)",
         "expected": "0.0689655",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-lapcos",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-lapshift-1",
@@ -21565,11 +24969,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1/(3+2)²",
         "expected": "0.04",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-lapshift",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-lapshift-2",
@@ -21600,11 +25007,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1/(4+3)²",
         "expected": "0.0204082",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-lapshift",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-lapshift-3",
@@ -21635,11 +25045,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1/(2+4)²",
         "expected": "0.0277778",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-lapshift",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-binom-1",
@@ -21670,11 +25083,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "5×(5−1)/2×0.2²×(1−0.2)^(5−2)",
         "expected": "0.2048",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-binom",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-binom-2",
@@ -21705,11 +25121,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "6×(6−1)/2×0.3²×(1−0.3)^(6−2)",
         "expected": "0.324135",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-binom",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-binom-3",
@@ -21740,11 +25159,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "8×(8−1)/2×0.15²×(1−0.15)^(8−2)",
         "expected": "0.237604",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-binom",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-poisson-1",
@@ -21772,14 +25194,17 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "exp(−1.2)",
+        "input": "e^(−1.2)",
         "expected": "0.301194",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-poisson",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-poisson-2",
@@ -21807,14 +25232,17 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "exp(−2.4)",
+        "input": "e^(−2.4)",
         "expected": "0.090718",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-poisson",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-poisson-3",
@@ -21842,14 +25270,17 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "exp(−3.1)",
+        "input": "e^(−3.1)",
         "expected": "0.0450492",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-poisson",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-zscore-1",
@@ -21880,11 +25311,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "(85−70)/6",
         "expected": "2.5",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-zscore",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-zscore-2",
@@ -21915,11 +25349,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "(46−58)/8",
         "expected": "-1.5",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-zscore",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-zscore-3",
@@ -21950,11 +25387,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "(120−100)/5",
         "expected": "4",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-zscore",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-trap-1",
@@ -21985,11 +25425,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "3×(2+3²+2)/2",
         "expected": "19.5",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-trap",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-trap-2",
@@ -22020,11 +25463,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "4×(1+4²+1)/2",
         "expected": "36",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-trap",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-trap-3",
@@ -22055,11 +25501,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "5×(3+5²+3)/2",
         "expected": "77.5",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-trap",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-euler-1",
@@ -22090,11 +25539,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "2+0.1×(1+2)",
         "expected": "2.3",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-euler",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-euler-2",
@@ -22125,11 +25577,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "3+0.2×(2+3)",
         "expected": "4",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-euler",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-euler-3",
@@ -22160,11 +25615,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "4+0.25×(0+4)",
         "expected": "5",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-euler",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-interp-1",
@@ -22195,11 +25653,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "10+(22−10)×(3−2)/(6−2)",
         "expected": "13",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-interp",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-interp-2",
@@ -22230,11 +25691,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "5+(29−5)×(5−1)/(7−1)",
         "expected": "21",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-interp",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-interp-3",
@@ -22265,11 +25729,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "8+(26−8)×(8−4)/(10−4)",
         "expected": "20",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-interp",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-complex-1",
@@ -22300,11 +25767,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "sqrt(3²+4²)^3",
         "expected": "125",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-complex",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-math-complex-2",
@@ -22335,11 +25805,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "sqrt(5²+12²)^2",
         "expected": "169",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-complex",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-complex-3",
@@ -22370,11 +25843,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "sqrt(6²+8²)^3",
         "expected": "1000",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-MATH-complex",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-math-t-rank",
@@ -22384,19 +25860,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "quizType": "THEORY",
       "difficulty": "easy",
       "masteryStage": 1,
-      "methodFamily": "orig-MATH-t-rank",
-      "question": "Which condition is equivalent to invertibility of a square matrix?",
-      "answer": "Full rank",
+      "methodFamily": "replacement-ve-orig-261217-math-t-rank",
+      "question": "For a real matrix A with independent columns, what can be said about AᵀA?",
+      "answer": "It is symmetric positive definite",
       "distractors": [
-        "Zero determinant",
-        "A zero row",
-        "Dependent columns"
+        "It is always the zero matrix",
+        "It is necessarily skew-symmetric",
+        "It has a negative eigenvalue"
       ],
-      "solution": "A square matrix is invertible exactly when its rank equals its order.",
-      "commonTrap": "Nonzero rank alone is insufficient.",
+      "solution": "For nonzero x, xᵀAᵀAx=||Ax||²>0 because independent columns imply Ax≠0.",
+      "commonTrap": "Without column independence it is only guaranteed positive semidefinite.",
       "sourceStatus": "original-authored",
-      "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "sourceProvenance": "Replacement authored 2026-12-17; no question-bank text reproduced.",
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-math-t-eig",
@@ -22418,7 +25895,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "An eigenvalue can be zero.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-math-t-diffcont",
@@ -22440,7 +25918,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "The converse is false.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-math-t-inflect",
@@ -22462,7 +25941,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "A zero second derivative alone is insufficient.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-math-t-signed",
@@ -22484,7 +25964,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Unsigned area uses absolute value.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-math-t-improper",
@@ -22506,7 +25987,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Boundedness alone is insufficient.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-math-t-wronskian",
@@ -22528,7 +26010,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "The Wronskian is a determinant.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-math-t-laplin",
@@ -22538,19 +26021,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "quizType": "THEORY",
       "difficulty": "easy",
       "masteryStage": 1,
-      "methodFamily": "orig-MATH-t-laplin",
-      "question": "For Laplace transforms that exist on a common domain, what permits separate transformation of a sum?",
-      "answer": "Linearity",
+      "methodFamily": "replacement-ve-orig-261217-math-t-laplin",
+      "question": "For a suitable causal function with transform F(s), what is the unilateral Laplace transform of its time integral from 0 to t?",
+      "answer": "F(s)/s",
       "distractors": [
-        "Commutativity of matrix products",
-        "Periodicity of every transform",
-        "Conservation of probability"
+        "sF(s)",
+        "F(s−1)",
+        "F(s)²"
       ],
-      "solution": "L{af+bg}=aL{f}+bL{g} on a common domain.",
-      "commonTrap": "Product transforms are not generally products.",
+      "solution": "Time integration is convolution with the unit step, whose unilateral transform is 1/s, where both transforms exist.",
+      "commonTrap": "Do not confuse time integration with differentiation.",
       "sourceStatus": "original-authored",
-      "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "sourceProvenance": "Replacement authored 2026-12-17; no question-bank text reproduced.",
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-math-t-variance",
@@ -22572,7 +26056,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Mean shifts; variance does not.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-math-t-conditional",
@@ -22594,7 +26079,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Conditional probability is not symmetric.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-math-t-bisect",
@@ -22604,19 +26090,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "quizType": "THEORY",
       "difficulty": "easy",
       "masteryStage": 1,
-      "methodFamily": "orig-MATH-t-bisect",
-      "question": "For a continuous real function on [a,b], which condition guarantees an interior root for bisection?",
-      "answer": "Endpoint function values have opposite signs",
+      "methodFamily": "replacement-ve-orig-261217-math-t-bisect",
+      "question": "What is the approximate error behavior of fixed-point iteration near a fixed point when 0<|g′(x*)|<1 and g is continuously differentiable?",
+      "answer": "Successive errors tend to contract by a factor near |g′(x*)|",
       "distractors": [
-        "Derivative is zero everywhere",
-        "Endpoints are complex",
-        "Function is discontinuous everywhere"
+        "Errors are exactly zero after one iteration",
+        "Every initial guess converges globally",
+        "Errors necessarily double"
       ],
-      "solution": "Continuity plus strict sign change guarantees an interior zero.",
-      "commonTrap": "Sign change is sufficient, not necessary for every root.",
+      "solution": "Linearization near x* gives e_(n+1)≈g′(x*)e_n, yielding local contraction.",
+      "commonTrap": "Local contraction does not guarantee convergence from arbitrary starting points.",
       "sourceStatus": "original-authored",
-      "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "sourceProvenance": "Replacement authored 2026-12-17; no question-bank text reproduced.",
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-math-t-illcond",
@@ -22638,7 +26125,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "A stable algorithm cannot remove intrinsic sensitivity.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-math-t-ellipse",
@@ -22648,19 +26136,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "quizType": "THEORY",
       "difficulty": "easy",
       "masteryStage": 1,
-      "methodFamily": "orig-MATH-t-ellipse",
-      "question": "What is the sum of distances from any point on a noncircular ellipse to its two foci?",
-      "answer": "A constant equal to twice the semimajor axis",
+      "methodFamily": "replacement-ve-orig-261217-math-t-ellipse",
+      "question": "For a nondegenerate ellipse with semimajor axis a and semiminor axis b, where a>b, how long is its latus rectum?",
+      "answer": "2b²/a",
       "distractors": [
-        "Always zero",
-        "The absolute difference of distances",
-        "A value varying with every point"
+        "2a²/b",
+        "2a",
+        "a²−b²"
       ],
-      "solution": "An ellipse is the locus with fixed sum of distances to its foci.",
-      "commonTrap": "A fixed absolute difference describes a hyperbola.",
+      "solution": "Substitute the focal x-coordinate c into x²/a²+y²/b²=1 and use c²=a²−b²; the two endpoints are ±b²/a.",
+      "commonTrap": "The latus rectum is a chord through a focus perpendicular to the major axis.",
       "sourceStatus": "original-authored",
-      "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "sourceProvenance": "Replacement authored 2026-12-17; no question-bank text reproduced.",
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     }
   ],
   "EE": [
@@ -22679,7 +26168,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "576 W"
       ],
       "solution": "I=48/12=4 A. P=VI=192 W.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "Resistor power",
+      "formula": "P=V²/R",
+      "formulaApplication": "Ideal resistor with DC voltage",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "48²/12",
+        "expected": "192 W",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-ee-0002",
@@ -22696,7 +26198,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "31 Ω"
       ],
       "solution": "Rp=9×18/(9+18)=6 Ω. Add 4 Ω. Common mistake: adding the parallel resistances directly.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Series-parallel resistance",
+      "formula": "Req=R1 R2/(R1+R2)+R3",
+      "formulaApplication": "Two parallel resistors followed by series resistor",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "9×18/(9+18)+4",
+        "expected": "10 Ω",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-ee-0003",
@@ -22713,7 +26228,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "20 V"
       ],
       "solution": "V=20×7/(3+7)=14 V.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "Voltage divider",
+      "formula": "Vo=Vi R2/(R1+R2)",
+      "formulaApplication": "Unloaded two-resistor divider",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "20×7/(3+7)",
+        "expected": "14 V",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-ee-0004",
@@ -22730,7 +26258,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "17 A"
       ],
       "solution": "KCL: 8+5=4+I; I=9 A.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "formulaName": "Kirchhoff current law",
+      "formula": "ΣI_in=ΣI_out",
+      "formulaApplication": "Circuit node",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "8+5−4",
+        "expected": "9 A",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-ee-0005",
@@ -22747,7 +26288,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3.4 W"
       ],
       "solution": "Vrms=170/√2 V; P=170²/(2×50)=289 W. Common mistake: treating peak voltage as RMS.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Sinusoidal resistor power",
+      "formula": "P=Vm²/(2R)",
+      "formulaApplication": "Sinusoidal peak voltage applied to pure resistor",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "170²/(2×50)",
+        "expected": "289 W",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-ee-0006",
@@ -22764,7 +26318,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "833.3 W"
       ],
       "solution": "|Z|=√(12²+16²)=20 Ω; I=5 A; P=I²R=300 W.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Series RL real power",
+      "formula": "P=V_rms²R/(R²+XL²)",
+      "formulaApplication": "Sinusoidal series RL load",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "100²×12/(12²+16²)",
+        "expected": "300 W",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-ee-0007",
@@ -22781,7 +26348,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "3.75 A"
       ],
       "solution": "Vs=240×200/800=60 V; Is=60/8=7.5 A.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Ideal transformer ratio and Ohm's law",
+      "formula": "Is=Vp(Ns/Np)/RL",
+      "formulaApplication": "Ideal transformer with resistive secondary load",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "240×200/800/8",
+        "expected": "7.5 A",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-ee-0008",
@@ -22798,7 +26378,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "Resistance"
       ],
       "solution": "The same charge flow passes through all series elements.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-ee-0009",
@@ -22815,7 +26397,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "Current lags voltage by 180°"
       ],
       "solution": "From v=L di/dt, voltage leads current by 90°.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-study-ee-0010",
@@ -22832,7 +26416,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "The core permeability becomes zero"
       ],
       "solution": "Induced EMF depends on the rate of change of magnetic flux.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10271",
@@ -22849,7 +26435,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1279.592 W"
       ],
       "solution": "P = V²R/(R² + XL²) = 215² × 24/(24² + 27²) W. Closest answer: 850.1149 W.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Series RL real power",
+      "formula": "P=V²R/(R²+XL²)",
+      "formulaApplication": "RMS voltage; series RL circuit",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "215²×24/(24²+27²)",
+        "expected": "850.1149 W",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10272",
@@ -22866,7 +26465,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "60.876 kW"
       ],
       "solution": "P = √3 VL IL PF/1000 = √3 × 475 × 48 × 0.89/1000 kW. Closest answer: 35.14677 kW.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Balanced three-phase real power",
+      "formula": "P=√3 VL IL PF",
+      "formulaApplication": "Line voltage and current, balanced three-phase load",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "sqrt(3)×475×48×0.89/1000",
+        "expected": "35.14677 kW",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10282",
@@ -22883,7 +26495,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.1813094"
       ],
       "solution": "Q = √(L/C)/R = √(58 × 10⁻³/(29 × 10⁻⁶))/7.8. Closest answer: 5.733508.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Series RLC quality factor",
+      "formula": "Q=√(L/C)/R",
+      "formulaApplication": "Series resonant circuit",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "sqrt(58×10^−3/(29×10^−6))/7.8",
+        "expected": "5.733508",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10285",
@@ -22900,7 +26525,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "58 V"
       ],
       "solution": "At t = 4 RC, Vc = V(1 − exp(−t/RC)) = 58[1 − exp(−4)] V. Closest answer: 56.93769 V.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "RC charging voltage",
+      "formula": "Vc=V(1−e^(−t/RC))",
+      "formulaApplication": "Initially uncharged capacitor with DC step",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "58×(1−e^(−4))",
+        "expected": "56.93769 V",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10286",
@@ -22917,7 +26555,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "1289.407 W"
       ],
       "solution": "P = V²R/(R² + XL²) = 220² × 25/(25² + 28²) W. Closest answer: 858.7651 W.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Series RL real power",
+      "formula": "P=V²R/(R²+XL²)",
+      "formulaApplication": "RMS voltage; series RL circuit",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "220²×25/(25²+28²)",
+        "expected": "858.7651 W",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10287",
@@ -22934,7 +26585,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "41.56922 kW"
       ],
       "solution": "P = √3 VL IL PF/1000 = √3 × 480 × 50 × 0.9/1000 kW. Closest answer: 37.4123 kW.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Balanced three-phase real power",
+      "formula": "P=√3 VL IL PF",
+      "formulaApplication": "Line voltage and current, balanced three-phase load",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "sqrt(3)×480×50×0.9/1000",
+        "expected": "37.4123 kW",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10288",
@@ -22951,7 +26615,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "22.5 kvar"
       ],
       "solution": "Qc = P[tan(arccos PF1) − tan(arccos PF2)] = 150[tan(arccos 0.8) − tan(arccos 0.95)] kvar. Closest answer: 63.19738 kvar.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Power factor correction",
+      "formula": "Qc=P(tanφ1−tanφ2)",
+      "formulaApplication": "Fixed real power; target lagging PF",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "150×(sqrt(1−0.8²)/0.8−sqrt(1−0.95²)/0.95)",
+        "expected": "63.19738 kvar",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10297",
@@ -22968,7 +26645,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "0.1767767"
       ],
       "solution": "Q = √(L/C)/R = √(60 × 10⁻³/(30 × 10⁻⁶))/8. Closest answer: 5.59017.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "Series RLC quality factor",
+      "formula": "Q=√(L/C)/R",
+      "formulaApplication": "Series resonant circuit",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "sqrt(60×10^−3/(30×10^−6))/8",
+        "expected": "5.59017",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-10300",
@@ -22985,7 +26675,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "60 V"
       ],
       "solution": "At t = 1 RC, Vc = V(1 − exp(−t/RC)) = 60[1 − exp(−1)] V. Closest answer: 37.92723 V.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "formulaName": "RC charging voltage",
+      "formula": "Vc=V(1−e^(−t/RC))",
+      "formulaApplication": "Initially uncharged capacitor with DC step",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "60×(1−e^(−1))",
+        "expected": "37.92723 V",
+        "caution": "Use consistent units and round only at the final step.",
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+      },
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-20020",
@@ -23002,7 +26705,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "Line current is one-third phase current"
       ],
       "solution": "Each line is in series with one phase.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-20098",
@@ -23019,7 +26724,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "Any poles on the imaginary axis"
       ],
       "solution": "Left-half-plane natural modes decay exponentially.",
-      "masteryStage": 3
+      "masteryStage": 3,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-retired-quiz-20099",
@@ -23036,7 +26743,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "Measure rotor slip"
       ],
       "solution": "Rectification allows current of one output polarity.",
-      "masteryStage": 1
+      "masteryStage": 1,
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-dc-1-1",
@@ -23058,7 +26767,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-dc-1-2",
@@ -23080,7 +26793,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-3",
@@ -23102,7 +26819,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-4",
@@ -23124,7 +26845,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-5",
@@ -23146,7 +26871,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-6",
@@ -23168,7 +26897,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-7",
@@ -23190,7 +26923,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-8",
@@ -23212,7 +26949,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-9",
@@ -23234,7 +26975,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-10",
@@ -23256,7 +27001,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-11",
@@ -23278,7 +27027,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-12",
@@ -23300,7 +27053,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-13",
@@ -23322,7 +27079,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-14",
@@ -23344,7 +27105,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-15",
@@ -23366,7 +27131,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-16",
@@ -23388,7 +27157,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-17",
@@ -23410,7 +27183,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-1-18",
@@ -23432,7 +27209,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-1",
@@ -23454,7 +27235,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-2",
@@ -23476,7 +27261,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-3",
@@ -23498,7 +27287,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-4",
@@ -23520,7 +27313,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-5",
@@ -23542,7 +27339,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-6",
@@ -23564,7 +27365,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-7",
@@ -23586,7 +27391,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-8",
@@ -23608,7 +27417,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-9",
@@ -23630,7 +27443,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-10",
@@ -23652,7 +27469,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-11",
@@ -23674,7 +27495,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-12",
@@ -23696,7 +27521,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-13",
@@ -23718,7 +27547,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-14",
@@ -23740,7 +27573,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-15",
@@ -23762,7 +27599,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-16",
@@ -23784,7 +27625,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-17",
@@ -23806,7 +27651,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-2-18",
@@ -23828,7 +27677,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "I=V/R",
-      "formulaApplication": "Ideal DC voltage applied across resistor."
+      "formulaApplication": "Ideal DC voltage applied across resistor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-1",
@@ -23850,7 +27703,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-dc-3-2",
@@ -23872,7 +27729,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-3",
@@ -23894,7 +27755,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-4",
@@ -23916,7 +27781,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-5",
@@ -23938,7 +27807,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-6",
@@ -23960,7 +27833,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-7",
@@ -23982,7 +27859,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-8",
@@ -24004,7 +27885,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-9",
@@ -24026,7 +27911,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-10",
@@ -24048,7 +27937,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-11",
@@ -24070,7 +27963,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-12",
@@ -24092,7 +27989,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-13",
@@ -24114,7 +28015,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-14",
@@ -24136,7 +28041,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-15",
@@ -24158,7 +28067,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-16",
@@ -24180,7 +28093,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-17",
@@ -24202,7 +28119,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-3-18",
@@ -24224,7 +28145,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ohm's law",
       "formula": "R=V/I",
-      "formulaApplication": "Resistance from voltage and nonzero current."
+      "formulaApplication": "Resistance from voltage and nonzero current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-1",
@@ -24246,7 +28171,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-dc-4-2",
@@ -24268,7 +28197,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-3",
@@ -24290,7 +28223,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-4",
@@ -24312,7 +28249,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-5",
@@ -24334,7 +28275,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-6",
@@ -24356,7 +28301,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-7",
@@ -24378,7 +28327,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-8",
@@ -24400,7 +28353,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-9",
@@ -24422,7 +28379,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-10",
@@ -24444,7 +28405,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-11",
@@ -24466,7 +28431,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-12",
@@ -24488,7 +28457,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-13",
@@ -24510,7 +28483,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-14",
@@ -24532,7 +28509,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-15",
@@ -24554,7 +28535,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-16",
@@ -24576,7 +28561,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-17",
@@ -24598,7 +28587,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-4-18",
@@ -24620,7 +28613,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series resistance and power",
       "formula": "P=V²/(R₁+R₂)",
-      "formulaApplication": "Total power of resistors in series."
+      "formulaApplication": "Total power of resistors in series.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-1",
@@ -24642,7 +28639,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-dc-5-2",
@@ -24664,7 +28665,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-3",
@@ -24686,7 +28691,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-4",
@@ -24708,7 +28717,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-5",
@@ -24730,7 +28743,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-6",
@@ -24752,7 +28769,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-7",
@@ -24774,7 +28795,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-8",
@@ -24796,7 +28821,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-9",
@@ -24818,7 +28847,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-10",
@@ -24840,7 +28873,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-11",
@@ -24862,7 +28899,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-12",
@@ -24884,7 +28925,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-13",
@@ -24906,7 +28951,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-14",
@@ -24928,7 +28977,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-15",
@@ -24950,7 +29003,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-16",
@@ -24972,7 +29029,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-17",
@@ -24994,7 +29055,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-dc-5-18",
@@ -25016,7 +29081,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Series-parallel circuit power",
       "formula": "Rp=R/2; I=V/(Rs+Rp); Pbranch=(I/2)²R",
-      "formulaApplication": "Identical parallel branches after series resistance."
+      "formulaApplication": "Identical parallel branches after series resistance.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-dc-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-1",
@@ -25038,7 +29107,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-xfmr-1-2",
@@ -25060,7 +29133,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-3",
@@ -25082,7 +29159,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-4",
@@ -25104,7 +29185,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-5",
@@ -25126,7 +29211,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-6",
@@ -25148,7 +29237,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-7",
@@ -25170,7 +29263,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-8",
@@ -25192,7 +29289,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-9",
@@ -25214,7 +29315,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-10",
@@ -25236,7 +29341,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-11",
@@ -25258,7 +29367,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-12",
@@ -25280,7 +29393,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-13",
@@ -25302,7 +29419,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-14",
@@ -25324,7 +29445,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-15",
@@ -25346,7 +29471,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-16",
@@ -25368,7 +29497,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-17",
@@ -25390,7 +29523,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-1-18",
@@ -25412,7 +29549,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-1",
@@ -25434,7 +29575,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-2",
@@ -25456,7 +29601,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-3",
@@ -25478,7 +29627,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-4",
@@ -25500,7 +29653,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-5",
@@ -25522,7 +29679,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-6",
@@ -25544,7 +29705,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-7",
@@ -25566,7 +29731,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-8",
@@ -25588,7 +29757,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-9",
@@ -25610,7 +29783,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-10",
@@ -25632,7 +29809,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-11",
@@ -25654,7 +29835,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-12",
@@ -25676,7 +29861,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-13",
@@ -25698,7 +29887,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-14",
@@ -25720,7 +29913,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-15",
@@ -25742,7 +29939,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-16",
@@ -25764,7 +29965,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-17",
@@ -25786,7 +29991,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-2-18",
@@ -25808,7 +30017,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Vs/Vp=Ns/Np",
-      "formulaApplication": "Ideal RMS voltage transformation."
+      "formulaApplication": "Ideal RMS voltage transformation.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-1",
@@ -25830,7 +30043,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-xfmr-3-2",
@@ -25852,7 +30069,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-3",
@@ -25874,7 +30095,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-4",
@@ -25896,7 +30121,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-5",
@@ -25918,7 +30147,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-6",
@@ -25940,7 +30173,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-7",
@@ -25962,7 +30199,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-8",
@@ -25984,7 +30225,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-9",
@@ -26006,7 +30251,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-10",
@@ -26028,7 +30277,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-11",
@@ -26050,7 +30303,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-12",
@@ -26072,7 +30329,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-13",
@@ -26094,7 +30355,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-14",
@@ -26116,7 +30381,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-15",
@@ -26138,7 +30407,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-16",
@@ -26160,7 +30433,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-17",
@@ -26182,7 +30459,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-3-18",
@@ -26204,7 +30485,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer turns ratio",
       "formula": "Np=Ns Vp/Vs",
-      "formulaApplication": "Recover primary turns from voltage ratio."
+      "formulaApplication": "Recover primary turns from voltage ratio.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-1",
@@ -26226,7 +30511,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-xfmr-4-2",
@@ -26248,7 +30537,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-3",
@@ -26270,7 +30563,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-4",
@@ -26292,7 +30589,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-5",
@@ -26314,7 +30615,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-6",
@@ -26336,7 +30641,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-7",
@@ -26358,7 +30667,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-8",
@@ -26380,7 +30693,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-9",
@@ -26402,7 +30719,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-10",
@@ -26424,7 +30745,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-11",
@@ -26446,7 +30771,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-12",
@@ -26468,7 +30797,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-13",
@@ -26490,7 +30823,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-14",
@@ -26512,7 +30849,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-15",
@@ -26534,7 +30875,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-16",
@@ -26556,7 +30901,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-17",
@@ -26578,7 +30927,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-4-18",
@@ -26600,7 +30953,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Ideal transformer current ratio",
       "formula": "Vs=Vp/a; Is=Vs/R; Ip=Is/a",
-      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a."
+      "formulaApplication": "Ideal transformer with resistive secondary load and turns ratio a.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-1",
@@ -26622,7 +30979,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-xfmr-5-2",
@@ -26644,7 +31005,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-3",
@@ -26666,7 +31031,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-4",
@@ -26688,7 +31057,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-5",
@@ -26710,7 +31083,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-6",
@@ -26732,7 +31109,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-7",
@@ -26754,7 +31135,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-8",
@@ -26776,7 +31161,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-9",
@@ -26798,7 +31187,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-10",
@@ -26820,7 +31213,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-11",
@@ -26842,7 +31239,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-12",
@@ -26864,7 +31265,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-13",
@@ -26886,7 +31291,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-14",
@@ -26908,7 +31317,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-15",
@@ -26930,7 +31343,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-16",
@@ -26952,7 +31369,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-17",
@@ -26974,7 +31395,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-xfmr-5-18",
@@ -26996,7 +31421,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reflected impedance",
       "formula": "Rin=a²RL",
-      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared."
+      "formulaApplication": "Ideal transformer reflects load resistance by turns ratio squared.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-xfmr-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-1",
@@ -27018,7 +31447,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-ac-1-2",
@@ -27040,7 +31473,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-3",
@@ -27062,7 +31499,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-4",
@@ -27084,7 +31525,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-5",
@@ -27106,7 +31551,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-6",
@@ -27128,7 +31577,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-7",
@@ -27150,7 +31603,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-8",
@@ -27172,7 +31629,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-9",
@@ -27194,7 +31655,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-10",
@@ -27216,7 +31681,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-11",
@@ -27238,7 +31707,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-12",
@@ -27260,7 +31733,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-13",
@@ -27282,7 +31759,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-14",
@@ -27304,7 +31785,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-15",
@@ -27326,7 +31811,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-16",
@@ -27348,7 +31837,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-17",
@@ -27370,7 +31863,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-1-18",
@@ -27392,7 +31889,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-1",
@@ -27414,7 +31915,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-2",
@@ -27436,7 +31941,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-3",
@@ -27458,7 +31967,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-4",
@@ -27480,7 +31993,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-5",
@@ -27502,7 +32019,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-6",
@@ -27524,7 +32045,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-7",
@@ -27546,7 +32071,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-8",
@@ -27568,7 +32097,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-9",
@@ -27590,7 +32123,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-10",
@@ -27612,7 +32149,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-11",
@@ -27634,7 +32175,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-12",
@@ -27656,7 +32201,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-13",
@@ -27678,7 +32227,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-14",
@@ -27700,7 +32253,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-15",
@@ -27722,7 +32279,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-16",
@@ -27744,7 +32305,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-17",
@@ -27766,7 +32331,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-2-18",
@@ -27788,7 +32357,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Apparent power",
       "formula": "S=Vrms Irms",
-      "formulaApplication": "Single-phase RMS voltage and current."
+      "formulaApplication": "Single-phase RMS voltage and current.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-1",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-1",
@@ -27810,7 +32383,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-ac-3-2",
@@ -27832,7 +32409,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-3",
@@ -27854,7 +32435,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-4",
@@ -27876,7 +32461,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-5",
@@ -27898,7 +32487,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-6",
@@ -27920,7 +32513,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-7",
@@ -27942,7 +32539,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-8",
@@ -27964,7 +32565,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-9",
@@ -27986,7 +32591,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-10",
@@ -28008,7 +32617,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-11",
@@ -28030,7 +32643,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-12",
@@ -28052,7 +32669,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-13",
@@ -28074,7 +32695,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-14",
@@ -28096,7 +32721,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-15",
@@ -28118,7 +32747,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-16",
@@ -28140,7 +32773,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-17",
@@ -28162,7 +32799,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-3-18",
@@ -28184,7 +32825,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Power factor",
       "formula": "PF=P/(Vrms Irms)",
-      "formulaApplication": "Single-phase true power factor."
+      "formulaApplication": "Single-phase true power factor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-3",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-1",
@@ -28206,7 +32851,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-ac-4-2",
@@ -28228,7 +32877,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-3",
@@ -28250,7 +32903,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-4",
@@ -28272,7 +32929,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-5",
@@ -28294,7 +32955,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-6",
@@ -28316,7 +32981,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-7",
@@ -28338,7 +33007,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-8",
@@ -28360,7 +33033,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-9",
@@ -28382,7 +33059,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-10",
@@ -28404,7 +33085,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-11",
@@ -28426,7 +33111,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-12",
@@ -28448,7 +33137,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-13",
@@ -28470,7 +33163,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-14",
@@ -28492,7 +33189,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-15",
@@ -28514,7 +33215,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-16",
@@ -28536,7 +33241,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-17",
@@ -28558,7 +33267,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-4-18",
@@ -28580,7 +33293,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive power",
       "formula": "Q=VI√(1−PF²)",
-      "formulaApplication": "Single-phase sinusoidal inductive load."
+      "formulaApplication": "Single-phase sinusoidal inductive load.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-4",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-1",
@@ -28602,7 +33319,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "representative"
     },
     {
       "id": "ve-stage-ac-5-2",
@@ -28624,7 +33345,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-3",
@@ -28646,7 +33371,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-4",
@@ -28668,7 +33397,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-5",
@@ -28690,7 +33423,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-6",
@@ -28712,7 +33449,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-7",
@@ -28734,7 +33475,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-8",
@@ -28756,7 +33501,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-9",
@@ -28778,7 +33527,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-10",
@@ -28800,7 +33553,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-11",
@@ -28822,7 +33579,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-12",
@@ -28844,7 +33605,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-13",
@@ -28866,7 +33631,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-14",
@@ -28888,7 +33657,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-15",
@@ -28910,7 +33683,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-16",
@@ -28932,7 +33709,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-17",
@@ -28954,7 +33735,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-ac-5-18",
@@ -28976,7 +33761,11 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "verification": "independent-relation-check",
       "formulaName": "Reactive compensation",
       "formula": "Qnew=QL−Qc; PF=P/√(P²+Qnew²)",
-      "formulaApplication": "Fixed real power with ideal shunt capacitor."
+      "formulaApplication": "Fixed real power with ideal shunt capacitor.",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed",
+      "variantGroup": "stage-ac-5",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-stage-theory-ee-dc-1",
@@ -28995,7 +33784,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-dc",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-2",
@@ -29014,7 +33805,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-dc",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-4",
@@ -29033,7 +33826,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-dc",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-5",
@@ -29052,7 +33847,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-dc",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-6",
@@ -29071,7 +33868,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-dc",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-7",
@@ -29090,7 +33889,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-dc",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-8",
@@ -29109,7 +33910,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-dc",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-9",
@@ -29128,7 +33931,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-dc",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-10",
@@ -29147,7 +33952,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-dc",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-11",
@@ -29166,7 +33973,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-dc",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-ac-1",
@@ -29185,7 +33994,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-ac",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-ac-2",
@@ -29204,7 +34015,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-ac",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-ac-3",
@@ -29223,7 +34036,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-ac",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-ac-4",
@@ -29242,7 +34057,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-ac",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-ac-5",
@@ -29261,7 +34078,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-ac",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-ac-6",
@@ -29280,7 +34099,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-ac",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-ac-7",
@@ -29299,7 +34120,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-ac",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-ac-8",
@@ -29318,7 +34141,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-ac",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-ac-9",
@@ -29337,7 +34162,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-ac",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-ac-10",
@@ -29356,7 +34183,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-ac",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-ac-11",
@@ -29375,7 +34204,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-ac",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-xfmr-1",
@@ -29394,7 +34225,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-xfmr",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-xfmr-2",
@@ -29413,7 +34246,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-xfmr",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-xfmr-3",
@@ -29432,7 +34267,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-xfmr",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-xfmr-4",
@@ -29451,7 +34288,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-xfmr",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-xfmr-5",
@@ -29470,7 +34309,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-xfmr",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-xfmr-6",
@@ -29489,7 +34330,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-xfmr",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-xfmr-7",
@@ -29508,7 +34351,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-xfmr",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-xfmr-8",
@@ -29527,7 +34372,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-xfmr",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-xfmr-9",
@@ -29546,7 +34393,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-xfmr",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-xfmr-10",
@@ -29565,7 +34414,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-xfmr",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-xfmr-11",
@@ -29584,7 +34435,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-xfmr",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-protect-1",
@@ -29603,7 +34456,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-protect",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-protect-2",
@@ -29622,7 +34477,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-protect",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-protect-3",
@@ -29641,7 +34498,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-protect",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-protect-4",
@@ -29660,7 +34519,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-protect",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-protect-5",
@@ -29679,7 +34540,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-protect",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-protect-6",
@@ -29698,7 +34561,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-protect",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-protect-7",
@@ -29717,7 +34582,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-protect",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-protect-8",
@@ -29736,7 +34603,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-protect",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-protect-9",
@@ -29755,7 +34624,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-protect",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-protect-10",
@@ -29774,7 +34645,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-protect",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-protect-11",
@@ -29793,7 +34666,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-protect",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-control-2",
@@ -29812,7 +34687,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-control",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-control-3",
@@ -29831,7 +34708,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-control",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-control-4",
@@ -29850,7 +34729,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-control",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-control-5",
@@ -29869,7 +34750,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-control",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-control-6",
@@ -29888,7 +34771,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-control",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-control-7",
@@ -29907,7 +34792,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-control",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-control-8",
@@ -29926,7 +34813,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-control",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-control-9",
@@ -29945,7 +34834,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-control",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-control-10",
@@ -29964,7 +34855,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-control",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-control-11",
@@ -29983,7 +34876,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-control",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-induction-1",
@@ -30002,7 +34897,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-induction",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-induction-2",
@@ -30021,7 +34918,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-induction",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-induction-3",
@@ -30040,7 +34939,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-induction",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-induction-4",
@@ -30059,7 +34960,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-induction",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-induction-5",
@@ -30078,7 +34981,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-induction",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-induction-6",
@@ -30097,7 +35002,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-induction",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-induction-7",
@@ -30116,7 +35023,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-induction",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-induction-8",
@@ -30135,7 +35044,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-induction",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-induction-9",
@@ -30154,7 +35065,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-induction",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-induction-10",
@@ -30173,7 +35086,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-induction",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-sync-1",
@@ -30192,7 +35107,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-sync",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-sync-2",
@@ -30211,7 +35128,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-sync",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-sync-3",
@@ -30230,7 +35149,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-sync",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-sync-4",
@@ -30249,7 +35170,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-sync",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-sync-5",
@@ -30268,7 +35191,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-sync",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-sync-6",
@@ -30287,7 +35212,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-sync",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-sync-7",
@@ -30306,7 +35233,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-sync",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-sync-8",
@@ -30325,7 +35254,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-sync",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-sync-9",
@@ -30344,7 +35275,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-sync",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-sync-10",
@@ -30363,7 +35296,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-sync",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-machine-1",
@@ -30382,7 +35317,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-dc-machine",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-machine-2",
@@ -30401,7 +35338,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-dc-machine",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-machine-3",
@@ -30420,7 +35359,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-dc-machine",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-machine-4",
@@ -30439,7 +35380,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-dc-machine",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-machine-5",
@@ -30458,7 +35401,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-dc-machine",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-machine-6",
@@ -30477,7 +35422,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-dc-machine",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-machine-7",
@@ -30496,7 +35443,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-dc-machine",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-machine-8",
@@ -30515,7 +35464,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-dc-machine",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-machine-9",
@@ -30534,7 +35485,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-dc-machine",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-dc-machine-10",
@@ -30553,7 +35506,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-dc-machine",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-lines-1",
@@ -30572,7 +35527,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-lines",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-lines-2",
@@ -30591,7 +35548,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-lines",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-lines-3",
@@ -30610,7 +35569,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-lines",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-lines-4",
@@ -30629,7 +35590,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-lines",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-lines-5",
@@ -30648,7 +35611,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-lines",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-lines-6",
@@ -30667,7 +35632,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-lines",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-lines-7",
@@ -30686,7 +35653,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-lines",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-lines-8",
@@ -30705,7 +35674,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-lines",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-lines-9",
@@ -30724,7 +35695,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-lines",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-lines-10",
@@ -30743,7 +35716,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-lines",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-meter-1",
@@ -30762,7 +35737,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-meter",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-meter-2",
@@ -30781,7 +35758,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-meter",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-meter-3",
@@ -30800,7 +35779,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-meter",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-meter-4",
@@ -30819,7 +35800,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-meter",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-meter-5",
@@ -30838,7 +35821,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-meter",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-meter-6",
@@ -30857,7 +35842,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-meter",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-meter-7",
@@ -30876,7 +35863,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-meter",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-meter-8",
@@ -30895,7 +35884,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-meter",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-meter-9",
@@ -30914,7 +35905,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-meter",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-meter-10",
@@ -30933,7 +35926,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-meter",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-light-1",
@@ -30952,7 +35947,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-light",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-light-2",
@@ -30971,7 +35968,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-light",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-light-3",
@@ -30990,7 +35989,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-light",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-light-4",
@@ -31009,7 +36010,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-light",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-light-5",
@@ -31028,7 +36031,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-light",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-light-6",
@@ -31047,7 +36052,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 1,
       "difficulty": "easy",
       "methodFamily": "concept-light",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-light-7",
@@ -31066,7 +36073,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 2,
       "difficulty": "easy",
       "methodFamily": "concept-light",
-      "verification": "clarified-concept-reference-checked"
+      "verification": "clarified-concept-reference-checked",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-light-8",
@@ -31085,7 +36094,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 3,
       "difficulty": "medium",
       "methodFamily": "concept-light",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-light-9",
@@ -31104,7 +36115,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 4,
       "difficulty": "medium",
       "methodFamily": "concept-light",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-stage-theory-ee-light-10",
@@ -31123,7 +36136,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "masteryStage": 5,
       "difficulty": "medium",
       "methodFamily": "concept-light",
-      "verification": "concept-and-choice-review"
+      "verification": "concept-and-choice-review",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-001",
@@ -31146,7 +36161,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-001",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-002",
@@ -31169,7 +36186,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-002",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-003",
@@ -31192,7 +36211,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-003",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-005",
@@ -31215,7 +36236,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-005",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-006",
@@ -31238,7 +36261,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-006",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-007",
@@ -31261,7 +36286,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-007",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-009",
@@ -31284,7 +36311,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-009",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-011",
@@ -31307,7 +36336,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-011",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-012",
@@ -31330,7 +36361,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-012",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-013",
@@ -31353,7 +36386,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-013",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-014",
@@ -31376,7 +36411,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-014",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-015",
@@ -31399,7 +36436,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-015",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-016",
@@ -31422,7 +36461,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-016",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-017",
@@ -31445,7 +36486,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-017",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-018",
@@ -31468,7 +36511,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-018",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-019",
@@ -31491,7 +36536,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-019",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-020",
@@ -31514,7 +36561,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-020",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-021",
@@ -31537,7 +36586,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-021",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-022",
@@ -31560,7 +36611,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-022",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-023",
@@ -31583,7 +36636,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-023",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-025",
@@ -31606,7 +36661,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-025",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-029",
@@ -31629,7 +36686,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-029",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-gen04-ee-030",
@@ -31652,7 +36711,9 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-ee-030",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending"
+      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
+      "sourceStatus": "provenance-unconfirmed",
+      "releaseEligibility": "hold-until-source-confirmed"
     },
     {
       "id": "ve-orig-261217-ee-sil-1",
@@ -31683,11 +36744,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "230²/400",
         "expected": "132.25 MW",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-sil",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-sil-2",
@@ -31718,11 +36782,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "138²/350",
         "expected": "54.4114 MW",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-sil",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-sil-3",
@@ -31753,11 +36820,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "345²/300",
         "expected": "396.75 MW",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-sil",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-basez-1",
@@ -31788,11 +36858,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "13.8²/50",
         "expected": "3.8088 Ω",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-basez",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-basez-2",
@@ -31823,11 +36896,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "69²/100",
         "expected": "47.61 Ω",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-basez",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-basez-3",
@@ -31858,11 +36934,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "115²/75",
         "expected": "176.333 Ω",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-basez",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-ct-1",
@@ -31893,11 +36972,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "280×5/400",
         "expected": "3.5 A",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-ct",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-ct-2",
@@ -31928,11 +37010,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "420×5/600",
         "expected": "3.5 A",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-ct",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-ct-3",
@@ -31963,11 +37048,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "520×1/800",
         "expected": "0.65 A",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-ct",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-shunt-1",
@@ -31998,11 +37086,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "0.002×40/(2−0.002)",
         "expected": "0.04004 Ω",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-shunt",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-shunt-2",
@@ -32033,11 +37124,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "0.001×80/(1−0.001)",
         "expected": "0.0800801 Ω",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-shunt",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-shunt-3",
@@ -32068,11 +37162,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "0.005×20/(5−0.005)",
         "expected": "0.02002 Ω",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-shunt",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-sync-1",
@@ -32103,11 +37200,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "120×60/8",
         "expected": "900 rpm",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-sync",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-sync-2",
@@ -32138,11 +37238,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "120×50/6",
         "expected": "1000 rpm",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-sync",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-sync-3",
@@ -32173,11 +37276,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "120×60/10",
         "expected": "720 rpm",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-sync",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-rotorf-1",
@@ -32208,11 +37314,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "60×(1−1740/(120×60/4))",
         "expected": "2 Hz",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-rotorf",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-rotorf-2",
@@ -32243,11 +37352,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "50×(1−1440/(120×50/4))",
         "expected": "2 Hz",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-rotorf",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-rotorf-3",
@@ -32278,11 +37390,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "60×(1−1152/(120×60/6))",
         "expected": "2.4 Hz",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-rotorf",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-back-1",
@@ -32313,11 +37428,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "240−30×0.4",
         "expected": "228 V",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-back",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-back-2",
@@ -32348,11 +37466,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "220−40×0.25",
         "expected": "210 V",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-back",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-back-3",
@@ -32383,11 +37504,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "120−18×0.5",
         "expected": "111 V",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-back",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-dcemf-1",
@@ -32418,11 +37542,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "4×0.025×480×1200/(60×2)",
         "expected": "480 V",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-dcemf",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-dcemf-2",
@@ -32453,11 +37580,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "6×0.02×600×900/(60×6)",
         "expected": "180 V",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-dcemf",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-dcemf-3",
@@ -32488,11 +37618,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "4×0.03×360×1500/(60×4)",
         "expected": "270 V",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-dcemf",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-copper-1",
@@ -32523,11 +37656,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "900×0.6²",
         "expected": "324 W",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-copper",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-copper-2",
@@ -32558,11 +37694,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1400×0.75²",
         "expected": "787.5 W",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-copper",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-copper-3",
@@ -32593,11 +37732,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "650×0.8²",
         "expected": "416 W",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-copper",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-half-1",
@@ -32628,11 +37770,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "18/π",
         "expected": "5.72958 V",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-half",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-half-2",
@@ -32663,11 +37808,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "42/π",
         "expected": "13.369 V",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-half",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-half-3",
@@ -32698,11 +37846,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "72/π",
         "expected": "22.9183 V",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-half",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-buck-1",
@@ -32733,11 +37884,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "48×0.35",
         "expected": "16.8 V",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-buck",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-buck-2",
@@ -32768,11 +37922,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "36×0.65",
         "expected": "23.4 V",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-buck",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-buck-3",
@@ -32803,11 +37960,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "72×0.45",
         "expected": "32.4 V",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-buck",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-boost-1",
@@ -32838,11 +37998,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "100×(1−18/45)",
         "expected": "60 %",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-boost",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-boost-2",
@@ -32873,11 +38036,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "100×(1−24/40)",
         "expected": "40 %",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-boost",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-boost-3",
@@ -32908,11 +38074,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "100×(1−30/75)",
         "expected": "60 %",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-boost",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-zener-1",
@@ -32943,11 +38112,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1000×(15−5)/500−8",
         "expected": "12 mA",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-zener",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-zener-2",
@@ -32978,11 +38150,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1000×(18−6)/600−7",
         "expected": "13 mA",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-zener",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-zener-3",
@@ -33013,11 +38188,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1000×(24−12)/800−5",
         "expected": "10 mA",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-zener",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-bjt-1",
@@ -33048,11 +38226,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1000×8/125",
         "expected": "64 µA",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-bjt",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-bjt-2",
@@ -33083,11 +38264,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1000×12/80",
         "expected": "150 µA",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-bjt",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-bjt-3",
@@ -33118,11 +38302,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1000×15/150",
         "expected": "100 µA",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-bjt",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-noninv-1",
@@ -33153,11 +38340,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "(1+18/6)×0.5",
         "expected": "2 V",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-noninv",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-noninv-2",
@@ -33188,11 +38378,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "(1+24/8)×0.7",
         "expected": "2.8 V",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-noninv",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-noninv-3",
@@ -33223,11 +38416,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "(1+35/5)×0.4",
         "expected": "3.2 V",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-noninv",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-cutoff-1",
@@ -33258,11 +38454,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1000/(2×π×2.2×0.1)",
         "expected": "723.432 Hz",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-cutoff",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-cutoff-2",
@@ -33293,11 +38492,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1000/(2×π×4.7×0.047)",
         "expected": "720.484 Hz",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-cutoff",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-cutoff-3",
@@ -33328,11 +38530,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "1000/(2×π×10×0.022)",
         "expected": "723.432 Hz",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-cutoff",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-relay-1",
@@ -33363,11 +38568,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "4×300/5",
         "expected": "240 A",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-relay",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-relay-2",
@@ -33398,11 +38606,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "3×600/5",
         "expected": "360 A",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-relay",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-relay-3",
@@ -33433,11 +38644,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "0.8×1000/1",
         "expected": "800 A",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-relay",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-lumen-1",
@@ -33455,7 +38669,7 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "distractors": [
         "12 luminaires",
         "14 luminaires",
-        "6 luminaires"
+        "15 luminaires"
       ],
       "formulaName": "Lumen method count",
       "formula": "N=ceil(EA/(F CU MF))",
@@ -33464,7 +38678,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Round up, not to the nearest integer.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-lumen",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-lumen-2",
@@ -33482,7 +38699,7 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "distractors": [
         "11 luminaires",
         "13 luminaires",
-        "7 luminaires"
+        "14 luminaires"
       ],
       "formulaName": "Lumen method count",
       "formula": "N=ceil(EA/(F CU MF))",
@@ -33491,7 +38708,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Round up, not to the nearest integer.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-lumen",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-lumen-3",
@@ -33509,7 +38729,7 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "distractors": [
         "14 luminaires",
         "16 luminaires",
-        "8 luminaires"
+        "17 luminaires"
       ],
       "formulaName": "Lumen method count",
       "formula": "N=ceil(EA/(F CU MF))",
@@ -33518,7 +38738,10 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Round up, not to the nearest integer.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-lumen",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-capenergy-1",
@@ -33549,11 +38772,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "0.5×220×10^−6×100²",
         "expected": "1.1 J",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-capenergy",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-capenergy-2",
@@ -33584,11 +38810,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "0.5×470×10^−6×80²",
         "expected": "1.504 J",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-capenergy",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-capenergy-3",
@@ -33619,11 +38848,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "0.5×1000×10^−6×48²",
         "expected": "1.152 J",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-capenergy",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-cost-1",
@@ -33654,11 +38886,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "3.2×6×20×11",
         "expected": "4224 PHP",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-cost",
+      "variantRole": "representative"
     },
     {
       "id": "ve-orig-261217-ee-cost-2",
@@ -33689,11 +38924,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "4.5×8×22×10",
         "expected": "7920 PHP",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-cost",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-cost-3",
@@ -33724,11 +38962,14 @@ globalThis.VE_QUIZ_STAGE_BANK = {
         "input": "2.4×5×30×12",
         "expected": "4320 PHP",
         "caution": "Keep full precision; use the stated units.",
-        "verification": "Numerical evaluation checked; physical calculator not tested."
+        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
       },
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge on 2026-12-17; no external question-bank wording copied.",
-      "verification": "Arithmetic cross-checked; further editorial and live review pending."
+      "verification": "Arithmetic cross-checked; further editorial and live review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "variantGroup": "orig-EE-cost",
+      "variantRole": "practice-variant"
     },
     {
       "id": "ve-orig-261217-ee-t-ferranti",
@@ -33738,19 +38979,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "quizType": "THEORY",
       "difficulty": "easy",
       "masteryStage": 1,
-      "methodFamily": "orig-EE-t-ferranti",
-      "question": "Why can receiving-end voltage of a long lightly loaded AC line exceed sending-end voltage?",
-      "answer": "Line capacitance interacts with series inductance",
+      "methodFamily": "replacement-ve-orig-261217-ee-t-ferranti",
+      "question": "Why are bundled conductors used in many extra-high-voltage overhead lines?",
+      "answer": "To reduce surface electric-field stress and corona effects",
       "distractors": [
-        "Conductor DC resistance generates voltage",
-        "Load current becomes purely resistive",
-        "Frequency becomes zero"
+        "To eliminate all line capacitance",
+        "To force the line resistance to increase",
+        "To make the phase voltage equal to zero"
       ],
-      "solution": "Distributed capacitance draws charging current; interaction with series inductive impedance can raise receiving voltage.",
-      "commonTrap": "Not an ordinary resistive drop.",
+      "solution": "Bundling increases the effective conductor radius, reducing electric-field stress at conductor surfaces for comparable conditions.",
+      "commonTrap": "Bundling does not eliminate all transmission-line losses.",
       "sourceStatus": "original-authored",
-      "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "sourceProvenance": "Replacement authored 2026-12-17; no question-bank text reproduced.",
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-ee-t-skin",
@@ -33772,7 +39014,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Skin effect concerns current distribution.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-ee-t-ctopen",
@@ -33782,19 +39025,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "quizType": "THEORY",
       "difficulty": "easy",
       "masteryStage": 1,
-      "methodFamily": "orig-EE-t-ctopen",
-      "question": "What hazard may arise from an open secondary of an energized current transformer?",
-      "answer": "Dangerously high secondary voltage",
+      "methodFamily": "replacement-ve-orig-261217-ee-t-ctopen",
+      "question": "Why should the connected secondary burden of a measuring current transformer stay within its specified rating?",
+      "answer": "Excessive burden can increase ratio and phase errors",
       "distractors": [
-        "Primary frequency becomes zero",
-        "Primary becomes an open circuit",
-        "Secondary becomes a regulated DC source"
+        "Burden changes the primary grid frequency",
+        "Burden eliminates magnetizing current in every case",
+        "Burden makes secondary current independent of primary current"
       ],
-      "solution": "With no secondary opposing ampere-turns, high flux and induced voltage can develop. Follow approved safe isolation procedures.",
-      "commonTrap": "Never treat an energized CT secondary as a normal open-circuit voltage source.",
+      "solution": "A larger burden requires more secondary voltage and exciting flux, increasing potential measurement error.",
+      "commonTrap": "This is a rating and accuracy issue, not permission to open an energized secondary.",
       "sourceStatus": "original-authored",
-      "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "sourceProvenance": "Replacement authored 2026-12-17; no question-bank text reproduced.",
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-ee-t-zero",
@@ -33816,7 +39060,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Positive and negative sequences have 120° separation.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-ee-t-starting",
@@ -33838,7 +39083,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "High starting current does not indicate high efficiency.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-ee-t-excite",
@@ -33848,19 +39094,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "quizType": "THEORY",
       "difficulty": "easy",
       "masteryStage": 1,
-      "methodFamily": "orig-EE-t-excite",
-      "question": "For a grid-connected synchronous generator at fixed real power, what primarily regulates reactive power exchange?",
-      "answer": "Field excitation",
+      "methodFamily": "replacement-ve-orig-261217-ee-t-excite",
+      "question": "For a cylindrical-rotor synchronous generator connected to a stiff bus, what does a small positive increase in rotor power angle generally do to real power on the stable operating branch?",
+      "answer": "Increases real power delivered to the bus",
       "distractors": [
-        "Number of stator slots",
-        "Mechanical pole count change",
-        "Supply frequency alone"
+        "Decreases real power to zero immediately",
+        "Changes grid frequency by the same percentage",
+        "Eliminates stator current"
       ],
-      "solution": "Excitation changes internal EMF and reactive exchange; mechanical input primarily regulates real power.",
-      "commonTrap": "Do not confuse real and reactive power control.",
+      "solution": "In the ideal lossless model P is proportional to sin δ. On the normal stable branch with 0<δ<90°, increasing δ increases real power.",
+      "commonTrap": "The conclusion assumes fixed excitation and operation on the stable branch.",
       "sourceStatus": "original-authored",
-      "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "sourceProvenance": "Replacement authored 2026-12-17; no question-bank text reproduced.",
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-ee-t-recovery",
@@ -33882,7 +39129,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "It is a transient, not steady reverse leakage.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-ee-t-igbt",
@@ -33904,7 +39152,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "A gate terminal need not be insulated.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-ee-t-feedback",
@@ -33914,19 +39163,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "quizType": "THEORY",
       "difficulty": "easy",
       "masteryStage": 1,
-      "methodFamily": "orig-EE-t-feedback",
-      "question": "What is a usual benefit of stable negative feedback in an amplifier?",
-      "answer": "Reduced sensitivity of closed-loop gain to open-loop gain variation",
+      "methodFamily": "replacement-ve-orig-261217-ee-t-feedback",
+      "question": "What does phase margin measure for an ordinary single gain-crossover negative-feedback loop?",
+      "answer": "Additional phase lag needed at unity loop gain to reach −180°",
       "distractors": [
-        "Guaranteed stability for every loop phase",
-        "Unlimited output voltage",
-        "Zero power consumption"
+        "The DC output voltage at saturation",
+        "The maximum power delivered to the load",
+        "The time constant of every plant pole"
       ],
-      "solution": "With adequate stability margin, negative feedback can desensitize closed-loop gain to open-loop parameters.",
-      "commonTrap": "Negative feedback alone does not guarantee stability.",
+      "solution": "At the unity-gain crossover, phase margin is 180° plus the loop phase angle, for the conventional negative-feedback sign convention.",
+      "commonTrap": "Do not confuse phase margin with gain margin.",
       "sourceStatus": "original-authored",
-      "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "sourceProvenance": "Replacement authored 2026-12-17; no question-bank text reproduced.",
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-ee-t-hyst",
@@ -33948,7 +39198,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Power additionally depends on frequency.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-ee-t-demand",
@@ -33970,7 +39221,8 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "commonTrap": "Demand is power, not energy.",
       "sourceStatus": "original-authored",
       "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     },
     {
       "id": "ve-orig-261217-ee-t-interrupt",
@@ -33980,19 +39232,20 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "quizType": "THEORY",
       "difficulty": "easy",
       "masteryStage": 1,
-      "methodFamily": "orig-EE-t-interrupt",
-      "question": "What does a fuse interrupting rating specify?",
-      "answer": "Maximum prospective fault current safely interrupted under rated conditions",
+      "methodFamily": "replacement-ve-orig-261217-ee-t-interrupt",
+      "question": "What is the purpose of time-current coordination between downstream and upstream overcurrent protective devices?",
+      "answer": "Allow the device nearest the fault to clear it first where selective coordination is designed",
       "distractors": [
-        "Normal current that never opens the fuse",
-        "Minimum load voltage",
-        "Monthly energy use"
+        "Make all devices trip at every normal load increase",
+        "Increase available fault current",
+        "Eliminate the need for interrupting ratings"
       ],
-      "solution": "Interrupting capacity concerns fault interruption at specified conditions, separate from rated normal current.",
-      "commonTrap": "Do not confuse interrupting capacity with current rating.",
+      "solution": "Coordinating device characteristics can isolate the smallest affected portion of the system, while retaining backup protection.",
+      "commonTrap": "Coordination does not replace interrupting-capacity requirements.",
       "sourceStatus": "original-authored",
-      "sourceProvenance": "Newly authored for VoltEdge; standard concept, not reproduced question text.",
-      "verification": "Author concept review; independent editorial review pending."
+      "sourceProvenance": "Replacement authored 2026-12-17; no question-bank text reproduced.",
+      "verification": "Author concept review; independent editorial review pending.",
+      "releaseEligibility": "original-authored-editorial-review-pending"
     }
   ]
 };
