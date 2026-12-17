@@ -15194,20 +15194,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "easy",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Find the larger real root of 2x²−7x+3=0.",
-      "answer": "3",
+      "question": "Find the greater real solution of 3x²−13x+4=0. Choose the closest value.",
+      "answer": "4",
       "distractors": [
-        "0.5",
-        "1.5",
-        "7"
+        "0.33333333",
+        "-4",
+        "4.3333333"
       ],
-      "solution": "Factor as (2x−1)(x−3)=0; roots 0.5 and 3.",
+      "solution": "Use x=(−b±√(b²−4ac))/(2a).\nSubstitute: (13+√(169-48))/6 = 4.\nFinal answer: 4.",
       "masteryStage": 1,
       "formulaName": "Quadratic factorization",
-      "formula": "(2x−1)(x−3)=0",
-      "formulaApplication": "Find larger real root",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "formula": "x=(−b±√(b²−4ac))/(2a)",
+      "formulaApplication": "Select the larger root, not the sum.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Select the larger root, not the sum.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "(13+√(169-48))/6",
+        "expected": "4",
+        "caution": "Select the larger root, not the sum.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      },
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-study-math-0002",
@@ -15216,28 +15228,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "A vehicle travels 60 km at 40 km/h and another 60 km at 60 km/h. Find the average speed.",
-      "answer": "48 km/h",
+      "question": "A service vehicle travels 90 km at 45 km/h and returns along the same route at 60 km/h. Determine its average speed for the round trip. Choose the closest value.",
+      "answer": "51.428571 km/h",
       "distractors": [
-        "50 km/h",
-        "40 km/h",
-        "52 km/h"
+        "52.5 km/h",
+        "105 km/h",
+        "45 km/h"
       ],
-      "solution": "Total time=1.5+1=2.5 h. Average=120/2.5=48 km/h. Common mistake: arithmetic mean of speeds.",
+      "solution": "Use v_avg=d_total/t_total.\nSubstitute: 180/(90/45+90/60) = 51.428571 km/h.\nFinal answer: 51.428571 km/h.",
       "masteryStage": 3,
       "formulaName": "Average speed",
       "formula": "v_avg=d_total/t_total",
-      "formulaApplication": "Unequal segment speeds",
+      "formulaApplication": "Average speed uses total distance divided by total time.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "120/(60/40+60/60)",
-        "expected": "48 km/h",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "180/(90/45+90/60)",
+        "expected": "51.428571 km/h",
+        "caution": "Average speed uses total distance divided by total time.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Average speed uses total distance divided by total time.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-study-math-0003",
@@ -15246,28 +15262,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Two sides of a triangle measure 5 and 8 units, with an included angle of 60°. Find the third side.",
-      "answer": "7 units",
+      "question": "Two straight paths of lengths 7 m and 10 m meet at a 60° angle. Find the distance between their free ends. Choose the closest value.",
+      "answer": "8.8881944 m",
       "distractors": [
-        "√89 units",
-        "13 units",
-        "3 units"
+        "3 m",
+        "17 m",
+        "12.20656 m"
       ],
-      "solution": "Cosine law: c²=25+64−2×5×8×cos60°=49.",
+      "solution": "Use c=√(a²+b²−2ab cos C).\nSubstitute: √(7^2+10^2-2×7×10×0.5) = 8.8881944 m.\nFinal answer: 8.8881944 m.",
       "masteryStage": 3,
       "formulaName": "Law of cosines",
-      "formula": "c²=a²+b²−2ab cos C",
-      "formulaApplication": "Two sides and included angle",
+      "formula": "c=√(a²+b²−2ab cos C)",
+      "formulaApplication": "The included angle is 60°, not 120°.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "sqrt(5²+8²−2×5×8×0.5)",
-        "expected": "7 units",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "√(7^2+10^2-2×7×10×0.5)",
+        "expected": "8.8881944 m",
+        "caution": "The included angle is 60°, not 120°.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "The included angle is 60°, not 120°.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-study-math-0004",
@@ -15276,20 +15296,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Find the derivative of f(x)=x²eˣ at x=1.",
-      "answer": "3e",
+      "question": "For f(x)=x²eˣ, determine the numerical value of f′(2). Choose the closest value.",
+      "answer": "59.112449",
       "distractors": [
-        "e",
-        "2e",
-        "4e"
+        "29.556224",
+        "14.778112",
+        "8"
       ],
-      "solution": "Product rule gives f′=eˣ(2x+x²); at 1, f′=3e.",
+      "solution": "Use f′(x)=eˣ(2x+x²).\nSubstitute: exp(2)×(4+4) = 59.112449.\nFinal answer: 59.112449.",
       "masteryStage": 3,
       "formulaName": "Product rule",
-      "formula": "f′=e^x(2x+x²)",
-      "formulaApplication": "Differentiate product then evaluate",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "formula": "f′(x)=eˣ(2x+x²)",
+      "formulaApplication": "Both factors contribute to the product rule.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Both factors contribute to the product rule.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "exp(2)×(4+4)",
+        "expected": "59.112449",
+        "caution": "Both factors contribute to the product rule.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      },
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-study-math-0005",
@@ -15298,20 +15330,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Evaluate the definite integral of f(x)=x over the interval −2 to 2.",
+      "question": "Determine the definite integral of 3x³−2x from −3 to 3. Choose the closest value.",
       "answer": "0",
       "distractors": [
-        "4",
-        "−4",
-        "8"
+        "51.75",
+        "-51.75",
+        "103.5"
       ],
-      "solution": "The function is odd over symmetric limits; positive and negative contributions cancel. Common mistake: confusing signed integral with geometric area.",
+      "solution": "Use ∫₋ₐᵃ f(x)dx=0 for odd f.\nSubstitute: (3×3^4/4-3^2)-(3×(-3)^4/4-(-3)^2) = 0.\nFinal answer: 0.",
       "masteryStage": 3,
       "formulaName": "Odd-function integral",
-      "formula": "∫₋ₐᵃ f(x)dx=0",
-      "formulaApplication": "Odd continuous function on symmetric interval",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "formula": "∫₋ₐᵃ f(x)dx=0 for odd f",
+      "formulaApplication": "The integrand is odd and the limits are symmetric.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "The integrand is odd and the limits are symmetric.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "(3×3^4/4-3^2)-(3×(-3)^4/4-(-3)^2)",
+        "expected": "0",
+        "caution": "The integrand is odd and the limits are symmetric.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      },
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-study-math-0006",
@@ -15320,28 +15364,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "easy",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Determine the determinant of the matrix with first row (4, 3) and second row (2, 5).",
-      "answer": "14",
+      "question": "A 2×2 matrix has rows (7,2) and (3,4). Find its determinant. Choose the closest value.",
+      "answer": "22",
       "distractors": [
-        "26",
-        "20",
+        "34",
+        "28",
         "6"
       ],
-      "solution": "det=4×5−3×2=14.",
+      "solution": "Use det A=ad−bc.\nSubstitute: 7×4-2×3 = 22.\nFinal answer: 22.",
       "masteryStage": 1,
       "formulaName": "2×2 determinant",
       "formula": "det A=ad−bc",
-      "formulaApplication": "Two-by-two matrix",
+      "formulaApplication": "Subtract the off-diagonal product.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "4×5−3×2",
-        "expected": "14",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "7×4-2×3",
+        "expected": "22",
+        "caution": "Subtract the off-diagonal product.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Subtract the off-diagonal product.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-study-math-0007",
@@ -15350,28 +15398,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Three independent devices each have probability 0.1 of failure during a test. Find the probability exactly one fails.",
-      "answer": "0.243",
+      "question": "Four independent sensors each fail with probability 0.2 during a test. What is the probability exactly one fails? Choose the closest value.",
+      "answer": "0.4096",
       "distractors": [
-        "0.081",
-        "0.027",
-        "0.271"
+        "0.1024",
+        "0.5904",
+        "0.8"
       ],
-      "solution": "Binomial probability=3×0.1×0.9²=0.243.",
+      "solution": "Use P(X=1)=n p(1−p)^(n−1).\nSubstitute: 4×0.2×0.8^3 = 0.4096.\nFinal answer: 0.4096.",
       "masteryStage": 3,
       "formulaName": "Binomial probability",
-      "formula": "P(X=k)=C(n,k)p^k(1−p)^(n−k)",
-      "formulaApplication": "Independent Bernoulli trials",
+      "formula": "P(X=1)=n p(1−p)^(n−1)",
+      "formulaApplication": "Include all four possible positions for the single failure.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "3×0.1×0.9²",
-        "expected": "0.243",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "4×0.2×0.8^3",
+        "expected": "0.4096",
+        "caution": "Include all four possible positions for the single failure.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Include all four possible positions for the single failure.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-study-math-0008",
@@ -15437,28 +15489,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "easy",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Calculate the determinant of matrix [19, 18; 2, 20]. (Choose the closest value.)",
-      "answer": "344",
+      "question": "Find the determinant of a matrix whose first row is (13,8) and second row is (5,11). Choose the closest value.",
+      "answer": "103",
       "distractors": [
-        "-344",
-        "416",
-        "380"
+        "183",
+        "143",
+        "40"
       ],
-      "solution": "det = ad − bc = 19 × 20 − 18 × 2. Closest answer: 344.",
+      "solution": "Use det A=ad−bc.\nSubstitute: 13×11-8×5 = 103.\nFinal answer: 103.",
       "masteryStage": 1,
       "formulaName": "2×2 determinant",
       "formula": "det A=ad−bc",
-      "formulaApplication": "Two-by-two matrix",
+      "formulaApplication": "Do not add the diagonal products.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "19×20−18×2",
-        "expected": "344",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "13×11-8×5",
+        "expected": "103",
+        "caution": "Do not add the diagonal products.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Do not add the diagonal products.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10628",
@@ -15467,28 +15523,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Find the real part of (18+j19)/(2+j3). (Choose the closest value.)",
-      "answer": "7.153846",
+      "question": "For z=(8+j6)/(2+j4), calculate Re(z). Choose the closest value.",
+      "answer": "2",
       "distractors": [
-        "-1.230769",
-        "-1.615385",
-        "9"
+        "0.4",
+        "-0.4",
+        "4"
       ],
-      "solution": "Multiply numerator and denominator by the conjugate of the denominator. Real part = (ac + bd)/(c²+d²) = (18 × 2 + 19 × 3)/(2² + 3²). Closest answer: 7.153846.",
+      "solution": "Use Re(z)=(ac+bd)/(c²+d²).\nSubstitute: (8×2+6×4)/(2^2+4^2) = 2.\nFinal answer: 2.",
       "masteryStage": 3,
       "formulaName": "Complex division real part",
-      "formula": "Re[(a+jb)/(c+jd)]=(ac+bd)/(c²+d²)",
-      "formulaApplication": "Nonzero complex denominator",
+      "formula": "Re(z)=(ac+bd)/(c²+d²)",
+      "formulaApplication": "Multiply numerator and denominator by the conjugate.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "(18×2+19×3)/(2²+3²)",
-        "expected": "7.153846",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "(8×2+6×4)/(2^2+4^2)",
+        "expected": "2",
+        "caution": "Multiply numerator and denominator by the conjugate.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Multiply numerator and denominator by the conjugate.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10629",
@@ -15497,28 +15557,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Find the magnitude of the cross product of (18, 19, 0) and (0, 1, 2). (Choose the closest value.)",
-      "answer": "55.35341",
+      "question": "Vectors A=(3,4,0) and B=(0,2,5) describe two directions. Find |A×B|. Choose the closest value.",
+      "answer": "25.70992",
       "distractors": [
-        "56",
-        "18",
-        "58.5235"
+        "25",
+        "8",
+        "31"
       ],
-      "solution": "A×B = (Ay Bz − Az By, Az Bx − Ax Bz, Ax By − Ay Bx). Here |A×B| = √[(19 × 2 − 0 × 1)² + (0 × 0 − 18 × 2)² + (18 × 1 − 19 × 0)²]. Closest answer: 55.35341.",
+      "solution": "Use |A×B|=√[(a_yb_z−a_zb_y)²+(a_zb_x−a_xb_z)²+(a_xb_y−a_yb_x)²].\nSubstitute: √(20^2+(-15)^2+6^2) = 25.70992.\nFinal answer: 25.70992.",
       "masteryStage": 3,
       "formulaName": "Cross product magnitude",
-      "formula": "|A×B|=√(Cx²+Cy²+Cz²)",
-      "formulaApplication": "Compute cross product components first",
+      "formula": "|A×B|=√[(a_yb_z−a_zb_y)²+(a_zb_x−a_xb_z)²+(a_xb_y−a_yb_x)²]",
+      "formulaApplication": "The cross product has three components; take their Euclidean norm.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "sqrt(38²+36²+18²)",
-        "expected": "55.35341",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "√(20^2+(-15)^2+6^2)",
+        "expected": "25.70992",
+        "caution": "The cross product has three components; take their Euclidean norm.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "The cross product has three components; take their Euclidean norm.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10630",
@@ -15527,20 +15591,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Two triangle sides are 31 and 36; included angle 51°. Find opposite side. (Choose the closest value.)",
-      "answer": "29.19515",
+      "question": "Two sides of a survey triangle measure 24 m and 35 m, with included angle 60°. Find the remaining side. Choose the closest value.",
+      "answer": "31 m",
       "distractors": [
-        "60.51151",
-        "47.50789",
-        "67"
+        "11 m",
+        "59 m",
+        "42.43819 m"
       ],
-      "solution": "Law of cosines: c = √(a²+b²−2ab cos θ) = √(31² + 36² − 2 × 31 × 36 × cos(51°)). Closest answer: 29.19515.",
+      "solution": "Use c=√(a²+b²−2ab cos C).\nSubstitute: √(24^2+35^2-24×35) = 31 m.\nFinal answer: 31 m.",
       "masteryStage": 3,
       "formulaName": "Law of cosines",
-      "formula": "c²=a²+b²−2ab cos C",
-      "formulaApplication": "Two sides and included angle",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "formula": "c=√(a²+b²−2ab cos C)",
+      "formulaApplication": "Use the included angle.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Use the included angle.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "√(24^2+35^2-24×35)",
+        "expected": "31 m",
+        "caution": "Use the included angle.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      },
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10633",
@@ -15549,28 +15625,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "A geometric progression begins at 19, ratio 1.42, 5 terms. Find sum. (Choose the closest value.)",
-      "answer": "215.9456",
+      "question": "A geometric progression starts at 12 and has common ratio 1.5. Find the sum of its first five terms. Choose the closest value.",
+      "answer": "158.25",
       "distractors": [
-        "77.25151",
-        "95",
-        "90.69714"
+        "60",
+        "91.125",
+        "79.125"
       ],
-      "solution": "Geometric sum Sn = a(rⁿ−1)/(r−1) = 19(1.42^5−1)/(1.42−1). Closest answer: 215.9456.",
+      "solution": "Use S_n=a(r^n−1)/(r−1).\nSubstitute: 12×(1.5^5-1)/(1.5-1) = 158.25.\nFinal answer: 158.25.",
       "masteryStage": 3,
       "formulaName": "Finite geometric series",
-      "formula": "S=a(r^n−1)/(r−1)",
-      "formulaApplication": "Constant ratio not equal to one",
+      "formula": "S_n=a(r^n−1)/(r−1)",
+      "formulaApplication": "Sum all five terms, not just the fifth term.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "19×(1.42^5−1)/(1.42−1)",
-        "expected": "215.9456",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "12×(1.5^5-1)/(1.5-1)",
+        "expected": "158.25",
+        "caution": "Sum all five terms, not just the fifth term.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Sum all five terms, not just the fifth term.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10635",
@@ -15579,28 +15659,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "easy",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Find volume of a right circular cone with radius 18 and height 21. (Choose the closest value.)",
-      "answer": "7125.132 cubic units",
+      "question": "A right circular cone has base radius 6 cm and perpendicular height 10 cm. Determine its volume. Choose the closest value.",
+      "answer": "376.99112 cm³",
       "distractors": [
-        "10687.7 cubic units",
-        "21375.4 cubic units",
-        "395.8407 cubic units"
+        "1130.9734 cm³",
+        "125.6637 cm³",
+        "62.83185 cm³"
       ],
-      "solution": "Cone volume = πr²h/3 = π × 18² × 21/3 cubic units. Closest answer: 7125.132 cubic units.",
+      "solution": "Use V=πr²h/3.\nSubstitute: π×6^2×10/3 = 376.99112 cm³.\nFinal answer: 376.99112 cm³.",
       "masteryStage": 1,
       "formulaName": "Cone volume",
       "formula": "V=πr²h/3",
-      "formulaApplication": "Right circular cone",
+      "formulaApplication": "A cone occupies one-third of the corresponding cylinder.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "π×18²×21/3",
-        "expected": "7125.132 cubic units",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "π×6^2×10/3",
+        "expected": "376.99112 cm³",
+        "caution": "A cone occupies one-third of the corresponding cylinder.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "A cone occupies one-third of the corresponding cylinder.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10643",
@@ -15609,28 +15693,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Find the real part of (19+j20)/(3+j4). (Choose the closest value.)",
-      "answer": "5.48",
+      "question": "Calculate the real component of (15+j5)/(4−j3). Choose the closest value.",
+      "answer": "1.8",
       "distractors": [
-        "6.333333",
-        "-0.64",
-        "-0.92"
+        "3",
+        "2.4",
+        "-1.8"
       ],
-      "solution": "Multiply numerator and denominator by the conjugate of the denominator. Real part = (ac + bd)/(c²+d²) = (19 × 3 + 20 × 4)/(3² + 4²). Closest answer: 5.48.",
+      "solution": "Use Re(z)=(ac+bd)/(c²+d²).\nSubstitute: (15×4+5×(-3))/(4^2+(-3)^2) = 1.8.\nFinal answer: 1.8.",
       "masteryStage": 3,
       "formulaName": "Complex division real part",
-      "formula": "Re[(a+jb)/(c+jd)]=(ac+bd)/(c²+d²)",
-      "formulaApplication": "Nonzero complex denominator",
+      "formula": "Re(z)=(ac+bd)/(c²+d²)",
+      "formulaApplication": "Keep the negative imaginary part of the denominator.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "(19×3+20×4)/(3²+4²)",
-        "expected": "5.48",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "(15×4+5×(-3))/(4^2+(-3)^2)",
+        "expected": "1.8",
+        "caution": "Keep the negative imaginary part of the denominator.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Keep the negative imaginary part of the denominator.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10644",
@@ -15639,28 +15727,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Find the magnitude of the cross product of (19, 20, 0) and (0, 2, 3). (Choose the closest value.)",
-      "answer": "91.06591",
+      "question": "Find the magnitude of the cross product of vectors (6,8,0) and (0,3,4). Choose the closest value.",
+      "answer": "43.863424",
       "distractors": [
-        "98",
-        "38",
-        "99.46356"
+        "40",
+        "50",
+        "24"
       ],
-      "solution": "A×B = (Ay Bz − Az By, Az Bx − Ax Bz, Ax By − Ay Bx). Here |A×B| = √[(20 × 3 − 0 × 2)² + (0 × 0 − 19 × 3)² + (19 × 2 − 20 × 0)²]. Closest answer: 91.06591.",
+      "solution": "Use |A×B|=√(C_x²+C_y²+C_z²).\nSubstitute: √(32^2+(-24)^2+18^2) = 43.863424.\nFinal answer: 43.863424.",
       "masteryStage": 3,
       "formulaName": "Cross product magnitude",
-      "formula": "|A×B|=√(Cx²+Cy²+Cz²)",
-      "formulaApplication": "Compute cross product components first",
+      "formula": "|A×B|=√(C_x²+C_y²+C_z²)",
+      "formulaApplication": "Compute every cross-product component before taking magnitude.",
       "calTech": {
         "technique": "Direct numerical evaluation",
         "mode": "COMP",
-        "input": "sqrt(60²+57²+38²)",
-        "expected": "91.06591",
-        "caution": "Use consistent units and round only at the final step.",
-        "verification": "Calculator expression evaluated numerically; physical Canon/Casio keys not tested."
+        "input": "√(32^2+(-24)^2+18^2)",
+        "expected": "43.863424",
+        "caution": "Compute every cross-product component before taking magnitude.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
       },
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "Compute every cross-product component before taking magnitude.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-10645",
@@ -15669,20 +15761,32 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "itemType": "FORMULA",
       "quizType": "SOLVING",
-      "question": "Two triangle sides are 32 and 37; included angle 52°. Find opposite side. (Choose the closest value.)",
-      "answer": "30.57963",
+      "question": "Two sides of a triangle measure 9 and 12 units and enclose a right angle. Find the side opposite that angle. Choose the closest value.",
+      "answer": "15 units",
       "distractors": [
-        "48.9183",
-        "62.05551",
-        "69"
+        "21 units",
+        "3 units",
+        "7.9372539 units"
       ],
-      "solution": "Law of cosines: c = √(a²+b²−2ab cos θ) = √(32² + 37² − 2 × 32 × 37 × cos(52°)). Closest answer: 30.57963.",
+      "solution": "Use c=√(a²+b²−2ab cos C).\nSubstitute: √(9^2+12^2) = 15 units.\nFinal answer: 15 units.",
       "masteryStage": 3,
       "formulaName": "Law of cosines",
-      "formula": "c²=a²+b²−2ab cos C",
-      "formulaApplication": "Two sides and included angle",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "formula": "c=√(a²+b²−2ab cos C)",
+      "formulaApplication": "For 90°, the cosine term is zero.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "commonTrap": "For 90°, the cosine term is zero.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "√(9^2+12^2)",
+        "expected": "15 units",
+        "caution": "For 90°, the cosine term is zero.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      },
+      "calTechStatus": "physical verification pending"
     },
     {
       "id": "ve-retired-quiz-20102",
@@ -26867,22 +26971,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-001",
-      "question": "A geometric sequence has third term 18 and fifth term 162. Assuming a positive common ratio, find its first term. Choose the closest value if rounding is needed.",
-      "answer": "2",
+      "question": "A geometric sequence has second term 20 and fourth term 180. Assuming a positive common ratio, find the first term. Choose the closest value.",
+      "answer": "6.6666667",
       "distractors": [
         "3",
-        "6",
-        "9"
+        "20",
+        "60"
       ],
-      "formula": "a₅/a₃=r²; a₁=a₃/r²",
-      "solution": "r²=162/18=9; r=3; a₁=18/9=2.\nFinal answer: 2.",
-      "calTechStatus": "not physically checked in this batch",
+      "formula": "r=√(a₄/a₂), a₁=a₂/r",
+      "solution": "Use r=√(a₄/a₂), a₁=a₂/r.\nSubstitute: 20/√(180/20) = 6.6666667.\nFinal answer: 6.6666667.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-math-001",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Algebra",
+      "formulaApplication": "The terms are separated by two ratio factors.",
+      "commonTrap": "The terms are separated by two ratio factors.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "20/√(180/20)",
+        "expected": "6.6666667",
+        "caution": "The terms are separated by two ratio factors.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-002",
@@ -26892,22 +27008,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-002",
-      "question": "Solve 3^(2x−1)=81 for real x. Choose the closest value if rounding is needed.",
-      "answer": "2.5",
+      "question": "Solve 5^(3x−2)=125 for real x. Choose the closest value.",
+      "answer": "1.6666667",
       "distractors": [
-        "2",
-        "4",
-        "1.5"
+        "1",
+        "3",
+        "5"
       ],
-      "formula": "3^(2x−1)=3⁴",
-      "solution": "Equate exponents: 2x−1=4; x=5/2.\nFinal answer: 2.5.",
-      "calTechStatus": "not physically checked in this batch",
+      "formula": "3x−2=log₅125",
+      "solution": "Use 3x−2=log₅125.\nSubstitute: (3+2)/3 = 1.6666667.\nFinal answer: 1.6666667.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 3,
       "methodFamily": "gen04-math-002",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Algebra",
+      "formulaApplication": "Rewrite 125 as a power of five.",
+      "commonTrap": "Rewrite 125 as a power of five.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "(3+2)/3",
+        "expected": "1.6666667",
+        "caution": "Rewrite 125 as a power of five.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-003",
@@ -26917,22 +27045,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-003",
-      "question": "A tower is observed from a point 65 m horizontally from its base. Angle of elevation to its top is 38°. If observer eye level is 1.6 m above the base elevation, find tower height. Choose the closest value if rounding is needed.",
-      "answer": "52.3836 m",
+      "question": "A surveyor stands 42 m horizontally from a mast and measures elevation angle 45° from an eye height 1.5 m above the mast base. Find mast height. Choose the closest value.",
+      "answer": "43.5 m",
       "distractors": [
-        "50.7836 m",
-        "84.7962 m",
-        "41.618 m"
+        "42 m",
+        "40.5 m",
+        "59.397 m"
       ],
       "formula": "h=d tan θ+h_eye",
-      "solution": "h=65 tan(38°)+1.6.\nFinal answer: 52.3836 m.",
-      "calTechStatus": "not physically checked in this batch",
+      "solution": "Use h=d tan θ+h_eye.\nSubstitute: 42×1+1.5 = 43.5 m.\nFinal answer: 43.5 m.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 3,
       "methodFamily": "gen04-math-003",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Trigonometry",
+      "formulaApplication": "Include eye height and use the horizontal distance.",
+      "commonTrap": "Include eye height and use the horizontal distance.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "42×1+1.5",
+        "expected": "43.5 m",
+        "caution": "Include eye height and use the horizontal distance.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-005",
@@ -26942,22 +27082,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-005",
-      "question": "Find eccentricity of the ellipse x²/100+y²/36=1. Choose the closest value if rounding is needed.",
-      "answer": "0.8",
+      "question": "An ellipse satisfies x²/169+y²/25=1. Determine its eccentricity. Choose the closest value.",
+      "answer": "0.92307692",
       "distractors": [
-        "0.6",
-        "0.64",
-        "1.25"
+        "0.38461538",
+        "12",
+        "0.14792899"
       ],
-      "formula": "e=√(a²−b²)/a",
-      "solution": "a=10, b=6, c=√(100−36)=8; e=8/10.\nFinal answer: 0.8.",
-      "calTechStatus": "not physically checked in this batch",
+      "formula": "e=√(1−b²/a²)",
+      "solution": "Use e=√(1−b²/a²).\nSubstitute: √(1-25/169) = 0.92307692.\nFinal answer: 0.92307692.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-math-005",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Analytic Geometry",
+      "formulaApplication": "The semi-major axis is 13, not 169.",
+      "commonTrap": "The semi-major axis is 13, not 169.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "√(1-25/169)",
+        "expected": "0.92307692",
+        "caution": "The semi-major axis is 13, not 169.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-006",
@@ -26967,22 +27119,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-006",
-      "question": "Find the slope of the tangent to x²+xy+y²=7 at (1,2). Choose the closest value if rounding is needed.",
-      "answer": "-0.8",
+      "question": "Find the tangent slope to x²+xy+y²=19 at the point (3,2). Choose the closest value.",
+      "answer": "-1.1428571",
       "distractors": [
-        "-1.25",
-        "0.8",
-        "-2"
+        "1.1428571",
+        "-0.875",
+        "-1"
       ],
       "formula": "dy/dx=−(2x+y)/(x+2y)",
-      "solution": "Differentiate implicitly: 2x+y+x y′+2y y′=0; y′=−4/5.\nFinal answer: -0.8.",
-      "calTechStatus": "not physically checked in this batch",
+      "solution": "Use dy/dx=−(2x+y)/(x+2y).\nSubstitute: -(2×3+2)/(3+2×2) = -1.1428571.\nFinal answer: -1.1428571.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-math-006",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Differential Calculus",
+      "formulaApplication": "Differentiate xy using the product rule.",
+      "commonTrap": "Differentiate xy using the product rule.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "-(2×3+2)/(3+2×2)",
+        "expected": "-1.1428571",
+        "caution": "Differentiate xy using the product rule.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-007",
@@ -26992,22 +27156,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-007",
-      "question": "A rectangle has perimeter 72 m. Find its largest possible area. Choose the closest value if rounding is needed.",
-      "answer": "324 m²",
+      "question": "A rectangular enclosure has fixed perimeter 88 m. Determine its maximum possible area. Choose the closest value.",
+      "answer": "484 m²",
       "distractors": [
-        "648 m²",
-        "1296 m²",
-        "162 m²"
+        "968 m²",
+        "1936 m²",
+        "88 m²"
       ],
-      "formula": "A=x(36−x); A′=36−2x",
-      "solution": "Let sides be x and 36−x m, with 0<x<36. A=x(36−x), A′=36−2x=0 at x=18; A″=−2<0. Thus the maximum is 18×18=324 m².\nFinal answer: 324 m².",
-      "calTechStatus": "not physically checked in this batch",
+      "formula": "A_max=(P/4)²",
+      "solution": "Use A_max=(P/4)².\nSubstitute: (88/4)^2 = 484 m².\nFinal answer: 484 m².",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 4,
       "methodFamily": "gen04-math-007",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Differential Calculus",
+      "formulaApplication": "The optimum rectangle is a square.",
+      "commonTrap": "The optimum rectangle is a square.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "(88/4)^2",
+        "expected": "484 m²",
+        "caution": "The optimum rectangle is a square.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-008",
@@ -27017,22 +27193,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-008",
-      "question": "Evaluate the definite integral of 6x/(1+x²) from x=0 to x=2. Choose the closest value if rounding is needed.",
-      "answer": "4.8283",
+      "question": "Evaluate the definite integral of 8x/(4+x²) from 0 to 2. Choose the closest value.",
+      "answer": "2.7725887",
       "distractors": [
-        "9.6566",
-        "4.1589",
-        "1.6094"
+        "0.693147",
+        "5.545177",
+        "8"
       ],
-      "formula": "∫6x/(1+x²) dx=3ln(1+x²)+C",
-      "solution": "Use u=1+x², du=2x dx. Evaluate 3ln(5)−3ln(1).\nFinal answer: 4.8283.",
-      "calTechStatus": "not physically checked in this batch",
+      "formula": "∫8x/(4+x²)dx=4 ln(4+x²)",
+      "solution": "Use ∫8x/(4+x²)dx=4 ln(4+x²).\nSubstitute: 4×ln(8/4) = 2.7725887.\nFinal answer: 2.7725887.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-math-008",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Integral Calculus",
+      "formulaApplication": "Use natural logarithm and subtract the lower-limit value.",
+      "commonTrap": "Use natural logarithm and subtract the lower-limit value.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "4×ln(8/4)",
+        "expected": "2.7725887",
+        "caution": "Use natural logarithm and subtract the lower-limit value.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-009",
@@ -27042,22 +27230,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-009",
-      "question": "Find the area enclosed by y=8−x² and y=x². Choose the closest value if rounding is needed.",
-      "answer": "21.3333",
+      "question": "Find the area enclosed by y=18−x² and y=x². Choose the closest value.",
+      "answer": "72 square units",
       "distractors": [
-        "10.6667",
-        "16",
-        "32"
+        "36 square units",
+        "108 square units",
+        "54 square units"
       ],
-      "formula": "A=∫(8−2x²)dx",
-      "solution": "Intersections x=±2. A=2∫₀²(8−2x²)dx=2(16−16/3)=64/3.\nFinal answer: 21.3333.",
-      "calTechStatus": "not physically checked in this batch",
+      "formula": "A=∫₋₃³(18−2x²)dx",
+      "solution": "Use A=∫₋₃³(18−2x²)dx.\nSubstitute: 2×(18×3-2×3^3/3) = 72 square units.\nFinal answer: 72 square units.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 4,
       "methodFamily": "gen04-math-009",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Integral Calculus",
+      "formulaApplication": "The intersections occur at x=±3.",
+      "commonTrap": "The intersections occur at x=±3.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "2×(18×3-2×3^3/3)",
+        "expected": "72 square units",
+        "caution": "The intersections occur at x=±3.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-010",
@@ -27067,22 +27267,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-010",
-      "question": "Solve y′+3y=12 with y(0)=1. Find y(ln(2)/3). Choose the closest value if rounding is needed.",
-      "answer": "2.5",
+      "question": "Solve y′+2y=10 with y(0)=1. Determine y at t=(ln 2)/2. Choose the closest value.",
+      "answer": "3",
       "distractors": [
-        "4",
-        "1.5",
-        "3.5"
+        "5",
+        "1",
+        "7"
       ],
-      "formula": "y=4+Ce^(−3x)",
-      "solution": "Initial condition C=−3; e^(−3x)=1/2; y=4−3/2=2.5.\nFinal answer: 2.5.",
-      "calTechStatus": "not physically checked in this batch",
+      "formula": "y=5+(1−5)e^(−2t)",
+      "solution": "Use y=5+(1−5)e^(−2t).\nSubstitute: 5-4×0.5 = 3.\nFinal answer: 3.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "staged-batch-verified-pending-final-integration",
       "masteryStage": 1,
       "methodFamily": "gen04-math-010",
-      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Differential Equations",
+      "formulaApplication": "Use the initial condition to find the exponential coefficient.",
+      "commonTrap": "Use the initial condition to find the exponential coefficient.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "5-4×0.5",
+        "expected": "3",
+        "caution": "Use the initial condition to find the exponential coefficient.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-011",
@@ -27092,22 +27304,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-011",
-      "question": "For matrix [[3,−2],[4,1]], find the determinant of its inverse. Choose the closest value if rounding is needed.",
-      "answer": "0.0909",
+      "question": "A matrix A has rows (4,1) and (2,3). Find det(A⁻¹). Choose the closest value.",
+      "answer": "0.1",
       "distractors": [
-        "11",
-        "-0.0909",
-        "0.3333"
+        "10",
+        "0.0833333",
+        "0.5"
       ],
-      "formula": "det(A⁻¹)=1/det(A)",
-      "solution": "det(A)=3(1)−(−2)(4)=11; det(A⁻¹)=1/11.\nFinal answer: 0.0909.",
-      "calTechStatus": "match verified Vault guide during review",
+      "formula": "det(A⁻¹)=1/det A",
+      "solution": "Use det(A⁻¹)=1/det A.\nSubstitute: 1/(4×3-1×2) = 0.1.\nFinal answer: 0.1.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-011",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Linear Algebra",
+      "formulaApplication": "Take the reciprocal of the determinant, not the matrix entries.",
+      "commonTrap": "Take the reciprocal of the determinant, not the matrix entries.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "1/(4×3-1×2)",
+        "expected": "0.1",
+        "caution": "Take the reciprocal of the determinant, not the matrix entries.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-012",
@@ -27117,22 +27341,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-012",
-      "question": "Find the angle between vectors (1,2,2) and (2,1,−2), in degrees. Choose the closest value if rounding is needed.",
-      "answer": "90 °",
+      "question": "Find the angle in degrees between vectors (2,1,2) and (1,2,−1). Choose the closest value.",
+      "answer": "74.206831 °",
       "distractors": [
-        "0 °",
-        "45 °",
-        "180 °"
+        "90 °",
+        "15.793169 °",
+        "105.79317 °"
       ],
-      "formula": "cos θ=(u·v)/(|u||v|)",
-      "solution": "Dot product=2+2−4=0, both vectors nonzero; θ=90°.\nFinal answer: 90 °.",
-      "calTechStatus": "match verified Vault guide during review",
+      "formula": "θ=cos⁻¹[(A·B)/(|A||B|)]",
+      "solution": "Use θ=cos⁻¹[(A·B)/(|A||B|)].\nSubstitute: acos(2/(3×√(6)))×180/π = 74.206831 °.\nFinal answer: 74.206831 °.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-012",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Vector Analysis",
+      "formulaApplication": "Use the dot product with the signed components.",
+      "commonTrap": "Use the dot product with the signed components.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP; DEG if using cos⁻¹ without radian-to-degree conversion",
+        "input": "cos⁻¹(2/(3×√(6))) in DEG mode",
+        "expected": "74.206831 °",
+        "caution": "Use the dot product with the signed components.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-013",
@@ -27142,22 +27378,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-013",
-      "question": "Find the magnitude of (3+j4)/(1−j2). Choose the closest value if rounding is needed.",
-      "answer": "2.2361",
+      "question": "Determine the magnitude of the complex quotient (6+j8)/(3−j4). Choose the closest value.",
+      "answer": "2",
       "distractors": [
+        "0.5",
         "5",
-        "1",
-        "11.1803"
+        "10"
       ],
       "formula": "|z₁/z₂|=|z₁|/|z₂|",
-      "solution": "Magnitude numerator=5; denominator=√5; result=√5.\nFinal answer: 2.2361.",
-      "calTechStatus": "match verified Vault guide during review",
+      "solution": "Use |z₁/z₂|=|z₁|/|z₂|.\nSubstitute: √(6^2+8^2)/√(3^2+4^2) = 2.\nFinal answer: 2.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-013",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Complex Numbers",
+      "formulaApplication": "Divide magnitudes; do not divide real and imaginary parts separately.",
+      "commonTrap": "Divide magnitudes; do not divide real and imaginary parts separately.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "√(6^2+8^2)/√(3^2+4^2)",
+        "expected": "2",
+        "caution": "Divide magnitudes; do not divide real and imaginary parts separately.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-014",
@@ -27167,22 +27415,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-014",
-      "question": "A lot contains 7 acceptable and 3 defective components. Two are selected uniformly without replacement. Find probability that exactly one is defective. Choose the closest value if rounding is needed.",
-      "answer": "0.4667",
+      "question": "A tray contains 8 functioning and 4 defective relays. Two are drawn uniformly without replacement. Find the probability exactly one is defective. Choose the closest value.",
+      "answer": "0.48484848",
       "distractors": [
-        "0.21",
-        "0.0667",
-        "0.9333"
+        "0.24242424",
+        "0.44444444",
+        "0.66666667"
       ],
-      "formula": "P=C(3,1)C(7,1)/C(10,2)",
-      "solution": "Favorable unordered pairs=21; total pairs=45; P=21/45.\nFinal answer: 0.4667.",
-      "calTechStatus": "match verified Vault guide during review",
+      "formula": "P=C(8,1)C(4,1)/C(12,2)",
+      "solution": "Use P=C(8,1)C(4,1)/C(12,2).\nSubstitute: 8×4/(12×11/2) = 0.48484848.\nFinal answer: 0.48484848.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-014",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Probability",
+      "formulaApplication": "Either draw can be the defective relay.",
+      "commonTrap": "Either draw can be the defective relay.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "8×4/(12×11/2)",
+        "expected": "0.48484848",
+        "caution": "Either draw can be the defective relay.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-015",
@@ -27192,22 +27452,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-015",
-      "question": "For observations 2, 5, 8, 11, find the population variance. Choose the closest value if rounding is needed.",
-      "answer": "11.25",
+      "question": "For the population consisting of 3,7,11,15, determine the population variance. Choose the closest value.",
+      "answer": "20",
       "distractors": [
-        "15",
-        "3.3541",
-        "6.5"
+        "80",
+        "26.666667",
+        "4.472136"
       ],
       "formula": "σ²=Σ(x−μ)²/N",
-      "solution": "Mean=6.5; squared deviations sum=45; divide by 4.\nFinal answer: 11.25.",
-      "calTechStatus": "match verified Vault guide during review",
+      "solution": "Use σ²=Σ(x−μ)²/N.\nSubstitute: (36+4+4+36)/4 = 20.\nFinal answer: 20.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-015",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Statistics",
+      "formulaApplication": "Divide by N for population variance.",
+      "commonTrap": "Divide by N for population variance.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "(36+4+4+36)/4",
+        "expected": "20",
+        "caution": "Divide by N for population variance.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-016",
@@ -27217,22 +27489,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-016",
-      "question": "Using one Newton–Raphson iteration for f(x)=x³−10 starting at x₀=2, find x₁. Choose the closest value if rounding is needed.",
-      "answer": "2.1667",
+      "question": "Apply one Newton–Raphson step to f(x)=x²−10 from x₀=3. Find the next iterate. Choose the closest value.",
+      "answer": "3.1666667",
       "distractors": [
-        "1.8333",
-        "2.5",
-        "3.3333"
+        "2.8333333",
+        "3",
+        "3.3333333"
       ],
       "formula": "x₁=x₀−f(x₀)/f′(x₀)",
-      "solution": "f(2)=−2; f′(2)=12; x₁=2+2/12.\nFinal answer: 2.1667.",
-      "calTechStatus": "match verified Vault guide during review",
+      "solution": "Use x₁=x₀−f(x₀)/f′(x₀).\nSubstitute: 3-(9-10)/6 = 3.1666667.\nFinal answer: 3.1666667.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-016",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Numerical Methods",
+      "formulaApplication": "Evaluate the derivative at the initial iterate.",
+      "commonTrap": "Evaluate the derivative at the initial iterate.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "3-(9-10)/6",
+        "expected": "3.1666667",
+        "caution": "Evaluate the derivative at the initial iterate.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-017",
@@ -27242,22 +27526,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-017",
-      "question": "Approximate ∫₀² (x³+1) dx using composite Simpson’s 1/3 rule with two equal subintervals. Choose the closest value if rounding is needed.",
-      "answer": "6",
+      "question": "Use composite Simpson's 1/3 rule with two equal subintervals to approximate the integral of x²+2 from 0 to 4. Choose the closest value.",
+      "answer": "29.333333",
       "distractors": [
-        "7",
-        "8",
-        "4"
+        "28",
+        "32",
+        "44"
       ],
-      "formula": "I≈h/3[f₀+4f₁+f₂]",
-      "solution": "h=1; f(0)=1,f(1)=2,f(2)=9; I=(1+8+9)/3=6.\nFinal answer: 6.",
-      "calTechStatus": "match verified Vault guide during review",
+      "formula": "I≈h(f₀+4f₁+f₂)/3",
+      "solution": "Use I≈h(f₀+4f₁+f₂)/3.\nSubstitute: 2×(2+4×6+18)/3 = 29.333333.\nFinal answer: 29.333333.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-017",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Numerical Integration",
+      "formulaApplication": "There are two subintervals, so h=2.",
+      "commonTrap": "There are two subintervals, so h=2.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "2×(2+4×6+18)/3",
+        "expected": "29.333333",
+        "caution": "There are two subintervals, so h=2.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-018",
@@ -27267,22 +27563,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-018",
-      "question": "For f(t)=5e^(−2t), find the value of its unilateral Laplace transform at s=3. Choose the closest value if rounding is needed.",
-      "answer": "1",
+      "question": "For f(t)=12e^(−4t), evaluate its unilateral Laplace transform at s=2. Choose the closest value.",
+      "answer": "2",
       "distractors": [
-        "1.6667",
-        "5",
-        "0.8333"
+        "6",
+        "3",
+        "-6"
       ],
-      "formula": "F(s)=5/(s+2)",
-      "solution": "At s=3, F(3)=5/(3+2)=1.\nFinal answer: 1.",
-      "calTechStatus": "match verified Vault guide during review",
+      "formula": "F(s)=12/(s+4)",
+      "solution": "Use F(s)=12/(s+4).\nSubstitute: 12/(2+4) = 2.\nFinal answer: 2.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-018",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Laplace Transforms",
+      "formulaApplication": "Add the decay constant to s.",
+      "commonTrap": "Add the decay constant to s.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "12/(2+4)",
+        "expected": "2",
+        "caution": "Add the decay constant to s.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-019",
@@ -27292,22 +27600,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-019",
-      "question": "A hollow cylinder has outer radius 7 cm, inner radius 5 cm and height 12 cm. Find material volume in cm³. Choose the closest value if rounding is needed.",
-      "answer": "904.7787 cm³",
+      "question": "A hollow cylinder has external radius 9 cm, internal radius 6 cm and height 8 cm. Find material volume. Choose the closest value.",
+      "answer": "1130.9734 cm³",
       "distractors": [
-        "1847.2565 cm³",
-        "150.7964 cm³",
-        "942.4778 cm³"
+        "2035.752 cm³",
+        "904.77868 cm³",
+        "226.19467 cm³"
       ],
-      "formula": "V=π(R²−r²)h",
-      "solution": "V=π(49−25)(12)=288π cm³.\nFinal answer: 904.7787 cm³.",
-      "calTechStatus": "match verified Vault guide during review",
+      "formula": "V=πh(R²−r²)",
+      "solution": "Use V=πh(R²−r²).\nSubstitute: π×8×(9^2-6^2) = 1130.9734 cm³.\nFinal answer: 1130.9734 cm³.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-019",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Solid Mensuration",
+      "formulaApplication": "Subtract cross-sectional areas, not radii before squaring.",
+      "commonTrap": "Subtract cross-sectional areas, not radii before squaring.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "π×8×(9^2-6^2)",
+        "expected": "1130.9734 cm³",
+        "caution": "Subtract cross-sectional areas, not radii before squaring.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-020",
@@ -27317,22 +27637,34 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "itemType": "FORMULA",
       "quizType": "SOLVING",
       "methodId": "gen04-math-020",
-      "question": "Find the sum of the infinite geometric series 18−6+2−2/3+… Choose the closest value if rounding is needed.",
-      "answer": "13.5",
+      "question": "Find the sum of the infinite geometric series 24−12+6−3+… . Choose the closest value.",
+      "answer": "16",
       "distractors": [
-        "27",
+        "48",
         "12",
-        "24"
+        "36"
       ],
       "formula": "S=a/(1−r), |r|<1",
-      "solution": "a=18, r=−1/3; S=18/(4/3)=13.5.\nFinal answer: 13.5.",
-      "calTechStatus": "match verified Vault guide during review",
+      "solution": "Use S=a/(1−r), |r|<1.\nSubstitute: 24/(1-(-0.5)) = 16.\nFinal answer: 16.",
+      "calTechStatus": "physical verification pending",
       "reviewStatus": "generated-draft-not-accepted",
       "masteryStage": 1,
       "methodFamily": "gen04-math-020",
-      "verification": "prior individual content review; screened for duplicate concepts; final source and coverage audit pending",
-      "sourceStatus": "provenance-unconfirmed",
-      "releaseEligibility": "hold-until-source-confirmed"
+      "verification": "Numerical expression evaluated and compared with separately specified expected value; final editorial review pending.",
+      "sourceStatus": "original-authored",
+      "releaseEligibility": "original-authored-editorial-review-pending",
+      "formulaName": "Applied Sequences and Series",
+      "formulaApplication": "The ratio is negative one-half.",
+      "commonTrap": "The ratio is negative one-half.",
+      "sourceProvenance": "Independently authored replacement scenario and parameters on 2026-12-17; standard principles; no external exercise wording reproduced.",
+      "calTech": {
+        "technique": "Direct numerical evaluation",
+        "mode": "COMP",
+        "input": "24/(1-(-0.5))",
+        "expected": "16",
+        "caution": "The ratio is negative one-half.",
+        "verification": "Expression evaluated computationally; physical Canon/Casio keys not tested."
+      }
     },
     {
       "id": "ve-gen04-math-022",

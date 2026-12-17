@@ -1,0 +1,270 @@
+{
+  "base": "2056eae62ca0544024d5ce050b1c4099046636ec",
+  "batch": "Mathematics numerical source replacement",
+  "rewritten": 35,
+  "source": {
+    "original-authored": 1095,
+    "provenance-unconfirmed": 405
+  },
+  "inventory": {
+    "ESAS": 500,
+    "MATH": 500,
+    "EE": 500
+  },
+  "remainingSolving": 33,
+  "remainingTheory": 372,
+  "exactNormalizedDuplicates": 0,
+  "regression": {
+    "checks": 5565,
+    "sessions": 27
+  },
+  "physicalCalculatorTesting": "pending",
+  "publicRelease": "blocked",
+  "evidence": [
+    {
+      "id": "ve-study-math-0001",
+      "expr": "(13+Math.sqrt(169-48))/6",
+      "expected": 4,
+      "computed": 4,
+      "answer": "4"
+    },
+    {
+      "id": "ve-study-math-0002",
+      "expr": "180/(90/45+90/60)",
+      "expected": 51.4285714,
+      "computed": 51.42857142857143,
+      "answer": "51.428571 km/h"
+    },
+    {
+      "id": "ve-study-math-0003",
+      "expr": "Math.sqrt(7**2+10**2-2*7*10*0.5)",
+      "expected": 8.888194417315589,
+      "computed": 8.888194417315589,
+      "answer": "8.8881944 m"
+    },
+    {
+      "id": "ve-study-math-0004",
+      "expr": "Math.exp(2)*(4+4)",
+      "expected": 59.11244879,
+      "computed": 59.1124487914452,
+      "answer": "59.112449"
+    },
+    {
+      "id": "ve-study-math-0005",
+      "expr": "(3*3**4/4-3**2)-(3*(-3)**4/4-(-3)**2)",
+      "expected": 0,
+      "computed": 0,
+      "answer": "0"
+    },
+    {
+      "id": "ve-study-math-0006",
+      "expr": "7*4-2*3",
+      "expected": 22,
+      "computed": 22,
+      "answer": "22"
+    },
+    {
+      "id": "ve-study-math-0007",
+      "expr": "4*0.2*0.8**3",
+      "expected": 0.4096,
+      "computed": 0.40960000000000013,
+      "answer": "0.4096"
+    },
+    {
+      "id": "ve-retired-quiz-10622",
+      "expr": "13*11-8*5",
+      "expected": 103,
+      "computed": 103,
+      "answer": "103"
+    },
+    {
+      "id": "ve-retired-quiz-10628",
+      "expr": "(8*2+6*4)/(2**2+4**2)",
+      "expected": 2,
+      "computed": 2,
+      "answer": "2"
+    },
+    {
+      "id": "ve-retired-quiz-10629",
+      "expr": "Math.sqrt(20**2+(-15)**2+6**2)",
+      "expected": 25.709920264364882,
+      "computed": 25.709920264364882,
+      "answer": "25.70992"
+    },
+    {
+      "id": "ve-retired-quiz-10630",
+      "expr": "Math.sqrt(24**2+35**2-24*35)",
+      "expected": 31,
+      "computed": 31,
+      "answer": "31 m"
+    },
+    {
+      "id": "ve-retired-quiz-10633",
+      "expr": "12*(1.5**5-1)/(1.5-1)",
+      "expected": 158.25,
+      "computed": 158.25,
+      "answer": "158.25"
+    },
+    {
+      "id": "ve-retired-quiz-10635",
+      "expr": "Math.PI*6**2*10/3",
+      "expected": 376.9911184,
+      "computed": 376.9911184307752,
+      "answer": "376.99112 cm³"
+    },
+    {
+      "id": "ve-retired-quiz-10643",
+      "expr": "(15*4+5*(-3))/(4**2+(-3)**2)",
+      "expected": 1.8,
+      "computed": 1.8,
+      "answer": "1.8"
+    },
+    {
+      "id": "ve-retired-quiz-10644",
+      "expr": "Math.sqrt(32**2+(-24)**2+18**2)",
+      "expected": 43.86342439892262,
+      "computed": 43.86342439892262,
+      "answer": "43.863424"
+    },
+    {
+      "id": "ve-retired-quiz-10645",
+      "expr": "Math.sqrt(9**2+12**2)",
+      "expected": 15,
+      "computed": 15,
+      "answer": "15 units"
+    },
+    {
+      "id": "ve-gen04-math-001",
+      "expr": "20/Math.sqrt(180/20)",
+      "expected": 6.666666667,
+      "computed": 6.666666666666667,
+      "answer": "6.6666667"
+    },
+    {
+      "id": "ve-gen04-math-002",
+      "expr": "(3+2)/3",
+      "expected": 1.666666667,
+      "computed": 1.6666666666666667,
+      "answer": "1.6666667"
+    },
+    {
+      "id": "ve-gen04-math-003",
+      "expr": "42*1+1.5",
+      "expected": 43.5,
+      "computed": 43.5,
+      "answer": "43.5 m"
+    },
+    {
+      "id": "ve-gen04-math-005",
+      "expr": "Math.sqrt(1-25/169)",
+      "expected": 0.9230769230769231,
+      "computed": 0.9230769230769231,
+      "answer": "0.92307692"
+    },
+    {
+      "id": "ve-gen04-math-006",
+      "expr": "-(2*3+2)/(3+2*2)",
+      "expected": -1.1428571428571428,
+      "computed": -1.1428571428571428,
+      "answer": "-1.1428571"
+    },
+    {
+      "id": "ve-gen04-math-007",
+      "expr": "(88/4)**2",
+      "expected": 484,
+      "computed": 484,
+      "answer": "484 m²"
+    },
+    {
+      "id": "ve-gen04-math-008",
+      "expr": "4*Math.log(8/4)",
+      "expected": 2.772588722,
+      "computed": 2.772588722239781,
+      "answer": "2.7725887"
+    },
+    {
+      "id": "ve-gen04-math-009",
+      "expr": "2*(18*3-2*3**3/3)",
+      "expected": 72,
+      "computed": 72,
+      "answer": "72 square units"
+    },
+    {
+      "id": "ve-gen04-math-010",
+      "expr": "5-4*0.5",
+      "expected": 3,
+      "computed": 3,
+      "answer": "3"
+    },
+    {
+      "id": "ve-gen04-math-011",
+      "expr": "1/(4*3-1*2)",
+      "expected": 0.1,
+      "computed": 0.1,
+      "answer": "0.1"
+    },
+    {
+      "id": "ve-gen04-math-012",
+      "expr": "Math.acos(2/(3*Math.sqrt(6)))*180/Math.PI",
+      "expected": 74.20683095,
+      "computed": 74.20683095173604,
+      "answer": "74.206831 °"
+    },
+    {
+      "id": "ve-gen04-math-013",
+      "expr": "Math.sqrt(6**2+8**2)/Math.sqrt(3**2+4**2)",
+      "expected": 2,
+      "computed": 2,
+      "answer": "2"
+    },
+    {
+      "id": "ve-gen04-math-014",
+      "expr": "8*4/(12*11/2)",
+      "expected": 0.48484848484848486,
+      "computed": 0.48484848484848486,
+      "answer": "0.48484848"
+    },
+    {
+      "id": "ve-gen04-math-015",
+      "expr": "(36+4+4+36)/4",
+      "expected": 20,
+      "computed": 20,
+      "answer": "20"
+    },
+    {
+      "id": "ve-gen04-math-016",
+      "expr": "3-(9-10)/6",
+      "expected": 3.1666666666666665,
+      "computed": 3.1666666666666665,
+      "answer": "3.1666667"
+    },
+    {
+      "id": "ve-gen04-math-017",
+      "expr": "2*(2+4*6+18)/3",
+      "expected": 29.333333333333332,
+      "computed": 29.333333333333332,
+      "answer": "29.333333"
+    },
+    {
+      "id": "ve-gen04-math-018",
+      "expr": "12/(2+4)",
+      "expected": 2,
+      "computed": 2,
+      "answer": "2"
+    },
+    {
+      "id": "ve-gen04-math-019",
+      "expr": "Math.PI*8*(9**2-6**2)",
+      "expected": 1130.973355,
+      "computed": 1130.9733552923256,
+      "answer": "1130.9734 cm³"
+    },
+    {
+      "id": "ve-gen04-math-020",
+      "expr": "24/(1-(-0.5))",
+      "expected": 16,
+      "computed": 16,
+      "answer": "16"
+    }
+  ]
+}
