@@ -1,4 +1,4 @@
-/* Archived Quiz candidate bank; 21 theory clarifications, not production-approved. */
+/* Isolated candidate bank; no production approval. */
 globalThis.VE_QUIZ_STAGE_BANK = {
   "ESAS": [
     {
@@ -7689,6 +7689,167 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "methodFamily": "concept-comms",
       "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-gen04-esas-001",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "medium",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-esas-001",
+      "question": "A machine costs ₱180,000, has ₱20,000 salvage after 8 years, and uses sum-of-years-digits depreciation. Find depreciation in year 2. Choose the closest value if rounding is needed.",
+      "answer": "31111.1111 PHP",
+      "distractors": [
+        "20000 PHP",
+        "8888.8889 PHP",
+        "35555.5556 PHP"
+      ],
+      "formula": "D_y=(C−S)(n−y+1)/(n(n+1)/2)",
+      "solution": "Depreciable amount=₱180,000−₱20,000=₱160,000. Sum of years digits=8(9)/2=36. Year 2 weight=7/36. Depreciation=160000(7/36)=₱31,111.1111.\nFinal answer: 31111.1111 PHP.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 3,
+      "methodFamily": "gen04-esas-001",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-esas-002",
+      "subject": "ESAS",
+      "topic": "Engineering Economics",
+      "difficulty": "hard",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-esas-002",
+      "question": "An investment requires ₱90,000 now and returns ₱25,000 at each year-end for five years. At 8% effective annual discount rate, find net present value. Choose the closest value if rounding is needed.",
+      "answer": "9817.7509 PHP",
+      "distractors": [
+        "35000 PHP",
+        "-4927.1004 PHP",
+        "99817.7509 PHP"
+      ],
+      "formula": "NPV=A[1−(1+i)^−n]/i−C",
+      "solution": "NPV=−90000+25000[1−(1.08)⁻⁵]/0.08=₱9,817.7509. The five payments occur at year-end.\nFinal answer: 9817.7509 PHP.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 4,
+      "methodFamily": "gen04-esas-002",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-esas-003",
+      "subject": "ESAS",
+      "topic": "Mechanics",
+      "difficulty": "medium",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-esas-003",
+      "question": "A 12 kg crate is sliding horizontally in the direction of a horizontal 85 N pulling force. The kinetic friction coefficient is 0.25 and g=9.81 m/s². Find its acceleration. Choose the closest value if rounding is needed.",
+      "answer": "4.6308 m/s²",
+      "distractors": [
+        "7.0833 m/s²",
+        "2.4525 m/s²",
+        "9.5358 m/s²"
+      ],
+      "formula": "a=(F−μ_kmg)/m",
+      "solution": "Normal force N=mg. Kinetic friction = 0.25(12)(9.81)=29.43 N. Net force = 85−29.43=55.57 N; a=55.57/12=4.6308333 m/s².\nFinal answer: 4.6308 m/s².",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-esas-003",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-esas-004",
+      "subject": "ESAS",
+      "topic": "Mechanics",
+      "difficulty": "medium",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-esas-004",
+      "question": "A 0.6 kg ball traveling at 14 m/s rebounds straight back at 9 m/s. Find magnitude of impulse. Choose the closest value if rounding is needed.",
+      "answer": "13.8 N·s",
+      "distractors": [
+        "3 N·s",
+        "8.4 N·s",
+        "5.4 N·s"
+      ],
+      "formula": "J=m(v_f−v_i)",
+      "solution": "Take initial direction positive: v_i=14, v_f=−9; J=−13.8 N·s; magnitude 13.8.\nFinal answer: 13.8 N·s.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 3,
+      "methodFamily": "gen04-esas-004",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-esas-007",
+      "subject": "ESAS",
+      "topic": "Strength of Materials",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-esas-007",
+      "question": "A steel bar 1.8 m long elongates 0.54 mm under axial load. Find engineering strain in microstrain. Choose the closest value if rounding is needed.",
+      "answer": "300 µε",
+      "distractors": [
+        "30 µε",
+        "3000 µε",
+        "0.0003 µε"
+      ],
+      "formula": "ε=ΔL/L",
+      "solution": "L=1800 mm; ε=0.54/1800=0.0003=300 µε.\nFinal answer: 300 µε.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-esas-007",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-esas-008",
+      "subject": "ESAS",
+      "topic": "Thermodynamics",
+      "difficulty": "medium",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-esas-008",
+      "question": "A heat pump extracts heat from outdoors at 8 kW and consumes 2.5 kW electrical input. Assume steady operation and no other energy transfers. Find its heating COP. Choose the closest value if rounding is needed.",
+      "answer": "4.2",
+      "distractors": [
+        "3.2",
+        "0.3125",
+        "10.5"
+      ],
+      "formula": "COP_H=(Q_L+W)/W",
+      "solution": "Energy balance: Q̇_H=Q̇_L+Ẇ=8+2.5=10.5 kW. COP_H=Q̇_H/Ẇ=10.5/2.5=4.2 (dimensionless).\nFinal answer: 4.2.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-esas-008",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-esas-010",
+      "subject": "ESAS",
+      "topic": "Heat Transfer",
+      "difficulty": "medium",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-esas-010",
+      "question": "A flat insulation layer 0.08 m thick has constant thermal conductivity k=0.045 W/(m·K), area 12 m², and a steady face temperature difference of 25 K. Assume one-dimensional conduction with no internal heat generation or edge effects. Find conduction heat rate. Choose the closest value if rounding is needed.",
+      "answer": "168.75 W",
+      "distractors": [
+        "1.08 W",
+        "14.0625 W",
+        "6666.6667 W"
+      ],
+      "formula": "Q̇=kAΔT/L",
+      "solution": "Fourier conduction: Q̇=kAΔT/L=0.045(12)(25)/0.08=168.75 W.\nFinal answer: 168.75 W.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-esas-010",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
     }
   ],
   "MATH": [
@@ -15380,6 +15541,213 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "methodFamily": "concept-transform",
       "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-gen04-math-001",
+      "subject": "MATH",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-math-001",
+      "question": "A geometric sequence has third term 18 and fifth term 162. Assuming a positive common ratio, find its first term. Choose the closest value if rounding is needed.",
+      "answer": "2",
+      "distractors": [
+        "3",
+        "6",
+        "9"
+      ],
+      "formula": "a₅/a₃=r²; a₁=a₃/r²",
+      "solution": "r²=162/18=9; r=3; a₁=18/9=2.\nFinal answer: 2.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-math-001",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-math-002",
+      "subject": "MATH",
+      "topic": "Algebra",
+      "difficulty": "medium",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-math-002",
+      "question": "Solve 3^(2x−1)=81 for real x. Choose the closest value if rounding is needed.",
+      "answer": "2.5",
+      "distractors": [
+        "2",
+        "4",
+        "1.5"
+      ],
+      "formula": "3^(2x−1)=3⁴",
+      "solution": "Equate exponents: 2x−1=4; x=5/2.\nFinal answer: 2.5.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 3,
+      "methodFamily": "gen04-math-002",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-math-003",
+      "subject": "MATH",
+      "topic": "Trigonometry",
+      "difficulty": "medium",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-math-003",
+      "question": "A tower is observed from a point 65 m horizontally from its base. Angle of elevation to its top is 38°. If observer eye level is 1.6 m above the base elevation, find tower height. Choose the closest value if rounding is needed.",
+      "answer": "52.3836 m",
+      "distractors": [
+        "50.7836 m",
+        "84.7962 m",
+        "41.618 m"
+      ],
+      "formula": "h=d tan θ+h_eye",
+      "solution": "h=65 tan(38°)+1.6.\nFinal answer: 52.3836 m.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 3,
+      "methodFamily": "gen04-math-003",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-math-005",
+      "subject": "MATH",
+      "topic": "Analytic Geometry",
+      "difficulty": "medium",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-math-005",
+      "question": "Find eccentricity of the ellipse x²/100+y²/36=1. Choose the closest value if rounding is needed.",
+      "answer": "0.8",
+      "distractors": [
+        "0.6",
+        "0.64",
+        "1.25"
+      ],
+      "formula": "e=√(a²−b²)/a",
+      "solution": "a=10, b=6, c=√(100−36)=8; e=8/10.\nFinal answer: 0.8.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-math-005",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-math-006",
+      "subject": "MATH",
+      "topic": "Differential Calculus",
+      "difficulty": "medium",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-math-006",
+      "question": "Find the slope of the tangent to x²+xy+y²=7 at (1,2). Choose the closest value if rounding is needed.",
+      "answer": "-0.8",
+      "distractors": [
+        "-1.25",
+        "0.8",
+        "-2"
+      ],
+      "formula": "dy/dx=−(2x+y)/(x+2y)",
+      "solution": "Differentiate implicitly: 2x+y+x y′+2y y′=0; y′=−4/5.\nFinal answer: -0.8.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-math-006",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-math-007",
+      "subject": "MATH",
+      "topic": "Differential Calculus",
+      "difficulty": "hard",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-math-007",
+      "question": "A rectangle has perimeter 72 m. Find its largest possible area. Choose the closest value if rounding is needed.",
+      "answer": "324 m²",
+      "distractors": [
+        "648 m²",
+        "1296 m²",
+        "162 m²"
+      ],
+      "formula": "A=x(36−x); A′=36−2x",
+      "solution": "Let sides be x and 36−x m, with 0<x<36. A=x(36−x), A′=36−2x=0 at x=18; A″=−2<0. Thus the maximum is 18×18=324 m².\nFinal answer: 324 m².",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 4,
+      "methodFamily": "gen04-math-007",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-math-008",
+      "subject": "MATH",
+      "topic": "Integral Calculus",
+      "difficulty": "medium",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-math-008",
+      "question": "Evaluate the definite integral of 6x/(1+x²) from x=0 to x=2. Choose the closest value if rounding is needed.",
+      "answer": "4.8283",
+      "distractors": [
+        "9.6566",
+        "4.1589",
+        "1.6094"
+      ],
+      "formula": "∫6x/(1+x²) dx=3ln(1+x²)+C",
+      "solution": "Use u=1+x², du=2x dx. Evaluate 3ln(5)−3ln(1).\nFinal answer: 4.8283.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-math-008",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-math-009",
+      "subject": "MATH",
+      "topic": "Integral Calculus",
+      "difficulty": "hard",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-math-009",
+      "question": "Find the area enclosed by y=8−x² and y=x². Choose the closest value if rounding is needed.",
+      "answer": "21.3333",
+      "distractors": [
+        "10.6667",
+        "16",
+        "32"
+      ],
+      "formula": "A=∫(8−2x²)dx",
+      "solution": "Intersections x=±2. A=2∫₀²(8−2x²)dx=2(16−16/3)=64/3.\nFinal answer: 21.3333.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 4,
+      "methodFamily": "gen04-math-009",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-math-010",
+      "subject": "MATH",
+      "topic": "Differential Equations",
+      "difficulty": "hard",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-math-010",
+      "question": "Solve y′+3y=12 with y(0)=1. Find y(ln(2)/3). Choose the closest value if rounding is needed.",
+      "answer": "2.5",
+      "distractors": [
+        "4",
+        "1.5",
+        "3.5"
+      ],
+      "formula": "y=4+Ce^(−3x)",
+      "solution": "Initial condition C=−3; e^(−3x)=1/2; y=4−3/2=2.5.\nFinal answer: 2.5.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-math-010",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
     }
   ],
   "EE": [
@@ -23071,6 +23439,167 @@ globalThis.VE_QUIZ_STAGE_BANK = {
       "difficulty": "medium",
       "methodFamily": "concept-light",
       "verification": "concept-and-choice-review"
+    },
+    {
+      "id": "ve-gen04-ee-001",
+      "subject": "EE",
+      "topic": "Magnetic Circuits",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-ee-001",
+      "question": "A coil of 650 turns carries 1.8 A. Its core reluctance is 3.9 × 10⁵ A-turn/Wb. Neglect leakage. Find flux in mWb. Choose the closest value if rounding is needed.",
+      "answer": "3 mWb",
+      "distractors": [
+        "0.3 mWb",
+        "30 mWb",
+        "1.17 mWb"
+      ],
+      "formula": "Φ = NI/ℜ",
+      "solution": "Φ = 650(1.8)/(3.9 × 10⁵) = 0.003 Wb = 3 mWb.\nFinal answer: 3 mWb.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-ee-001",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-ee-002",
+      "subject": "EE",
+      "topic": "Electromagnetic Induction",
+      "difficulty": "easy",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-ee-002",
+      "question": "Flux linkage in a coil decreases uniformly from 0.42 to 0.06 Wb-turn in 12 ms. Find the magnitude of average induced EMF. Choose the closest value if rounding is needed.",
+      "answer": "30 V",
+      "distractors": [
+        "0.03 V",
+        "35 V",
+        "300 V"
+      ],
+      "formula": "|e| = |Δλ|/Δt",
+      "solution": "|e| = (0.42 − 0.06)/0.012 = 30 V.\nFinal answer: 30 V.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-ee-002",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-ee-003",
+      "subject": "EE",
+      "topic": "Transmission Lines",
+      "difficulty": "medium",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-ee-003",
+      "question": "A balanced three-phase line has 0.38 Ω resistance per phase and carries 125 A rms. Find total conductor loss in kW. Choose the closest value if rounding is needed.",
+      "answer": "17.8125 kW",
+      "distractors": [
+        "5.9375 kW",
+        "0.1425 kW",
+        "11.875 kW"
+      ],
+      "formula": "P_loss = 3I²R",
+      "solution": "P_loss = 3(125²)(0.38)/1000 = 17.8125 kW.\nFinal answer: 17.8125 kW.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-ee-003",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-ee-005",
+      "subject": "EE",
+      "topic": "Power System Faults",
+      "difficulty": "hard",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-ee-005",
+      "question": "An 11 kV line-to-line, three-phase bus uses a 25 MVA three-phase base. The positive-sequence Thevenin reactance is 0.25 pu, the prefault voltage is 1 pu, and resistance is negligible. Find the RMS symmetrical current for a three-phase bolted fault in kA. Choose the closest value if rounding is needed.",
+      "answer": "5.2486 kA",
+      "distractors": [
+        "9.0909 kA",
+        "1.3122 kA",
+        "0.328 kA"
+      ],
+      "formula": "I_f = (1/X_pu) S_base/(√3 V_LL,base)",
+      "solution": "I_base = 25/(√3 × 11) kA. I_fault,pu = 1/0.25 = 4. Thus I_fault = 4 × 25/(√3 × 11) = 5.2486388 kA.\nFinal answer: 5.2486 kA.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-ee-005",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-ee-006",
+      "subject": "EE",
+      "topic": "Synchronous Machines",
+      "difficulty": "medium",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-ee-006",
+      "question": "A three-phase synchronous generator delivers 480 kW at 1200 rpm. Neglect all losses. Find mechanical input torque in N·m. Choose the closest value if rounding is needed.",
+      "answer": "3819.7186 N·m",
+      "distractors": [
+        "400 N·m",
+        "63.662 N·m",
+        "7639.4373 N·m"
+      ],
+      "formula": "T = P/ω; ω = 2πn/60",
+      "solution": "ω = 2π(1200)/60 = 40π rad/s; T = 480000/(40π).\nFinal answer: 3819.7186 N·m.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-ee-006",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-ee-007",
+      "subject": "EE",
+      "topic": "Induction Machines",
+      "difficulty": "hard",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-ee-007",
+      "question": "An induction motor has air-gap power of 42 kW and slip of 0.045. Find the gross mechanical power developed before friction and windage losses. Choose the closest value if rounding is needed.",
+      "answer": "40.11 kW",
+      "distractors": [
+        "1.89 kW",
+        "43.9791 kW",
+        "43.89 kW"
+      ],
+      "formula": "P_dev = (1 − s)P_ag",
+      "solution": "Rotor copper loss = sP_ag = 0.045 × 42 = 1.89 kW. Gross mechanical power = (1−s)P_ag = 42−1.89 = 40.11 kW.\nFinal answer: 40.11 kW.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-ee-007",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
+    },
+    {
+      "id": "ve-gen04-ee-009",
+      "subject": "EE",
+      "topic": "Transformers",
+      "difficulty": "hard",
+      "itemType": "FORMULA",
+      "quizType": "SOLVING",
+      "methodId": "gen04-ee-009",
+      "question": "A 75 kVA transformer has 0.6 kW constant core loss and 1.8 kW full-load copper loss. At fixed rated voltage, frequency and nonzero power factor, with copper loss proportional to squared load fraction, at what percentage of rated kVA is efficiency maximum? Choose the closest value if rounding is needed.",
+      "answer": "57.735 %",
+      "distractors": [
+        "33.3333 %",
+        "300 %",
+        "50 %"
+      ],
+      "formula": "x = √(P_core/P_Cu,FL)",
+      "solution": "Let x be the load fraction. With fixed voltage and power factor, maximum efficiency occurs at x²P_Cu,FL=P_core. Therefore x=√(0.6/1.8)=0.577350269; 100x=57.7350269%.\nFinal answer: 57.735 %.",
+      "calTechStatus": "not physically checked in this batch",
+      "reviewStatus": "staged-batch-verified-pending-final-integration",
+      "masteryStage": 1,
+      "methodFamily": "gen04-ee-009",
+      "verification": "independently-recalculated-candidate; final-source-and-coverage-review-pending"
     }
   ]
 };

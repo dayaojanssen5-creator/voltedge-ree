@@ -1,0 +1,581 @@
+{
+  "scope": "Isolated staged candidate integration; not accepted into production. Previous arithmetic audit and top-two lexical/individual overlap review retained. Full conceptual/source audit pending. Seven variants remain excluded from this addition.",
+  "parent": "d6418f1cc5f3e5f455f266f63b1a36263a83a2ff",
+  "added": [
+    {
+      "id": "ve-gen04-ee-001",
+      "subject": "EE",
+      "requestedStage": 2,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    },
+    {
+      "id": "ve-gen04-ee-002",
+      "subject": "EE",
+      "requestedStage": 2,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    },
+    {
+      "id": "ve-gen04-ee-003",
+      "subject": "EE",
+      "requestedStage": 3,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    },
+    {
+      "id": "ve-gen04-ee-005",
+      "subject": "EE",
+      "requestedStage": 4,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    },
+    {
+      "id": "ve-gen04-ee-006",
+      "subject": "EE",
+      "requestedStage": 3,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    },
+    {
+      "id": "ve-gen04-ee-007",
+      "subject": "EE",
+      "requestedStage": 4,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    },
+    {
+      "id": "ve-gen04-ee-009",
+      "subject": "EE",
+      "requestedStage": 4,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    },
+    {
+      "id": "ve-gen04-esas-001",
+      "subject": "ESAS",
+      "requestedStage": 3,
+      "assignedStage": 3,
+      "reason": "Retained staged difficulty"
+    },
+    {
+      "id": "ve-gen04-esas-002",
+      "subject": "ESAS",
+      "requestedStage": 4,
+      "assignedStage": 4,
+      "reason": "Retained staged difficulty"
+    },
+    {
+      "id": "ve-gen04-esas-003",
+      "subject": "ESAS",
+      "requestedStage": 3,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    },
+    {
+      "id": "ve-gen04-esas-004",
+      "subject": "ESAS",
+      "requestedStage": 3,
+      "assignedStage": 3,
+      "reason": "Retained staged difficulty"
+    },
+    {
+      "id": "ve-gen04-esas-007",
+      "subject": "ESAS",
+      "requestedStage": 2,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    },
+    {
+      "id": "ve-gen04-esas-008",
+      "subject": "ESAS",
+      "requestedStage": 3,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    },
+    {
+      "id": "ve-gen04-esas-010",
+      "subject": "ESAS",
+      "requestedStage": 3,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    },
+    {
+      "id": "ve-gen04-math-001",
+      "subject": "MATH",
+      "requestedStage": 2,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    },
+    {
+      "id": "ve-gen04-math-002",
+      "subject": "MATH",
+      "requestedStage": 3,
+      "assignedStage": 3,
+      "reason": "Retained staged difficulty"
+    },
+    {
+      "id": "ve-gen04-math-003",
+      "subject": "MATH",
+      "requestedStage": 3,
+      "assignedStage": 3,
+      "reason": "Retained staged difficulty"
+    },
+    {
+      "id": "ve-gen04-math-005",
+      "subject": "MATH",
+      "requestedStage": 3,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    },
+    {
+      "id": "ve-gen04-math-006",
+      "subject": "MATH",
+      "requestedStage": 3,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    },
+    {
+      "id": "ve-gen04-math-007",
+      "subject": "MATH",
+      "requestedStage": 4,
+      "assignedStage": 4,
+      "reason": "Retained staged difficulty"
+    },
+    {
+      "id": "ve-gen04-math-008",
+      "subject": "MATH",
+      "requestedStage": 3,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    },
+    {
+      "id": "ve-gen04-math-009",
+      "subject": "MATH",
+      "requestedStage": 4,
+      "assignedStage": 4,
+      "reason": "Retained staged difficulty"
+    },
+    {
+      "id": "ve-gen04-math-010",
+      "subject": "MATH",
+      "requestedStage": 4,
+      "assignedStage": 1,
+      "reason": "New topic lacks stage-one entry; candidate starts at foundation until progression is designed"
+    }
+  ],
+  "excluded": [],
+  "variantIds": [
+    "ve-gen04-ee-004",
+    "ve-gen04-ee-008",
+    "ve-gen04-ee-010",
+    "ve-gen04-esas-005",
+    "ve-gen04-esas-006",
+    "ve-gen04-esas-009",
+    "ve-gen04-math-004"
+  ],
+  "test": {
+    "checks": 5562,
+    "sessions": 27,
+    "answered": 1350,
+    "counts": {
+      "ESAS": 414,
+      "MATH": 416,
+      "EE": 414
+    },
+    "newItems": 23,
+    "excluded": []
+  },
+  "sourceAudit": [
+    {
+      "id": "ve-gen04-ee-001",
+      "subject": "EE",
+      "independent_result": 3,
+      "key": "B",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-ee-002",
+      "subject": "EE",
+      "independent_result": 30,
+      "key": "A",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-ee-003",
+      "subject": "EE",
+      "independent_result": 17.8125,
+      "key": "D",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-ee-004",
+      "subject": "EE",
+      "independent_result": 540,
+      "key": "C",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": "new-mixed-54 (ideal CT current ratio)",
+      "decision": "staged-batch-verified-variant"
+    },
+    {
+      "id": "ve-gen04-ee-005",
+      "subject": "EE",
+      "independent_result": 5.2486388108147795,
+      "key": "B",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": true,
+      "solution_rewritten": true,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-ee-006",
+      "subject": "EE",
+      "independent_result": 3819.7186342054883,
+      "key": "A",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-ee-007",
+      "subject": "EE",
+      "independent_result": 40.11,
+      "key": "D",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": true,
+      "solution_rewritten": true,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-ee-008",
+      "subject": "EE",
+      "independent_result": 239.9,
+      "key": "C",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": "ve-quiz-reviewed-20261217-052 (back EMF; brush-drop extension)",
+      "decision": "staged-batch-verified-variant"
+    },
+    {
+      "id": "ve-gen04-ee-009",
+      "subject": "EE",
+      "independent_result": 57.735026918962575,
+      "key": "B",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": true,
+      "solution_rewritten": true,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-ee-010",
+      "subject": "EE",
+      "independent_result": 18,
+      "key": "A",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": "ve-gen05-ee-011 / 012 (buck output voltage)",
+      "decision": "staged-batch-verified-variant"
+    },
+    {
+      "id": "ve-gen04-esas-001",
+      "subject": "ESAS",
+      "independent_result": 31111.11111111111,
+      "key": "D",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": true,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-esas-002",
+      "subject": "ESAS",
+      "independent_result": 9817.75092695211,
+      "key": "C",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": true,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-esas-003",
+      "subject": "ESAS",
+      "independent_result": 4.630833333333333,
+      "key": "B",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": true,
+      "solution_rewritten": true,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-esas-004",
+      "subject": "ESAS",
+      "independent_result": 13.799999999999999,
+      "key": "A",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-esas-005",
+      "subject": "ESAS",
+      "independent_result": 3,
+      "key": "D",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": "ve-gen05-esas-005 / 006 (right support reaction)",
+      "decision": "staged-batch-verified-variant"
+    },
+    {
+      "id": "ve-gen04-esas-006",
+      "subject": "ESAS",
+      "independent_result": 25.464790894703256,
+      "key": "C",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": true,
+      "solution_rewritten": true,
+      "variant_of": "ve-gen05-esas-011 / 012 (solid shaft torsion)",
+      "decision": "staged-batch-verified-variant"
+    },
+    {
+      "id": "ve-gen04-esas-007",
+      "subject": "ESAS",
+      "independent_result": 300,
+      "key": "B",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-esas-008",
+      "subject": "ESAS",
+      "independent_result": 4.2,
+      "key": "A",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": true,
+      "solution_rewritten": true,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-esas-009",
+      "subject": "ESAS",
+      "independent_result": 34.2,
+      "key": "D",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": true,
+      "solution_rewritten": true,
+      "variant_of": "ve-gen05-esas-015 / 016 (constant-pressure boundary work)",
+      "decision": "staged-batch-verified-variant"
+    },
+    {
+      "id": "ve-gen04-esas-010",
+      "subject": "ESAS",
+      "independent_result": 168.75,
+      "key": "C",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": true,
+      "solution_rewritten": true,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-math-001",
+      "subject": "MATH",
+      "independent_result": 2,
+      "key": "D",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-math-002",
+      "subject": "MATH",
+      "independent_result": 2.5,
+      "key": "C",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-math-003",
+      "subject": "MATH",
+      "independent_result": 52.38356572293663,
+      "key": "B",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-math-004",
+      "subject": "MATH",
+      "independent_result": 5,
+      "key": "A",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": "ve-gen05-math-007 / 008 (point-to-line distance)",
+      "decision": "staged-batch-verified-variant"
+    },
+    {
+      "id": "ve-gen04-math-005",
+      "subject": "MATH",
+      "independent_result": 0.8,
+      "key": "D",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-math-006",
+      "subject": "MATH",
+      "independent_result": -0.8,
+      "key": "C",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-math-007",
+      "subject": "MATH",
+      "independent_result": 324,
+      "key": "B",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": true,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-math-008",
+      "subject": "MATH",
+      "independent_result": 4.828313737302301,
+      "key": "A",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-math-009",
+      "subject": "MATH",
+      "independent_result": 21.333333333333336,
+      "key": "D",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    },
+    {
+      "id": "ve-gen04-math-010",
+      "subject": "MATH",
+      "independent_result": 2.5,
+      "key": "C",
+      "four_unique_numeric_choices": true,
+      "answer_key_pass": true,
+      "local_exact_overlap": [],
+      "question_clarified": false,
+      "solution_rewritten": false,
+      "variant_of": null,
+      "decision": "staged-batch-verified-pending-final-integration"
+    }
+  ]
+}
