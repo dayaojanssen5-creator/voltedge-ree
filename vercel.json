@@ -24,5 +24,10 @@
       "source": "/mock-exam.html",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "scan-v3": false
+    }
+  }
 }
