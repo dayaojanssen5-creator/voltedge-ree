@@ -277,76 +277,19 @@
 
           <!-- TAB 1: HOME -->
           <section id="tab-home" class="animate-view">
-            <link rel="stylesheet" href="/css/home.css?v=desktop-dashboard-2">
-            <style id="ve-home-desktop-alignment">
-              /* Home only: aligned equal-size desktop cards; mobile rules unchanged. */
-              @media (min-width: 900px) {
-                #tab-home:not(.hidden) {
-                  grid-template-columns: repeat(2,minmax(0,1fr));
-                  grid-template-areas: "count ready" "stats goal" "topics topics" "review review";
-                  align-items: stretch;
-                  gap: 16px;
-                }
-                #tab-home > :is(.ve-countdown,.ve-ready) {
-                  align-self: stretch;
-                  box-sizing: border-box;
-                  min-width: 0;
-                  min-height: 0;
-                  margin: 0;
-                  padding: 16px;
-                }
-                #tab-home .ve-countdown {
-                  display: flex;
-                  flex-direction: column;
-                  justify-content: flex-start;
-                  gap: 4px;
-                }
-                #tab-home .ve-countdown .ve-home-clock {
-                  margin-top: auto;
-                  padding-top: 12px;
-                  gap: 8px;
-                }
-                #tab-home .ve-countdown .ve-home-clock > div {
-                  padding: 12px 3px;
-                  background: #0A192F;
-                  min-width: 0;
-                }
-                #tab-home .ve-ready {
-                  display: grid;
-                  grid-template-columns: 92px minmax(0,1fr);
-                  column-gap: 12px;
-                  row-gap: 5px;
-                  align-items: center;
-                  align-content: center;
-                }
-                #tab-home .ve-ready > :is(.ve-home-top,p) {grid-column: 1/-1;}
-                #tab-home .ve-ready > .ve-readiness-ring {
-                  grid-column: 1;
-                  grid-row: 3/6;
-                  width: 88px;
-                  height: 88px;
-                  margin: 6px 0;
-                }
-                #tab-home .ve-ready > .ve-readiness-ring > div {width: 76px;height: 76px;}
-                #tab-home .ve-ready > .ve-home-score {grid-column: 2;margin: 3px 0;min-width: 0;}
-                #tab-home .ve-ready > .ve-home-score > .ve-home-top {gap: 5px;font-size: 12px;}
-                #tab-home .ve-ready > .ve-home-score > .ve-home-top > span {min-width: 0;overflow-wrap: anywhere;}
-                #tab-home > #ve-home-exam-topics {grid-area: topics;}
-                #tab-home > [data-ve-mock-monitor]:not([hidden]) {grid-column: 1/-1;grid-row: auto;}
-                #tab-home > [data-ve-mock-monitor][hidden] {display: none!important;}
-              }
-            </style>
+            <link rel="stylesheet" href="/css/home.css?v=student-workspace-1">
+            
             <div class="ve-home-card ve-countdown">
               <div class="ve-home-top"><span class="ve-home-kicker">ROAD TO REE 2027</span><select id="exam-schedule-select" onchange="updateTargetExam()" class="ve-home-select">
                   <option value="2027-04-26T08:00:00+08:00">Apr 26, 2027</option>
                   <option value="2027-09-03T08:00:00+08:00">Sep 3, 2027</option>
                 </select></div>
-              <div class="ve-home-muted" style="margin-top:6px"><span id="batch-badge">PRC APRIL 26–27, 2027 REE EXAM</span><br><span id="filing-info">LERIS Filing: Jan 26 – Mar 29, 2027 • Day 1 Starts 8:00 AM PHT</span></div>
+              <div class="ve-home-muted ve-exam-meta" style="margin-top:6px"><div class="ve-exam-meta-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><div><span class="ve-exam-meta-label">Board examination</span><span id="batch-badge">PRC APRIL 26–27, 2027 REE EXAM</span></div></div><div class="ve-exam-meta-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg><div><span class="ve-exam-meta-label">Filing period &amp; start time</span><span id="filing-info">LERIS Filing: Jan 26 – Mar 29, 2027 • Day 1 Starts 8:00 AM PHT</span></div></div></div>
               <div class="ve-home-clock"><div><div id="cd-days" class="ve-home-number">--</div><span class="ve-home-muted">Days</span></div><div><div id="cd-hours" class="ve-home-number">--</div><span class="ve-home-muted">Hours</span></div><div><div id="cd-mins" class="ve-home-number">--</div><span class="ve-home-muted">Mins</span></div><div><div id="cd-secs" class="ve-home-number">--</div><span class="ve-home-muted">Secs</span></div></div>
             </div>
             <div class="ve-dashboard-stats"><div id="ve-home-streak-card" class="ve-home-card ve-dashboard-stat ve-streak-meter" data-streak-tier="0"><div class="ve-streak-label"><svg class="ve-streak-bolt" aria-hidden="true" viewBox="0 0 150 160"><defs><linearGradient id="ve-inferno-2" x1="0%" y1="0%" x2="65%" y2="100%"><stop offset="0%" class="ve-bolt-top"/><stop offset="46%" class="ve-bolt-mid"/><stop offset="100%" class="ve-bolt-bottom"/></linearGradient></defs><g class="ve-bolt-flames"><path d="M53 136 Q17 115 35 86 Q45 70 40 49 Q64 60 58 88 Q80 72 80 42 Q98 56 96 83 Q120 69 114 45 Q143 92 116 125 Q91 149 53 136Z" fill="#ed443c" opacity=".45"/><path d="M57 137 Q37 111 52 88 Q59 108 72 106 Q100 82 98 66 Q126 112 91 140Z" fill="#ff8c00" opacity=".9"/></g><path class="ve-bolt-outline" d="M84 9 L35 86 L67 86 L54 148 L119 59 L82 59 L94 9Z" fill="url(#ve-inferno-2)" stroke-width="3.5" stroke-linejoin="round"/><path class="ve-bolt-shine" d="M84 18 L46 79 H75 L65 120 L104 67 H73Z" fill="#fff176"/><g class="ve-bolt-sparks"><path d="M24 42 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#ff9500"/><path d="M120 28 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#fff176"/><path d="M128 100 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#ff9500"/><path d="M28 109 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#fff176"/></g></svg><span>Login streak</span></div><strong id="ve-home-streak">0 days</strong></div><div class="ve-home-card ve-dashboard-stat">✓ Quiz progress<strong id="home-exercise-progress">0 / 50</strong></div></div>
-<button id="ve-home-exam-topics" type="button" onclick="document.getElementById('ve-exam-topics-dialog').showModal()" class="w-full text-left p-3 rounded-xl bg-[#112240] border border-amber-400/50 flex items-center gap-3"><span class="text-amber-400 text-xl" aria-hidden="true">◎</span><span class="flex-1"><strong class="text-amber-400 text-sm">Possible PRC Exam Topics</strong><span class="block text-xs text-slate-300">Know what topics to prioritize.</span></span><span class="text-amber-400" aria-hidden="true">›</span></button>
-<div class="ve-home-card ve-review"><div class="ve-home-kicker">YOUR NEXT STEP</div><h3 style="margin:8px 0 4px;color:white">Continue your review</h3><p class="ve-home-muted" id="ve-review-subject">Exercise Quiz</p><div class="ve-home-track" style="margin:12px 0 5px"><div id="ve-home-review-bar" style="width:0%;background:#ffbd19"></div></div><div class="ve-home-top ve-home-muted"><span>Quiz progress</span><span id="ve-home-review-pct">0%</span></div><button type="button" id="home-exercise-cta" class="ve-resume" onclick="switchTab('quiz')">Continue practice →</button><span id="home-guide-status" class="sr-only"></span></div>
+<div class="ve-workspace"><h3 class="ve-home-laptop-only">Study workspace</h3><button type="button" class="ve-home-laptop-only" style="--workspace-accent:#c4b5fd" onclick="switchTab('mock')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 12h6m-6 4h6"/></svg><strong>Mock Exam</strong><span class="ve-home-muted">Exam simulation</span></button><button type="button" class="ve-home-laptop-only" style="--workspace-accent:#7dd3fc" onclick="switchTab('vault')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14M8 8h8M8 12h6"/></svg><strong>Smart Vault</strong><span class="ve-home-muted">Study resources</span></button><button id="ve-home-exam-topics" type="button" onclick="document.getElementById('ve-exam-topics-dialog').showModal()" class="w-full text-left p-3 rounded-xl bg-[#112240] border border-amber-400/50 flex items-center gap-3"><span class="text-amber-400 text-xl" aria-hidden="true">◎</span><span class="flex-1"><strong class="text-amber-400 text-sm">Possible PRC Exam Topics</strong><span class="block text-xs text-slate-300">Know what topics to prioritize.</span></span><span class="text-amber-400" aria-hidden="true">›</span></button><button type="button" class="ve-home-laptop-only" style="--workspace-accent:#6ee7b7" onclick="switchTab('analytics')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8 15l4-4 3 3 5-6"/></svg><strong>Analytics</strong><span class="ve-home-muted">Track improvement</span></button></div>
+<div class="ve-home-card ve-review"><div class="ve-home-kicker"><span class="ve-home-mobile-only">YOUR NEXT STEP</span><span class="ve-home-laptop-only">TODAY’S MISSION</span></div><h3 style="margin:8px 0 4px;color:white"><span class="ve-home-mobile-only">Continue your review</span><span class="ve-home-laptop-only">Build your momentum.</span></h3><p class="ve-home-muted ve-home-laptop-only">Start with 10 questions today.</p><p class="ve-home-muted" id="ve-review-subject">Exercise Quiz</p><div class="ve-home-track" style="margin:12px 0 5px"><div id="ve-home-review-bar" style="width:0%;background:#ffbd19"></div></div><div class="ve-home-top ve-home-muted"><span>Quiz progress</span><span id="ve-home-review-pct">0%</span></div><button type="button" id="home-exercise-cta" class="ve-resume" onclick="switchTab('quiz')">Continue practice →</button><span id="home-guide-status" class="sr-only"></span></div>
 <div data-ve-mock-monitor hidden class="ve-home-card"><div class="ve-home-kicker">MOCK EXAM · DEMO STATISTICS</div><h3 class="text-white font-bold mt-2">Latest score <span data-mock="latest" class="text-violet-300">—</span></h3><p data-mock="active" class="ve-home-muted">—</p><p data-mock="status" class="ve-home-muted">—</p><button type="button" class="ve-resume" onclick="switchTab('mock')">Open Mock Exam →</button></div>
 <div class="ve-home-card ve-ready">
               <div class="ve-home-top"><h3>Board exam readiness</h3><span id="home-avg-badge" class="ve-home-kicker">Answer 10+ questions</span></div>
@@ -354,7 +297,7 @@
               <div class="ve-home-score"><div class="ve-home-top"><span>Mathematics <span class="ve-home-muted">(25%)</span></span><strong id="math-pct-label">—</strong></div><div class="ve-home-track"><div id="math-pct-bar" style="width:0%;background:#FBBF24"></div></div></div><div class="ve-home-score"><div class="ve-home-top"><span>ESAS <span class="ve-home-muted">(30%)</span></span><strong id="esas-pct-label">—</strong></div><div class="ve-home-track"><div id="esas-pct-bar" style="width:0%;background:#38BDF8"></div></div></div><div class="ve-home-score"><div class="ve-home-top"><span>EE Professional <span class="ve-home-muted">(45%)</span></span><strong id="ee-pct-label">—</strong></div><div class="ve-home-track"><div id="ee-pct-bar" style="width:0%;background:#34D399"></div></div></div>
             </div>
             <div class="ve-home-card ve-goal"><div class="ve-home-top"><h3>Daily study goal</h3><strong id="ve-home-goal-count" style="color:#ffbd19">0 / 10</strong></div><div class="ve-home-track" style="margin:12px 0 7px"><div id="ve-home-goal-bar" style="width:0%;background:#38bdf8"></div></div><p class="ve-home-muted">Aim for 10 exercise questions in your daily set.</p><button type="button" onclick="switchTab('analytics')" class="ve-home-action" style="margin-top:12px">View analytics →</button></div>
-          </section>
+          <div class="ve-home-card ve-journey ve-home-laptop-only"><div class="ve-home-top"><h3>Your review journey</h3><span class="ve-home-kicker">STUDY PLAN</span></div><button type="button" class="ve-journey-step" onclick="switchTab('quiz')"><span>1</span>Establish your baseline</button><button type="button" class="ve-journey-step" onclick="switchTab('analytics')"><span>2</span>Identify weak topics</button><button type="button" class="ve-journey-step" onclick="switchTab('vault')"><span>3</span>Strengthen your foundations</button><button type="button" class="ve-journey-step" onclick="switchTab('mock')"><span>4</span>Practice exam simulation</button><p class="ve-home-muted">Use these steps to guide your review.</p></div></section>
 
           <!-- TAB 2: UPLOAD, EXERCISE QUIZ & WORKED GUIDES -->
           <section id="tab-guide" class="hidden space-y-3.5 animate-view">

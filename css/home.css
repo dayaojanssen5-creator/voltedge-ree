@@ -99,3 +99,76 @@
   #tab-home>[data-ve-mock-monitor]:not([hidden]) {grid-column:1/-1;grid-row:auto;}
   #tab-home>[data-ve-mock-monitor][hidden] {display:none!important;}
 }
+
+/* Student-centered Home workspace: laptop/desktop only. Existing mobile order retained. */
+#tab-home .ve-home-laptop-only{display:none}
+#tab-home .ve-workspace{display:contents}
+@media(min-width:1024px){
+ #main-app-shell #tab-home:not(.hidden),#main-app-shell #tab-home:has(>[data-ve-mock-monitor]:not([hidden])){display:grid;grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-areas:"review review review review review review count count count count count count" "stats stats stats stats stats stats stats stats goal goal goal goal" "ready ready ready ready ready ready journey journey journey journey journey journey" "workspace workspace workspace workspace workspace workspace workspace workspace workspace workspace workspace workspace"!important;align-items:stretch;gap:14px;padding:0}
+ #main-app-shell #tab-home>.ve-home-card,#main-app-shell #tab-home>.ve-dashboard-stats>.ve-home-card{margin:0;min-width:0;box-sizing:border-box;padding:18px 20px;border-radius:14px}
+ #tab-home .ve-home-laptop-only{display:block}
+ #tab-home>.ve-review{grid-area:review;min-height:0;display:flex!important;flex-direction:column;gap:8px;background:linear-gradient(120deg,#1b3049,#112240);border-color:#776039;justify-content:flex-start}
+ #tab-home .ve-review>.ve-home-kicker{font-size:12px;letter-spacing:.08em}
+ #tab-home .ve-review>h3{font-size:clamp(21px,2.15vw,32px);line-height:1.23;color:#f8fafc;margin:4px 0 0!important}
+ #tab-home .ve-review>.ve-home-muted{font-size:15px;color:#c4d1e3}
+ #tab-home .ve-review>.ve-home-top{margin:0!important}
+ #tab-home .ve-review>.ve-home-track{margin:4px 0!important}
+ #tab-home .ve-review>.ve-resume{width:100%;min-height:46px;margin-top:auto!important;background:#ffbf19;color:#101827;font-size:15px;font-weight:800;border:1px solid #ffbf19}
+ #tab-home>.ve-countdown{grid-area:count;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;border-color:#66532e}
+ #tab-home .ve-countdown .ve-home-top{gap:8px}
+ #tab-home .ve-countdown .ve-home-select{min-height:36px;font-size:13px}
+ #tab-home .ve-countdown .ve-home-clock{order:1;margin:0;padding:0;gap:8px}
+ #tab-home .ve-countdown .ve-home-clock>div{padding:12px 3px;min-width:0;border:1px solid #203955}
+ #tab-home .ve-countdown .ve-home-number{font-size:clamp(26px,3vw,40px);line-height:1.2}
+ #tab-home .ve-countdown #cd-days,#tab-home .ve-countdown #cd-secs{color:#ffbf19}
+ #tab-home .ve-countdown .ve-exam-meta{order:2;display:grid;gap:8px;border-top:1px solid #2b435e;padding-top:11px;margin:0!important}
+ #tab-home .ve-exam-meta-row{display:flex;gap:10px;align-items:center;min-width:0}
+ #tab-home .ve-exam-meta-row>svg{width:20px;height:20px;flex-shrink:0;color:#7dd3fc}
+ #tab-home .ve-exam-meta-row:last-child>svg{color:#6ee7b7}
+ #tab-home .ve-exam-meta-row>div{min-width:0}
+ #tab-home .ve-exam-meta-label{display:block;color:#a7b8cc;font-size:12px;line-height:1.3}
+ #tab-home #batch-badge,#tab-home #filing-info{display:block;font-size:14px;font-weight:600;line-height:1.45;color:#e7edf7}
+ #tab-home .ve-dashboard-stats{grid-area:stats;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+ #tab-home .ve-dashboard-stat{justify-content:center;gap:6px;font-size:14px;color:#bbcce0}
+ #tab-home .ve-dashboard-stat strong{font-size:29px}
+ #tab-home #home-exercise-progress{color:#7dd3fc}
+ #tab-home>.ve-goal{grid-area:goal;justify-content:center;gap:6px}
+ #tab-home .ve-goal #ve-home-goal-count{font-size:27px;color:#6ee7b7!important}
+ #tab-home .ve-goal>p{font-size:13px}
+ #tab-home .ve-goal .ve-home-track{margin:2px 0!important}
+ #tab-home .ve-goal .ve-home-action{margin-top:2px!important}
+ #tab-home>.ve-ready{grid-area:ready;display:grid;grid-template-columns:110px minmax(0,1fr);column-gap:18px;row-gap:5px;align-items:center;align-content:center}
+ #tab-home .ve-ready>.ve-home-top,#tab-home .ve-ready>p{grid-column:1/-1}
+ #tab-home .ve-ready>.ve-readiness-ring{grid-column:1;grid-row:3/6;width:100px;height:100px;margin:4px 0}
+ #tab-home .ve-ready>.ve-readiness-ring>div{width:86px;height:86px}
+ #tab-home .ve-ready>.ve-home-score{grid-column:2;margin:2px 0}
+ #tab-home .ve-ready>.ve-home-score>.ve-home-top{font-size:14px;gap:4px}
+ #tab-home #math-pct-bar{background:#c4b5fd!important}
+ #tab-home #ee-pct-bar{background:#ffbf19!important}
+ #tab-home>.ve-journey{grid-area:journey;display:flex;flex-direction:column;gap:8px}
+ #tab-home .ve-journey h3{font-size:18px}
+ #tab-home .ve-journey-step{display:flex;align-items:center;gap:10px;text-align:left;color:#e1eaf5;font-size:14px;min-height:30px}
+ #tab-home .ve-journey-step>span{display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px;border:1px solid #37516c;border-radius:50%;color:#ffd45d;font-size:12px}
+ #tab-home .ve-journey-step:hover{color:#ffd45d}
+ #tab-home .ve-workspace{grid-area:workspace;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ #tab-home .ve-workspace>h3{grid-column:1/-1;font-size:16px;font-weight:700;color:#e5edf8;margin:1px 0}
+ #tab-home .ve-workspace>button{grid-area:auto!important;grid-column:auto!important;display:flex!important;flex-direction:column;align-items:flex-start;gap:5px;padding:13px 14px;min-width:0;text-align:left;background:#132440;border:1px solid #294564;border-radius:12px;color:#c8d6e9}
+ #tab-home .ve-workspace>button>strong,#tab-home .ve-workspace>button strong{font-size:15px;color:var(--workspace-accent,#ffd45d)}
+ #tab-home .ve-workspace>button>svg{width:23px;height:23px;color:var(--workspace-accent,#ffd45d)}
+ #tab-home .ve-workspace>button:hover{border-color:var(--workspace-accent,#ffd45d)}
+ #tab-home #ve-home-exam-topics>span:first-child{line-height:1.2}
+ #tab-home #ve-home-exam-topics>span:last-child{display:none}
+ #tab-home #ve-home-exam-topics .block{font-size:13px}
+ #main-app-shell #tab-home>[data-ve-mock-monitor]:not([hidden]){grid-area:auto!important;grid-column:1/-1!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(140px,200px);align-items:center;gap:6px 16px}
+ #tab-home>[data-ve-mock-monitor]>.ve-home-kicker{grid-column:1/-1}
+ #tab-home>[data-ve-mock-monitor]>.ve-resume{grid-column:3;grid-row:2/4;margin:0!important}
+ #tab-home>[data-ve-mock-monitor]>.ve-home-muted{grid-column:2}
+ #tab-home>[data-ve-mock-monitor]>h3{grid-column:1;grid-row:2/4}
+ #tab-home>[data-ve-mock-monitor][hidden]{display:none!important}
+}
+@media(max-width:1023px){
+ #tab-home .ve-exam-meta-row>svg,#tab-home .ve-exam-meta-label{display:none}
+ #tab-home .ve-exam-meta-row{display:block}
+}
+
+@media(min-width:1024px){#tab-home .ve-home-mobile-only{display:none}#tab-home .ve-review>.ve-home-kicker>.ve-home-laptop-only,#tab-home .ve-review>h3>.ve-home-laptop-only{display:inline}}
