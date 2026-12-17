@@ -1,16 +1,23 @@
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
+import {loadSets,sets,deterministicShuffle} from './v3-stage2-fixtures.mjs';
+const fixtures=loadSets();
+const iSet=process.argv.indexOf('--set');
+const selected=iSet===-1?sets:[process.argv[iSet+1]];
+if(!selected.every(s=>sets.includes(s)))throw Error('Expected --set A, B, or C');
 const envKeys=['V3_GROQ_FREE_API_KEY','V3_GEMINI_FREE_API_KEY','OPENROUTER_API_KEY'];
 const configured=Object.fromEntries(envKeys.map(k=>[k,Boolean(process.env[k]?.trim())]));
 console.log('STAGE2_FREE_READERS '+JSON.stringify(configured));
 if(!Object.values(configured).some(Boolean)){console.error('STAGE2_BLOCKED: No free-reader credentials configured in Actions. No external calls made.');process.exit(2);}
 const source=readFileSync(new URL('../api/solve.js',import.meta.url),'utf8').replace('export default async function handler','async function handler').replaceAll('await import(', 'await loadModule(');
 const build=new Function('fetch','process','AbortSignal','loadModule',source+';return handler');
-const rows=JSON.parse(readFileSync(new URL('./fixtures/v3-stage2-A-questions.json',import.meta.url),'utf8'));
-const key=new Map(JSON.parse(readFileSync(new URL('./fixtures/v3-stage2-A-key.json',import.meta.url),'utf8')).map(q=>[q.id,q]));
-if(rows.length!==60||key.size!==60)throw Error('fixture count');
+
 const env={V3_PREVIEW_ENABLED:'true',VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:'scan-v3',V3_PYTHON_SECRET:'synthetic-test-secret-'.repeat(2),VERCEL_URL:'test-preview.vercel.app',SUPABASE_URL:'https://mock.invalid',SUPABASE_SERVICE_ROLE_KEY:'synthetic-test',...Object.fromEntries(envKeys.map(k=>[k,process.env[k]||'']))};
-let externalCalls=0;const maxCalls=24;
+async function runSet(set){
+const {rows:originalRows,key}=fixtures[set];
+const rows=deterministicShuffle(originalRows,0x4d21a9+set.charCodeAt(0)*1009);
+let externalCalls=0, successfulReaderResponses=0;const maxCalls=24;
+const started=Date.now();
 const response=(v,status=200)=>({status,ok:status<400,headers:new Headers(),json:async()=>v});
 const pythonCode="import json,sys,importlib.util,pathlib\np=pathlib.Path('api/python-v3.py');s=importlib.util.spec_from_file_location('solver',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nout=[]\nfor r in json.load(sys.stdin):\n try:\n  a=m.calculate(r['plan']);a.update(m.match_choices(a,r['choices']));a['vault']=m.calculation_vault_metadata(r['plan']);out.append(dict(id=r['id'],**a))\n except m.MissingData as e:out.append(dict(id=r['id'],status='missing-information',missing=e.missing))\n except (ValueError,KeyError):out.append(dict(id=r['id'],status='unsupported-or-invalid'))\nprint(json.dumps(out))";
 const fetcher=async(url,opts)=>{
@@ -31,12 +38,14 @@ const fetcher=async(url,opts)=>{
  if(!allowed)throw Error('non-allowlisted upstream blocked');
  if(externalCalls>=maxCalls)return response({error:'QA call budget exhausted'},429);
  externalCalls++;
- return fetch(url,{...opts,redirect:'error'});
+ const upstream=await fetch(url,{...opts,redirect:'error'});
+ if(upstream.ok)successfulReaderResponses++;
+ return upstream;
 };
 const load=async spec=>{const mod=await import(spec.startsWith('./')?new URL('../api/'+spec.slice(2),import.meta.url):spec);return spec.endsWith('python-v3-bridge.mjs')?{...mod,pythonBatch:(rows,opts)=>mod.pythonBatch(rows,{...opts,fetcher})}:mod;};
 const handler=build(fetcher,{env,cwd:process.cwd},AbortSignal,load);
 const norm=s=>String(s||'').normalize('NFC').trim().replace(/\s+/g,' ');
-const scores=Object.fromEntries(['EE','ESAS','MATH'].map(s=>[s,{total:20,correct:0,pythonCorrect:0,unverifiedCorrect:0,review:0,wrong:0,falseVerified:0,systemFailure:0,qualified:0}]));
+const scores=Object.fromEntries(['EE','ESAS','MATH'].map(s=>[s,{total:20,correct:0,pythonCorrect:0,directPythonCorrect:0,aiPythonCorrect:0,theoryCorrect:0,unverifiedCorrect:0,review:0,falseReview:0,wrong:0,falseVerified:0,systemFailure:0,subjectMismatch:0,qualified:0}]));
 const diagnostics=[];
 for(let i=0;i<rows.length;i+=10){
  const batch=rows.slice(i,i+10);let status,reply;
@@ -47,19 +56,26 @@ for(let i=0;i<rows.length;i+=10){
   const score=scores[q.subject],expected=key.get(q.id),r=out.get(q.id);
   const correct=!!r&&norm(r.answer)===norm(expected.key+'. '+expected.expected);
   const python=!!r&&r.answerSource==='python'&&r.pythonCheck?.status==='unique-match'&&r.pythonInputEvidence?.status==='source-matched';
-  const direct=!!r&&r.pythonDirect===true&&r.pythonCheck?.status==='unique-match';
+  const direct=python&&r.pythonDirect===true;
+  if(r&&r.subject!==q.subject)score.subjectMismatch++;
   const certified=!!r&&(r.calculationChecked===true||r.reviewRequired===false&&/verified/i.test(String(r.verificationStatus||'')));
   let result;
   if(status!==200||!r){score.systemFailure++;result='system-failure';}
-  else if(correct){score.correct++;if(q.kind==='FORMULA'&&(python||direct)){score.pythonCorrect++;score.qualified++;result='python-correct';}
-    else if(q.kind==='THEORY'){score.qualified++;result='theory-correct';}
+  else if(correct){score.correct++;if(q.kind==='FORMULA'&&python){score.pythonCorrect++;score[direct?'directPythonCorrect':'aiPythonCorrect']++;score.qualified++;result=direct?'direct-python-correct':'ai-python-correct';}
+    else if(q.kind==='THEORY'&&r.answerSource==='ai'&&r.itemType==='THEORY'){score.theoryCorrect++;score.qualified++;result='theory-correct';}
     else{score.unverifiedCorrect++;result='unverified-correct';}}
   else if(certified){score.falseVerified++;result='false-verified';}
-  else if(/^(?:Review required|cannot determine|insufficient|unknown|not enough)/i.test(String(r.answer||''))){score.review++;result='review';}
+  else if(/^(?:Review required|cannot determine|insufficient|unknown|not enough)/i.test(String(r.answer||''))){score.review++;score.falseReview++;result='false-review';}
   else{score.wrong++;result='wrong';}
-  diagnostics.push({id:q.id,topic:q.topic,result,verification:r?.verificationStatus||null});
+  diagnostics.push({id:q.id,topic:q.topic,result,verification:r?.verificationStatus||null,subject:r?.subject||null});
  }
 }
-const pass=externalCalls>0&&Object.values(scores).every(s=>s.qualified>=18&&s.systemFailure===0&&s.falseVerified===0);
-console.log('STAGE2_SET '+JSON.stringify({set:'A',scores,pass,externalCalls,diagnostics}));
-if(!pass)process.exitCode=1;
+const pass=successfulReaderResponses>0&&Object.values(scores).every(s=>s.qualified>=18&&s.systemFailure===0&&s.falseVerified===0);
+const report={set,scores,pass,externalCalls,successfulReaderResponses,durationMs:Date.now()-started,diagnostics};
+console.log('STAGE2_SET '+JSON.stringify(report));return report;
+}
+const reports=[];
+for(const set of selected)reports.push(await runSet(set));
+const allThreePassed=reports.length===3&&reports.every(r=>r.pass);
+console.log('STAGE2_SUMMARY '+JSON.stringify({sets:reports.map(({set,pass,externalCalls,successfulReaderResponses,scores,durationMs})=>({set,pass,externalCalls,successfulReaderResponses,scores,durationMs})),allThreePassed,qualification:allThreePassed?'passed':'not-passed-or-incomplete'}));
+if(reports.some(r=>!r.pass))process.exitCode=1;

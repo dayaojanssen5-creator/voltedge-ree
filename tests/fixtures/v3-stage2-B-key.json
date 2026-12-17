@@ -1,0 +1,347 @@
+[
+  {
+    "id": "S2B-01",
+    "key": "C",
+    "expected": "10 A",
+    "referenceValue": 9.999999999999998
+  },
+  {
+    "id": "S2B-02",
+    "key": "A",
+    "expected": "20.78 A",
+    "referenceValue": 20.784609690826528
+  },
+  {
+    "id": "S2B-03",
+    "key": "D",
+    "expected": "256 Ω",
+    "referenceValue": 256
+  },
+  {
+    "id": "S2B-04",
+    "key": "B",
+    "expected": "4 %",
+    "referenceValue": 4
+  },
+  {
+    "id": "S2B-05",
+    "key": "C",
+    "expected": "1200 rpm",
+    "referenceValue": 1200
+  },
+  {
+    "id": "S2B-06",
+    "key": "B",
+    "expected": "240 V",
+    "referenceValue": 240
+  },
+  {
+    "id": "S2B-07",
+    "key": "D",
+    "expected": "0.05 s",
+    "referenceValue": 0.05
+  },
+  {
+    "id": "S2B-08",
+    "key": "A",
+    "expected": "31.83 Ω",
+    "referenceValue": 31.830988618379067
+  },
+  {
+    "id": "S2B-09",
+    "key": "C",
+    "expected": "5.00 %",
+    "referenceValue": 5
+  },
+  {
+    "id": "S2B-10",
+    "key": "D",
+    "expected": "0.2 pu",
+    "referenceValue": 0.2
+  },
+  {
+    "id": "S2B-11",
+    "key": "A",
+    "expected": "120",
+    "referenceValue": 119.99999999999999
+  },
+  {
+    "id": "S2B-12",
+    "key": "B",
+    "expected": "15 mA",
+    "referenceValue": 15
+  },
+  {
+    "id": "S2B-13",
+    "key": "A",
+    "expected": "7 V",
+    "referenceValue": 7.000000000000001
+  },
+  {
+    "id": "S2B-14",
+    "key": "C",
+    "expected": "6 kW",
+    "referenceValue": 6
+  },
+  {
+    "id": "S2B-15",
+    "key": "B",
+    "expected": "6.28 kW",
+    "referenceValue": 6.283185307179587
+  },
+  {
+    "id": "S2B-16",
+    "key": "D",
+    "expected": "A scaled version of primary current"
+  },
+  {
+    "id": "S2B-17",
+    "key": "C",
+    "expected": "Voltage"
+  },
+  {
+    "id": "S2B-18",
+    "key": "B",
+    "expected": "Core loss"
+  },
+  {
+    "id": "S2B-19",
+    "key": "D",
+    "expected": "It is zero"
+  },
+  {
+    "id": "S2B-20",
+    "key": "A",
+    "expected": "Logic 1"
+  },
+  {
+    "id": "S2B-21",
+    "key": "B",
+    "expected": "12000 PHP/year",
+    "referenceValue": 12000
+  },
+  {
+    "id": "S2B-22",
+    "key": "D",
+    "expected": "3600 PHP",
+    "referenceValue": 3600
+  },
+  {
+    "id": "S2B-23",
+    "key": "A",
+    "expected": "60 kg/s",
+    "referenceValue": 60
+  },
+  {
+    "id": "S2B-24",
+    "key": "C",
+    "expected": "2.5 m/s²",
+    "referenceValue": 2.5
+  },
+  {
+    "id": "S2B-25",
+    "key": "A",
+    "expected": "40 %",
+    "referenceValue": 40
+  },
+  {
+    "id": "S2B-26",
+    "key": "C",
+    "expected": "126 kJ",
+    "referenceValue": 126
+  },
+  {
+    "id": "S2B-27",
+    "key": "B",
+    "expected": "0.0005",
+    "referenceValue": 0.0005
+  },
+  {
+    "id": "S2B-28",
+    "key": "D",
+    "expected": "96 m",
+    "referenceValue": 96
+  },
+  {
+    "id": "S2B-29",
+    "key": "D",
+    "expected": "2.4 mol/L",
+    "referenceValue": 2.4
+  },
+  {
+    "id": "S2B-30",
+    "key": "A",
+    "expected": "90 J",
+    "referenceValue": 90
+  },
+  {
+    "id": "S2B-31",
+    "key": "C",
+    "expected": "49.05 kPa",
+    "referenceValue": 49.05
+  },
+  {
+    "id": "S2B-32",
+    "key": "B",
+    "expected": "4.5 kN",
+    "referenceValue": 4.5
+  },
+  {
+    "id": "S2B-33",
+    "key": "A",
+    "expected": "150 kPa",
+    "referenceValue": 150
+  },
+  {
+    "id": "S2B-34",
+    "key": "D",
+    "expected": "30 cm",
+    "referenceValue": 29.999999999999993
+  },
+  {
+    "id": "S2B-35",
+    "key": "C",
+    "expected": "150000 PHP",
+    "referenceValue": 150000
+  },
+  {
+    "id": "S2B-36",
+    "key": "B",
+    "expected": "Specific enthalpy"
+  },
+  {
+    "id": "S2B-37",
+    "key": "D",
+    "expected": "Pascal"
+  },
+  {
+    "id": "S2B-38",
+    "key": "A",
+    "expected": "Total linear momentum"
+  },
+  {
+    "id": "S2B-39",
+    "key": "B",
+    "expected": "It lowers activation barriers without changing the equilibrium constant"
+  },
+  {
+    "id": "S2B-40",
+    "key": "C",
+    "expected": "Decreases it"
+  },
+  {
+    "id": "S2B-41",
+    "key": "D",
+    "expected": "30",
+    "referenceValue": 30
+  },
+  {
+    "id": "S2B-42",
+    "key": "B",
+    "expected": "24",
+    "referenceValue": 24
+  },
+  {
+    "id": "S2B-43",
+    "key": "C",
+    "expected": "29",
+    "referenceValue": 29
+  },
+  {
+    "id": "S2B-44",
+    "key": "A",
+    "expected": "8",
+    "referenceValue": 8
+  },
+  {
+    "id": "S2B-45",
+    "key": "B",
+    "expected": "5/18",
+    "referenceValue": 0.2777777777777778
+  },
+  {
+    "id": "S2B-46",
+    "key": "C",
+    "expected": "5",
+    "referenceValue": 5
+  },
+  {
+    "id": "S2B-47",
+    "key": "A",
+    "expected": "14+5i",
+    "referenceValue": "14+5i"
+  },
+  {
+    "id": "S2B-48",
+    "key": "D",
+    "expected": "10",
+    "referenceValue": 10
+  },
+  {
+    "id": "S2B-49",
+    "key": "A",
+    "expected": "51",
+    "referenceValue": 51
+  },
+  {
+    "id": "S2B-50",
+    "key": "B",
+    "expected": "4",
+    "referenceValue": 4
+  },
+  {
+    "id": "S2B-51",
+    "key": "D",
+    "expected": "12 cm",
+    "referenceValue": 12
+  },
+  {
+    "id": "S2B-52",
+    "key": "C",
+    "expected": "56",
+    "referenceValue": 56
+  },
+  {
+    "id": "S2B-53",
+    "key": "B",
+    "expected": "7",
+    "referenceValue": 7
+  },
+  {
+    "id": "S2B-54",
+    "key": "C",
+    "expected": "100 m²",
+    "referenceValue": 100
+  },
+  {
+    "id": "S2B-55",
+    "key": "D",
+    "expected": "19/6",
+    "referenceValue": 3.1666666666666665
+  },
+  {
+    "id": "S2B-56",
+    "key": "A",
+    "expected": "They are real"
+  },
+  {
+    "id": "S2B-57",
+    "key": "B",
+    "expected": "Strictly increases"
+  },
+  {
+    "id": "S2B-58",
+    "key": "D",
+    "expected": "No"
+  },
+  {
+    "id": "S2B-59",
+    "key": "C",
+    "expected": "√(a²+b²)"
+  },
+  {
+    "id": "S2B-60",
+    "key": "A",
+    "expected": "1"
+  }
+]

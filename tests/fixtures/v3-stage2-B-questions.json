@@ -1,0 +1,422 @@
+[
+  {
+    "id": "S2B-01",
+    "subject": "EE",
+    "topic": "Current division",
+    "question": "Two resistors, 6 Ω and 15 Ω, are connected in parallel and fed by an ideal 14 A DC current source. Find the current in the 6 Ω branch.\nA. 4 A\nB. 6 A\nC. 10 A\nD. 14 A",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-02",
+    "subject": "EE",
+    "topic": "Three-phase delta",
+    "question": "A balanced delta-connected load takes 12 A RMS in each branch. What is its RMS line current (nearest 0.01 A)?\nA. 20.78 A\nB. 12.00 A\nC. 6.93 A\nD. 36.00 A",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-03",
+    "subject": "EE",
+    "topic": "Transformer",
+    "question": "An ideal transformer has 1200 primary turns and 300 secondary turns. A 16 Ω resistor is connected on the secondary. What resistance is reflected to the primary?\nA. 64 Ω\nB. 4 Ω\nC. 1 Ω\nD. 256 Ω",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-04",
+    "subject": "EE",
+    "topic": "Induction motor",
+    "question": "A 4-pole, 50 Hz induction motor runs at 1440 rpm. Determine slip as a percentage of synchronous speed.\nA. 6 %\nB. 4 %\nC. 96 %\nD. 2 %",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-05",
+    "subject": "EE",
+    "topic": "Synchronous machines",
+    "question": "A six-pole synchronous motor is connected to a 60 Hz supply. Find the synchronous speed.\nA. 600 rpm\nB. 1800 rpm\nC. 1200 rpm\nD. 3600 rpm",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-06",
+    "subject": "EE",
+    "topic": "DC generator",
+    "question": "A DC generator develops 250 V internally and delivers 40 A armature current. Armature resistance is 0.25 Ω; ignore brush drop. Determine terminal voltage.\nA. 260 V\nB. 240 V\nC. 10 V\nD. 250 V",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-07",
+    "subject": "EE",
+    "topic": "RL transient",
+    "question": "An ideal 24 V DC step is applied to a series 8 Ω resistor and a 0.4 H inductor, initially carrying zero current. What is the circuit time constant?\nA. 0.2 s\nB. 3 s\nC. 20 s\nD. 0.05 s",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-08",
+    "subject": "EE",
+    "topic": "Capacitive reactance",
+    "question": "A capacitor of 100 µF is driven by a 50 Hz sinusoidal source. Find the magnitude of its reactance, nearest 0.01 Ω.\nA. 31.83 Ω\nB. 0.03 Ω\nC. 318.31 Ω\nD. 62.83 Ω",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-09",
+    "subject": "EE",
+    "topic": "Voltage regulation",
+    "question": "A transformer has secondary voltage 252 V at no load and 240 V at rated load, with unchanged primary voltage. Compute percent regulation relative to rated-load voltage.\nA. 4.76 %\nB. 12 %\nC. 5.00 %\nD. 95 %",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-10",
+    "subject": "EE",
+    "topic": "Per-unit conversion",
+    "question": "A 10 Ω impedance is represented on a 50 Ω base. Determine its per-unit value.\nA. 5 pu\nB. 0.5 pu\nC. 2 pu\nD. 0.2 pu",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-11",
+    "subject": "EE",
+    "topic": "BJT",
+    "question": "In forward-active operation, a BJT collector current is 4.8 mA and its base current is 40 µA. Determine DC current gain beta.\nA. 120\nB. 12\nC. 121\nD. 0.00833",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-12",
+    "subject": "EE",
+    "topic": "Zener circuit",
+    "question": "An ideal 6 V Zener diode holds its node at 6 V. A 12 V source feeds that node through a 300 Ω resistor; a load draws 5 mA. Find the Zener current.\nA. 20 mA\nB. 15 mA\nC. 5 mA\nD. 25 mA",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-13",
+    "subject": "EE",
+    "topic": "Mutual inductance",
+    "question": "Two coils have mutual inductance 35 mH. Current in the first changes uniformly at 200 A/s. Find the magnitude of the voltage induced in the second.\nA. 7 V\nB. 0.175 V\nC. 70 V\nD. 7000 V",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-14",
+    "subject": "EE",
+    "topic": "Two-wattmeter method",
+    "question": "Two wattmeters measure a balanced three-phase load, reading +8 kW and −2 kW. Find the total real power.\nA. 10 kW\nB. 8 kW\nC. 6 kW\nD. 2 kW",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-15",
+    "subject": "EE",
+    "topic": "Mechanical power",
+    "question": "A motor delivers a shaft torque of 40 N·m at 1500 rpm. Find shaft mechanical power to the nearest 0.01 kW.\nA. 60.00 kW\nB. 6.28 kW\nC. 9.42 kW\nD. 3.14 kW",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-16",
+    "subject": "EE",
+    "topic": "Protection",
+    "question": "What does a conventional current transformer ideally produce in its secondary circuit?\nA. A fixed voltage independent of load\nB. Direct current proportional to frequency\nC. A measurement of mechanical torque\nD. A scaled version of primary current",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2B-17",
+    "subject": "EE",
+    "topic": "Circuit theory",
+    "question": "For ideal resistors in parallel, which quantity is identical across all branches?\nA. Current\nB. Power\nC. Voltage\nD. Resistance",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2B-18",
+    "subject": "EE",
+    "topic": "Transformers",
+    "question": "Which transformer loss is present even when the secondary is open and the primary is energized at rated voltage?\nA. Full-load secondary copper loss\nB. Core loss\nC. Shaft friction loss\nD. Load mechanical loss",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2B-19",
+    "subject": "EE",
+    "topic": "Power systems",
+    "question": "What happens to the magnitude of reactive power of an ideal purely resistive load supplied by a sinusoid?\nA. It equals real power\nB. It is always negative\nC. It is twice apparent power\nD. It is zero",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2B-20",
+    "subject": "EE",
+    "topic": "Digital electronics",
+    "question": "Which output is high for a two-input XOR gate with one input high and one low?\nA. Logic 1\nB. Logic 0\nC. High impedance\nD. Undefined for all inputs",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2B-21",
+    "subject": "ESAS",
+    "topic": "Economics",
+    "question": "A machine costs ₱80,000, has salvage value ₱8,000, and useful life 6 years. What is annual straight-line depreciation?\nA. 13333.33 PHP/year\nB. 12000 PHP/year\nC. 8000 PHP/year\nD. 14400 PHP/year",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-22",
+    "subject": "ESAS",
+    "topic": "Simple interest",
+    "question": "A loan of ₱15,000 earns simple interest at 8% annually for 3 years. Find interest alone.\nA. 18600 PHP\nB. 1200 PHP\nC. 4500 PHP\nD. 3600 PHP",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-23",
+    "subject": "ESAS",
+    "topic": "Fluids",
+    "question": "Water has density 1000 kg/m³ and flows at 4 m/s through a pipe of area 0.015 m². Determine mass flow.\nA. 60 kg/s\nB. 0.06 kg/s\nC. 15 kg/s\nD. 600 kg/s",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-24",
+    "subject": "ESAS",
+    "topic": "Mechanics",
+    "question": "A 12 kg block has horizontal net force of 30 N. Determine acceleration.\nA. 360 m/s²\nB. 0.4 m/s²\nC. 2.5 m/s²\nD. 18 m/s²",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-25",
+    "subject": "ESAS",
+    "topic": "Thermodynamics",
+    "question": "A heat engine receives 900 kJ and rejects 540 kJ during each complete cycle. Determine thermal efficiency.\nA. 40 %\nB. 60 %\nC. 66.67 %\nD. 25 %",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-26",
+    "subject": "ESAS",
+    "topic": "Heat capacity",
+    "question": "Raise 2 kg of water by 15 K. Use specific heat 4.2 kJ/(kg·K). Determine heat transferred.\nA. 63 kJ\nB. 8.4 kJ\nC. 126 kJ\nD. 30 kJ",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-27",
+    "subject": "ESAS",
+    "topic": "Strength of materials",
+    "question": "A 2 m rod elongates by 1 mm under tension. Find engineering normal strain.\nA. 0.002\nB. 0.0005\nC. 0.5\nD. 0.001",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-28",
+    "subject": "ESAS",
+    "topic": "Dynamics",
+    "question": "A vehicle accelerates uniformly from rest at 3 m/s² for 8 s. Determine travel distance.\nA. 24 m\nB. 192 m\nC. 12 m\nD. 96 m",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-29",
+    "subject": "ESAS",
+    "topic": "Chemistry",
+    "question": "Dissolve 0.6 mol of solute and make the final solution volume 250 mL. Determine molarity.\nA. 0.15 mol/L\nB. 0.6 mol/L\nC. 0.0024 mol/L\nD. 2.4 mol/L",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-30",
+    "subject": "ESAS",
+    "topic": "Physics",
+    "question": "A 5 kg object moves at 6 m/s. Find kinetic energy.\nA. 90 J\nB. 30 J\nC. 180 J\nD. 15 J",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-31",
+    "subject": "ESAS",
+    "topic": "Fluid statics",
+    "question": "At a depth of 5 m below an open water surface, calculate gauge pressure using ρ=1000 kg/m³ and g=9.81 m/s².\nA. 9.81 kPa\nB. 4.905 kPa\nC. 49.05 kPa\nD. 150.38 kPa",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-32",
+    "subject": "ESAS",
+    "topic": "Statics",
+    "question": "A 9 kN weight acts at the midpoint of a simply supported massless beam with supports at both ends. Find one support reaction.\nA. 9 kN\nB. 4.5 kN\nC. 18 kN\nD. 0 kN",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-33",
+    "subject": "ESAS",
+    "topic": "Gas laws",
+    "question": "An ideal gas at constant volume initially has pressure 120 kPa absolute and temperature 300 K. It is heated to 375 K. Find final absolute pressure.\nA. 150 kPa\nB. 96 kPa\nC. 120 kPa\nD. 195 kPa",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-34",
+    "subject": "ESAS",
+    "topic": "Optics",
+    "question": "An object is 60 cm from a thin converging lens of focal length 20 cm. Find the real image distance.\nA. 40 cm\nB. 15 cm\nC. 80 cm\nD. 30 cm",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-35",
+    "subject": "ESAS",
+    "topic": "Engineering economics",
+    "question": "A permanent annual payment of ₱9,000 is discounted at 6% per year; first payment is one year from now. Find its present worth.\nA. 540 PHP\nB. 9540 PHP\nC. 150000 PHP\nD. 9000 PHP",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-36",
+    "subject": "ESAS",
+    "topic": "Thermodynamics",
+    "question": "What property is conserved across an ideal throttling process in steady flow with negligible kinetic and potential energy changes and no heat or shaft work?\nA. Specific entropy\nB. Specific enthalpy\nC. Temperature for every fluid\nD. Specific volume",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2B-37",
+    "subject": "ESAS",
+    "topic": "Materials",
+    "question": "What is the SI unit of Young's modulus?\nA. Joule\nB. Newton\nC. Watt\nD. Pascal",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2B-38",
+    "subject": "ESAS",
+    "topic": "Dynamics",
+    "question": "Which quantity is conserved in an isolated system during a perfectly inelastic collision?\nA. Total linear momentum\nB. Total kinetic energy\nC. Speed of each object\nD. Individual momentum of each object",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2B-39",
+    "subject": "ESAS",
+    "topic": "Chemistry",
+    "question": "Which statement about a catalyst in a reversible reaction is correct?\nA. It increases equilibrium constant at fixed temperature\nB. It lowers activation barriers without changing the equilibrium constant\nC. It permanently increases reactant mass\nD. It stops the reverse reaction",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2B-40",
+    "subject": "ESAS",
+    "topic": "Engineering economics",
+    "question": "For a fixed positive future payment, increasing the positive discount rate while keeping the time constant does what to present worth?\nA. Increases it\nB. Always makes it zero\nC. Decreases it\nD. Leaves it unchanged",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2B-41",
+    "subject": "MATH",
+    "topic": "Differential calculus",
+    "question": "For f(x)=4x³−5x²+2x, evaluate f′(2).\nA. 34\nB. 24\nC. 22\nD. 30",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-42",
+    "subject": "MATH",
+    "topic": "Integral calculus",
+    "question": "Evaluate the definite integral of (6x²+4) from x=0 to x=2.\nA. 20\nB. 24\nC. 16\nD. 28",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-43",
+    "subject": "MATH",
+    "topic": "Linear algebra",
+    "question": "Find the determinant of the 2×2 matrix with rows (7,3) and (2,5).\nA. 41\nB. 35\nC. 29\nD. −29",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-44",
+    "subject": "MATH",
+    "topic": "Eigenvalues",
+    "question": "Find the larger eigenvalue of the matrix with rows (6,2) and (2,6).\nA. 8\nB. 4\nC. 12\nD. 6",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-45",
+    "subject": "MATH",
+    "topic": "Probability",
+    "question": "A fair die is rolled twice independently. What is the probability of getting a 6 on exactly one roll?\nA. 1/36\nB. 5/18\nC. 1/3\nD. 11/36",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-46",
+    "subject": "MATH",
+    "topic": "Statistics",
+    "question": "Compute the population variance of the data 2,4,6,8.\nA. 2.5\nB. 6.67\nC. 5\nD. 10",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-47",
+    "subject": "MATH",
+    "topic": "Complex numbers",
+    "question": "Find the product (3+2i)(4−i).\nA. 14+5i\nB. 10+5i\nC. 14+11i\nD. 12−2i",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-48",
+    "subject": "MATH",
+    "topic": "Analytic geometry",
+    "question": "Find the distance between points (−2,1) and (4,9).\nA. 14\nB. 8\nC. 6\nD. 10",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-49",
+    "subject": "MATH",
+    "topic": "Sequences",
+    "question": "An arithmetic sequence has first term 7 and common difference 4. Find the 12th term.\nA. 51\nB. 55\nC. 44\nD. 48",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-50",
+    "subject": "MATH",
+    "topic": "Differential equations",
+    "question": "Solve y′=3y with y(0)=2. Evaluate y at x=ln(2)/3.\nA. 6\nB. 4\nC. 2\nD. 8",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-51",
+    "subject": "MATH",
+    "topic": "Trigonometry",
+    "question": "A right triangle has hypotenuse 13 cm and one leg 5 cm. Determine the other leg.\nA. 8 cm\nB. 18 cm\nC. 10 cm\nD. 12 cm",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-52",
+    "subject": "MATH",
+    "topic": "Combinatorics",
+    "question": "How many distinct committees of 3 can be selected from 8 people, with order irrelevant?\nA. 336\nB. 24\nC. 56\nD. 21",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-53",
+    "subject": "MATH",
+    "topic": "Algebra",
+    "question": "Find the positive root of x²−5x−14=0.\nA. 2\nB. 7\nC. −2\nD. 14",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-54",
+    "subject": "MATH",
+    "topic": "Optimization",
+    "question": "A rectangle has perimeter 40 m. Determine its maximum possible area.\nA. 400 m²\nB. 80 m²\nC. 100 m²\nD. 200 m²",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-55",
+    "subject": "MATH",
+    "topic": "Numerical methods",
+    "question": "Using one Newton-Raphson iteration for f(x)=x²−10 from x₀=3, find x₁.\nA. 10/3\nB. 3\nC. 13/6\nD. 19/6",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2B-56",
+    "subject": "MATH",
+    "topic": "Linear algebra",
+    "question": "What is true of the eigenvalues of a real symmetric matrix?\nA. They are real\nB. They are all zero\nC. They are all positive\nD. They are always complex nonreal",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2B-57",
+    "subject": "MATH",
+    "topic": "Calculus",
+    "question": "If f is differentiable and f′(x)>0 throughout an interval, how does f behave there?\nA. Strictly decreases\nB. Strictly increases\nC. Is constant\nD. Must be periodic",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2B-58",
+    "subject": "MATH",
+    "topic": "Probability",
+    "question": "If two events are mutually exclusive and both have positive probability, can they be independent?\nA. Yes, always\nB. Only if their probabilities are equal\nC. Only if their union has probability 1\nD. No",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2B-59",
+    "subject": "MATH",
+    "topic": "Complex numbers",
+    "question": "Which quantity equals the modulus of a+bi for real a,b?\nA. a+b\nB. a²+b²\nC. √(a²+b²)\nD. a−b",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2B-60",
+    "subject": "MATH",
+    "topic": "Limits",
+    "question": "What is lim as x→0 of sin(x)/x when x is measured in radians?\nA. 1\nB. 0\nC. ∞\nD. −1",
+    "kind": "THEORY"
+  }
+]

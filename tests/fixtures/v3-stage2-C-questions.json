@@ -1,0 +1,422 @@
+[
+  {
+    "id": "S2C-01",
+    "subject": "EE",
+    "topic": "Kirchhoff circuit",
+    "question": "Two ideal voltage sources, 36 V and 12 V, oppose each other in a single closed series loop with resistances 3 Ω and 5 Ω. Find the magnitude of loop current.\nA. 6 A\nB. 4.5 A\nC. 8 A\nD. 3 A",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-02",
+    "subject": "EE",
+    "topic": "Three-phase power",
+    "question": "A balanced wye-connected load has 230 V RMS across each phase, phase current 10 A RMS, and power factor 0.8 lagging. Find total real power.\nA. 1840 W\nB. 5520 W\nC. 3186.97 W\nD. 6900 W",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-03",
+    "subject": "EE",
+    "topic": "Transformer ratio",
+    "question": "An ideal transformer receives 480 V RMS on a 600-turn winding and supplies a 150-turn winding. Calculate output RMS voltage.\nA. 120 V\nB. 1920 V\nC. 240 V\nD. 80 V",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-04",
+    "subject": "EE",
+    "topic": "Induction machines",
+    "question": "An 8-pole, 60 Hz motor has rotor electrical frequency 3 Hz. Determine mechanical rotor speed.\nA. 900 rpm\nB. 870 rpm\nC. 855 rpm\nD. 45 rpm",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-05",
+    "subject": "EE",
+    "topic": "Synchronous generator",
+    "question": "A three-phase alternator supplies 400 V line-to-line and 25 A line current. Determine apparent power in kVA to nearest 0.01 kVA.\nA. 10.00 kVA\nB. 30.00 kVA\nC. 5.77 kVA\nD. 17.32 kVA",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-06",
+    "subject": "EE",
+    "topic": "DC motor",
+    "question": "A DC motor consumes 18 kW electrical input and loses 2.4 kW altogether. Determine efficiency to nearest 0.01%.\nA. 13.33 %\nB. 75 %\nC. 86.67 %\nD. 88.24 %",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-07",
+    "subject": "EE",
+    "topic": "AC impedance",
+    "question": "A series circuit has R=20 Ω, X_L=45 Ω and X_C=24 Ω. Find impedance magnitude.\nA. 29 Ω\nB. 89 Ω\nC. 41 Ω\nD. 21 Ω",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-08",
+    "subject": "EE",
+    "topic": "Inductor energy",
+    "question": "An ideal 80 mH inductor carries 5 A DC. Determine stored magnetic energy.\nA. 2 J\nB. 1 J\nC. 0.2 J\nD. 1000 J",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-09",
+    "subject": "EE",
+    "topic": "Transmission line",
+    "question": "A 25 km two-wire DC feeder has resistance 0.04 Ω/km per conductor and supplies 35 A. Calculate the loop voltage drop, ignoring all other effects.\nA. 35 V\nB. 1.4 V\nC. 17.5 V\nD. 70 V",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-10",
+    "subject": "EE",
+    "topic": "Base current",
+    "question": "On a balanced three-phase system, the base apparent power is 6.6 MVA and base voltage is 11 kV line-to-line. Compute base line current to nearest 0.01 A.\nA. 346.41 A\nB. 600.00 A\nC. 200.00 A\nD. 1039.23 A",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-11",
+    "subject": "EE",
+    "topic": "BJT",
+    "question": "A BJT in forward-active operation has emitter current 6.06 mA and base current 60 µA. Determine collector current.\nA. 6.12 mA\nB. 6.00 mA\nC. 0.06 mA\nD. 6060 mA",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-12",
+    "subject": "EE",
+    "topic": "Voltage divider",
+    "question": "A 20 V ideal source feeds two 2 kΩ resistors in series. A 2 kΩ load is connected across the lower resistor. Find loaded output voltage to nearest 0.01 V.\nA. 10 V\nB. 13.33 V\nC. 6.67 V\nD. 5 V",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-13",
+    "subject": "EE",
+    "topic": "Capacitor discharge",
+    "question": "An initially charged capacitor at 18 V discharges through an ideal resistor. Find its voltage after two time constants, nearest 0.001 V.\nA. 6.622 V\nB. 2.436 V\nC. 15.564 V\nD. 9 V",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-14",
+    "subject": "EE",
+    "topic": "Measurement",
+    "question": "A 1 mA full-scale moving-coil movement has resistance 100 Ω. Determine the parallel shunt required to extend it to 11 mA full scale.\nA. 1000 Ω\nB. 9.09 Ω\nC. 11 Ω\nD. 10 Ω",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-15",
+    "subject": "EE",
+    "topic": "Faraday law",
+    "question": "A 200-turn coil has sinusoidal flux with peak 2 mWb through each turn at 50 Hz. Find induced RMS emf, nearest 0.01 V.\nA. 125.66 V\nB. 62.83 V\nC. 88.86 V\nD. 44.43 V",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-16",
+    "subject": "EE",
+    "topic": "Phase relationships",
+    "question": "In a balanced positive-sequence three-phase system, what is the magnitude of the angular separation between successive phase voltages?\nA. 120 degrees\nB. 90 degrees\nC. 60 degrees\nD. 180 degrees",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2C-17",
+    "subject": "EE",
+    "topic": "Fault protection",
+    "question": "Which is the purpose of a fuse in a correctly designed circuit?\nA. Raise supply frequency\nB. Improve voltage regulation in normal operation\nC. Store short-circuit energy indefinitely\nD. Interrupt excessive current by melting its element",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2C-18",
+    "subject": "EE",
+    "topic": "Electrical machines",
+    "question": "In a squirrel-cage induction motor under load, why is there nonzero slip?\nA. The rotor rotates synchronously to induce maximum current\nB. Slip is required only to increase supply voltage\nC. Relative motion produces rotor induced currents and torque\nD. The stator current must be DC",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2C-19",
+    "subject": "EE",
+    "topic": "Semiconductors",
+    "question": "What is the dominant charge-carrier type in n-type semiconductor material?\nA. Electrons\nB. Holes\nC. Protons\nD. Neutrons",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2C-20",
+    "subject": "EE",
+    "topic": "Power factor",
+    "question": "For a linear inductive load, what does a correctly sized parallel capacitor bank compensate?\nA. Real energy consumed by resistance\nB. Lagging reactive power\nC. Supply frequency deviation\nD. All conductor resistance",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2C-21",
+    "subject": "ESAS",
+    "topic": "Break-even analysis",
+    "question": "A manufacturer has monthly fixed costs of ₱48,000. Each unit sells for ₱140; variable cost is ₱100 per unit. Find break-even monthly sales volume.\nA. 480 units\nB. 343 units\nC. 1200 units\nD. 4800 units",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-22",
+    "subject": "ESAS",
+    "topic": "Compound interest",
+    "question": "An investment of ₱20,000 earns 5% annually compounded once per year for 2 years. Determine its ending value.\nA. 22050 PHP\nB. 22000 PHP\nC. 21000 PHP\nD. 20050 PHP",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-23",
+    "subject": "ESAS",
+    "topic": "Fluid continuity",
+    "question": "An incompressible liquid flows at 2 m/s through a section with diameter 12 cm. A second section has diameter 6 cm. Find velocity there.\nA. 4 m/s\nB. 8 m/s\nC. 1 m/s\nD. 0.5 m/s",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-24",
+    "subject": "ESAS",
+    "topic": "Friction",
+    "question": "A 15 kg block slides at constant velocity across a horizontal surface with kinetic friction coefficient 0.2. Use g=10 m/s². Find the friction force magnitude.\nA. 3 N\nB. 75 N\nC. 150 N\nD. 30 N",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-25",
+    "subject": "ESAS",
+    "topic": "Thermodynamics",
+    "question": "A refrigerator removes 600 J from its cold space per cycle and consumes 240 J of work. Determine its refrigeration coefficient of performance.\nA. 0.4\nB. 2.5\nC. 3.5\nD. 1.5",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-26",
+    "subject": "ESAS",
+    "topic": "Heat conduction",
+    "question": "A plane slab of thickness 0.2 m, area 3 m², and thermal conductivity 0.8 W/(m·K) has a steady temperature difference of 20 K. Find heat transfer rate.\nA. 48 W\nB. 24 W\nC. 120 W\nD. 240 W",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-27",
+    "subject": "ESAS",
+    "topic": "Mechanics of materials",
+    "question": "A solid bar has cross-sectional area 400 mm² and axial tensile force 24 kN. Find average tensile normal stress.\nA. 6 MPa\nB. 600 MPa\nC. 60 MPa\nD. 0.06 MPa",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-28",
+    "subject": "ESAS",
+    "topic": "Projectile motion",
+    "question": "A ball is thrown vertically upward at 30 m/s; neglect drag and use g=10 m/s². Determine maximum height above the release point.\nA. 45 m\nB. 90 m\nC. 3 m\nD. 30 m",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-29",
+    "subject": "ESAS",
+    "topic": "Chemistry",
+    "question": "A solution contains 18 g of glucose (molar mass 180 g/mol) in 500 mL final volume. Find molarity.\nA. 0.2 mol/L\nB. 0.1 mol/L\nC. 2 mol/L\nD. 0.02 mol/L",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-30",
+    "subject": "ESAS",
+    "topic": "Physics",
+    "question": "A spring of constant 800 N/m is compressed by 0.15 m. Find elastic potential energy.\nA. 18 J\nB. 9 J\nC. 120 J\nD. 60 J",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-31",
+    "subject": "ESAS",
+    "topic": "Hydraulics",
+    "question": "At steady flow, a water pump raises 0.02 m³/s through a 12 m head. Use density 1000 kg/m³ and g=9.81 m/s²; neglect losses. Find hydraulic power.\nA. 196.2 W\nB. 588.6 W\nC. 2354400 W\nD. 2354.4 W",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-32",
+    "subject": "ESAS",
+    "topic": "Statics",
+    "question": "A simply supported 6 m massless beam has a 12 kN point load 2 m from its left support. Determine the right support reaction.\nA. 8 kN\nB. 6 kN\nC. 4 kN\nD. 12 kN",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-33",
+    "subject": "ESAS",
+    "topic": "Gas expansion",
+    "question": "An ideal gas undergoes isothermal expansion from 2 L at 300 kPa absolute to 5 L. Find final absolute pressure.\nA. 750 kPa\nB. 120 kPa\nC. 150 kPa\nD. 600 kPa",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-34",
+    "subject": "ESAS",
+    "topic": "Optics",
+    "question": "Light travels from vacuum into a medium with refractive index 1.5. Use vacuum light speed 3×10⁸ m/s. Find its speed in the medium.\nA. 2×10⁸ m/s\nB. 4.5×10⁸ m/s\nC. 1.5×10⁸ m/s\nD. 3×10⁸ m/s",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-35",
+    "subject": "ESAS",
+    "topic": "Engineering economics",
+    "question": "A machine earns ₱24,000 net cash inflow per year for 5 years, with zero salvage value. At zero discount rate, find total undiscounted net inflow.\nA. 24000 PHP\nB. 4800 PHP\nC. 144000 PHP\nD. 120000 PHP",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-36",
+    "subject": "ESAS",
+    "topic": "Thermodynamics",
+    "question": "Which state function remains unchanged after a system returns to exactly its original thermodynamic state?\nA. Total heat transferred over the cycle\nB. Total work done over the cycle\nC. Internal energy\nD. Path length",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2C-37",
+    "subject": "ESAS",
+    "topic": "Materials",
+    "question": "What is ductility?\nA. Ability to undergo substantial plastic deformation before fracture\nB. Ability to resist all elastic strain\nC. Ability to conduct heat\nD. Ability to prevent oxidation completely",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2C-38",
+    "subject": "ESAS",
+    "topic": "Physics",
+    "question": "In an inertial frame, what is the net force on an object moving in a straight line at constant velocity?\nA. Equal to its momentum\nB. Zero\nC. Equal to its weight in every direction\nD. Proportional to its speed alone",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2C-39",
+    "subject": "ESAS",
+    "topic": "Chemistry",
+    "question": "In an oxidation-reduction reaction, what does oxidation mean?\nA. Gain of electrons\nB. Gain of protons in every reaction\nC. Loss of electrons\nD. Loss of neutrons",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2C-40",
+    "subject": "ESAS",
+    "topic": "Economics",
+    "question": "What is a sunk cost in an engineering economic decision?\nA. A future cost that can still be avoided\nB. A project's salvage value\nC. A recurring future variable cost\nD. An irrecoverable past cost",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2C-41",
+    "subject": "MATH",
+    "topic": "Differential calculus",
+    "question": "Evaluate the derivative of ln(2x+1) at x=2.\nA. 2/5\nB. 1/5\nC. 2\nD. 5/2",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-42",
+    "subject": "MATH",
+    "topic": "Integral calculus",
+    "question": "Evaluate the definite integral of 3e^(3x) from 0 to ln(2)/3.\nA. 2\nB. 3\nC. 1\nD. 1/3",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-43",
+    "subject": "MATH",
+    "topic": "Simultaneous equations",
+    "question": "Solve 2x+3y=13 and x−y=1. Find x.\nA. 13/5\nB. 3\nC. 4\nD. 16/5",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-44",
+    "subject": "MATH",
+    "topic": "Matrix trace",
+    "question": "The square matrix has rows (3,1,0), (2,−4,7), and (0,5,9). Determine its trace.\nA. 12\nB. 8\nC. 23\nD. −8",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-45",
+    "subject": "MATH",
+    "topic": "Probability",
+    "question": "A bag contains 4 red and 6 blue balls. Two balls are drawn without replacement. Find the probability that both are red.\nA. 4/25\nB. 1/5\nC. 2/15\nD. 1/15",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-46",
+    "subject": "MATH",
+    "topic": "Statistics",
+    "question": "A sample consists of 3, 5, and 7. Find the sample variance, using denominator n−1.\nA. 8/3\nB. 2\nC. 8\nD. 4",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-47",
+    "subject": "MATH",
+    "topic": "Complex numbers",
+    "question": "Determine (5+5i)/(1+i).\nA. 5i\nB. 5\nC. 10\nD. 0",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-48",
+    "subject": "MATH",
+    "topic": "Analytic geometry",
+    "question": "Find the slope of a line perpendicular to the line 3x−4y=12.\nA. −4/3\nB. 3/4\nC. 4/3\nD. −3/4",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-49",
+    "subject": "MATH",
+    "topic": "Geometric sequence",
+    "question": "A geometric series has first term 3 and ratio 2. Find the sum of its first five terms.\nA. 48\nB. 93\nC. 96\nD. 63",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-50",
+    "subject": "MATH",
+    "topic": "Differential equations",
+    "question": "Solve y′+2y=0, y(0)=12. Find y at x=ln(3)/2.\nA. 36\nB. 12\nC. 4\nD. 1/4",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-51",
+    "subject": "MATH",
+    "topic": "Trigonometry",
+    "question": "A triangle has sides 7 and 9 enclosing a 60-degree angle. Find the third side, nearest 0.001.\nA. 8.185\nB. 16.000\nC. 10.258\nD. 2.000",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-52",
+    "subject": "MATH",
+    "topic": "Permutations",
+    "question": "How many ordered 3-position arrangements can be formed from 7 distinct objects without repetition?\nA. 35\nB. 343\nC. 21\nD. 210",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-53",
+    "subject": "MATH",
+    "topic": "Logarithms",
+    "question": "Solve log base 3 of (x−1)=4.\nA. 81\nB. 13\nC. 82\nD. 28",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-54",
+    "subject": "MATH",
+    "topic": "Optimization",
+    "question": "For f(x)=x²−12x+40 over all real x, find the minimum value.\nA. 40\nB. −4\nC. 6\nD. 4",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-55",
+    "subject": "MATH",
+    "topic": "Numerical methods",
+    "question": "Apply one bisection step to f(x)=x³−5 on [1,2]. What is the midpoint evaluated in that first step?\nA. 1.5\nB. 1.75\nC. 1.25\nD. 2",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2C-56",
+    "subject": "MATH",
+    "topic": "Linear algebra",
+    "question": "What is the rank of a 3×3 identity matrix?\nA. 0\nB. 3\nC. 1\nD. 9",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2C-57",
+    "subject": "MATH",
+    "topic": "Calculus",
+    "question": "What is represented by the definite integral of a velocity function with respect to time?\nA. Acceleration\nB. Average speed in all cases\nC. Signed displacement\nD. Instantaneous force",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2C-58",
+    "subject": "MATH",
+    "topic": "Probability",
+    "question": "For any event A, what is P(A complement)?\nA. 1−P(A)\nB. P(A)\nC. 1/P(A)\nD. P(A)²",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2C-59",
+    "subject": "MATH",
+    "topic": "Complex numbers",
+    "question": "For a nonzero complex number z, what is z multiplied by its complex conjugate?\nA. 2z\nB. 0\nC. i|z|\nD. |z|²",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2C-60",
+    "subject": "MATH",
+    "topic": "Series",
+    "question": "Which condition guarantees that the infinite geometric series with nonzero first term converges?\nA. Its common ratio is greater than 1\nB. The absolute value of its common ratio is less than 1\nC. Its common ratio equals 1\nD. Its common ratio is any real number",
+    "kind": "THEORY"
+  }
+]

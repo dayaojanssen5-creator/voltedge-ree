@@ -1,0 +1,347 @@
+[
+  {
+    "id": "S2C-01",
+    "key": "D",
+    "expected": "3 A",
+    "referenceValue": 3
+  },
+  {
+    "id": "S2C-02",
+    "key": "B",
+    "expected": "5520 W",
+    "referenceValue": 5520
+  },
+  {
+    "id": "S2C-03",
+    "key": "A",
+    "expected": "120 V",
+    "referenceValue": 120
+  },
+  {
+    "id": "S2C-04",
+    "key": "C",
+    "expected": "855 rpm",
+    "referenceValue": 855
+  },
+  {
+    "id": "S2C-05",
+    "key": "D",
+    "expected": "17.32 kVA",
+    "referenceValue": 17.32050807568877
+  },
+  {
+    "id": "S2C-06",
+    "key": "C",
+    "expected": "86.67 %",
+    "referenceValue": 86.66666666666667
+  },
+  {
+    "id": "S2C-07",
+    "key": "A",
+    "expected": "29 Ω",
+    "referenceValue": 29
+  },
+  {
+    "id": "S2C-08",
+    "key": "B",
+    "expected": "1 J",
+    "referenceValue": 1
+  },
+  {
+    "id": "S2C-09",
+    "key": "D",
+    "expected": "70 V",
+    "referenceValue": 70
+  },
+  {
+    "id": "S2C-10",
+    "key": "A",
+    "expected": "346.41 A",
+    "referenceValue": 346.41016151377545
+  },
+  {
+    "id": "S2C-11",
+    "key": "B",
+    "expected": "6.00 mA",
+    "referenceValue": 6
+  },
+  {
+    "id": "S2C-12",
+    "key": "C",
+    "expected": "6.67 V",
+    "referenceValue": 6.666666666666667
+  },
+  {
+    "id": "S2C-13",
+    "key": "B",
+    "expected": "2.436 V",
+    "referenceValue": 2.436035098259029
+  },
+  {
+    "id": "S2C-14",
+    "key": "D",
+    "expected": "10 Ω",
+    "referenceValue": 10.000000000000002
+  },
+  {
+    "id": "S2C-15",
+    "key": "C",
+    "expected": "88.86 V",
+    "referenceValue": 88.85765876316732
+  },
+  {
+    "id": "S2C-16",
+    "key": "A",
+    "expected": "120 degrees"
+  },
+  {
+    "id": "S2C-17",
+    "key": "D",
+    "expected": "Interrupt excessive current by melting its element"
+  },
+  {
+    "id": "S2C-18",
+    "key": "C",
+    "expected": "Relative motion produces rotor induced currents and torque"
+  },
+  {
+    "id": "S2C-19",
+    "key": "A",
+    "expected": "Electrons"
+  },
+  {
+    "id": "S2C-20",
+    "key": "B",
+    "expected": "Lagging reactive power"
+  },
+  {
+    "id": "S2C-21",
+    "key": "C",
+    "expected": "1200 units",
+    "referenceValue": 1200
+  },
+  {
+    "id": "S2C-22",
+    "key": "A",
+    "expected": "22050 PHP",
+    "referenceValue": 22050
+  },
+  {
+    "id": "S2C-23",
+    "key": "B",
+    "expected": "8 m/s",
+    "referenceValue": 8
+  },
+  {
+    "id": "S2C-24",
+    "key": "D",
+    "expected": "30 N",
+    "referenceValue": 30
+  },
+  {
+    "id": "S2C-25",
+    "key": "B",
+    "expected": "2.5",
+    "referenceValue": 2.5
+  },
+  {
+    "id": "S2C-26",
+    "key": "D",
+    "expected": "240 W",
+    "referenceValue": 240.00000000000003
+  },
+  {
+    "id": "S2C-27",
+    "key": "C",
+    "expected": "60 MPa",
+    "referenceValue": 60
+  },
+  {
+    "id": "S2C-28",
+    "key": "A",
+    "expected": "45 m",
+    "referenceValue": 45
+  },
+  {
+    "id": "S2C-29",
+    "key": "A",
+    "expected": "0.2 mol/L",
+    "referenceValue": 0.2
+  },
+  {
+    "id": "S2C-30",
+    "key": "B",
+    "expected": "9 J",
+    "referenceValue": 9
+  },
+  {
+    "id": "S2C-31",
+    "key": "D",
+    "expected": "2354.4 W",
+    "referenceValue": 2354.4
+  },
+  {
+    "id": "S2C-32",
+    "key": "C",
+    "expected": "4 kN",
+    "referenceValue": 4
+  },
+  {
+    "id": "S2C-33",
+    "key": "B",
+    "expected": "120 kPa",
+    "referenceValue": 120
+  },
+  {
+    "id": "S2C-34",
+    "key": "A",
+    "expected": "2×10⁸ m/s",
+    "referenceValue": 200000000
+  },
+  {
+    "id": "S2C-35",
+    "key": "D",
+    "expected": "120000 PHP",
+    "referenceValue": 120000
+  },
+  {
+    "id": "S2C-36",
+    "key": "C",
+    "expected": "Internal energy"
+  },
+  {
+    "id": "S2C-37",
+    "key": "A",
+    "expected": "Ability to undergo substantial plastic deformation before fracture"
+  },
+  {
+    "id": "S2C-38",
+    "key": "B",
+    "expected": "Zero"
+  },
+  {
+    "id": "S2C-39",
+    "key": "C",
+    "expected": "Loss of electrons"
+  },
+  {
+    "id": "S2C-40",
+    "key": "D",
+    "expected": "An irrecoverable past cost"
+  },
+  {
+    "id": "S2C-41",
+    "key": "A",
+    "expected": "2/5",
+    "referenceValue": 0.4
+  },
+  {
+    "id": "S2C-42",
+    "key": "C",
+    "expected": "1",
+    "referenceValue": 1
+  },
+  {
+    "id": "S2C-43",
+    "key": "D",
+    "expected": "16/5",
+    "referenceValue": 3.2
+  },
+  {
+    "id": "S2C-44",
+    "key": "B",
+    "expected": "8",
+    "referenceValue": 8
+  },
+  {
+    "id": "S2C-45",
+    "key": "C",
+    "expected": "2/15",
+    "referenceValue": 0.13333333333333336
+  },
+  {
+    "id": "S2C-46",
+    "key": "D",
+    "expected": "4",
+    "referenceValue": 4
+  },
+  {
+    "id": "S2C-47",
+    "key": "B",
+    "expected": "5",
+    "referenceValue": 5
+  },
+  {
+    "id": "S2C-48",
+    "key": "A",
+    "expected": "−4/3",
+    "referenceValue": -1.3333333333333333
+  },
+  {
+    "id": "S2C-49",
+    "key": "B",
+    "expected": "93",
+    "referenceValue": 93
+  },
+  {
+    "id": "S2C-50",
+    "key": "C",
+    "expected": "4",
+    "referenceValue": 4
+  },
+  {
+    "id": "S2C-51",
+    "key": "A",
+    "expected": "8.185",
+    "referenceValue": 8.185352771872449
+  },
+  {
+    "id": "S2C-52",
+    "key": "D",
+    "expected": "210",
+    "referenceValue": 210
+  },
+  {
+    "id": "S2C-53",
+    "key": "C",
+    "expected": "82",
+    "referenceValue": 82
+  },
+  {
+    "id": "S2C-54",
+    "key": "D",
+    "expected": "4",
+    "referenceValue": 4
+  },
+  {
+    "id": "S2C-55",
+    "key": "A",
+    "expected": "1.5",
+    "referenceValue": 1.5
+  },
+  {
+    "id": "S2C-56",
+    "key": "B",
+    "expected": "3"
+  },
+  {
+    "id": "S2C-57",
+    "key": "C",
+    "expected": "Signed displacement"
+  },
+  {
+    "id": "S2C-58",
+    "key": "A",
+    "expected": "1−P(A)"
+  },
+  {
+    "id": "S2C-59",
+    "key": "D",
+    "expected": "|z|²"
+  },
+  {
+    "id": "S2C-60",
+    "key": "B",
+    "expected": "The absolute value of its common ratio is less than 1"
+  }
+]
