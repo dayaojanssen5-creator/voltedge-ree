@@ -11,7 +11,7 @@ export default async function handler(req,res){
     if(!u.ok)return res.status(401).json({error:'Sign in required'});
     const user=await u.json();
     if(!user.id)return res.status(401).json({error:'Sign in required'});
-    const body=typeof req.body==='string'?JSON.parse(req.body):req.body;
+    let body;try{body=typeof req.body==='string'?JSON.parse(req.body):req.body;}catch{return res.status(400).json({error:'Invalid JSON'});}
     const action=body?.action;
     if(!['start','resume','answer'].includes(action))return res.status(400).json({error:'Invalid action'});
     if(action==='start'&&!['EE','ESAS','Math'].includes(body.subject))return res.status(400).json({error:'Invalid subject'});

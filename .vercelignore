@@ -1,0 +1,8 @@
+# Review artifacts and local tooling are not production static assets.
+/tests/
+/docs/
+/.github/
+*.test.js
+*.test.mjs
+*.spec.js
+*.spec.mjs

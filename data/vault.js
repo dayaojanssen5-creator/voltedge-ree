@@ -5156,3 +5156,6 @@ const vaultData = [
     "trap": "Do not use interpolation outside bracketing interval without labeling extrapolation."
   }
 ];
+
+// App-side lazy installation; server reference parser still reads the original array.
+globalThis.veAcceptVaultData?.(vaultData);

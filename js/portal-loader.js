@@ -1,10 +1,39 @@
 (async function(){
+  const scripts=new Map();
+  function loadScript(src){
+    if(scripts.has(src))return scripts.get(src);
+    const task=new Promise((resolve,reject)=>{
+      const tag=document.createElement('script');tag.src=src;
+      tag.onload=()=>resolve();
+      tag.onerror=()=>{tag.remove();reject(new Error('Could not load '+src));};
+      document.body.append(tag);
+    }).catch(err=>{scripts.delete(src);throw err;});
+    scripts.set(src,task);return task;
+  }
+  let vaultPromise;
+  globalThis.veVaultReady=false;
+  globalThis.veEnsureVault=()=>{
+    if(vaultPromise)return vaultPromise;
+    vaultPromise=Promise.all([
+      loadScript('/data/vault.js?v=preflight-1'),
+      ...['ee','esas','math'].map(cat=>loadScript('/data/formula-guides/'+cat+'.js?v=persistent-timer-1')),
+      loadScript('/js/formula-guide-renderer.js?v=persistent-timer-1')
+    ]).then(()=>{globalThis.veVaultReady=true;}).catch(error=>{vaultPromise=null;throw error;});
+    return vaultPromise;
+  };
   try{
-    const views=await Promise.all(['/views/quiz.html?v=owner-mock-1','/views/mock-exam.html?v=quiz-reopen-1'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('View unavailable');return r.text();}));
-    for(let i=0;i<views.length;i++){const t=document.createElement('template');t.innerHTML=views[i].trim();const expected=i?'tab-mock':'tab-quiz';if(t.content.firstElementChild?.id!==expected)throw Error('Invalid view');document.getElementById(i?'ve-mock-mount':'ve-quiz-mount').replaceWith(t.content);}
-    const loadScript=src=>new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=reject;document.body.append(tag);});
-    await Promise.all(['/data/formula-guides/ee.js','/data/formula-guides/esas.js','/data/formula-guides/math.js','/js/formula-guide-renderer.js'].map(src=>loadScript(src+'?v=persistent-timer-1')));
-    for(const src of ['/data/vault.js?v=source-review-1','/js/scan-access.js?v=owner-scan-lock-1','/js/app.js?v=secure-owner-quiz-1','/js/owner-users.js','/js/board-pilot.js?v=quiz-reopen-1','/js/mock-monitor.js?v=owner-mock-1'])await new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=reject;document.body.append(tag);});
-    setInterval(()=>{const u=getActiveUser();if(u&&veExpireDeck(u)){persistUserProfile(u).catch(()=>{});renderExerciseQuestions(u);}},30000);
-  }catch(e){console.error(e);const msg=document.getElementById('ve-session-message');if(msg)msg.textContent='Could not load VoltEdge. Check your connection and reload.';document.querySelector('.ve-session-spinner')?.setAttribute('hidden','');const actions=document.getElementById('ve-session-actions');if(actions){actions.hidden=false;actions.querySelectorAll('button')[1]?.remove();}}
+    await loadScript('/js/scan-access.js?v=owner-scan-lock-1');
+    await loadScript('/js/app.js?v=preflight-1');
+    // Optional modules cannot prevent sign-in or Home from rendering.
+    for(const [src,ready] of [
+      ['/js/owner-users.js',()=>{}],
+      ['/js/board-pilot.js?v=preflight-1',()=>globalThis.veShowBoardPilot?.()],
+      ['/js/mock-monitor.js?v=owner-mock-1',()=>globalThis.veRefreshMockMonitor?.()]
+    ])loadScript(src).then(ready).catch(error=>console.warn('Optional section unavailable:',error.message));
+    setInterval(()=>{const u=getActiveUser();if(u&&veExpireDeck(u)){persistUserProfile(u).catch(()=>{});updateExerciseProgressUI(u);if(!document.getElementById('tab-quiz')?.classList.contains('hidden'))renderExerciseQuestions(u);}},30000);
+  }catch(error){
+    console.error(error);const msg=document.getElementById('ve-session-message');if(msg)msg.textContent='Could not load VoltEdge. Check your connection and reload.';
+    document.querySelector('.ve-session-spinner')?.setAttribute('hidden','');
+    const actions=document.getElementById('ve-session-actions');if(actions){actions.hidden=false;actions.querySelectorAll('button')[1]?.remove();}
+  }
 })();
