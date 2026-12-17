@@ -1,0 +1,302 @@
+[
+  {
+    "id": "S2A-01",
+    "key": "B",
+    "expected": "5 A"
+  },
+  {
+    "id": "S2A-02",
+    "key": "B",
+    "expected": "19.78141 kW"
+  },
+  {
+    "id": "S2A-03",
+    "key": "B",
+    "expected": "15.24405 kvar"
+  },
+  {
+    "id": "S2A-04",
+    "key": "C",
+    "expected": "97.56098 %"
+  },
+  {
+    "id": "S2A-05",
+    "key": "D",
+    "expected": "1.8 Hz"
+  },
+  {
+    "id": "S2A-06",
+    "key": "A",
+    "expected": "50 Hz"
+  },
+  {
+    "id": "S2A-07",
+    "key": "C",
+    "expected": "230.2 V"
+  },
+  {
+    "id": "S2A-08",
+    "key": "D",
+    "expected": "9 A"
+  },
+  {
+    "id": "S2A-09",
+    "key": "D",
+    "expected": "190.35 mJ"
+  },
+  {
+    "id": "S2A-10",
+    "key": "C",
+    "expected": "14.46125 kW"
+  },
+  {
+    "id": "S2A-11",
+    "key": "B",
+    "expected": "47.61 Ω"
+  },
+  {
+    "id": "S2A-12",
+    "key": "C",
+    "expected": "3.612 mA"
+  },
+  {
+    "id": "S2A-13",
+    "key": "A",
+    "expected": "7.585447 V"
+  },
+  {
+    "id": "S2A-14",
+    "key": "D",
+    "expected": "9920 Ω"
+  },
+  {
+    "id": "S2A-15",
+    "key": "B",
+    "expected": "17.5 V"
+  },
+  {
+    "id": "S2A-16",
+    "key": "C",
+    "expected": "Currents entering and leaving the zone after compensation"
+  },
+  {
+    "id": "S2A-17",
+    "key": "C",
+    "expected": "Current lags by 90 degrees"
+  },
+  {
+    "id": "S2A-18",
+    "key": "B",
+    "expected": "Reduce eddy current loss"
+  },
+  {
+    "id": "S2A-19",
+    "key": "B",
+    "expected": "They are equal"
+  },
+  {
+    "id": "S2A-20",
+    "key": "D",
+    "expected": "Provide a path for inductive current when the switch opens"
+  },
+  {
+    "id": "S2A-21",
+    "key": "D",
+    "expected": "25000 PHP/year"
+  },
+  {
+    "id": "S2A-22",
+    "key": "B",
+    "expected": "55913.29 PHP"
+  },
+  {
+    "id": "S2A-23",
+    "key": "A",
+    "expected": "3.6 m/s"
+  },
+  {
+    "id": "S2A-24",
+    "key": "A",
+    "expected": "2.5475 m/s²"
+  },
+  {
+    "id": "S2A-25",
+    "key": "A",
+    "expected": "40.38462 %"
+  },
+  {
+    "id": "S2A-26",
+    "key": "A",
+    "expected": "700 W"
+  },
+  {
+    "id": "S2A-27",
+    "key": "C",
+    "expected": "58.94628 MPa"
+  },
+  {
+    "id": "S2A-28",
+    "key": "A",
+    "expected": "58.8 m"
+  },
+  {
+    "id": "S2A-29",
+    "key": "D",
+    "expected": "0.8 mol/L"
+  },
+  {
+    "id": "S2A-30",
+    "key": "C",
+    "expected": "25.2 J"
+  },
+  {
+    "id": "S2A-31",
+    "key": "C",
+    "expected": "122.17 kPa"
+  },
+  {
+    "id": "S2A-32",
+    "key": "A",
+    "expected": "5.142857 kN"
+  },
+  {
+    "id": "S2A-33",
+    "key": "C",
+    "expected": "252 kPa"
+  },
+  {
+    "id": "S2A-34",
+    "key": "B",
+    "expected": "20 cm"
+  },
+  {
+    "id": "S2A-35",
+    "key": "C",
+    "expected": "10000 PHP"
+  },
+  {
+    "id": "S2A-36",
+    "key": "A",
+    "expected": "Specific enthalpy"
+  },
+  {
+    "id": "S2A-37",
+    "key": "A",
+    "expected": "Ratio of normal stress to normal strain"
+  },
+  {
+    "id": "S2A-38",
+    "key": "A",
+    "expected": "Prevent unintended energization or release of stored energy"
+  },
+  {
+    "id": "S2A-39",
+    "key": "C",
+    "expected": "pH 3"
+  },
+  {
+    "id": "S2A-40",
+    "key": "A",
+    "expected": "Present value decreases"
+  },
+  {
+    "id": "S2A-41",
+    "key": "D",
+    "expected": "83"
+  },
+  {
+    "id": "S2A-42",
+    "key": "A",
+    "expected": "78"
+  },
+  {
+    "id": "S2A-43",
+    "key": "C",
+    "expected": "-15"
+  },
+  {
+    "id": "S2A-44",
+    "key": "A",
+    "expected": "8"
+  },
+  {
+    "id": "S2A-45",
+    "key": "D",
+    "expected": "0.1111111"
+  },
+  {
+    "id": "S2A-46",
+    "key": "C",
+    "expected": "3.577709"
+  },
+  {
+    "id": "S2A-47",
+    "key": "C",
+    "expected": "5.813777"
+  },
+  {
+    "id": "S2A-48",
+    "key": "A",
+    "expected": "5.2"
+  },
+  {
+    "id": "S2A-49",
+    "key": "C",
+    "expected": "-66"
+  },
+  {
+    "id": "S2A-50",
+    "key": "A",
+    "expected": "7.529855"
+  },
+  {
+    "id": "S2A-51",
+    "key": "D",
+    "expected": "12.28821 cm"
+  },
+  {
+    "id": "S2A-52",
+    "key": "C",
+    "expected": "126"
+  },
+  {
+    "id": "S2A-53",
+    "key": "A",
+    "expected": "79"
+  },
+  {
+    "id": "S2A-54",
+    "key": "B",
+    "expected": "169 m²"
+  },
+  {
+    "id": "S2A-55",
+    "key": "A",
+    "expected": "3.666667"
+  },
+  {
+    "id": "S2A-56",
+    "key": "C",
+    "expected": "Its determinant is nonzero"
+  },
+  {
+    "id": "S2A-57",
+    "key": "B",
+    "expected": "Its first derivative is zero"
+  },
+  {
+    "id": "S2A-58",
+    "key": "B",
+    "expected": "P(A∩B)=P(A)P(B)"
+  },
+  {
+    "id": "S2A-59",
+    "key": "B",
+    "expected": "a−bi"
+  },
+  {
+    "id": "S2A-60",
+    "key": "C",
+    "expected": "|r|<1"
+  }
+]

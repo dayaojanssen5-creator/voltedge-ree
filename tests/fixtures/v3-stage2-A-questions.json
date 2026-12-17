@@ -1,0 +1,422 @@
+[
+  {
+    "id": "S2A-01",
+    "subject": "EE",
+    "topic": "DC networks",
+    "question": "A 15 ohm resistor is in series with a parallel combination of 12 ohm and 18 ohm resistors. A 111 V DC source feeds the network. Find the total current.\nA. 3.7 A\nB. 5 A\nC. 9.25 A\nD. 7.4 A",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-02",
+    "subject": "EE",
+    "topic": "AC power",
+    "question": "A balanced three-phase load draws 32 A line current from a 415 V line-to-line supply at 0.86 lagging power factor. Determine total real power.\nA. 23.00163 kW\nB. 19.78141 kW\nC. 11.4208 kW\nD. 34.2624 kW",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-03",
+    "subject": "EE",
+    "topic": "Power factor correction",
+    "question": "A 24 kW load has lagging power factor 0.72. Find the capacitive reactive power required to improve its power factor to 0.95 lagging.\nA. 5.52 kvar\nB. 15.24405 kvar\nC. 23.13247 kvar\nD. 7.888419 kvar",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-04",
+    "subject": "EE",
+    "topic": "Transformer efficiency",
+    "question": "A 40 kVA transformer operates at 75% rated load and 0.8 power factor. Core loss is 240 W and full-load copper loss is 640 W. Determine efficiency.\nA. 96.46302 %\nB. 97.08738 %\nC. 97.56098 %\nD. 98.03922 %",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-05",
+    "subject": "EE",
+    "topic": "Induction motor",
+    "question": "A 6-pole, 60 Hz induction motor operates at 1164 rpm. Calculate the rotor electrical frequency.\nA. 36 Hz\nB. 3.6 Hz\nC. 58.2 Hz\nD. 1.8 Hz",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-06",
+    "subject": "EE",
+    "topic": "Synchronous generator",
+    "question": "An 8-pole alternator runs at 750 rpm. Determine the electrical frequency.\nA. 50 Hz\nB. 25 Hz\nC. 60 Hz\nD. 100 Hz",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-07",
+    "subject": "EE",
+    "topic": "DC machine",
+    "question": "A 240 V DC shunt motor takes armature current 28 A. Armature resistance is 0.35 ohm. Neglect brush drop. Find the back emf.\nA. 249.8 V\nB. 9.8 V\nC. 230.2 V\nD. 230 V",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-08",
+    "subject": "EE",
+    "topic": "Series RLC",
+    "question": "A series circuit has resistance 16 ohm, inductive reactance 29 ohm and capacitive reactance 17 ohm. Find RMS current for 180 V RMS.\nA. 15 A\nB. 11.25 A\nC. 3.695857 A\nD. 9 A",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-09",
+    "subject": "EE",
+    "topic": "Capacitors",
+    "question": "A 47 microfarad capacitor is initially charged to 90 V. Find its stored energy in millijoules.\nA. 190350 mJ\nB. 2.115 mJ\nC. 380.7 mJ\nD. 190.35 mJ",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-10",
+    "subject": "EE",
+    "topic": "Transmission lines",
+    "question": "A balanced three-phase line delivers 1.8 MW at 13.8 kV line-to-line and unity power factor. Each phase conductor has resistance 0.85 ohm. Calculate total copper loss.\nA. 43.38374 kW\nB. 4.820416 kW\nC. 14.46125 kW\nD. 1530 kW",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-11",
+    "subject": "EE",
+    "topic": "Per unit",
+    "question": "A three-phase system has a base of 25 MVA and 34.5 kV line-to-line. Find its base impedance.\nA. 1.38 Ω\nB. 47.61 Ω\nC. 0.02100399 Ω\nD. 15.87 Ω",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-12",
+    "subject": "EE",
+    "topic": "Electronics",
+    "question": "A BJT in forward-active operation has beta 85 and base current 42 microamperes. Determine emitter current.\nA. 0.042 mA\nB. 3.57 mA\nC. 3.612 mA\nD. 3612 mA",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-13",
+    "subject": "EE",
+    "topic": "RC transient",
+    "question": "A 6.8 kiloohm resistor charges a 33 microfarad capacitor from a 12 V ideal step, initially uncharged. What is capacitor voltage after one time constant?\nA. 7.585447 V\nB. 4.414553 V\nC. 12 V\nD. 6 V",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-14",
+    "subject": "EE",
+    "topic": "Electrical measurement",
+    "question": "A 0–1 mA movement with internal resistance 80 ohm is converted into a 0–10 V voltmeter. Find the series multiplier resistance.\nA. 10000 Ω\nB. 80 Ω\nC. 10080 Ω\nD. 9920 Ω",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-15",
+    "subject": "EE",
+    "topic": "Magnetics",
+    "question": "A 350-turn coil links a uniform flux that changes from 0.9 mWb to 0.2 mWb in 14 ms. Find magnitude of average induced voltage.\nA. 22.5 V\nB. 17.5 V\nC. 17500 V\nD. 0.05 V",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-16",
+    "subject": "EE",
+    "topic": "Protection",
+    "question": "Which quantity does a conventional differential relay compare for a protected transformer zone?\nA. Only system frequency\nB. Only terminal voltage magnitude\nC. Currents entering and leaving the zone after compensation\nD. Only ambient temperature",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2A-17",
+    "subject": "EE",
+    "topic": "AC fundamentals",
+    "question": "For an ideal inductor in sinusoidal steady state, what is the phase of current relative to voltage?\nA. Current is in phase\nB. Current leads by 90 degrees\nC. Current lags by 90 degrees\nD. Current lags by 180 degrees",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2A-18",
+    "subject": "EE",
+    "topic": "Machines",
+    "question": "What is the principal reason laminations are used in an AC machine iron core?\nA. Eliminate copper loss\nB. Reduce eddy current loss\nC. Increase winding resistance\nD. Eliminate mechanical friction",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2A-19",
+    "subject": "EE",
+    "topic": "Power systems",
+    "question": "In a balanced star-connected load, how does line current relate to phase current?\nA. Line current is √3 times phase current\nB. They are equal\nC. Line current is zero\nD. Phase current is three times line current",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2A-20",
+    "subject": "EE",
+    "topic": "Semiconductors",
+    "question": "What is the ideal function of a flyback diode across a DC relay coil?\nA. Increase steady-state supply voltage\nB. Multiply relay switching frequency\nC. Block normal coil energization permanently\nD. Provide a path for inductive current when the switch opens",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2A-21",
+    "subject": "ESAS",
+    "topic": "Engineering economics",
+    "question": "A machine costs ₱180,000 today and has estimated salvage of ₱30,000 after 6 years. Find annual straight-line depreciation.\nA. 35000 PHP/year\nB. 30000 PHP/year\nC. 15000 PHP/year\nD. 25000 PHP/year",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-22",
+    "subject": "ESAS",
+    "topic": "Compound interest",
+    "question": "A deposit of ₱46,000 earns 5% effective annual interest for 4 years with no withdrawals. Find the accumulated amount.\nA. 37844.31 PHP\nB. 55913.29 PHP\nC. 55200 PHP\nD. 48300 PHP",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-23",
+    "subject": "ESAS",
+    "topic": "Fluid mechanics",
+    "question": "Water flows steadily in a full circular pipe. Diameter reduces from 120 mm to 80 mm. Upstream mean speed is 1.6 m/s. Find downstream mean speed.\nA. 3.6 m/s\nB. 1.6 m/s\nC. 0.7111111 m/s\nD. 2.4 m/s",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-24",
+    "subject": "ESAS",
+    "topic": "Mechanics",
+    "question": "A 24 kg crate on a horizontal surface is pulled horizontally with 120 N. Kinetic friction coefficient is 0.25 and g=9.81 m/s². Find acceleration.\nA. 2.5475 m/s²\nB. 7.4525 m/s²\nC. 2.4525 m/s²\nD. 5 m/s²",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-25",
+    "subject": "ESAS",
+    "topic": "Thermodynamics",
+    "question": "An ideal heat engine operates between reservoirs at 520 K and 310 K. Find its maximum thermal efficiency.\nA. 40.38462 %\nB. 67.74194 %\nC. 59.61538 %\nD. 100 %",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-26",
+    "subject": "ESAS",
+    "topic": "Heat transfer",
+    "question": "A flat wall is 0.12 m thick, has area 3 m² and thermal conductivity 0.8 W/(m·K). Its faces are 60°C and 25°C. Find steady one-dimensional heat transfer rate.\nA. 700 W\nB. 10.08 W\nC. 233.3333 W\nD. 291.6667 W",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-27",
+    "subject": "ESAS",
+    "topic": "Stress",
+    "question": "A solid circular steel rod of diameter 18 mm carries a concentric tensile load of 15 kN. Determine average normal stress.\nA. 265.2582 MPa\nB. 46.2963 MPa\nC. 58.94628 MPa\nD. 14.73657 MPa",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-28",
+    "subject": "ESAS",
+    "topic": "Kinematics",
+    "question": "A vehicle starts from rest and accelerates uniformly at 2.4 m/s² for 7 seconds. Find distance traveled.\nA. 58.8 m\nB. 16.8 m\nC. 8.4 m\nD. 117.6 m",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-29",
+    "subject": "ESAS",
+    "topic": "Chemistry",
+    "question": "A solution contains 0.36 mol of solute in a final solution volume of 450 mL. Calculate molarity.\nA. 0.162 mol/L\nB. 1250 mol/L\nC. 0.0008 mol/L\nD. 0.8 mol/L",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-30",
+    "subject": "ESAS",
+    "topic": "Physics",
+    "question": "A 0.35 kg object moves at 12 m/s. Find kinetic energy.\nA. 4.2 J\nB. 50.4 J\nC. 25.2 J\nD. 2.1 J",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-31",
+    "subject": "ESAS",
+    "topic": "Hydrostatics",
+    "question": "A tank contains oil of density 830 kg/m³ open to atmosphere. At 2.6 m below its surface, what is the absolute pressure if atmospheric pressure is 101 kPa and g=9.81 m/s²?\nA. 103.158 kPa\nB. 21.16998 kPa\nC. 122.17 kPa\nD. 79.83002 kPa",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-32",
+    "subject": "ESAS",
+    "topic": "Statics",
+    "question": "A simply supported beam of span 7 m carries a downward 18 kN point load 2 m from the left support. Find the right support reaction.\nA. 5.142857 kN\nB. 18 kN\nC. 9 kN\nD. 12.85714 kN",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-33",
+    "subject": "ESAS",
+    "topic": "Ideal gas",
+    "question": "A rigid sealed vessel holds ideal gas at 180 kPa absolute and 300 K. Heating raises temperature to 420 K. Find new absolute pressure.\nA. 120 kPa\nB. 128.5714 kPa\nC. 252 kPa\nD. 180 kPa",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-34",
+    "subject": "ESAS",
+    "topic": "Optics",
+    "question": "An object is 30 cm from a thin converging lens of focal length 12 cm. Find the real image distance.\nA. 42 cm\nB. 20 cm\nC. 18 cm\nD. 8.571429 cm",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-35",
+    "subject": "ESAS",
+    "topic": "Engineering economics",
+    "question": "A project requires ₱90,000 now and returns ₱110,000 exactly one year later, with no other cash flows. At a 10% annual discount rate, find net present value.\nA. 11000 PHP\nB. -10000 PHP\nC. 10000 PHP\nD. 20000 PHP",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-36",
+    "subject": "ESAS",
+    "topic": "Thermodynamics",
+    "question": "Which property remains constant during an ideal throttling process with negligible changes in kinetic and potential energy?\nA. Specific enthalpy\nB. Temperature in every fluid\nC. Specific volume\nD. Specific entropy",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2A-37",
+    "subject": "ESAS",
+    "topic": "Materials",
+    "question": "What does Young’s modulus describe in the linear elastic regime?\nA. Ratio of normal stress to normal strain\nB. Ratio of shear strain to normal stress\nC. Permanent strain after fracture\nD. Maximum stress before fracture",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2A-38",
+    "subject": "ESAS",
+    "topic": "Safety",
+    "question": "What is the primary purpose of lockout/tagout before electrical equipment maintenance?\nA. Prevent unintended energization or release of stored energy\nB. Increase normal operating voltage\nC. Replace verification of absence of voltage\nD. Measure load power factor",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2A-39",
+    "subject": "ESAS",
+    "topic": "Chemistry",
+    "question": "Which aqueous solution is acidic at 25°C?\nA. pH 7\nB. pH 9\nC. pH 3\nD. pH 12",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2A-40",
+    "subject": "ESAS",
+    "topic": "Engineering economics",
+    "question": "For equal future cash flows, what happens to their present value as the positive discount rate increases?\nA. Present value decreases\nB. Present value increases\nC. Present value becomes the undiscounted amount\nD. Present value stays constant",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2A-41",
+    "subject": "MATH",
+    "topic": "Differential calculus",
+    "question": "If f(x)=3x⁴−5x²+7x, find f′(2).\nA. 103\nB. 55\nC. 76\nD. 83",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-42",
+    "subject": "MATH",
+    "topic": "Integral calculus",
+    "question": "Evaluate the definite integral of 4x³−2x+3 from x=1 to x=3.\nA. 78\nB. 86\nC. 80\nD. 72",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-43",
+    "subject": "MATH",
+    "topic": "Linear algebra",
+    "question": "Find the determinant of the matrix with rows (3,−2,1), (4,1,0), and (2,5,−3).\nA. 33\nB. 15\nC. -15\nD. -33",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-44",
+    "subject": "MATH",
+    "topic": "Eigenvalues",
+    "question": "Find the larger eigenvalue of the matrix with rows (7,2) and (3,2).\nA. 8\nB. 7\nC. 9\nD. 1",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-45",
+    "subject": "MATH",
+    "topic": "Probability",
+    "question": "Two fair six-sided dice are rolled independently. What is the probability their sum equals 9?\nA. 0.1388889\nB. 0.08333333\nC. 0.1666667\nD. 0.1111111",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-46",
+    "subject": "MATH",
+    "topic": "Statistics",
+    "question": "Compute the population standard deviation of the values 2, 4, 4, 8, 12.\nA. 4\nB. 8\nC. 3.577709\nD. 5",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-47",
+    "subject": "MATH",
+    "topic": "Complex numbers",
+    "question": "Find the magnitude of (5+12i)/(2−i).\nA. 2.6\nB. 13\nC. 5.813777\nD. 0.1720052",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-48",
+    "subject": "MATH",
+    "topic": "Analytic geometry",
+    "question": "Find the perpendicular distance from point (4,−1) to line 3x−4y+10=0.\nA. 5.2\nB. 26\nC. 3.714286\nD. 3.6",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-49",
+    "subject": "MATH",
+    "topic": "Sequences",
+    "question": "An arithmetic progression has first term 11 and common difference −3. Find the sum of its first 12 terms.\nA. -72\nB. 66\nC. -66\nD. -22",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-50",
+    "subject": "MATH",
+    "topic": "Differential equations",
+    "question": "For dy/dx=−0.4y with y(0)=25, find y at x=3.\nA. 7.529855\nB. 83.00292\nC. 23.8\nD. 16.758",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-51",
+    "subject": "MATH",
+    "topic": "Trigonometry",
+    "question": "Two sides of a triangle are 9 and 14 cm, enclosing an angle of 60 degrees. Find the length of the opposite side.\nA. 16.64332 cm\nB. 23 cm\nC. 5 cm\nD. 12.28821 cm",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-52",
+    "subject": "MATH",
+    "topic": "Combinatorics",
+    "question": "How many distinct committees of 4 can be selected from 9 people if order does not matter?\nA. 3024\nB. 84\nC. 126\nD. 36",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-53",
+    "subject": "MATH",
+    "topic": "Algebra",
+    "question": "For positive x, solve log base 3 of (x+2)=4.\nA. 79\nB. 81\nC. 83\nD. 12",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-54",
+    "subject": "MATH",
+    "topic": "Optimization",
+    "question": "A rectangle has perimeter 52 m. What is its maximum possible area?\nA. 156 m²\nB. 169 m²\nC. 676 m²\nD. 338 m²",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-55",
+    "subject": "MATH",
+    "topic": "Numerical methods",
+    "question": "Starting with x0=3, perform one Newton–Raphson iteration for x²−13=0.\nA. 3.666667\nB. 4.333333\nC. 2.333333\nD. 3.605551",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2A-56",
+    "subject": "MATH",
+    "topic": "Linear algebra",
+    "question": "A square matrix is invertible if and only if which condition holds?\nA. Its trace is zero\nB. Every entry is positive\nC. Its determinant is nonzero\nD. Every diagonal entry is zero",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2A-57",
+    "subject": "MATH",
+    "topic": "Calculus",
+    "question": "If a differentiable function has a local maximum at an interior point, what must hold at that point?\nA. Its first derivative is strictly negative\nB. Its first derivative is zero\nC. Its second derivative is strictly positive\nD. Its function value is zero",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2A-58",
+    "subject": "MATH",
+    "topic": "Probability",
+    "question": "For two independent events A and B, which identity always holds?\nA. P(A)=P(B)\nB. P(A∩B)=P(A)P(B)\nC. P(A∪B)=P(A)P(B)\nD. P(A∩B)=P(A)+P(B)",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2A-59",
+    "subject": "MATH",
+    "topic": "Complex numbers",
+    "question": "What is the complex conjugate of a+bi for real a and b?\nA. −a+bi\nB. a−bi\nC. b+ai\nD. −a−bi",
+    "kind": "THEORY"
+  },
+  {
+    "id": "S2A-60",
+    "subject": "MATH",
+    "topic": "Series",
+    "question": "For which real values of r does the infinite geometric series 1+r+r²+… converge?\nA. |r|>1\nB. All real r\nC. |r|<1\nD. r=1 only",
+    "kind": "THEORY"
+  }
+]
