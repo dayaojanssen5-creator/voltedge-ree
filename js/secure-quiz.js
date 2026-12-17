@@ -78,7 +78,7 @@
       if(data.subject){lastSubject=data.subject;lastType=data.type;selectedGateSubject=data.subject;selectedQuizMode=data.type;}
       if(body.action==='answer')expanded.add(body.position);
       if(state.attempt){const n=state.answered||0;set('home-exercise-progress',n+' / 50');set('ve-home-review-pct',Math.round(n*2)+'%');bar('ve-home-review-bar',n*2);}
-      if(body.action==='answer'||body.action==='start')refreshStats(true);
+      if(body.action==='answer'||body.action==='start'){statsAt=0;if(state?.completed)refreshStats(true);}
       return data;
     }catch(e){if(g===generation&&ownerMatches(u)){status(e.message||'Could not load Quiz.');showToast(e.message||'Could not load Quiz.');}return null;}
     finally{if(g===generation){busy=false;render();}}
