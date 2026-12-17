@@ -1,0 +1,5714 @@
+{
+  "rewritten": 810,
+  "methods": 45,
+  "collisionRepairs": 2,
+  "calcAdded": 468,
+  "inventory": {
+    "ESAS": 500,
+    "MATH": 500,
+    "EE": 500
+  },
+  "source": {
+    "provenance-unconfirmed": 472,
+    "original-authored": 1028
+  },
+  "difficulty": {
+    "ESAS": {
+      "easy": 272,
+      "medium": 118,
+      "hard": 110
+    },
+    "MATH": {
+      "easy": 258,
+      "medium": 131,
+      "hard": 111
+    },
+    "EE": {
+      "easy": 262,
+      "medium": 125,
+      "hard": 113
+    }
+  },
+  "regression": {
+    "sessions": 27,
+    "assertions": 5562
+  },
+  "limits": [
+    "Numerical replacements include multiple variants per method; not 810 independent concepts.",
+    "Alternate computation may use equivalent algebra; editorial review and exact calculator keys remain pending.",
+    "No source-held theory or recovered items released.",
+    "No deployment performed."
+  ],
+  "records": [
+    {
+      "id": "ve-stage-mech-1-1",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 13.5,
+      "check": 13.5
+    },
+    {
+      "id": "ve-stage-mech-1-2",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 19.25,
+      "check": 19.25
+    },
+    {
+      "id": "ve-stage-mech-1-3",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 26,
+      "check": 26
+    },
+    {
+      "id": "ve-stage-mech-1-4",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 33.75,
+      "check": 33.75
+    },
+    {
+      "id": "ve-stage-mech-1-5",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 42.5,
+      "check": 42.5
+    },
+    {
+      "id": "ve-stage-mech-1-6",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 52.25,
+      "check": 52.25
+    },
+    {
+      "id": "ve-stage-mech-1-7",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 63,
+      "check": 63
+    },
+    {
+      "id": "ve-stage-mech-1-8",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 74.75,
+      "check": 74.75
+    },
+    {
+      "id": "ve-stage-mech-1-9",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 87.5,
+      "check": 87.5
+    },
+    {
+      "id": "ve-stage-mech-1-10",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 101.25,
+      "check": 101.25
+    },
+    {
+      "id": "ve-stage-mech-1-11",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 116,
+      "check": 116
+    },
+    {
+      "id": "ve-stage-mech-1-12",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 131.75,
+      "check": 131.75
+    },
+    {
+      "id": "ve-stage-mech-1-13",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 148.5,
+      "check": 148.5
+    },
+    {
+      "id": "ve-stage-mech-1-14",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 166.25,
+      "check": 166.25
+    },
+    {
+      "id": "ve-stage-mech-1-15",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 185,
+      "check": 185
+    },
+    {
+      "id": "ve-stage-mech-1-16",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 204.75,
+      "check": 204.75
+    },
+    {
+      "id": "ve-stage-mech-1-17",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 225.5,
+      "check": 225.5
+    },
+    {
+      "id": "ve-stage-mech-1-18",
+      "stage": 1,
+      "method": "Newton's second law",
+      "computed": 247.25,
+      "check": 247.25
+    },
+    {
+      "id": "ve-stage-mech-2-1",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 16,
+      "check": 16
+    },
+    {
+      "id": "ve-stage-mech-2-2",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 19,
+      "check": 19
+    },
+    {
+      "id": "ve-stage-mech-2-3",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 22,
+      "check": 22
+    },
+    {
+      "id": "ve-stage-mech-2-4",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 25,
+      "check": 25
+    },
+    {
+      "id": "ve-stage-mech-2-5",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 28,
+      "check": 28
+    },
+    {
+      "id": "ve-stage-mech-2-6",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 31,
+      "check": 31
+    },
+    {
+      "id": "ve-stage-mech-2-7",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 34,
+      "check": 34
+    },
+    {
+      "id": "ve-stage-mech-2-8",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 37,
+      "check": 37
+    },
+    {
+      "id": "ve-stage-mech-2-9",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 40,
+      "check": 40
+    },
+    {
+      "id": "ve-stage-mech-2-10",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 43,
+      "check": 43
+    },
+    {
+      "id": "ve-stage-mech-2-11",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 46,
+      "check": 46
+    },
+    {
+      "id": "ve-stage-mech-2-12",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 49,
+      "check": 49
+    },
+    {
+      "id": "ve-stage-mech-2-13",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 52,
+      "check": 52
+    },
+    {
+      "id": "ve-stage-mech-2-14",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 55,
+      "check": 55
+    },
+    {
+      "id": "ve-stage-mech-2-15",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 58,
+      "check": 58
+    },
+    {
+      "id": "ve-stage-mech-2-16",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 61,
+      "check": 61
+    },
+    {
+      "id": "ve-stage-mech-2-17",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 64,
+      "check": 64
+    },
+    {
+      "id": "ve-stage-mech-2-18",
+      "stage": 2,
+      "method": "Newton's second law: mass",
+      "computed": 67,
+      "check": 67
+    },
+    {
+      "id": "ve-stage-mech-3-1",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 1.7,
+      "check": 1.7
+    },
+    {
+      "id": "ve-stage-mech-3-2",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 1.9000000000000001,
+      "check": 1.9
+    },
+    {
+      "id": "ve-stage-mech-3-3",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 2.1,
+      "check": 2.1
+    },
+    {
+      "id": "ve-stage-mech-3-4",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 2.3,
+      "check": 2.3
+    },
+    {
+      "id": "ve-stage-mech-3-5",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 2.5,
+      "check": 2.5
+    },
+    {
+      "id": "ve-stage-mech-3-6",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 2.7,
+      "check": 2.7
+    },
+    {
+      "id": "ve-stage-mech-3-7",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 2.9,
+      "check": 2.9000000000000004
+    },
+    {
+      "id": "ve-stage-mech-3-8",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 3.1,
+      "check": 3.1
+    },
+    {
+      "id": "ve-stage-mech-3-9",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 3.3,
+      "check": 3.3
+    },
+    {
+      "id": "ve-stage-mech-3-10",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 3.5,
+      "check": 3.5
+    },
+    {
+      "id": "ve-stage-mech-3-11",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 3.7,
+      "check": 3.7
+    },
+    {
+      "id": "ve-stage-mech-3-12",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 3.9,
+      "check": 3.9000000000000004
+    },
+    {
+      "id": "ve-stage-mech-3-13",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 4.1000000000000005,
+      "check": 4.1
+    },
+    {
+      "id": "ve-stage-mech-3-14",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 4.300000000000001,
+      "check": 4.300000000000001
+    },
+    {
+      "id": "ve-stage-mech-3-15",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 4.5,
+      "check": 4.5
+    },
+    {
+      "id": "ve-stage-mech-3-16",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 4.7,
+      "check": 4.7
+    },
+    {
+      "id": "ve-stage-mech-3-17",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 4.9,
+      "check": 4.9
+    },
+    {
+      "id": "ve-stage-mech-3-18",
+      "stage": 3,
+      "method": "Newton's second law: acceleration",
+      "computed": 5.1000000000000005,
+      "check": 5.1
+    },
+    {
+      "id": "ve-stage-mech-4-1",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.4304,
+      "check": 2.4303999999999997
+    },
+    {
+      "id": "ve-stage-mech-4-2",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.3323,
+      "check": 2.3323
+    },
+    {
+      "id": "ve-stage-mech-4-3",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.2342,
+      "check": 2.2342
+    },
+    {
+      "id": "ve-stage-mech-4-4",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.1361,
+      "check": 2.1361
+    },
+    {
+      "id": "ve-stage-mech-4-5",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.5284999999999997,
+      "check": 2.5285
+    },
+    {
+      "id": "ve-stage-mech-4-6",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.4304,
+      "check": 2.4303999999999997
+    },
+    {
+      "id": "ve-stage-mech-4-7",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.3322999999999996,
+      "check": 2.3323
+    },
+    {
+      "id": "ve-stage-mech-4-8",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.2342,
+      "check": 2.2342
+    },
+    {
+      "id": "ve-stage-mech-4-9",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.1361,
+      "check": 2.1361
+    },
+    {
+      "id": "ve-stage-mech-4-10",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.5285,
+      "check": 2.5285
+    },
+    {
+      "id": "ve-stage-mech-4-11",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.4304,
+      "check": 2.4303999999999997
+    },
+    {
+      "id": "ve-stage-mech-4-12",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.3322999999999996,
+      "check": 2.3323
+    },
+    {
+      "id": "ve-stage-mech-4-13",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.2342,
+      "check": 2.2342
+    },
+    {
+      "id": "ve-stage-mech-4-14",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.1361,
+      "check": 2.1361
+    },
+    {
+      "id": "ve-stage-mech-4-15",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.5285,
+      "check": 2.5285
+    },
+    {
+      "id": "ve-stage-mech-4-16",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.4303999999999997,
+      "check": 2.4303999999999997
+    },
+    {
+      "id": "ve-stage-mech-4-17",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.3323,
+      "check": 2.3323
+    },
+    {
+      "id": "ve-stage-mech-4-18",
+      "stage": 4,
+      "method": "Force balance with friction",
+      "computed": 2.2342,
+      "check": 2.2342
+    },
+    {
+      "id": "ve-stage-mech-5-1",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 6.232174580353154,
+      "check": 6.232174580353154
+    },
+    {
+      "id": "ve-stage-mech-5-2",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 6.764613810115105,
+      "check": 6.764613810115105
+    },
+    {
+      "id": "ve-stage-mech-5-3",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 7.246378405796926,
+      "check": 7.246378405796926
+    },
+    {
+      "id": "ve-stage-mech-5-4",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 7.692420511993174,
+      "check": 7.692420511993174
+    },
+    {
+      "id": "ve-stage-mech-5-5",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 8.1117199162693,
+      "check": 8.1117199162693
+    },
+    {
+      "id": "ve-stage-mech-5-6",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 8.510100950154362,
+      "check": 8.510100950154362
+    },
+    {
+      "id": "ve-stage-mech-5-7",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 8.891569040388767,
+      "check": 8.891569040388767
+    },
+    {
+      "id": "ve-stage-mech-5-8",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 9.259008087761387,
+      "check": 9.259008087761387
+    },
+    {
+      "id": "ve-stage-mech-5-9",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 9.614572273377531,
+      "check": 9.614572273377531
+    },
+    {
+      "id": "ve-stage-mech-5-10",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 9.959919678390985,
+      "check": 9.959919678390985
+    },
+    {
+      "id": "ve-stage-mech-5-11",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 10.296358579614445,
+      "check": 10.296358579614445
+    },
+    {
+      "id": "ve-stage-mech-5-12",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 10.624942906420998,
+      "check": 10.624942906420998
+    },
+    {
+      "id": "ve-stage-mech-5-13",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 10.946536743037345,
+      "check": 10.946536743037345
+    },
+    {
+      "id": "ve-stage-mech-5-14",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 11.261859246332753,
+      "check": 11.261859246332754
+    },
+    {
+      "id": "ve-stage-mech-5-15",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 11.571516754514077,
+      "check": 11.571516754514077
+    },
+    {
+      "id": "ve-stage-mech-5-16",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 11.876026271442818,
+      "check": 11.876026271442818
+    },
+    {
+      "id": "ve-stage-mech-5-17",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 12.175832993717888,
+      "check": 12.175832993717888
+    },
+    {
+      "id": "ve-stage-mech-5-18",
+      "stage": 5,
+      "method": "Work–energy theorem",
+      "computed": 12.47132362836753,
+      "check": 12.471323628367529
+    },
+    {
+      "id": "ve-stage-econ-1-1",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 1126.25,
+      "check": 1126.25
+    },
+    {
+      "id": "ve-stage-econ-1-2",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 1260,
+      "check": 1260
+    },
+    {
+      "id": "ve-stage-econ-1-3",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 1401.25,
+      "check": 1401.25
+    },
+    {
+      "id": "ve-stage-econ-1-4",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 1550,
+      "check": 1550
+    },
+    {
+      "id": "ve-stage-econ-1-5",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 1706.25,
+      "check": 1706.25
+    },
+    {
+      "id": "ve-stage-econ-1-6",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 1870,
+      "check": 1870
+    },
+    {
+      "id": "ve-stage-econ-1-7",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 2041.25,
+      "check": 2041.25
+    },
+    {
+      "id": "ve-stage-econ-1-8",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 2220,
+      "check": 2220
+    },
+    {
+      "id": "ve-stage-econ-1-9",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 2406.25,
+      "check": 2406.25
+    },
+    {
+      "id": "ve-stage-econ-1-10",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 2600,
+      "check": 2600
+    },
+    {
+      "id": "ve-stage-econ-1-11",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 2801.25,
+      "check": 2801.25
+    },
+    {
+      "id": "ve-stage-econ-1-12",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 3010,
+      "check": 3010
+    },
+    {
+      "id": "ve-stage-econ-1-13",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 3226.25,
+      "check": 3226.25
+    },
+    {
+      "id": "ve-stage-econ-1-14",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 3450,
+      "check": 3450
+    },
+    {
+      "id": "ve-stage-econ-1-15",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 3681.25,
+      "check": 3681.25
+    },
+    {
+      "id": "ve-stage-econ-1-16",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 3920,
+      "check": 3920
+    },
+    {
+      "id": "ve-stage-econ-1-17",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 4166.25,
+      "check": 4166.25
+    },
+    {
+      "id": "ve-stage-econ-1-18",
+      "stage": 1,
+      "method": "Simple interest",
+      "computed": 4420,
+      "check": 4420
+    },
+    {
+      "id": "ve-stage-econ-2-1",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 1.75,
+      "check": 1.75
+    },
+    {
+      "id": "ve-stage-econ-2-2",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 2,
+      "check": 2
+    },
+    {
+      "id": "ve-stage-econ-2-3",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 2.25,
+      "check": 2.25
+    },
+    {
+      "id": "ve-stage-econ-2-4",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 2.5,
+      "check": 2.5
+    },
+    {
+      "id": "ve-stage-econ-2-5",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 2.75,
+      "check": 2.75
+    },
+    {
+      "id": "ve-stage-econ-2-6",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 3,
+      "check": 3
+    },
+    {
+      "id": "ve-stage-econ-2-7",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 3.25,
+      "check": 3.25
+    },
+    {
+      "id": "ve-stage-econ-2-8",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 3.5,
+      "check": 3.5
+    },
+    {
+      "id": "ve-stage-econ-2-9",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 3.75,
+      "check": 3.75
+    },
+    {
+      "id": "ve-stage-econ-2-10",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 4,
+      "check": 4
+    },
+    {
+      "id": "ve-stage-econ-2-11",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 4.25,
+      "check": 4.25
+    },
+    {
+      "id": "ve-stage-econ-2-12",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 4.5,
+      "check": 4.5
+    },
+    {
+      "id": "ve-stage-econ-2-13",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 4.75,
+      "check": 4.75
+    },
+    {
+      "id": "ve-stage-econ-2-14",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 5,
+      "check": 5
+    },
+    {
+      "id": "ve-stage-econ-2-15",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 5.25,
+      "check": 5.25
+    },
+    {
+      "id": "ve-stage-econ-2-16",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 5.5,
+      "check": 5.5
+    },
+    {
+      "id": "ve-stage-econ-2-17",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 5.75,
+      "check": 5.75
+    },
+    {
+      "id": "ve-stage-econ-2-18",
+      "stage": 2,
+      "method": "Simple interest: term",
+      "computed": 6,
+      "check": 6
+    },
+    {
+      "id": "ve-stage-econ-3-1",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 25000,
+      "check": 25000
+    },
+    {
+      "id": "ve-stage-econ-3-2",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 26000,
+      "check": 26000
+    },
+    {
+      "id": "ve-stage-econ-3-3",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 27000,
+      "check": 27000
+    },
+    {
+      "id": "ve-stage-econ-3-4",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 27999.999999999996,
+      "check": 28000
+    },
+    {
+      "id": "ve-stage-econ-3-5",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 29000.000000000004,
+      "check": 29000
+    },
+    {
+      "id": "ve-stage-econ-3-6",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 30000.000000000004,
+      "check": 30000
+    },
+    {
+      "id": "ve-stage-econ-3-7",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 31000.000000000004,
+      "check": 31000
+    },
+    {
+      "id": "ve-stage-econ-3-8",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 32000,
+      "check": 32000
+    },
+    {
+      "id": "ve-stage-econ-3-9",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 33000,
+      "check": 33000
+    },
+    {
+      "id": "ve-stage-econ-3-10",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 34000,
+      "check": 34000
+    },
+    {
+      "id": "ve-stage-econ-3-11",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 35000,
+      "check": 35000
+    },
+    {
+      "id": "ve-stage-econ-3-12",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 36000,
+      "check": 36000
+    },
+    {
+      "id": "ve-stage-econ-3-13",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 37000.00000000001,
+      "check": 37000
+    },
+    {
+      "id": "ve-stage-econ-3-14",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 38000.00000000001,
+      "check": 38000
+    },
+    {
+      "id": "ve-stage-econ-3-15",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 39000,
+      "check": 39000
+    },
+    {
+      "id": "ve-stage-econ-3-16",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 40000,
+      "check": 40000
+    },
+    {
+      "id": "ve-stage-econ-3-17",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 41000,
+      "check": 41000
+    },
+    {
+      "id": "ve-stage-econ-3-18",
+      "stage": 3,
+      "method": "Simple interest: principal",
+      "computed": 42000,
+      "check": 42000
+    },
+    {
+      "id": "ve-stage-econ-4-1",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 33474.53027489754,
+      "check": 33474.53027489754
+    },
+    {
+      "id": "ve-stage-econ-4-2",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 33237.179981592024,
+      "check": 33237.179981592024
+    },
+    {
+      "id": "ve-stage-econ-4-3",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 32594.723473624443,
+      "check": 32594.723473624446
+    },
+    {
+      "id": "ve-stage-econ-4-4",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 31582.2322116975,
+      "check": 31582.2322116975
+    },
+    {
+      "id": "ve-stage-econ-4-5",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 41437.98629019816,
+      "check": 41437.98629019816
+    },
+    {
+      "id": "ve-stage-econ-4-6",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 40161.85554302992,
+      "check": 40161.85554302991
+    },
+    {
+      "id": "ve-stage-econ-4-7",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 38488.34723050567,
+      "check": 38488.34723050567
+    },
+    {
+      "id": "ve-stage-econ-4-8",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 36479.25936100916,
+      "check": 36479.25936100916
+    },
+    {
+      "id": "ve-stage-econ-4-9",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 34202.33605483387,
+      "check": 34202.33605483386
+    },
+    {
+      "id": "ve-stage-econ-4-10",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 53624.26035502958,
+      "check": 53624.26035502958
+    },
+    {
+      "id": "ve-stage-econ-4-11",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 52753.05556410554,
+      "check": 52753.05556410555
+    },
+    {
+      "id": "ve-stage-econ-4-12",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 51336.63442701343,
+      "check": 51336.63442701343
+    },
+    {
+      "id": "ve-stage-econ-4-13",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 49427.67925812533,
+      "check": 49427.67925812533
+    },
+    {
+      "id": "ve-stage-econ-4-14",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 47091.36410137038,
+      "check": 47091.36410137038
+    },
+    {
+      "id": "ve-stage-econ-4-15",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 60834.49051114198,
+      "check": 60834.49051114198
+    },
+    {
+      "id": "ve-stage-econ-4-16",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 58120.40883462866,
+      "check": 58120.40883462865
+    },
+    {
+      "id": "ve-stage-econ-4-17",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 54961.95888558592,
+      "check": 54961.95888558592
+    },
+    {
+      "id": "ve-stage-econ-4-18",
+      "stage": 4,
+      "method": "Compound interest: present worth",
+      "computed": 51452.08969575172,
+      "check": 51452.08969575172
+    },
+    {
+      "id": "ve-stage-econ-5-1",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 19429.794364066915,
+      "check": 19429.79436406693
+    },
+    {
+      "id": "ve-stage-econ-5-2",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 24094.88919742643,
+      "check": 24094.88919742641
+    },
+    {
+      "id": "ve-stage-econ-5-3",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 28793.728801807898,
+      "check": 28793.72880180793
+    },
+    {
+      "id": "ve-stage-econ-5-4",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 33439.27163479694,
+      "check": 33439.27163479692
+    },
+    {
+      "id": "ve-stage-econ-5-5",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 19928.491304407595,
+      "check": 19928.4913044076
+    },
+    {
+      "id": "ve-stage-econ-5-6",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 25154.073233591957,
+      "check": 25154.07323359194
+    },
+    {
+      "id": "ve-stage-econ-5-7",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 30281.354677494157,
+      "check": 30281.354677494175
+    },
+    {
+      "id": "ve-stage-econ-5-8",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 40504.61378178301,
+      "check": 40504.61378178297
+    },
+    {
+      "id": "ve-stage-econ-5-9",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 46559.06001080942,
+      "check": 46559.06001080948
+    },
+    {
+      "id": "ve-stage-econ-5-10",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 26681.313217787378,
+      "check": 26681.313217787352
+    },
+    {
+      "id": "ve-stage-econ-5-11",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 33453.219477020204,
+      "check": 33453.21947702024
+    },
+    {
+      "id": "ve-stage-econ-5-12",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 40038.93314201852,
+      "check": 40038.93314201849
+    },
+    {
+      "id": "ve-stage-econ-5-13",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 46345.26156191363,
+      "check": 46345.26156191365
+    },
+    {
+      "id": "ve-stage-econ-5-14",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 52294.41438790026,
+      "check": 52294.41438790022
+    },
+    {
+      "id": "ve-stage-econ-5-15",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 30954.388396092243,
+      "check": 30954.388396092265
+    },
+    {
+      "id": "ve-stage-econ-5-16",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 42428.87137218206,
+      "check": 42428.871372182024
+    },
+    {
+      "id": "ve-stage-econ-5-17",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 50704.63263273353,
+      "check": 50704.63263273358
+    },
+    {
+      "id": "ve-stage-econ-5-18",
+      "stage": 5,
+      "method": "Ordinary annuity present worth",
+      "computed": 58615.00511609118,
+      "check": 58615.00511609112
+    },
+    {
+      "id": "ve-stage-fluid-1-1",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.033600000000000005,
+      "check": 0.033600000000000005
+    },
+    {
+      "id": "ve-stage-fluid-1-2",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.0432,
+      "check": 0.0432
+    },
+    {
+      "id": "ve-stage-fluid-1-3",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.054,
+      "check": 0.054
+    },
+    {
+      "id": "ve-stage-fluid-1-4",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.066,
+      "check": 0.066
+    },
+    {
+      "id": "ve-stage-fluid-1-5",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.0792,
+      "check": 0.0792
+    },
+    {
+      "id": "ve-stage-fluid-1-6",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.0936,
+      "check": 0.0936
+    },
+    {
+      "id": "ve-stage-fluid-1-7",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.10919999999999999,
+      "check": 0.10919999999999999
+    },
+    {
+      "id": "ve-stage-fluid-1-8",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.126,
+      "check": 0.126
+    },
+    {
+      "id": "ve-stage-fluid-1-9",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.144,
+      "check": 0.144
+    },
+    {
+      "id": "ve-stage-fluid-1-10",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.1632,
+      "check": 0.1632
+    },
+    {
+      "id": "ve-stage-fluid-1-11",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.18359999999999999,
+      "check": 0.18359999999999999
+    },
+    {
+      "id": "ve-stage-fluid-1-12",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.2052,
+      "check": 0.2052
+    },
+    {
+      "id": "ve-stage-fluid-1-13",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.228,
+      "check": 0.228
+    },
+    {
+      "id": "ve-stage-fluid-1-14",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.252,
+      "check": 0.252
+    },
+    {
+      "id": "ve-stage-fluid-1-15",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.2772,
+      "check": 0.2772
+    },
+    {
+      "id": "ve-stage-fluid-1-16",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.3036,
+      "check": 0.3036
+    },
+    {
+      "id": "ve-stage-fluid-1-17",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.3312,
+      "check": 0.3312
+    },
+    {
+      "id": "ve-stage-fluid-1-18",
+      "stage": 1,
+      "method": "Volumetric flow rate",
+      "computed": 0.36,
+      "check": 0.36
+    },
+    {
+      "id": "ve-stage-fluid-2-1",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.028,
+      "check": 0.028
+    },
+    {
+      "id": "ve-stage-fluid-2-2",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.032,
+      "check": 0.032
+    },
+    {
+      "id": "ve-stage-fluid-2-3",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.036,
+      "check": 0.036
+    },
+    {
+      "id": "ve-stage-fluid-2-4",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.04,
+      "check": 0.04
+    },
+    {
+      "id": "ve-stage-fluid-2-5",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.044,
+      "check": 0.044
+    },
+    {
+      "id": "ve-stage-fluid-2-6",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.048,
+      "check": 0.048
+    },
+    {
+      "id": "ve-stage-fluid-2-7",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.052,
+      "check": 0.052
+    },
+    {
+      "id": "ve-stage-fluid-2-8",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.056,
+      "check": 0.056
+    },
+    {
+      "id": "ve-stage-fluid-2-9",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.06,
+      "check": 0.06
+    },
+    {
+      "id": "ve-stage-fluid-2-10",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.064,
+      "check": 0.064
+    },
+    {
+      "id": "ve-stage-fluid-2-11",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.068,
+      "check": 0.068
+    },
+    {
+      "id": "ve-stage-fluid-2-12",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.072,
+      "check": 0.072
+    },
+    {
+      "id": "ve-stage-fluid-2-13",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.076,
+      "check": 0.076
+    },
+    {
+      "id": "ve-stage-fluid-2-14",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.08,
+      "check": 0.08
+    },
+    {
+      "id": "ve-stage-fluid-2-15",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.084,
+      "check": 0.084
+    },
+    {
+      "id": "ve-stage-fluid-2-16",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.088,
+      "check": 0.088
+    },
+    {
+      "id": "ve-stage-fluid-2-17",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.092,
+      "check": 0.092
+    },
+    {
+      "id": "ve-stage-fluid-2-18",
+      "stage": 2,
+      "method": "Continuity: area",
+      "computed": 0.096,
+      "check": 0.096
+    },
+    {
+      "id": "ve-stage-fluid-3-1",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 1.3,
+      "check": 1.3
+    },
+    {
+      "id": "ve-stage-fluid-3-2",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 1.5,
+      "check": 1.5
+    },
+    {
+      "id": "ve-stage-fluid-3-3",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 1.7000000000000002,
+      "check": 1.7000000000000002
+    },
+    {
+      "id": "ve-stage-fluid-3-4",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 1.9,
+      "check": 1.9000000000000001
+    },
+    {
+      "id": "ve-stage-fluid-3-5",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 2.1,
+      "check": 2.1
+    },
+    {
+      "id": "ve-stage-fluid-3-6",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 2.3000000000000003,
+      "check": 2.3000000000000003
+    },
+    {
+      "id": "ve-stage-fluid-3-7",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 2.5,
+      "check": 2.5
+    },
+    {
+      "id": "ve-stage-fluid-3-8",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 2.7,
+      "check": 2.7
+    },
+    {
+      "id": "ve-stage-fluid-3-9",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 2.9000000000000004,
+      "check": 2.9000000000000004
+    },
+    {
+      "id": "ve-stage-fluid-3-10",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 3.1,
+      "check": 3.1
+    },
+    {
+      "id": "ve-stage-fluid-3-11",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 3.3000000000000003,
+      "check": 3.3000000000000003
+    },
+    {
+      "id": "ve-stage-fluid-3-12",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 3.5000000000000004,
+      "check": 3.5000000000000004
+    },
+    {
+      "id": "ve-stage-fluid-3-13",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 3.6999999999999997,
+      "check": 3.7
+    },
+    {
+      "id": "ve-stage-fluid-3-14",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 3.9,
+      "check": 3.9000000000000004
+    },
+    {
+      "id": "ve-stage-fluid-3-15",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 4.1,
+      "check": 4.1
+    },
+    {
+      "id": "ve-stage-fluid-3-16",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 4.300000000000001,
+      "check": 4.300000000000001
+    },
+    {
+      "id": "ve-stage-fluid-3-17",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 4.5,
+      "check": 4.5
+    },
+    {
+      "id": "ve-stage-fluid-3-18",
+      "stage": 3,
+      "method": "Mass flow and continuity",
+      "computed": 4.7,
+      "check": 4.7
+    },
+    {
+      "id": "ve-stage-fluid-4-1",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 6.258035310095065,
+      "check": 6.258035310095065
+    },
+    {
+      "id": "ve-stage-fluid-4-2",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 7.583090379008747,
+      "check": 7.5830903790087465
+    },
+    {
+      "id": "ve-stage-fluid-4-3",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 8.96885813148789,
+      "check": 8.968858131487888
+    },
+    {
+      "id": "ve-stage-fluid-4-4",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 10.409754360982555,
+      "check": 10.409754360982557
+    },
+    {
+      "id": "ve-stage-fluid-4-5",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 11.90082644628099,
+      "check": 11.90082644628099
+    },
+    {
+      "id": "ve-stage-fluid-4-6",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 13.43767313019391,
+      "check": 13.437673130193904
+    },
+    {
+      "id": "ve-stage-fluid-4-7",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 15.01637460499856,
+      "check": 15.016374604998564
+    },
+    {
+      "id": "ve-stage-fluid-4-8",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 16.633431873152375,
+      "check": 16.63343187315238
+    },
+    {
+      "id": "ve-stage-fluid-4-9",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 18.285714285714285,
+      "check": 18.285714285714285
+    },
+    {
+      "id": "ve-stage-fluid-4-10",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 19.970414201183427,
+      "check": 19.970414201183438
+    },
+    {
+      "id": "ve-stage-fluid-4-11",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 21.685007796836715,
+      "check": 21.68500779683671
+    },
+    {
+      "id": "ve-stage-fluid-4-12",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 23.42722117202269,
+      "check": 23.427221172022684
+    },
+    {
+      "id": "ve-stage-fluid-4-13",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 25.195000991866692,
+      "check": 25.195000991866696
+    },
+    {
+      "id": "ve-stage-fluid-4-14",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 26.986489022330648,
+      "check": 26.986489022330648
+    },
+    {
+      "id": "ve-stage-fluid-4-15",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 28.799999999999997,
+      "check": 28.8
+    },
+    {
+      "id": "ve-stage-fluid-4-16",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 30.63400236127509,
+      "check": 30.634002361275087
+    },
+    {
+      "id": "ve-stage-fluid-4-17",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 32.48710142605352,
+      "check": 32.48710142605352
+    },
+    {
+      "id": "ve-stage-fluid-4-18",
+      "stage": 4,
+      "method": "Circular-pipe continuity",
+      "computed": 34.35802469135803,
+      "check": 34.358024691358025
+    },
+    {
+      "id": "ve-stage-fluid-5-1",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 3.954211137768681,
+      "check": 3.954211137768681
+    },
+    {
+      "id": "ve-stage-fluid-5-2",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 3.997612385353729,
+      "check": 3.997612385353729
+    },
+    {
+      "id": "ve-stage-fluid-5-3",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 4.02750625569803,
+      "check": 4.02750625569803
+    },
+    {
+      "id": "ve-stage-fluid-5-4",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 4.046111423911294,
+      "check": 4.046111423911294
+    },
+    {
+      "id": "ve-stage-fluid-5-5",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 4.055267949981493,
+      "check": 4.055267949981493
+    },
+    {
+      "id": "ve-stage-fluid-5-6",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 4.0565083054056466,
+      "check": 4.0565083054056466
+    },
+    {
+      "id": "ve-stage-fluid-5-7",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 4.051113717006237,
+      "check": 4.051113717006237
+    },
+    {
+      "id": "ve-stage-fluid-5-8",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 4.040159147926576,
+      "check": 4.040159147926576
+    },
+    {
+      "id": "ve-stage-fluid-5-9",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 4.024549421934725,
+      "check": 4.024549421934725
+    },
+    {
+      "id": "ve-stage-fluid-5-10",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 4.00504839780588,
+      "check": 4.00504839780588
+    },
+    {
+      "id": "ve-stage-fluid-5-11",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 3.98230265535883,
+      "check": 3.98230265535883
+    },
+    {
+      "id": "ve-stage-fluid-5-12",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 3.9568608213544096,
+      "check": 3.9568608213544096
+    },
+    {
+      "id": "ve-stage-fluid-5-13",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 3.9291894119201007,
+      "check": 3.9291894119201007
+    },
+    {
+      "id": "ve-stage-fluid-5-14",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 3.89968587698661,
+      "check": 3.89968587698661
+    },
+    {
+      "id": "ve-stage-fluid-5-15",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 3.868689385926071,
+      "check": 3.868689385926071
+    },
+    {
+      "id": "ve-stage-fluid-5-16",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 3.836489780902491,
+      "check": 3.836489780902491
+    },
+    {
+      "id": "ve-stage-fluid-5-17",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 3.803335037122499,
+      "check": 3.803335037122499
+    },
+    {
+      "id": "ve-stage-fluid-5-18",
+      "stage": 5,
+      "method": "Branch continuity",
+      "computed": 3.7694375011050814,
+      "check": 3.7694375011050814
+    },
+    {
+      "id": "ve-stage-linear-1-1",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 5,
+      "check": 5
+    },
+    {
+      "id": "ve-stage-linear-1-2",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 6,
+      "check": 6
+    },
+    {
+      "id": "ve-stage-linear-1-3",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 7,
+      "check": 7
+    },
+    {
+      "id": "ve-stage-linear-1-4",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 8,
+      "check": 8
+    },
+    {
+      "id": "ve-stage-linear-1-5",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 9,
+      "check": 9
+    },
+    {
+      "id": "ve-stage-linear-1-6",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 10,
+      "check": 10
+    },
+    {
+      "id": "ve-stage-linear-1-7",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 11,
+      "check": 11
+    },
+    {
+      "id": "ve-stage-linear-1-8",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 12,
+      "check": 12
+    },
+    {
+      "id": "ve-stage-linear-1-9",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 13,
+      "check": 13
+    },
+    {
+      "id": "ve-stage-linear-1-10",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 14,
+      "check": 14
+    },
+    {
+      "id": "ve-stage-linear-1-11",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 15,
+      "check": 15
+    },
+    {
+      "id": "ve-stage-linear-1-12",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 16,
+      "check": 16
+    },
+    {
+      "id": "ve-stage-linear-1-13",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 17,
+      "check": 17
+    },
+    {
+      "id": "ve-stage-linear-1-14",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 18,
+      "check": 18
+    },
+    {
+      "id": "ve-stage-linear-1-15",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 19,
+      "check": 19
+    },
+    {
+      "id": "ve-stage-linear-1-16",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 20,
+      "check": 20
+    },
+    {
+      "id": "ve-stage-linear-1-17",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 21,
+      "check": 21
+    },
+    {
+      "id": "ve-stage-linear-1-18",
+      "stage": 1,
+      "method": "Linear equation",
+      "computed": 22,
+      "check": 22
+    },
+    {
+      "id": "ve-stage-linear-2-1",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 3,
+      "check": 3
+    },
+    {
+      "id": "ve-stage-linear-2-2",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 4,
+      "check": 4
+    },
+    {
+      "id": "ve-stage-linear-2-3",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 5,
+      "check": 5
+    },
+    {
+      "id": "ve-stage-linear-2-4",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 6,
+      "check": 6
+    },
+    {
+      "id": "ve-stage-linear-2-5",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 7,
+      "check": 7
+    },
+    {
+      "id": "ve-stage-linear-2-6",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 8,
+      "check": 8
+    },
+    {
+      "id": "ve-stage-linear-2-7",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 9,
+      "check": 9
+    },
+    {
+      "id": "ve-stage-linear-2-8",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 10,
+      "check": 10
+    },
+    {
+      "id": "ve-stage-linear-2-9",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 11,
+      "check": 11
+    },
+    {
+      "id": "ve-stage-linear-2-10",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 12,
+      "check": 12
+    },
+    {
+      "id": "ve-stage-linear-2-11",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 13,
+      "check": 13
+    },
+    {
+      "id": "ve-stage-linear-2-12",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 14,
+      "check": 14
+    },
+    {
+      "id": "ve-stage-linear-2-13",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 15,
+      "check": 15
+    },
+    {
+      "id": "ve-stage-linear-2-14",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 16,
+      "check": 16
+    },
+    {
+      "id": "ve-stage-linear-2-15",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 17,
+      "check": 17
+    },
+    {
+      "id": "ve-stage-linear-2-16",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 18,
+      "check": 18
+    },
+    {
+      "id": "ve-stage-linear-2-17",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 19,
+      "check": 19
+    },
+    {
+      "id": "ve-stage-linear-2-18",
+      "stage": 2,
+      "method": "Linear equation: coefficient",
+      "computed": 20,
+      "check": 20
+    },
+    {
+      "id": "ve-stage-linear-3-1",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 2,
+      "check": 2
+    },
+    {
+      "id": "ve-stage-linear-3-2",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 2.5,
+      "check": 2.5
+    },
+    {
+      "id": "ve-stage-linear-3-3",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 3,
+      "check": 3
+    },
+    {
+      "id": "ve-stage-linear-3-4",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 3.5,
+      "check": 3.5
+    },
+    {
+      "id": "ve-stage-linear-3-5",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 4,
+      "check": 4
+    },
+    {
+      "id": "ve-stage-linear-3-6",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 4.5,
+      "check": 4.5
+    },
+    {
+      "id": "ve-stage-linear-3-7",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 5,
+      "check": 5
+    },
+    {
+      "id": "ve-stage-linear-3-8",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 5.5,
+      "check": 5.5
+    },
+    {
+      "id": "ve-stage-linear-3-9",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 6,
+      "check": 6
+    },
+    {
+      "id": "ve-stage-linear-3-10",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 6.5,
+      "check": 6.5
+    },
+    {
+      "id": "ve-stage-linear-3-11",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 7,
+      "check": 7
+    },
+    {
+      "id": "ve-stage-linear-3-12",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 7.5,
+      "check": 7.5
+    },
+    {
+      "id": "ve-stage-linear-3-13",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 8,
+      "check": 8
+    },
+    {
+      "id": "ve-stage-linear-3-14",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 8.5,
+      "check": 8.5
+    },
+    {
+      "id": "ve-stage-linear-3-15",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 9,
+      "check": 9
+    },
+    {
+      "id": "ve-stage-linear-3-16",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 9.5,
+      "check": 9.5
+    },
+    {
+      "id": "ve-stage-linear-3-17",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 10,
+      "check": 10
+    },
+    {
+      "id": "ve-stage-linear-3-18",
+      "stage": 3,
+      "method": "Two-point slope",
+      "computed": 10.5,
+      "check": 10.5
+    },
+    {
+      "id": "ve-stage-linear-4-1",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 4,
+      "check": 4
+    },
+    {
+      "id": "ve-stage-linear-4-2",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 5,
+      "check": 5
+    },
+    {
+      "id": "ve-stage-linear-4-3",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 6,
+      "check": 6
+    },
+    {
+      "id": "ve-stage-linear-4-4",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 7,
+      "check": 7
+    },
+    {
+      "id": "ve-stage-linear-4-5",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 8,
+      "check": 8
+    },
+    {
+      "id": "ve-stage-linear-4-6",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 9,
+      "check": 9
+    },
+    {
+      "id": "ve-stage-linear-4-7",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 10,
+      "check": 10
+    },
+    {
+      "id": "ve-stage-linear-4-8",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 11,
+      "check": 11
+    },
+    {
+      "id": "ve-stage-linear-4-9",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 12,
+      "check": 12
+    },
+    {
+      "id": "ve-stage-linear-4-10",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 13,
+      "check": 13
+    },
+    {
+      "id": "ve-stage-linear-4-11",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 14,
+      "check": 14
+    },
+    {
+      "id": "ve-stage-linear-4-12",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 15,
+      "check": 15
+    },
+    {
+      "id": "ve-stage-linear-4-13",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 16,
+      "check": 16
+    },
+    {
+      "id": "ve-stage-linear-4-14",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 17,
+      "check": 17
+    },
+    {
+      "id": "ve-stage-linear-4-15",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 18,
+      "check": 18
+    },
+    {
+      "id": "ve-stage-linear-4-16",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 19,
+      "check": 19
+    },
+    {
+      "id": "ve-stage-linear-4-17",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 20,
+      "check": 20
+    },
+    {
+      "id": "ve-stage-linear-4-18",
+      "stage": 4,
+      "method": "Simultaneous linear equations",
+      "computed": 21,
+      "check": 21
+    },
+    {
+      "id": "ve-stage-linear-5-1",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 16,
+      "check": 16
+    },
+    {
+      "id": "ve-stage-linear-5-2",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 18,
+      "check": 18
+    },
+    {
+      "id": "ve-stage-linear-5-3",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 20,
+      "check": 20
+    },
+    {
+      "id": "ve-stage-linear-5-4",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 22,
+      "check": 22
+    },
+    {
+      "id": "ve-stage-linear-5-5",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 24,
+      "check": 24
+    },
+    {
+      "id": "ve-stage-linear-5-6",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 26,
+      "check": 26
+    },
+    {
+      "id": "ve-stage-linear-5-7",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 28,
+      "check": 28
+    },
+    {
+      "id": "ve-stage-linear-5-8",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 30,
+      "check": 30
+    },
+    {
+      "id": "ve-stage-linear-5-9",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 32,
+      "check": 32
+    },
+    {
+      "id": "ve-stage-linear-5-10",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 34,
+      "check": 34
+    },
+    {
+      "id": "ve-stage-linear-5-11",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 36,
+      "check": 36
+    },
+    {
+      "id": "ve-stage-linear-5-12",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 38,
+      "check": 38
+    },
+    {
+      "id": "ve-stage-linear-5-13",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 40,
+      "check": 40
+    },
+    {
+      "id": "ve-stage-linear-5-14",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 42,
+      "check": 42
+    },
+    {
+      "id": "ve-stage-linear-5-15",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 44,
+      "check": 44
+    },
+    {
+      "id": "ve-stage-linear-5-16",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 46,
+      "check": 46
+    },
+    {
+      "id": "ve-stage-linear-5-17",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 48,
+      "check": 48
+    },
+    {
+      "id": "ve-stage-linear-5-18",
+      "stage": 5,
+      "method": "Rectangle via sum and product",
+      "computed": 50,
+      "check": 50
+    },
+    {
+      "id": "ve-stage-trig-1-1",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 15.264337522473749,
+      "check": 15.264337522473747
+    },
+    {
+      "id": "ve-stage-trig-1-2",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 17.4928556845359,
+      "check": 17.4928556845359
+    },
+    {
+      "id": "ve-stage-trig-1-3",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 19.723082923316017,
+      "check": 19.72308292331602
+    },
+    {
+      "id": "ve-stage-trig-1-4",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 21.95449840010015,
+      "check": 21.95449840010015
+    },
+    {
+      "id": "ve-stage-trig-1-5",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 24.186773244895647,
+      "check": 24.186773244895647
+    },
+    {
+      "id": "ve-stage-trig-1-6",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 26.419689627245813,
+      "check": 26.419689627245813
+    },
+    {
+      "id": "ve-stage-trig-1-7",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 28.65309756378881,
+      "check": 28.653097563788805
+    },
+    {
+      "id": "ve-stage-trig-1-8",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 30.886890422961002,
+      "check": 30.886890422961002
+    },
+    {
+      "id": "ve-stage-trig-1-9",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 33.12099032335839,
+      "check": 33.12099032335839
+    },
+    {
+      "id": "ve-stage-trig-1-10",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 35.35533905932738,
+      "check": 35.35533905932738
+    },
+    {
+      "id": "ve-stage-trig-1-11",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 37.589892258425,
+      "check": 37.589892258425
+    },
+    {
+      "id": "ve-stage-trig-1-12",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 39.824615503479755,
+      "check": 39.824615503479755
+    },
+    {
+      "id": "ve-stage-trig-1-13",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 42.05948168962618,
+      "check": 42.05948168962618
+    },
+    {
+      "id": "ve-stage-trig-1-14",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 44.294469180700204,
+      "check": 44.294469180700204
+    },
+    {
+      "id": "ve-stage-trig-1-15",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 46.529560496527374,
+      "check": 46.52956049652737
+    },
+    {
+      "id": "ve-stage-trig-1-16",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 48.76474136094643,
+      "check": 48.76474136094644
+    },
+    {
+      "id": "ve-stage-trig-1-17",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 51,
+      "check": 51
+    },
+    {
+      "id": "ve-stage-trig-1-18",
+      "stage": 1,
+      "method": "Pythagorean theorem",
+      "computed": 53.235326616824665,
+      "check": 53.23532661682466
+    },
+    {
+      "id": "ve-stage-trig-2-1",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 17.320508075688775,
+      "check": 17.320508075688775
+    },
+    {
+      "id": "ve-stage-trig-2-2",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 19.621416870348583,
+      "check": 19.621416870348583
+    },
+    {
+      "id": "ve-stage-trig-2-3",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 21.908902300206645,
+      "check": 21.908902300206645
+    },
+    {
+      "id": "ve-stage-trig-2-4",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 24.186773244895647,
+      "check": 24.186773244895647
+    },
+    {
+      "id": "ve-stage-trig-2-5",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 26.457513110645905,
+      "check": 26.457513110645905
+    },
+    {
+      "id": "ve-stage-trig-2-6",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 28.722813232690143,
+      "check": 28.722813232690143
+    },
+    {
+      "id": "ve-stage-trig-2-7",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 30.983866769659336,
+      "check": 30.983866769659336
+    },
+    {
+      "id": "ve-stage-trig-2-8",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 33.24154027718932,
+      "check": 33.24154027718932
+    },
+    {
+      "id": "ve-stage-trig-2-9",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 35.4964786985977,
+      "check": 35.4964786985977
+    },
+    {
+      "id": "ve-stage-trig-2-10",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 37.749172176353746,
+      "check": 37.749172176353746
+    },
+    {
+      "id": "ve-stage-trig-2-11",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 40,
+      "check": 40
+    },
+    {
+      "id": "ve-stage-trig-2-12",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 42.24926034855522,
+      "check": 42.24926034855522
+    },
+    {
+      "id": "ve-stage-trig-2-13",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 44.49719092257398,
+      "check": 44.49719092257398
+    },
+    {
+      "id": "ve-stage-trig-2-14",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 46.74398357008097,
+      "check": 46.74398357008097
+    },
+    {
+      "id": "ve-stage-trig-2-15",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 48.98979485566356,
+      "check": 48.98979485566356
+    },
+    {
+      "id": "ve-stage-trig-2-16",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 51.234753829797995,
+      "check": 51.234753829797995
+    },
+    {
+      "id": "ve-stage-trig-2-17",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 53.47896782848375,
+      "check": 53.47896782848375
+    },
+    {
+      "id": "ve-stage-trig-2-18",
+      "stage": 2,
+      "method": "Pythagorean theorem: leg",
+      "computed": 55.72252686302013,
+      "check": 55.72252686302013
+    },
+    {
+      "id": "ve-stage-trig-3-1",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 12.193314714146537,
+      "check": 12.193314714146535
+    },
+    {
+      "id": "ve-stage-trig-3-2",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 14.266712585844006,
+      "check": 14.266712585844004
+    },
+    {
+      "id": "ve-stage-trig-3-3",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 16.48299238150584,
+      "check": 16.48299238150584
+    },
+    {
+      "id": "ve-stage-trig-3-4",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 18.846507749394146,
+      "check": 18.846507749394146
+    },
+    {
+      "id": "ve-stage-trig-3-5",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 21.36195996001615,
+      "check": 21.361959960016147
+    },
+    {
+      "id": "ve-stage-trig-3-6",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 24.034424761102414,
+      "check": 24.034424761102414
+    },
+    {
+      "id": "ve-stage-trig-3-7",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 26.86938213210108,
+      "check": 26.86938213210108
+    },
+    {
+      "id": "ve-stage-trig-3-8",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 29.87274928708549,
+      "check": 29.872749287085487
+    },
+    {
+      "id": "ve-stage-trig-3-9",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 33.05091732527891,
+      "check": 33.05091732527891
+    },
+    {
+      "id": "ve-stage-trig-3-10",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 36.410791986904904,
+      "check": 36.410791986904904
+    },
+    {
+      "id": "ve-stage-trig-3-11",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 39.95983904029485,
+      "check": 39.95983904029485
+    },
+    {
+      "id": "ve-stage-trig-3-12",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 43.70613490596206,
+      "check": 43.70613490596206
+    },
+    {
+      "id": "ve-stage-trig-3-13",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 47.65842321690975,
+      "check": 47.658423216909746
+    },
+    {
+      "id": "ve-stage-trig-3-14",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 51.82617812448045,
+      "check": 51.82617812448045
+    },
+    {
+      "id": "ve-stage-trig-3-15",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 56.21967528887775,
+      "check": 56.21967528887775
+    },
+    {
+      "id": "ve-stage-trig-3-16",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 60.85007164713585,
+      "check": 60.85007164713585
+    },
+    {
+      "id": "ve-stage-trig-3-17",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 65.72949523374231,
+      "check": 65.72949523374231
+    },
+    {
+      "id": "ve-stage-trig-3-18",
+      "stage": 3,
+      "method": "Right-triangle tangent",
+      "computed": 70.87114654646227,
+      "check": 70.87114654646228
+    },
+    {
+      "id": "ve-stage-trig-4-1",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 17.098226622188193,
+      "check": 17.098226622188193
+    },
+    {
+      "id": "ve-stage-trig-4-2",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 18.80961759501854,
+      "check": 18.809617595018544
+    },
+    {
+      "id": "ve-stage-trig-4-3",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 20.561330869679242,
+      "check": 20.561330869679246
+    },
+    {
+      "id": "ve-stage-trig-4-4",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 22.352262092030937,
+      "check": 22.352262092030937
+    },
+    {
+      "id": "ve-stage-trig-4-5",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 24.181610222509523,
+      "check": 24.18161022250952
+    },
+    {
+      "id": "ve-stage-trig-4-6",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 26.04877859338818,
+      "check": 26.048778593388175
+    },
+    {
+      "id": "ve-stage-trig-4-7",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 27.95330986946191,
+      "check": 27.953309869461915
+    },
+    {
+      "id": "ve-stage-trig-4-8",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 29.894842275329005,
+      "check": 29.894842275329
+    },
+    {
+      "id": "ve-stage-trig-4-9",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 31.87307952407224,
+      "check": 31.873079524072235
+    },
+    {
+      "id": "ve-stage-trig-4-10",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 33.88776978751815,
+      "check": 33.88776978751815
+    },
+    {
+      "id": "ve-stage-trig-4-11",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 35.93869076274931,
+      "check": 35.93869076274931
+    },
+    {
+      "id": "ve-stage-trig-4-12",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 38.02563892909902,
+      "check": 38.02563892909902
+    },
+    {
+      "id": "ve-stage-trig-4-13",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 40.14842173598269,
+      "check": 40.14842173598268
+    },
+    {
+      "id": "ve-stage-trig-4-14",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 42.30685187271106,
+      "check": 42.30685187271105
+    },
+    {
+      "id": "ve-stage-trig-4-15",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 44.5007430380732,
+      "check": 44.5007430380732
+    },
+    {
+      "id": "ve-stage-trig-4-16",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 46.72990680387795,
+      "check": 46.729906803877945
+    },
+    {
+      "id": "ve-stage-trig-4-17",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 48.994150285400146,
+      "check": 48.994150285400146
+    },
+    {
+      "id": "ve-stage-trig-4-18",
+      "stage": 4,
+      "method": "Law of cosines",
+      "computed": 51.29327441292864,
+      "check": 51.293274412928646
+    },
+    {
+      "id": "ve-stage-trig-5-1",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 193.58300732714102,
+      "check": 193.58300732714102
+    },
+    {
+      "id": "ve-stage-trig-5-2",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 222.15288850450364,
+      "check": 222.15288850450364
+    },
+    {
+      "id": "ve-stage-trig-5-3",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 252.961010454244,
+      "check": 252.961010454244
+    },
+    {
+      "id": "ve-stage-trig-5-4",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 286.04790355924007,
+      "check": 286.0479035592401
+    },
+    {
+      "id": "ve-stage-trig-5-5",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 321.45079279403535,
+      "check": 321.45079279403535
+    },
+    {
+      "id": "ve-stage-trig-5-6",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 359.2035455024767,
+      "check": 359.2035455024767
+    },
+    {
+      "id": "ve-stage-trig-5-7",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 399.3366215908835,
+      "check": 399.3366215908835
+    },
+    {
+      "id": "ve-stage-trig-5-8",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 441.87702617183726,
+      "check": 441.87702617183726
+    },
+    {
+      "id": "ve-stage-trig-5-9",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 486.8482646923186,
+      "check": 486.8482646923186
+    },
+    {
+      "id": "ve-stage-trig-5-10",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 534.2703005785484,
+      "check": 534.2703005785484
+    },
+    {
+      "id": "ve-stage-trig-5-11",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 584.1595154284895,
+      "check": 584.1595154284895
+    },
+    {
+      "id": "ve-stage-trig-5-12",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 636.5286717815624,
+      "check": 636.5286717815624
+    },
+    {
+      "id": "ve-stage-trig-5-13",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 691.3868784936923,
+      "check": 691.3868784936924
+    },
+    {
+      "id": "ve-stage-trig-5-14",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 748.73955874437,
+      "check": 748.73955874437
+    },
+    {
+      "id": "ve-stage-trig-5-15",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 808.5884207009437,
+      "check": 808.5884207009437
+    },
+    {
+      "id": "ve-stage-trig-5-16",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 870.9314308638928,
+      "check": 870.9314308638928
+    },
+    {
+      "id": "ve-stage-trig-5-17",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 935.7627901153411,
+      "check": 935.7627901153411
+    },
+    {
+      "id": "ve-stage-trig-5-18",
+      "stage": 5,
+      "method": "Triangle area by sine",
+      "computed": 1003.0729124915757,
+      "check": 1003.0729124915757
+    },
+    {
+      "id": "ve-stage-prob-1-1",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.17647058823529413,
+      "check": 0.1764705882352941
+    },
+    {
+      "id": "ve-stage-prob-1-2",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.18421052631578946,
+      "check": 0.18421052631578946
+    },
+    {
+      "id": "ve-stage-prob-1-3",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.19047619047619047,
+      "check": 0.19047619047619047
+    },
+    {
+      "id": "ve-stage-prob-1-4",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.1956521739130435,
+      "check": 0.1956521739130435
+    },
+    {
+      "id": "ve-stage-prob-1-5",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.2,
+      "check": 0.2
+    },
+    {
+      "id": "ve-stage-prob-1-6",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.2037037037037037,
+      "check": 0.2037037037037037
+    },
+    {
+      "id": "ve-stage-prob-1-7",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.20689655172413793,
+      "check": 0.2068965517241379
+    },
+    {
+      "id": "ve-stage-prob-1-8",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.20967741935483872,
+      "check": 0.20967741935483872
+    },
+    {
+      "id": "ve-stage-prob-1-9",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.21212121212121213,
+      "check": 0.21212121212121213
+    },
+    {
+      "id": "ve-stage-prob-1-10",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.21428571428571427,
+      "check": 0.2142857142857143
+    },
+    {
+      "id": "ve-stage-prob-1-11",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.21621621621621623,
+      "check": 0.21621621621621623
+    },
+    {
+      "id": "ve-stage-prob-1-12",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.21794871794871795,
+      "check": 0.21794871794871795
+    },
+    {
+      "id": "ve-stage-prob-1-13",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.21951219512195122,
+      "check": 0.21951219512195122
+    },
+    {
+      "id": "ve-stage-prob-1-14",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.22093023255813954,
+      "check": 0.22093023255813954
+    },
+    {
+      "id": "ve-stage-prob-1-15",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.2222222222222222,
+      "check": 0.2222222222222222
+    },
+    {
+      "id": "ve-stage-prob-1-16",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.22340425531914893,
+      "check": 0.22340425531914893
+    },
+    {
+      "id": "ve-stage-prob-1-17",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.22448979591836735,
+      "check": 0.22448979591836732
+    },
+    {
+      "id": "ve-stage-prob-1-18",
+      "stage": 1,
+      "method": "Classical probability",
+      "computed": 0.22549019607843138,
+      "check": 0.22549019607843138
+    },
+    {
+      "id": "ve-stage-prob-2-1",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.8529411764705882,
+      "check": 0.8529411764705882
+    },
+    {
+      "id": "ve-stage-prob-2-2",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.8450704225352113,
+      "check": 0.8450704225352113
+    },
+    {
+      "id": "ve-stage-prob-2-3",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.8378378378378378,
+      "check": 0.8378378378378378
+    },
+    {
+      "id": "ve-stage-prob-2-4",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.8311688311688312,
+      "check": 0.8311688311688312
+    },
+    {
+      "id": "ve-stage-prob-2-5",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.825,
+      "check": 0.825
+    },
+    {
+      "id": "ve-stage-prob-2-6",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.8192771084337349,
+      "check": 0.8192771084337349
+    },
+    {
+      "id": "ve-stage-prob-2-7",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.813953488372093,
+      "check": 0.813953488372093
+    },
+    {
+      "id": "ve-stage-prob-2-8",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.8089887640449438,
+      "check": 0.8089887640449438
+    },
+    {
+      "id": "ve-stage-prob-2-9",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.8043478260869565,
+      "check": 0.8043478260869565
+    },
+    {
+      "id": "ve-stage-prob-2-10",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.8,
+      "check": 0.8
+    },
+    {
+      "id": "ve-stage-prob-2-11",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.7959183673469388,
+      "check": 0.7959183673469388
+    },
+    {
+      "id": "ve-stage-prob-2-12",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.7920792079207921,
+      "check": 0.7920792079207921
+    },
+    {
+      "id": "ve-stage-prob-2-13",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.7884615384615384,
+      "check": 0.7884615384615384
+    },
+    {
+      "id": "ve-stage-prob-2-14",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.7850467289719626,
+      "check": 0.7850467289719626
+    },
+    {
+      "id": "ve-stage-prob-2-15",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.7818181818181819,
+      "check": 0.7818181818181819
+    },
+    {
+      "id": "ve-stage-prob-2-16",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.7787610619469026,
+      "check": 0.7787610619469026
+    },
+    {
+      "id": "ve-stage-prob-2-17",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.7758620689655172,
+      "check": 0.7758620689655172
+    },
+    {
+      "id": "ve-stage-prob-2-18",
+      "stage": 2,
+      "method": "Complement probability",
+      "computed": 0.773109243697479,
+      "check": 0.773109243697479
+    },
+    {
+      "id": "ve-stage-prob-3-1",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.041600000000000005,
+      "check": 0.041600000000000005
+    },
+    {
+      "id": "ve-stage-prob-3-2",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.046200000000000005,
+      "check": 0.046200000000000005
+    },
+    {
+      "id": "ve-stage-prob-3-3",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.051000000000000004,
+      "check": 0.051000000000000004
+    },
+    {
+      "id": "ve-stage-prob-3-4",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.055999999999999994,
+      "check": 0.055999999999999994
+    },
+    {
+      "id": "ve-stage-prob-3-5",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.061200000000000004,
+      "check": 0.061200000000000004
+    },
+    {
+      "id": "ve-stage-prob-3-6",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.06659999999999999,
+      "check": 0.06659999999999999
+    },
+    {
+      "id": "ve-stage-prob-3-7",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.0722,
+      "check": 0.0722
+    },
+    {
+      "id": "ve-stage-prob-3-8",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.07800000000000001,
+      "check": 0.07800000000000001
+    },
+    {
+      "id": "ve-stage-prob-3-9",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.084,
+      "check": 0.084
+    },
+    {
+      "id": "ve-stage-prob-3-10",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.09019999999999999,
+      "check": 0.09019999999999999
+    },
+    {
+      "id": "ve-stage-prob-3-11",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.0966,
+      "check": 0.0966
+    },
+    {
+      "id": "ve-stage-prob-3-12",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.1032,
+      "check": 0.1032
+    },
+    {
+      "id": "ve-stage-prob-3-13",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.11,
+      "check": 0.11
+    },
+    {
+      "id": "ve-stage-prob-3-14",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.117,
+      "check": 0.117
+    },
+    {
+      "id": "ve-stage-prob-3-15",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.12420000000000002,
+      "check": 0.12420000000000002
+    },
+    {
+      "id": "ve-stage-prob-3-16",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.1316,
+      "check": 0.1316
+    },
+    {
+      "id": "ve-stage-prob-3-17",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.1392,
+      "check": 0.1392
+    },
+    {
+      "id": "ve-stage-prob-3-18",
+      "stage": 3,
+      "method": "Independent event multiplication",
+      "computed": 0.147,
+      "check": 0.147
+    },
+    {
+      "id": "ve-stage-prob-4-1",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.3660130718954248,
+      "check": 0.36601307189542487
+    },
+    {
+      "id": "ve-stage-prob-4-2",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.38095238095238093,
+      "check": 0.38095238095238093
+    },
+    {
+      "id": "ve-stage-prob-4-3",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.391304347826087,
+      "check": 0.391304347826087
+    },
+    {
+      "id": "ve-stage-prob-4-4",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.39886039886039887,
+      "check": 0.39886039886039887
+    },
+    {
+      "id": "ve-stage-prob-4-5",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.4045977011494253,
+      "check": 0.4045977011494253
+    },
+    {
+      "id": "ve-stage-prob-4-6",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.4090909090909091,
+      "check": 0.40909090909090906
+    },
+    {
+      "id": "ve-stage-prob-4-7",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.4126984126984127,
+      "check": 0.41269841269841273
+    },
+    {
+      "id": "ve-stage-prob-4-8",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.4156545209176788,
+      "check": 0.41565452091767885
+    },
+    {
+      "id": "ve-stage-prob-4-9",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.4181184668989547,
+      "check": 0.4181184668989547
+    },
+    {
+      "id": "ve-stage-prob-4-10",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.4202020202020202,
+      "check": 0.42020202020202024
+    },
+    {
+      "id": "ve-stage-prob-4-11",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.4219858156028369,
+      "check": 0.42198581560283693
+    },
+    {
+      "id": "ve-stage-prob-4-12",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.4235294117647059,
+      "check": 0.42352941176470593
+    },
+    {
+      "id": "ve-stage-prob-4-13",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.4248777078965758,
+      "check": 0.4248777078965758
+    },
+    {
+      "id": "ve-stage-prob-4-14",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.42606516290726815,
+      "check": 0.42606516290726815
+    },
+    {
+      "id": "ve-stage-prob-4-15",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.4271186440677966,
+      "check": 0.4271186440677966
+    },
+    {
+      "id": "ve-stage-prob-4-16",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.4280593958013313,
+      "check": 0.42805939580133123
+    },
+    {
+      "id": "ve-stage-prob-4-17",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.4289044289044289,
+      "check": 0.4289044289044289
+    },
+    {
+      "id": "ve-stage-prob-4-18",
+      "stage": 4,
+      "method": "Hypergeometric probability",
+      "computed": 0.4296675191815857,
+      "check": 0.42966751918158563
+    },
+    {
+      "id": "ve-stage-prob-5-1",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.394833048988545,
+      "check": 0.394833048988545
+    },
+    {
+      "id": "ve-stage-prob-5-2",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.40358744394618834,
+      "check": 0.40358744394618834
+    },
+    {
+      "id": "ve-stage-prob-5-3",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.4112149532710281,
+      "check": 0.4112149532710281
+    },
+    {
+      "id": "ve-stage-prob-5-4",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.41795665634674917,
+      "check": 0.4179566563467493
+    },
+    {
+      "id": "ve-stage-prob-5-5",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.42398985323428157,
+      "check": 0.42398985323428157
+    },
+    {
+      "id": "ve-stage-prob-5-6",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.5303030303030304,
+      "check": 0.5303030303030304
+    },
+    {
+      "id": "ve-stage-prob-5-7",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.5288932419196866,
+      "check": 0.5288932419196866
+    },
+    {
+      "id": "ve-stage-prob-5-8",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.5278592375366569,
+      "check": 0.5278592375366569
+    },
+    {
+      "id": "ve-stage-prob-5-9",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.5271317829457365,
+      "check": 0.5271317829457365
+    },
+    {
+      "id": "ve-stage-prob-5-10",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.5266579973992198,
+      "check": 0.5266579973992197
+    },
+    {
+      "id": "ve-stage-prob-5-11",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.526396798522395,
+      "check": 0.526396798522395
+    },
+    {
+      "id": "ve-stage-prob-5-12",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.625,
+      "check": 0.625
+    },
+    {
+      "id": "ve-stage-prob-5-13",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.61896184706075,
+      "check": 0.61896184706075
+    },
+    {
+      "id": "ve-stage-prob-5-14",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.6137631742095475,
+      "check": 0.6137631742095474
+    },
+    {
+      "id": "ve-stage-prob-5-15",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.609271523178808,
+      "check": 0.609271523178808
+    },
+    {
+      "id": "ve-stage-prob-5-16",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.6053811659192825,
+      "check": 0.6053811659192825
+    },
+    {
+      "id": "ve-stage-prob-5-17",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.6020066889632106,
+      "check": 0.6020066889632106
+    },
+    {
+      "id": "ve-stage-prob-5-18",
+      "stage": 5,
+      "method": "Bayes' theorem",
+      "computed": 0.6914893617021276,
+      "check": 0.6914893617021277
+    },
+    {
+      "id": "ve-stage-dc-1-1",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 4,
+      "check": 4
+    },
+    {
+      "id": "ve-stage-dc-1-2",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.857142857142857,
+      "check": 3.8571428571428568
+    },
+    {
+      "id": "ve-stage-dc-1-3",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.75,
+      "check": 3.75
+    },
+    {
+      "id": "ve-stage-dc-1-4",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.6666666666666665,
+      "check": 3.6666666666666665
+    },
+    {
+      "id": "ve-stage-dc-1-5",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.6,
+      "check": 3.6
+    },
+    {
+      "id": "ve-stage-dc-1-6",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.5454545454545454,
+      "check": 3.5454545454545454
+    },
+    {
+      "id": "ve-stage-dc-1-7",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.5,
+      "check": 3.5
+    },
+    {
+      "id": "ve-stage-dc-1-8",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.4615384615384617,
+      "check": 3.4615384615384617
+    },
+    {
+      "id": "ve-stage-dc-1-9",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.4285714285714284,
+      "check": 3.4285714285714284
+    },
+    {
+      "id": "ve-stage-dc-1-10",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.4,
+      "check": 3.4
+    },
+    {
+      "id": "ve-stage-dc-1-11",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.375,
+      "check": 3.375
+    },
+    {
+      "id": "ve-stage-dc-1-12",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.3529411764705883,
+      "check": 3.3529411764705883
+    },
+    {
+      "id": "ve-stage-dc-1-13",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.3333333333333335,
+      "check": 3.333333333333333
+    },
+    {
+      "id": "ve-stage-dc-1-14",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.3157894736842106,
+      "check": 3.31578947368421
+    },
+    {
+      "id": "ve-stage-dc-1-15",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.3,
+      "check": 3.3000000000000003
+    },
+    {
+      "id": "ve-stage-dc-1-16",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.2857142857142856,
+      "check": 3.2857142857142856
+    },
+    {
+      "id": "ve-stage-dc-1-17",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.272727272727273,
+      "check": 3.272727272727273
+    },
+    {
+      "id": "ve-stage-dc-1-18",
+      "stage": 1,
+      "method": "Ohm's law",
+      "computed": 3.260869565217391,
+      "check": 3.260869565217391
+    },
+    {
+      "id": "ve-stage-dc-2-1",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 11.25,
+      "check": 11.25
+    },
+    {
+      "id": "ve-stage-dc-2-2",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 17,
+      "check": 17
+    },
+    {
+      "id": "ve-stage-dc-2-3",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 23.75,
+      "check": 23.75
+    },
+    {
+      "id": "ve-stage-dc-2-4",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 31.5,
+      "check": 31.5
+    },
+    {
+      "id": "ve-stage-dc-2-5",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 40.25,
+      "check": 40.25
+    },
+    {
+      "id": "ve-stage-dc-2-6",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 50,
+      "check": 50
+    },
+    {
+      "id": "ve-stage-dc-2-7",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 60.75,
+      "check": 60.75
+    },
+    {
+      "id": "ve-stage-dc-2-8",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 72.5,
+      "check": 72.5
+    },
+    {
+      "id": "ve-stage-dc-2-9",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 85.25,
+      "check": 85.25
+    },
+    {
+      "id": "ve-stage-dc-2-10",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 99,
+      "check": 99
+    },
+    {
+      "id": "ve-stage-dc-2-11",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 113.75,
+      "check": 113.75
+    },
+    {
+      "id": "ve-stage-dc-2-12",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 129.5,
+      "check": 129.5
+    },
+    {
+      "id": "ve-stage-dc-2-13",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 146.25,
+      "check": 146.25
+    },
+    {
+      "id": "ve-stage-dc-2-14",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 164,
+      "check": 164
+    },
+    {
+      "id": "ve-stage-dc-2-15",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 182.75,
+      "check": 182.75
+    },
+    {
+      "id": "ve-stage-dc-2-16",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 202.5,
+      "check": 202.5
+    },
+    {
+      "id": "ve-stage-dc-2-17",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 223.25,
+      "check": 223.25
+    },
+    {
+      "id": "ve-stage-dc-2-18",
+      "stage": 2,
+      "method": "Ohm's law: voltage",
+      "computed": 245,
+      "check": 245
+    },
+    {
+      "id": "ve-stage-dc-3-1",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 10,
+      "check": 10
+    },
+    {
+      "id": "ve-stage-dc-3-2",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 12,
+      "check": 12
+    },
+    {
+      "id": "ve-stage-dc-3-3",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 14,
+      "check": 14
+    },
+    {
+      "id": "ve-stage-dc-3-4",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 16,
+      "check": 16
+    },
+    {
+      "id": "ve-stage-dc-3-5",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 18,
+      "check": 18
+    },
+    {
+      "id": "ve-stage-dc-3-6",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 20,
+      "check": 20
+    },
+    {
+      "id": "ve-stage-dc-3-7",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 22,
+      "check": 22
+    },
+    {
+      "id": "ve-stage-dc-3-8",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 24,
+      "check": 24
+    },
+    {
+      "id": "ve-stage-dc-3-9",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 26,
+      "check": 26
+    },
+    {
+      "id": "ve-stage-dc-3-10",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 28,
+      "check": 28
+    },
+    {
+      "id": "ve-stage-dc-3-11",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 30,
+      "check": 30
+    },
+    {
+      "id": "ve-stage-dc-3-12",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 32,
+      "check": 32
+    },
+    {
+      "id": "ve-stage-dc-3-13",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 34,
+      "check": 34
+    },
+    {
+      "id": "ve-stage-dc-3-14",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 36,
+      "check": 36
+    },
+    {
+      "id": "ve-stage-dc-3-15",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 38,
+      "check": 38
+    },
+    {
+      "id": "ve-stage-dc-3-16",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 40,
+      "check": 40
+    },
+    {
+      "id": "ve-stage-dc-3-17",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 42,
+      "check": 42
+    },
+    {
+      "id": "ve-stage-dc-3-18",
+      "stage": 3,
+      "method": "Resistor from power and current",
+      "computed": 44,
+      "check": 44
+    },
+    {
+      "id": "ve-stage-dc-4-1",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 14.415841584158414,
+      "check": 14.415841584158416
+    },
+    {
+      "id": "ve-stage-dc-4-2",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 15.141153081510934,
+      "check": 15.141153081510936
+    },
+    {
+      "id": "ve-stage-dc-4-3",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 15.882352941176471,
+      "check": 15.882352941176471
+    },
+    {
+      "id": "ve-stage-dc-4-4",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 16.634746922024622,
+      "check": 16.634746922024625
+    },
+    {
+      "id": "ve-stage-dc-4-5",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 17.395348837209305,
+      "check": 17.3953488372093
+    },
+    {
+      "id": "ve-stage-dc-4-6",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 18.16216216216216,
+      "check": 18.16216216216216
+    },
+    {
+      "id": "ve-stage-dc-4-7",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 18.933797909407666,
+      "check": 18.933797909407666
+    },
+    {
+      "id": "ve-stage-dc-4-8",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 19.709257842387146,
+      "check": 19.709257842387146
+    },
+    {
+      "id": "ve-stage-dc-4-9",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 20.487804878048777,
+      "check": 20.487804878048777
+    },
+    {
+      "id": "ve-stage-dc-4-10",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 21.268882175226583,
+      "check": 21.268882175226587
+    },
+    {
+      "id": "ve-stage-dc-4-11",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 22.052060737527114,
+      "check": 22.052060737527114
+    },
+    {
+      "id": "ve-stage-dc-4-12",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 22.837004405286343,
+      "check": 22.83700440528634
+    },
+    {
+      "id": "ve-stage-dc-4-13",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 23.6234458259325,
+      "check": 23.623445825932503
+    },
+    {
+      "id": "ve-stage-dc-4-14",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 24.411169566976934,
+      "check": 24.41116956697693
+    },
+    {
+      "id": "ve-stage-dc-4-15",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 25.2,
+      "check": 25.2
+    },
+    {
+      "id": "ve-stage-dc-4-16",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 25.989792446410345,
+      "check": 25.98979244641034
+    },
+    {
+      "id": "ve-stage-dc-4-17",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 26.780426599749056,
+      "check": 26.78042659974906
+    },
+    {
+      "id": "ve-stage-dc-4-18",
+      "stage": 4,
+      "method": "Loaded voltage divider",
+      "computed": 27.571801566579637,
+      "check": 27.571801566579634
+    },
+    {
+      "id": "ve-stage-dc-5-1",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 47.53125,
+      "check": 47.53125
+    },
+    {
+      "id": "ve-stage-dc-5-2",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 49,
+      "check": 49.00000000000001
+    },
+    {
+      "id": "ve-stage-dc-5-3",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 50.625,
+      "check": 50.625
+    },
+    {
+      "id": "ve-stage-dc-5-4",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 52.36363636363637,
+      "check": 52.36363636363635
+    },
+    {
+      "id": "ve-stage-dc-5-5",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 54.1875,
+      "check": 54.1875
+    },
+    {
+      "id": "ve-stage-dc-5-6",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 56.07692307692308,
+      "check": 56.07692307692309
+    },
+    {
+      "id": "ve-stage-dc-5-7",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 58.017857142857146,
+      "check": 58.01785714285713
+    },
+    {
+      "id": "ve-stage-dc-5-8",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 60,
+      "check": 60
+    },
+    {
+      "id": "ve-stage-dc-5-9",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 62.015625,
+      "check": 62.015625
+    },
+    {
+      "id": "ve-stage-dc-5-10",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 64.05882352941177,
+      "check": 64.05882352941177
+    },
+    {
+      "id": "ve-stage-dc-5-11",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 66.125,
+      "check": 66.12500000000001
+    },
+    {
+      "id": "ve-stage-dc-5-12",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 68.21052631578948,
+      "check": 68.21052631578947
+    },
+    {
+      "id": "ve-stage-dc-5-13",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 70.3125,
+      "check": 70.3125
+    },
+    {
+      "id": "ve-stage-dc-5-14",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 72.42857142857143,
+      "check": 72.42857142857143
+    },
+    {
+      "id": "ve-stage-dc-5-15",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 74.55681818181819,
+      "check": 74.55681818181819
+    },
+    {
+      "id": "ve-stage-dc-5-16",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 76.69565217391305,
+      "check": 76.69565217391303
+    },
+    {
+      "id": "ve-stage-dc-5-17",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 78.84375,
+      "check": 78.84375
+    },
+    {
+      "id": "ve-stage-dc-5-18",
+      "stage": 5,
+      "method": "Maximum power transfer",
+      "computed": 81,
+      "check": 81
+    },
+    {
+      "id": "ve-stage-xfmr-1-1",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 27,
+      "check": 27
+    },
+    {
+      "id": "ve-stage-xfmr-1-2",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 28,
+      "check": 28
+    },
+    {
+      "id": "ve-stage-xfmr-1-3",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 29,
+      "check": 29
+    },
+    {
+      "id": "ve-stage-xfmr-1-4",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 30,
+      "check": 30
+    },
+    {
+      "id": "ve-stage-xfmr-1-5",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 31,
+      "check": 31
+    },
+    {
+      "id": "ve-stage-xfmr-1-6",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 32,
+      "check": 32
+    },
+    {
+      "id": "ve-stage-xfmr-1-7",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 33,
+      "check": 33
+    },
+    {
+      "id": "ve-stage-xfmr-1-8",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 34,
+      "check": 34
+    },
+    {
+      "id": "ve-stage-xfmr-1-9",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 35,
+      "check": 35
+    },
+    {
+      "id": "ve-stage-xfmr-1-10",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 36,
+      "check": 36
+    },
+    {
+      "id": "ve-stage-xfmr-1-11",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 37,
+      "check": 37
+    },
+    {
+      "id": "ve-stage-xfmr-1-12",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 38,
+      "check": 38
+    },
+    {
+      "id": "ve-stage-xfmr-1-13",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 39,
+      "check": 39
+    },
+    {
+      "id": "ve-stage-xfmr-1-14",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 40,
+      "check": 40
+    },
+    {
+      "id": "ve-stage-xfmr-1-15",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 41,
+      "check": 41
+    },
+    {
+      "id": "ve-stage-xfmr-1-16",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 42,
+      "check": 42
+    },
+    {
+      "id": "ve-stage-xfmr-1-17",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 43,
+      "check": 43
+    },
+    {
+      "id": "ve-stage-xfmr-1-18",
+      "stage": 1,
+      "method": "Ideal transformer turns ratio",
+      "computed": 44,
+      "check": 44
+    },
+    {
+      "id": "ve-stage-xfmr-2-1",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 168,
+      "check": 168
+    },
+    {
+      "id": "ve-stage-xfmr-2-2",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 198,
+      "check": 198
+    },
+    {
+      "id": "ve-stage-xfmr-2-3",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 230,
+      "check": 230
+    },
+    {
+      "id": "ve-stage-xfmr-2-4",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 264,
+      "check": 264
+    },
+    {
+      "id": "ve-stage-xfmr-2-5",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 300,
+      "check": 300
+    },
+    {
+      "id": "ve-stage-xfmr-2-6",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 338,
+      "check": 338
+    },
+    {
+      "id": "ve-stage-xfmr-2-7",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 378,
+      "check": 378
+    },
+    {
+      "id": "ve-stage-xfmr-2-8",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 420,
+      "check": 420
+    },
+    {
+      "id": "ve-stage-xfmr-2-9",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 464,
+      "check": 464
+    },
+    {
+      "id": "ve-stage-xfmr-2-10",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 510,
+      "check": 510
+    },
+    {
+      "id": "ve-stage-xfmr-2-11",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 558,
+      "check": 558
+    },
+    {
+      "id": "ve-stage-xfmr-2-12",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 608,
+      "check": 608
+    },
+    {
+      "id": "ve-stage-xfmr-2-13",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 660,
+      "check": 660
+    },
+    {
+      "id": "ve-stage-xfmr-2-14",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 714,
+      "check": 714
+    },
+    {
+      "id": "ve-stage-xfmr-2-15",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 770,
+      "check": 770
+    },
+    {
+      "id": "ve-stage-xfmr-2-16",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 828,
+      "check": 828
+    },
+    {
+      "id": "ve-stage-xfmr-2-17",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 888,
+      "check": 888
+    },
+    {
+      "id": "ve-stage-xfmr-2-18",
+      "stage": 2,
+      "method": "Ideal transformer: turns",
+      "computed": 950,
+      "check": 950
+    },
+    {
+      "id": "ve-stage-xfmr-3-1",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 2.5,
+      "check": 2.5
+    },
+    {
+      "id": "ve-stage-xfmr-3-2",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 2.4,
+      "check": 2.4000000000000004
+    },
+    {
+      "id": "ve-stage-xfmr-3-3",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 2.3333333333333335,
+      "check": 2.333333333333333
+    },
+    {
+      "id": "ve-stage-xfmr-3-4",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 2.2857142857142856,
+      "check": 2.2857142857142856
+    },
+    {
+      "id": "ve-stage-xfmr-3-5",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 2.25,
+      "check": 2.25
+    },
+    {
+      "id": "ve-stage-xfmr-3-6",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 2.2222222222222223,
+      "check": 2.2222222222222223
+    },
+    {
+      "id": "ve-stage-xfmr-3-7",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 7.333333333333333,
+      "check": 7.333333333333333
+    },
+    {
+      "id": "ve-stage-xfmr-3-8",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 6,
+      "check": 6
+    },
+    {
+      "id": "ve-stage-xfmr-3-9",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 5.2,
+      "check": 5.2
+    },
+    {
+      "id": "ve-stage-xfmr-3-10",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 4.666666666666667,
+      "check": 4.666666666666666
+    },
+    {
+      "id": "ve-stage-xfmr-3-11",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 4.285714285714286,
+      "check": 4.285714285714286
+    },
+    {
+      "id": "ve-stage-xfmr-3-12",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 4,
+      "check": 4
+    },
+    {
+      "id": "ve-stage-xfmr-3-13",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 3.7777777777777777,
+      "check": 3.7777777777777777
+    },
+    {
+      "id": "ve-stage-xfmr-3-14",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 12,
+      "check": 12
+    },
+    {
+      "id": "ve-stage-xfmr-3-15",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 9.5,
+      "check": 9.5
+    },
+    {
+      "id": "ve-stage-xfmr-3-16",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 8,
+      "check": 8
+    },
+    {
+      "id": "ve-stage-xfmr-3-17",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 7,
+      "check": 7
+    },
+    {
+      "id": "ve-stage-xfmr-3-18",
+      "stage": 3,
+      "method": "Ideal transformer current ratio",
+      "computed": 6.285714285714286,
+      "check": 6.285714285714286
+    },
+    {
+      "id": "ve-stage-xfmr-4-1",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 125,
+      "check": 125
+    },
+    {
+      "id": "ve-stage-xfmr-4-2",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 140,
+      "check": 140
+    },
+    {
+      "id": "ve-stage-xfmr-4-3",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 153.84615384615384,
+      "check": 153.84615384615384
+    },
+    {
+      "id": "ve-stage-xfmr-4-4",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 166.66666666666666,
+      "check": 166.66666666666666
+    },
+    {
+      "id": "ve-stage-xfmr-4-5",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 178.57142857142858,
+      "check": 178.57142857142856
+    },
+    {
+      "id": "ve-stage-xfmr-4-6",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 189.6551724137931,
+      "check": 189.6551724137931
+    },
+    {
+      "id": "ve-stage-xfmr-4-7",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 200,
+      "check": 200
+    },
+    {
+      "id": "ve-stage-xfmr-4-8",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 209.67741935483872,
+      "check": 209.67741935483872
+    },
+    {
+      "id": "ve-stage-xfmr-4-9",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 218.75,
+      "check": 218.75
+    },
+    {
+      "id": "ve-stage-xfmr-4-10",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 227.27272727272728,
+      "check": 227.27272727272725
+    },
+    {
+      "id": "ve-stage-xfmr-4-11",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 235.2941176470588,
+      "check": 235.2941176470588
+    },
+    {
+      "id": "ve-stage-xfmr-4-12",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 242.85714285714286,
+      "check": 242.85714285714286
+    },
+    {
+      "id": "ve-stage-xfmr-4-13",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 250,
+      "check": 250
+    },
+    {
+      "id": "ve-stage-xfmr-4-14",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 256.7567567567568,
+      "check": 256.7567567567568
+    },
+    {
+      "id": "ve-stage-xfmr-4-15",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 263.1578947368421,
+      "check": 263.1578947368421
+    },
+    {
+      "id": "ve-stage-xfmr-4-16",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 269.2307692307692,
+      "check": 269.2307692307692
+    },
+    {
+      "id": "ve-stage-xfmr-4-17",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 275,
+      "check": 275
+    },
+    {
+      "id": "ve-stage-xfmr-4-18",
+      "stage": 4,
+      "method": "Transformer apparent power",
+      "computed": 280.4878048780488,
+      "check": 280.4878048780488
+    },
+    {
+      "id": "ve-stage-xfmr-5-1",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 96.98122716559713,
+      "check": 96.98122716559713
+    },
+    {
+      "id": "ve-stage-xfmr-5-2",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.14059915314317,
+      "check": 97.14059915314317
+    },
+    {
+      "id": "ve-stage-xfmr-5-3",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.26891533775687,
+      "check": 97.26891533775687
+    },
+    {
+      "id": "ve-stage-xfmr-5-4",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.37369831246198,
+      "check": 97.373698312462
+    },
+    {
+      "id": "ve-stage-xfmr-5-5",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.46020007666552,
+      "check": 97.46020007666552
+    },
+    {
+      "id": "ve-stage-xfmr-5-6",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.53220165152734,
+      "check": 97.53220165152734
+    },
+    {
+      "id": "ve-stage-xfmr-5-7",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.59249655417229,
+      "check": 97.5924965541723
+    },
+    {
+      "id": "ve-stage-xfmr-5-8",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.64319501963077,
+      "check": 97.64319501963077
+    },
+    {
+      "id": "ve-stage-xfmr-5-9",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.68592204962539,
+      "check": 97.68592204962539
+    },
+    {
+      "id": "ve-stage-xfmr-5-10",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.73859716366425,
+      "check": 97.73859716366424
+    },
+    {
+      "id": "ve-stage-xfmr-5-11",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.78811162982205,
+      "check": 97.78811162982204
+    },
+    {
+      "id": "ve-stage-xfmr-5-12",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.83046555792139,
+      "check": 97.8304655579214
+    },
+    {
+      "id": "ve-stage-xfmr-5-13",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.86667105284802,
+      "check": 97.866671052848
+    },
+    {
+      "id": "ve-stage-xfmr-5-14",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.8975583197219,
+      "check": 97.89755831972191
+    },
+    {
+      "id": "ve-stage-xfmr-5-15",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.92381477121891,
+      "check": 97.92381477121891
+    },
+    {
+      "id": "ve-stage-xfmr-5-16",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.94601446144095,
+      "check": 97.94601446144095
+    },
+    {
+      "id": "ve-stage-xfmr-5-17",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.96464052739553,
+      "check": 97.96464052739552
+    },
+    {
+      "id": "ve-stage-xfmr-5-18",
+      "stage": 5,
+      "method": "Transformer efficiency",
+      "computed": 97.98010250226109,
+      "check": 97.98010250226108
+    },
+    {
+      "id": "ve-stage-ac-1-1",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 402,
+      "check": 402
+    },
+    {
+      "id": "ve-stage-ac-1-2",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 493.5,
+      "check": 493.5
+    },
+    {
+      "id": "ve-stage-ac-1-3",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 592,
+      "check": 592
+    },
+    {
+      "id": "ve-stage-ac-1-4",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 697.5,
+      "check": 697.5
+    },
+    {
+      "id": "ve-stage-ac-1-5",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 810,
+      "check": 810
+    },
+    {
+      "id": "ve-stage-ac-1-6",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 929.5,
+      "check": 929.5
+    },
+    {
+      "id": "ve-stage-ac-1-7",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 1056,
+      "check": 1056
+    },
+    {
+      "id": "ve-stage-ac-1-8",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 1189.5,
+      "check": 1189.5
+    },
+    {
+      "id": "ve-stage-ac-1-9",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 1330,
+      "check": 1330
+    },
+    {
+      "id": "ve-stage-ac-1-10",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 1477.5,
+      "check": 1477.5
+    },
+    {
+      "id": "ve-stage-ac-1-11",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 1632,
+      "check": 1632
+    },
+    {
+      "id": "ve-stage-ac-1-12",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 1793.5,
+      "check": 1793.5
+    },
+    {
+      "id": "ve-stage-ac-1-13",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 1962,
+      "check": 1962
+    },
+    {
+      "id": "ve-stage-ac-1-14",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 2137.5,
+      "check": 2137.5
+    },
+    {
+      "id": "ve-stage-ac-1-15",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 2320,
+      "check": 2320
+    },
+    {
+      "id": "ve-stage-ac-1-16",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 2509.5,
+      "check": 2509.5
+    },
+    {
+      "id": "ve-stage-ac-1-17",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 2706,
+      "check": 2706
+    },
+    {
+      "id": "ve-stage-ac-1-18",
+      "stage": 1,
+      "method": "Single-phase apparent power",
+      "computed": 2909.5,
+      "check": 2909.5
+    },
+    {
+      "id": "ve-stage-ac-2-1",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 559.6800000000001,
+      "check": 559.6800000000001
+    },
+    {
+      "id": "ve-stage-ac-2-2",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 651.24,
+      "check": 651.24
+    },
+    {
+      "id": "ve-stage-ac-2-3",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 748,
+      "check": 748.0000000000001
+    },
+    {
+      "id": "ve-stage-ac-2-4",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 850.0799999999999,
+      "check": 850.0799999999999
+    },
+    {
+      "id": "ve-stage-ac-2-5",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 957.5999999999999,
+      "check": 957.5999999999998
+    },
+    {
+      "id": "ve-stage-ac-2-6",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 1070.6799999999998,
+      "check": 1070.68
+    },
+    {
+      "id": "ve-stage-ac-2-7",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 1189.44,
+      "check": 1189.44
+    },
+    {
+      "id": "ve-stage-ac-2-8",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 1314,
+      "check": 1314
+    },
+    {
+      "id": "ve-stage-ac-2-9",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 1444.48,
+      "check": 1444.48
+    },
+    {
+      "id": "ve-stage-ac-2-10",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 1581,
+      "check": 1581
+    },
+    {
+      "id": "ve-stage-ac-2-11",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 1723.68,
+      "check": 1723.68
+    },
+    {
+      "id": "ve-stage-ac-2-12",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 1580.8,
+      "check": 1580.8
+    },
+    {
+      "id": "ve-stage-ac-2-13",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 1716,
+      "check": 1716.0000000000002
+    },
+    {
+      "id": "ve-stage-ac-2-14",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 1857.24,
+      "check": 1857.24
+    },
+    {
+      "id": "ve-stage-ac-2-15",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 2004.64,
+      "check": 2004.64
+    },
+    {
+      "id": "ve-stage-ac-2-16",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 2158.3199999999997,
+      "check": 2158.3199999999997
+    },
+    {
+      "id": "ve-stage-ac-2-17",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 2318.3999999999996,
+      "check": 2318.3999999999996
+    },
+    {
+      "id": "ve-stage-ac-2-18",
+      "stage": 2,
+      "method": "Single-phase real power",
+      "computed": 2485,
+      "check": 2485
+    },
+    {
+      "id": "ve-stage-ac-3-1",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.72,
+      "check": 0.72
+    },
+    {
+      "id": "ve-stage-ac-3-2",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.73,
+      "check": 0.73
+    },
+    {
+      "id": "ve-stage-ac-3-3",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.74,
+      "check": 0.74
+    },
+    {
+      "id": "ve-stage-ac-3-4",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.75,
+      "check": 0.75
+    },
+    {
+      "id": "ve-stage-ac-3-5",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.76,
+      "check": 0.76
+    },
+    {
+      "id": "ve-stage-ac-3-6",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.77,
+      "check": 0.77
+    },
+    {
+      "id": "ve-stage-ac-3-7",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.78,
+      "check": 0.78
+    },
+    {
+      "id": "ve-stage-ac-3-8",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.79,
+      "check": 0.79
+    },
+    {
+      "id": "ve-stage-ac-3-9",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.8,
+      "check": 0.8
+    },
+    {
+      "id": "ve-stage-ac-3-10",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.81,
+      "check": 0.81
+    },
+    {
+      "id": "ve-stage-ac-3-11",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.8200000000000001,
+      "check": 0.82
+    },
+    {
+      "id": "ve-stage-ac-3-12",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.83,
+      "check": 0.83
+    },
+    {
+      "id": "ve-stage-ac-3-13",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.8400000000000001,
+      "check": 0.84
+    },
+    {
+      "id": "ve-stage-ac-3-14",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.85,
+      "check": 0.85
+    },
+    {
+      "id": "ve-stage-ac-3-15",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.71,
+      "check": 0.71
+    },
+    {
+      "id": "ve-stage-ac-3-16",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.72,
+      "check": 0.72
+    },
+    {
+      "id": "ve-stage-ac-3-17",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.73,
+      "check": 0.73
+    },
+    {
+      "id": "ve-stage-ac-3-18",
+      "stage": 3,
+      "method": "Power factor",
+      "computed": 0.74,
+      "check": 0.74
+    },
+    {
+      "id": "ve-stage-ac-4-1",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 10.139252222427451,
+      "check": 10.139252222427451
+    },
+    {
+      "id": "ve-stage-ac-4-2",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 11.639381426862856,
+      "check": 11.639381426862858
+    },
+    {
+      "id": "ve-stage-ac-4-3",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 13.229923683453356,
+      "check": 13.229923683453357
+    },
+    {
+      "id": "ve-stage-ac-4-4",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 14.91295745316803,
+      "check": 14.912957453168032
+    },
+    {
+      "id": "ve-stage-ac-4-5",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 16.690561196975974,
+      "check": 16.690561196975974
+    },
+    {
+      "id": "ve-stage-ac-4-6",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 18.564813375846253,
+      "check": 18.564813375846256
+    },
+    {
+      "id": "ve-stage-ac-4-7",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 20.537792450747958,
+      "check": 20.53779245074796
+    },
+    {
+      "id": "ve-stage-ac-4-8",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 22.611576882650176,
+      "check": 22.61157688265018
+    },
+    {
+      "id": "ve-stage-ac-4-9",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 24.788245132521986,
+      "check": 24.788245132521986
+    },
+    {
+      "id": "ve-stage-ac-4-10",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 27.069875661332468,
+      "check": 27.06987566133247
+    },
+    {
+      "id": "ve-stage-ac-4-11",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 29.45854693005071,
+      "check": 29.45854693005071
+    },
+    {
+      "id": "ve-stage-ac-4-12",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 27.695492413026347,
+      "check": 27.695492413026354
+    },
+    {
+      "id": "ve-stage-ac-4-13",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 30.007260625888524,
+      "check": 30.007260625888527
+    },
+    {
+      "id": "ve-stage-ac-4-14",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 32.42399111768938,
+      "check": 32.42399111768939
+    },
+    {
+      "id": "ve-stage-ac-4-15",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 34.947762349398,
+      "check": 34.947762349398005
+    },
+    {
+      "id": "ve-stage-ac-4-16",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 37.58065278198344,
+      "check": 37.58065278198344
+    },
+    {
+      "id": "ve-stage-ac-4-17",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 40.32474087641482,
+      "check": 40.32474087641482
+    },
+    {
+      "id": "ve-stage-ac-4-18",
+      "stage": 4,
+      "method": "Balanced three-phase power",
+      "computed": 43.18210509366119,
+      "check": 43.18210509366119
+    },
+    {
+      "id": "ve-stage-ac-5-1",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 36.0157488836585,
+      "check": 36.0157488836585
+    },
+    {
+      "id": "ve-stage-ac-5-2",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 38.03359758228492,
+      "check": 38.033597582284926
+    },
+    {
+      "id": "ve-stage-ac-5-3",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 39.788954449127104,
+      "check": 39.7889544491271
+    },
+    {
+      "id": "ve-stage-ac-5-4",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 41.285969398837,
+      "check": 41.285969398837
+    },
+    {
+      "id": "ve-stage-ac-5-5",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 42.528140239612426,
+      "check": 42.528140239612405
+    },
+    {
+      "id": "ve-stage-ac-5-6",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 43.51830719591055,
+      "check": 43.51830719591053
+    },
+    {
+      "id": "ve-stage-ac-5-7",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 44.2586398807467,
+      "check": 44.258639880746706
+    },
+    {
+      "id": "ve-stage-ac-5-8",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 44.75061573285523,
+      "check": 44.75061573285521
+    },
+    {
+      "id": "ve-stage-ac-5-9",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 44.99498859548333,
+      "check": 44.99498859548331
+    },
+    {
+      "id": "ve-stage-ac-5-10",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 71.20905495407969,
+      "check": 71.20905495407972
+    },
+    {
+      "id": "ve-stage-ac-5-11",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 72.031497767317,
+      "check": 72.031497767317
+    },
+    {
+      "id": "ve-stage-ac-5-12",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 72.60959538436211,
+      "check": 72.60959538436214
+    },
+    {
+      "id": "ve-stage-ac-5-13",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 72.94641649006635,
+      "check": 72.94641649006634
+    },
+    {
+      "id": "ve-stage-ac-5-14",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 73.04440739794238,
+      "check": 73.04440739794238
+    },
+    {
+      "id": "ve-stage-ac-5-15",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 72.90538326790703,
+      "check": 72.90538326790698
+    },
+    {
+      "id": "ve-stage-ac-5-16",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 72.53051199318425,
+      "check": 72.53051199318422
+    },
+    {
+      "id": "ve-stage-ac-5-17",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 71.92028980621339,
+      "check": 71.9202898062134
+    },
+    {
+      "id": "ve-stage-ac-5-18",
+      "stage": 5,
+      "method": "Reactive power compensation",
+      "computed": 71.07450734041713,
+      "check": 71.0745073404171
+    }
+  ]
+}
