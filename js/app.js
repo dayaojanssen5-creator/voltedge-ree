@@ -4341,7 +4341,7 @@ function calculatorSymbols(value = '') {
               <div class="text-[11px] font-mono-code text-slate-300 leading-relaxed">${formatCalculatorText(item.calculator)}</div>
             </div>` : ''}
           </div>
-          ${item.sourceStatus && itemType === 'THEORY' ? `<p class="text-[10px] text-slate-400">${escapeHtml(item.note || '')}</p>` : ''}
+          ${item.sourceStatus && isConceptual ? `<p class="text-[10px] text-slate-400">${escapeHtml(item.note || '')}</p>` : ''}
         `;
         list.appendChild(card);
       });
