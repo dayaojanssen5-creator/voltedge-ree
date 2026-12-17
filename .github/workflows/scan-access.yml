@@ -1,8 +1,8 @@
 name: Scan access regression
 on:
   push:
-    branches: [main]
-    paths: ['js/scan-access.js','js/app.js','api/solve.js','api/_knowledge/scan-access.mjs','index.html','tests/scan-access.test.mjs','.github/workflows/scan-access.yml']
+    branches: [main, release-non-scan]
+    paths: ['api/quiz.js','api/owner-quiz.js','api/vault-practice.js','tests/pre-release-hardening.test.mjs','sql/pre_release_legacy_quiz_lock.sql','js/secure-quiz.js','js/vault-practice.js','js/portal-loader.js','js/scan-access.js','js/app.js','api/solve.js','api/_knowledge/scan-access.mjs','index.html','tests/scan-access.test.mjs','.github/workflows/scan-access.yml']
 permissions:
   contents: read
 jobs:
@@ -15,4 +15,4 @@ jobs:
         with:
           node-version: '22'
       - run: node --check js/app.js && node --check js/scan-access.js && node --check js/portal-loader.js && node --experimental-default-type=module --check api/solve.js
-      - run: node --test tests/scan-access.test.mjs
+      - run: node --test tests/scan-access.test.mjs tests/pre-release-hardening.test.mjs

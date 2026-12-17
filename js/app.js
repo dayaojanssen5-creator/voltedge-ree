@@ -3394,6 +3394,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     async function solveCurrentText() {
+      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       try{await globalThis.veEnsureVault();}catch{showToast('Study references unavailable. Retry when your connection recovers.');return;}
       if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       if (textSolveInProgress || scanBatchInProgress || veDetailBusy) {
