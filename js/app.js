@@ -4552,14 +4552,44 @@ function veAnswersAgree(question,a,b) {
     const VE_UNIT_GROUPS=[["Energy / work","J",[["J",1],["kJ",1000],["MJ",1000000],["Wh",3600],["kWh",3600000],["cal (thermochemical)",4.184],["kcal (thermochemical)",4184],["Btu (IT)",1055.05585262],["Btu (thermochemical)",1054.35026444],["hp·h (mechanical)",2684519.537696173]],"1 kWh = 3600 kJ. Example: 2.5 kWh = 9000 kJ. Energy is not power."],["Power","W",[["W",1],["kW",1000],["MW",1000000],["hp (mechanical)",745.6998715822702],["hp (metric)",735.49875],["boiler hp (thermal)",9809.5],["Btu/h (IT)",0.2930710701722222],["TR (refrigeration)",3516.8528420666667]],"1 mechanical hp ≈ 746 W; 1 boiler hp ≈ 9.81 kW thermal; 1 TR ≈ 3.517 kW cooling, not electrical input."],["Pressure","Pa",[["Pa",1],["kPa",1000],["MPa",1000000],["bar",100000],["atm",101325],["psi",6894.757293168],["kgf/cm²",98066.5],["mmHg (conventional)",133.322387415]],"1 atm = 101.325 kPa. Keep gauge and absolute pressure distinct."],["Temperature","K",[["K",1,0],["°C",1,273.15],["°F",0.5555555555555556,255.3722222222222],["°R",0.5555555555555556,0]],"Absolute temperature: K = °C + 273.15; °F = 1.8°C + 32. Use K or °R in absolute-temperature ratios."],["Temperature difference","K difference",[["K difference",1],["°C difference",1],["°F difference",0.5555555555555556],["°R difference",0.5555555555555556]],"A 10°C temperature rise equals 18°F rise. Do not add 32 to a difference."],["Magnetic flux","Wb",[["Wb",1],["mWb",0.001],["µWb",0.000001],["Mx",1e-8]],"1 Wb = 100 million maxwells."],["Magnetic flux density","T",[["T",1],["mT",0.001],["µT",0.000001],["G (gauss)",0.0001]],"20,000 G = 2 T."],["Torque","N·m",[["N·m",1],["kN·m",1000],["lbf·ft",1.3558179483314],["lbf·in",0.1129848290276167],["kgf·m",9.80665]],"Torque is not energy, even though N·m and J have equivalent dimensions."],["Capacitance","F",[["F",1],["mF",0.001],["µF",0.000001],["nF",1e-9],["pF",1e-12]],"0.1 µF = 100 nF = 100,000 pF."],["Inductance","H",[["H",1],["mH",0.001],["µH",0.000001],["nH",1e-9]],"5 mH = 0.005 H."],["Illuminance","lx",[["lx",1],["klx",1000],["fc (foot-candle)",10.763910416709722]],"1 fc ≈ 10.764 lx. Do not confuse lumens, candela and lux."],["Angular speed","rad/s",[["rad/s",1],["rpm",0.10471975511965977],["rev/s",6.283185307179586]],"1800 rpm = 60π rad/s ≈ 188.496 rad/s."],["Length","m",[["m",1],["km",1000],["cm",0.01],["mm",0.001],["µm",0.000001],["in",0.0254],["ft",0.3048],["yd",0.9144],["mi",1609.344],["mil (0.001 in)",0.0000254]],"1 in = 25.4 mm; 1 ft = 0.3048 m."],["Area / conductor cross-section","m²",[["m²",1],["cm²",0.0001],["mm²",0.000001],["in²",0.00064516],["ft²",0.09290304],["circular mil (cmil)",5.067074790974978e-10],["kcmil",5.067074790974978e-7],["ha",10000]],"1 kcmil ≈ 0.5067075 mm². Use PEC conductor tables for actual ampacity, not area alone."],["Mass","kg",[["kg",1],["g",0.001],["mg",0.000001],["t (metric tonne)",1000],["lb (avoirdupois)",0.45359237],["oz (avoirdupois)",0.028349523125]],"1 lb = 0.45359237 kg; mass differs from weight (force)."],["Volume","m³",[["m³",1],["L",0.001],["mL",0.000001],["cm³",0.000001],["ft³",0.028316846592000004],["US gal",0.003785411784],["Imperial gal",0.00454609]],"1 L = 1000 mL. US and Imperial gallons differ."],["Force","N",[["N",1],["kN",1000],["lbf",4.4482216152605],["kgf",9.80665],["dyn",0.00001]],"1 kgf = 9.80665 N (standard gravity)."],["Voltage","V",[["V",1],["mV",0.001],["µV",0.000001],["kV",1000],["MV",1000000]],"1 kV = 1000 V. RMS and peak conversion requires waveform knowledge."],["Current","A",[["A",1],["mA",0.001],["µA",0.000001],["kA",1000]],"180 mA = 0.18 A."],["Resistance","Ω",[["Ω",1],["mΩ",0.001],["kΩ",1000],["MΩ",1000000]],"13.2 kΩ = 13,200 Ω."],["Frequency","Hz",[["Hz",1],["kHz",1000],["MHz",1000000],["GHz",1000000000]],"Philippine AC utility frequency is nominally 60 Hz; use the frequency given in each problem."],["Apparent power","VA",[["VA",1],["kVA",1000],["MVA",1000000]],"kVA is not kW; for real power multiply by power factor under the applicable conditions."],["Reactive power","var",[["var",1],["kvar",1000],["Mvar",1000000]],"1000 var = 1 kvar. Keep reactive and real power distinct."],["Time","s",[["s",1],["ms",0.001],["µs",0.000001],["min",60],["h",3600],["day (24 h)",86400]],"1 h = 3600 s. Use consistent time units in energy and heat-rate equations."],["Angle","rad",[["rad",1],["°",0.017453292519943295],["rev",6.283185307179586]],"180° = π rad; select calculator DEG or RAD to match the problem."]];
     function veUnitValue(value,from,to){return ((value*from[1]+(from[2]||0))-(to[2]||0))/to[1];}
     function veUnitFormat(v){return Number.isFinite(v)?Number(v.toPrecision(10)).toString():'Out of range';}
+    function veUnitTab(tab){
+      const tabs=document.getElementById('ve-unit-tabs'),notation=document.getElementById('ve-vault-notation'),prefix=document.getElementById('ve-prefix-reference'),convert=document.getElementById('ve-vault-convert');
+      if(!tabs||!notation||!prefix||!convert)return;
+      tabs.querySelectorAll('[data-unit-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.unitTab===tab)));
+      notation.classList.toggle('hidden',tab==='conversion');convert.classList.toggle('hidden',tab!=='conversion');
+      Array.from(notation.children).forEach(el=>el.classList.toggle('ve-unit-inactive',tab==='prefix'?el!==prefix:el===prefix));
+      if(tab==='prefix')prefix.open=true;
+      if(tab==='conversion'){veInitConverter();vePaintUnitCategories();}
+      if(tab==='notation')veSciRender();
+    }
+    function veUnitCategoryFor(name){
+      if(/voltage|current|resistance|capacitance|inductance|magnetic|illuminance|apparent|reactive/i.test(name))return 'Electrical';
+      if(/length|area|volume/i.test(name))return 'Length';
+      if(/mass|force/i.test(name))return 'Mass';
+      if(/temperature/i.test(name))return 'Temperature';
+      if(/pressure/i.test(name))return 'Pressure';
+      if(/energy|torque/i.test(name))return 'Energy';
+      if(/power/i.test(name))return 'Power';
+      if(/time/i.test(name))return 'Time';
+      return 'Frequency';
+    }
+    function vePaintUnitCategories(){
+      const root=document.getElementById('ve-unit-categories'),cat=document.getElementById('ve-conv-cat');if(!root||!cat)return;
+      const names=['Electrical','Length','Mass','Temperature','Pressure','Energy','Power','Time','Frequency'];
+      const icons=['ϟ','↔','▰','°','◴','◇','W','◷','∿'];
+      const active=veUnitCategoryFor(VE_UNIT_GROUPS[Number(cat.value)]?.[0]||'');
+      if(!root.childElementCount)names.forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.dataset.category=name;const icon=document.createElement('span');icon.textContent=icons[i];icon.setAttribute('aria-hidden','true');const label=document.createElement('strong');label.textContent=name;b.append(icon,label);b.onclick=()=>{const idx=VE_UNIT_GROUPS.findIndex(g=>veUnitCategoryFor(g[0])===name);if(idx>=0){cat.value=String(idx);veInitConverter(false);}};root.append(b);});
+      root.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===active)));
+      Array.from(cat.options).forEach(o=>{o.hidden=veUnitCategoryFor(VE_UNIT_GROUPS[Number(o.value)]?.[0]||'')!==active;});
+    }
     function veInitConverter(first=true){
       const cat=document.getElementById('ve-conv-cat'),from=document.getElementById('ve-conv-from'),to=document.getElementById('ve-conv-to');
       if(!cat.options.length){VE_UNIT_GROUPS.forEach((g,i)=>cat.add(new Option(g[0],i)));cat.value='0';}
-      if(first&&from.options.length){veConvertUnits();return;}
+      if(first&&from.options.length){veConvertUnits();vePaintUnitCategories();return;}
       const g=VE_UNIT_GROUPS[Number(cat.value)];from.replaceChildren();to.replaceChildren();
       g[2].forEach((u,i)=>{from.add(new Option(u[0],i));to.add(new Option(u[0],i));});
       from.value=cat.value==='0'?'1':'0';to.value=cat.value==='0'?'0':'1';
-      veConvertUnits();
+      veConvertUnits();vePaintUnitCategories();
     }
     function veConvertUnits(){
       const get=id=>document.getElementById(id),g=VE_UNIT_GROUPS[Number(get('ve-conv-cat').value)];
@@ -4799,6 +4829,8 @@ function veAnswersAgree(question,a,b) {
       filterVault();
       const i=veVaultResults.findIndex(x=>veHandbookKey(x)===snapshot.key);
       if(i>=0)veHandbookShow(i,true);
+      if(Array.isArray(snapshot.expanded)){document.querySelectorAll('#vault-list details').forEach((d,i)=>{if(i<snapshot.expanded.length)d.open=snapshot.expanded[i];});}
+      if(Number.isFinite(snapshot.scroll))requestAnimationFrame(()=>{const nav=document.getElementById('ve-handbook-topics');if(nav)nav.scrollTop=snapshot.navScroll||0;window.scrollTo({top:snapshot.scroll,behavior:'auto'});});
       vePaintVaultBack();
     }
     function veBackVaultRelated(){
@@ -4810,7 +4842,7 @@ function veAnswersAgree(question,a,b) {
       const item=veVaultData.find(x=>!veLabsFormulaItems.has(x)&&x.cat!=='MY'&&veHandbookKey(x)===key);
       const current=veVaultResults[veVaultRendered];
       if(!item||!current||veHandbookKey(current)===key)return;
-      const snapshot={view:activeVaultScope==='knowledge'?'KNOWLEDGE':'FORMULA',cat:activeVaultCat,topic:document.getElementById('vault-topic').value,search:document.getElementById('vault-search').value,key:veHandbookKey(current),title:current.title};
+      const snapshot={view:activeVaultScope==='knowledge'?'KNOWLEDGE':'FORMULA',cat:activeVaultCat,topic:document.getElementById('vault-topic').value,search:document.getElementById('vault-search').value,key:veHandbookKey(current),title:current.title,scroll:window.scrollY,navScroll:document.getElementById('ve-handbook-topics')?.scrollTop||0,expanded:Array.from(document.querySelectorAll('#vault-list details')).map(d=>d.open)};
       veVaultRelatedTrail.push(snapshot);if(veVaultRelatedTrail.length>30)veVaultRelatedTrail.shift();
       const type=item.type||(isApplicableField(item.formula)?'FORMULA':'THEORY');
       veRestoreVaultEntry({view:type==='THEORY'?'KNOWLEDGE':'FORMULA',cat:item.cat,topic:veHandbookGroup(item),search:'',key});
@@ -4850,6 +4882,8 @@ function veAnswersAgree(question,a,b) {
       document.getElementById('ve-vault-convert').classList.toggle('hidden',!['CONVERT','NOTATION'].includes(view));
       document.getElementById('ve-vault-notation').classList.toggle('hidden',view!=='NOTATION');
       document.getElementById('ve-vault-engineering').classList.toggle('hidden',view!=='ENGINEERING');
+      document.getElementById('ve-unit-tabs')?.classList.toggle('hidden',!['CONVERT','NOTATION'].includes(view));
+      if(['CONVERT','NOTATION'].includes(view))veUnitTab('conversion');
       heading.textContent = labels[view] || '';
       if(!isLibrary)veClearVaultResults();
       if (isMenu) {
