@@ -4133,7 +4133,7 @@ function veAnswersAgree(question,a,b) {
     function veCanUseEngineering(){return !!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);}
     function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'Beta / Owner':'🔒 Beta access';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
     function veResetRole(preserveClock=false){
-      globalThis.veSecureQuiz?.reset();globalThis.veResetVaultPractice?.();
+      globalThis.veSecureQuiz?.reset();globalThis.veResetVaultPractice?.();veHistoryStates.clear();veVaultOrderCache.clear();
       veOwnerQuizReset();
       document.getElementById('ve-scan-diagnostics')?.remove();
       if(!preserveClock){veClockRoleRefresh=null;veSolveClockClear();}else document.getElementById('ve-solve-clock')?.remove();
@@ -4783,6 +4783,7 @@ function veAnswersAgree(question,a,b) {
     }
     function veVaultView(view, returnFocus = false) {
       const ticket=++veVaultViewTicket;
+      globalThis.veResetVaultPractice?.();
       if(['FORMULA','THEORY','KNOWLEDGE','LABS'].includes(view)&&!globalThis.veVaultReady){
         const uid=currentAuthUser?.id;
         globalThis.veEnsureVault().then(()=>{if(ticket===veVaultViewTicket&&uid===currentAuthUser?.id&&!document.getElementById('tab-vault').classList.contains('hidden'))veVaultView(view,returnFocus);}).catch(()=>{if(ticket===veVaultViewTicket)showToast('Study guides could not load. Tap the tile to retry.');});return;
@@ -4857,32 +4858,61 @@ function veAnswersAgree(question,a,b) {
     function veStoreHistory(user,kind,records) {
       try {localStorage.setItem('ve-history-v1:'+user.id+':'+kind,JSON.stringify(records));return true;}catch{return false;}
     }
+    const veHistoryStates=new Map();
+    function veHistoryState(uid,kind){
+      const key=uid+'|'+kind;
+      if(!veHistoryStates.has(key))veHistoryStates.set(key,{seen:new Set(),cursor:null,lastSync:0,lastFull:0,task:null});
+      return veHistoryStates.get(key);
+    }
+    function veHistoryIdentity(uid){return currentAuthUser?.id===uid&&getActiveUser()?.id===uid;}
     async function veSaveVaultRecord(kind,record) {
-      const user=getActiveUser();if(!user?.id)return false;
+      const user=getActiveUser();if(!user?.id||!record?.id)return false;
       const records=veReadHistory(user,kind);
       if(!records.some(r=>r.id===record.id))records.unshift(record);
       const localOK=veStoreHistory(user,kind,records);
-      if(!supabaseClient||!currentAuthUser)return localOK?'local':false;
-      const {error}=await supabaseClient.from('ve_vault_history').upsert({user_id:user.id,record_id:record.id,kind,payload:record},{onConflict:'user_id,kind,record_id',ignoreDuplicates:true});
-      return error?(localOK?'local':false):'cloud';
+      if(!supabaseClient||!veHistoryIdentity(user.id))return localOK?'local':false;
+      try{
+        const {error}=await supabaseClient.from('ve_vault_history').upsert({user_id:user.id,record_id:record.id,kind,payload:record},{onConflict:'user_id,kind,record_id',ignoreDuplicates:true});
+        if(!error){veHistoryState(user.id,kind).seen.add(record.id);return 'cloud';}
+      }catch{}
+      return localOK?'local':false;
     }
     async function veSyncVaultHistory(kind) {
-      const user=getActiveUser();if(!user?.id||!supabaseClient||!currentAuthUser)return;
-      const local=veReadHistory(user,kind);
-      for(let i=0;i<local.length;i+=100){
-        const {error}=await supabaseClient.from('ve_vault_history').upsert(local.slice(i,i+100).map(r=>({user_id:user.id,record_id:r.id,kind,payload:r})),{onConflict:'user_id,kind,record_id',ignoreDuplicates:true});
-        if(error)return;
-      }
-      const merged=new Map(local.map(r=>[r.id,r]));
-      for(let i=0;;i+=500){
-        const {data,error}=await supabaseClient.from('ve_vault_history').select('payload').eq('user_id',user.id).eq('kind',kind).order('record_id').range(i,i+499);
-        if(error)return;
-        for(const row of data||[])if(row.payload?.id)merged.set(row.payload.id,row.payload);
-        if(!data||data.length<500)break;
-      }
-      if(getActiveUser()?.id!==user.id)return;
-      for(const r of veReadHistory(user,kind))if(r?.id)merged.set(r.id,r);
-      veStoreHistory(user,kind,[...merged.values()].sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))));
+      const user=getActiveUser();if(!user?.id||!supabaseClient||!veHistoryIdentity(user.id))return;
+      const uid=user.id,s=veHistoryState(uid,kind);
+      if(s.task)return s.task;
+      const local=veReadHistory(user,kind),pending=local.filter(r=>r?.id&&!s.seen.has(r.id));
+      if(!pending.length&&Date.now()-s.lastSync<30000)return;
+      const full=!s.cursor||Date.now()-s.lastFull>=300000;
+      const lower=full?null:new Date(Date.parse(s.cursor)-120000).toISOString();
+      s.task=(async()=>{
+        for(let i=0;i<pending.length;i+=100){
+          if(!veHistoryIdentity(uid))return;
+          const batch=pending.slice(i,i+100);
+          const {error}=await supabaseClient.from('ve_vault_history').upsert(batch.map(r=>({user_id:uid,record_id:r.id,kind,payload:r})),{onConflict:'user_id,kind,record_id',ignoreDuplicates:true});
+          if(error)return;
+          for(const row of batch)s.seen.add(row.id);
+        }
+        const merged=new Map(local.filter(r=>r?.id).map(r=>[r.id,r]));let cursor=s.cursor;
+        for(let i=0;;i+=500){
+          if(!veHistoryIdentity(uid))return;
+          let query=supabaseClient.from('ve_vault_history').select('payload,created_at').eq('user_id',uid).eq('kind',kind);
+          if(lower)query=query.gte('created_at',lower);
+          const {data,error}=await query.order('created_at').order('record_id').range(i,i+499);
+          if(error)return;
+          for(const row of data||[]){
+            if(row.payload?.id){merged.set(row.payload.id,row.payload);s.seen.add(row.payload.id);}
+            if(row.created_at&&(!cursor||Date.parse(row.created_at)>Date.parse(cursor)))cursor=row.created_at;
+          }
+          if(!data||data.length<500)break;
+        }
+        if(!veHistoryIdentity(uid))return;
+        for(const row of veReadHistory(user,kind))if(row?.id)merged.set(row.id,row);
+        if(veStoreHistory(user,kind,[...merged.values()].sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))))){
+          s.cursor=cursor;s.lastSync=Date.now();if(full)s.lastFull=s.lastSync;
+        }
+      })().finally(()=>{s.task=null;});
+      return s.task;
     }
     async function veReportIncorrect(idx) {
       const d=lastSolvedDrafts[idx];if(!d)return;
@@ -4983,6 +5013,7 @@ function veAnswersAgree(question,a,b) {
       if(!terms.every(x=>hay.includes(x)))return 0;
       return 1+(title.includes(q)?20:0)+(topic.includes(q)?8:0)+terms.reduce((n,x)=>n+(title.includes(x)?4:0)+(topic.includes(x)?2:0),0);
     }
+    const veVaultOrderCache=new Map();
     function filterVault() {
       veVaultAccessUI();
       veClearVaultResults();
@@ -4999,7 +5030,8 @@ function veAnswersAgree(question,a,b) {
       });
       const topicSelect=document.getElementById('vault-topic');
       let selected=topicSelect?.value||'';
-      const ordered=base.slice().sort(veHandbookSort);
+      const cacheKey=[activeVaultScope,activeVaultCat,activeVaultType,veVaultData.length,veLabsFormulaGeneration].join('|');
+      let ordered=veVaultOrderCache.get(cacheKey);if(!ordered){ordered=base.slice().sort(veHandbookSort);if(veVaultOrderCache.size>=24)veVaultOrderCache.clear();veVaultOrderCache.set(cacheKey,ordered);}
       const topics=[...new Set(ordered.map(veHandbookGroup))];
       if(!topics.includes(selected))selected='';
       if(topicSelect){

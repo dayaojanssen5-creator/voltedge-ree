@@ -1,5 +1,5 @@
 (function(){
-  let generation=0,busy=false,state=null,stats=null,statsAt=0,statsTask=null,expanded=new Set(),pickerOpen=false,lastSubject=null,lastType='MIXED';
+  let generation=0,busy=false,state=null,stats=null,statsAt=0,statsTask=null,statsRevision=0,expanded=new Set(),pickerOpen=false,lastSubject=null,lastType='MIXED';
   const $=id=>document.getElementById(id);
   const uid=()=>currentAuthUser?.id;
   const ownerMatches=u=>!!u&&uid()===u;
@@ -78,7 +78,7 @@
       if(data.subject){lastSubject=data.subject;lastType=data.type;selectedGateSubject=data.subject;selectedQuizMode=data.type;}
       if(body.action==='answer')expanded.add(body.position);
       if(state.attempt){const n=state.answered||0;set('home-exercise-progress',n+' / 50');set('ve-home-review-pct',Math.round(n*2)+'%');bar('ve-home-review-bar',n*2);}
-      if(body.action==='answer'||body.action==='start'){statsAt=0;if(state?.completed)refreshStats(true);}
+      if(body.action==='answer'||body.action==='start'){statsAt=0;statsRevision++;if(state?.completed)refreshStats(true);}
       return data;
     }catch(e){if(g===generation&&ownerMatches(u)){status(e.message||'Could not load Quiz.');showToast(e.message||'Could not load Quiz.');}return null;}
     finally{if(g===generation){busy=false;render();}}
@@ -96,9 +96,10 @@
   async function refreshStats(force=false){
     if(!uid())return;
     const u=uid(),g=generation;
-    if(statsTask)return statsTask;
+    if(statsTask){if(!force)return statsTask;return statsTask.then(()=>{if(g===generation&&ownerMatches(u))return refreshStats(true);});}
     if(!force&&stats?.uid===u&&Date.now()-statsAt<30000){paintStats();return;}
-    statsTask=request({action:'stats'},u).then(data=>{if(g!==generation||!ownerMatches(u))return;stats={uid:u,data};statsAt=Date.now();set('ve-secure-stats-status','Based on completed server-graded quizzes. Legacy results are retained separately.');paintStats();syncRatingDisplay(getActiveUser());}).catch(()=>{if(g===generation&&ownerMatches(u))set('ve-secure-stats-status','Verified Quiz statistics unavailable. Legacy estimates are not certified.');}).finally(()=>{if(g===generation)statsTask=null;});
+    const revision=statsRevision;
+    statsTask=request({action:'stats'},u).then(data=>{if(g!==generation||!ownerMatches(u)||revision!==statsRevision)return;stats={uid:u,data};statsAt=Date.now();set('ve-secure-stats-status','Based on completed server-graded quizzes. Legacy results are retained separately.');paintStats();syncRatingDisplay(getActiveUser());}).catch(()=>{if(g===generation&&ownerMatches(u))set('ve-secure-stats-status','Verified Quiz statistics unavailable. Legacy estimates are not certified.');}).finally(()=>{if(g===generation)statsTask=null;});
     return statsTask;
   }
   function subjectStats(u){
@@ -114,6 +115,6 @@
     return {bySubjMode,byTopic,totalSolving,totalTheory};
   }
   async function coachPool(subject,topic){const u=uid();const data=await request({action:'coach',subject,topic},u);if(!ownerMatches(u))return [];return data.questions||[];}
-  function reset(){generation++;busy=false;state=null;stats=null;statsAt=0;statsTask=null;pickerOpen=false;lastSubject=null;lastType='MIXED';expanded.clear();const list=$('exercise-questions-list');if(list)list.replaceChildren();}
+  function reset(){generation++;statsRevision++;busy=false;state=null;stats=null;statsAt=0;statsTask=null;pickerOpen=false;lastSubject=null;lastType='MIXED';expanded.clear();const list=$('exercise-questions-list');if(list)list.replaceChildren();}
   globalThis.veSecureQuiz={use,locked,render,enter,start,newSet,picker,refreshStats,subjectStats,breakdown,coachPool,reset};
 })();
