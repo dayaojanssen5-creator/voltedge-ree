@@ -6311,6 +6311,7 @@ function veAnswersAgree(question,a,b) {
     function veCanUseEngineering(){return !!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);}
     function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'Beta / Owner':'🔒 Beta access';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
     function veResetRole(preserveClock=false){
+      veOwnerQuizReset();
       document.getElementById('ve-scan-diagnostics')?.remove();
       if(!preserveClock){veClockRoleRefresh=null;veSolveClockClear();}else document.getElementById('ve-solve-clock')?.remove();
       const hybrid=document.getElementById('ve-hybrid-stats');if(hybrid){hybrid.open=false;hybrid.querySelectorAll('[data-hybrid]').forEach(e=>e.textContent='0');}
@@ -6333,7 +6334,7 @@ function veAnswersAgree(question,a,b) {
       veResetRole(!!preservedClock);const uid=currentAuthUser?.id;if(!uid||!supabaseClient){veClockRoleRefresh=null;veSolveClockClear();return;}
       try{const {data,error}=await supabaseClient.from('ve_account_roles').select('role').eq('user_id',uid).maybeSingle();
       if(currentAuthUser?.id!==uid)return;if(error)throw error;
-      veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veEngAccessUI();veScanAccessUI();
+      veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veEngAccessUI();veScanAccessUI();veOwnerQuizMount();
       veClockRoleRefresh=null;
       if(!veSolveClockAllowed())veSolveClockClear();else if(veSolveClock)veSolveClockPaint();
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner · Development',beta:'Beta · Experimental',regular:'Regular · Stable'}[veAccountRole]);
@@ -7290,3 +7291,42 @@ function veAnswersAgree(question,a,b) {
       } finally {clearTimeout(startupTimer);}
     })();
   
+/* Isolated Owner-only pilot. Stable Quiz remains untouched. */
+let veOwnerQuizGeneration=0,veOwnerQuizBusy=false;
+function veOwnerQuizReset(){veOwnerQuizGeneration++;veOwnerQuizBusy=false;document.getElementById('ve-secure-quiz-pilot')?.remove();}
+function veOwnerQuizMount(){
+ if(veAccountRole!=='owner'||!currentAuthUser?.id)return;
+ const target=document.getElementById('tab-quiz');if(!target||document.getElementById('ve-secure-quiz-pilot'))return;
+ const panel=document.createElement('section');panel.id='ve-secure-quiz-pilot';panel.className='rounded-xl border border-sky-500/40 p-4 space-y-3 text-slate-200';
+ const heading=document.createElement('h3');heading.className='font-bold text-sky-300';heading.textContent='Secure Quiz • Owner pilot (10 items)';
+ const controls=document.createElement('div');controls.className='flex flex-wrap gap-2';
+ const status=document.createElement('p');status.className='text-sm';status.setAttribute('aria-live','polite');
+ const items=document.createElement('div');items.className='space-y-3';
+ function button(label,fn){const b=document.createElement('button');b.type='button';b.className='rounded-lg border border-slate-500 px-3 py-2 text-sm';b.textContent=label;b.addEventListener('click',fn);return b;}
+ async function run(body){
+  if(veOwnerQuizBusy||veAccountRole!=='owner')return;
+  const generation=veOwnerQuizGeneration,uid=currentAuthUser?.id;
+  veOwnerQuizBusy=true;panel.querySelectorAll('button').forEach(b=>b.disabled=true);status.textContent='Loading…';
+  try{
+   const {data:{session}}=await supabaseClient.auth.getSession();
+   if(!session?.access_token||session.user.id!==uid)throw Error('Sign in again.');
+   const response=await fetch('/api/owner-quiz',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+   const result=await response.json();
+   if(generation!==veOwnerQuizGeneration||currentAuthUser?.id!==uid||veAccountRole!=='owner')return;
+   if(!response.ok)throw Error(result.error||'Quiz request failed');
+   items.replaceChildren();
+   status.textContent=result.attempt?(result.completed?'Completed — ':'In progress — ')+result.subject:'No active attempt. Choose a subject.';
+   for(const q of result.items||[]){
+    const card=document.createElement('div');card.className='rounded-lg border border-slate-600 p-3 space-y-2';
+    const prompt=document.createElement('p');prompt.textContent=q.position+'. '+q.prompt;card.append(prompt);
+    q.choices.forEach((choice,i)=>{const b=button(String.fromCharCode(65+i)+'. '+choice,()=>run({action:'answer',position:q.position,choice:i}));b.dataset.locked=String(q.selected!==null||result.completed);if(q.selected===i)b.classList.add('border-sky-400');card.append(b);});
+    if(q.selected!==null){const feedback=document.createElement('p');feedback.textContent=(q.selected===q.correctIndex?'Correct. ':'Incorrect. ')+q.explanation;card.append(feedback);}
+    items.append(card);
+   }
+   controls.querySelectorAll('[data-subject]').forEach(b=>b.dataset.locked=String(!!result.attempt&&!result.completed));
+  }catch(e){if(generation===veOwnerQuizGeneration)status.textContent=e.message||'Request failed. Resume to refresh.';}
+  finally{if(generation===veOwnerQuizGeneration){veOwnerQuizBusy=false;panel.querySelectorAll('button').forEach(b=>b.disabled=b.dataset.locked==='true');}}
+ }
+ for(const subject of ['EE','ESAS','Math']){const b=button(subject,()=>run({action:'start',subject}));b.dataset.subject=subject;controls.append(b);}
+ controls.append(button('Resume',()=>run({action:'resume'})));panel.append(heading,controls,status,items);target.prepend(panel);run({action:'resume'});
+}
