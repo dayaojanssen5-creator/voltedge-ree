@@ -7316,7 +7316,25 @@ function veOwnerQuizMount(){
  const heading=document.createElement('h3');heading.className='font-bold text-sky-300';heading.textContent='Secure Quiz • Owner pilot (10 items)';
  const controls=document.createElement('div');controls.className='flex flex-wrap gap-2';
  const status=document.createElement('p');status.className='text-sm';status.setAttribute('aria-live','polite');
- const items=document.createElement('div');items.className='space-y-3';
+ const items=document.createElement('div');items.className='space-y-4';
+ const style=document.createElement('style');style.textContent=`
+ #ve-secure-quiz-pilot .ve-oq-card{color-scheme:light;background:#fff;color:#162033;border:1px solid #d9e0e7;border-radius:12px;padding:clamp(12px,2vw,20px);display:grid;gap:12px;line-height:1.6}
+ #ve-secure-quiz-pilot .ve-oq-choice{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#f4f6f8;color:#162033;border:1px solid #d5dce3;border-radius:8px;padding:10px 12px;white-space:normal;overflow-wrap:anywhere}
+ #ve-secure-quiz-pilot .ve-oq-choice:not(:disabled):hover{border-color:#0284c7;background:#eff6ff}
+ #ve-secure-quiz-pilot .ve-oq-choice:disabled{opacity:1;cursor:default}
+ #ve-secure-quiz-pilot .ve-oq-choice[data-result="correct"]{background:#ecfdf5;border-color:#16a34a;color:#166534}
+ #ve-secure-quiz-pilot .ve-oq-choice[data-result="wrong"]{background:#fef2f2;border-color:#dc2626;color:#991b1b}
+ #ve-secure-quiz-pilot .ve-oq-feedback[data-result="correct"]{color:#166534}
+ #ve-secure-quiz-pilot .ve-oq-feedback[data-result="wrong"]{color:#991b1b}
+ #ve-secure-quiz-pilot .ve-oq-solution{border-top:1px solid #e2e8f0;padding-top:10px;min-width:0;overflow-wrap:anywhere}
+ #ve-secure-quiz-pilot .ve-oq-solution summary{cursor:pointer;color:#334155;font-weight:600;text-align:center;padding:6px}
+ #ve-secure-quiz-pilot .ve-oq-work{color:#1e293b;line-height:1.8;padding:8px 0;overflow-x:auto}
+ #ve-secure-quiz-pilot .ve-oq-work .ve-given-heading{font-weight:700;color:#162033}
+ #ve-secure-quiz-pilot .ve-oq-final{border-top:1px solid #e2e8f0;padding-top:8px;color:#166534;font-weight:700}
+ #ve-secure-quiz-pilot .ve-oq-label{font-size:11px;color:#64748b;letter-spacing:.02em}
+ `;
+ panel.append(style);
+ const expanded=new Set();
  function button(label,fn){const b=document.createElement('button');b.type='button';b.className='rounded-lg border border-slate-500 px-3 py-2 text-sm';b.textContent=label;b.addEventListener('click',fn);return b;}
  async function run(body){
   if(veOwnerQuizBusy||veAccountRole!=='owner')return;
@@ -7329,16 +7347,42 @@ function veOwnerQuizMount(){
    const result=await response.json();
    if(generation!==veOwnerQuizGeneration||currentAuthUser?.id!==uid||veAccountRole!=='owner')return;
    if(!response.ok)throw Error(result.error||'Quiz request failed');
+   if(body.action==='start'&&!items.childElementCount)expanded.clear();
+   if(body.action==='answer')expanded.add(body.position);
    items.replaceChildren();
    status.textContent=result.attempt?(result.completed?'Completed — ':'In progress — ')+result.subject:'No active attempt. Choose a subject.';
    for(const q of result.items||[]){
-    const card=document.createElement('div');card.className='rounded-lg border border-slate-600 p-3 space-y-2';
-    const prompt=document.createElement('p');prompt.textContent=q.position+'. '+q.prompt;card.append(prompt);
-    q.choices.forEach((choice,i)=>{const b=button(String.fromCharCode(65+i)+'. '+choice,()=>run({action:'answer',position:q.position,choice:i}));b.dataset.locked=String(q.selected!==null||result.completed);if(q.selected===i)b.classList.add('border-sky-400');card.append(b);});
-    if(q.selected!==null){const feedback=document.createElement('p');feedback.textContent=(q.selected===q.correctIndex?'Correct. ':'Incorrect. ')+q.explanation;card.append(feedback);}
+    const card=document.createElement('article');card.className='ve-oq-card';
+    const meta=document.createElement('p');meta.className='ve-oq-label';meta.textContent=result.subject+' · Question '+q.position;card.append(meta);
+    const prompt=document.createElement('p');prompt.className='font-semibold text-sm';prompt.innerHTML=formatQuestionInline(q.prompt);card.append(prompt);
+    const choices=document.createElement('div');choices.className='grid grid-cols-1 gap-2';
+    const answered=Number.isInteger(q.selected)&&Number.isInteger(q.correctIndex);
+    q.choices.forEach((choice,i)=>{
+      const b=button('',()=>run({action:'answer',position:q.position,choice:i}));b.className='ve-oq-choice text-sm';b.dataset.locked=String(q.selected!==null||result.completed);
+      const letter=document.createElement('strong');letter.textContent=String.fromCharCode(65+i)+'.';
+      const label=document.createElement('span');label.className='flex-1 min-w-0';label.innerHTML=formatQuestionInline(choice);b.append(letter,label);
+      if(answered&&(i===q.correctIndex||i===q.selected)){
+        const correct=i===q.correctIndex;b.dataset.result=correct?'correct':'wrong';
+        const mark=document.createElement('span');mark.textContent=correct?'✓':'✕';mark.setAttribute('aria-label',correct?'Correct answer':'Your incorrect answer');b.append(mark);
+      }
+      choices.append(b);
+    });
+    card.append(choices);
+    if(answered){
+      const feedback=document.createElement('p');feedback.className='ve-oq-feedback text-sm font-semibold';
+      const correct=q.selected===q.correctIndex;feedback.dataset.result=correct?'correct':'wrong';
+      feedback.textContent=correct?'Correct — '+String.fromCharCode(65+q.correctIndex):'Incorrect — Correct answer: '+String.fromCharCode(65+q.correctIndex);card.append(feedback);
+      const details=document.createElement('details');details.className='ve-oq-solution';details.open=expanded.has(q.position);
+      const summary=document.createElement('summary');summary.textContent=details.open?'Hide Solution':'View Solution';details.append(summary);
+      const work=document.createElement('div');work.className='ve-oq-work text-sm';work.innerHTML=formatSolutionText(q.explanation||'');details.append(work);
+      const final=document.createElement('p');final.className='ve-oq-final text-sm';final.textContent='Final answer: '+String.fromCharCode(65+q.correctIndex)+'. '+q.choices[q.correctIndex];details.append(final);
+      details.addEventListener('toggle',()=>{summary.textContent=details.open?'Hide Solution':'View Solution';if(details.open){expanded.add(q.position);typesetMath(work);}else expanded.delete(q.position);});
+      card.append(details);
+    }
     items.append(card);
    }
    controls.querySelectorAll('[data-subject]').forEach(b=>b.dataset.locked=String(!!result.attempt&&!result.completed));
+   typesetMath(items);
   }catch(e){if(generation===veOwnerQuizGeneration)status.textContent=e.message||'Request failed. Resume to refresh.';}
   finally{if(generation===veOwnerQuizGeneration){veOwnerQuizBusy=false;panel.querySelectorAll('button').forEach(b=>b.disabled=b.dataset.locked==='true');}}
  }
