@@ -999,8 +999,8 @@ function calculatorSymbols(value = '') {
       }
       if(veCoachSession?.owner!==user.id){veCoachSession=null;document.getElementById('ve-coach-practice').classList.add('hidden');}
     }
-    function veCoachFormula(){
-      const u=getActiveUser();if(!u)return;const t=veCoachTopics(u)[0];const topic=veCoachTopicName(t);
+    async function veCoachFormula(){
+      const u=getActiveUser();if(!u)return;try{await globalThis.veEnsureVault();}catch{showToast('Vault guides unavailable. Retry when connected.');return;}if(getActiveUser()?.id!==u.id)return;const t=veCoachTopics(u)[0];const topic=veCoachTopicName(t);
       const candidates=[topic,...topic.split(/\s*&\s*|\s*\/\s*/)].filter(Boolean);
       const modes=t?.theory?['THEORY','FORMULA']:['FORMULA','THEORY'];let match=null;
       for(const mode of modes){for(const query of candidates){const matches=veVaultData.filter(x=>x.cat===t?.subject&&(x.type||(isApplicableField(x.formula)?'FORMULA':'THEORY'))===mode&&veVaultSearchScore(x,query)>0);const item=matches.find(x=>!veLabsFormulaItems.has(x))||matches.find(x=>veCanUsePrivateFormulas());if(item){match={mode:veLabsFormulaItems.has(item)?'LABS':mode,query};break;}}if(match)break;}
@@ -4799,7 +4799,7 @@ function veAnswersAgree(question,a,b) {
       const library = document.getElementById('ve-vault-library');
       const guides = document.getElementById('guide-solutions-panel');
       const mistakes = document.getElementById('ve-vault-mistakes');
-      const isMenu = view === 'MENU';
+      const isMenu = view === 'MENU';document.getElementById('ve-vault-hub-heading')?.classList.toggle('hidden',!isMenu);document.getElementById('ve-vault-exam-topics')?.classList.toggle('hidden',!isMenu);
       const isGuide = view === 'GUIDES' || view === 'SAVED';
       const isLibrary = ['FORMULA','THEORY','KNOWLEDGE','LABS'].includes(view);
       activeVaultScope=view==='LABS'?'labs':(view==='THEORY'||view==='KNOWLEDGE')?'knowledge':'foundation';

@@ -24,7 +24,7 @@
   try{
     await loadScript('/js/scan-access.js?v=owner-scan-lock-1');
     await loadScript('/js/secure-quiz.js?v=preflight-3');
-    await loadScript('/js/app.js?v=preflight-3');
+    await loadScript('/js/app.js?v=preflight-4');
     // Optional modules cannot prevent sign-in or Home from rendering.
     for(const [src,ready] of [
       ['/js/owner-users.js',()=>{}],

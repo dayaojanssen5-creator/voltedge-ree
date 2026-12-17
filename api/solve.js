@@ -1148,6 +1148,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       try{reservation=await reserveAttempt(extracting && targetNumber===null && !scanReserved);}catch{await logNotice('website','budget');return res.status(503).json({error:'AI budget service unavailable. Try local review.'});}
       if(!reservation?.ok){lastStatus=429;attempt.status=429;break;}
       if(extracting && targetNumber===null)scanReserved=true;
+      if(Date.now()>=deadline)break;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), Math.max(1,Math.min(timeoutMs,deadline-Date.now(),models.length>=3?10000:15000)));
       try {

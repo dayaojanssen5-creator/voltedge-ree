@@ -63,7 +63,11 @@
 #ve-vault-back h3 { margin-top: 6px; }
 @media(max-width: 767px) { #tab-vault > div:first-child { flex-wrap: wrap; gap: 4px; } #tab-vault > div:first-child > #vault-count-badge { position: static; } }
 </style>
-<style>#ve-coach[hidden]{display:none!important}#ve-home-exam-topics{grid-column:1/-1}#ve-home-exam-topics:focus:not(:focus-visible){outline:none}@media(min-width:1024px){#tab-home{grid-template-areas:"count ready" "stats goal" "topics topics" "review review"!important}#ve-home-exam-topics{grid-area:topics}}</style></head>
+<style>#ve-coach[hidden]{display:none!important}#ve-home-exam-topics{grid-column:1/-1}#ve-home-exam-topics:focus:not(:focus-visible){outline:none}@media(min-width:1024px){#tab-home{grid-template-areas:"count ready" "stats goal" "topics topics" "review review"!important}#ve-home-exam-topics{grid-area:topics}}</style><style>
+.ve-page-heading{text-align:center;display:block!important;margin-block:12px 16px}.ve-page-heading h2{font-size:clamp(20px,2vw,24px);line-height:1.3}.ve-page-heading p{font-size:13px;margin-top:4px}.ve-inline-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-block:12px}.ve-inline-heading h3{font-size:16px}.ve-inline-heading.hidden{display:none}.ve-inline-info{position:relative;font-size:13px;color:#cbd5e1;text-align:right}.ve-inline-info summary{cursor:pointer;list-style:none}.ve-inline-info p{position:absolute;z-index:20;right:0;width:min(260px,80vw);margin-top:6px;padding:12px;background:#112240;border:1px solid #475569;border-radius:10px;text-align:left;line-height:1.55}.ve-dashboard-stats{align-items:stretch}.ve-dashboard-stats>*{min-width:0;height:100%}
+@media(min-width:900px){#tab-home:has(>[data-ve-mock-monitor]:not([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-areas:"count count count ready ready ready" "stats stats stats stats goal goal" "topics topics topics topics topics topics" "review review review mock mock mock"!important}#tab-home:has(>[data-ve-mock-monitor]:not([hidden]))>[data-ve-mock-monitor]:not([hidden]){grid-area:mock!important;display:flex;flex-direction:column}#tab-home:has(>[data-ve-mock-monitor]:not([hidden]))>.ve-home-review{height:100%}}
+@media(max-width:899px){#tab-home>[data-ve-mock-monitor]:not([hidden]){grid-column:1/-1!important}}
+</style></head>
 <body class="pcb-pattern">
 
   <div class="w-full min-h-screen bg-[#0A192F]/95 flex flex-col relative overflow-x-hidden">
@@ -570,17 +574,10 @@
 
           <!-- TAB 3: FORMULA & THEORY VAULT -->
           <section id="tab-vault" class="hidden space-y-3.5 animate-view">
-            <div class="flex items-center justify-between">
-              <div>
-                <h2 class="font-heading font-extrabold text-base text-white">VoltEdge Smart Vault</h2>
-                <p id="ve-vault-role" class="text-xs text-slate-400">Regular access</p>
-              </div>
-              <span id="vault-count-badge" class="text-[10px] font-mono-code px-2 py-1 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30 font-bold">— Library Items</span>
-            </div>
-
-            <p id="ve-vault-review-notice" class="text-[11px] text-slate-400 leading-relaxed">Study reference · Under review.</p>
+            <div class="ve-page-heading"><h2 class="font-heading font-extrabold text-white">VoltEdge Smart Vault</h2><p id="ve-vault-role" class="text-sm text-slate-400">Regular access</p></div>
+<div id="ve-vault-hub-heading" class="ve-inline-heading"><h3 class="font-bold text-white">Learn</h3><details id="ve-vault-review-notice" class="ve-inline-info"><summary>ⓘ Study Reference</summary><p>Independent study reference · Content under review.</p></details></div>
             
-            <button type="button" onclick="document.getElementById('ve-exam-topics-dialog').showModal()" class="w-full text-left p-3 rounded-xl bg-[#112240] border border-amber-400/50 flex items-center gap-3"><span class="text-amber-400 text-xl" aria-hidden="true">◎</span><span class="flex-1"><strong class="text-amber-400 text-sm">Possible PRC Exam Topics</strong><span class="block text-xs text-slate-300">Know what topics to prioritize.</span></span><span class="text-amber-400" aria-hidden="true">›</span></button>
+            <button id="ve-vault-exam-topics" type="button" onclick="document.getElementById('ve-exam-topics-dialog').showModal()" class="w-full text-left p-3 rounded-xl bg-[#112240] border border-amber-400/50 flex items-center gap-3"><span class="text-amber-400 text-xl" aria-hidden="true">◎</span><span class="flex-1"><strong class="text-amber-400 text-sm">Possible PRC Exam Topics</strong><span class="block text-xs text-slate-300">Know what topics to prioritize.</span></span><span class="text-amber-400" aria-hidden="true">›</span></button>
 <div id="ve-vault-menu" class="grid grid-cols-2 gap-2" aria-label="Smart Vault sections">
               <button type="button" onclick="veVaultView('FORMULA')" class="text-left p-3 rounded-xl bg-[#112240] border border-amber-400/40"><strong class="text-amber-400 text-xs">Foundation Formulas</strong><p id="ve-foundation-formula-count" class="text-[11px] text-slate-300">Available to all accounts</p></button>
               <button type="button" id="ve-labs-formula-tile" hidden disabled onclick="veVaultView('LABS')" class="hidden text-left p-3 rounded-xl bg-[#112240] border border-violet-400/40 disabled:opacity-75"><strong class="text-violet-300 text-xs">VoltLabs Formulas</strong><p id="ve-labs-formula-access" class="text-[11px] text-slate-300">Owner only</p></button>
@@ -680,7 +677,7 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <label for="vault-topic" class="text-xs text-slate-300">Topic</label>
+              <span id="vault-count-badge" class="text-sm font-semibold text-amber-300">— matching items</span><label for="vault-topic" class="text-sm text-slate-300">Topic</label>
               <select id="vault-topic" onchange="filterVault()" class="min-w-0 flex-1 bg-[#112240] border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs text-white"><option value="">All Topics</option></select>
               <button type="button" onclick="document.getElementById('vault-search').value='';document.getElementById('vault-topic').value='';filterVault()" class="px-3 py-2 rounded-lg border border-[#1E3A5F] text-xs text-amber-300">Clear search</button>
             </div>
@@ -697,15 +694,12 @@
 
           <!-- TAB 4: ANALYTICS -->
           <section id="tab-analytics" class="hidden space-y-4 animate-view">
-            <div class="text-center">
-              <h2 class="font-heading font-extrabold text-base text-white">Account &amp; Readiness</h2>
-              <p class="text-xs text-slate-400">PRC passing: 70% average · 50% minimum per subject.</p>
-            </div>
+            <div class="ve-page-heading"><h2 class="font-heading font-extrabold text-white">Account &amp; Readiness</h2></div>
 
             
             <section data-ve-mock-monitor hidden class="bg-[#112240] border border-violet-400/30 rounded-2xl p-4 space-y-3"><div class="flex items-center justify-between gap-2"><h3 class="font-bold text-violet-300">Mock Exam Analytics</h3><button type="button" onclick="veRefreshMockMonitor()" class="text-xs text-sky-300">Refresh</button></div><p class="text-xs text-slate-400" data-mock="status">—</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Latest</p><strong class="text-lg text-violet-300" data-mock="latest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Average</p><strong class="text-lg text-violet-300" data-mock="average">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Highest</p><strong class="text-lg text-violet-300" data-mock="highest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Completed</p><strong class="text-lg text-violet-300" data-mock="completed">—</strong></div></div><p class="text-xs text-amber-300" data-mock="active">—</p><h4 class="text-xs font-bold text-white">Subject performance</h4><div data-mock="subjects"></div><details><summary class="text-xs font-bold text-white cursor-pointer">Recent completed exams (up to 20)</summary><div data-mock="history"></div></details><p class="text-[10px] text-slate-400">Elapsed time includes pauses. New timed exams save answers to the server. Unsynced answers may be lost at the deadline. Pilot scores are separate from projected board readiness.</p><button type="button" onclick="switchTab('mock')" class="text-xs text-violet-300">Open Mock Exam →</button></section>
 
-            <h3 class="font-bold text-sm text-white">Quiz Evaluation</h3><p id="ve-secure-stats-status" class="text-sm text-slate-400" role="status">Verified Quiz results not loaded yet.</p>
+            <div class="ve-inline-heading"><h3 class="font-bold text-white">Quiz Evaluation</h3><details class="ve-inline-info"><summary>ⓘ PRC Passing Criteria</summary><p>70% weighted average · Minimum 50% per subject. Review estimates are not official ratings.</p></details></div><p id="ve-secure-stats-status" class="text-sm text-slate-400" role="status">Verified Quiz results not loaded yet.</p>
 <!-- OVERALL PROJECTED RATING + THEORETICAL VS SOLVING SUMMARY -->
             <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3.5">
               <div class="flex items-center justify-between">
@@ -1115,7 +1109,7 @@
       </div>
     </div>
   </dialog>
-  <script src="/js/portal-loader.js?v=preflight-3"></script>
+  <script src="/js/portal-loader.js?v=preflight-4"></script>
 <dialog id="ve-exam-topics-dialog" aria-labelledby="ve-exam-topics-title" style="background:#112240;color:white;border:1px solid #d5aa42;border-radius:16px;padding:20px;width:min(92vw,640px);max-height:85vh;overflow:auto;margin:auto"><form method="dialog"><button class="text-sky-300 text-sm">← Back</button></form><h2 id="ve-exam-topics-title" class="text-amber-400 font-bold text-lg text-center my-3">Possible PRC Exam Topics</h2><p class="text-xs text-slate-300 mb-4">Study topic overview — historical frequency rankings are not yet verified.</p><h3 class="text-amber-300 font-semibold mt-4">Professional EE</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Electrical fundamentals</li><li>DC circuits</li><li>AC circuits</li><li>Three-phase circuits</li><li>Transformers</li><li>Electrical machines</li><li>Power systems</li><li>Protection</li></ul><h3 class="text-amber-300 font-semibold mt-4">Mathematics</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Algebra</li><li>Trigonometry</li><li>Geometry</li><li>Complex numbers</li><li>Matrices</li><li>Calculus</li><li>Differential equations</li><li>Probability and statistics</li></ul><h3 class="text-amber-300 font-semibold mt-4">ESAS</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Physics</li><li>Chemistry</li><li>Engineering materials</li><li>Mechanics</li><li>Fluid mechanics</li><li>Thermodynamics</li><li>Electronics</li><li>Engineering economics</li><li>Electrical code and ethics</li></ul><details class="mt-4"><summary class="text-sky-300 cursor-pointer text-sm">PRC reference</summary><a href="https://www.prc.gov.ph/" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline text-xs">Official PRC website</a><p class="text-xs text-slate-400">Exact REE coverage reference pending verification.</p></details></dialog>
 </body>
 </html>
