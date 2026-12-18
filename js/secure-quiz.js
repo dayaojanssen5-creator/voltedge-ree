@@ -245,10 +245,10 @@
         d.ontoggle=()=>{if(d.open){expanded.add(q.position);typesetMath(d);}else expanded.delete(q.position);};
       }
     }
-    const nav=add(list,'div',null,'flex items-center justify-between gap-2');
-    button(nav,'Previous',()=>go(state.page-1),busy||state.page<=1);
+    const nav=add(list,'div',null,'ve-quiz-pager');nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Quiz pages');
+    button(nav,'Previous',e=>go(state.page-1,e.currentTarget),busy||state.page<=1);
     add(nav,'span','Page '+state.page+' / '+state.pages,'text-sm text-slate-300');
-    button(nav,'Next',()=>go(state.page+1),busy||state.page>=state.pages);
+    button(nav,'Next',e=>go(state.page+1,e.currentTarget),busy||state.page>=state.pages);
     if(state.completed)button(list,'Choose another set',picker,busy);
     typesetMath(list);
   }
@@ -263,13 +263,34 @@
     status('Saving your answer…');
     return true;
   }
+  function showPendingPage(selected,page){
+    const list=$('exercise-questions-list');
+    if(!list||!selected||!list.contains(selected))return null;
+    const originalLabel=selected.textContent;
+    const controls=[...list.querySelectorAll('button')].map(b=>[b,b.disabled]);
+    const keepFocus=document.activeElement===selected;
+    selected.textContent='Loading…';
+    selected.setAttribute('aria-busy','true');
+    for(const [button] of controls)button.disabled=true;
+    status('Loading page '+page+'…');
+    return ()=>{
+      if(!list.contains(selected))return false;
+      for(const [button,wasDisabled] of controls)button.disabled=wasDisabled;
+      selected.textContent=originalLabel;
+      selected.removeAttribute('aria-busy');
+      if(keepFocus&&document.activeElement===document.body&&selected.getClientRects().length)selected.focus({preventScroll:true});
+      return true;
+    };
+  }
   async function run(body,pendingButton=null){
     if(busy||!uid())return null;
-    const u=uid(),g=generation;let failure=null;busy=true;if(!showPendingAnswer(pendingButton))render();
+    const u=uid(),g=generation;let failure=null,pageLoaded=false,expired=false;busy=true;
+    const restorePage=body.action==='page'?showPendingPage(pendingButton,body.page):null;
+    if(!restorePage&&(body.action!=='answer'||!showPendingAnswer(pendingButton)))render();
     try{
       const data=await request(body,u);
       if(g!==generation||!ownerMatches(u))return null;
-      if(data.expired===true){showExpired();failure=expiryMessage;return null;}
+      if(data.expired===true){expired=true;showExpired();failure=expiryMessage;return null;}
       if(data.attempt!==state?.attempt)expanded.clear();
       state=data;pickerOpen=false;scheduleExpiry(state,u,g);
       archiveMistakes(state,u);
@@ -277,9 +298,10 @@
       if(body.action==='answer')expanded.add(body.position);
       if(state.attempt){const n=state.answered||0;set('home-exercise-progress',n+' / 50');set('ve-home-review-pct',Math.round(n*2)+'%');bar('ve-home-review-bar',n*2);}
       if(body.action==='answer'||body.action==='start'){statsAt=0;statsRevision++;if(state?.completed)refreshStats(true);}
+      pageLoaded=body.action==='page';
       return data;
     }catch(e){if(g===generation&&ownerMatches(u)){failure=e.message||'Could not load Quiz.';showToast(failure);}return null;}
-    finally{if(g===generation){busy=false;render();if(failure)status(failure);}}
+    finally{if(g===generation){busy=false;if(!restorePage||pageLoaded||expired||!restorePage())render();if(failure)status(failure);}}
   }
   function picker(){
     if(busy||locked()){showToast('Finish the current set before choosing another.');return;}
@@ -289,7 +311,17 @@
   async function enter(){if(!use(getActiveUser()))return;pickerOpen=false;await run({action:'resume',page:state?.page||1});}
   async function start(subject,type){if(locked()){showToast('Finish the current set first.');return;}lastSubject=subject;lastType=type;await run({action:'start',subject,type,page:1});}
   async function newSet(){if(locked())return showToast('Finish the current set first.');if(!lastSubject)return picker();return start(lastSubject,lastType);}
-  async function go(page){if(!state?.attempt||page<1||page>10)return;const pageData=await run({action:'page',attempt:state.attempt,page});if(pageData)$('exercise-deck-header-card')?.scrollIntoView({block:'start',behavior:'auto'});}
+  async function go(page,selected){
+    if(busy||!state?.attempt||page<1||page>state.pages||page===state.page)return;
+    const u=uid(),g=generation;
+    const pageData=await run({action:'page',attempt:state.attempt,page},selected);
+    const head=$('exercise-deck-header-card');
+    if(!pageData||g!==generation||!ownerMatches(u)||!head?.getClientRects().length)return;
+    const target=$('exercise-level-label')||head;
+    target.tabIndex=-1;target.focus({preventScroll:true});
+    const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    head.scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});
+  }
   async function answer(position,choice,selected){if(!locked())return;await run({action:'answer',attempt:state.attempt,page:state.page,position,choice},selected);}
   async function refreshStats(force=false){
     if(!uid())return;

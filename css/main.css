@@ -1072,3 +1072,13 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
 #tab-vault :is(.ve-study-formula,.ve-study-copy) .ve-standalone-equation {text-align:left!important}
 #tab-vault :is(.ve-study-formula,.ve-study-copy) .ve-standalone-equation mjx-container[jax="SVG"] {text-align:left!important}
 #tab-vault :is(.ve-study-formula,.ve-study-copy) .ve-standalone-equation mjx-container[jax="SVG"]>svg {margin-inline:0!important}
+
+/* Keep the newly opened quiz page and its focus clear of the sticky header. */
+#tab-quiz #exercise-deck-header-card,
+#tab-quiz [data-ve-legacy-question] {scroll-margin-top:clamp(78px,10vh,118px)}
+#tab-quiz #exercise-deck-header-card:focus,
+#tab-quiz [data-ve-legacy-question]:focus {outline-offset:3px}
+#tab-quiz #exercise-questions-list [role="navigation"] button {min-height:44px}
+#tab-quiz .ve-quiz-pager {display:grid;grid-template-columns:minmax(68px,90px) minmax(0,1fr) minmax(68px,90px);align-items:center;gap:6px;text-align:center}
+#tab-quiz .ve-quiz-pager button {min-width:0;padding-inline:6px}
+#tab-quiz .ve-quiz-pager button[aria-busy="true"] {opacity:1;color:#bae6fd}

@@ -1979,8 +1979,36 @@ function calculatorSymbols(value = '') {
       const goalBar=document.getElementById('ve-home-goal-bar');if(goalBar)goalBar.style.width=`${Math.min(done*10,100)}%`;
     }
 
-    let veQuizPage=0,veQuizPageKey='';
-    function veQuizGoPage(delta){const u=getActiveUser();if(!u)return;veQuizPage=Math.max(0,Math.min(Math.ceil((u.dailyItems?.length||0)/5)-1,veQuizPage+delta));renderExerciseQuestions(u);document.getElementById('exercise-deck-header-card')?.scrollIntoView({block:'start',behavior:'auto'});}
+    let veQuizPage=0,veQuizPageKey='',veQuizPagePending=false;
+    function veQuizGoPage(delta, button) {
+      const u=getActiveUser(), list=document.getElementById('exercise-questions-list');
+      if(!u||veQuizPagePending||!list||(button&&!list.contains(button)))return;
+      const length=u.dailyItems?.length||u.dailyQuestionIds?.length||0;
+      const target=Math.max(0,Math.min(Math.ceil(length/5)-1,veQuizPage+delta));
+      if(target===veQuizPage)return;
+      const key=veQuizPageKey, activePage=veQuizPage;
+      veQuizPagePending=true;
+      if(button){button.disabled=true;button.setAttribute('aria-busy','true');}
+      requestAnimationFrame(()=>{
+        veQuizPagePending=false;
+        const current=getActiveUser();
+        if(!current||current.id!==u.id||veQuizPageKey!==key||veQuizPage!==activePage||document.getElementById('tab-quiz')?.classList.contains('hidden')||list.classList.contains('hidden')){
+          if(button?.isConnected){button.disabled=false;button.removeAttribute('aria-busy');}
+          return;
+        }
+        veQuizPage=target;
+        renderExerciseQuestions(current);
+        const head=document.getElementById('exercise-deck-header-card'),first=list.querySelector('[data-ve-legacy-question]');
+        const anchor=head?.getClientRects().length?head:first;
+        if(anchor){
+          anchor.tabIndex=-1;
+          anchor.focus({preventScroll:true});
+          const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+          const distance=Math.abs(anchor.getBoundingClientRect().top);
+          anchor.scrollIntoView({block:'start',behavior:reduce||distance>innerHeight*1.5?'instant':'smooth'});
+        }
+      });
+    }
     function veLegacyStudyMath(text) {
       return globalThis.veStudyMathHtml?.(text) || formatSolutionText(text);
     }
@@ -2132,6 +2160,7 @@ function calculatorSymbols(value = '') {
           : '🔒 Pick an answer first to view solution';
 
         const card = document.createElement('div');
+        card.setAttribute('data-ve-legacy-question', String(idx + 1));
         card.className = 'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3';
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -2169,7 +2198,7 @@ function calculatorSymbols(value = '') {
         list.appendChild(card);
       });
 
-      const nav=document.createElement('div');nav.className='flex items-center justify-between gap-2 py-3';for(const [label,delta,disabled] of [['Previous',-1,veQuizPage===0],['Next',1,veQuizPage===pages-1]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.className='rounded-lg border border-slate-500 px-3 py-2 text-sm';b.disabled=disabled;b.onclick=()=>veQuizGoPage(delta);nav.append(b);if(delta===-1){const p=document.createElement('span');p.textContent='Page '+(veQuizPage+1)+' / '+pages;p.className='text-sm text-slate-300';nav.append(p);}}list.append(nav);
+      const nav=document.createElement('div');nav.className='ve-quiz-pager py-3';nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Quiz pages');for(const [label,delta,disabled] of [['Previous',-1,veQuizPage===0],['Next',1,veQuizPage===pages-1]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.className='rounded-lg border border-slate-500 px-3 py-2 text-sm';b.disabled=disabled;b.addEventListener('click',e=>veQuizGoPage(delta,e.currentTarget));nav.append(b);if(delta===-1){const p=document.createElement('span');p.textContent='Page '+(veQuizPage+1)+' / '+pages;p.className='text-sm text-slate-300';nav.append(p);}}list.append(nav);
       typesetMath(list);
     }
 

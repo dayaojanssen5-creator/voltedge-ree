@@ -26,8 +26,8 @@
       loadScript('/js/scan-access.js?v=owner-scan-lock-1'),
       loadScript('/js/study-solution.js?v=study-format-1').catch(()=>{})
     ]);
-    await loadScript('/js/secure-quiz.js?v=study-format-1');
-    await loadScript('/js/app.js?v=study-format-1');
+    await loadScript('/js/secure-quiz.js?v=quiz-paging-1');
+    await loadScript('/js/app.js?v=quiz-paging-1');
     // Optional modules cannot prevent sign-in or Home from rendering.
     for(const [src,ready] of [
       ['/js/owner-users.js',()=>{}],
