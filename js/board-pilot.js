@@ -33,7 +33,78 @@ window.veShowBoardPilot=function(){if(allowed()){$('ve-board-pilot').hidden=fals
 function nextDate(data){return new Date(data.next_available_at).toLocaleString('en-PH',{timeZone:'Asia/Manila',dateStyle:'medium',timeStyle:'short'})+' (Philippine time)';}
 function setBoardStatus(data){const b=$('ve-board-start'),s=$('ve-board-status'),r=$('ve-board-reset');if(!b||!s||!r)return;const mode=data.status||'active';s.textContent=({available:'Available now',active:'Exam in progress',completed:'Exam completed',weekly_locked:'Next exam locked'})[mode]||'Available now';r.textContent=data.next_available_at?'Next reset: '+nextDate(data):'Resets 7 days after starting.';b.textContent=({available:'Start Exam',active:'Resume Exam',completed:'Review Exam',weekly_locked:'Not yet available'})[mode]||'Resume Exam';b.disabled=mode==='weekly_locked';}
 window.veRefreshBoardStatus=async function(){if(!allowed())return;const token=++statusSeq,uid=currentAuthUser.id,b=$('ve-board-start');if(!b)return;b.disabled=true;try{const {data,error}=await supabaseClient.rpc('ve_board_pilot',{p_action:'status'});if(token!==statusSeq||!allowed()||currentAuthUser.id!==uid)return;if(error||!data)throw Error();setBoardStatus(data);}catch{if(token===statusSeq&&allowed()){$('ve-board-status').textContent='Availability unavailable';b.textContent='Start / Resume / Review';b.disabled=false;}}};
-function review(data){setBoardStatus(data);const body=$('ve-board-body');body.replaceChildren();add(body,'h3','Completed: '+data.score+' / '+data.total,'text-lg font-bold text-emerald-300');add(body,'p','Read-only review · Next attempt: '+nextDate(data),'text-xs text-amber-300');for(const [i,q] of (data.review||[]).entries()){const section=add(body,'section','','border-t border-[#1E3A5F] pt-3 space-y-2');add(section,'h4',(i+1)+'. '+q.subject+' — '+q.question,'text-sm font-semibold text-white');for(const [j,o] of (q.options||[]).entries()){const tags=[j===q.chosen?'Your answer':'',j===q.correct?'Correct answer':''].filter(Boolean).join(' · ');add(section,'p',String.fromCharCode(65+j)+'. '+o+(tags?' — '+tags:''),j===q.correct?'text-xs text-emerald-300':j===q.chosen?'text-xs text-rose-300':'text-xs text-slate-300');}add(section,'p','Solution: '+q.solution,'text-xs text-slate-300');}window.veRefreshMockMonitor?.();}
+const subjectLabel={EE:'EE Professional',ESAS:'ESAS & PEC',MATH:'Mathematics'};
+function review(data){
+  setBoardStatus(data);
+  const body=$('ve-board-body');body.replaceChildren();
+  const uid=currentAuthUser.id;
+  const pct=data.total>0?Math.round(100*data.score/data.total):0;
+  add(body,'h3','Completed: '+data.score+' / '+data.total+' ('+pct+'%)','text-lg font-bold text-emerald-300');
+  if(data.total>0)add(body,'p',pct<50?'Rebuild the basics':pct<80?'Review more':pct<90?'Keep it up':'Maintain your progress','text-sm font-semibold text-white');
+  add(body,'p','Read-only review · Next attempt: '+nextDate(data),'text-xs text-amber-300');
+  const items=Array.isArray(data.review)?data.review:[];
+  if(items.length&&items.every(q=>Number.isInteger(q.number)&&['correct','incorrect','blank'].includes(q.outcome))){
+    const subjects=new Map(),topics=new Map();
+    for(const q of items){
+      const subject=subjects.get(q.subject)||{total:0,correct:0};
+      subject.total++;if(q.outcome==='correct')subject.correct++;subjects.set(q.subject,subject);
+      if(!q.topic||!subjectLabel[q.subject])continue;
+      const key=JSON.stringify([q.subject,q.topic]);
+      const topic=topics.get(key)||{subject:q.subject,topic:q.topic,total:0,missed:0,number:null};
+      topic.total++;if(q.outcome!=='correct'){topic.missed++;topic.number??=q.number;}topics.set(key,topic);
+    }
+    const breakdown=add(body,'div','','grid grid-cols-1 sm:grid-cols-3 gap-2');
+    for(const [key,name] of Object.entries(subjectLabel)){
+      const s=subjects.get(key);
+      const card=add(breakdown,'section','','rounded-lg border border-[#1E3A5F] p-3');
+      add(card,'h4',name,'text-xs font-semibold text-slate-200');
+      add(card,'p',s?Math.round(100*s.correct/s.total)+'% · '+s.correct+' / '+s.total+' correct':'No items','text-sm text-sky-300');
+    }
+    const priorities=[...topics.values()].filter(t=>t.missed).sort((a,b)=>b.missed-a.missed||b.missed/b.total-a.missed/a.total||a.topic.localeCompare(b.topic)).slice(0,2);
+    if(priorities.length){
+      add(body,'h4','Topics to review first','text-sm font-bold text-white');
+      for(const t of priorities){
+        const panel=add(body,'section','','border-t border-[#1E3A5F] py-2 space-y-2');
+        add(panel,'p',subjectLabel[t.subject]+' · '+t.topic+' · '+t.missed+' of '+t.total+' missed','text-sm text-slate-200');
+        const b=add(panel,'button','Practice this topic','text-sm font-semibold text-sky-300');
+        b.type='button';
+        const practice=add(panel,'div','','space-y-2');practice.setAttribute('aria-live','polite');
+        b.onclick=async()=>{
+          if(!allowed()||currentAuthUser.id!==uid)return;
+          b.disabled=true;practice.textContent='Loading Quiz practice…';
+          try{
+            const {data:payload,error}=await supabaseClient.rpc('ve_board_pilot',{p_action:'practice',p_attempt:data.id,p_answers:{number:t.number}});
+            if(!panel.isConnected||!allowed()||currentAuthUser.id!==uid)return;
+            if(error)throw error;
+            practice.replaceChildren();
+            if(payload?.status!=='available'||!payload.question){
+              add(practice,'p','No separate Quiz question is available for this topic yet.','text-sm text-slate-300');return;
+            }
+            const q=payload.question;
+            add(practice,'p','Quiz practice · Does not count as an exam attempt','text-xs text-sky-300');
+            add(practice,'p',q.prompt,'text-sm text-white');
+            const solution=add(practice,'details','','text-sm text-slate-200');
+            add(solution,'summary','Show practice solution','cursor-pointer text-sky-300');
+            add(solution,'p','Answer: '+q.answer,'font-semibold');
+            add(solution,'p',q.solution,'whitespace-pre-wrap');
+          }catch{
+            if(panel.isConnected&&allowed()&&currentAuthUser.id===uid)practice.textContent='Unable to load Quiz practice. Try again.';
+          }finally{
+            if(panel.isConnected&&allowed()&&currentAuthUser.id===uid)b.disabled=false;
+          }
+        };
+      }
+    }
+    const itemList=add(body,'details','','border-t border-[#1E3A5F] py-2');
+    add(itemList,'summary','Question-by-question status','cursor-pointer text-sm font-semibold text-sky-300');
+    const list=add(itemList,'ol','','space-y-1');
+    const status={correct:'Correct',incorrect:'Incorrect',blank:'Blank'};
+    for(const q of items)add(list,'li',q.number+'. '+(subjectLabel[q.subject]||'')+(q.topic?' · '+q.topic:'')+' · '+status[q.outcome],'text-xs text-slate-300');
+  }else if(items.length){
+    add(body,'p','Detailed review is unavailable. Your score is saved.','text-sm text-slate-300');
+  }
+  window.veRefreshMockMonitor?.();
+}
 async function start(){if(!allowed())return;stopTimer();statusSeq++;$('ve-board-start').disabled=true;const n=++seq,uid=currentAuthUser.id,body=$('ve-board-body');body.textContent='Loading protected practice…';try{const {data,error}=await supabaseClient.rpc('ve_board_pilot',{p_action:'start_timed'});if(n!==seq||!allowed()||currentAuthUser.id!==uid)return;if(error||!data)throw Error();setBoardStatus(data);if(data.status==='completed'){run=null;review(data);return;}if(data.status==='weekly_locked'){run=null;body.replaceChildren();add(body,'p','Weekly Mock Exam limit reached.','text-sm font-bold text-amber-300');add(body,'p','Next attempt: '+nextDate(data),'text-xs text-slate-300');return;}run={...data,uid,answers:{...(data.answers||{})},pending:{},saving:false,finishing:false,localDeadline:Date.now()+Math.max(0,Date.parse(data.expires_at)-Date.parse(data.server_now))};try{const prior=JSON.parse(localStorage.getItem(key())||'{}')||{};const pending=JSON.parse(localStorage.getItem(pendingKey(run))||'{}')||{};if(!data.timed){for(const [id,v] of Object.entries(prior))if(!(id in run.answers))run.pending[id]=v;}for(const [id,v] of Object.entries(pending))if(data.questions.some(q=>String(q.id)===id)&&Number.isInteger(v)&&v>=0&&v<=3)run.pending[id]=v;Object.assign(run.answers,run.pending);}catch{}render();const active=run;timer=setInterval(()=>{tick(active);if(!active.finishing&&Date.now()-(active.lastRetry||0)>10000){active.lastRetry=Date.now();flush(active);}},1000);tick(active);flush(active);window.veRefreshMockMonitor?.();}catch{if(n===seq){body.textContent='Unable to open exam. Please try again.';window.veRefreshBoardStatus?.();}}}
 let mockPage=0,mockPageKey='';
 function render(){if(!run||!allowed()||run.uid!==currentAuthUser.id)return;const body=$('ve-board-body');body.replaceChildren();const r=run;if(mockPageKey!==r.id){mockPageKey=r.id;mockPage=0;}const pages=Math.max(1,Math.ceil(r.questions.length/10));mockPage=Math.max(0,Math.min(mockPage,pages-1));const clock=add(body,'p','','text-lg font-bold font-mono text-amber-300');clock.id='ve-board-timer';add(body,'p',r.timed?'Four-hour server deadline · unanswered items score zero':'Original 24-hour deadline retained','text-xs text-slate-400');const saveInfo=add(body,'p','Answers saved on server','text-xs text-slate-400');saveInfo.id='ve-board-save-status';const p=add(body,'p','','text-xs text-amber-300');const update=()=>{const count=run.questions.filter(q=>Number.isInteger(run.answers[q.id])&&run.answers[q.id]>=0&&run.answers[q.id]<=3).length;p.textContent=count+' / '+run.questions.length+' answered · Complete to evaluate';submit.disabled=count!==run.questions.length;};for(const [offset,q] of run.questions.slice(mockPage*10,mockPage*10+10).entries()){const i=mockPage*10+offset;const section=add(body,'fieldset','','border-t border-[#1E3A5F] pt-3 space-y-2');add(section,'legend',(i+1)+'. '+q.subject+' — '+q.question,'text-sm text-white font-semibold');q.options.forEach((o,j)=>{const label=add(section,'label','','flex items-center gap-2 text-xs text-slate-200');const radio=document.createElement('input');radio.type='radio';radio.name='ve-board-'+q.id;radio.checked=run.answers[q.id]===j;radio.onchange=()=>{if(!validRun(r)||r.finishing||Date.now()>=r.localDeadline)return;r.answers[q.id]=j;r.pending[q.id]=j;save();cachePending(r);update();flush(r);};label.append(radio,document.createTextNode(o));});}
