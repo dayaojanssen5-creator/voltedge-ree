@@ -1082,3 +1082,27 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
 #tab-quiz .ve-quiz-pager {display:grid;grid-template-columns:minmax(68px,90px) minmax(0,1fr) minmax(68px,90px);align-items:center;gap:6px;text-align:center}
 #tab-quiz .ve-quiz-pager button {min-width:0;padding-inline:6px}
 #tab-quiz .ve-quiz-pager button[aria-busy="true"] {opacity:1;color:#bae6fd}
+
+/* Primary Vault equations share a compact centered card, without moving the explanation. */
+#tab-vault #vault-list .ve-vault-equation-card {
+  width:fit-content;max-width:100%;min-width:0;margin:6px auto 10px;padding:10px 15px;
+  font-size:clamp(19px,3.5vw,25px);line-height:1.25;text-align:center;
+  overflow:auto;overscroll-behavior-inline:contain;box-sizing:border-box;
+}
+#tab-vault #vault-list .ve-vault-equation-card :is(.ve-standalone-equation,.ve-solution-line,math),
+#tab-vault #vault-list .ve-vault-equation-card mjx-container[jax="SVG"] {
+  text-align:center!important;
+}
+#tab-vault #vault-list .ve-vault-equation-card .ve-standalone-equation {
+  display:block;margin:0;overflow-x:visible;
+}
+#tab-vault #vault-list .ve-vault-equation-card .ve-standalone-equation + .ve-standalone-equation {margin-top:5px}
+#tab-vault #vault-list .ve-vault-equation-card mjx-container[jax="SVG"][display="true"] {
+  overflow:visible!important;
+}
+#tab-vault #vault-list .ve-vault-equation-card mjx-container[jax="SVG"]>svg {
+  margin-inline:auto!important;
+}
+#tab-vault #vault-list .ve-vault-equation-card:focus-visible {
+  outline:2px solid #d59100;outline-offset:2px;
+}

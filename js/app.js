@@ -4569,22 +4569,39 @@ function veAnswersAgree(question,a,b) {
       'Equal-distance average speed':{formula:'$v_{avg}=\\frac{2v_1v_2}{v_1+v_2}$',standard:'$v_{avg}=\\frac{d_{total}}{t_{total}}$',note:'Two equal-distance legs at positive speeds, without stops. Use total distance / total elapsed time otherwise.',example:'2 × 30 × 60 ÷ (30 + 60) = 40 km/h.',derive:'$\\frac{2d}{d/v_1+d/v_2}=\\frac{2v_1v_2}{v_1+v_2}$'}
     };
     function veHandbookFormulaText(formula){
-      // Put explicitly separated, complete display equations on their own lines.
-      // Never split a single expression, an alignment environment, or calculator input.
-      const s=String(formula??''),display=s.trim().match(/^\$\$([^$]+)\$\$$/);
-      if(!display||/\\(?:begin|end|text)\b/.test(display[1]))return veVaultStudyText(s,formatSolutionText,false);
-      const parts=display[1].split(/,\s*\\(?:quad|qquad)\b\s*/);
-      if(parts.length<2||parts.length>6)return veVaultStudyText(s,formatSolutionText,false);
-      const balanced=part=>{
-        const pairs={')':'(',']':'[','}':'{'},stack=[];
-        for(const c of part){
-          if('([{'.includes(c))stack.push(c);
-          if(c in pairs&&stack.pop()!==pairs[c])return false;
+      // The existing comma + spacing is an explicit equation-list separator.
+      // Split only complete top-level equalities; keep original TeX operands.
+      const source=String(formula??'');
+      const fallback=()=>veVaultStudyText(source,formatSolutionText,false);
+      const match=source.trim().match(/^\$\$([^$]+)\$\$$|^\\\[([\s\S]+)\\\]$/);
+      const body=match?.[1]??match?.[2];
+      if(!body||/\\(?:begin|end)\b|\\\]\s*\\\[/.test(body))return fallback();
+      const closes={')':'(',']':'[','}':'{'},stack=[],parts=[];
+      let paired=0,start=0,equalAt=-1;
+      for(let i=0;i<body.length;i++){
+        const c=body[i];
+        if(c==='\\'){
+          const command=body.slice(i).match(/^\\(?:[a-z]+|.)/i)?.[0]??'\\';
+          if(command==='\\left')paired++;
+          if(command==='\\right'&&--paired<0)return fallback();
+          i+=command.length-1;continue;
         }
-        return stack.length===0;
-      };
-      if(parts.some(part=>!/^\s*[^=,;]+\s*=\s*\S/.test(part)||!balanced(part)))return veVaultStudyText(s,formatSolutionText,false);
-      return veVaultStudyText(parts.map(part=>'$$'+part+'$$').join('\n'),formatSolutionText,false);
+        if('([{'.includes(c)){stack.push(c);continue;}
+        if(c in closes){if(stack.pop()!==closes[c])return fallback();continue;}
+        if(stack.length||paired)continue;
+        if(c==='='&&equalAt<0)equalAt=i;
+        if(c===','){
+          const gap=body.slice(i).match(/^,\s*\\(?:quad|qquad)\b\s*/);
+          if(!gap)continue;
+          if(equalAt<0||!body.slice(start,equalAt).trim()||!body.slice(equalAt+1,i).trim())return fallback();
+          parts.push(body.slice(start,i).trim());start=i+gap[0].length;
+          equalAt=-1;i=start-1;
+        }
+      }
+      if(stack.length||paired||!parts.length||parts.length>=6||equalAt<0||
+         !body.slice(start,equalAt).trim()||!body.slice(equalAt+1).trim())return fallback();
+      parts.push(body.slice(start).trim());
+      return veVaultStudyText(parts.map(part=>'\\['+part+'\\]').join('\n'),formatSolutionText,false);
     }
     function veHandbookShortcutLayout(formula,note,special){
       const example=special?.example?'<p class="ve-shortcut-example">'+escapeHtml(special.example)+'</p>':'';
@@ -5280,7 +5297,7 @@ function veAnswersAgree(question,a,b) {
           ${item.sourceStatus && itemType === 'FORMULA' && item.answer ? `<p class="text-[11px] text-slate-200">${escapeHtml(item.answer)}</p><p class="text-[11px] text-amber-300">${escapeHtml(item.trap || '')}</p>` : ''}
 
           ${itemType === 'FORMULA' && isApplicableField(item.formula) ? `
-            <div class="math-sheet-box ve-study-formula text-xs">${veHandbookFormulaText(VE_HANDBOOK_SHORTCUTS[item.title]?.standard||item.formula)}</div>
+            <div class="math-sheet-box ve-study-formula ve-vault-equation-card" tabindex="0" role="region" aria-label="Study formula">${veHandbookFormulaText(VE_HANDBOOK_SHORTCUTS[item.title]?.standard||item.formula)}</div>
             ${veHandbookExtras(item)}
           ` : ''}
 
