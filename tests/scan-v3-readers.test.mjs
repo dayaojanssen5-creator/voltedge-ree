@@ -37,7 +37,12 @@ async function run(sequence,{env=verified,typed=false,body={},denyBudget=false,r
    const provider=url.includes('generativelanguage')?'gemini':url.includes('api.groq')?'groq':url.includes('openrouter.ai')?'openrouter':'UNEXPECTED';
    const payload=JSON.parse(opts.body);seen.push({provider,model:payload.model,key:opts.headers['x-goog-api-key']??opts.headers.Authorization?.slice(7),body:JSON.stringify(payload)});
    const entry=sequence[seen.length-1];assert.equal(provider,entry?.provider);
-   if(entry.error)return response(entry.errorBody||{},entry.error);
+   if(entry.timeout)throw new DOMException('timeout','AbortError');
+   if(entry.error){
+    const failed=response(entry.errorBody||{},entry.error);
+    if(entry.retryAfter)failed.headers.set('retry-after',entry.retryAfter);
+    return failed;
+   }
    if(entry.block)return response(provider==='gemini'?{promptFeedback:{blockReason:'SAFETY'}}:{choices:[{finish_reason:'content_filter'}]});
    const text=JSON.stringify(entry.payload);
    return response(provider==='gemini'?{candidates:[{finishReason:'STOP',content:{parts:[{text}]}}]}:{model:payload.model,choices:[{finish_reason:'stop',message:{content:text}}]});
@@ -525,4 +530,50 @@ test('all 135 numerical benchmark items across EE, ESAS and Math route through t
  }
  assert.equal(total,135);assert.equal(providerCalls,0);
  console.log('V3_ALL_SUBJECTS_LOCAL_DIRECT',JSON.stringify({total,providerCalls,processingMs:Math.round(processingMs)}));
+});
+
+const concept={id:'concept',needsImage:false,question:'Which physical quantity is measured in farads?\nA. Resistance\nB. Inductance\nC. Capacitance\nD. Conductance'};
+const theoryRow={batchId:concept.id,subject:'EE',itemType:'THEORY',scanStatus:'OK',required:'measured quantity',givens:'SI unit farad',answer:'C. Capacitance'};
+test('quick text: one bounded transient retry after a rate limit, outage and timeout, only for missing IDs',async()=>{
+ const second={...concept,id:'second',question:'What is the SI unit of electric charge?\nA. Volt\nB. Coulomb\nC. Siemens\nD. Farad'};
+ const payload={problems:[theoryRow,{...theoryRow,batchId:'second',required:'SI unit',givens:'charge',answer:'B. Coulomb'}]};
+ const r=await run([{provider:'groq',error:429},{provider:'gemini',error:503},{provider:'openrouter',timeout:true},{provider:'gemini',payload}],
+  {typed:true,realPython:true,body:{quickAnswer:true,batchQuestions:[{id:'alreadyComputed',question,needsImage:false},concept,second]}});
+ assert.deepEqual(r.seen.map(s=>s.provider),['groq','gemini','openrouter','gemini']);
+ assert.equal(r.reservations.length,4);
+ assert.equal(r.reply.attempts[2].reason,'timeout');
+ assert.equal(r.reply.attempts[3].transientRetry,true);
+ assert.deepEqual(r.reply.missingIds,[]);
+ assert.deepEqual(r.reply.problems.map(p=>p.answer),['C. 24 V','C. Capacitance','B. Coulomb']);
+ assert.equal(r.reply.problems[0].answerSource,'python');
+ assert.ok(r.reply.problems.every(p=>p.reviewRequired===true));
+ for(const s of r.seen){
+  assert.ok(!s.body.includes('alreadyComputed'));
+  assert.ok(!s.body.includes('Models and givens:'));
+  assert.ok(s.body.includes('full printed option text'));
+ }
+});
+test('a retry cannot replace a previously answered item and cannot loop after a second outage',async()=>{
+ const other={...concept,id:'other',question:'Which material is a good electrical conductor?\nA. Copper\nB. Glass\nC. Rubber\nD. Wood'};
+ const r=await run([{provider:'groq',payload:{problems:[theoryRow]}},{provider:'gemini',error:503},{provider:'openrouter',timeout:true},{provider:'gemini',error:503}],
+  {typed:true,body:{quickAnswer:true,batchQuestions:[concept,other]}});
+ assert.equal(r.seen.length,4);assert.equal(r.reply.attempts[3].requestedItems,1);
+ assert.ok(!r.seen.at(-1).body.includes('farads'));assert.ok(r.seen.at(-1).body.includes('conductor'));
+ assert.deepEqual(r.reply.missingIds,['other']);assert.equal(r.reply.problems[0].answer,'C. Capacitance');
+});
+test('no transient retry for a long Retry-After, exhausted readers, budget refusal or a content block',async()=>{
+ const opts={typed:true,body:{quickAnswer:true,batchQuestions:[concept]}};
+ const rate=await run([{provider:'groq',error:429},{provider:'gemini',error:503,retryAfter:'90'},{provider:'openrouter',error:429}],opts);
+ assert.equal(rate.seen.length,3);assert.equal(rate.status,429);
+ const denied=await run([],{...opts,denyBudget:true});assert.equal(denied.seen.length,0);
+ const blocked=await run([{provider:'groq',error:502},{provider:'gemini',block:true}],opts);
+ assert.equal(blocked.status,422);assert.equal(blocked.seen.length,2);
+});
+test('compact text guidance leaves numerical, mixed and image inputs on the normal calculation path',async()=>{
+ const {compactConceptBatch}=await import('../api/_knowledge/scan-v3.mjs');
+ const choices=q=>[...q.matchAll(/\n([A-D])\. (.+)/g)].map(m=>({letter:m[1],text:m[2]}));
+ assert.equal(compactConceptBatch([concept],choices),true);
+ for(const other of [{...concept,needsImage:true},{...concept,registeredMethodHints:['dc_ohm']},{...concept,question:providerOnlyQuestion},
+   {...concept,question:'What is the resistance?\nA. 1 Ω\nB. 2 Ω\nC. 3 Ω\nD. 4 Ω'},{...concept,question:'Which circuit is shown in the figure?\nA. low pass\nB. high pass\nC. notch\nD. band pass'}])
+   assert.equal(compactConceptBatch([concept,other],choices),false);
 });

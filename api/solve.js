@@ -1284,14 +1284,28 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     if (!extracting) effectiveInstruction += '\nSOLVING BEFORE FLAGGING: Read the whole stem and all choices. Distinguish illegible transcription from insufficient mathematical data. Derive implicit values using applicable physical laws, cancellation, alternative equations or logical elimination. Do not invent givens or use options to reconstruct missing text. If a unique result is supported, answer; if essential ambiguity remains, state the specific missing datum or conditional result. For NOT/EXCEPT evaluate every option. Independently check by substitution or an alternative relation when possible; never claim a check was executed if it was not.';
     let v3Batch=batch;
     if(useV3){
-      const {loadV3VaultCatalog,v3VaultGuidance}=await import('./_knowledge/v3-vault.mjs');
+      const {loadV3VaultCatalog,v3VaultGuidance,v3VaultCandidates}=await import('./_knowledge/v3-vault.mjs');
       const catalog=await loadV3VaultCatalog(process.cwd());
       const {retrieveV3MethodGuidance}=await import('./_knowledge/method-bank.js');
       v3Batch=batch.map(q=>({id:q.id,question:q.question,needsImage:q.needsImage===true,
-        vaultGuidance:v3VaultGuidance(q,catalog),
-        methodGuidance:retrieveV3MethodGuidance(q.question),registeredMethodHints:pythonV3.registeredMethodHints(q,printedChoices)}));
-      effectiveInstruction=v3.buildV3Prompt(quick,calculatorModel)+'\n'+(quick?pythonV3.quickInterpretationGuidance(batch,printedChoices):pythonV3.pythonGuidanceForBatch(batch));
-      effectiveInstruction+=quick?' For supported numerical items a source-grounded plan or interpretation is mandatory, even when an answer is obvious. Use registeredMethodHints as candidate families, not proof. Never supply a choice value as a given. Preserve original stated quantities.':' Prioritize the registered pythonPlan over optional explanation. Do not emit method proposals during solve-only scanning. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
+        registeredMethodHints:pythonV3.registeredMethodHints(q,printedChoices)}));
+      if(quick&&!needsVision&&v3.compactConceptBatch(v3Batch,printedChoices)){
+        // Keep one relevant, authorized study note. Do not send the numerical
+        // registry or unrelated worked methods with descriptive questions.
+        for(const q of v3Batch){
+          const ref=v3VaultCandidates(q.question,catalog).find(e=>e.type==='THEORY'&&!e.referenceRequired);
+          if(ref)q.vaultGuidance='Optional study reference: '+ref.title+' — '+ref.note.slice(0,220);
+        }
+        effectiveInstruction=v3.conceptQuickPrompt();
+      }else{
+        for(const q of v3Batch){
+          q.vaultGuidance=v3VaultGuidance(q,catalog);
+          q.methodGuidance=retrieveV3MethodGuidance(q.question);
+        }
+        effectiveInstruction=v3.buildV3Prompt(quick,calculatorModel)+'\n'+(quick?pythonV3.quickInterpretationGuidance(batch,printedChoices):pythonV3.pythonGuidanceForBatch(batch));
+        effectiveInstruction+=quick?' For supported numerical items a source-grounded plan or interpretation is mandatory, even when an answer is obvious. Use registeredMethodHints as candidate families, not proof. Never supply a choice value as a given. Preserve original stated quantities.':' Prioritize the registered pythonPlan over optional explanation. Do not emit method proposals during solve-only scanning. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
+      }
+      if(quick)effectiveInstruction+=' Classify each ID independently. MATH includes matrices, calculus, probability, algebra and geometry. ESAS includes general sciences, engineering economics, materials and workplace safety. EE covers circuits, machines, electronics, power and protection. For theory give a brief nonempty source condition in the top-level givens string.';
     }
     const parts = [{ text: effectiveInstruction }];
 
@@ -1355,19 +1369,30 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       /^(?:cannot determine|unreadable|unable to read|illegible|insufficient data|see solution|n\/a)\b/i.test(String(item?.answer || '').trim());
     const routeQueue=[...models];
     const adaptiveSeen=new Set();
+    const transientReaders=[];
     for(let routeIndex=0;routeIndex<routeQueue.length+2;routeIndex++){
       const adaptive=routeIndex>=routeQueue.length;
-      if(adaptive&&(!useV3||!quick||batch.length<4||Date.now()+5000>=deadline))break;
-      const eligible=adaptive?attempts.filter(a=>a.status===200&&!attempts.some(b=>b.provider===a.provider&&b.status===429)).at(-1):routeQueue[routeIndex];
+      if(adaptive&&(!useV3||!quick||Date.now()+5000>=deadline))break;
+      // A quick Python pass can leave only one or two unanswered questions.
+      // If the final reader times out, revisit one earlier gateway error.
+      // Back-to-back service rejections alone must not cause a retry storm.
+      const retry=adaptive&&routeIndex===routeQueue.length&&
+        attempts.at(-1)?.reason==='timeout'&&
+        batch.some(q=>!recoveredById.has(q.id))&&
+        transientReaders.find(r=>r.readyAt<=Date.now()+1000&&!(v3ProviderCooldown.get(r.provider)>Date.now()));
+      if(adaptive&&!retry&&(batch.length<4||attempts.some(a=>a.transientRetry)))break;
+      if(retry&&retry.readyAt>Date.now())await new Promise(resolve=>setTimeout(resolve,retry.readyAt-Date.now()));
+      const eligible=retry||(adaptive?attempts.filter(a=>a.status===200&&!attempts.some(b=>b.provider===a.provider&&b.status===429)).at(-1):routeQueue[routeIndex]);
       if(!eligible)break;
       const {provider,model}=eligible;
       const cooldown=requestedV3?Math.ceil(((v3ProviderCooldown.get(provider)||0)-Date.now())/1000):0;
       if(cooldown>0){retryAfterSeconds=Math.max(retryAfterSeconds,cooldown);lastStatus=429;continue;}
       const remaining = deadline - Date.now();
-      const providerBudget=requestedV3 ? Math.min(remaining-3000,models.length>1?Math.floor(48000/models.length):timeoutMs) : remaining;
+      const recoveryBudget=retry||(provider==='openrouter'&&transientReaders.length)?10000:timeoutMs;
+      const providerBudget=requestedV3 ? Math.min(remaining-3000,recoveryBudget,models.length>1?Math.floor(48000/models.length):timeoutMs) : remaining;
       if(providerBudget<=0)break;
       const pendingAll=useV3?v3Batch.filter(q=>!planState(recoveredById.get(q.id)).done):[];
-      const pendingV3=adaptive?pendingAll.filter(q=>!adaptiveSeen.has(q.id)).sort((a,b)=>Number(recoveredById.has(a.id))-Number(recoveredById.has(b.id))).slice(0,2):pendingAll;
+      const pendingV3=retry?pendingAll.filter(q=>!recoveredById.has(q.id)):adaptive?pendingAll.filter(q=>!adaptiveSeen.has(q.id)).sort((a,b)=>Number(recoveredById.has(a.id))-Number(recoveredById.has(b.id))).slice(0,2):pendingAll;
       if(adaptive)for(const q of pendingV3)adaptiveSeen.add(q.id);
       if(adaptive&&!pendingV3.some(q=>!recoveredById.has(q.id)||!planState(recoveredById.get(q.id)).done))break;
       if(useV3&&!pendingV3.length)break;
@@ -1381,6 +1406,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const attempt = {provider, model, status: 0};
       if(useV3)attempt.requestedItems=pendingV3.length;
       if(adaptive)attempt.adaptiveRecovery=true;
+      if(retry)attempt.transientRetry=true;
       attempts.push(attempt);
       const started = Date.now();
       if (remaining <= 0) break;
@@ -1456,12 +1482,21 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
           lastStatus = response.status;
           attempt.status = lastStatus;
           if(requestedV3)attempt.reason='provider-http';
+          if(useV3&&quick&&!needsVision&&!adaptive&&[502,503,504].includes(lastStatus)){
+            const header=response.headers.get('retry-after');
+            const delay=header===null?1000:/^\d+(?:\.\d+)?$/.test(header)?Number(header)*1000:Date.parse(header)-Date.now();
+            if(Number.isFinite(delay)){
+              const readyAt=Date.now()+Math.max(1000,Math.ceil(delay));
+              transientReaders.push({provider,model,readyAt});
+              if(header!==null)v3ProviderCooldown.set(provider,Math.max(v3ProviderCooldown.get(provider)||0,readyAt));
+            }
+          }
           if (lastStatus === 429) {
             const header = response.headers.get('retry-after');
             const seconds = header && /^\d+(?:\.\d+)?$/.test(header) ? Number(header) : header ? (Date.parse(header)-Date.now())/1000 : 60;
-            retryAfterSeconds = Math.max(retryAfterSeconds, Number.isFinite(seconds) ? Math.ceil(seconds) : 60, 1);
-            attempt.retryAfterSeconds = retryAfterSeconds;
-            if(requestedV3)v3ProviderCooldown.set(provider,Date.now()+Math.min(86400,retryAfterSeconds)*1000);
+            attempt.retryAfterSeconds = Math.max(Number.isFinite(seconds) ? Math.ceil(seconds) : 60, 1);
+            retryAfterSeconds = Math.max(retryAfterSeconds,attempt.retryAfterSeconds);
+            if(requestedV3)v3ProviderCooldown.set(provider,Math.max(v3ProviderCooldown.get(provider)||0,Date.now()+Math.min(86400,attempt.retryAfterSeconds)*1000));
           }
           // Groq may return complete generated records in a JSON-validation error.
           // Never log error messages or generated text; only allowlisted metadata.
