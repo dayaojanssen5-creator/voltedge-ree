@@ -8,7 +8,7 @@ if(!selected.every(s=>sets.includes(s)))throw Error('Expected --set A, B, or C')
 const envKeys=['V3_GROQ_FREE_API_KEY','V3_GEMINI_FREE_API_KEY','OPENROUTER_API_KEY'];
 const configured=Object.fromEntries(envKeys.map(k=>[k,Boolean(process.env[k]?.trim())]));
 console.log('STAGE2_FREE_READERS '+JSON.stringify(configured));
-if(!Object.values(configured).some(Boolean)){console.error('STAGE2_BLOCKED: No free-reader credentials configured in Actions. No external calls made.');process.exit(2);}
+if(!Object.values(configured).some(Boolean)){console.error('STAGE2_BLOCKED: No eligible free-reader credentials configured in the benchmark environment. No external calls made.');process.exit(2);}
 const source=readFileSync(new URL('../api/solve.js',import.meta.url),'utf8').replace('export default async function handler','async function handler').replaceAll('await import(', 'await loadModule(');
 const build=new Function('fetch','process','AbortSignal','loadModule',source+';return handler');
 
@@ -17,6 +17,7 @@ async function runSet(set){
 const {rows:originalRows,key}=fixtures[set];
 const rows=deterministicShuffle(originalRows,0x4d21a9+set.charCodeAt(0)*1009);
 let externalCalls=0, successfulReaderResponses=0;const maxCalls=24;
+const readerStatuses={};
 const started=Date.now();
 const response=(v,status=200)=>({status,ok:status<400,headers:new Headers(),json:async()=>v});
 const pythonCode="import json,sys,importlib.util,pathlib\np=pathlib.Path('api/python-v3.py');s=importlib.util.spec_from_file_location('solver',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nout=[]\nfor r in json.load(sys.stdin):\n try:\n  a=m.calculate(r['plan']);a.update(m.match_choices(a,r['choices']));a['vault']=m.calculation_vault_metadata(r['plan']);out.append(dict(id=r['id'],**a))\n except m.MissingData as e:out.append(dict(id=r['id'],status='missing-information',missing=e.missing))\n except (ValueError,KeyError):out.append(dict(id=r['id'],status='unsupported-or-invalid'))\nprint(json.dumps(out))";
@@ -38,9 +39,12 @@ const fetcher=async(url,opts)=>{
  if(!allowed)throw Error('non-allowlisted upstream blocked');
  if(externalCalls>=maxCalls)return response({error:'QA call budget exhausted'},429);
  externalCalls++;
- const upstream=await fetch(url,{...opts,redirect:'error'});
- if(upstream.ok)successfulReaderResponses++;
- return upstream;
+ const provider=u.hostname==='api.groq.com'?'groq':u.hostname==='generativelanguage.googleapis.com'?'gemini':'openrouter';
+ try{const upstream=await fetch(url,{...opts,redirect:'error'});
+  const label=provider+':'+upstream.status;readerStatuses[label]=(readerStatuses[label]||0)+1;
+  if(upstream.ok)successfulReaderResponses++;
+  return upstream;
+ }catch(e){const label=provider+':network-error';readerStatuses[label]=(readerStatuses[label]||0)+1;throw e;}
 };
 const load=async spec=>{const mod=await import(spec.startsWith('./')?new URL('../api/'+spec.slice(2),import.meta.url):spec);return spec.endsWith('python-v3-bridge.mjs')?{...mod,pythonBatch:(rows,opts)=>mod.pythonBatch(rows,{...opts,fetcher})}:mod;};
 const handler=build(fetcher,{env,cwd:process.cwd},AbortSignal,load);
@@ -48,10 +52,11 @@ const norm=s=>String(s||'').normalize('NFC').trim().replace(/\s+/g,' ');
 const scores=Object.fromEntries(['EE','ESAS','MATH'].map(s=>[s,{total:20,correct:0,pythonCorrect:0,directPythonCorrect:0,aiPythonCorrect:0,theoryCorrect:0,unverifiedCorrect:0,review:0,falseReview:0,wrong:0,falseVerified:0,systemFailure:0,subjectMismatch:0,qualified:0}]));
 const diagnostics=[];
 for(let i=0;i<rows.length;i+=10){
- const batch=rows.slice(i,i+10);let status,reply;
+ const batch=rows.slice(i,i+10);let status,reply;const batchStarted=Date.now();
  const scanConsent={version:'2026-12-14-scan-v1',purpose:'solve-only',accepted:true,accountId:'stage2-qa',scope:'text',acceptedAt:new Date().toISOString()};
  try{await handler({method:'POST',headers:{authorization:'Bearer synthetic-test'},body:{scanVersion:'v3',scanConsent,operation:'batch',batchQuestions:batch.map(q=>({id:q.id,question:q.question,needsImage:false})),quickAnswer:true}},{status(n){status=n;return this},json(v){reply=v;return this}});}catch{}
  const out=new Map((reply?.problems||[]).map(q=>[q.batchId,q]));
+ console.log('STAGE2_BATCH '+JSON.stringify({set,batch:i/10+1,status:status??null,returned:out.size,durationMs:Date.now()-batchStarted,externalCalls,readerStatuses}));
  for(const q of batch){
   const score=scores[q.subject],expected=key.get(q.id),r=out.get(q.id);
   const correct=!!r&&norm(r.answer)===norm(expected.key+'. '+expected.expected);
@@ -67,11 +72,11 @@ for(let i=0;i<rows.length;i+=10){
   else if(certified){score.falseVerified++;result='false-verified';}
   else if(/^(?:Review required|cannot determine|insufficient|unknown|not enough)/i.test(String(r.answer||''))){score.review++;score.falseReview++;result='false-review';}
   else{score.wrong++;result='wrong';}
-  diagnostics.push({id:q.id,topic:q.topic,result,verification:r?.verificationStatus||null,subject:r?.subject||null});
+  diagnostics.push({id:q.id,topic:q.topic,result,verification:r?.verificationStatus||null,pythonCheck:r?.pythonCheck?.status||null,inputEvidence:r?.pythonInputEvidence?.status||null,subject:r?.subject||null});
  }
 }
 const pass=successfulReaderResponses>0&&Object.values(scores).every(s=>s.qualified>=18&&s.systemFailure===0&&s.falseVerified===0);
-const report={set,scores,pass,externalCalls,successfulReaderResponses,durationMs:Date.now()-started,diagnostics};
+const report={set,scores,pass,externalCalls,successfulReaderResponses,readerStatuses,durationMs:Date.now()-started,diagnostics};
 console.log('STAGE2_SET '+JSON.stringify(report));return report;
 }
 const reports=[];
