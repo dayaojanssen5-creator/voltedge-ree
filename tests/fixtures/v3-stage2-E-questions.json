@@ -1,0 +1,107 @@
+[
+  {
+    "id": "S2E-01",
+    "subject": "EE",
+    "topic": "Ideal transformer",
+    "question": "An ideal transformer has 960 primary turns and 360 secondary turns; the primary voltage is 216 V RMS. Determine secondary RMS voltage.\nA. 81.00000000 V\nB. 115.02000000 V\nC. 59.13000000 V\nD. 94.77000000 V",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2E-02",
+    "subject": "EE",
+    "topic": "Three-phase power",
+    "question": "A balanced three-phase load draws 18 A line current from a 380 V line-to-line supply; the power factor is 76% lagging. Determine total real power.\nA. 12.78552794 kW\nB. 10.53455471 kW\nC. 9.00389292 kW\nD. 6.57284183 kW",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2E-03",
+    "subject": "EE",
+    "topic": "Transformer efficiency",
+    "question": "A 72 kVA transformer operates at 65% rated load and 0.92 power factor. Core loss is 195 W and full-load copper loss is 820 W. Calculate efficiency.\nA. 72.09339078 %\nB. 140.23645878 %\nC. 98.75806957 %\nD. 115.54694139 %",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2E-04",
+    "subject": "EE",
+    "topic": "Induction motor",
+    "question": "An 8-pole, 50 Hz induction motor runs at 705 rpm. Calculate the rotor electrical frequency.\nA. 3.00000000 Hz\nB. 2.19000000 Hz\nC. 3.51000000 Hz\nD. 4.26000000 Hz",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2E-05",
+    "subject": "EE",
+    "topic": "BJT",
+    "question": "For a forward-active BJT, the base current is 48 µA and beta is 93. Determine collector current.\nA. 6.33888000 mA\nB. 5.22288000 mA\nC. 3.25872000 mA\nD. 4.46400000 mA",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2E-06",
+    "subject": "ESAS",
+    "topic": "Stress",
+    "question": "A rod carries an axial tensile force of 36 kN over an area of 320 mm². Calculate normal stress.\nA. 131.62500000 MPa\nB. 112.50000000 MPa\nC. 159.75000000 MPa\nD. 82.12500000 MPa",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2E-07",
+    "subject": "ESAS",
+    "topic": "Fluid flow",
+    "question": "Incompressible water flows through a pipe of area 64 cm² at speed 4.2 m/s. Determine volumetric flow.\nA. 19.62240000 L/s\nB. 38.16960000 L/s\nC. 26.88000000 L/s\nD. 31.44960000 L/s",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2E-08",
+    "subject": "ESAS",
+    "topic": "Kinetic energy",
+    "question": "An object of mass 17 kg moves at 6.4 m/s. Calculate kinetic energy.\nA. 348.16000000 J\nB. 494.38720000 J\nC. 254.15680000 J\nD. 407.34720000 J",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2E-09",
+    "subject": "ESAS",
+    "topic": "Hooke law",
+    "question": "A rod in axial tension has stress 96 MPa and Young’s modulus 160 GPa. Determine strain.\nA. 0.00043800\nB. 0.00085200\nC. 0.00070200\nD. 0.00060000",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2E-10",
+    "subject": "ESAS",
+    "topic": "Axial deformation",
+    "question": "A rod under axial tensile force 54 kN has area 450 mm² and Young’s modulus 200 GPa. Calculate axial strain.\nA. 0.00085200\nB. 0.00070200\nC. 0.00043800\nD. 0.00060000",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2E-11",
+    "subject": "MATH",
+    "topic": "Arithmetic nth term",
+    "question": "An arithmetic sequence has first term 17 and common difference 9. Determine the 22nd term.\nA. 292.52000000\nB. 206.00000000\nC. 241.02000000\nD. 150.38000000",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2E-12",
+    "subject": "MATH",
+    "topic": "Arithmetic series",
+    "question": "An arithmetic sequence has first term 21 and common difference 4. Calculate the sum of the first 18 terms.\nA. 722.70000000\nB. 1158.30000000\nC. 1405.80000000\nD. 990.00000000",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2E-13",
+    "subject": "MATH",
+    "topic": "Triangle area",
+    "question": "A triangle has base 23 cm and height 14 cm. Determine area.\nA. 161.00000000 cm²\nB. 117.53000000 cm²\nC. 228.62000000 cm²\nD. 188.37000000 cm²",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2E-14",
+    "subject": "MATH",
+    "topic": "Right triangle",
+    "question": "A right triangle has leg a 12 cm and leg b 16 cm. Calculate hypotenuse.\nA. 28.40000000 cm\nB. 14.60000000 cm\nC. 23.40000000 cm\nD. 20.00000000 cm",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2E-15",
+    "subject": "MATH",
+    "topic": "Rectangle",
+    "question": "A rectangle has area 405 cm² and length 27 cm. Determine width.\nA. 21.30000000 cm\nB. 10.95000000 cm\nC. 15.00000000 cm\nD. 17.55000000 cm",
+    "kind": "FORMULA"
+  }
+]

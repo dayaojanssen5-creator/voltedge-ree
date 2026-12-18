@@ -1,12 +1,12 @@
 import {readFileSync} from 'node:fs';
 export const sets=['A','B','C'];
-const allSets=[...sets,'D'];
+const allSets=[...sets,'D','E'];
 export const subjects=['EE','ESAS','MATH'];
 const norm=s=>s.normalize('NFC').trim().replace(/\s+/g,' ');
 export function loadSets(){
  const seen=new Set(),fixtures={};
  for(const set of allSets){
-  const total=set==='D'?15:60,perSubject=total/3,formula=set==='D'?5:15,theory=perSubject-formula;
+  const total=['D','E'].includes(set)?15:60,perSubject=total/3,formula=['D','E'].includes(set)?5:15,theory=perSubject-formula;
   const rows=JSON.parse(readFileSync(new URL('./fixtures/v3-stage2-'+set+'-questions.json',import.meta.url),'utf8'));
   const keys=JSON.parse(readFileSync(new URL('./fixtures/v3-stage2-'+set+'-key.json',import.meta.url),'utf8'));
   const key=new Map(keys.map(q=>[q.id,q]));
@@ -36,5 +36,5 @@ export function deterministicShuffle(rows,seed){
 }
 if(process.argv.includes('--validate-fixtures')){
  const fixtures=loadSets();
- console.log('STAGE2_FIXTURES '+JSON.stringify(Object.fromEntries(sets.map(s=>[s,{questions:fixtures[s].rows.length,formula:45,theory:15}])))+' formal benchmark=180 unique stems; separate fresh numerical diagnostic=15; keys and choices consistent');
+ console.log('STAGE2_FIXTURES '+JSON.stringify(Object.fromEntries(sets.map(s=>[s,{questions:fixtures[s].rows.length,formula:45,theory:15}])))+' formal benchmark=180 unique stems; separate numerical diagnostics=30; keys and choices consistent');
 }

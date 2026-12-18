@@ -12,12 +12,13 @@ function route(question,p,needsImage=false){
  const proposed=pythonRequests([{batchId:'synthetic',itemType:'FORMULA',pythonPlan:p}],batch,choices);
  return screenPythonPlans(proposed,batch).accepted;
 }
-test('quick and detailed prompt explicitly require pythonPlan',()=>{
- for(const quick of [true,false]){
-  const prompt=buildV3Prompt(quick,'auto');
-  assert.ok(prompt.includes('"pythonPlan":null'));
-  assert.ok(prompt.includes('Every item MUST contain pythonPlan'));
- }
+test('quick prompt requires unified interpretation; detailed prompt requires pythonPlan',()=>{
+ const quick=buildV3Prompt(true,'auto'),detail=buildV3Prompt(false,'auto');
+ assert.ok(quick.includes('"interpretation":'));
+ assert.ok(quick.includes('Do not return pythonPlan'));
+ assert.ok(quick.includes('write interpretation FIRST'));
+ assert.ok(detail.includes('"pythonPlan":null'));
+ assert.ok(detail.includes('Every item MUST contain pythonPlan'));
 });
 test('grouped winding counts pass direct plan and source check',()=>{
  const question='An ideal transformer has 2,400 primary turns and 600 secondary turns. The primary voltage is 360 V RMS. Determine secondary voltage.';

@@ -154,11 +154,18 @@ export function checkPlanEvidence(plan,question){
    if(counts.length&&new Set(counts).size===1&&counts[0]===g.value){matched.push(key);continue;}
    if(counts.length){issues.push('given-unconfirmed:'+key);continue;}
   }
-  if(key==='power_factor'&&['%','1','pu'].includes(u)&&!/\b(?:not|instead of|rather than|corrected|correction)\b/i.test(stem)){
-   const p=new RegExp('(?<![\\w.,])('+num+')\\s*(%)?\\s*(?:(?:lagging|leading)\\s+)?(?:power\\s+factor|pf)\\b','gi');
-   const values=[...stem.matchAll(p)].filter(m=>!partialLiteral(stem,m.index)).map(m=>number(m[1])/(m[2]?100:1));
-   if(values.length&&new Set(values).size===1&&near(values[0],u==='%'?g.value/100:g.value)){matched.push(key);continue;}
-   if(values.length){issues.push('given-unconfirmed:'+key);continue;}
+  if(key==='power_factor'&&['%','1','pu'].includes(u)){
+   // Accept exactly one named PF across label-first/label-last forms. Do not
+   // silently bind a correction target, a different dimensionless value or a choice.
+   const unsafe=/\b(?:not|instead of|rather than|corrected|correction|improve|improved|raise|raised)\b/i.test(stem);
+   const label='(?:power\\s+factor|pf)\\b';
+   const patterns=[
+    new RegExp('(?<![\\w.,])('+num+')\\s*(%)?\\s*(?:(?:lagging|leading)\\s+)?'+label,'gi'),
+    new RegExp('\\b'+label+'\\s*(?:is\\s+|of\\s+|=\\s*|:\\s*)?('+num+')\\s*(%)?(?![\\p{L}\\d.,])','giu')
+   ];
+   const values=patterns.flatMap(p=>[...stem.matchAll(p)].filter(m=>!partialLiteral(stem,m.index)).map(m=>number(m[1])/(m[2]?100:1)));
+   if(!unsafe&&values.length&&values.every(x=>Number.isFinite(x)&&x>0&&x<=1)&&values.every(x=>near(x,values[0]))&&near(values[0],u==='%'?g.value/100:g.value)){matched.push(key);continue;}
+   if(unsafe||values.length){issues.push('given-unconfirmed:'+key);continue;}
   }
   if(key==='load_fraction'&&['%','1','pu'].includes(u)&&/\b(?:of (?:its |the )?rated current|of (?:its |the )?full[- ]load current)\b/i.test(stem)&&!/\b(?:not|instead of|rather than|overload)\b/i.test(stem)){
    const percentCurrent=[...stem.matchAll(/\b(\d+(?:\.\d+)?)\s*%\s+of (?:its |the )?(?:rated|full[- ]load) current\b/gi)].map(m=>Number(m[1])/100);

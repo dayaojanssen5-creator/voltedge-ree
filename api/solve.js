@@ -1290,7 +1290,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       v3Batch=batch.map(q=>({id:q.id,question:q.question,needsImage:q.needsImage===true,
         vaultGuidance:v3VaultGuidance(q,catalog),
         methodGuidance:retrieveV3MethodGuidance(q.question),registeredMethodHints:pythonV3.registeredMethodHints(q,printedChoices)}));
-      effectiveInstruction=v3.buildV3Prompt(quick,calculatorModel)+'\n'+pythonV3.pythonGuidanceForBatch(batch);
+      effectiveInstruction=v3.buildV3Prompt(quick,calculatorModel)+'\n'+(quick?pythonV3.quickInterpretationGuidance(batch):pythonV3.pythonGuidanceForBatch(batch));
       effectiveInstruction+=quick?' For supported numerical items a source-grounded plan or interpretation is mandatory, even when an answer is obvious. Use registeredMethodHints as candidate families, not proof. Never supply a choice value as a given. Preserve original stated quantities.':' Prioritize the registered pythonPlan over optional explanation. Do not emit method proposals during solve-only scanning. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
     }
     const parts = [{ text: effectiveInstruction }];
@@ -1407,6 +1407,9 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         let recoveredGroqOutput=null;
         const strictGroq=useV3&&quick&&isGroq&&!isGroqVision&&model==='openai/gpt-oss-120b';
         if(strictGroq)attempt.responseMode='strict-json-schema';
+        const structuredGemini=useV3&&quick&&isGemini;
+        if(structuredGemini)attempt.responseMode='gemini-response-schema';
+        if(useV3&&quick&&!strictGroq&&!structuredGemini)attempt.responseMode='json-object-shared-contract';
         if(requestedV3)timing.providerCalls++;
         const response = await measureAsync('providerHeaderWaitMs',()=>fetch(endpoint, {
           method: 'POST', signal: controller.signal,
@@ -1415,7 +1418,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             : { 'Content-Type': 'application/json', Authorization: `Bearer ${isGroq ? groqKey : isOpenAI ? openaiKey : isNvidia ? nvidiaKey : routerKey}` },
           body: JSON.stringify(isGemini ? {
             contents: [{ role: 'user', parts:requestParts }],
-            generationConfig: { temperature: 0, responseMimeType: 'application/json', ...(extracting || batching ? {maxOutputTokens: extracting ? 8192 : quick ? (useV3?Math.min(8192,1400+pendingV3.length*560):2500) : compactDetail ? 3000 : 6144} : {}) }
+            generationConfig: { temperature: 0, responseMimeType: 'application/json', ...(structuredGemini?{responseSchema:v3.geminiV3QuickSchema()}:{}), ...(extracting || batching ? {maxOutputTokens: extracting ? 8192 : quick ? (useV3?Math.min(8192,1400+pendingV3.length*560):2500) : compactDetail ? 3000 : 6144} : {}) }
           } : isGroqVision ? {
             model, temperature: extracting ? 0.1 : 0.3,
             reasoning_effort: extracting ? 'none' : 'low',
@@ -1427,7 +1430,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             model, temperature: 0, reasoning_effort: strictGroq?'low':photoQuick ? 'medium' : quick || compactDetail ? 'low' : 'medium', include_reasoning: false,
             max_completion_tokens: useV3&&quick ? Math.min(8192,1400+pendingV3.length*560) : photoQuick ? 3500 : quick ? 2500 : 3500,
             messages: [
-              {role: 'system', content: strictGroq?v3.groqV3QuickPrompt()+'\n'+pythonV3.pythonGuidanceForBatch(batch):effectiveInstruction},
+              {role: 'system', content: effectiveInstruction},
               {role: 'user', content: requestParts.slice(1).map(p => p.text || '').join('\n')}
             ],
             response_format: strictGroq?v3.groqV3QuickSchema():quick && batching && !useV3 ? quickSchema : {type: 'json_object'}
@@ -1589,12 +1592,13 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             // Do not erase an existing numeric candidate by relabeling it theory.
             if(next.itemType==='THEORY'&&prior.itemType!=='THEORY')continue;
             if(quick&&!String(prior.answer||'').trim()&&String(next.answer||'').trim()){recoveredById.set(item.batchId,{...next,pythonPlan:next.pythonPlan||prior.pythonPlan,pythonPlanSource:next.pythonPlanSource||prior.pythonPlanSource});continue;}
-            if(planState(next).done){
+            const validatedRepair=pythonV3.pythonRequests([next],[original],printedChoices).some(r=>inputEvidenceV3.checkPlanEvidence(r.plan,original.question).status==='source-matched');
+            if(validatedRepair){
               // Keep the original answer for independent comparison against Python;
               // use only the repaired plan, not a fallback provider's answer.
               recoveredById.set(item.batchId,{...prior,required:prior.required||next.required,givens:prior.givens||next.givens,pythonPlan:next.pythonPlan,pythonPlanSource:next.pythonPlanSource||'ai',planIssues:[]});
             }else if(prior.pythonPlan==null&&next.pythonPlan!=null){
-              recoveredById.set(item.batchId,{...prior,pythonPlan:next.pythonPlan,pythonPlanSource:next.pythonPlanSource||'ai',planIssues:next.planIssues||[]});
+              recoveredById.set(item.batchId,{...prior,pythonPlan:next.pythonPlan,pythonPlanSource:next.pythonPlanSource||null,planIssues:next.planIssues||[]});
             }
           }
           if (recoveredById.size) {

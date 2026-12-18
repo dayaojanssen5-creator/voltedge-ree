@@ -448,3 +448,17 @@ test('unavailable repair reader does not cascade into extra requests for a usabl
  const r=await run([{provider:'groq',payload:{problems:[item]}},{provider:'gemini',error:503}],{typed:true,body:{quickAnswer:true}});
  assert.equal(r.status,200);assert.equal(r.seen.length,2);assert.equal(r.reply.problems[0].answer,'C. 24 V');assert.equal(r.reply.problems[0].reviewRequired,true);
 });
+
+test('all three quick readers use one interpretation contract; Gemini schema and OpenRouter prompt reach real Python',async()=>{
+ const item={...answer().problems[0],subject:'EE',givens:'800 primary turns, 160 secondary turns, 120 V RMS',pythonPlan:undefined,interpretation:{model:'symbolic',target:'secondary_voltage',output_unit:'V',givens:Object.entries(plan.givens).map(([name,q])=>({name,...q}))}};
+ for(const provider of ['groq','gemini','openrouter']){
+  const env=provider==='groq'?verified:provider==='gemini'?{V3_GEMINI_FREE_API_KEY:'free-gemini'}:{};
+  const r=await run([{provider,payload:{problems:[item]}}],{typed:true,realPython:true,env,body:{quickAnswer:true}});
+  assert.equal(r.status,200);assert.equal(r.reply.pythonComputed,1);assert.equal(r.seen.length,1);
+  const request=JSON.parse(r.seen[0].body);
+  const prompt=provider==='gemini'?request.contents[0].parts[0].text:provider==='groq'?request.messages[0].content:request.messages[0].content[0].text;
+  assert.ok(prompt.includes('Do not return pythonPlan'));assert.ok(!prompt.includes('supply pythonPlan:'));assert.ok(!prompt.includes('Return null otherwise; never omit pythonPlan'));
+  if(provider==='gemini'){const schema=request.generationConfig.responseSchema;assert.equal(schema.type,'OBJECT');assert.equal(schema.properties.problems.items.properties.interpretation.properties.givens.type,'ARRAY');assert.equal(r.reply.attempts[0].responseMode,'gemini-response-schema');}
+  if(provider==='openrouter'){assert.equal(request.model,'openrouter/free');assert.equal(request.response_format.type,'json_object');}
+ }
+});

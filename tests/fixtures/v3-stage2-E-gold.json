@@ -1,0 +1,630 @@
+[
+  {
+    "id": "S2E-01",
+    "plan": {
+      "model": "symbolic",
+      "relations": [
+        "ideal_transformer_voltage"
+      ],
+      "target": "secondary_voltage",
+      "givens": {
+        "primary_turns": {
+          "value": 960,
+          "unit": "turns"
+        },
+        "secondary_turns": {
+          "value": 360,
+          "unit": "turns"
+        },
+        "primary_voltage": {
+          "value": 216,
+          "unit": "V"
+        }
+      },
+      "output_unit": "V"
+    },
+    "choices": [
+      {
+        "letter": "A",
+        "text": "81.00000000 V"
+      },
+      {
+        "letter": "B",
+        "text": "115.02000000 V"
+      },
+      {
+        "letter": "C",
+        "text": "59.13000000 V"
+      },
+      {
+        "letter": "D",
+        "text": "94.77000000 V"
+      }
+    ]
+  },
+  {
+    "id": "S2E-02",
+    "plan": {
+      "model": "symbolic",
+      "relations": [
+        "three_phase_va",
+        "ac_real_power"
+      ],
+      "target": "real_power",
+      "givens": {
+        "line_current": {
+          "value": 18,
+          "unit": "A"
+        },
+        "line_voltage": {
+          "value": 380,
+          "unit": "V"
+        },
+        "power_factor": {
+          "value": 0.76,
+          "unit": "1"
+        }
+      },
+      "output_unit": "kW"
+    },
+    "choices": [
+      {
+        "letter": "A",
+        "text": "12.78552794 kW"
+      },
+      {
+        "letter": "B",
+        "text": "10.53455471 kW"
+      },
+      {
+        "letter": "C",
+        "text": "9.00389292 kW"
+      },
+      {
+        "letter": "D",
+        "text": "6.57284183 kW"
+      }
+    ]
+  },
+  {
+    "id": "S2E-03",
+    "plan": {
+      "model": "symbolic",
+      "relations": [
+        "transformer_output",
+        "transformer_copper_loss",
+        "transformer_efficiency"
+      ],
+      "target": "efficiency",
+      "givens": {
+        "rated_va": {
+          "value": 72,
+          "unit": "kVA"
+        },
+        "load_fraction": {
+          "value": 65,
+          "unit": "%"
+        },
+        "power_factor": {
+          "value": 0.92,
+          "unit": "1"
+        },
+        "core_loss": {
+          "value": 195,
+          "unit": "W"
+        },
+        "full_load_copper_loss": {
+          "value": 820,
+          "unit": "W"
+        }
+      },
+      "output_unit": "%"
+    },
+    "choices": [
+      {
+        "letter": "A",
+        "text": "72.09339078 %"
+      },
+      {
+        "letter": "B",
+        "text": "140.23645878 %"
+      },
+      {
+        "letter": "C",
+        "text": "98.75806957 %"
+      },
+      {
+        "letter": "D",
+        "text": "115.54694139 %"
+      }
+    ]
+  },
+  {
+    "id": "S2E-04",
+    "plan": {
+      "model": "symbolic",
+      "relations": [
+        "synchronous_speed",
+        "motor_slip",
+        "rotor_frequency"
+      ],
+      "target": "rotor_frequency",
+      "givens": {
+        "poles": {
+          "value": 8,
+          "unit": "poles"
+        },
+        "frequency": {
+          "value": 50,
+          "unit": "Hz"
+        },
+        "rotor_rpm": {
+          "value": 705,
+          "unit": "rpm"
+        }
+      },
+      "output_unit": "Hz"
+    },
+    "choices": [
+      {
+        "letter": "A",
+        "text": "3.00000000 Hz"
+      },
+      {
+        "letter": "B",
+        "text": "2.19000000 Hz"
+      },
+      {
+        "letter": "C",
+        "text": "3.51000000 Hz"
+      },
+      {
+        "letter": "D",
+        "text": "4.26000000 Hz"
+      }
+    ]
+  },
+  {
+    "id": "S2E-05",
+    "plan": {
+      "model": "symbolic",
+      "relations": [
+        "bjt_gain"
+      ],
+      "target": "collector_current",
+      "givens": {
+        "base_current": {
+          "value": 48,
+          "unit": "µA"
+        },
+        "beta_gain": {
+          "value": 93,
+          "unit": "1"
+        }
+      },
+      "output_unit": "mA"
+    },
+    "choices": [
+      {
+        "letter": "A",
+        "text": "6.33888000 mA"
+      },
+      {
+        "letter": "B",
+        "text": "5.22288000 mA"
+      },
+      {
+        "letter": "C",
+        "text": "3.25872000 mA"
+      },
+      {
+        "letter": "D",
+        "text": "4.46400000 mA"
+      }
+    ]
+  },
+  {
+    "id": "S2E-06",
+    "plan": {
+      "model": "symbolic",
+      "relations": [
+        "axial_stress"
+      ],
+      "target": "stress",
+      "givens": {
+        "force": {
+          "value": 36,
+          "unit": "kN"
+        },
+        "area": {
+          "value": 320,
+          "unit": "mm²"
+        }
+      },
+      "output_unit": "MPa"
+    },
+    "choices": [
+      {
+        "letter": "A",
+        "text": "131.62500000 MPa"
+      },
+      {
+        "letter": "B",
+        "text": "112.50000000 MPa"
+      },
+      {
+        "letter": "C",
+        "text": "159.75000000 MPa"
+      },
+      {
+        "letter": "D",
+        "text": "82.12500000 MPa"
+      }
+    ]
+  },
+  {
+    "id": "S2E-07",
+    "plan": {
+      "model": "symbolic",
+      "relations": [
+        "incompressible_flow"
+      ],
+      "target": "flow",
+      "givens": {
+        "area": {
+          "value": 64,
+          "unit": "cm²"
+        },
+        "speed": {
+          "value": 4.2,
+          "unit": "m/s"
+        }
+      },
+      "output_unit": "L/s"
+    },
+    "choices": [
+      {
+        "letter": "A",
+        "text": "19.62240000 L/s"
+      },
+      {
+        "letter": "B",
+        "text": "38.16960000 L/s"
+      },
+      {
+        "letter": "C",
+        "text": "26.88000000 L/s"
+      },
+      {
+        "letter": "D",
+        "text": "31.44960000 L/s"
+      }
+    ]
+  },
+  {
+    "id": "S2E-08",
+    "plan": {
+      "model": "symbolic",
+      "relations": [
+        "kinetic_energy"
+      ],
+      "target": "energy",
+      "givens": {
+        "mass": {
+          "value": 17,
+          "unit": "kg"
+        },
+        "speed": {
+          "value": 6.4,
+          "unit": "m/s"
+        }
+      },
+      "output_unit": "J"
+    },
+    "choices": [
+      {
+        "letter": "A",
+        "text": "348.16000000 J"
+      },
+      {
+        "letter": "B",
+        "text": "494.38720000 J"
+      },
+      {
+        "letter": "C",
+        "text": "254.15680000 J"
+      },
+      {
+        "letter": "D",
+        "text": "407.34720000 J"
+      }
+    ]
+  },
+  {
+    "id": "S2E-09",
+    "plan": {
+      "model": "symbolic",
+      "relations": [
+        "hooke_axial"
+      ],
+      "target": "strain",
+      "givens": {
+        "stress": {
+          "value": 96,
+          "unit": "MPa"
+        },
+        "young_modulus": {
+          "value": 160,
+          "unit": "GPa"
+        }
+      },
+      "output_unit": "1"
+    },
+    "choices": [
+      {
+        "letter": "A",
+        "text": "0.00043800"
+      },
+      {
+        "letter": "B",
+        "text": "0.00085200"
+      },
+      {
+        "letter": "C",
+        "text": "0.00070200"
+      },
+      {
+        "letter": "D",
+        "text": "0.00060000"
+      }
+    ]
+  },
+  {
+    "id": "S2E-10",
+    "plan": {
+      "model": "symbolic",
+      "relations": [
+        "axial_stress",
+        "hooke_axial"
+      ],
+      "target": "strain",
+      "givens": {
+        "force": {
+          "value": 54,
+          "unit": "kN"
+        },
+        "area": {
+          "value": 450,
+          "unit": "mm²"
+        },
+        "young_modulus": {
+          "value": 200,
+          "unit": "GPa"
+        }
+      },
+      "output_unit": "1"
+    },
+    "choices": [
+      {
+        "letter": "A",
+        "text": "0.00085200"
+      },
+      {
+        "letter": "B",
+        "text": "0.00070200"
+      },
+      {
+        "letter": "C",
+        "text": "0.00043800"
+      },
+      {
+        "letter": "D",
+        "text": "0.00060000"
+      }
+    ]
+  },
+  {
+    "id": "S2E-11",
+    "plan": {
+      "model": "symbolic",
+      "relations": [
+        "ap_nth"
+      ],
+      "target": "nth_term",
+      "givens": {
+        "first_term": {
+          "value": 17,
+          "unit": "1"
+        },
+        "common_difference": {
+          "value": 9,
+          "unit": "1"
+        },
+        "term_count": {
+          "value": 22,
+          "unit": "terms"
+        }
+      },
+      "output_unit": "1"
+    },
+    "choices": [
+      {
+        "letter": "A",
+        "text": "292.52000000"
+      },
+      {
+        "letter": "B",
+        "text": "206.00000000"
+      },
+      {
+        "letter": "C",
+        "text": "241.02000000"
+      },
+      {
+        "letter": "D",
+        "text": "150.38000000"
+      }
+    ]
+  },
+  {
+    "id": "S2E-12",
+    "plan": {
+      "model": "symbolic",
+      "relations": [
+        "ap_nth",
+        "ap_sum"
+      ],
+      "target": "series_sum",
+      "givens": {
+        "first_term": {
+          "value": 21,
+          "unit": "1"
+        },
+        "common_difference": {
+          "value": 4,
+          "unit": "1"
+        },
+        "term_count": {
+          "value": 18,
+          "unit": "terms"
+        }
+      },
+      "output_unit": "1"
+    },
+    "choices": [
+      {
+        "letter": "A",
+        "text": "722.70000000"
+      },
+      {
+        "letter": "B",
+        "text": "1158.30000000"
+      },
+      {
+        "letter": "C",
+        "text": "1405.80000000"
+      },
+      {
+        "letter": "D",
+        "text": "990.00000000"
+      }
+    ]
+  },
+  {
+    "id": "S2E-13",
+    "plan": {
+      "model": "symbolic",
+      "relations": [
+        "triangle_area"
+      ],
+      "target": "area",
+      "givens": {
+        "base": {
+          "value": 23,
+          "unit": "cm"
+        },
+        "height": {
+          "value": 14,
+          "unit": "cm"
+        }
+      },
+      "output_unit": "cm²"
+    },
+    "choices": [
+      {
+        "letter": "A",
+        "text": "161.00000000 cm²"
+      },
+      {
+        "letter": "B",
+        "text": "117.53000000 cm²"
+      },
+      {
+        "letter": "C",
+        "text": "228.62000000 cm²"
+      },
+      {
+        "letter": "D",
+        "text": "188.37000000 cm²"
+      }
+    ]
+  },
+  {
+    "id": "S2E-14",
+    "plan": {
+      "model": "symbolic",
+      "relations": [
+        "right_triangle"
+      ],
+      "target": "hypotenuse",
+      "givens": {
+        "leg_a": {
+          "value": 12,
+          "unit": "cm"
+        },
+        "leg_b": {
+          "value": 16,
+          "unit": "cm"
+        }
+      },
+      "output_unit": "cm"
+    },
+    "choices": [
+      {
+        "letter": "A",
+        "text": "28.40000000 cm"
+      },
+      {
+        "letter": "B",
+        "text": "14.60000000 cm"
+      },
+      {
+        "letter": "C",
+        "text": "23.40000000 cm"
+      },
+      {
+        "letter": "D",
+        "text": "20.00000000 cm"
+      }
+    ]
+  },
+  {
+    "id": "S2E-15",
+    "plan": {
+      "model": "symbolic",
+      "relations": [
+        "rectangle_area"
+      ],
+      "target": "width",
+      "givens": {
+        "area": {
+          "value": 405,
+          "unit": "cm²"
+        },
+        "length": {
+          "value": 27,
+          "unit": "cm"
+        }
+      },
+      "output_unit": "cm"
+    },
+    "choices": [
+      {
+        "letter": "A",
+        "text": "21.30000000 cm"
+      },
+      {
+        "letter": "B",
+        "text": "10.95000000 cm"
+      },
+      {
+        "letter": "C",
+        "text": "15.00000000 cm"
+      },
+      {
+        "letter": "D",
+        "text": "17.55000000 cm"
+      }
+    ]
+  }
+]
