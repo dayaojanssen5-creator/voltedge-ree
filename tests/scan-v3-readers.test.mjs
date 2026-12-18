@@ -577,3 +577,26 @@ test('compact text guidance leaves numerical, mixed and image inputs on the norm
    {...concept,question:'What is the resistance?\nA. 1 Ω\nB. 2 Ω\nC. 3 Ω\nD. 4 Ω'},{...concept,question:'Which circuit is shown in the figure?\nA. low pass\nB. high pass\nC. notch\nD. band pass'}])
    assert.equal(compactConceptBatch([concept,other],choices),false);
 });
+test('timeout recovery respects each free provider cooldown and a later rejection',async()=>{
+ const {recoveryReader}=await import('../api/_knowledge/scan-v3.mjs');
+ const models=['groq','gemini','openrouter'].map(provider=>({provider}));
+ const cooldown=new Map([['groq',5000]]);
+ const transient=[{provider:'gemini',readyAt:2500}];
+ const attempts=[{provider:'gemini',status:503},{provider:'openrouter',status:504,reason:'timeout'}];
+ assert.equal(recoveryReader(models,attempts,cooldown,transient,4999).provider,'gemini');
+ assert.equal(recoveryReader(models,attempts,cooldown,transient,5001).provider,'groq');
+ assert.equal(recoveryReader(models,[{provider:'groq',status:429},...attempts],cooldown,transient,5001).provider,'groq');
+ assert.equal(recoveryReader(models,[{provider:'groq',status:403},...attempts],cooldown,transient,5001).provider,'gemini');
+ assert.equal(recoveryReader(models,attempts.slice(0,1),cooldown,transient,6000),null);
+});
+test('concept cues use only the stem, abstain for mixed domains and do not override a choice',async()=>{
+ const {conceptContext}=await import('../api/_knowledge/scan-v3.mjs');
+ assert.equal(conceptContext('Which workplace safety precaution applies here?\nA. Matrix rank').subject,'ESAS');
+ assert.equal(conceptContext('Which three-phase network has a singular admittance matrix?'),null);
+ assert.equal(conceptContext('What is a state variable?\nA. Probability'),null);
+ const item={...concept,question:'Which matrix operation interchanges rows and columns?\nA. Multiplication\nB. Transposition\nC. Scaling\nD. Addition'};
+ const r=await run([{provider:'groq',payload:{problems:[{...theoryRow,answer:'B. Transposition',required:'operation',givens:'interchange rows and columns'}]}}],{typed:true,body:{quickAnswer:true,batchQuestions:[item]}});
+ assert.equal(r.reply.problems[0].subject,'MATH');
+ assert.equal(r.reply.problems[0].answer,'B. Transposition');
+ assert.equal(r.reply.problems[0].reviewRequired,true);
+});

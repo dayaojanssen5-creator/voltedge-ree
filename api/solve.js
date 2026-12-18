@@ -1289,6 +1289,10 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const {retrieveV3MethodGuidance}=await import('./_knowledge/method-bank.js');
       v3Batch=batch.map(q=>({id:q.id,question:q.question,needsImage:q.needsImage===true,
         registeredMethodHints:pythonV3.registeredMethodHints(q,printedChoices)}));
+      if(quick&&!needsVision)for(const q of v3Batch){
+        const context=v3.conceptContext(q.question);
+        if(context)q.conceptContext=context;
+      }
       if(quick&&!needsVision&&v3.compactConceptBatch(v3Batch,printedChoices)){
         // Keep one relevant, authorized study note. Do not send the numerical
         // registry or unrelated worked methods with descriptive questions.
@@ -1374,12 +1378,11 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const adaptive=routeIndex>=routeQueue.length;
       if(adaptive&&(!useV3||!quick||Date.now()+5000>=deadline))break;
       // A quick Python pass can leave only one or two unanswered questions.
-      // If the final reader times out, revisit one earlier gateway error.
+      // If the final reader times out, try a recovered reader once.
       // Back-to-back service rejections alone must not cause a retry storm.
       const retry=adaptive&&routeIndex===routeQueue.length&&
-        attempts.at(-1)?.reason==='timeout'&&
         batch.some(q=>!recoveredById.has(q.id))&&
-        transientReaders.find(r=>r.readyAt<=Date.now()+1000&&!(v3ProviderCooldown.get(r.provider)>Date.now()));
+        v3.recoveryReader(models,attempts,v3ProviderCooldown,transientReaders,Date.now());
       if(adaptive&&!retry&&(batch.length<4||attempts.some(a=>a.transientRetry)))break;
       if(retry&&retry.readyAt>Date.now())await new Promise(resolve=>setTimeout(resolve,retry.readyAt-Date.now()));
       const eligible=retry||(adaptive?attempts.filter(a=>a.status===200&&!attempts.some(b=>b.provider===a.provider&&b.status===429)).at(-1):routeQueue[routeIndex]);
@@ -1703,7 +1706,9 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const pythonDurationMs=Date.now()-pythonStarted;
       const problems=measureSync('answerVerificationMs',()=>rawProblems.map(item=>{
         const original=batch.find(q=>q.id===item.batchId);
-        const sourceSubject=quick&&item.itemType!=='THEORY'?pythonV3.registeredHintSubject(original,printedChoices):null;
+        const sourceSubject=!quick?null:item.itemType==='THEORY'
+          ?v3Batch.find(q=>q.id===item.batchId)?.conceptContext?.subject
+          :pythonV3.registeredHintSubject(original,printedChoices);
         const subject=sourceSubject||(['EE','ESAS','MATH'].includes(item.subject)?item.subject:'EE');
         const itemType=item.itemType==='THEORY'?'THEORY':'FORMULA';
         const candidate={batchId:item.batchId,subject,itemType,answer:String(item.answer||'').trim(),
