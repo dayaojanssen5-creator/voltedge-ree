@@ -725,3 +725,19 @@ test('short remaining rate limit can be scheduled only at its exact reset',async
  assert.equal(pick(11501),null);
  assert.equal(pick(11500).readyAt,11500);
 });
+test('line and phase conflicts are independently checked before accepting a second reading',async()=>{
+ const q={...concept,question:'For a balanced wye-connected load, compare line current and phase current.\nA. Line current is zero\nB. Phase current is three times line current\nC. Line current is √3 times phase current\nD. They are equal'};
+ const reply=answer=>({problems:[{...theoryRow,answer,givens:'balanced load',required:'current ratio'}]});
+ const bad=reply('C. Line current is √3 times phase current'),good=reply('D. They are equal');
+ const opts={typed:true,body:{quickAnswer:true,batchQuestions:[q]}};
+ const r=await run([{provider:'groq',payload:bad},{provider:'gemini',payload:good}],opts);
+ assert.equal(r.seen.length,2);
+ assert.ok(r.seen[1].body.includes('connection-ratio-conflict'));
+ assert.equal(r.reply.problems[0].answer,'D. They are equal');
+ assert.equal(r.reply.problems[0].reviewRequired,true);
+ const fail=await run([{provider:'groq',payload:bad},{provider:'gemini',error:503},{provider:'openrouter',error:503}],opts);
+ assert.equal(fail.reply.problems[0].reviewReason,'connection-ratio-conflict');
+ const delta=await run([{provider:'groq',payload:bad}],{typed:true,body:{quickAnswer:true,batchQuestions:[{...q,question:q.question.replace('wye','delta')}]}});
+ assert.equal(delta.seen.length,1);
+ assert.equal(delta.reply.problems[0].answer,bad.problems[0].answer);
+});

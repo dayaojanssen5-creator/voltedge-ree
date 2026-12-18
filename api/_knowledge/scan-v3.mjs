@@ -216,3 +216,38 @@ export function geminiV3QuickSchema(){
  const convert=s=>({type:s.type.toUpperCase(),...(s.enum&&!s.enum.includes('')?{enum:s.enum}:{}),...(s.properties?{properties:Object.fromEntries(Object.entries(s.properties).map(([k,v])=>[k,convert(v)])),required:s.required,propertyOrdering:Object.keys(s.properties)}:{}),...(s.items?{items:convert(s.items)}:{})});
  return convert(groqV3QuickSchema().json_schema.schema);
 }
+// Magnitudes only. Normalize one phase phasor to 1. The magnitude of
+// the difference of two equal phasors spaced 120 degrees is sqrt(3).
+// Abstain for direction/angle questions and ambiguous topologies.
+export function phaseRatio(question){
+ const stem=question.split(/(?:^|\s)A[.)]\s+/)[0];
+ if(!conceptContext(stem)?.topologySpecific||
+    !/\b(?:relate|compare|relationship|ratio|relation)\b/i.test(stem)||
+    /\b(?:angle|shift|lead\w*|lag\w*|neutral|instantaneous|fault|transformer|open|unequal|distorted|difference|except|not)\b/i.test(stem))return null;
+ const current=/\bline current\b/i.test(stem)&&/\bphase current\b/i.test(stem);
+ const voltage=/\bline voltage\b/i.test(stem)&&/\bphase voltage\b/i.test(stem);
+ if(current===voltage)return null;
+ const delta=/\bdelta\b/i.test(stem);
+ const diff=Math.hypot(1-Math.cos(2*Math.PI/3),Math.sin(2*Math.PI/3));
+ const ratio=current===delta?diff:1;
+ return {quantity:current?'current':'voltage',connection:delta?'delta':'wye',ratio};
+}
+// Check only the reader's chosen option. Never pick a letter on its behalf.
+export function phaseConflict(item,source,choices){
+ const model=phaseRatio(source);
+ if(!model)return false;
+ const opts=choices(source);
+ const candidate=recoverV3LetterAnswer(item.answer,opts)||item.answer;
+ const pick=veV3ChoiceMatch(opts,candidate,norm);
+ if(!pick)return false;
+ const s=norm(pick.text).toLowerCase().replace(/\s+/g,' ');
+ const {quantity,ratio}=model;
+ if(/^(?:they are |both are |the two are )?equal(?: in magnitude)?$/.test(s))return ratio!==1;
+ const factor={'√3':Math.sqrt(3),'sqrt(3)':Math.sqrt(3),three:3,'3':3,two:2,'2':2};
+ const m=s.match(/^(?:the )?(line|phase) (current|voltage) (?:is|equals) (?:the )?(?:(√3|sqrt\(3\)|three|3|two|2) times |equal to )?(?:the )?(line|phase) (current|voltage)$/);
+ if(m&&m[1]!==m[4]&&m[2]===quantity&&m[5]===quantity){
+  const claimed=factor[m[3]]??1;
+  return Math.abs((m[1]==='line'?claimed:1/claimed)-ratio)>1e-8;
+ }
+ return s==='line '+quantity+' is zero'||s==='phase '+quantity+' is zero';
+}

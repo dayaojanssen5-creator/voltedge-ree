@@ -1298,7 +1298,11 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         // before a keyword search, without copying the worked example.
         for(const q of v3Batch){
           // Keep unrelated connection ratios out of topology-specific prompts.
-          if(q.conceptContext?.topologySpecific)continue;
+          if(q.conceptContext?.topologySpecific){
+            const reference=v3.phaseRatio(q.question);
+            if(reference)q.conceptContext.check=reference.connection+' magnitude check. Line '+reference.quantity+' divided by phase '+reference.quantity+' is '+reference.ratio.toFixed(6)+'. Compare the exact requested quantities before choosing.';
+            continue;
+          }
           const title=catalog.links?.[q.conceptContext?.relation];
           const linked=title&&catalog.references.find(e=>e.title===title&&e.type==='FORMULA'&&!e.referenceRequired);
           if(linked?.usage||linked?.trap){
@@ -1373,6 +1377,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       if(q?.needsImage!==false)return {done:true};
       const proposed=pythonV3.pythonRequests([item],batch,printedChoices);
       if(v3.v3NeedsInterpretationRepair(item)&&(!proposed.length||inputEvidenceV3.checkPlanEvidence(proposed[0].plan,q.question).status!=='source-matched'))return {done:false,reason:'incomplete-interpretation',issues:['letter-only-answer','missing-target-or-givens']};
+      if(item.phaseConflict)return {done:false,reason:'connection-ratio-conflict',issues:['Check the line-to-phase ratio for the requested quantity.']};
       if(item.itemType==='THEORY')return {done:true};
       // A quick candidate may finish only when unsupported or after one bounded plan repair.
       const answer=String(item.answer||'').trim();
@@ -1635,6 +1640,14 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             const grounded={...item, question: original.question};
             if(!useV3){recoveredById.set(item.batchId,grounded);continue;}
             const next=v3PlanCandidate(grounded,original);
+            if(quick&&original.needsImage===false&&next.itemType==='THEORY'&&v3.phaseConflict(next,original.question,printedChoices)){
+              if(!prior)recoveredById.set(item.batchId,{...next,phaseConflict:true});
+              continue;
+            }
+            if(prior?.phaseConflict){
+              if(next.itemType==='THEORY'&&next.answer)recoveredById.set(item.batchId,next);
+              continue;
+            }
             if(!prior){recoveredById.set(item.batchId,next);continue;}
             if(v3.v3NeedsInterpretationRepair(prior)){
               const repaired=v3.mergeV3InterpretationRepair(prior,next,printedChoices(original.question));
@@ -1721,6 +1734,9 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const pythonDurationMs=Date.now()-pythonStarted;
       const problems=measureSync('answerVerificationMs',()=>rawProblems.map(item=>{
         const original=batch.find(q=>q.id===item.batchId);
+        if(item.phaseConflict)return {batchId:item.batchId,question:original.question,subject:'EE',itemType:'THEORY',
+          scanVersion:'v3',answer:'Review required — line and phase relationship conflict',answerSource:'ai',
+          reviewReason:'connection-ratio-conflict',reviewRequired:true,calculationChecked:false,verificationStatus:'choice-unconfirmed'};
         const sourceSubject=!quick?null:item.itemType==='THEORY'
           ?v3Batch.find(q=>q.id===item.batchId)?.conceptContext?.subject
           :pythonV3.registeredHintSubject(original,printedChoices);
