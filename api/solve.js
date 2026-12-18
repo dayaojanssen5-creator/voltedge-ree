@@ -1297,6 +1297,8 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         // A concept can rely on a formula's conditions. Use the indexed note
         // before a keyword search, without copying the worked example.
         for(const q of v3Batch){
+          // Keep unrelated connection ratios out of topology-specific prompts.
+          if(q.conceptContext?.topologySpecific)continue;
           const title=catalog.links?.[q.conceptContext?.relation];
           const linked=title&&catalog.references.find(e=>e.title===title&&e.type==='FORMULA'&&!e.referenceRequired);
           if(linked?.usage||linked?.trap){
@@ -1307,6 +1309,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
           if(ref)q.vaultGuidance='Optional study reference: '+ref.title+' — '+ref.note.slice(0,220);
         }
         effectiveInstruction=v3.conceptQuickPrompt();
+        if(v3Batch.some(q=>q.conceptContext?.topologySpecific))effectiveInstruction+=' For each identified topology apply only the ratio for the requested quantity. State that ratio in givens before matching the choice. A ratio of one indicates equal magnitudes.';
       }else{
         for(const q of v3Batch){
           q.vaultGuidance=v3VaultGuidance(q,catalog);
@@ -1393,7 +1396,10 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         batch.some(q=>!recoveredById.has(q.id))&&
         v3.recoveryReader(models,attempts,v3ProviderCooldown,transientReaders,Date.now());
       if(adaptive&&!retry&&(batch.length<4||attempts.some(a=>a.transientRetry)))break;
-      if(retry&&retry.readyAt>Date.now())await new Promise(resolve=>setTimeout(resolve,retry.readyAt-Date.now()));
+      if(retry&&retry.readyAt>Date.now()){
+        if(retry.readyAt+5000>=deadline)break;
+        await new Promise(resolve=>setTimeout(resolve,retry.readyAt-Date.now()));
+      }
       const eligible=retry||(adaptive?attempts.filter(a=>a.status===200&&!attempts.some(b=>b.provider===a.provider&&b.status===429)).at(-1):routeQueue[routeIndex]);
       if(!eligible)break;
       const {provider,model}=eligible;

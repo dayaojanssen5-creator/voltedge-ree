@@ -30,6 +30,39 @@ const rules=[
  [pattern('(?:a|the)\\s+(two|four|six|eight|ten|twelve|\\d+)[- ]pole,?\\s+'+N+'\\s*Hz\\s+induction motor\\s+(?:operates|runs) at '+N+'\\s*rpm\\.\\s*'+ask+'rotor frequency'),m=>p(['synchronous_speed','motor_slip','rotor_frequency'],'rotor_frequency',{poles:q(({two:2,four:4,six:6,eight:8,ten:10,twelve:12})[m[1].toLowerCase()]??n(m[1]),'poles'),frequency:q(n(m[2]),'Hz'),rotor_rpm:q(n(m[3]),'rpm')},'Hz')],
  [pattern('(?:a|the)\\s+balanced three[- ]phase load draws '+N+'\\s*A\\s+from\\s+(?:an?\\s+)?'+N+'\\s*V\\s+line[- ]to[- ]line supply at '+N+'\\s*(?:(?:lagging|leading)\\s+)?power factor\\.\\s*'+ask+'real power'),m=>p(['three_phase_va','ac_real_power'],'real_power',{line_current:q(n(m[1]),'A'),line_voltage:q(n(m[2]),'V'),power_factor:q(n(m[3]),'1')},'kW')]
 ];
+// Source-only typed quantities. Capture SI spelling literally and pass the
+// original units to the existing independent evidence and Python checks.
+function quantities(template,relations,target,unit){
+ const fields=[];
+ const source=template.replace(/@(\w+)\[([^\]]+)\]/g,(_,name,u)=>{
+  fields.push([name,u]);
+  const value=u==='terms'?'[1-9][0-9]{0,5}':N.slice(1,-1);
+  return '(?<'+name+'>'+value+')'+(['1','terms'].includes(u)?'':' *(?<'+name+'_unit>'+u+')');
+ }).replace('ASK',()=>ask);
+ rules.push([new RegExp('^'+source+'[.?]?$'),m=>{
+  const givens=Object.fromEntries(fields.map(([k,u])=>[k,q(n(m.groups[k]),m.groups[k+'_unit']||u)]));
+  if(givens.power_factor&&givens.power_factor.value>(givens.power_factor.unit==='%'?100:1))return null;
+  return p(relations,target,givens,unit);
+ }]);
+}
+const tensile='(?:[Aa]|The) (?:rod|bar|member)';
+const modulus='Young[’\']s modulus (?:of )?@young_modulus[GPa|MPa]';
+quantities(tensile+' (?:carries|supports) an axial tensile force of @force[kN|N] over (?:an? )?(?:cross-sectional )?area of @area[mm²|cm²|m²]\\. ASK(?:normal |axial )?stress',['axial_stress'],'stress','MPa');
+quantities(tensile+' in axial tension has (?:a )?stress (?:of )?@stress[MPa|Pa] and '+modulus+'\\. ASK(?:axial )?strain',['hooke_axial'],'strain','1');
+quantities(tensile+' under (?:an )?axial tensile force (?:of )?@force[kN|N] has (?:an )?area (?:of )?@area[mm²|cm²|m²] and '+modulus+'\\. ASK(?:axial )?strain',['axial_stress','hooke_axial'],'strain','1');
+quantities('(?:Incompressible (?:water|fluid)|Water) flows through a (?:pipe|duct) of (?:cross-sectional )?area @area[cm²|m²|mm²] at (?:a )?(?:mean )?speed (?:of )?@speed[m/s]\\. ASK(?:volumetric flow(?: rate)?|flow rate)',['incompressible_flow'],'flow','L/s');
+quantities('(?:An object|A body|A particle) of mass @mass[kg|g] (?:moves|travels) at (?:a speed of )?@speed[m/s]\\. ASKkinetic energy',['kinetic_energy'],'energy','J');
+quantities('For (?:a|the) forward-active (?:BJT|transistor), (?:the )?base current is @base_current[µA|mA|A] and (?:beta|current gain) is @beta_gain[1]\\. ASKcollector current',['bjt_gain'],'collector_current','mA');
+quantities('(?:A|The) balanced three-phase load draws @line_current[A] line current from (?:a |an )?@line_voltage[V|kV] line-to-line supply[;.] (?:the |The )?power factor is @power_factor[%] (?:lagging|leading)\\. ASK(?:total )?(?:real|active) power',['three_phase_va','ac_real_power'],'real_power','kW');
+const sequence='(?:An|The) arithmetic (?:sequence|progression) has (?:a )?first term (?:of )?@first_term[1] and (?:a )?common difference (?:of )?@common_difference[1]\\. ASK';
+quantities(sequence+'@term_count[terms](?:st|nd|rd|th) term',['ap_nth'],'nth_term','1');
+quantities(sequence+'sum of (?:the )?first @term_count[terms] terms',['ap_nth','ap_sum'],'series_sum','1');
+for(const u of ['cm','mm','m']){
+ const area=u+'²';
+ quantities('(?:A|The) triangle has (?:a )?base (?:of )?@base['+u+'] and (?:a )?height (?:of )?@height['+u+']\\. ASKarea',['triangle_area'],'area',area);
+ quantities('(?:A|The) right triangle has leg a (?:of )?@leg_a['+u+'] and leg b (?:of )?@leg_b['+u+']\\. ASKhypotenuse',['right_triangle'],'hypotenuse',u);
+ quantities('(?:A|The) rectangle has (?:an )?area (?:of )?@area['+area+'] and (?:a )?length (?:of )?@length['+u+']\\. ASKwidth',['rectangle_area'],'width',u);
+}
 export function sourceFallbackPlan(original){
  if(original?.needsImage!==false||typeof original.question!=='string'||original.question.length>2200)return null;
  const raw=original.question;
@@ -100,6 +133,9 @@ export function directStudyDetails(record,computed,evidence){
   constant_power_energy:'E = Pt',
   buck_ideal:'Vo = DVi',
   noninverting_gain:'Av = 1 + Rf/Rg',
+  axial_stress:'σ = F/A',hooke_axial:'σ = Eε',incompressible_flow:'Q = Av',
+  kinetic_energy:'KE = mv²/2',triangle_area:'A = bh/2',right_triangle:'c = √(a² + b²)',
+  rectangle_area:'A = lw',ap_nth:'aₙ = a₁ + (n−1)d',ap_sum:'Sₙ = n(a₁ + aₙ)/2',
   bjt_gain:'Ic = βIb',
   bjt_kcl:'Ie = Ic + Ib',
   synchronous_speed:'Ns = 120f / p',

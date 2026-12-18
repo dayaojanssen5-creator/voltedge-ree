@@ -312,7 +312,9 @@
                 <p class="text-[10px] text-slate-400">AI can make mistakes. Review full solutions to save quick answers.</p>
                 <input id="ocr-gallery-input" type="file" accept="image/*" onchange="handleImageScanAndSolve(event)" class="hidden" />
 
-                <div>
+                <input id="ve-v3-camera" type="file" accept="image/*" capture="environment" hidden onchange="handleImageScanAndSolve(event)" />
+                <div class="flex gap-2">
+                  <button id="ve-v3-capture" hidden type="button" onclick="document.getElementById('ve-v3-camera').click()" class="w-full py-2.5 px-3 rounded-xl bg-sky-400 text-slate-950 font-bold text-xs">Take Photo</button>
                   <button type="button" onclick="document.getElementById('ocr-gallery-input').click()"
                     class="w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow">
                     <span>Upload Photo</span>

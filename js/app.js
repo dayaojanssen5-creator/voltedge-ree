@@ -2969,6 +2969,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     async function handleImageScanAndSolve(event) {
+      if(event.target.id==='ve-v3-camera'&&(!veV3PreviewRequested()||veAccountRole!=='owner'||!currentAuthUser?.id)){event.target.value='';return;}
       if(veV3PreviewRequested()&&veAccountRole!=='owner'){event.target.value='';showToast('Scan V3 preview is restricted to Owner accounts.');return;}
       if(!veCanUseEngineering()){event.target.value='';showToast('Scan is temporarily under maintenance.');return;}
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) {
@@ -3658,7 +3659,7 @@ function veV3OcrEvidencePart(value){
  const labels=[...source.matchAll(/(?<![\p{L}\p{N}_])([A-Za-z](?:_[A-Za-z0-9]+|[A-Za-z0-9]{0,4})?)\s*(?==)/gu)].map(m=>'label:'+m[1]);
  const operators=[...source.matchAll(/(?<=\d)[+-](?=\d)/g)].map(m=>'operator:'+m[0]);
  symbols.push(...labels,...operators);
- const qualifiers=[...source.toLowerCase().matchAll(/\b(?:peak[- ]to[- ]peak|normally\s+(?:open|closed)|(?:in|out of)\s+phase|(?:line|phase)\s+(?:voltage|current)|not|except|leading|lagging|primary|secondary|series|parallel|increase|decrease|minimum|maximum|gauge|absolute|atmospheric|pressurized|semimajor|semiminor|semitransverse|semiconjugate|nonlinear|linear|irreversible|reversible|instantaneous|ideal|nonideal|non-ideal|joint|conditional|ac|dc|rms|peak)\b/g)].map(m=>m[0].replace(/\s+/g,' '));
+ const qualifiers=[...source.toLowerCase().matchAll(/\b(?:star|wye|delta|y[- ]connected|balanced|unbalanced|line[- ]to[- ]line|line[- ]to[- ]neutral|peak[- ]to[- ]peak|normally\s+(?:open|closed)|(?:in|out of)\s+phase|(?:line|phase)\s+(?:voltage|current)|not|except|leading|lagging|primary|secondary|series|parallel|increase|decrease|minimum|maximum|gauge|absolute|atmospheric|pressurized|semimajor|semiminor|semitransverse|semiconjugate|nonlinear|linear|irreversible|reversible|instantaneous|ideal|nonideal|non-ideal|joint|conditional|ac|dc|rms|peak)\b/g)].map(m=>m[0].replace(/\s+/g,' '));
  return {tokens,symbols,qualifiers};
 }
 function veV3OcrTokens(value){return veV3OcrEvidencePart(value).tokens;}
@@ -4513,7 +4514,11 @@ function veV3OcrSignature(value){
       }catch(e){if(generation===veLabsFormulaGeneration&&currentAuthUser?.id===uid){const el=document.getElementById('ve-labs-formula-access');if(el)el.textContent='Early-access formulas unavailable';}console.warn('VoltLabs formula loading failed',e);}
     }
     function veCanUseEngineering(){return !!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);}
-    function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'Beta / Owner':'🔒 Beta access';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
+    function veV3CameraAccess(){
+      const btn=document.getElementById('ve-v3-capture');
+      if(btn)btn.hidden=!(currentAuthUser?.id&&veAccountRole==='owner'&&veV3PreviewRequested());
+    }
+    function veEngAccessUI(){veV3CameraAccess();const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'Beta / Owner':'🔒 Beta access';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
     function veResetRole(preserveClock=false){
       document.getElementById('ve-scan-diagnostics')?.remove();
       if(!preserveClock){veClockRoleRefresh=null;veSolveClockClear();}else document.getElementById('ve-solve-clock')?.remove();

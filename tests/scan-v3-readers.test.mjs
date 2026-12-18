@@ -11,7 +11,7 @@ const base={V3_PREVIEW_ENABLED:'true',VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF
  GEMINI_API_KEY:'unverified-key',GROQ_API_KEY:'unverified-key',ENABLE_OPENAI:'true',OPENAI_API_KEY:'paid-key'};
 const verified={V3_GEMINI_FREE_API_KEY:'free-gemini',V3_GROQ_FREE_API_KEY:'free-groq'};
 const question='An ideal single-phase transformer has 800 primary turns and 160 secondary turns. The primary voltage is 120 V RMS. What is the secondary RMS voltage?\nA. 12 V\nB. 20 V\nC. 24 V\nD. 600 V';
-const providerOnlyQuestion=question.replace(' turns. The primary', ' turns; the primary');
+const providerOnlyQuestion=question.replace('The primary voltage is', 'Applied primary voltage is');
 const plan={model:'symbolic',relations:['ideal_transformer_voltage'],target:'secondary_voltage',output_unit:'V',givens:{
  primary_turns:{value:800,unit:'turns'},secondary_turns:{value:160,unit:'turns'},primary_voltage:{value:120,unit:'V'}}};
 const extract=(text=question,status='OK')=>({scanStatus:status,moreQuestions:false,questions:[{question:text,scanStatus:'OK',needsImage:false}]});
@@ -469,7 +469,7 @@ test('all three quick readers use one interpretation contract; Gemini schema and
 });
 
 test('relation labels recover on first reader and strong source classification corrects mislabeled math',async()=>{
- const question='A right triangle has leg a 9 cm and leg b 40 cm. Determine the hypotenuse.\nA. 41 cm\nB. 49 cm\nC. 32 cm\nD. 43 cm';
+ const question='In a right triangle, leg a is 9 cm and leg b is 40 cm. Determine the hypotenuse.\nA. 41 cm\nB. 49 cm\nC. 32 cm\nD. 43 cm';
  const item={batchId:'tri',subject:'ESAS',itemType:'FORMULA',scanStatus:'OK',required:'hypotenuse',givens:'9 cm and 40 cm',answer:'B. 49 cm',interpretation:{model:'right_triangle',target:'hypotenuse',output_unit:'cm',givens:[{name:'leg_a',value:9,unit:'cm'},{name:'leg_b',value:40,unit:'cm'}]}};
  for(const provider of ['groq','gemini','openrouter']){
   const env=provider==='groq'?verified:provider==='gemini'?{V3_GEMINI_FREE_API_KEY:'free-gemini'}:{};
@@ -663,4 +663,65 @@ test('quick extraction keeps original units and rejects a reader that invents a 
  assert.equal(r.seen.length,2);
  assert.equal(r.pythonRows[0].plan.givens.primary_turns.value,800);
  assert.equal(r.reply.problems[0].answerSource,'python');
+});
+test('both numerical diagnostic sets survive a complete provider outage using real Python',async()=>{
+ const {loadSets}=await import('./v3-stage2-fixtures.mjs');
+ const {D,E}=loadSets();
+ for(const fixture of [D,E]){
+  for(let i=0;i<15;i+=5){
+   const batchQuestions=fixture.rows.slice(i,i+5).map(({id,question})=>({id,question,needsImage:false}));
+   const r=await run([],{typed:true,realPython:true,denyBudget:true,body:{quickAnswer:true,batchQuestions}});
+   assert.equal(r.reservations.length,0);
+   assert.equal(r.reply.pythonDirectComputed,5);
+   for(const q of batchQuestions){
+    const actual=r.reply.problems.find(a=>a.batchId===q.id);
+    const key=fixture.key.get(q.id);
+    assert.equal(actual.answer,key.key+'. '+key.expected);
+    assert.equal(actual.pythonInputEvidence.status,'source-matched');
+    assert.equal(actual.reviewRequired,true);
+   }
+  }
+ }
+});
+test('independent wording, input changes and invalid assumptions for typed quantities',async()=>{
+ const {sourceFallbackPlan}=await import('../api/_knowledge/v3-source-fallback.mjs');
+ const a='A bar supports an axial tensile force of 15 kN over a cross-sectional area of 125 mm². Find axial stress.';
+ const b='A particle travels at a speed of 8 m/s.';
+ const c='A body of mass 3 kg travels at a speed of 8 m/s. Compute kinetic energy.';
+ const opts='\nA. 70 MPa\nB. 90 MPa\nC. 100 MPa\nD. 120 MPa';
+ const q=(id,stem,options=opts)=>({id,question:stem+options,needsImage:false});
+ for(const bad of [a.replace('kN','KN'),a.replace('axial tensile','shear'),a.replace('15','15 or 16'),a.replace('125','0'),b]){
+  assert.equal(sourceFallbackPlan(q('reject',bad)),null);
+ }
+ assert.equal(sourceFallbackPlan({...q('photo',c),needsImage:true}),null);
+ const r=await run([],{typed:true,realPython:true,body:{quickAnswer:true,batchQuestions:[
+  q('axial',a),q('travel',c,'\nA. 96 J\nB. 128 J\nC. 11 J\nD. 24 J')]}});
+ assert.equal(r.seen.length,0);
+ assert.deepEqual(r.reply.problems.map(x=>x.answer),['D. 120 MPa','A. 96 J']);
+});
+test('topology guidance distinguishes voltage from current and abstains on mixed cases',async()=>{
+ const {conceptContext}=await import('../api/_knowledge/scan-v3.mjs');
+ const stem='Which relationship applies to a balanced wye-connected load?';
+ assert.match(conceptContext(stem).check,/I_line \/ I_phase = 1/);
+ assert.match(conceptContext(stem.replace('wye','delta')).check,/V_line \/ V_phase = 1/);
+ for(const w of ['unbalanced wye','balanced star and delta','balanced open-delta'])
+  assert.equal(conceptContext(stem.replace('balanced wye',w)).topologySpecific,false);
+});
+test('OCR protects connection and balance qualifiers in both readers',async()=>{
+ const {veV3OcrSignature}=await import('../api/_knowledge/v3-ocr-symbols.mjs');
+ const ui=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
+ const start=ui.indexOf('function veV3SymbolCanonical(');
+ const browser=new Function(ui.slice(start,ui.indexOf('function veV3CompareTokenLists(',start))+';return veV3OcrSignature')();
+ const s='A balanced star-connected load has line-to-line voltage 230 V.';
+ for(const x of [s.replace('star','delta'),s.replace('balanced','unbalanced'),s.replace('line-to-line','line-to-neutral')]){
+  assert.notEqual(veV3OcrSignature(s),veV3OcrSignature(x));
+  assert.equal(veV3OcrSignature(x),browser(x));
+ }
+});
+test('short remaining rate limit can be scheduled only at its exact reset',async()=>{
+ const {recoveryReader}=await import('../api/_knowledge/scan-v3.mjs');
+ const provider='groq',attempts=[{provider,status:429},{provider:'openrouter',reason:'timeout'}];
+ const pick=until=>recoveryReader([{provider}],attempts,new Map([[provider,until]]),[],10000);
+ assert.equal(pick(11501),null);
+ assert.equal(pick(11500).readyAt,11500);
 });

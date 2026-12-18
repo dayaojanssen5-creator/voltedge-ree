@@ -20,7 +20,7 @@ export function directTransformerPlan(original, readChoices){
  const marker=raw.match(/(?:^|\n)\s*A[.)]\s+/)||raw.match(/\sA[.)]\s+/);
  if(marker&&opts.length!==4)return null;
  const stem=trim(raw.slice(0,marker?.index??raw.length).replace(/^\s*(?:Q(?:uestion)?\s*)?\d+[.)]\s*/i,''));
- const sentences=stem.replace(/[?.!]$/,'').split(/\.\s+/);
+ const sentences=stem.replace(/[?.!]$/,'').split(/[.;]\s+/);
  if(sentences.length!==3||!OPEN.test(sentences[0]))return null;
  const descriptions=sentences[0].replace(OPEN,'').split(/\s+and\s+/i);
  if(descriptions.length!==2)return null;
