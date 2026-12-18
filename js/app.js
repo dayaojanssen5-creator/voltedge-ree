@@ -4271,7 +4271,10 @@ function veAnswersAgree(question,a,b) {
         if(!veRunPortalSection(label,render))unavailableSections.push(label);
       }
 
-      document.getElementById('auth-screen').classList.add('hidden');
+      const authScreen = document.getElementById('auth-screen');
+      const focused = document.activeElement;
+      if (focused?.matches('input, select, textarea') && authScreen.contains(focused)) focused.blur();
+      authScreen.classList.add('hidden');
       const appShell = document.getElementById('main-app-shell');
       appShell.classList.remove('hidden');
       // Animate individual tab views, not the shell: a transformed ancestor breaks fixed navigation.

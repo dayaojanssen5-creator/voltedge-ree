@@ -1,3 +1,13 @@
+/* Keep mobile auth controls readable without disabling pinch-to-zoom. */
+@media (max-width: 767px), (pointer: coarse) {
+  #auth-screen input:is([type="text"], [type="email"], [type="password"]),
+  #auth-screen select,
+  #reset-password-email,
+  #recovery-new-password {
+    font-size: 16px;
+  }
+}
+
 
     :root {
       --navy-deep: #0A192F;
