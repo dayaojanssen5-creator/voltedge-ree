@@ -4636,6 +4636,24 @@ function veAnswersAgree(question,a,b) {
         +'<p class="ve-handbook-note">'+manuals+'</p></details></div>';
     }
 
+    function veProjectileCalculatorTechnique(){
+      const formulas=[
+        ['Maximum height',String.raw`\(\dfrac{v_0^{2}\sin^{2}\theta}{2g}\)`],
+        ['Horizontal range',String.raw`\(\dfrac{v_0^{2}\sin(2\theta)}{g}\)`],
+        ['Time of flight',String.raw`\(\dfrac{2v_0\sin\theta}{g}\)`]
+      ];
+      const methods=formulas.map(([label,formula])=>'<div><dt>'+escapeHtml(label)+'</dt><dd>'+escapeHtml(formula)+'</dd></div>').join('');
+      return '<div class="ve-handbook-calc ve-projectile-calc">'
+        +'<p>Use <strong>COMP</strong> and select <strong>DEG</strong> when the angle is given in degrees.</p>'
+        +'<dl class="ve-projectile-methods">'+methods+'</dl>'
+        +'<p>These forms assume equal launch and landing heights, constant gravity, and negligible air resistance. At a fixed launch speed under those conditions, 45° gives the longest range.</p>'
+        +'<div class="ve-computation-label">Example input · horizontal range</div>'
+        +'<div class="ve-handbook-input">'+formatCalculatorText('20² × sin(2 × 30) ÷ 9.81')+'</div>'
+        +'<p>For 20 m/s at 30°: about 35.31 m.</p>'
+        +'<p class="ve-handbook-note">Canon F-789SGA and Casio fx-570MS: exact keys require model verification.</p>'
+        +'</div>';
+    }
+
     // Original, static study diagrams and formula-selection cues. No network or AI calls.
     function veHandbookExtras(item){
       const enh=getFormulaEnhancement(item),special=VE_HANDBOOK_SHORTCUTS[item.title],shortcut=special?.formula||item.shortcut||enh.shortcut||'',note=special?.note||item.shortcutNote||enh.shortcutNote||'',practice=item.practiceQ||enh.practiceQ||'',how=item.howToUse||enh.howToUse||'';
@@ -4655,7 +4673,7 @@ function veAnswersAgree(question,a,b) {
       +veHandbookSection(sharedFormula?'Guide: Where and how to use':'How to choose and use each formula',veHandbookVisual(item),'ve-handbook-visual',sharedFormula)
       +(globalThis.veVaultPracticeHtml?.(item)||'')
       +veHandbookSection('Shortcut Formula',shortcut?veHandbookShortcutLayout(shortcut,note,special):'','ve-handbook-shortcut')
-      +veHandbookSection('Calculator Technique',calcText)
+      +veHandbookSection('Calculator Technique',item.cat==='ESAS'&&item.title==='Projectile Motion (Range & Max Height)'?veProjectileCalculatorTechnique():calcText)
       +veHandbookSection('SOLVE Calculator Shortcut',solveHtml||(special?.solve?'<p>'+escapeHtml(special.solve)+'</p><p class="ve-guess-hint">Hint: The initial X is a starting estimate, not given data.</p><p class="ve-handbook-note">SOLVE workflow example; exact keys and mode on each model are not yet tested.</p>':''),'ve-handbook-solve')
       +veHandbookSection('Common Mistakes',item.trap?'<p>'+escapeHtml(item.trap)+'</p>':'')
       ;
@@ -5019,6 +5037,7 @@ function veAnswersAgree(question,a,b) {
       document.getElementById('ve-unit-tabs')?.classList.toggle('hidden',!['CONVERT','NOTATION'].includes(view));
       if(['CONVERT','NOTATION'].includes(view))veUnitTab('conversion');
       heading.textContent = labels[view] || '';
+      heading.classList.toggle('ve-foundation-title',view==='FORMULA');
       if(!isLibrary)veClearVaultResults();
       if (isMenu) {
         veVaultAccessUI();

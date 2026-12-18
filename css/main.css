@@ -1106,3 +1106,27 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
 #tab-vault #vault-list .ve-vault-equation-card:focus-visible {
   outline:2px solid #d59100;outline-offset:2px;
 }
+
+/* Keep the Foundation title clear; the study-only note isn't an alert. */
+#tab-vault #ve-vault-section-title.ve-foundation-title {
+  text-align:center;margin-block:8px 10px;font-size:clamp(18px,3.4vw,22px);
+}
+#tab-vault #ve-vault-library > .ve-vault-pec-note {
+  box-sizing:border-box;width:fit-content;max-width:100%;
+  margin-inline:auto;padding:8px 12px;border:1px solid #2b3f59;border-radius:10px;
+  background:#101e32;color:#c3cedc;font-size:13px;line-height:1.45;
+}
+@media(max-width:600px) {
+  #tab-vault #ve-vault-library > .ve-vault-pec-note:first-child {
+    font-size:13px!important;line-height:1.45;padding:8px 12px;
+  }
+}
+
+#tab-vault .ve-projectile-calc {display:grid;gap:8px}
+#tab-vault .ve-projectile-methods {display:grid;gap:5px;margin:0}
+#tab-vault .ve-projectile-methods > div {display:grid;grid-template-columns:minmax(8em,.7fr) minmax(0,1fr);align-items:center;gap:6px}
+#tab-vault .ve-projectile-methods dt {font-size:14px;font-weight:650;color:#cbd8e8}
+#tab-vault .ve-projectile-methods dd {margin:0;min-width:0;font-size:18px}
+@media(max-width:380px) {
+  #tab-vault .ve-projectile-methods > div {grid-template-columns:minmax(0,1fr);gap:1px}
+}
