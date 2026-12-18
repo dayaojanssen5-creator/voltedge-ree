@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/main.css?v=release-vault-quiz-24h-1218">
+  <link rel="stylesheet" href="/css/main.css?v=analytics-1218-1">
   <link rel="stylesheet" href="/css/study-refinement.css?v=2">
 
 
@@ -637,22 +637,26 @@
           </section>
 
           <!-- TAB 4: ANALYTICS -->
-          <section id="tab-analytics" class="hidden space-y-4 animate-view">
-            <div class="ve-page-heading"><h2 class="font-heading font-extrabold text-white">Account &amp; Readiness</h2></div>
+          <section id="tab-analytics" class="hidden space-y-4 animate-view" aria-labelledby="ve-analytics-title">
+            <header class="ve-analytics-heading">
+              <p class="ve-analytics-kicker">Progress</p>
+              <h2 class="font-heading" id="ve-analytics-title">Analytics</h2>
+              <p>Regular Quiz practice and Mock Exam results are tracked separately.</p>
+            </header>
 
-            
-            
-
-            <div class="ve-inline-heading"><h3 class="font-bold text-white">Quiz Evaluation</h3><details class="ve-inline-info"><summary>ⓘ PRC Passing Criteria</summary><p>70% weighted average · Minimum 50% per subject. Review estimates are not official ratings.</p></details></div><p id="ve-secure-stats-status" class="text-sm text-slate-400" role="status">Verified Quiz results not loaded yet.</p>
+            <div class="ve-analytics-overview">
+              <article class="ve-analytics-card" aria-labelledby="ve-analytics-quiz-title">
+                <h3 class="font-heading" id="ve-analytics-quiz-title">Regular Quiz</h3>
+                <p id="ve-secure-stats-status" class="ve-analytics-muted" role="status">Verified Quiz results not loaded yet.</p>
 <!-- OVERALL PROJECTED RATING + THEORETICAL VS SOLVING SUMMARY -->
-            <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3.5">
+            <div class="ve-analytics-quiz-metrics space-y-3.5">
               <div class="flex items-center justify-between">
                 <div>
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Projected REE Rating (Estimate)</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Projected REE rating (estimate)</span>
                   <div id="projected-rating" class="font-heading font-black text-3xl text-amber-400 mt-0.5">—</div>
                   <div class="flex items-center gap-1.5 flex-wrap mt-1">
                     <span id="saved-guide-badge" class="inline-block text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">
-                      Saved Problems: 10
+                      Saved Problems: —
                     </span>
                     <span id="strength-dominance-badge" class="inline-block text-[10px] font-semibold text-sky-300 bg-sky-500/10 border border-sky-500/30 px-2 py-0.5 rounded">
                       Take a quiz to detect strength
@@ -690,7 +694,20 @@
               </div>
             </div>
 
-            <details data-ve-mock-monitor hidden class="ve-mock-fold bg-[#112240] border border-violet-400/30 rounded-2xl p-3"><summary>Mock Exam · Owner monitoring</summary><div class="space-y-3"><div class="flex items-center justify-between gap-2"><span class="text-xs text-slate-400">Exam statistics</span><button type="button" onclick="veRefreshMockMonitor()" class="text-xs text-sky-300">Refresh</button></div><p class="text-xs text-slate-400" data-mock="status">—</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Latest</p><strong class="text-lg text-violet-300" data-mock="latest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Average</p><strong class="text-lg text-violet-300" data-mock="average">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Highest</p><strong class="text-lg text-violet-300" data-mock="highest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Completed</p><strong class="text-lg text-violet-300" data-mock="completed">—</strong></div></div><p class="text-xs text-amber-300" data-mock="active">—</p><h4 class="text-xs font-bold text-white">Subject performance</h4><div data-mock="subjects"></div><details><summary class="text-xs font-bold text-white cursor-pointer">Recent completed exams (up to 20)</summary><div data-mock="history"></div></details><p class="text-[10px] text-slate-400">Elapsed time includes pauses. New timed exams save answers to the server. Unsynced answers may be lost at the deadline. Pilot scores are separate from projected board readiness.</p><button type="button" onclick="switchTab('mock')" class="text-xs text-violet-300">Open Mock Exam →</button></div></details>
+                <details class="ve-analytics-criteria">
+                  <summary>PRC passing criteria</summary>
+                  <p>70% weighted average · Minimum 50% per subject. Review estimates are not official ratings.</p>
+                </details>
+                <button type="button" class="ve-analytics-action" onclick="switchTab('quiz')">Open Regular Quiz →</button>
+              </article>
+              <article class="ve-analytics-card ve-analytics-mock" aria-labelledby="ve-analytics-mock-title">
+                <h3 class="font-heading" id="ve-analytics-mock-title">Mock Exam</h3>
+                <p class="ve-analytics-muted">Timed exam scores stay separate from the projected REE rating.</p>
+                <p class="ve-analytics-copy">Open Mock Exam to start, resume, or view your result.</p>
+                <button type="button" class="ve-analytics-action" onclick="switchTab('mock')">Open Mock Exam →</button>
+                <details data-ve-mock-monitor hidden class="ve-mock-fold bg-[#112240] border border-violet-400/30 rounded-2xl p-3"><summary>Owner monitoring</summary><div class="space-y-3"><div class="flex items-center justify-between gap-2"><span class="text-xs text-slate-400">Exam statistics</span><button type="button" onclick="veRefreshMockMonitor()" class="text-xs text-sky-300">Refresh</button></div><p class="text-xs text-slate-400" data-mock="status">—</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Latest</p><strong class="text-lg text-violet-300" data-mock="latest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Average</p><strong class="text-lg text-violet-300" data-mock="average">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Highest</p><strong class="text-lg text-violet-300" data-mock="highest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Completed</p><strong class="text-lg text-violet-300" data-mock="completed">—</strong></div></div><p class="text-xs text-amber-300" data-mock="active">—</p><h4 class="text-xs font-bold text-white">Subject performance</h4><div data-mock="subjects"></div><details><summary class="text-xs font-bold text-white cursor-pointer">Recent completed exams (up to 20)</summary><div data-mock="history"></div></details><p class="text-[10px] text-slate-400">Elapsed time includes pauses. New timed exams save answers to the server. Unsynced answers may be lost at the deadline. Pilot scores are separate from projected board readiness.</p><button type="button" onclick="switchTab('mock')" class="text-xs text-violet-300">Open Mock Exam →</button></div></details>
+              </article>
+            </div>
             <!-- SUBJECT-BY-SUBJECT CIRCULAR GAUGE CARDS (SOLVING & THEORETICAL) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <!-- SOLVING CARD -->
@@ -727,8 +744,8 @@
                   <h3 class="font-heading font-extrabold text-xs uppercase tracking-wider text-white">Per-Topic Strength Breakdown (Solving vs. Theoretical)</h3>
                   <p class="text-[11px] text-slate-400">Shows exact solving and theoretical scores for every syllabus topic you answer</p>
                 </div>
-                <p id="adaptive-recommendation" class="text-xs text-amber-300 p-2">Answer quizzes to unlock personalized recommendations.</p>
-                <select id="analytics-topic-subject-filter" onchange="renderAnalyticsBreakdown(getActiveUser())"
+                <p id="adaptive-recommendation" class="ve-analytics-muted ve-analytics-recommendation">Answer quizzes to unlock personalized recommendations.</p>
+                <select id="analytics-topic-subject-filter" aria-label="Filter topics by subject" onchange="renderAnalyticsBreakdown(getActiveUser())"
                   class="bg-[#0A192F] border border-[#1E3A5F] rounded-lg px-2 py-1 text-[10px] font-bold text-amber-300 focus:outline-none">
                   <option value="ALL">All Subjects</option>
                   <option value="ESAS">ESAS &amp; PEC</option>
@@ -739,7 +756,8 @@
               <div id="analytics-topic-breakdown-list" class="space-y-2"></div>
             </div>
 
-            <div id="ve-account-settings" class="bg-[#112240] border border-[#1E3A5F] rounded-xl p-3 space-y-2.5">
+            <div id="ve-account-settings" class="ve-analytics-card bg-[#112240] border border-[#1E3A5F] rounded-xl p-3 space-y-2.5">
+              <h3 class="font-heading" id="ve-analytics-account-title">Account settings</h3>
               <div class="flex items-center gap-3">
                 <div id="profile-initials" class="w-11 h-11 rounded-full bg-amber-400/20 border border-amber-400 text-amber-400 font-heading font-extrabold flex items-center justify-center text-sm shrink-0">EE</div>
                 <div class="min-w-0">
@@ -752,7 +770,7 @@
                 <summary class="cursor-pointer text-xs font-semibold text-slate-200 py-1">Calculator settings <span class="text-slate-400 font-normal">· Optional</span></summary>
                 <label for="calculator-model" class="text-xs text-slate-300">Your calculator</label>
                 <select id="calculator-model" onchange="saveCalculatorPreference()" class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-lg p-2 text-xs text-white"><option value="auto">Automatic / model-neutral</option><option value="Canon F-789SGA">Canon F-789SGA (transparent casing)</option><option value="Casio fx-570MS">Casio fx-570MS</option></select>
-                <p id="calculator-pref-status" class="text-[10px] text-slate-400" role="status">Optional: tailors calculator instructions for new AI solutions. Quiz scores and saved solutions are unchanged.</p><p class="text-[10px] text-slate-400">Both supported models appear on the <a class="text-sky-300 underline" href="https://www.prc.gov.ph/node/6984" target="_blank" rel="noopener noreferrer">PRC general list</a>; check the applicable REE exam program. Canon F-789SGA requires transparent casing.</p>
+                <p id="calculator-pref-status" class="text-[10px] text-slate-400" role="status">Optional: tailors calculator instructions in new guides. Quiz scores and saved solutions are unchanged.</p><p class="text-[10px] text-slate-400">Both supported models appear on the <a class="text-sky-300 underline" href="https://www.prc.gov.ph/node/6984" target="_blank" rel="noopener noreferrer">PRC general list</a>; check the applicable REE exam program. Canon F-789SGA requires transparent casing.</p>
               </details>
               <details class="border-t border-[#1E3A5F] pt-2 space-y-2">
                 <summary class="cursor-pointer text-xs font-semibold text-slate-200 py-1">Privacy &amp; Security</summary>
