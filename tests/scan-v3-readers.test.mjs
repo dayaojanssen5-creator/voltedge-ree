@@ -624,3 +624,43 @@ test('concepts get a linked Vault condition, no example data or automatic answer
  assert.equal(r.reply.problems[0].answer,item.answer);
  assert.equal(r.reply.problems[0].reviewRequired,true);assert.equal(r.reply.problems[0].calculationChecked,false);
 });
+test('invalid final records allow recovery from an earlier outage for a single missing question',async()=>{
+ const r=await run([{provider:'groq',error:429},{provider:'gemini',error:503},
+  {provider:'openrouter',payload:{problems:[]}},{provider:'gemini',payload:{problems:[theoryRow]}}],
+  {typed:true,body:{quickAnswer:true,batchQuestions:[concept]}});
+ assert.equal(r.reply.attempts[2].reason,'no-usable-records');
+ assert.deepEqual(r.seen.map(x=>x.provider),['groq','gemini','openrouter','gemini']);
+ assert.equal(r.reply.problems[0].answer,theoryRow.answer);
+ assert.deepEqual(r.reply.missingIds,[]);
+});
+test('one rejected recovery can use the other recovered reader within the two spare slots',async()=>{
+ const r=await run([{provider:'groq',error:503},{provider:'gemini',error:503},
+  {provider:'openrouter',timeout:true},{provider:'groq',error:429,retryAfter:'90'},
+  {provider:'gemini',payload:{problems:[theoryRow]}}],
+  {typed:true,body:{quickAnswer:true,batchQuestions:[concept]}});
+ assert.equal(r.reservations.length,5);
+ assert.deepEqual(r.seen.map(x=>x.provider),['groq','gemini','openrouter','groq','gemini']);
+ assert.ok(r.reply.attempts.slice(3).every(x=>x.transientRetry));
+ assert.deepEqual(r.reply.missingIds,[]);
+});
+test('throttled recovery never reuses the same reader or skips Retry-After',async()=>{
+ const {recoveryReader}=await import('../api/_knowledge/scan-v3.mjs');
+ const models=['groq','gemini','openrouter'].map(provider=>({provider}));
+ const attempts=[{provider:'gemini',status:503},{provider:'openrouter',reason:'timeout',status:504},
+  {provider:'groq',reason:'provider-http',status:429,transientRetry:true}];
+ const transient=[{provider:'gemini',readyAt:4000}];
+ const cooldown=new Map([['groq',1000],['gemini',4000]]);
+ assert.equal(recoveryReader(models,attempts,cooldown,transient,3999),null);
+ assert.equal(recoveryReader(models,attempts,cooldown,transient,4000).provider,'gemini');
+ attempts.push({provider:'gemini',reason:'timeout',status:504,transientRetry:true});
+ assert.equal(recoveryReader(models,attempts,cooldown,transient,5000),null);
+});
+test('quick extraction keeps original units and rejects a reader that invents a winding count',async()=>{
+ const bad={...plan,givens:{...plan.givens,primary_turns:{value:999,unit:'turns'}}};
+ const r=await run([{provider:'groq',payload:answer(bad)},{provider:'gemini',payload:answer(plan)}],
+  {typed:true,body:{quickAnswer:true},realPython:true});
+ assert.ok(r.seen[0].body.includes('original number and unit'));
+ assert.equal(r.seen.length,2);
+ assert.equal(r.pythonRows[0].plan.givens.primary_turns.value,800);
+ assert.equal(r.reply.problems[0].answerSource,'python');
+});

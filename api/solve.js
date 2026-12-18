@@ -1299,8 +1299,8 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         for(const q of v3Batch){
           const title=catalog.links?.[q.conceptContext?.relation];
           const linked=title&&catalog.references.find(e=>e.title===title&&e.type==='FORMULA'&&!e.referenceRequired);
-          if(linked?.trap){
-            q.vaultGuidance='Optional study reference: '+title+' — '+linked.trap.slice(0,320);
+          if(linked?.usage||linked?.trap){
+            q.vaultGuidance='Optional study reference: '+title+' — '+(linked.usage||linked.trap).slice(0,480);
             continue;
           }
           const ref=v3VaultCandidates(q.question,catalog).find(e=>e.type==='THEORY'&&!e.referenceRequired);
@@ -1310,7 +1310,11 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       }else{
         for(const q of v3Batch){
           q.vaultGuidance=v3VaultGuidance(q,catalog);
-          q.methodGuidance=retrieveV3MethodGuidance(q.question);
+          // Calculation tips can suggest converting units before recording
+          // givens. Quick plans need the original source values for screening.
+          q.methodGuidance=quick&&!needsVision&&q.registeredMethodHints.length
+            ?'Use this ID alone. Copy each given as its original number and unit from the stem before the options. Preserve SI prefixes. Only output_unit may come from the options. The server handles unit conversions.'
+            :retrieveV3MethodGuidance(q.question);
         }
         effectiveInstruction=v3.buildV3Prompt(quick,calculatorModel)+'\n'+(quick?pythonV3.quickInterpretationGuidance(batch,printedChoices):pythonV3.pythonGuidanceForBatch(batch));
         effectiveInstruction+=quick?' For supported numerical items a source-grounded plan or interpretation is mandatory, even when an answer is obvious. Use registeredMethodHints as candidate families, not proof. Never supply a choice value as a given. Preserve original stated quantities.':' Prioritize the registered pythonPlan over optional explanation. Do not emit method proposals during solve-only scanning. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
@@ -1383,10 +1387,9 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
     for(let routeIndex=0;routeIndex<routeQueue.length+2;routeIndex++){
       const adaptive=routeIndex>=routeQueue.length;
       if(adaptive&&(!useV3||!quick||Date.now()+5000>=deadline))break;
-      // A quick Python pass can leave only one or two unanswered questions.
-      // If the final reader times out, try a recovered reader once.
-      // Back-to-back service rejections alone must not cause a retry storm.
-      const retry=adaptive&&routeIndex===routeQueue.length&&
+      // Use the existing two adaptive slots for missing text IDs only. If the
+      // first recovery is rejected, a different recovered reader may still work.
+      const retry=adaptive&&!needsVision&&(routeIndex===routeQueue.length||attempts.at(-1)?.transientRetry)&&
         batch.some(q=>!recoveredById.has(q.id))&&
         v3.recoveryReader(models,attempts,v3ProviderCooldown,transientReaders,Date.now());
       if(adaptive&&!retry&&(batch.length<4||attempts.some(a=>a.transientRetry)))break;
