@@ -1,10 +1,14 @@
 // Strict registered templates: operands come from the full source stem, never
 // from answer options. SI prefix case is preserved. No arbitrary AI formulas.
+import {REQUEST_WORDS} from './v3-expansion.mjs';
 const rules=[];
 const N='[+-]?(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?';
 const poleWords={two:'2',four:'4',six:'6',eight:'8',ten:'10',twelve:'12'};
 function rule(subject,method,output,template,formula){
- const pattern=template.replace(/@([a-z][a-z0-9_]*)/g,(_,key)=>'(?<'+key+'>'+N+')').replace(/#poles/g,'(?<poles>two|four|six|eight|ten|twelve|[0-9]+)');
+ // Vary only the request verb. Never case-fold a whole stem or an SI prefix.
+ const pattern=template.replace(/\b(?:Find|Determine|Calculate|Compute|Obtain|Evaluate)(?= )/gi,()=>REQUEST_WORDS)
+  .replace(/@([a-z][a-z0-9_]*)/g,(_,key)=>'(?<'+key+'>'+N+')')
+  .replace(/#poles/g,'(?<poles>two|four|six|eight|ten|twelve|[0-9]+)');
  rules.push({subject,method,output,pattern:new RegExp('^'+pattern+'[.?]?$'),formula});
 }
 const ee=(m,u,t,f)=>rule('EE',m,u,t,f), es=(m,u,t,f)=>rule('ESAS',m,u,t,f);
@@ -13,7 +17,7 @@ ee('series_parallel_current','A',String.raw`A @r1 Ω resistor is in series with 
 ee('three_phase_line_power','kW',String.raw`A balanced three-phase load draws @i A line current from a @v V line-to-line supply at @pf lagging power factor\. Determine total real power`,'P = √3 Vᴸ Iᴸ PF');
 ee('pf_correction','kvar',String.raw`A @p kW load has lagging power factor @pf1\. Find the capacitive reactive power required to improve its power factor to @pf2 lagging`,'Qc = P(tan(arccos PF₁) − tan(arccos PF₂))');
 ee('transformer_efficiency','%',String.raw`A @s kVA transformer operates at @load% rated load and @pf power factor\. Core loss is @core W and full-load copper loss is @copper W\. Determine efficiency`,'η = Sout × PF / (Sout × PF + Pcore + x²Pcu,FL)');
-ee('rotor_frequency','Hz',String.raw`A #poles-pole, @f Hz induction motor operates at @rpm rpm\. Calculate the rotor electrical frequency`,'fr = f(1−Nr/Ns), Ns = 120f/p');
+ee('rotor_frequency','Hz',String.raw`An? #poles-pole, @f Hz induction motor (?:operates|runs) at @rpm rpm\. Calculate the rotor electrical frequency`,'fr = f(1−Nr/Ns), Ns = 120f/p');
 ee('alternator_frequency','Hz',String.raw`An? #poles-pole alternator runs at @rpm rpm\. Determine the electrical frequency`,'f = pN/120');
 ee('back_emf','V',String.raw`A @v V DC shunt motor takes armature current @i A\. Armature resistance is @r Ω\. Neglect brush drop\. Find the back emf`,'Eb = V − IaRa');
 ee('series_rlc_current','A',String.raw`A series circuit has resistance @r Ω, inductive reactance @xl Ω and capacitive reactance @xc Ω\. Find RMS current for @v V RMS`,'I = V/√(R²+(XL−XC)²)');

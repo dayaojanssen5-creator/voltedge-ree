@@ -600,3 +600,27 @@ test('concept cues use only the stem, abstain for mixed domains and do not overr
  assert.equal(r.reply.problems[0].answer,'B. Transposition');
  assert.equal(r.reply.problems[0].reviewRequired,true);
 });
+test('unseen engineering inputs support alternate requests without changing assumed units or targets',async()=>{
+ const {engineeringSourcePlan}=await import('../api/_knowledge/v3-engineering-source.mjs');
+ const stem='A 20 kVA transformer operates at 50% rated load and 0.8 power factor. Core loss is 120 W and full-load copper loss is 320 W. ';
+ const options='\nA. 80 %\nB. 97.560976 %\nC. 98.3 %\nD. 95 %';
+ const verbs=['Calculate','Obtain','compute','Determine','FIND','Work out'];
+ const batch=verbs.map((verb,i)=>({id:'alt'+i,needsImage:false,question:stem+verb+' efficiency.'+options}));
+ for(const q of batch)assert.deepEqual(engineeringSourcePlan(q),engineeringSourcePlan(batch[0]));
+ for(const [a,b] of [['kVA','mVA'],['efficiency','maximum efficiency'],['W','kW'],['0.8','0.8 or 0.7']]){
+  assert.equal(engineeringSourcePlan({...batch[0],question:batch[0].question.replace(a,b)}),null);
+ }
+ batch.push({id:'freq',needsImage:false,question:'An 8-pole, 60 Hz induction motor runs at 846 rpm. Obtain the rotor electrical frequency.\nA. 54 Hz\nB. 60 Hz\nC. 3.6 Hz\nD. 6 Hz'});
+ const r=await run([],{typed:true,realPython:true,body:{quickAnswer:true,batchQuestions:batch}});
+ assert.equal(r.seen.length,0);assert.equal(r.reply.pythonDirectComputed,batch.length);
+ assert.deepEqual(r.reply.problems.map(q=>q.answer),[...verbs.map(()=>'B. 97.560976 %'),'C. 3.6 Hz']);
+});
+test('concepts get a linked Vault condition, no example data or automatic answer selection',async()=>{
+ const q={id:'phase',needsImage:false,question:'Which phase connection provides a neutral in a three-phase supply?\nA. Wye\nB. Closed delta\nC. Open delta\nD. None'};
+ const item={...theoryRow,batchId:q.id,answer:'B. Closed delta',required:'connection',givens:'three-phase supply'};
+ const r=await run([{provider:'groq',payload:{problems:[item]}}],{typed:true,body:{quickAnswer:true,batchQuestions:[q]}});
+ assert.equal(r.seen.length,1);assert.ok(r.seen[0].body.includes('Balanced Three-Phase Power (Line Values)'));
+ assert.ok(r.seen[0].body.includes('Wye uses'));assert.ok(!r.seen[0].body.includes('Models and givens:'));
+ assert.equal(r.reply.problems[0].answer,item.answer);
+ assert.equal(r.reply.problems[0].reviewRequired,true);assert.equal(r.reply.problems[0].calculationChecked,false);
+});

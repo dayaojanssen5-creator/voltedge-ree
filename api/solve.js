@@ -1294,9 +1294,15 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         if(context)q.conceptContext=context;
       }
       if(quick&&!needsVision&&v3.compactConceptBatch(v3Batch,printedChoices)){
-        // Keep one relevant, authorized study note. Do not send the numerical
-        // registry or unrelated worked methods with descriptive questions.
+        // A concept can rely on a formula's conditions. Use the indexed note
+        // before a keyword search, without copying the worked example.
         for(const q of v3Batch){
+          const title=catalog.links?.[q.conceptContext?.relation];
+          const linked=title&&catalog.references.find(e=>e.title===title&&e.type==='FORMULA'&&!e.referenceRequired);
+          if(linked?.trap){
+            q.vaultGuidance='Optional study reference: '+title+' — '+linked.trap.slice(0,320);
+            continue;
+          }
           const ref=v3VaultCandidates(q.question,catalog).find(e=>e.type==='THEORY'&&!e.referenceRequired);
           if(ref)q.vaultGuidance='Optional study reference: '+ref.title+' — '+ref.note.slice(0,220);
         }

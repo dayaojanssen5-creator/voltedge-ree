@@ -151,12 +151,12 @@ export function conceptQuickPrompt(){
 // Scope broad subject cues to the question stem. A mixed context stays with
 // the reader. No question IDs, answer options or answer keys participate.
 export function conceptContext(question){
- const stem=question.split(/\n\s*A[.)]\s+/)[0];
+ const stem=question.split(/(?:^|\s)A[.)]\s+/)[0];
  const cues=[];
  if(/\b(?:matrix|matrices|eigenvalues?|determinant|probability|probabilities|independent events|mutually exclusive events|complex conjugate|complex numbers?|geometric series|differentiable)\b/i.test(stem)||/\bevents?\b/i.test(stem)&&/\bP\([A-Z]\b/.test(stem))cues.push({subject:'MATH'});
- if(/\b(?:lockout|tagout|workplace safety|occupational safety|industrial hygiene|hazardous energy|personal protective equipment)\b/i.test(stem))cues.push({subject:'ESAS'});
+ if(/\b(?:lockout|tagout|workplace safety|occupational safety|industrial hygiene|hazardous energy|personal protective equipment|inertial frame|linear momentum|net force|projectile motion|newton.s laws?)\b/i.test(stem))cues.push({subject:'ESAS'});
  if(/\b(?:throttling|steady flow|control volume|nozzle|diffuser|heat exchanger|adiabatic)\b/i.test(stem))cues.push({subject:'ESAS',check:'For steady flow use q − w = Δh + Δ(V²/2) + gΔz per unit mass. Check heat, work and velocity assumptions before applying the balance.'});
- if(/\b(?:star|wye|delta|Y)[ -]connected\b|\b(?:three[ -]phase|phase current|line current)\b/i.test(stem))cues.push({subject:'EE',check:'Trace the actual branches. Use KCL at line terminals for currents and phasor differences between nodes for voltages. Distinguish branch from line quantities.'});
+ if(/\b(?:star|wye|delta|Y)[ -]connected\b|\b(?:three[ -]phase|phase current|line current)\b/i.test(stem))cues.push({subject:'EE',relation:'three_phase_va',check:'Trace the actual branches. Star and wye denote the same topology. Use KCL at line terminals for currents and phasor differences between nodes for voltages. Distinguish branch from line quantities.'});
  return new Set(cues.map(x=>x.subject)).size===1?cues.at(-1):null;
 }
 
