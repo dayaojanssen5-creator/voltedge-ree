@@ -476,3 +476,13 @@ test('relation labels recover on first reader and strong source classification c
   assert.equal(r.seen.length,1);
  }
 });
+
+test('Gemini keeps all nonempty categorical enums but does not constrain its model field with an empty-string enum',async()=>{
+ const {geminiV3QuickSchema,groqV3QuickSchema}=await import('../api/_knowledge/scan-v3.mjs');
+ const g=geminiV3QuickSchema().properties.problems.items.properties;
+ assert.deepEqual(g.itemType.enum,['FORMULA','THEORY']);
+ assert.deepEqual(g.subject.enum,['EE','ESAS','MATH']);
+ assert.equal(g.interpretation.properties.model.type,'STRING');
+ assert.equal(g.interpretation.properties.model.enum,undefined);
+ assert.ok(groqV3QuickSchema().json_schema.schema.properties.problems.items.properties.interpretation.properties.model.enum.includes('symbolic'));
+});

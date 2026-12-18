@@ -144,6 +144,28 @@ function registeredChains(p){
  }
  return candidates;
 }
+// A provider may transcribe a mathematically equivalent current in a
+// different SI prefix. Bind it back to a uniquely source-matched unit; never
+// change its physical magnitude, take values from options or relax evidence.
+const CURRENT_PREFIX_COUNTS=Object.freeze({'µA':1e-6,mA:1e-3,A:1});
+function reconcileEquivalentCurrentUnits(plan,question,checkEvidence){
+ let repaired=plan;
+ let evidence=checkEvidence(repaired,question);
+ for(const [key,given] of Object.entries(plan.givens)){
+  if(!/^(?:current|[a-z_]+_current)$/.test(key)||!Object.hasOwn(CURRENT_PREFIX_COUNTS,given.unit)||!evidence.issues?.includes('given-unconfirmed:'+key))continue;
+  const alternatives=[];
+  for(const [unit,scale] of Object.entries(CURRENT_PREFIX_COUNTS)){
+   if(unit===given.unit)continue;
+   const value=Number((given.value*CURRENT_PREFIX_COUNTS[given.unit]/scale).toPrecision(14));
+   if(!Number.isFinite(value))continue;
+   const candidate={...repaired,givens:{...repaired.givens,[key]:{value,unit}}};
+   const checked=checkEvidence(candidate,question);
+   if(checked.matched?.includes(key)&&!checked.issues?.some(issue=>issue.endsWith(':'+key)))alternatives.push({plan:candidate,evidence:checked});
+  }
+  if(alternatives.length===1){repaired=alternatives[0].plan;evidence=alternatives[0].evidence;}
+ }
+ return {plan:repaired,evidence};
+}
 export function resolveV3Interpretation(item,q,choices,checkEvidence){
  const raw=item.interpretation??item.pythonPlan;
  const explicit=pythonRequests([item],[q],choices);
@@ -171,7 +193,13 @@ export function resolveV3Interpretation(item,q,choices,checkEvidence){
  const chains=fixed.length?[]:registeredChains(normalized).filter(p=>!isAdvisory||p.relations.every(id=>hintIds.has(id)));
  const rows=[...fixed,...chains].flatMap(plan=>pythonRequests([{...item,pythonPlan:plan}],[q],choices));
  if(!rows.length)return {issues:['no-compatible-registered-chain']};
- const evaluated=rows.map(r=>({row:r,evidence:checkEvidence(r.plan,q.question)}));
+ const evaluated=rows.map(r=>{
+  if(!item.interpretation)return {row:r,evidence:checkEvidence(r.plan,q.question)};
+  const repaired=reconcileEquivalentCurrentUnits(r.plan,q.question,checkEvidence);
+  const valid=pythonRequests([{...item,pythonPlan:repaired.plan}],[q],choices);
+  if(!valid.length)return {row:r,evidence:checkEvidence(r.plan,q.question)};
+  return {row:valid[0],evidence:repaired.evidence};
+ });
  const accepted=evaluated.filter(x=>x.evidence.status==='source-matched').map(x=>x.row);
  if(!accepted.length)return {issues:[...new Set(evaluated.flatMap(x=>x.evidence.issues||[]))].slice(0,12)};
  const min=Math.min(...accepted.map(r=>(r.plan.relations?.length??0)));

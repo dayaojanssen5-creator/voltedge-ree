@@ -81,3 +81,15 @@ test('label recovery cannot bypass conflicting relation, invented input, image o
  assert.equal(run(interpretation,{...q,needsImage:true}).plan,undefined);
  assert.equal(run(interpretation,{...q,question:q.question.replace('right triangle','shape')}).plan,undefined);
 });
+
+test('equivalent SI current prefix is rebound to original source; wrong magnitudes and choices are rejected',async()=>{
+ const {resolveV3Interpretation}=await import('../api/_knowledge/python-v3-bridge.mjs');
+ const q={id:'fresh-bjt',needsImage:false,question:'For a forward-active BJT, the base current is 75 µA and beta is 64. Determine collector current.\nA. 4.8 mA\nB. 75 mA\nC. 7.5 mA\nD. 3.6 mA'};
+ const givens={base_current:{value:.075,unit:'mA'},beta_gain:{value:64,unit:'1'}};
+ const run=(base)=>resolveV3Interpretation({batchId:q.id,itemType:'FORMULA',interpretation:{model:'symbolic',target:'collector_current',output_unit:'mA',givens:{...givens,base_current:base}}},q,choices,checkPlanEvidence);
+ const a=run(givens.base_current);
+ assert.deepEqual(a.plan.givens.base_current,{value:75,unit:'µA'});
+ assert.equal(checkPlanEvidence(a.plan,q.question).status,'source-matched');
+ assert.equal(run({value:75,unit:'mA'}).plan,undefined);
+ assert.equal(run({value:4.8,unit:'mA'}).plan,undefined);
+});

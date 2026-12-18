@@ -150,6 +150,6 @@ export function normalizeGroqV3Interpretation(raw){
 // Gemini uses its native Schema subset, while OpenRouter free is prompted with
 // the same shape (not every free backend supports strict structured output).
 export function geminiV3QuickSchema(){
- const convert=s=>({type:s.type.toUpperCase(),...(s.enum?{enum:s.enum}:{}),...(s.properties?{properties:Object.fromEntries(Object.entries(s.properties).map(([k,v])=>[k,convert(v)])),required:s.required,propertyOrdering:Object.keys(s.properties)}:{}),...(s.items?{items:convert(s.items)}:{})});
+ const convert=s=>({type:s.type.toUpperCase(),...(s.enum&&!s.enum.includes('')?{enum:s.enum}:{}),...(s.properties?{properties:Object.fromEntries(Object.entries(s.properties).map(([k,v])=>[k,convert(v)])),required:s.required,propertyOrdering:Object.keys(s.properties)}:{}),...(s.items?{items:convert(s.items)}:{})});
  return convert(groqV3QuickSchema().json_schema.schema);
 }
