@@ -4550,18 +4550,20 @@ function veAnswersAgree(question,a,b) {
         if(/\bac\b|rlc|resonance|power factor|waveform|harmonic|transient/.test(n)&&!/maximum power transfer/.test(n))return 'Electric Circuits 2';
       }
       if(item.cat==='MATH'&&t==='calculus'&&/integr|antiderivative|substitution|partial fractions|area between|volumes/.test(n))return 'Calculus 2 — Integral';
-      return (VE_HANDBOOK_GROUPS[item.cat]||[]).find(g=>g.slice(1).some(x=>x.toLowerCase()===t))?.[0]||veVaultTopic(item);
+      return (VE_HANDBOOK_GROUPS[item.cat]||[]).find(g=>g.some(x=>x.toLowerCase()===t))?.[0]||veVaultTopic(item);
     }
-    const VE_HANDBOOK_STARTERS=["ohm's law and basic dc power","conductor resistance and temperature","series and parallel resistance","voltage divider (unloaded)","current divider (two parallel resistors)","kirchhoff's current and voltage laws","delta-wye & wye-delta impedance transform","millman's theorem (parallel voltage-source branches)","thevenin and norton source equivalence","maximum power transfer theorem (ac & dc)","waveform rms and average","complex ac power","series rlc resonance & quality factor","balanced three-phase power (line values)","two-wattmeter method (power & angle)","exponent, radical and logarithm laws","factoring and inequality rules","quadratic formula & discriminant","right triangle and fundamental trigonometric identities","derivatives of common functions & chain rule","differentiation product and quotient rules","basic antiderivatives and u-substitution","standard integration formulas & integration by parts"];
+    const VE_HANDBOOK_STARTERS=["ohm's law and basic dc power","conductor resistance and temperature","series and parallel resistance","voltage divider (unloaded)","current divider (two parallel resistors)","kirchhoff's current and voltage laws","delta-wye & wye-delta impedance transform","millman's theorem (parallel voltage-source branches)","thevenin and norton source equivalence","maximum power transfer theorem (ac & dc)","waveform rms and average","complex ac power","series rlc resonance & quality factor","balanced three-phase power (line values)","two-wattmeter method (power & angle)","exponent, radical and logarithm laws","factoring and inequality rules","quadratic formula & discriminant","right triangle and fundamental trigonometric identities","derivatives of common functions & chain rule","differentiation product and quotient rules","critical points, extrema and inflection points","l'hôpital's rule for indeterminate limits","radius of curvature of a graph","gradient and directional derivative","basic antiderivatives and u-substitution","standard integration formulas & integration by parts","trigonometric substitution and partial fractions","area between curves and average function value","volumes of revolution: disk, washer and shell","improper integrals","work, kinetic energy & impulse-momentum","linear spring energy","projectile motion (range & max height)","circular motion and frictionless banking","first-order linear differential equation","second-order homogeneous linear ode (constant coeff.)"];
     function veHandbookKey(item){return [item.cat,item.type||'',veVaultTopic(item),item.title].join('|');}
     function veHandbookGroup(item){return item.cat+' · '+veHandbookTopic(item);}
     function veHandbookSort(a,b){
       const order=['EE','ESAS','MATH','MY'],rank=(arr,v)=>{const x=arr.indexOf(v);return x<0?999:x;};
       return rank(order,a.cat)-rank(order,b.cat)||rank((VE_HANDBOOK_GROUPS[a.cat]||[]).map(g=>g[0]),veHandbookTopic(a))-rank((VE_HANDBOOK_GROUPS[b.cat]||[]).map(g=>g[0]),veHandbookTopic(b))||veHandbookTopic(a).localeCompare(veHandbookTopic(b))||rank(VE_HANDBOOK_STARTERS,String(a.title).toLowerCase())-rank(VE_HANDBOOK_STARTERS,String(b.title).toLowerCase())||((a.type==='FORMULA'?0:1)-(b.type==='FORMULA'?0:1));
     }
-    function veHandbookStorageKey(){return 've-handbook-v1:'+(currentAuthUser?.id||'guest')+':'+activeVaultScope+':'+activeVaultType;}
-    function veHandbookLast(){try{return localStorage.getItem(veHandbookStorageKey())||'';}catch{return '';}}
-    function veHandbookRemember(item){try{localStorage.setItem(veHandbookStorageKey(),veHandbookKey(item));}catch{}}
+    function veHandbookResetSelection(){
+      veHandbookSelected='';veHandbookContext='';
+      const nav=document.getElementById('ve-handbook-topics');
+      if(nav)nav.scrollTop=0;
+    }
     function veHandbookSection(label,html,kind='',open=false){return html?'<details class="ve-handbook-section '+kind+'"'+(open?' open':'')+'><summary>'+escapeHtml(label)+'</summary><div class="ve-handbook-section-body">'+html+'</div></details>':'';}
     const VE_HANDBOOK_SHORTCUTS={
       "Ohm's law and basic DC power":{standard:'$$V=IR$$\n$$P=VI=I^2R=\\frac{V^2}{R}$$',condition:'Use V = IR for an ohmic resistor in a DC circuit. The three power expressions all give the power dissipated by that same resistor.'},
@@ -5023,7 +5025,7 @@ function veAnswersAgree(question,a,b) {
       const isGuide = view === 'GUIDES' || view === 'SAVED';
       const isLibrary = ['FORMULA','THEORY','KNOWLEDGE','LABS'].includes(view);
       activeVaultScope=view==='LABS'?'labs':(view==='THEORY'||view==='KNOWLEDGE')?'knowledge':'foundation';
-      veHandbookSelected='';veHandbookContext='';
+      veHandbookResetSelection();
       const browse=document.getElementById('ve-handbook-browse');if(browse)browse.open=window.matchMedia('(min-width:1024px)').matches;
       const typeFilters=document.getElementById('ve-vault-type-filters');if(typeFilters)typeFilters.classList.toggle('hidden',isLibrary);
       menu.classList.toggle('hidden', !isMenu);
@@ -5172,6 +5174,11 @@ function veAnswersAgree(question,a,b) {
     }
 
     function setVaultCategory(cat,render=true) {
+      if(render||activeVaultCat!==cat){
+        veHandbookResetSelection();
+        const topic=document.getElementById('vault-topic');
+        if(topic)topic.value='';
+      }
       activeVaultCat = cat;
       document.querySelectorAll('.vault-cat-btn').forEach((btn, idx) => {
         const order = ['ALL', 'EE', 'ESAS', 'MATH'];
@@ -5262,8 +5269,8 @@ function veAnswersAgree(question,a,b) {
         topicSelect.value=selected;
       }
       const scoped=ordered.filter(item=>!selected||veHandbookGroup(item)===selected);
-      veVaultResults=q?scoped.map(item=>({item,score:veVaultSearchScore(item,q)})).filter(x=>x.score>0)
-        .sort((a,b)=>b.score-a.score||veHandbookSort(a.item,b.item)).map(x=>x.item):scoped;
+      // Search narrows the curriculum; it must not reorder its Next/Previous sequence.
+      veVaultResults=q?scoped.filter(item=>veVaultSearchScore(item,q)>0):scoped;
       const countBadge=document.getElementById('vault-count-badge');
       if(countBadge)countBadge.textContent=veVaultResults.length+' matching items';
 
@@ -5272,7 +5279,8 @@ function veAnswersAgree(question,a,b) {
         list.innerHTML='<div id="ve-handbook-empty" class="text-center py-8 text-xs text-slate-400">'+escapeHtml(msg)+'</div>';
         return;
       }
-      const context=veHandbookStorageKey();if(context!==veHandbookContext){veHandbookContext=context;veHandbookSelected=veHandbookLast();}
+      const context=JSON.stringify([currentAuthUser?.id||'guest',activeVaultScope,activeVaultType,activeVaultCat,selected]);
+      if(context!==veHandbookContext){veHandbookResetSelection();veHandbookContext=context;}
       const chosen=veVaultResults.findIndex(x=>veHandbookKey(x)===veHandbookSelected);veHandbookShow(chosen>=0?chosen:0);
     }
     window.matchMedia('(min-width:1024px)').addEventListener('change',e=>{const nav=document.getElementById('ve-handbook-browse');if(nav)nav.open=e.matches;});
@@ -5282,7 +5290,7 @@ function veAnswersAgree(question,a,b) {
       const list=document.getElementById('vault-list');
       if(!veVaultResults.length)return;
       const start=Math.max(0,Math.min(position,veVaultResults.length-1)),end=start+1;
-      const selected=veVaultResults[start];veHandbookSelected=veHandbookKey(selected);veHandbookRemember(selected);
+      const selected=veVaultResults[start];veHandbookSelected=veHandbookKey(selected);
       try{window.MathJax?.typesetClear?.([list]);}catch{}list.replaceChildren();
       const batch=document.createElement('div');
       batch.className='space-y-3';
