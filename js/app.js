@@ -4495,6 +4495,33 @@ function veAnswersAgree(question,a,b) {
       'Series and parallel resistance':{formula:'$R_p=\\frac{R_1R_2}{R_1+R_2}$',note:'Two positive parallel resistors only; for more, use the reciprocal sum or combine pairs successively.',example:'For 6 Ω and 3 Ω: (6 × 3) ÷ (6 + 3) = 2 Ω.',derive:'$\\left(\\frac1{R_1}+\\frac1{R_2}\\right)^{-1}=\\frac{R_1R_2}{R_1+R_2}$',solve:'Given Rp = 4 Ω and R1 = 6 Ω, find R2. Enter (6×X)÷(6+X)−4 as a zero expression, activate SOLVE in COMP if supported, and start at X=10. Expected positive root: 12 Ω. Check by substitution; exclude X=−6.'},
       'Equal-distance average speed':{formula:'$v_{avg}=\\frac{2v_1v_2}{v_1+v_2}$',standard:'$v_{avg}=\\frac{d_{total}}{t_{total}}$',note:'Two equal-distance legs at positive speeds, without stops. Use total distance / total elapsed time otherwise.',example:'2 × 30 × 60 ÷ (30 + 60) = 40 km/h.',derive:'$\\frac{2d}{d/v_1+d/v_2}=\\frac{2v_1v_2}{v_1+v_2}$'}
     };
+    function veHandbookFormulaText(formula){
+      // Put explicitly separated, complete display equations on their own lines.
+      // Never split a single expression, an alignment environment, or calculator input.
+      const s=String(formula??''),display=s.trim().match(/^\$\$([^$]+)\$\$$/);
+      if(!display||/\\(?:begin|end|text)\b/.test(display[1]))return formatSolutionText(s);
+      const parts=display[1].split(/,\s*\\(?:quad|qquad)\b\s*/);
+      if(parts.length<2||parts.length>6)return formatSolutionText(s);
+      const balanced=part=>{
+        const pairs={')':'(',']':'[','}':'{'},stack=[];
+        for(const c of part){
+          if('([{'.includes(c))stack.push(c);
+          if(c in pairs&&stack.pop()!==pairs[c])return false;
+        }
+        return stack.length===0;
+      };
+      if(parts.some(part=>!/^\s*[^=,;]+\s*=\s*\S/.test(part)||!balanced(part)))return formatSolutionText(s);
+      return formatSolutionText(parts.map(part=>'$$'+part+'$$').join('\n'));
+    }
+    function veHandbookShortcutLayout(formula,note,special){
+      const example=special?.example?'<p class="ve-shortcut-example">'+escapeHtml(special.example)+'</p>':'';
+      const noteHtml=note?'<div class="ve-shortcut-note"><div class="ve-handbook-note ve-shortcut-label">Note</div><div class="ve-vault-study-copy text-amber-300">'+formatSolutionText(note)+'</div></div>':'';
+      const derivation=special?.derive?'<div class="ve-shortcut-derivation"><div class="ve-handbook-note ve-shortcut-label">Derivation</div><div>'+formatSolutionText(special.derive)+'</div></div>':'';
+      const context=noteHtml+derivation;
+      return '<div class="ve-shortcut-layout'+(context?' ve-shortcut-with-copy':'')+'">'
+        +'<div class="ve-shortcut-primary"><div class="ve-shortcut-formula" tabindex="0" role="region" aria-label="Shortcut equation">'+formatSolutionText(formula)+'</div>'+example+'</div>'
+        +(context?'<div class="ve-shortcut-copy">'+context+'</div>':'')+'</div>';
+    }
     function veHandbookSolution(item,how){
       if(Array.isArray(item.workedSteps)&&item.workedSteps.length){
         return '<div class="ve-handbook-computation">'+item.workedSteps.map(s=>'<div class="ve-computation-step'+(s.label==='Final answer'?' ve-computation-answer':'')+'"><div class="ve-computation-label">'+escapeHtml(s.label)+'</div><div class="ve-computation-value">'+formatSolutionText(s.value)+'</div></div>').join('')+'</div>';
@@ -4505,13 +4532,27 @@ function veAnswersAgree(question,a,b) {
       return '<div class="ve-handbook-computation ve-computation-existing">'+formatSolutionText(lines)+'</div>';
     }
 
+    function veHandbookSolveCompact(guide,title){
+      const guess=title==='Conductor resistance and temperature'?0:guide.guess;
+      const modelSteps='<div class="ve-solve-model"><strong>Canon F-789SGA</strong><span>SOLVE → select X if prompted → initial X.</span></div>'
+        +'<div class="ve-solve-model"><strong>Casio fx-570MS</strong><span>SHIFT + CALC (SOLVE) → initial X → follow prompt.</span></div>';
+      const manuals='<a class="underline" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(guide.canonReference)+'">Canon manual</a> · <a class="underline" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(guide.casioReference)+'">Casio manual</a>';
+      return '<div class="ve-solve-compact"><div class="ve-solve-condition">'+escapeHtml(guide.condition)+'</div>'
+        +'<div class="ve-computation-label">COMP · enter zero expression</div><div class="ve-handbook-input">'+formatCalculatorText(guide.expression)+'</div>'
+        +'<div class="ve-solve-meta"><span>Start X: <strong>'+escapeHtml(guess)+'</strong> <small>(guess only)</small></span><span class="text-emerald-300">Result: <strong>'+escapeHtml(guide.result)+'</strong></span></div>'
+        +'<p class="ve-handbook-note">Check the result by substitution.</p>'
+        +'<details class="ve-solve-keys"><summary>Calculator keys and manuals</summary>'
+        +modelSteps+'<p class="ve-handbook-note">Choose a valid starting guess and avoid undefined expressions. Other roots or nonconvergence are possible. Manual-based; not physically tested.</p>'
+        +'<p class="ve-handbook-note">'+manuals+'</p></details></div>';
+    }
+
     // Original, static study diagrams and formula-selection cues. No network or AI calls.
     function veHandbookExtras(item){
       const enh=getFormulaEnhancement(item),special=VE_HANDBOOK_SHORTCUTS[item.title],shortcut=special?.formula||item.shortcut||enh.shortcut||'',note=special?.note||item.shortcutNote||enh.shortcutNote||'',practice=item.practiceQ||enh.practiceQ||'',how=item.howToUse||enh.howToUse||'';
       const conditions=veFormulaConditionText(item,item.condition||item.note||'');
       const sharedFormula=item.type==='FORMULA'&&['EE','ESAS','MATH'].includes(item.cat)&&!veLabsFormulaItems.has(item);
       const sg=item.solveGuide;
-      const solveHtml=sg?'<p class="ve-handbook-note">'+escapeHtml(sg.condition)+'</p><div class="ve-computation-label">COMP · enter zero expression</div><div class="ve-handbook-input">'+formatCalculatorText(sg.expression)+'</div><div class="ve-solve-meta"><span>Initial X: <strong>'+escapeHtml(item.title==='Conductor resistance and temperature'?0:sg.guess)+'</strong> (starting guess only)</span><span class="text-emerald-300">Result: <strong>'+escapeHtml(sg.result)+'</strong></span></div><p class="ve-guess-hint">Hint: This initial value is a calculator starting estimate, not given data. Choose a valid value in the expected domain; avoid undefined expressions and check the result.</p><div class="ve-handbook-models"><p><strong>Canon F-789SGA:</strong> SOLVE → select X if prompted → initial X.</p><p><strong>Casio fx-570MS:</strong> SHIFT + CALC (SOLVE) → initial X → follow prompt.</p></div><p class="ve-handbook-note">Check the root by substitution. Other roots or nonconvergence are possible. Manual-based; not physically tested.</p><p class="ve-handbook-note"><a class="underline" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(sg.canonReference)+'">Canon manual</a> · <a class="underline" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(sg.casioReference)+'">Casio manual</a></p>':'';
+      const solveHtml=sg?veHandbookSolveCompact(sg,item.title):'';
       const guide=VE_FORMULA_CALCULATOR_GUIDES.get(item.title);
       const calc=isApplicableField(item.calc)?String(item.calc):'';
       const cleanApproach=String(guide?.approach||'').replace(/^Substitute consistent numerical values into the applicable formula\.\s*/i,'').replace(/^Existing worked input:\s*/i,'');
@@ -4523,9 +4564,9 @@ function veAnswersAgree(question,a,b) {
       return (conditions?'<div class="ve-vault-study-copy text-slate-300"><strong class="text-amber-300">'+(sharedFormula?'Where to use':'When to use')+'</strong><div>'+formatSolutionText(conditions)+'</div></div>':'')
       +veHandbookSection(sharedFormula?'Guide: Where and how to use':'How to choose and use each formula',veHandbookVisual(item),'ve-handbook-visual',sharedFormula)
       +(globalThis.veVaultPracticeHtml?.(item)||'')
-      +veHandbookSection('Shortcut Formula',shortcut?'<div class="math-sheet-box ve-centered-formula">'+formatSolutionText(shortcut)+'</div>'+(special?.example?'<p>'+escapeHtml(special.example)+'</p>':'')+(note?'<div class="ve-vault-study-copy text-amber-300">Note: '+formatSolutionText(note)+'</div>':'')+(special?.derive?'<div class="ve-handbook-note">Derivation</div><div>'+formatSolutionText(special.derive)+'</div>':''):'','ve-handbook-shortcut')
+      +veHandbookSection('Shortcut Formula',shortcut?veHandbookShortcutLayout(shortcut,note,special):'','ve-handbook-shortcut')
       +veHandbookSection('Calculator Technique',calcText)
-      +veHandbookSection('SOLVE Calculator Shortcut',solveHtml||(special?.solve?'<p>'+escapeHtml(special.solve)+'</p><p class="ve-guess-hint">Hint: The initial X is a starting estimate, not given data.</p><p class="ve-handbook-note">SOLVE workflow example; exact keys and mode on each model are not yet tested.</p>':''))
+      +veHandbookSection('SOLVE Calculator Shortcut',solveHtml||(special?.solve?'<p>'+escapeHtml(special.solve)+'</p><p class="ve-guess-hint">Hint: The initial X is a starting estimate, not given data.</p><p class="ve-handbook-note">SOLVE workflow example; exact keys and mode on each model are not yet tested.</p>':''),'ve-handbook-solve')
       +veHandbookSection('Common Mistakes',item.trap?'<p>'+escapeHtml(item.trap)+'</p>':'')
       ;
     }
@@ -5119,7 +5160,7 @@ function veAnswersAgree(question,a,b) {
 
       if(!veVaultResults.length){
         const msg=activeVaultScope==='labs'&&veLabsLoadState==='loading'?'Loading private formulas…':activeVaultScope==='labs'&&veLabsLoadState==='error'?'Private formulas could not load. Return to Vault and reopen VoltLabs to retry.':'No matching formulas or theoretical concepts found.';
-        list.innerHTML='<div class="text-center py-8 text-xs text-slate-400">'+escapeHtml(msg)+'</div>';
+        list.innerHTML='<div id="ve-handbook-empty" class="text-center py-8 text-xs text-slate-400">'+escapeHtml(msg)+'</div>';
         return;
       }
       const context=veHandbookStorageKey();if(context!==veHandbookContext){veHandbookContext=context;veHandbookSelected=veHandbookLast();}
@@ -5166,7 +5207,7 @@ function veAnswersAgree(question,a,b) {
           ${item.sourceStatus && itemType === 'FORMULA' && item.answer ? `<p class="text-[11px] text-slate-200">${escapeHtml(item.answer)}</p><p class="text-[11px] text-amber-300">${escapeHtml(item.trap || '')}</p>` : ''}
 
           ${itemType === 'FORMULA' && isApplicableField(item.formula) ? `
-            <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(VE_HANDBOOK_SHORTCUTS[item.title]?.standard||item.formula)}</div>
+            <div class="math-sheet-box ve-centered-formula text-xs">${veHandbookFormulaText(VE_HANDBOOK_SHORTCUTS[item.title]?.standard||item.formula)}</div>
             ${veHandbookExtras(item)}
           ` : ''}
 

@@ -1,3 +1,18 @@
+/* Reserve a fixed checkbox column and let the agreement text wrap. */
+#auth-screen .ve-reg-agreement-row {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.5rem;
+}
+#auth-screen #reg-terms-agree {
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  margin: 0.125rem 0 0;
+}
+#auth-screen .ve-reg-agreement-row label { overflow-wrap: anywhere; }
+
 /* Keep mobile auth controls readable without disabling pinch-to-zoom. */
 @media (max-width: 767px), (pointer: coarse) {
   #auth-screen input:is([type="text"], [type="email"], [type="password"]),
@@ -202,7 +217,7 @@
       box-sizing: border-box;
     }
 
-    #auth-screen input,
+    #auth-screen input:not([type="checkbox"]):not([type="radio"]),
     #auth-screen select {
       width: 100%;
       background: #0A192F;
@@ -821,3 +836,178 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
  #tab-analytics>.ve-inline-heading .ve-inline-info{font-size:12px}
 }
 @media(max-width:360px){#tab-vault .ve-vault-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Scope the larger formula and two-column layout to the Vault Shortcut panel. */
+.ve-handbook-shortcut > .ve-handbook-section-body { container-type: inline-size; }
+.ve-shortcut-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "primary";
+  gap: 12px;
+  min-width: 0;
+}
+.ve-shortcut-layout.ve-shortcut-with-copy { grid-template-areas: "primary" "copy"; }
+.ve-shortcut-primary { grid-area: primary; min-width: 0; }
+.ve-shortcut-formula {
+  box-sizing: border-box;
+  width: min(100%, 22rem);
+  background: #f4f7fb;
+  color: #0f172a;
+  border: 1px solid #dee6f1;
+  border-left: 3px solid #ffb703;
+  border-radius: 12px;
+  padding: .65rem .8rem;
+  font-size: clamp(1.25rem, 3cqi, 1.75rem);
+  min-width: 0;
+  max-width: 100%;
+  align-self: start;
+  text-align: center;
+  overflow-x: auto;
+}
+.ve-shortcut-formula:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+#vault-list .ve-handbook-section-body .ve-shortcut-formula .ve-solution-line { font-size: inherit !important; }
+.ve-shortcut-formula mjx-container { font-size: inherit; }
+.ve-shortcut-formula .ve-standalone-equation { margin: .22rem 0; }
+#vault-list .ve-handbook-section-body .ve-shortcut-example { margin: .55rem 0 0; overflow-wrap: anywhere; }
+.ve-shortcut-copy { grid-area: copy; min-width: 0; }
+.ve-shortcut-copy > * + * { margin-top: .7rem; }
+#tab-vault #vault-list .ve-handbook-section-body .ve-shortcut-label { font-weight: 700; color: #dce8f8; margin-bottom: .22rem; }
+@container (min-width: 560px) {
+  .ve-shortcut-layout.ve-shortcut-with-copy {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-areas: "primary copy";
+    gap: 20px;
+  }
+  .ve-shortcut-copy { border-inline-start: 1px solid #29415d; padding-inline-start: 16px; }
+}
+/* Keep worked equations distinct from notes without shrinking their math. */
+#tab-vault [data-ve-practice-panel] [data-ve-worked-steps] { margin: .7rem 0 .15rem; }
+#tab-vault [data-ve-practice-panel] [data-ve-worked-steps] > div { margin: 0 0 .65rem; }
+#tab-vault [data-ve-practice-panel] [data-ve-worked-steps] dt { font-size: .82rem; color: #aebcd0; }
+#tab-vault [data-ve-practice-panel] [data-ve-worked-steps] dd { margin-inline-start: 0; }
+#tab-vault [data-ve-practice-panel] [data-ve-worked-steps] math,
+#tab-vault [data-ve-practice-panel] [data-ve-equation-rows] { font-size: clamp(1.0625rem, 2vw, 1.25rem); line-height: 1.55; }
+
+
+/* Compact calculator section without changing the equation or keystrokes. */
+#tab-vault #vault-list .ve-solve-compact .ve-handbook-note { margin: 3px 0 4px; }
+#tab-vault #vault-list .ve-solve-compact .ve-handbook-input { padding: 6px 10px; margin: 3px 0; }
+#tab-vault #vault-list .ve-solve-compact .ve-solve-meta { margin: 4px 0 0; gap: 6px 14px; }
+#tab-vault #vault-list .ve-solve-compact .ve-solve-keys { padding: 0; margin-top: 6px; border-top: 1px solid #344860; }
+#tab-vault #vault-list .ve-solve-compact .ve-solve-keys summary { cursor: pointer; padding: 5px 0; color: #ffd073; font-size: 13px; font-weight: 650; min-height: 32px; display: list-item; }
+#tab-vault #vault-list .ve-solve-compact .ve-solve-model { display: flex; flex-wrap: wrap; column-gap: 8px; font-size: 13px; line-height: 1.5; margin-bottom: 3px; }
+@media (pointer: coarse) {
+  #tab-vault #vault-list .ve-solve-compact .ve-solve-keys summary { min-height: 44px; padding-block: 11px; }
+}
+
+
+/* Readable hierarchy for the SOLVE panel only. Keep calculator syntax literal. */
+#tab-vault #vault-list .ve-handbook-solve { --ve-solve-heading: 17px; --ve-solve-question: 16px; --ve-solve-equation: 18px; --ve-solve-body: 15px; --ve-solve-support: 14px; }
+#tab-vault #vault-list .ve-handbook-solve > summary { font-size: var(--ve-solve-heading) !important; line-height: 1.4 !important; }
+#tab-vault #vault-list .ve-handbook-solve .ve-solve-condition {
+  margin: 1px 0 8px; color: #f1f6fc; font-size: var(--ve-solve-question);
+  font-weight: 600; line-height: 1.45; overflow-wrap: anywhere;
+}
+#tab-vault #vault-list .ve-handbook-solve .ve-computation-label { font-size: var(--ve-solve-support) !important; color: #b7c5d7; }
+#tab-vault #vault-list .ve-handbook-solve .ve-handbook-input,
+#tab-vault #vault-list .ve-handbook-solve .ve-handbook-input .ve-calculator-input { font-size: var(--ve-solve-equation) !important; line-height: 1.45; }
+#tab-vault #vault-list .ve-handbook-solve .ve-solve-meta,
+#tab-vault #vault-list .ve-handbook-solve .ve-solve-model { font-size: var(--ve-solve-body) !important; line-height: 1.5; }
+#tab-vault #vault-list .ve-handbook-solve .ve-solve-meta small { font-size: .92em; }
+#tab-vault #vault-list details.ve-handbook-solve .ve-solve-compact details.ve-solve-keys > summary { font-size: var(--ve-solve-body) !important; line-height: 1.4; }
+#tab-vault #vault-list .ve-handbook-solve .ve-handbook-note,
+#tab-vault #vault-list .ve-handbook-solve .ve-handbook-note a { font-size: var(--ve-solve-support) !important; line-height: 1.45 !important; }
+@media (min-width: 1024px) {
+  #tab-vault #vault-list .ve-handbook-solve { --ve-solve-heading: 19px; --ve-solve-question: 18px; --ve-solve-equation: 20px; --ve-solve-body: 16px; --ve-solve-support: 14px; }
+}
+
+/* One reading scale for the Vault hub, handbook and study tools. */
+#tab-vault {
+  --ve-vault-title: 22px;
+  --ve-vault-section: 17px;
+  --ve-vault-body: 16px;
+  --ve-vault-control: 15px;
+  --ve-vault-support: 14px;
+  --ve-vault-equation: 19px;
+}
+@media (min-width: 1024px) {
+  #tab-vault {
+    --ve-vault-title: 24px;
+    --ve-vault-section: 18px;
+    --ve-vault-body: 17px;
+    --ve-vault-control: 16px;
+    --ve-vault-equation: 21px;
+  }
+}
+#tab-vault .ve-page-heading h2 { font-size: var(--ve-vault-title); }
+#tab-vault .ve-page-heading p,
+#tab-vault .ve-inline-info p { font-size: var(--ve-vault-support); line-height: 1.55; }
+#tab-vault #ve-vault-menu .ve-hub-group > h3,
+#tab-vault #ve-vault-menu .ve-hub-grid > button > strong,
+#tab-vault #ve-vault-back h3,
+#tab-vault #ve-vault-engineering .ve-eng-heading,
+#tab-vault #ve-hub-caltech > summary { font-size: var(--ve-vault-section); line-height: 1.4; }
+#tab-vault #ve-vault-menu .ve-hub-grid > button > p,
+#tab-vault #ve-vault-menu .ve-hub-grid > button > #ve-eng-access,
+#tab-vault #vault-count-badge,
+#tab-vault #ve-handbook-current,
+#tab-vault #ve-vault-engineering .ve-eng-heading > span,
+#tab-vault #ve-vault-engineering label,
+#tab-vault #ve-vault-engineering .ve-eng-label,
+#tab-vault #ve-vault-engineering .ve-eng-power-row { font-size: var(--ve-vault-support) !important; line-height: 1.45; }
+#tab-vault .ve-vault-subjects,
+#tab-vault #ve-vault-type-filters,
+#tab-vault #ve-unit-tabs { flex-wrap: wrap; }
+#tab-vault :is(.vault-cat-btn,.vault-type-btn,.ve-vault-filters button,#ve-vault-back button,
+               .ve-vault-related-link,.ve-handbook-pager button,.ve-eng-action,#ve-vault-exam-topics,
+               #ve-unit-tabs button,#ve-unit-categories button,[data-ve-practice-action],
+               [data-ve-practice-panel] button) {
+  min-height: 44px; max-width: 100%; font-size: var(--ve-vault-control) !important; line-height: 1.4;
+  white-space: normal; overflow-wrap: anywhere;
+}
+#tab-vault :is(input,select) { font-size: 16px !important; min-height: 44px; min-width: 0; max-width: 100%; }
+#tab-vault .ve-vault-filters :is(label,button) { font-size: var(--ve-vault-control) !important; }
+#tab-vault .ve-handbook-nav > summary,
+#tab-vault .ve-handbook-group > summary,
+#tab-vault .ve-handbook-entry,
+#tab-vault .ve-handbook-pager > span { font-size: var(--ve-vault-control); line-height: 1.45; }
+#tab-vault .ve-handbook-group > summary { min-height: 44px; overflow-wrap: anywhere; }
+#tab-vault #vault-list h4 { font-size: var(--ve-vault-title) !important; line-height: 1.25; overflow-wrap: anywhere; }
+#tab-vault #vault-list :is([class~="text-[9px]"],[class~="text-[10px]"]) {
+  font-size: var(--ve-vault-support) !important; line-height: 1.4;
+}
+#tab-vault #vault-list .ve-handbook-section:not(.ve-handbook-solve) > summary {
+  font-size: var(--ve-vault-section) !important; min-height: 44px;
+}
+#tab-vault #vault-list :is(.ve-theory-answer,.ve-theory-trap,.ve-vault-study-copy,.ve-vault-study-copy .ve-solution-line,
+  .ve-handbook-section:not(.ve-handbook-solve) .ve-handbook-section-body,
+  .ve-handbook-section:not(.ve-handbook-solve) .ve-handbook-section-body p,
+  .ve-handbook-section:not(.ve-handbook-solve) .ve-handbook-section-body .ve-solution-line,
+  .ve-computation-value,.ve-computation-value .ve-solution-line,[data-ve-practice-panel] p,
+  [data-ve-practice-panel] dd,#ve-handbook-empty) {
+  font-size: var(--ve-vault-body) !important; line-height: 1.55 !important;
+}
+#tab-vault #vault-list :is(.ve-handbook-note,.ve-handbook-note a,.ve-computation-label,
+    .ve-vault-reference,.ve-vault-reference > summary,.ve-vault-reference p,.ve-vault-reference a,
+    [data-ve-worked-steps] dt) { font-size: var(--ve-vault-support) !important; line-height: 1.45 !important; }
+#tab-vault #vault-list .ve-vault-reference > summary { min-height: 36px; }
+@media (pointer: coarse) { #tab-vault #vault-list .ve-vault-reference > summary { min-height: 44px; } }
+#tab-vault #vault-list [data-ve-practice-panel] summary {
+  font-size: var(--ve-vault-section) !important; padding-block: 8px; min-height: 44px;
+}
+#tab-vault #vault-list .math-sheet-box.ve-centered-formula { font-size: var(--ve-vault-equation) !important; }
+#tab-vault #vault-list .ve-shortcut-formula .ve-solution-line { font-size: inherit !important; }
+#tab-vault #vault-list .ve-handbook-section:not(.ve-handbook-solve) .ve-handbook-input,
+#tab-vault #worked-solutions-list .math-sheet-box { font-size: var(--ve-vault-equation) !important; }
+#tab-vault #worked-solutions-list :is(.ve-saved-question,.ve-solution-line,.ve-calculator-input,.text-slate-300:not(button)),
+#tab-vault :is(#ve-vault-notation,#ve-vault-convert,#ve-vault-engineering) :is(p,label,.ve-eng-result),
+#tab-vault #ve-prefix-reference table { font-size: var(--ve-vault-body) !important; line-height: 1.55; }
+#tab-vault #worked-solutions-list .uppercase,
+#tab-vault #ve-eng-power .ve-eng-power-row { font-size: var(--ve-vault-support); }
+#tab-vault #vault-list [data-ve-practice-panel],
+#tab-vault #vault-list :is(.ve-theory-answer,.ve-theory-trap,.ve-vault-study-copy),
+#tab-vault .ve-handbook-group { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+/* Keep legacy powers readable even without MathJax, including at phone widths. */
+.ve-quiz-power { display: inline; }
+.ve-quiz-power > sup { font-size: .75em; vertical-align: super; line-height: 0; position: static; }

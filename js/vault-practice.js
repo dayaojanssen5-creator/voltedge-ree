@@ -13,6 +13,114 @@
  const v=await r.json();if(!r.ok)throw Error(v?.error||'Practice unavailable');return v;
  }
  function add(p,tag,t,cls){const e=document.createElement(tag);e.textContent=t??'';if(cls)e.className=cls;p.append(e);return e;}
+ function typeset(e){
+ if(/\\\(|\\\[|\$\$/.test(e.textContent)&&typeof typesetMath==='function')typesetMath(e);
+ return e;
+ }
+ function readable(x){
+ if(typeof x==='string'||typeof x==='number')return String(x);
+ if(Array.isArray(x))return x.map(readable).filter(Boolean).join('\n');
+ if(!x||typeof x!=='object')return '';
+ const body=readable(x.value??x.text??x.step??x.content??x.expression??x.formula??x.solution??x.keys??x.sequence??Object.entries(x).filter(([k])=>k!=='label').map(([,v])=>v));
+ const label=typeof x.label==='string'?x.label.trim():'';
+ return body&&label?label+': '+body:body||label;
+ }
+ // Format only short, unambiguous equality chains; prose, TeX and calculator input stay literal.
+ function equationRows(p,text,cls){
+ const s=String(text??''),parts=s.trim().split(/([=≈])/);
+ if(parts.length<5||parts.length>11||s.length>180||!/^[\p{L}][\p{L}\p{N}_₀-₉′]{0,8}$/u.test(parts[0]?.trim()??'')||
+    !parts.every((part,i)=>i%2||(/^[\p{L}\p{N}₀-₉⁻⁺²³()\[\]+−×·÷*/√π.,%°Ωµμ\$ \-]+$/u.test(part.trim())&&part.trim()))||
+    !parts.slice(2).filter((_,i)=>i%2===0).every(part=>/\d/.test(part)&&!/[ ]+\p{L}{3,}/u.test(part))){
+ return typeset(add(p,'p',s,cls+' whitespace-pre-wrap [overflow-wrap:anywhere]'));
+ }
+ const block=add(p,'div','','space-y-1 '+cls);block.dataset.veEquationRows='';
+ const lhs=parts[0].trim();
+ for(let i=1;i<parts.length;i+=2){
+ const row=add(block,'div','','min-w-0 [overflow-wrap:anywhere]');
+ if(i===1&&/^[RC][ps]$/.test(lhs)){add(row,'span',lhs[0]);add(row,'sub',lhs[1]);}
+ else if(i===1)add(row,'span',lhs);
+ add(row,'span',(i===1?' ':'')+parts[i]+' '+parts[i+1].trim());
+ }
+ return block;
+ }
+ const ns='http://www.w3.org/1998/Math/MathML';
+ function nativeStep(text){
+ const m=text.match(/^\$\$([\s\S]+)\$\$$|^\\\(([\s\S]+)\\\)$/);
+ if(!m||!globalThis.MathMLElement)return null;
+ const input=m[1]??m[2];let i=0;
+ const glyph={alpha:'α',Delta:'Δ',rho:'ρ',eta:'η',Omega:'Ω',pi:'π',times:'×',approx:'≈',cdot:'·'};
+ const node=(name,txt)=>{const e=document.createElementNS(ns,name);if(txt)e.textContent=txt;return e;};
+ const spaces=()=>{while(/\s/.test(input[i]??''))i++;};
+ const group=(depth=0)=>{
+ if(depth>12)throw Error();
+ const out=node('mrow');
+ while(i<input.length&&input[i]!=='}'){
+ spaces();if(i===input.length||input[i]==='}')break;
+ let a=atom(depth+1,true);if(!a)continue;
+ if(input[i]==='_'||input[i]==='^'){
+ const sub=input[i++]==='_', x=atom(depth+1);
+ if(!x)throw Error();
+ const script=node(sub?'msub':'msup');script.append(a,x);a=script;
+ }
+ out.append(a);
+ }
+ return out;
+ };
+ function atom(depth,wide=false){
+ if(depth>12)throw Error();
+ spaces();const c=input[i++];
+ if(c==='{'){const a=group(depth+1);if(input[i++]!=='}')throw Error();return a;}
+ if(c==='\\'){
+ if(input[i]===' '){i++;return node('mspace');}
+ const cmd=input.slice(i).match(/^[a-zA-Z]+/)?.[0];if(!cmd)throw Error();i+=cmd.length;
+ if(cmd==='left'||cmd==='right'||cmd==='rm'||cmd==='quad')return null;
+ if(cmd==='frac'||cmd==='sqrt'||cmd==='mathrm'){
+ const a=atom(depth+1);if(!a)throw Error();if(cmd==='mathrm'){a.setAttribute('mathvariant','normal');return a;}
+ const el=node(cmd==='frac'?'mfrac':'msqrt');el.append(a);
+ if(cmd==='frac'){const b=atom(depth+1);if(!b)throw Error();el.append(b);}
+ return el;
+ }
+ if(Object.hasOwn(glyph,cmd))return node(['times','approx','cdot'].includes(cmd)?'mo':'mi',glyph[cmd]);
+ throw Error();
+ }
+ if(/[a-zA-Z]/.test(c??''))return node('mi',c);
+ if(/\d/.test(c??'')){const tail=wide?(input.slice(i).match(/^\d*(?:\.\d+)?/)?.[0]??''):'';i+=tail.length;return node('mn',c+tail);} // \frac16 consumes one token per argument
+ if(/[+×−.,=()/−-]/.test(c??''))return node('mo',c);
+ throw Error();
+ }
+ try{const math=node('math'),row=group();if(i!==input.length||!row.children.length)return null;math.append(row);return math;}catch{return null;}
+ }
+ function workedExample(p,v){
+ const rows=v.workedSteps;
+ // Render the entire vetted worked solution, or use the complete original summary. Never show a partial derivation.
+ if(Array.isArray(rows)&&rows.length>0&&rows.length<=10&&rows.every(r=>typeof r?.label==='string'&&r.label.trim()&&typeof r.value==='string'&&r.value.trim())){
+ const converted=rows.map(r=>/^\s*(?:\$\$|\\\(|\\\[)/.test(r.value)?nativeStep(r.value.trim()):r.value);
+ if(converted.every(Boolean)){
+ const list=add(p,'dl','','mt-3 space-y-3 text-sm text-slate-200');list.dataset.veWorkedSteps='';
+ rows.forEach((r,i)=>{
+ const row=add(list,'div','','border-l-2 border-slate-700 pl-3');
+ add(row,'dt',r.label,'font-bold text-xs text-slate-300');
+ const val=add(row,'dd',typeof converted[i]==='string'?converted[i]:'','mt-1 min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]');
+ if(typeof converted[i]!=='string'){
+ val.classList.add('overflow-x-auto');
+ val.append(converted[i]);
+ }
+ });
+ return;
+ }
+ }
+ equationRows(p,v.solution,'mt-3 text-sm text-slate-200');
+ }
+ function practiceExplanation(p,x){
+ const style='text-sm text-slate-200';
+ if(typeof x==='string'){equationRows(p,x,style);return;}
+ for(const key of ['solution','formula','steps','calTech']){
+ const value=readable(x?.[key]);if(!value)continue;
+ if(key==='calTech'){add(p,'p',value,style+' whitespace-pre-wrap [overflow-wrap:anywhere]');continue;}
+ if(key==='steps'){typeset(add(p,'p',value,style+' whitespace-pre-wrap [overflow-wrap:anywhere]'));continue;}
+ equationRows(p,value,style);
+ }
+ }
  function btn(p,t,fn){const b=add(p,'button',t,'rounded-lg border border-slate-600 px-3 py-2 text-sm text-slate-100');b.type='button';b.onclick=fn;return b;}
  async function open(trigger,action){
  const root=trigger.closest('[data-ve-practice-root]'),p=root?.querySelector('[data-ve-practice-panel]');if(!p||!veCanUsePractice())return;
@@ -23,11 +131,11 @@
  function error(e){if(!alive())return;header();add(p,'p',e.message,'text-sm text-amber-300');btn(p,'Retry',()=>open(trigger,action));}
  function render(v){
  if(!alive())return;header();
- if(action==='sample'){if(!v){add(p,'p','Worked example is awaiting approval.','text-sm text-slate-300');return;}add(p,'p',v.question,'text-sm text-slate-100 whitespace-pre-wrap');const d=add(p,'details','');add(d,'summary','Show worked solution','text-sm font-bold text-emerald-300 cursor-pointer');add(d,'p',v.solution,'text-sm text-slate-200 whitespace-pre-wrap');return;}
+ if(action==='sample'){if(!v){add(p,'p','Worked example is awaiting approval.','text-sm text-slate-300');return;}typeset(add(p,'p',v.question,'text-sm text-slate-100 whitespace-pre-wrap'));const d=add(p,'details','');add(d,'summary','Show worked solution','text-sm font-bold text-emerald-300 cursor-pointer');d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('[data-ve-worked-content]')){const c=add(d,'div','');c.dataset.veWorkedContent='';workedExample(c,v);}});return;}
  if(!v?.attempt){add(p,'p',v?.reason||'No active practice.','text-sm text-slate-300');return;}
- add(p,'p',v.question,'text-sm font-semibold text-slate-100 whitespace-pre-wrap');const locked=Number.isInteger(v.selected);
- v.choices.forEach((choice,i)=>{const b=btn(p,String.fromCharCode(65+i)+'. '+choice,async()=>{p.querySelectorAll('button').forEach(x=>x.disabled=true);try{render(await request({action:'answer',attempt:v.attempt,choice:i},uid));}catch(e){error(e);}});b.classList.add('block','w-full','text-left');b.disabled=locked;if(locked&&i===v.correctIndex)b.classList.add('border-emerald-500');if(locked&&i===v.selected&&i!==v.correctIndex)b.classList.add('border-red-500');});
- if(locked){add(p,'p',v.selected===v.correctIndex?'Correct':'Review the correct answer','text-sm font-bold text-emerald-300');const x=v.explanation;add(p,'p',typeof x==='string'?x:[x?.solution,x?.formula,x?.steps,x?.calTech].filter(Boolean).map(y=>typeof y==='string'?y:JSON.stringify(y)).join('\n\n'),'text-sm text-slate-200 whitespace-pre-wrap');btn(p,'Next practice',()=>open(trigger,'start'));}
+ typeset(add(p,'p',v.question,'text-sm font-semibold text-slate-100 whitespace-pre-wrap'));const locked=Number.isInteger(v.selected);
+ v.choices.forEach((choice,i)=>{const b=btn(p,String.fromCharCode(65+i)+'. '+choice,async()=>{p.querySelectorAll('button').forEach(x=>x.disabled=true);try{render(await request({action:'answer',attempt:v.attempt,choice:i},uid));}catch(e){error(e);}});b.classList.add('block','w-full','text-left');typeset(b);b.disabled=locked;if(locked&&i===v.correctIndex)b.classList.add('border-emerald-500');if(locked&&i===v.selected&&i!==v.correctIndex)b.classList.add('border-red-500');});
+ if(locked){add(p,'p',v.selected===v.correctIndex?'Correct':'Review the correct answer','text-sm font-bold text-emerald-300');practiceExplanation(p,v.explanation);btn(p,'Next practice',()=>open(trigger,'start'));}
  }
  p.hidden=false;header();add(p,'p','Loading practice…','text-sm text-slate-300');
  try{render(await request({action,...args},uid));}catch(e){error(e);}

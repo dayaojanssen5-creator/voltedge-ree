@@ -5,6 +5,43 @@
   const ownerMatches=u=>!!u&&uid()===u;
   const use=u=>!!u&&!veHasUnfinishedCloudQuiz(u.dailyItems,u.dailyAnswers);
   function add(parent,tag,value,cls){const el=document.createElement(tag);el.className=cls||'';if(value!=null)el.textContent=value;parent.append(el);return el;}
+  // Display legacy carets as real superscripts; never parse question data as HTML.
+  // Protect existing TeX and leave unrecognized syntax and calculator inputs unchanged.
+  function showMath(element, value){
+    const source=String(value??'');if(!source.includes('^'))return element;
+    const inline=/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+\$)/g;
+    let changed=false;
+    const nodes=[];
+    for(const [i,part] of source.split(inline).entries()){
+      if(i%2){nodes.push(part);continue;}
+      const start=/[\p{L}\p{N})\]}]\^/gu;
+      let at=0,m;
+      while((m=start.exec(part))){
+        const from=start.lastIndex;
+        let end=from, exponent;
+        if(part[from]==='('){
+          let depth=1;
+          for(end=from+1;end<part.length&&depth;end++){
+            if(part[end]==='(')depth++;
+            if(part[end]===')')depth--;
+            if(part[end]==='\n')break;
+          }
+          if(depth===0)exponent=part.slice(from+1,end-1);
+        }else{
+          exponent=part.slice(from).match(/^[+−-]?(?:\d+(?:\.\d+)?|\p{L}(?!\p{L}))/u)?.[0];
+          end=from+(exponent?.length||0);
+        }
+        if(!exponent||!/[\p{L}\p{N}]/u.test(exponent)||!/^[\p{L}\p{N} .+−\-×*\/÷()]+$/u.test(exponent))continue;
+        const base=add(document.createDocumentFragment(),'span',m[0].slice(0,-1),'ve-quiz-power');
+        add(base,'sup',exponent);
+        nodes.push(part.slice(at,m.index),base);at=end;start.lastIndex=end;changed=true;
+      }
+      nodes.push(part.slice(at));
+    }
+    if(changed)element.replaceChildren(...nodes);
+    return element;
+  }
+  function addMath(parent,tag,value,cls){return showMath(add(parent,tag,value,cls),value);}
   function button(parent,label,fn,disabled=false){const b=add(parent,'button',label,'rounded-lg border border-[#1E3A5F] bg-[#0A192F] px-3 py-2 text-sm font-semibold text-slate-200');b.type='button';b.disabled=disabled;b.onclick=fn;return b;}
   function status(message){const el=$('ve-quiz-eval-note');if(el)el.textContent=message;}
   async function request(body,u=uid()){
@@ -72,11 +109,12 @@
     for(const q of state.items||[]){
       const card=add(list,'article',null,'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3');
       add(card,'p','Question '+q.position+' · '+q.topic+' · '+q.kind+' · '+q.difficulty,'text-sm text-amber-300 font-semibold');
-      add(card,'p',q.prompt,'text-base text-white leading-relaxed whitespace-pre-wrap break-words');
+      addMath(card,'p',q.prompt,'text-base text-white leading-relaxed whitespace-pre-wrap break-words');
       const choices=add(card,'div',null,'grid gap-2');choices.id='exercise-choices-'+q.position;
       const answered=Number.isInteger(q.selected);
       for(const [i,value] of q.choices.entries()){
-        const b=button(choices,String.fromCharCode(65+i)+'. '+value,()=>answer(q.position,i),answered||busy||state.completed);
+        const b=button(choices,String.fromCharCode(65+i)+'. '+value,e=>answer(q.position,i,e.currentTarget),answered||busy||state.completed);
+        showMath(b,String.fromCharCode(65+i)+'. '+value);
         b.className='text-left w-full rounded-lg border px-3 py-3 text-sm leading-relaxed break-words '+(answered&&i===q.correctIndex?'border-emerald-500 text-emerald-200 bg-emerald-500/10':answered&&i===q.selected?'border-rose-500 text-rose-200 bg-rose-500/10':'border-[#1E3A5F] text-slate-200 bg-[#0A192F]');
       }
       if(answered){
@@ -84,10 +122,10 @@
         const d=add(card,'details',null,'border-t border-[#1E3A5F] pt-2');d.open=expanded.has(q.position);
         add(d,'summary','View answer and solution','cursor-pointer text-sm font-semibold text-amber-300');
         const ex=q.explanation||{};
-        if(ex.formula)add(d,'p','Formula: '+ex.formula,'text-sm text-amber-200 mt-2 whitespace-pre-wrap break-words');
-        add(d,'p',ex.solution||'','text-sm text-slate-200 leading-relaxed whitespace-pre-wrap break-words mt-2');
-        add(d,'p','Final answer: '+q.choices[q.correctIndex],'text-sm text-emerald-300 font-semibold mt-2');
-        if(ex.commonTrap)add(d,'p','Common mistake: '+ex.commonTrap,'text-sm text-amber-200 mt-2');
+        if(ex.formula)addMath(d,'p','Formula: '+ex.formula,'text-sm text-amber-200 mt-2 whitespace-pre-wrap break-words');
+        addMath(d,'p',ex.solution||'','text-sm text-slate-200 leading-relaxed whitespace-pre-wrap break-words mt-2');
+        addMath(d,'p','Final answer: '+q.choices[q.correctIndex],'text-sm text-emerald-300 font-semibold mt-2');
+        if(ex.commonTrap)addMath(d,'p','Common mistake: '+ex.commonTrap,'text-sm text-amber-200 mt-2');
         if(ex.calTech?.input)add(d,'p','Calculator input: '+ex.calTech.input+' · '+(ex.calTech.mode||'')+(ex.calTech.verification?' · '+ex.calTech.verification:''),'text-sm text-slate-300 mt-2');
         d.ontoggle=()=>{if(d.open){expanded.add(q.position);typesetMath(d);}else expanded.delete(q.position);};
       }
@@ -99,9 +137,20 @@
     if(state.completed)button(list,'Choose another set',picker,busy);
     typesetMath(list);
   }
-  async function run(body){
+  function showPendingAnswer(selected){
+    const list=$('exercise-questions-list');
+    if(!list||!selected||!list.contains(selected))return false;
+    selected.classList.remove('border-[#1E3A5F]','bg-[#0A192F]');
+    selected.classList.add('border-sky-400','bg-sky-500/10');
+    for(const b of list.querySelectorAll('button'))b.disabled=true;
+    const saving=add(selected.parentElement,'p','Saving your answer…','text-sm text-sky-200');
+    saving.setAttribute('role','status');
+    status('Saving your answer…');
+    return true;
+  }
+  async function run(body,pendingButton=null){
     if(busy||!uid())return null;
-    const u=uid(),g=generation;let failure=null;busy=true;render();
+    const u=uid(),g=generation;let failure=null;busy=true;if(!showPendingAnswer(pendingButton))render();
     try{
       const data=await request(body,u);
       if(g!==generation||!ownerMatches(u))return null;
@@ -125,7 +174,7 @@
   async function start(subject,type){if(locked()){showToast('Finish the current set first.');return;}lastSubject=subject;lastType=type;await run({action:'start',subject,type,page:1});}
   async function newSet(){if(locked())return showToast('Finish the current set first.');if(!lastSubject)return picker();return start(lastSubject,lastType);}
   async function go(page){if(!state?.attempt||page<1||page>10)return;await run({action:'page',attempt:state.attempt,page});$('exercise-deck-header-card')?.scrollIntoView({block:'start',behavior:'auto'});}
-  async function answer(position,choice){if(!locked())return;await run({action:'answer',attempt:state.attempt,page:state.page,position,choice});}
+  async function answer(position,choice,selected){if(!locked())return;await run({action:'answer',attempt:state.attempt,page:state.page,position,choice},selected);}
   async function refreshStats(force=false){
     if(!uid())return;
     const u=uid(),g=generation;

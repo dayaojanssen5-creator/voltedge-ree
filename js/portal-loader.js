@@ -15,16 +15,16 @@
   globalThis.veEnsureVault=()=>{
     if(vaultPromise)return vaultPromise;
     vaultPromise=Promise.all([
-      loadScript('/data/vault.js?v=preflight-3'),
+      loadScript('/data/vault.js?v=release-vault-quiz-1218'),
       ...['ee','esas','math'].map(cat=>loadScript('/data/formula-guides/'+cat+'.js?v=persistent-timer-1')),
-      loadScript('/js/formula-guide-renderer.js?v=persistent-timer-1'),loadScript('/js/vault-practice.js?v=release-readable-1')
+      loadScript('/js/formula-guide-renderer.js?v=persistent-timer-1'),loadScript('/js/vault-practice.js?v=release-vault-quiz-1218')
     ]).then(()=>{globalThis.veVaultReady=true;}).catch(error=>{vaultPromise=null;throw error;});
     return vaultPromise;
   };
   try{
     await loadScript('/js/scan-access.js?v=owner-scan-lock-1');
-    await loadScript('/js/secure-quiz.js?v=release-readable-1');
-    await loadScript('/js/app.js?v=auth-mobile-zoom-1');
+    await loadScript('/js/secure-quiz.js?v=release-vault-quiz-1218');
+    await loadScript('/js/app.js?v=vault-formatting-5');
     // Optional modules cannot prevent sign-in or Home from rendering.
     for(const [src,ready] of [
       ['/js/owner-users.js',()=>{}],

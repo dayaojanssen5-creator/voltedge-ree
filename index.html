@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/main.css?v=auth-mobile-zoom-1">
+  <link rel="stylesheet" href="/css/main.css?v=release-vault-quiz-1218">
   <link rel="stylesheet" href="/css/study-refinement.css?v=2">
 
 
@@ -142,11 +142,11 @@
                 </select>
               </div>
               <div class="rounded-xl border border-[#1E3A5F] bg-[#0A192F] p-3 space-y-2">
-                <div class="flex gap-2 items-start">
+                <div class="ve-reg-agreement-row">
                   <input id="reg-terms-agree" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 accent-amber-400" aria-describedby="reg-terms-note">
                   <label for="reg-terms-agree" class="text-xs text-slate-200">I have read and agree to the Terms of Use and acknowledge the Privacy Notice.</label>
                 </div>
-                <div class="flex gap-3 pl-6 text-xs"><button type="button" onclick="openLegalModal('terms')" class="text-amber-300 underline">Terms of Use</button><button type="button" onclick="openLegalModal('privacy')" class="text-sky-300 underline">Privacy Notice</button></div>
+                <div class="flex flex-wrap gap-x-3 gap-y-2 pl-6 text-xs"><button type="button" onclick="openLegalModal('terms')" class="text-amber-300 underline">Terms of Use</button><button type="button" onclick="openLegalModal('privacy')" class="text-sky-300 underline">Privacy Notice</button></div>
                 <p id="reg-terms-note" class="text-[10px] text-slate-400 pl-6">Required to create an account. Your statutory privacy rights remain unaffected.</p>
               </div>
               <button id="reg-send-pin-btn" type="button" onclick="triggerRegisterPinSend(event)" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition disabled:opacity-60">
@@ -1054,7 +1054,7 @@
       </div>
     </div>
   </dialog>
-  <script src="/js/portal-loader.js?v=auth-mobile-zoom-1"></script>
+  <script src="/js/portal-loader.js?v=release-vault-quiz-1218"></script>
 <dialog id="ve-exam-topics-dialog" aria-labelledby="ve-exam-topics-title" style="background:#112240;color:white;border:1px solid #d5aa42;border-radius:16px;padding:20px;width:min(92vw,640px);max-height:85vh;overflow:auto;margin:auto"><form method="dialog"><button class="text-sky-300 text-sm">← Back</button></form><h2 id="ve-exam-topics-title" class="text-amber-400 font-bold text-lg text-center my-3">Possible PRC Exam Topics</h2><p class="text-xs text-slate-300 mb-4">Study topic overview — historical frequency rankings are not yet verified.</p><h3 class="text-amber-300 font-semibold mt-4">Professional EE</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Electrical fundamentals</li><li>DC circuits</li><li>AC circuits</li><li>Three-phase circuits</li><li>Transformers</li><li>Electrical machines</li><li>Power systems</li><li>Protection</li></ul><h3 class="text-amber-300 font-semibold mt-4">Mathematics</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Algebra</li><li>Trigonometry</li><li>Geometry</li><li>Complex numbers</li><li>Matrices</li><li>Calculus</li><li>Differential equations</li><li>Probability and statistics</li></ul><h3 class="text-amber-300 font-semibold mt-4">ESAS</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Physics</li><li>Chemistry</li><li>Engineering materials</li><li>Mechanics</li><li>Fluid mechanics</li><li>Thermodynamics</li><li>Electronics</li><li>Engineering economics</li><li>Electrical code and ethics</li></ul><details class="mt-4"><summary class="text-sky-300 cursor-pointer text-sm">PRC reference</summary><a href="https://www.prc.gov.ph/" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline text-xs">Official PRC website</a><p class="text-xs text-slate-400">Exact REE coverage reference pending verification.</p></details></dialog>
 </body>
 </html>
