@@ -13,7 +13,7 @@ const calc=rows=>{
  assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);
 };
 const records=batch=>screenPythonPlans(pythonRequests(batch.flatMap(x=>{const p=mathSourcePlan(x);return p?[{batchId:x.id,itemType:'FORMULA',pythonPlan:p}]:[]}),batch,choices),batch).accepted;
-test('existing 45 Mathematics numerical questions: 44 source-matched scalar calculations, independent answer keys',()=>{
+test('existing 45 Mathematics numerical questions: 45 source-matched scalar and complex calculations, independent answer keys',()=>{
  const batch=[],key=new Map();
  for(const s of 'ABC'){
   const rows=JSON.parse(readFileSync(new URL('./fixtures/v3-stage2-'+s+'-questions.json',import.meta.url)));
@@ -22,8 +22,8 @@ test('existing 45 Mathematics numerical questions: 44 source-matched scalar calc
   for(const a of answers)key.set(a.id,a.key);
  }
  assert.equal(batch.length,45);
- const plans=records(batch);assert.equal(plans.length,44);
- assert.deepEqual(batch.filter(q=>!plans.some(p=>p.id===q.id)).map(q=>q.id),['S2B-47']);
+ const plans=records(batch);assert.equal(plans.length,45);
+ assert.deepEqual(batch.filter(q=>!plans.some(p=>p.id===q.id)).map(q=>q.id),[]);
  for(const r of plans)assert.equal(directPlanSubject(r.plan),'MATH');
  for(const r of calc(plans)){assert.equal(r.status,'unique-match',r.id);assert.equal(r.letter,key.get(r.id),r.id);}
 });
@@ -44,6 +44,7 @@ test('unfamiliar inputs: exact values, sign, fractions, units and reordered choi
  ['A sample consists of -3, 0, and 3. Find the sample variance, using denominator n−1.',['9','6','3','0'],'A'],
  ['Find the magnitude of (6+8i)/(2i).',['10','5','4','2'],'B'],
  ['Determine (6+9i)/(2+3i).',['3i','2','3','9'],'C'],
+ ['Find the product (2-3i)(4+5i).',['23-2i','-7+22i','23+2i','8-15i'],'A'],
  ['Find the perpendicular distance from point (0,0) to line 5x+12y−26=0.',['26','13','1','2'],'D'],
  ['Find the distance between points (-1,-2) and (2,2).',['5','7','3','4'],'A'],
  ['Find the slope of a line perpendicular to the line 2x+3y=1.',['-2/3','3/2','2/3','-3/2'],'B'],
@@ -95,4 +96,23 @@ test('transport ignores an incorrect math method and rejects wrong source',async
  const rows=records([q('a','If f(x)=x³, find f′(2).',['12','3','6','9'])]);
  const fetcher=async()=>({ok:true,json:async()=>({results:[{id:'a',model:'math_registered',method:'integral',value:12,unit:'1',status:'unique-match',letter:'A'}]})});
  const result=await pythonBatch(rows,{url:'https://test.vercel.app/api/python-v3',secret:'s'.repeat(36),fetcher});assert.equal(result.results.size,0);
+});
+
+test('eleven unfamiliar math wording variants preserve source evidence and answer accuracy',()=>{
+ const variants=[
+ ['Differentiate f(x)=2x³−x and evaluate the result at x=-1',['4','5','6','-5'],'B'],
+ ['Find the definite integral of x² between x=0 and x=3',['3','6','9','12'],'C'],
+ ['Calculate the determinant for matrix rows (2,5) and (4,1)',['22','18','-8','-18'],'D'],
+ ['Find the population variance for the numbers 0,2,4',['8/3','4','2','1'],'A'],
+ ['Calculate the distance from (0,0) to (5,12)',['12','13','17','5'],'B'],
+ ['Find term 9 of an arithmetic sequence with initial term 2 and difference -2',['-18','-16','-14','14'],'C'],
+ ['Find the number of unordered selections of 3 distinct members from 6 people',['120','15','18','20'],'D'],
+ ['From a rectangle of perimeter 36 m, find the largest possible area',['81 m²','36 m²','72 m²','144 m²'],'A'],
+ ['Compute a single Newton-Raphson step from x0=4 for f(x)=x²−20',['5','4.5','3.5','4'],'B'],
+ ['Compute the minimum over real x of x²+8x+10',['10','-4','-6','6'],'C'],
+ ['Calculate the product of (1+2i)(3−4i)',['11−2i','-5+2i','-5−2i','11+2i'],'D'],
+ ];
+ const batch=variants.map(([stem,opts],i)=>q('word'+i,stem+'.',opts));const plans=records(batch);
+ assert.equal(plans.length,batch.length,batch.filter(x=>!plans.some(p=>p.id===x.id)).map(x=>x.question).join('\n'));
+ for(const [i,r] of calc(plans).entries()){assert.equal(r.status,'unique-match',r.id);assert.equal(r.letter,variants[i][2],r.id);}
 });

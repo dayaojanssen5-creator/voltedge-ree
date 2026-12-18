@@ -496,3 +496,33 @@ test('fresh direct mathematics batch uses real local Python, makes no provider r
  assert.deepEqual(r.reply.problems.map(p=>p.answer),['A. -20','B. 3/28']);
  for(const p of r.reply.problems){assert.equal(p.subject,'MATH');assert.equal(p.verificationStatus,'python-direct-source-conditional');assert.equal(p.reviewRequired,true);assert.ok(p.formula);}
 });
+
+test('all 135 numerical benchmark items across EE, ESAS and Math route through true Python before any provider',async()=>{
+ const batch=[],key=new Map();
+ for(const set of 'ABC'){
+  const questions=JSON.parse(readFileSync(new URL('./fixtures/v3-stage2-'+set+'-questions.json',import.meta.url)));
+  for(const q of questions.filter(x=>x.kind==='FORMULA'))batch.push({...q,needsImage:false});
+  for(const a of JSON.parse(readFileSync(new URL('./fixtures/v3-stage2-'+set+'-key.json',import.meta.url))))key.set(a.id,a.key);
+ }
+ assert.equal(batch.length,135);
+ let total=0,providerCalls=0,processingMs=0;
+ for(let i=0;i<batch.length;i+=10){
+  const portion=batch.slice(i,i+10),start=performance.now();
+  const r=await run([],{typed:true,realPython:true,body:{quickAnswer:true,batchQuestions:portion}});
+  processingMs+=performance.now()-start;providerCalls+=r.seen.length;
+  assert.equal(r.status,200,JSON.stringify({ids:portion.map(q=>q.id),reply:r.reply}));
+  assert.equal(r.reply.pythonDirectComputed,portion.length);
+  assert.equal(r.reply.performanceV3.providerCalls,0);
+  assert.equal(r.reservations.length,0);
+  for(const p of r.reply.problems){
+   const q=portion.find(q=>q.id===p.batchId);assert.ok(q);
+   assert.equal(p.answer[0],key.get(q.id),q.id);assert.equal(p.subject,q.subject,q.id);
+   assert.equal(p.pythonInputEvidence.status,'source-matched',q.id);assert.equal(p.verificationStatus,'python-direct-source-conditional',q.id);
+   assert.equal(p.reviewRequired,true);assert.ok(p.steps,q.id);assert.equal(p.pythonCheck.status,'unique-match');
+   if(q.id==='S2B-47')assert.deepEqual(p.pythonCheck.complexValue,{real:14,imag:5});
+   total++;
+  }
+ }
+ assert.equal(total,135);assert.equal(providerCalls,0);
+ console.log('V3_ALL_SUBJECTS_LOCAL_DIRECT',JSON.stringify({total,providerCalls,processingMs:Math.round(processingMs)}));
+});

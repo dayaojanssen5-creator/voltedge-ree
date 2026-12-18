@@ -140,15 +140,98 @@ MATH_REFERENCE_TITLES = {
     'bisection_mid': 'Bisection root iteration',
     'linear_system_x': "Matrices: 2×2 Determinant, Inverse & Cramer's Rule",
 }
+# Read-only exact-topic references. Do not imply unsupported Vault coverage.
+ENGINEERING_REFERENCE_TITLES = {
+ 'series_parallel_current':'Series and parallel resistance',
+ 'three_phase_line_power':'Balanced Three-Phase Power (Line Values)',
+ 'pf_correction':'Power Factor Correction Capacitor kVAR',
+ 'transformer_efficiency':'Transformer Voltage Regulation & Efficiency',
+ 'rotor_frequency':'Synchronous Speed & Induction Motor Slip',
+ 'alternator_frequency':'Synchronous Speed & Induction Motor Slip',
+ 'back_emf':'DC Generator EMF & Motor Back-EMF',
+ 'series_rlc_current':'Series RLC impedance magnitude',
+ 'capacitor_energy':'Energy Stored in Inductor & Capacitor',
+ 'base_impedance':'Per-Unit Impedance Base Conversion',
+ 'bjt_emitter':'BJT Transistor Bias & Current Gain',
+ 'rc_charge_one_tau':'RC & RL First-Order Transient Response',
+ 'faraday_average':'Faraday induction and motional EMF',
+ 'current_divider':'Current divider (two parallel resistors)',
+ 'delta_line_current':'Balanced Three-Phase Power (Line Values)',
+ 'reflected_resistance':'Transformer EMF Equation & Turns Ratio',
+ 'induction_slip':'Synchronous Speed & Induction Motor Slip',
+ 'sync_speed':'Synchronous Speed & Induction Motor Slip',
+ 'generator_terminal':'DC Generator EMF & Motor Back-EMF',
+ 'rl_tau':'RC & RL First-Order Transient Response',
+ 'capacitive_reactance':'Series RLC impedance magnitude',
+ 'voltage_regulation':'Transformer Voltage Regulation & Efficiency',
+ 'per_unit_impedance':'Per-Unit Impedance Base Conversion',
+ 'bjt_beta':'BJT Transistor Bias & Current Gain',
+ 'zener_current':'Zener shunt regulator',
+ 'mutual_induction':'Mutual and coupled inductance',
+ 'two_wattmeter':'Two-Wattmeter Method (Power & Angle)',
+ 'shaft_power':'Induction Motor Power Flow & Torque',
+ 'opposed_sources':"Kirchhoff's current and voltage laws",
+ 'three_phase_phase_power':'Balanced Three-Phase Power (Line Values)',
+ 'transformer_voltage':'Transformer EMF Equation & Turns Ratio',
+ 'induction_rotor_speed':'Synchronous Speed & Induction Motor Slip',
+ 'three_phase_apparent':'Balanced Three-Phase Power (Line Values)',
+ 'series_rlc_impedance':'Series RLC impedance magnitude',
+ 'inductor_energy':'Energy Stored in Inductor & Capacitor',
+ 'feeder_voltage_drop':"Ohm's law and basic DC power",
+ 'base_current':'Per-Unit Impedance Base Conversion',
+ 'bjt_collector':'BJT Transistor Bias & Current Gain',
+ 'equal_loaded_divider':'Loaded resistive voltage divider',
+ 'rc_discharge_two_tau':'RC & RL First-Order Transient Response',
+ 'faraday_sinusoidal':'Faraday induction and motional EMF',
+ 'depreciation':'Straight-Line & Declining Balance Depreciation',
+ 'compound_interest':'Compound Interest & Future/Present Worth',
+ 'pipe_continuity':'Fluid Mechanics: Continuity & Bernoulli Equation',
+ 'carnot_efficiency':'Carnot Heat Engine & Refrigerator COP',
+ 'circular_stress':"Strength of Materials: Axial Stress, Strain & Hooke's Law",
+ 'molarity':'Chemistry: Molarity, Molality & Dilution',
+ 'kinetic_energy':'Work, Kinetic Energy & Impulse-Momentum',
+ 'isochoric_pressure':'Ideal Gas Law & First Law of Thermodynamics',
+ 'thin_lens_real':'Thin lens equation and signed magnification',
+ 'npv_one_year':'Compound Interest & Future/Present Worth',
+ 'mass_flow':'Fluid Mechanics: Continuity & Bernoulli Equation',
+ 'cycle_efficiency':'Ideal Gas Law & First Law of Thermodynamics',
+ 'strain':"Strength of Materials: Axial Stress, Strain & Hooke's Law",
+ 'hydrostatic_gauge':'Fluid Mechanics: Continuity & Bernoulli Equation',
+ 'hydrostatic_absolute':'Fluid Mechanics: Continuity & Bernoulli Equation',
+ 'perpetuity':'Perpetuity present worth',
+ 'break_even':'Break-Even Point (Engineering Economy)',
+ 'refrigerator_cop':'Carnot Heat Engine & Refrigerator COP',
+ 'axial_stress':"Strength of Materials: Axial Stress, Strain & Hooke's Law",
+ 'projectile_height':'Projectile Motion (Range & Max Height)',
+ 'molarity_mass':'Chemistry: Molarity, Molality & Dilution',
+ 'spring_energy':'Linear spring energy',
+ 'hydraulic_power':'Hydraulic pump shaft input power',
+ 'isothermal_pressure':'Polytropic, Isothermal & Adiabatic Processes',
+}
+# These are supporting topics rather than a one-to-one formula reference.
+ENGINEERING_PARTIAL_REFERENCES = {
+ 'series_parallel_current','series_rlc_current','base_impedance','reflected_resistance',
+ 'voltage_regulation','per_unit_impedance','mutual_induction','shaft_power',
+ 'opposed_sources','feeder_voltage_drop','base_current','faraday_sinusoidal',
+ 'cycle_efficiency','mass_flow','hydrostatic_gauge','hydrostatic_absolute',
+ 'refrigerator_cop','npv_one_year','molarity_mass',
+}
+@lru_cache(maxsize=192)
+def _lookup_source_method(model,method):
+    metadata=vault_lookup(method.replace('_',' '))
+    if metadata['status']!='available': return metadata
+    title=(MATH_REFERENCE_TITLES if model=='math_registered' else ENGINEERING_REFERENCE_TITLES).get(method)
+    linked=[title] if title and any(e['type']=='FORMULA' and e['title']==title for e in load_vault()['entries']) else []
+    return dict(metadata,linkedTitles=linked,linkedFormulaCount=len(linked),linkedModelCount=len(linked),linkStatus='complete' if linked and not (model=='engineering_registered' and method in ENGINEERING_PARTIAL_REFERENCES) else 'partial')
+
 def lookup_for_plan(plan):
+    if plan['model']=='engineering_registered':
+        return dict(_lookup_source_method(plan['model'],plan['method']))
+
     if plan['model']=='math_registered':
         method=plan['method']
         if method=='determinant' and len(plan['givens']['rows'])==2: method='determinant_2x2'
-        metadata=vault_lookup(method.replace('_',' '))
-        if metadata['status']!='available': return metadata
-        title=MATH_REFERENCE_TITLES.get(method)
-        linked=[title] if title and any(e['cat']=='MATH' and e['type']=='FORMULA' and e['title']==title for e in load_vault()['entries']) else []
-        return dict(metadata,linkedTitles=linked,linkedFormulaCount=len(linked),linkedModelCount=len(linked),linkStatus='complete' if linked else 'partial')
+        return dict(_lookup_source_method(plan['model'],method))
 
     # Use only validated registered identifiers, not original question text or values.
     ids = plan['relations'] if plan['model'] == 'symbolic' else [plan['model']]

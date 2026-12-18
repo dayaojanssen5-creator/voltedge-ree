@@ -161,6 +161,9 @@ def calculate_symbolic(plan):
     return {'model':'symbolic','target':target,'value':result,'unit':plan['output_unit'],'relations':ids,'derived':derived}
 
 def calculate(plan):
+    if isinstance(plan,dict) and plan.get('model')=='engineering_registered':
+        from .v3_engineering import calculate_engineering
+        return calculate_engineering(plan)
     if isinstance(plan,dict) and plan.get('model')=='math_registered':
         from .v3_math import calculate_math
         return calculate_math(plan)
@@ -182,6 +185,9 @@ SUPER=str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺','0123456789-+')
 NUM=re.compile(r'^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\s*(?:[eE]|[xX×*]\s*10\s*\^?)\s*([+-]?\d+))?\s*(.*?)\s*$')
 
 def match_choices(result,choices):
+    if result.get('model')=='engineering_registered':
+        from .v3_engineering import match_engineering_choices
+        return match_engineering_choices(result,choices)
     if result.get('model')=='math_registered':
         from .v3_math import match_math_choices
         return match_math_choices(result,choices)

@@ -118,6 +118,11 @@ def calculate_math(plan):
         schema('values'); a=g['values']; need(isinstance(a,list) and 2<=len(a)<=40); a=list(map(num,a)); mean=sum(a)/len(a)
         v=sum((x-mean)**2 for x in a)/(len(a)-(m=='sample_variance'))
         if m=='population_sd': v=sp.sqrt(v)
+    elif m=='complex_product':
+        schema('expression'); need(isinstance(g['expression'],str) and re.fullmatch(r'\([^()]+\)\s*\*?\s*\([^()]+\)',g['expression'])); a=ex('expression'); need(not a.free_symbols); real,imag=sp.expand_complex(a).as_real_imag()
+        need(real.is_real is True and imag.is_real is True and real.is_finite is True and imag.is_finite is True)
+        real,imag=float(real.evalf()),float(imag.evalf()); need(math.isfinite(real) and math.isfinite(imag) and max(abs(real),abs(imag))<=1e50)
+        return {'model':'math_registered','method':m,'unit':u,'complexValue':{'real':real,'imag':imag}}
     elif m in ('complex_magnitude','complex_real'):
         schema('expression'); a=ex('expression'); need(not a.free_symbols)
         v=sp.Abs(a) if m=='complex_magnitude' else sp.expand_complex(a)
@@ -163,7 +168,32 @@ def calculate_math(plan):
     value=float(v.evalf()); need(math.isfinite(value) and abs(value)<=1e50)
     return {'model':'math_registered','method':m,'value':value,'unit':u}
 
+def match_complex_choices(result,choices):
+    if not isinstance(choices,list) or len(choices)!=4: return {'status':'unparseable-choices'}
+    seen=set(); hits=[]; exact=[]
+    pattern=re.compile(r'^([+-]?\d+(?:\.\d+)?)([+-])((?:\d+(?:\.\d+)?)?)i$')
+    pure=re.compile(r'^([+-]?)([0-9]+(?:\.[0-9]+)?)?i$')
+    for c in choices:
+        if not isinstance(c,dict) or set(c)!={'letter','text'} or c['letter'] not in ('A','B','C','D') or c['letter'] in seen or not isinstance(c['text'],str): return {'status':'unparseable-choices'}
+        seen.add(c['letter']); t=c['text'].strip().replace('−','-').replace(' ','')
+        m=pattern.fullmatch(t); q=pure.fullmatch(t)
+        if m: a,b=m[1],m[2]+(m[3] or '1')
+        elif q: a,b='0',q[1]+(q[2] or '1')
+        elif NUMBER.fullmatch(t): a,b=t,'0'
+        else:return {'status':'unparseable-choices'}
+        try: rr,ii=float(num(a)),float(num(b))
+        except (ValueError,TypeError,OverflowError):return {'status':'unparseable-choices'}
+        def comparison(target, option, literal):
+            tol=1e-11*max(1,abs(target),abs(option));err=abs(target-option); rounding=.5*10**(-len(literal.partition('.')[2])) if '.' in literal else 0
+            return err<=tol,err<=tol+rounding
+        re1,r1=comparison(result['complexValue']['real'],rr,a); ie1,i1=comparison(result['complexValue']['imag'],ii,b)
+        if re1 and ie1:exact.append(c['letter'])
+        elif r1 and i1:hits.append(c['letter'])
+    hits=exact or hits
+    return {'status':'unique-match','letter':hits[0]} if len(hits)==1 else {'status':'ambiguous-choices' if hits else 'no-matching-choice'}
+
 def match_math_choices(result,choices):
+    if result.get('method')=='complex_product': return match_complex_choices(result,choices)
     if not isinstance(choices,list) or len(choices)!=4: return {'status':'unparseable-choices'}
     hits=[];seen=set(); value=result['value'];unit=result['unit']
     for q in choices:

@@ -1,3 +1,5 @@
+import {engineeringSourcePlan,engineeringEvidence,engineeringMethod} from './v3-engineering-source.mjs';
+export {engineeringSourcePlan};
 import {mathEvidence,mathSourcePlan} from './v3-math-source.mjs';
 export {mathSourcePlan};
 import {isExpansionPlan,matchesExpansionPlan} from './v3-expansion.mjs';
@@ -213,6 +215,7 @@ export function resolveV3Interpretation(item,q,choices,checkEvidence){
 export function pythonRequests(items,batch,choices){
  return items.flatMap(item=>{
    const q=batch.find(q=>q.id===item.batchId),p=item.pythonPlan;
+   if(q?.needsImage===false&&item.itemType!=='THEORY'&&p?.model==='engineering_registered')return engineeringEvidence(p,q.question)?[{id:q.id,plan:p,choices:choices(q.question)}]:[];
    if(q?.needsImage===false&&item.itemType!=='THEORY'&&p?.model==='math_registered')return mathEvidence(p,q.question)?[{id:q.id,plan:p,choices:choices(q.question)}]:[];
    if(!q||q.needsImage!==false||item.itemType==='THEORY'||!p||!MODELS.has(p.model)||!p.givens||typeof p.givens!=='object'||Array.isArray(p.givens)||typeof p.output_unit!=='string')return [];
    const raw=q.question;
@@ -233,11 +236,22 @@ export function pythonRequests(items,batch,choices){
 }
 // Match the signed endpoint's ten-record limit; retain successful chunks.
 export function directPlanSubject(plan){
+ if(plan?.model==='engineering_registered')return engineeringMethod(plan.method)?.subject||'EE';
  if(plan?.model==='math_registered')return 'MATH';
  const ids=plan?.relations||[];
  if(ids.some(id=>['ellipse_focal_distance','hyperbola_focal_distance','conditional_probability','ap_nth','ap_sum','gp_sum','right_triangle','triangle_area','rectangle_area'].includes(id)))return 'MATH';
  if(ids.some(id=>['hydrostatic_gauge_pressure','carnot_efficiency','shaft_power','incompressible_flow','kinetic_energy','axial_stress','axial_strain','hooke_axial','thermal_free_expansion','pump_input','turbine_output'].includes(id)))return 'ESAS';
  return 'EE';
+}
+export function computedValueAvailable(r){
+ if(r?.model==='math_registered'&&r?.method==='complex_product')return r.value===undefined&&r.complexValue&&Object.keys(r.complexValue).length===2&&Number.isFinite(r.complexValue.real)&&Number.isFinite(r.complexValue.imag);
+ return Number.isFinite(r?.value)&&r?.complexValue===undefined;
+}
+export function computedDisplay(r){
+ if(r?.model==='math_registered'&&r.method==='complex_product'){
+  const {real,imag}=r.complexValue;return Number(real.toPrecision(12))+(imag<0?' − ':' + ')+Number(Math.abs(imag).toPrecision(12))+'i';
+ }
+ return Number(r.value.toPrecision(12))+(r.unit==='1'?'':' '+r.unit);
 }
 export async function pythonBatch(records,options={}){
  if(records.length<=10)return pythonBatchChunk(records,options);
@@ -267,11 +281,11 @@ async function pythonBatchChunk(records,{url,secret,fetcher=globalThis.fetch,tim
       if(!expected||counts.get(r.id)!==1||results.has(r.id))continue;
       if(r.status==='missing-information'&&Array.isArray(r.missing)&&r.missing.length<=10&&r.missing.every(x=>typeof x==='string'&&/^[a-z][a-z_]{0,49}$/.test(x))){results.set(r.id,{status:r.status,missing:r.missing});continue;}
       if(r.status==='unsupported-or-invalid'){results.set(r.id,{status:r.status});continue;}
-      if(r.model!==expected.plan.model||r.unit!==expected.plan.output_unit||!Number.isFinite(r.value)||!['unique-match','no-matching-choice','ambiguous-choices','unparseable-choices'].includes(r.status)||r.status==='unique-match'&&(typeof r.letter!=='string'||!/^[ABCD]$/.test(r.letter)))continue;
-      if(r.model==='math_registered'&&r.method!==expected.plan.method)continue;
+      if(r.model!==expected.plan.model||r.unit!==expected.plan.output_unit||!computedValueAvailable(r)||!['unique-match','no-matching-choice','ambiguous-choices','unparseable-choices'].includes(r.status)||r.status==='unique-match'&&(typeof r.letter!=='string'||!/^[ABCD]$/.test(r.letter)))continue;
+      if(['math_registered','engineering_registered'].includes(r.model)&&r.method!==expected.plan.method)continue;
       if(r.model==='symbolic'&&(r.target!==expected.plan.target||JSON.stringify(r.relations)!==JSON.stringify(expected.plan.relations)))continue;
       const vault=r.vault?.status==='available'&&r.vault.referenceOnly===true?{status:'available',referenceOnly:true,linkedFormulaCount:Number.isInteger(r.vault.linkedFormulaCount)?Math.max(0,Math.min(3,r.vault.linkedFormulaCount)):0,linkedModelCount:Number.isInteger(r.vault.linkedModelCount)?Math.max(0,Math.min(3,r.vault.linkedModelCount)):0,linkStatus:r.vault.linkStatus==='complete'?'complete':r.vault.linkStatus==='partial'?'partial':'unknown',linkedTitles:Array.isArray(r.vault.linkedTitles)?r.vault.linkedTitles.filter(t=>typeof t==='string'&&t.length<=180).slice(0,3):[]}: {status:'unavailable',referenceOnly:true};
-      results.set(r.id,{model:r.model,value:r.value,unit:r.unit,status:r.status,letter:r.status==='unique-match'?r.letter:null,vault,...(r.model==='math_registered'?{method:r.method}:{}),...(r.model==='symbolic'?{target:r.target,relations:r.relations}:{})});
+      results.set(r.id,{model:r.model,...(r.method==='complex_product'?{complexValue:{real:r.complexValue.real,imag:r.complexValue.imag}}:{value:r.value}),unit:r.unit,status:r.status,letter:r.status==='unique-match'?r.letter:null,vault,...(['math_registered','engineering_registered'].includes(r.model)?{method:r.method}:{}),...(r.model==='symbolic'?{target:r.target,relations:r.relations}:{})});
    }
    return {status:'completed',results};
  }catch{return {status:'unavailable',results:new Map()};}
@@ -368,13 +382,13 @@ export function pythonGuidanceForBatch(batch){
 }
 
 export function applyPythonPrimary(candidate,computed,original,choices){
- if(!computed||!Number.isFinite(computed.value)||candidate.pythonInputEvidence?.status!=='source-matched')return applyPythonCheck(candidate,computed);
+ if(!computed||!computedValueAvailable(computed)||candidate.pythonInputEvidence?.status!=='source-matched')return applyPythonCheck(candidate,computed);
  if(!['unique-match','no-matching-choice','ambiguous-choices','unparseable-choices'].includes(computed.status))return applyPythonCheck(candidate,computed);
  const aiCandidateAnswer=String(candidate.answer||'').trim();
  const choice=choices(original.question).find(o=>o.letter===computed.letter);
  const selected=computed.status==='unique-match'&&choice?choice.letter+'. '+choice.text:null;
  const priorLetter=aiCandidateAnswer.match(/^([A-D])[.)]\s+/)?.[1];
  const status=selected?(priorLetter===computed.letter?'python-agreement-conditional':priorLetter?'python-primary-disagreement':'python-primary-conditional'):'python-'+computed.status;
- const numeric=Number(computed.value.toPrecision(12))+' '+(computed.unit==='1'?'':computed.unit);
+ const numeric=computedDisplay(computed);
  return {...candidate,answer:selected||'Review required — calculated '+numeric.trim(),...(aiCandidateAnswer?{aiCandidateAnswer}:{}),answerSource:'python',pythonCheck:computed,verificationStatus:status,calculationChecked:false,reviewRequired:true};
 }

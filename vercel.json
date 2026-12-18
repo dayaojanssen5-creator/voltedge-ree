@@ -6,7 +6,7 @@
     },
     "api/python-v3.py": {
       "excludeFiles": "{api/_knowledge/method-bank.js,tests/**,__tests__/**,**/*.test.py,**/test_*.py}",
-      "includeFiles": "{data/vault.js,data/formula-guides/*.js,api/_knowledge/v3-vault-links.json,api/_knowledge/v3_engine.py,api/_knowledge/v3_equations.py,api/_knowledge/v3_extra.py,api/_knowledge/v3_math.py,api/_knowledge/vault_v3.py}"
+      "includeFiles": "{data/vault.js,data/formula-guides/*.js,api/_knowledge/v3-vault-links.json,api/_knowledge/v3_engine.py,api/_knowledge/v3_equations.py,api/_knowledge/v3_extra.py,api/_knowledge/v3_math.py,api/_knowledge/v3_engineering.py,api/_knowledge/vault_v3.py}"
     }
   },
   "crons": [

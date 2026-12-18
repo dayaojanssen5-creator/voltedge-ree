@@ -1,0 +1,143 @@
+// Strict registered templates: operands come from the full source stem, never
+// from answer options. SI prefix case is preserved. No arbitrary AI formulas.
+const rules=[];
+const N='[+-]?(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?';
+const poleWords={two:'2',four:'4',six:'6',eight:'8',ten:'10',twelve:'12'};
+function rule(subject,method,output,template,formula){
+ const pattern=template.replace(/@([a-z][a-z0-9_]*)/g,(_,key)=>'(?<'+key+'>'+N+')').replace(/#poles/g,'(?<poles>two|four|six|eight|ten|twelve|[0-9]+)');
+ rules.push({subject,method,output,pattern:new RegExp('^'+pattern+'[.?]?$'),formula});
+}
+const ee=(m,u,t,f)=>rule('EE',m,u,t,f), es=(m,u,t,f)=>rule('ESAS',m,u,t,f);
+// Electrical engineering
+ee('series_parallel_current','A',String.raw`A @r1 Ω resistor is in series with a parallel combination of @r2 Ω and @r3 Ω resistors\. A @v V DC source feeds the network\. Find the total current`,'I = V/[R₁ + R₂R₃/(R₂+R₃)]');
+ee('three_phase_line_power','kW',String.raw`A balanced three-phase load draws @i A line current from a @v V line-to-line supply at @pf lagging power factor\. Determine total real power`,'P = √3 Vᴸ Iᴸ PF');
+ee('pf_correction','kvar',String.raw`A @p kW load has lagging power factor @pf1\. Find the capacitive reactive power required to improve its power factor to @pf2 lagging`,'Qc = P(tan(arccos PF₁) − tan(arccos PF₂))');
+ee('transformer_efficiency','%',String.raw`A @s kVA transformer operates at @load% rated load and @pf power factor\. Core loss is @core W and full-load copper loss is @copper W\. Determine efficiency`,'η = Sout × PF / (Sout × PF + Pcore + x²Pcu,FL)');
+ee('rotor_frequency','Hz',String.raw`A #poles-pole, @f Hz induction motor operates at @rpm rpm\. Calculate the rotor electrical frequency`,'fr = f(1−Nr/Ns), Ns = 120f/p');
+ee('alternator_frequency','Hz',String.raw`An? #poles-pole alternator runs at @rpm rpm\. Determine the electrical frequency`,'f = pN/120');
+ee('back_emf','V',String.raw`A @v V DC shunt motor takes armature current @i A\. Armature resistance is @r Ω\. Neglect brush drop\. Find the back emf`,'Eb = V − IaRa');
+ee('series_rlc_current','A',String.raw`A series circuit has resistance @r Ω, inductive reactance @xl Ω and capacitive reactance @xc Ω\. Find RMS current for @v V RMS`,'I = V/√(R²+(XL−XC)²)');
+ee('capacitor_energy','mJ',String.raw`A @c µF capacitor is initially charged to @v V\. Find its stored energy in millijoules`,'E = ½CV²');
+ee('line_copper_loss','kW',String.raw`A balanced three-phase line delivers @p MW at @v kV line-to-line and unity power factor\. Each phase conductor has resistance @r Ω\. Calculate total copper loss`,'Pcu = 3I²R, I = P/(√3VL)');
+ee('base_impedance','Ω',String.raw`A three-phase system has a base of @s MVA and @v kV line-to-line\. Find its base impedance`,'Zbase = Vbase,LL²/Sbase,3φ');
+ee('bjt_emitter','mA',String.raw`A BJT in forward-active operation has beta @beta and base current @ib µA\. Determine emitter current`,'IE = (β+1)IB');
+ee('rc_charge_one_tau','V',String.raw`A @r kΩ resistor charges a @c µF capacitor from a @v V ideal step, initially uncharged\. What is capacitor voltage after one time constant`,'VC(τ) = V(1−e⁻¹), τ = RC');
+ee('meter_multiplier','Ω',String.raw`A 0-@i mA movement with internal resistance @r Ω is converted into a 0-@v V voltmeter\. Find the series multiplier resistance`,'Rs = Vfs/Ifs − Rm');
+ee('faraday_average','V',String.raw`A @turns-turn coil links a uniform flux that changes from @flux1 mWb to @flux2 mWb in @time ms\. Find magnitude of average induced voltage`,'|Eavg| = N|ΔΦ|/Δt');
+ee('current_divider','A',String.raw`Two resistors, @r1 Ω and @r2 Ω, are connected in parallel and fed by an ideal @i A DC current source\. Find the current in the @target Ω branch`,'Ibranch = I × Rother/(R₁+R₂)');
+ee('delta_line_current','A',String.raw`A balanced delta-connected load takes @i A RMS in each branch\. What is its RMS line current \(nearest @precision A\)`,'IL = √3 Iphase');
+ee('reflected_resistance','Ω',String.raw`An ideal transformer has @np primary turns and @ns secondary turns\. A @r Ω resistor is connected on the secondary\. What resistance is reflected to the primary`,'Rp = (Np/Ns)² Rs');
+ee('induction_slip','%',String.raw`A #poles-pole, @f Hz induction motor runs at @rpm rpm\. Determine slip as a percentage of synchronous speed`,'s = (Ns−Nr)/Ns');
+ee('sync_speed','rpm',String.raw`A #poles-pole synchronous motor is connected to a @f Hz supply\. Find the synchronous speed`,'Ns = 120f/p');
+ee('generator_terminal','V',String.raw`A DC generator develops @v V internally and delivers @i A armature current\. Armature resistance is @r Ω; ignore brush drop\. Determine terminal voltage`,'Vt = Eg − IaRa');
+ee('rl_tau','s',String.raw`An ideal @v V DC step is applied to a series @r Ω resistor and a @l H inductor, initially carrying zero current\. What is the circuit time constant`,'τ = L/R');
+ee('capacitive_reactance','Ω',String.raw`A capacitor of @c µF is driven by a @f Hz sinusoidal source\. Find the magnitude of its reactance, nearest @precision Ω`,'XC = 1/(2πfC)');
+ee('voltage_regulation','%',String.raw`A transformer has secondary voltage @vnl V at no load and @vfl V at rated load, with unchanged primary voltage\. Compute percent regulation relative to rated-load voltage`,'VR = (VNL−VFL)/VFL × 100%');
+ee('per_unit_impedance','pu',String.raw`A @z Ω impedance is represented on a @base Ω base\. Determine its per-unit value`,'Zpu = Z/Zbase');
+ee('bjt_beta','1',String.raw`In forward-active operation, a BJT collector current is @ic mA and its base current is @ib µA\. Determine DC current gain beta`,'β = IC/IB');
+ee('zener_current','mA',String.raw`An ideal @vz V Zener diode holds its node at @node V\. A @vs V source feeds that node through a @r Ω resistor; a load draws @il mA\. Find the Zener current`,'IZ = (VS−VZ)/R − IL');
+ee('mutual_induction','V',String.raw`Two coils have mutual inductance @m mH\. Current in the first changes uniformly at @rate A/s\. Find the magnitude of the voltage induced in the second`,'|E₂| = M|dI₁/dt|');
+ee('two_wattmeter','kW',String.raw`Two wattmeters measure a balanced three-phase load, reading @w1 kW and @w2 kW\. Find the total real power`,'P = W₁ + W₂ (signed readings)');
+ee('shaft_power','kW',String.raw`A motor delivers a shaft torque of @torque N·m at @rpm rpm\. Find shaft mechanical power to the nearest @precision kW`,'P = 2πNT/60');
+ee('opposed_sources','A',String.raw`Two ideal voltage sources, @v1 V and @v2 V, oppose each other in a single closed series loop with resistances @r1 Ω and @r2 Ω\. Find the magnitude of loop current`,'I = |V₁−V₂|/(R₁+R₂)');
+ee('three_phase_phase_power','W',String.raw`A balanced wye-connected load has @v V RMS across each phase, phase current @i A RMS, and power factor @pf lagging\. Find total real power`,'P = 3Vphase Iphase PF');
+ee('transformer_voltage','V',String.raw`An ideal transformer receives @v V RMS on a @np-turn winding and supplies a @ns-turn winding\. Calculate output RMS voltage`,'Vs = Vp Ns/Np');
+ee('induction_rotor_speed','rpm',String.raw`An? #poles-pole, @f Hz motor has rotor electrical frequency @fr Hz\. Determine mechanical rotor speed`,'Nr = (120f/p)(1−fr/f)');
+ee('three_phase_apparent','kVA',String.raw`A three-phase alternator supplies @v V line-to-line and @i A line current\. Determine apparent power in kVA to nearest @precision kVA`,'S = √3 VL IL');
+ee('motor_efficiency','%',String.raw`A DC motor consumes @p kW electrical input and loses @loss kW altogether\. Determine efficiency to nearest @precision%`,'η = (Pin−Ploss)/Pin');
+ee('series_rlc_impedance','Ω',String.raw`A series circuit has R=@r Ω, X_L=@xl Ω and X_C=@xc Ω\. Find impedance magnitude`,'|Z| = √(R²+(XL−XC)²)');
+ee('inductor_energy','J',String.raw`An ideal @l mH inductor carries @i A DC\. Determine stored magnetic energy`,'E = ½LI²');
+ee('feeder_voltage_drop','V',String.raw`A @length km two-wire DC feeder has resistance @r Ω/km per conductor and supplies @i A\. Calculate the loop voltage drop, ignoring all other effects`,'ΔV = 2ℓrI');
+ee('base_current','A',String.raw`On a balanced three-phase system, the base apparent power is @s MVA and base voltage is @v kV line-to-line\. Compute base line current to nearest @precision A`,'Ibase = Sbase/(√3 Vbase,LL)');
+ee('bjt_collector','mA',String.raw`A BJT in forward-active operation has emitter current @ie mA and base current @ib µA\. Determine collector current`,'IC = IE−IB');
+ee('equal_loaded_divider','V',String.raw`A @v V ideal source feeds two @r kΩ resistors in series\. A @load kΩ load is connected across the lower resistor\. Find loaded output voltage to nearest @precision V`,'Vo = V × (R∥RL)/(R + R∥RL)');
+ee('rc_discharge_two_tau','V',String.raw`An initially charged capacitor at @v V discharges through an ideal resistor\. Find its voltage after two time constants, nearest @precision V`,'VC(2τ) = V0 e⁻²');
+ee('meter_shunt','Ω',String.raw`A @i mA full-scale moving-coil movement has resistance @r Ω\. Determine the parallel shunt required to extend it to @total mA full scale`,'Rsh = Im Rm/(Itotal−Im)');
+ee('faraday_sinusoidal','V',String.raw`A @turns-turn coil has sinusoidal flux with peak @flux mWb through each turn at @f Hz\. Find induced RMS emf, nearest @precision V`,'Erms = 2πfNΦpeak/√2');
+// Engineering sciences and allied subjects
+es('depreciation','PHP/year',String.raw`A machine costs ₱@cost today and has estimated salvage of ₱@salvage after @years years\. Find annual straight-line depreciation`,'D = (C−S)/n');
+es('depreciation','PHP/year',String.raw`A machine costs ₱@cost, has salvage value ₱@salvage, and useful life @years years\. What is annual straight-line depreciation`,'D = (C−S)/n');
+es('compound_interest','PHP',String.raw`A deposit of ₱@principal earns @rate% effective annual interest for @years years with no withdrawals\. Find the accumulated amount`,'F = P(1+i)ⁿ');
+es('compound_interest','PHP',String.raw`An investment of ₱@principal earns @rate% annually compounded once per year for @years years\. Determine its ending value`,'F = P(1+i)ⁿ');
+es('pipe_continuity','m/s',String.raw`Water flows steadily in a full circular pipe\. Diameter reduces from @d1 mm to @d2 mm\. Upstream mean speed is @v m/s\. Find downstream mean speed`,'v₂ = v₁(D₁/D₂)²');
+es('pipe_continuity','m/s',String.raw`An incompressible liquid flows at @v m/s through a section with diameter @d1 cm\. A second section has diameter @d2 cm\. Find velocity there`,'v₂ = v₁(D₁/D₂)²');
+es('friction_acceleration','m/s²',String.raw`A @mass kg crate on a horizontal surface is pulled horizontally with @force N\. Kinetic friction coefficient is @mu and g=@g m/s²\. Find acceleration`,'a = (F−μkmg)/m');
+es('carnot_efficiency','%',String.raw`An ideal heat engine operates between reservoirs at @th K and @tc K\. Find its maximum thermal efficiency`,'ηmax = 1−TC/TH');
+es('conduction_faces','W',String.raw`A flat wall is @length m thick, has area @area m² and thermal conductivity @k W/\(m·K\)\. Its faces are @t1°C and @t2°C\. Find steady one-dimensional heat transfer rate`,'Q̇ = kA|T₁−T₂|/L');
+es('circular_stress','MPa',String.raw`A solid circular steel rod of diameter @d mm carries a concentric tensile load of @f kN\. Determine average normal stress`,'σ = F/(πd²/4)');
+es('rest_distance','m',String.raw`A vehicle starts from rest and accelerates uniformly at @a m/s² for @t s\. Find distance traveled`,'s = ½at²');
+es('rest_distance','m',String.raw`A vehicle accelerates uniformly from rest at @a m/s² for @t s\. Determine travel distance`,'s = ½at²');
+es('molarity','mol/L',String.raw`A solution contains @moles mol of solute in a final solution volume of @volume mL\. Calculate molarity`,'M = n/Vsolution,L');
+es('molarity','mol/L',String.raw`Dissolve @moles mol of solute and make the final solution volume @volume mL\. Determine molarity`,'M = n/Vsolution,L');
+es('kinetic_energy','J',String.raw`A @mass kg object moves at @v m/s\. Find kinetic energy`,'KE = ½mv²');
+es('hydrostatic_absolute','kPa',String.raw`A tank contains oil of density @density kg/m³ open to atmosphere\. At @h m below its surface, what is the absolute pressure if atmospheric pressure is @patm kPa and g=@g m/s²`,'Pabs = Patm + ρgh');
+es('beam_right','kN',String.raw`A simply supported beam of span @span m carries a downward @force kN point load @distance m from the left support\. Find the right support reaction`,'RB = Fa/L (only stated load)');
+es('beam_right','kN',String.raw`A simply supported @span m massless beam has a @force kN point load @distance m from its left support\. Determine the right support reaction`,'RB = Fa/L');
+es('isochoric_pressure','kPa',String.raw`A rigid sealed vessel holds ideal gas at @p kPa absolute and @t1 K\. Heating raises temperature to @t2 K\. Find new absolute pressure`,'P₂ = P₁T₂/T₁');
+es('isochoric_pressure','kPa',String.raw`An ideal gas at constant volume initially has pressure @p kPa absolute and temperature @t1 K\. It is heated to @t2 K\. Find final absolute pressure`,'P₂ = P₁T₂/T₁');
+es('thin_lens_real','cm',String.raw`An object is @d cm from a thin converging lens of focal length @f cm\. Find the real image distance`,'di = fdo/(do−f)');
+es('npv_one_year','PHP',String.raw`A project requires ₱@cost now and returns ₱@cash exactly one year later, with no other cash flows\. At a @rate% annual discount rate, find net present value`,'NPV = −C₀ + CF₁/(1+i)');
+es('simple_interest','PHP',String.raw`A loan of ₱@principal earns simple interest at @rate% annually for @years years\. Find interest alone`,'I = Pin');
+es('mass_flow','kg/s',String.raw`Water has density @density kg/m³ and flows at @v m/s through a pipe of area @area m²\. Determine mass flow`,'ṁ = ρAv');
+es('net_acceleration','m/s²',String.raw`A @mass kg block has horizontal net force of @force N\. Determine acceleration`,'a = Fnet/m');
+es('cycle_efficiency','%',String.raw`A heat engine receives @qin kJ and rejects @qout kJ during each complete cycle\. Determine thermal efficiency`,'η = (Qin−Qout)/Qin');
+es('sensible_heat','kJ',String.raw`Raise @mass kg of water by @delta K\. Use specific heat @c kJ/\(kg·K\)\. Determine heat transferred`,'Q = mcΔT');
+es('strain','1',String.raw`A @length m rod elongates by @delta mm under tension\. Find engineering normal strain`,'ε = ΔL/L');
+es('hydrostatic_gauge','kPa',String.raw`At a depth of @h m below an open water surface, calculate gauge pressure using ρ=@density kg/m³ and g=@g m/s²`,'Pg = ρgh');
+es('beam_midpoint','kN',String.raw`A @force kN weight acts at the midpoint of a simply supported massless beam with supports at both ends\. Find one support reaction`,'R = F/2');
+es('perpetuity','PHP',String.raw`A permanent annual payment of ₱@cash is discounted at @rate% per year; first payment is one year from now\. Find its present worth`,'P = A/i');
+es('break_even','units',String.raw`A manufacturer has monthly fixed costs of ₱@fixed\. Each unit sells for ₱@price; variable cost is ₱@cost per unit\. Find break-even monthly sales volume`,'N = F/(p−v), round up to whole units');
+es('kinetic_friction','N',String.raw`A @mass kg block slides at constant velocity across a horizontal surface with kinetic friction coefficient @mu\. Use g=@g m/s²\. Find the friction force magnitude`,'Fk = μkmg');
+es('refrigerator_cop','1',String.raw`A refrigerator removes @q J from its cold space per cycle and consumes @work J of work\. Determine its refrigeration coefficient of performance`,'COPR = QL/W');
+es('conduction_delta','W',String.raw`A plane slab of thickness @length m, area @area m², and thermal conductivity @k W/\(m·K\) has a steady temperature difference of @delta K\. Find heat transfer rate`,'Q̇ = kAΔT/L');
+es('axial_stress','MPa',String.raw`A solid bar has cross-sectional area @area mm² and axial tensile force @force kN\. Find average tensile normal stress`,'σ = F/A');
+es('projectile_height','m',String.raw`A ball is thrown vertically upward at @v m/s; neglect drag and use g=@g m/s²\. Determine maximum height above the release point`,'hmax = v₀²/(2g)');
+es('molarity_mass','mol/L',String.raw`A solution contains @mass g of glucose \(molar mass @mw g/mol\) in @volume mL final volume\. Find molarity`,'M = (m/MW)/Vsolution,L');
+es('spring_energy','J',String.raw`A spring of constant @k N/m is compressed by @x m\. Find elastic potential energy`,'E = ½kx²');
+es('hydraulic_power','W',String.raw`At steady flow, a water pump raises @q m³/s through a @h m head\. Use density @density kg/m³ and g=@g m/s²; neglect losses\. Find hydraulic power`,'Ph = ρgQH');
+es('isothermal_pressure','kPa',String.raw`An ideal gas undergoes isothermal expansion from @v1 L at @p kPa absolute to @v2 L\. Find final absolute pressure`,'P₂ = P₁V₁/V₂');
+es('light_speed','m/s',String.raw`Light travels from vacuum into a medium with refractive index @index\. Use vacuum light speed @mantissa×10⁸ m/s\. Find its speed in the medium`,'v = c/n');
+es('undiscounted_cash','PHP',String.raw`A machine earns ₱@cash net cash inflow per year for @years years, with zero salvage value\. At zero discount rate, find total undiscounted net inflow`,'F = A × n');
+
+// Common alternate wording; the same registered formulas and domain gates apply.
+ee('series_parallel_current','A',String.raw`Find total DC current when a @v V source feeds @r1 Ω in series with @r2 Ω and @r3 Ω in parallel`,'I = V/[R₁ + R₂R₃/(R₂+R₃)]');
+ee('three_phase_line_power','kW',String.raw`A balanced three-phase load has line voltage @v V, line current @i A and lagging power factor @pf\. Calculate total real power in kW`,'P = √3 VL IL PF');
+ee('pf_correction','kvar',String.raw`Determine the capacitor bank rating in kvar to improve a @p kW load from @pf1 lagging to @pf2 lagging power factor`,'Qc = P(tan(arccos PF₁) − tan(arccos PF₂))');
+ee('sync_speed','rpm',String.raw`Calculate the synchronous speed of a #poles-pole motor supplied at @f Hz`,'Ns = 120f/p');
+ee('reflected_resistance','Ω',String.raw`An ideal transformer has turns ratio @np:@ns \(primary:secondary\) and secondary resistance @r Ω\. Find the reflected primary resistance`,'Rp = (Np/Ns)² Rs');
+ee('series_rlc_impedance','Ω',String.raw`Find the magnitude of the impedance of a series RLC circuit with R=@r Ω, X_L=@xl Ω, X_C=@xc Ω`,'|Z| = √(R²+(XL−XC)²)');
+ee('capacitive_reactance','Ω',String.raw`For a @c µF capacitor at @f Hz, calculate capacitive reactance to the nearest @precision Ω`,'XC = 1/(2πfC)');
+ee('two_wattmeter','kW',String.raw`For a balanced three-phase load the two wattmeter readings are @w1 kW and @w2 kW\. Calculate total active power`,'P = W₁ + W₂');
+ee('meter_shunt','Ω',String.raw`Find the resistance of a parallel shunt to extend a @i mA movement of @r Ω to @total mA full-scale current`,'Rsh = Im Rm/(Itotal−Im)');
+ee('generator_terminal','V',String.raw`Find the terminal voltage of a DC generator with generated emf @v V and armature current @i A, armature resistance @r Ω, neglecting brush drop`,'Vt = Eg − IaRa');
+ee('base_impedance','Ω',String.raw`Calculate three-phase base impedance using @s MVA base power and @v kV line-to-line base voltage`,'Zbase = Vbase,LL²/Sbase,3φ');
+ee('inductor_energy','J',String.raw`Calculate magnetic energy stored in an ideal @l mH inductor carrying @i A`,'E = ½LI²');
+es('depreciation','PHP/year',String.raw`Find yearly straight-line depreciation for an asset with first cost ₱@cost, salvage value ₱@salvage and life @years years`,'D = (C−S)/n');
+es('compound_interest','PHP',String.raw`Calculate the future worth of ₱@principal invested for @years years at @rate% compounded annually`,'F = P(1+i)ⁿ');
+es('pipe_continuity','m/s',String.raw`For steady incompressible flow in a pipe of diameter @d1 cm carrying liquid at @v m/s, calculate speed where the diameter is @d2 cm`,'v₂ = v₁(D₁/D₂)²');
+es('carnot_efficiency','%',String.raw`Find the Carnot efficiency of an engine between a hot reservoir of @th K and a cold reservoir of @tc K`,'ηmax = 1−TC/TH');
+es('molarity','mol/L',String.raw`Calculate molarity when @moles mol of solute is present in @volume mL of solution`,'M = n/Vsolution,L');
+es('axial_stress','MPa',String.raw`Find tensile stress in a bar carrying @force kN over a cross-sectional area of @area mm²`,'σ = F/A');
+es('thin_lens_real','cm',String.raw`A converging thin lens has focal length @f cm and object distance @d cm\. Determine real image distance`,'di = fdo/(do−f)');
+es('hydraulic_power','W',String.raw`Find hydraulic power for steady flow @q m³/s, net head @h m, density @density kg/m³ and gravity @g m/s²`,'Ph = ρgQH');
+es('rest_distance','m',String.raw`Calculate the displacement of an object initially at rest with constant acceleration @a m/s² over @t s`,'s = ½at²');
+es('kinetic_energy','J',String.raw`Calculate the kinetic energy of a mass of @mass kg traveling at @v m/s`,'KE = ½mv²');
+es('simple_interest','PHP',String.raw`Find the simple interest on ₱@principal for @years years at an annual interest rate of @rate%`,'I = Pin');
+es('refrigerator_cop','1',String.raw`A refrigerator extracts @q J of heat from the cold reservoir per cycle using @work J of work\. Calculate COP`,'COPR = QL/W');
+
+export function engineeringSourcePlan(q){
+ if(typeof q!=='string'&&q?.needsImage!==false)return null;
+ const raw=typeof q==='string'?q:q?.question;
+ if(typeof raw!=='string'||raw.length>2200)return null;
+ const marks=[...raw.matchAll(/(?:^|\n)[ \t]*([A-D])[.)][ \t]+/g)];
+ if(marks.length!==4||marks.map(m=>m[1]).join('')!=='ABCD')return null;
+ const stem=raw.slice(0,marks[0].index).trim().replace(/^\d+[.)]\s+/,'').replace(/\s+/g,' ').replace(/[−–]/g,'-').replace(/μ/g,'µ').replace(/\bkiloohms?\b/g,'kΩ').replace(/\bohms?\b/g,'Ω').replace(/\bmicrofarads?\b/g,'µF').replace(/\bmicroamperes?\b/g,'µA').replace(/(?<=\d) seconds?\b/g,' s');
+ for(const r of rules){
+  const m=stem.match(r.pattern);if(!m)continue;
+  const givens=Object.fromEntries(Object.entries(m.groups||{}).map(([k,v])=>[k,poleWords[v]??v.replace(/,/g,'')]));
+  return {model:'engineering_registered',method:r.method,givens,output_unit:r.output};
+ }
+ return null;
+}
+export function engineeringEvidence(plan,question){const rebuilt=engineeringSourcePlan(question);return !!rebuilt&&JSON.stringify(rebuilt)===JSON.stringify(plan);}
+export function engineeringMethod(method){const r=rules.find(r=>r.method===method);return r&&{subject:r.subject,formula:r.formula};}

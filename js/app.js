@@ -2676,11 +2676,12 @@ function calculatorSymbols(value = '') {
     // Expand only choices that can be unambiguously recovered from the original transcription.
 
     function veScanChoices(q){
- q=String(q||'');const marks=[...q.matchAll(/(?:^|\s)([A-D])[.)]\s*/g)];
+ q=String(q||'');const lineMarks=[...q.matchAll(/(?:^|\n)[ \t]*([A-D])[.)][ \t]+/g)];const marks=lineMarks.length===4&&lineMarks.map(x=>x[1]).join('')==='ABCD'?lineMarks:[...q.matchAll(/(?:^|\s)([A-D])[.)]\s*/g)];
  const candidates=marks.filter(m=>m[1]==='A').map(a=>marks.slice(marks.indexOf(a))).filter(m=>m.length===4&&m.map(x=>x[1]).join('')==='ABCD');
  if(candidates.length!==1)return [];
  const m=candidates[0];return m.map((x,i)=>({letter:x[1],text:q.slice(x.index+x[0].length,m[i+1]?.index??q.length).trim()})).filter(x=>x.text);
 }
+function veV3ComputedValue(check){return check?.model==='math_registered'&&check?.method==='complex_product'?check.value===undefined&&!!check.complexValue&&Object.keys(check.complexValue).length===2&&Number.isFinite(check.complexValue.real)&&Number.isFinite(check.complexValue.imag):Number.isFinite(check?.value)&&check?.complexValue===undefined;}
 function veScanNorm(v){return String(v||'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim().replace(/\.$/,'');}
 function veScanEqual(a,b){return veScanNorm(a)===veScanNorm(b);}
 // Answer formatting is not proof of engineering accuracy. Keep contradictory
@@ -2771,7 +2772,7 @@ function veAnswersAgree(question,a,b) {
     function veV3CanReuseDetail(entry,context){
       return !!(entry&&(entry.actualScanVersion==='v3'||entry.scanVersion==='v3')&&(entry.pythonDirect===true||entry.pythonDetailsReusable===true)&&entry.interpretationRepairStatus!=='disagreement'&&
         entry.pythonInputEvidence?.status==='source-matched'&&entry.pythonCheck?.status==='unique-match'&&
-        Number.isFinite(entry.pythonCheck?.value)&&typeof entry.steps==='string'&&entry.steps.trim()&&
+        veV3ComputedValue(entry.pythonCheck)&&typeof entry.steps==='string'&&entry.steps.trim()&&
         context&&!context.image&&context.question===entry.question&&!veChoiceConflict(entry.question,entry.answer)&&
         /^[A-D]/.test(entry.answer)&&entry.answer.trim()[0]===entry.pythonCheck.letter);
     }
@@ -3594,7 +3595,7 @@ function veAnswersAgree(question,a,b) {
         evidence==='compared'?'limited-numeric-comparison':
         evidence==='recovered — crop and independent ocr agree'?'independent-recovery-agreement':'unavailable';
       const check=item?.pythonCheck,status=item?.verificationStatus||null;
-      const computed=Number.isFinite(check?.value);
+      const computed=veV3ComputedValue(check);
       const sourceMatched=item?.pythonInputEvidence?.status==='source-matched';
       let python='not-performed';
       if(check){

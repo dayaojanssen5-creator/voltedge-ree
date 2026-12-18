@@ -345,7 +345,7 @@ function classifyExtraction(parsed, extracted, incomplete, limit) {
   return {moreQuestions,partial};
 }
 function printedChoices(q){
- q=String(q||'');const marks=[...q.matchAll(/(?:^|\s)([A-D])[.)]\s*/g)];
+ q=String(q||'');const lineMarks=[...q.matchAll(/(?:^|\n)[ \t]*([A-D])[.)][ \t]+/g)];const marks=lineMarks.length===4&&lineMarks.map(x=>x[1]).join('')==='ABCD'?lineMarks:[...q.matchAll(/(?:^|\s)([A-D])[.)]\s*/g)];
  const candidates=marks.filter(m=>m[1]==='A').map(a=>marks.slice(marks.indexOf(a))).filter(m=>m.length===4&&m.map(x=>x[1]).join('')==='ABCD');
  if(candidates.length!==1)return [];
  const m=candidates[0];return m.map((x,i)=>({letter:x[1],text:q.slice(x.index+x[0].length,m[i+1]?.index??q.length).trim()})).filter(x=>x.text);
@@ -1139,7 +1139,7 @@ export default async function handler(req, res) {
     if(useV3&&quick&&!needsVision){
       const candidates=measureSync('planSelectionMs',()=>batch.flatMap(q=>{
         if(q.needsImage!==false)return [];
-        const plan=directV3.directTransformerPlan(q,printedChoices)||sourceFallbackV3.sourceFallbackPlan(q)||pythonV3.mathSourcePlan(q);
+        const plan=pythonV3.mathSourcePlan(q)||pythonV3.engineeringSourcePlan(q)||directV3.directTransformerPlan(q,printedChoices)||sourceFallbackV3.sourceFallbackPlan(q);
         return plan?[{batchId:q.id,itemType:'FORMULA',pythonPlan:plan}]:[];
       }));
       const screened=measureSync('planSelectionMs',()=>inputEvidenceV3.screenPythonPlans(pythonV3.pythonRequests(candidates,batch,printedChoices),batch));
@@ -1149,9 +1149,9 @@ export default async function handler(req, res) {
         const verifyStart=performance.now();
         for(const record of screened.accepted){
           const computed=result.results.get(record.id),original=batch.find(q=>q.id===record.id);
-          if(!Number.isFinite(computed?.value)||!original)continue;
+          if(!pythonV3.computedValueAvailable(computed)||!original)continue;
           const evidence=screened.evidence.get(record.id);
-          const p=pythonV3.applyPythonPrimary({batchId:record.id,question:original.question,subject:pythonV3.directPlanSubject(record.plan),itemType:'FORMULA',answer:'',scanStatus:'OK',quickOnly:true,pythonInputEvidence:evidence,required:record.plan.target||record.plan.method?.replaceAll('_',' '),givens:Object.entries(record.plan.givens).map(([k,v])=>k.replaceAll('_',' ')+': '+(record.plan.model==='math_registered'?JSON.stringify(v):v.value+' '+v.unit)).join('; ')},computed,original,printedChoices);
+          const p=pythonV3.applyPythonPrimary({batchId:record.id,question:original.question,subject:pythonV3.directPlanSubject(record.plan),itemType:'FORMULA',answer:'',scanStatus:'OK',quickOnly:true,pythonInputEvidence:evidence,required:record.plan.target||record.plan.method?.replaceAll('_',' '),givens:Object.entries(record.plan.givens).map(([k,v])=>k.replaceAll('_',' ')+': '+(['math_registered','engineering_registered'].includes(record.plan.model)?JSON.stringify(v):v.value+' '+v.unit)).join('; ')},computed,original,printedChoices);
           if(p.answerSource!=='python')continue;
           const detail=sourceFallbackV3.directStudyDetails(record,computed,evidence);
           directResults.push({...p,...detail,pythonDirect:true,verificationStatus:computed.status==='unique-match'?'python-direct-source-conditional':p.verificationStatus});
@@ -1694,7 +1694,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       }));
       return measuredReply(200,withDirect({problems,model:activeModel,scanVersion:'v3',scanStatus:responsePartial||problems.some(p=>/^(?:Review required|cannot determine|insufficient|unknown|not enough)/i.test(p.answer))?'PARTIAL':'OK',
         missingIds:batch.filter(q=>!recoveredById.has(q.id)).map(q=>q.id),attempts,retryAfterSeconds,
-        pendingMethods,methodPersistence:'disabled-solve-only',pythonPlanDiagnostics,pythonStatus:pythonResult.status,pythonDurationMs,pythonProposed:proposedPlans.length,pythonEvidenceRejected:proposedPlans.length-plans.length,pythonPlanned:plans.length,pythonComputed:[...pythonResult.results.values()].filter(r=>Number.isFinite(r.value)).length,pythonUnresolved:[...pythonResult.results.values()].filter(r=>!Number.isFinite(r.value)).length}));
+        pendingMethods,methodPersistence:'disabled-solve-only',pythonPlanDiagnostics,pythonStatus:pythonResult.status,pythonDurationMs,pythonProposed:proposedPlans.length,pythonEvidenceRejected:proposedPlans.length-plans.length,pythonPlanned:plans.length,pythonComputed:[...pythonResult.results.values()].filter(r=>pythonV3.computedValueAvailable(r)).length,pythonUnresolved:[...pythonResult.results.values()].filter(r=>!pythonV3.computedValueAvailable(r)).length}));
     }
     if (quick) {
       const problems = rawProblems.map(item => ({

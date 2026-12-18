@@ -6,7 +6,7 @@ const stemOf=q=>{
  const raw=String(typeof q==='string'?q:q?.question??'');
  const marks=[...raw.matchAll(/(?:^|\n)\s*([A-D])[.)]\s+/g)];
  if(marks.length!==4||marks.map(m=>m[1]).join('')!=='ABCD')return '';
- return raw.slice(0,marks[0].index).trim().replace(/[−–]/g,'-').replace(/[′’]/g,"'").replace(/[₀₁₂]/g,c=>String('₀₁₂'.indexOf(c))).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,m=>'^('+[...m].map(c=>plain[supers.indexOf(c)]).join('')+')').replace(/\s+/g,' ').trim().replace(/[.?]$/,'');
+ return raw.slice(0,marks[0].index).trim().replace(/^\d+[.)]\s+/,'').replace(/[−–]/g,'-').replace(/[′’]/g,"'").replace(/[₀₁₂]/g,c=>String('₀₁₂'.indexOf(c))).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,m=>'^('+[...m].map(c=>plain[supers.indexOf(c)]).join('')+')').replace(/\s+/g,' ').trim().replace(/[.?]$/,'');
 };
 const N='[+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)';
 const expr='[0-9xyie+*/().^ ln-]{1,100}';
@@ -19,6 +19,7 @@ const matrix=s=>{
  const rows=[...s.matchAll(/\(([^)]+)\)/g)].map(m=>nums(m[1]));
  return rows.length>=2&&rows.every(r=>r.length===rows.length)?rows:null;
 };
+const product=s=>/i/.test(s)&&/^\([^()]+\)\s*\*?\s*\([^()]+\)$/.test(s);
 const p=(method,givens,output_unit='1')=>({model:'math_registered',method,givens,output_unit});
 export function mathSourcePlan(q){
  if(typeof q!=='string'&&q?.needsImage!==false)return null;
@@ -35,6 +36,7 @@ export function mathSourcePlan(q){
  if(m=s.match(re('Compute the population (standard deviation|variance) of the (?:values|data) ('+N+'(?:,\\s*'+N+')+)')))return p(m[1].toLowerCase()==='variance'?'population_variance':'population_sd',{values:nums(m[2])});
  if(m=s.match(re('A sample consists of ('+N+'(?:,\\s*(?:and )?'+N+')+)\\. Find the sample variance, using denominator n-1')))return p('sample_variance',{values:nums(m[1])});
  if(m=s.match(re('Find the magnitude of ('+expr+')')))return /i/.test(m[1])?p('complex_magnitude',{expression:m[1]}):null;
+ if(m=s.match(re('Find the product ('+expr+')')))return product(m[1])?p('complex_product',{expression:m[1]}):null;
  if(m=s.match(re('Determine ('+expr+')')))return /i/.test(m[1])?p('complex_real',{expression:m[1]}):null;
  if(m=s.match(re('Find the perpendicular distance from point \\(('+N+'),\\s*('+N+')\\) to line ('+expr+')=0')))return p('point_line_distance',{x:m[1],y:m[2],expression:m[3]});
  if(m=s.match(re('Find the distance between points \\(('+N+'),\\s*('+N+')\\) and \\(('+N+'),\\s*('+N+')\\)')))return p('point_distance',{x1:m[1],y1:m[2],x2:m[3],y2:m[4]});
@@ -56,6 +58,19 @@ export function mathSourcePlan(q){
  if(m=s.match(re('For f\\(x\\)=('+expr+') over all real x, find the minimum value')))return p('quadratic_min',{expression:m[1]});
  if(m=s.match(re('Apply one bisection step to f\\(x\\)=('+expr+') on \\[('+N+'),('+N+')\\]\\. What is the midpoint evaluated in that first step')))return p('bisection_mid',{expression:m[1],lower:m[2],upper:m[3]});
  if(m=s.match(re('Solve ('+expr+')=('+N+') and ('+expr+')=('+N+')\\. Find x')))return p('linear_system_x',{left1:m[1],right1:m[2],left2:m[3],right2:m[4]});
+
+ // Alternative source structures for the same bounded mathematical methods.
+ if(m=s.match(re('Differentiate f\\(x\\)=('+expr+') and evaluate the result at x=('+N+')')))return p('derivative',{expression:m[1],at:m[2]});
+ if(m=s.match(re('Find the definite integral of ('+expr+') between x=('+expr+') and x=('+expr+')')))return p('integral',{expression:m[1],lower:m[2],upper:m[3]});
+ if(m=s.match(re('Calculate the determinant for matrix rows (.+)'))){const rows=matrix(m[1]);return rows?p('determinant',{rows}):null;}
+ if(m=s.match(re('Find the population variance for the numbers ('+N+'(?:,\\s*'+N+')+)')))return p('population_variance',{values:nums(m[1])});
+ if(m=s.match(re('Calculate the distance from \\(('+N+'),\\s*('+N+')\\) to \\(('+N+'),\\s*('+N+')\\)')))return p('point_distance',{x1:m[1],y1:m[2],x2:m[3],y2:m[4]});
+ if(m=s.match(re('Find term (\\d+) of an arithmetic sequence with initial term ('+N+') and difference ('+N+')')))return p('ap_term',{n:m[1],first:m[2],difference:m[3]});
+ if(m=s.match(re('Find the number of unordered selections of (\\d+) distinct members from (\\d+) people')))return p('combination',{n:m[2],k:m[1]});
+ if(m=s.match(re('From a rectangle of perimeter ('+N+') (cm|m), find the largest possible area')))return p('rectangle_max',{perimeter:m[1]},m[2]+'²');
+ if(m=s.match(re('Compute a single Newton-Raphson step from x0=('+N+') for f\\(x\\)=('+expr+')')))return p('newton_step',{at:m[1],expression:m[2]});
+ if(m=s.match(re('Compute the minimum over real x of ('+expr+')')))return p('quadratic_min',{expression:m[1]});
+ if(m=s.match(re('Calculate the product of ('+expr+')')))return product(m[1])?p('complex_product',{expression:m[1]}):null;
  return null;
 }
 export function mathEvidence(plan,question){
