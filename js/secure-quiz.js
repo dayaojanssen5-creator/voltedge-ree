@@ -1,5 +1,28 @@
 (function(){
   let generation=0,busy=false,state=null,stats=null,statsAt=0,statsTask=null,statsRevision=0,expanded=new Set(),pickerOpen=false,lastSubject=null,lastType='MIXED';
+  let expiryTimer=null;
+  const expiryMessage='This quiz expired 24 hours after it started. You can start a new set.';
+  function stopExpiryTimer(){if(expiryTimer!==null){clearTimeout(expiryTimer);expiryTimer=null;}}
+  function showExpired(){
+    stopExpiryTimer();
+    state=null;expanded.clear();pickerOpen=true;
+    stats=null;statsAt=0;statsRevision++;
+    paintProgress();render();status(expiryMessage);
+  }
+  function scheduleExpiry(deck,u,g){
+    stopExpiryTimer();
+    if(!deck?.attempt||deck.completed||!Number.isFinite(deck.expiresInMs))return;
+    const id=deck.attempt;let handle;
+    const queue=ms=>{handle=setTimeout(unlock,ms);expiryTimer=handle;};
+    const unlock=()=>{
+      if(expiryTimer!==handle)return;
+      expiryTimer=null;
+      if(g!==generation||!ownerMatches(u)||state?.attempt!==id||state.completed)return;
+      if(busy){queue(250);return;}
+      showExpired();
+    };
+    queue(Math.max(0,Math.min(86400000,deck.expiresInMs)));
+  }
   const $=id=>document.getElementById(id);
   const uid=()=>currentAuthUser?.id;
   const ownerMatches=u=>!!u&&uid()===u;
@@ -104,7 +127,7 @@
     const sg=$('exercise-subject-group');if(sg?.parentElement)sg.parentElement.hidden=true;
     set('exercise-level-label',state.subject+' · '+state.type+' · 50 ITEMS');
     set('exercise-reviewed-count',state.answered+' / 50 Answered');bar('exercise-progress-bar',state.answered*2);
-    status(state.completed?'Completed — '+state.score+' / 50. Review your results or choose a new set.':'Subject and type locked until all 50 questions are answered.');
+    status(state.completed?'Completed — '+state.score+' / 50. Review your results or choose a new set.':'Subject and type locked until you finish the set or 24 hours pass.');
     list.replaceChildren();
     for(const q of state.items||[]){
       const card=add(list,'article',null,'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3');
@@ -154,8 +177,9 @@
     try{
       const data=await request(body,u);
       if(g!==generation||!ownerMatches(u))return null;
-      if(body.action==='start'&&data.attempt!==state?.attempt)expanded.clear();
-      state=data;pickerOpen=false;
+      if(data.expired===true){showExpired();failure=expiryMessage;return null;}
+      if(data.attempt!==state?.attempt)expanded.clear();
+      state=data;pickerOpen=false;scheduleExpiry(state,u,g);
       archiveMistakes(state,u);
       if(data.subject){lastSubject=data.subject;lastType=data.type;selectedGateSubject=data.subject;selectedQuizMode=data.type;}
       if(body.action==='answer')expanded.add(body.position);
@@ -173,7 +197,7 @@
   async function enter(){if(!use(getActiveUser()))return;pickerOpen=false;await run({action:'resume',page:state?.page||1});}
   async function start(subject,type){if(locked()){showToast('Finish the current set first.');return;}lastSubject=subject;lastType=type;await run({action:'start',subject,type,page:1});}
   async function newSet(){if(locked())return showToast('Finish the current set first.');if(!lastSubject)return picker();return start(lastSubject,lastType);}
-  async function go(page){if(!state?.attempt||page<1||page>10)return;await run({action:'page',attempt:state.attempt,page});$('exercise-deck-header-card')?.scrollIntoView({block:'start',behavior:'auto'});}
+  async function go(page){if(!state?.attempt||page<1||page>10)return;const pageData=await run({action:'page',attempt:state.attempt,page});if(pageData)$('exercise-deck-header-card')?.scrollIntoView({block:'start',behavior:'auto'});}
   async function answer(position,choice,selected){if(!locked())return;await run({action:'answer',attempt:state.attempt,page:state.page,position,choice},selected);}
   async function refreshStats(force=false){
     if(!uid())return;
@@ -197,6 +221,6 @@
     return {bySubjMode,byTopic,totalSolving,totalTheory};
   }
   async function coachPool(subject,topic){const u=uid();const data=await request({action:'coach',subject,topic},u);if(!ownerMatches(u))return [];return data.questions||[];}
-  function reset(){generation++;statsRevision++;busy=false;state=null;stats=null;statsAt=0;statsTask=null;pickerOpen=false;lastSubject=null;lastType='MIXED';expanded.clear();const list=$('exercise-questions-list');if(list)list.replaceChildren();}
+  function reset(){stopExpiryTimer();generation++;statsRevision++;busy=false;state=null;stats=null;statsAt=0;statsTask=null;pickerOpen=false;lastSubject=null;lastType='MIXED';expanded.clear();const list=$('exercise-questions-list');if(list)list.replaceChildren();}
   globalThis.veSecureQuiz={use,locked,render,enter,start,newSet,picker,refreshStats,subjectStats,breakdown,coachPool,reset,paintProgress};
 })();
