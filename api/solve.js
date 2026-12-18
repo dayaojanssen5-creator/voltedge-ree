@@ -987,7 +987,11 @@ export default async function handler(req, res) {
     const sourceFallbackV3=useV3?await import('./_knowledge/v3-source-fallback.mjs'):null;
     function v3PlanCandidate(item,q){return measureSync('planSelectionMs',()=>v3PlanCandidateWork(item,q));}
     function v3PlanCandidateWork(item,q){
-      if(!q||q.needsImage!==false||item.itemType==='THEORY')return item;
+      if(!q||q.needsImage!==false)return item;
+      const hints=pythonV3.registeredMethodHints(q,printedChoices);
+      // A strongly supported numerical stem and numerical option shapes cannot be bypassed by a THEORY label.
+      if(item.itemType==='THEORY'&&hints.length)item={...item,itemType:'FORMULA',originalItemType:'THEORY'};
+      if(item.itemType==='THEORY')return item;
       // Independently grounded direct model is available for each item, not only single scans.
       const plan=directV3.directTransformerPlan(q,printedChoices);
       if(plan&&inputEvidenceV3.checkPlanEvidence(plan,q.question).status==='source-matched')return {...item,pythonPlan:plan,pythonPlanSource:'direct-transformer'};
@@ -1285,9 +1289,9 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const {retrieveV3MethodGuidance}=await import('./_knowledge/method-bank.js');
       v3Batch=batch.map(q=>({id:q.id,question:q.question,needsImage:q.needsImage===true,
         vaultGuidance:v3VaultGuidance(q,catalog),
-        methodGuidance:retrieveV3MethodGuidance(q.question)}));
+        methodGuidance:retrieveV3MethodGuidance(q.question),registeredMethodHints:pythonV3.registeredMethodHints(q,printedChoices)}));
       effectiveInstruction=v3.buildV3Prompt(quick,calculatorModel)+'\n'+pythonV3.pythonGuidanceForBatch(batch);
-      effectiveInstruction+=quick?' Always attempt a concise answer; the registered plan or interpretation is optional. Preserve original stated quantities.':' Prioritize the registered pythonPlan over optional explanation. Do not emit method proposals during solve-only scanning. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
+      effectiveInstruction+=quick?' For supported numerical items a source-grounded plan or interpretation is mandatory, even when an answer is obvious. Use registeredMethodHints as candidate families, not proof. Never supply a choice value as a given. Preserve original stated quantities.':' Prioritize the registered pythonPlan over optional explanation. Do not emit method proposals during solve-only scanning. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
     }
     const parts = [{ text: effectiveInstruction }];
 
@@ -1339,12 +1343,13 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const proposed=pythonV3.pythonRequests([item],batch,printedChoices);
       if(v3.v3NeedsInterpretationRepair(item)&&(!proposed.length||inputEvidenceV3.checkPlanEvidence(proposed[0].plan,q.question).status!=='source-matched'))return {done:false,reason:'incomplete-interpretation',issues:['letter-only-answer','missing-target-or-givens']};
       if(item.itemType==='THEORY')return {done:true};
-      // A usable quick answer is not a reason to spend another AI request just to get a plan.
+      // A quick candidate may finish only when unsupported or after one bounded plan repair.
       const answer=String(item.answer||'').trim();
       const hasCandidate=quick&&answer&&!/^(?:review required|cannot determine|unable|unreadable|illegible|insufficient|unknown|not enough|n\/a)\b/i.test(answer);
-      if(!proposed.length)return {done:!!hasCandidate,reason:'no-supported-plan',issues:item.planIssues||[]};
+      const expectedPlan=quick&&pythonV3.registeredMethodHints(q,printedChoices).length>0;
+      if(!proposed.length)return {done:!!hasCandidate&&(!expectedPlan||item.v3PlanRepairAttempted===true),reason:'no-supported-plan',issues:item.planIssues||[]};
       const evidence=inputEvidenceV3.checkPlanEvidence(proposed[0].plan,q.question);
-      return {done:evidence.status==='source-matched'||!!hasCandidate,reason:'plan-evidence-rejected',issues:evidence.issues};
+      return {done:evidence.status==='source-matched'||!!hasCandidate&&item.v3PlanRepairAttempted===true,reason:'plan-evidence-rejected',issues:evidence.issues};
     }
     const unreadable = item => item?.scanStatus === 'UNREADABLE' ||
       /^(?:cannot determine|unreadable|unable to read|illegible|insufficient data|see solution|n\/a)\b/i.test(String(item?.answer || '').trim());
@@ -1367,6 +1372,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       if(adaptive&&!pendingV3.some(q=>!recoveredById.has(q.id)||!planState(recoveredById.get(q.id)).done))break;
       if(useV3&&!pendingV3.length)break;
       const requestedIds=useV3?new Set(pendingV3.map(q=>q.id)):expectedIds;
+      const quickRepairIds=useV3&&quick?pendingV3.filter(q=>{const p=recoveredById.get(q.id);return !!p&&!!String(p.answer||'').trim()&&!v3.v3NeedsInterpretationRepair(p);}).map(q=>q.id):[];
       let requestParts=parts;
       if(useV3&&(recoveredById.size||adaptive)){
         const repair=pendingV3.map(q=>{const state=planState(recoveredById.get(q.id));return {...q,planRetry:state.reason,sourceIssues:state.issues||[]};});
@@ -1628,7 +1634,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         attempt.status = lastStatus;
         if(requestedV3){attempt.reason=err?.name==='AbortError'?'timeout':'request-or-response-error';attempt.errorType=['SyntaxError','TypeError','RangeError','AbortError'].includes(err?.name)?err.name:'Error';console.warn('[solve] V3 response failure',provider,attempt.reason,attempt.errorType);}
         console.warn('[solve]', provider, 'request failed', lastStatus);
-      } finally { clearTimeout(timer); if([401,403,429,500,502,503,504].includes(attempt.status)) await logNotice('provider',provider); attempt.durationMs = Date.now() - started; if(compactDetail && assignedProvider===undefined)veRecordProvider(provider,model,needsVision,attempt.status,attempt.durationMs); console.info('[solve]', operation || 'solve', provider, model, attempt.status, attempt.durationMs + 'ms'); }
+      } finally { clearTimeout(timer); for(const id of quickRepairIds){const p=recoveredById.get(id);if(p){recoveredById.set(id,{...p,v3PlanRepairAttempted:true});}} if(quickRepairIds.length&&rawProblems)rawProblems=[...recoveredById.values()]; if([401,403,429,500,502,503,504].includes(attempt.status)) await logNotice('provider',provider); attempt.durationMs = Date.now() - started; if(compactDetail && assignedProvider===undefined)veRecordProvider(provider,model,needsVision,attempt.status,attempt.durationMs); console.info('[solve]', operation || 'solve', provider, model, attempt.status, attempt.durationMs + 'ms'); }
     }
     if (extracting && bestNumberingExtraction) return measuredReply(200,bestNumberingExtraction.result);
     if (!rawProblems && partialProblems) {

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "S2D-01",
+    "subject": "EE",
+    "topic": "Ideal transformer",
+    "question": "An ideal transformer has 840 primary turns and 210 secondary turns; the primary voltage is 288 V RMS. Determine secondary RMS voltage.\nA. 44.640000 V\nB. 72.000000 V\nC. 94.320000 V\nD. 131.760000 V",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2D-02",
+    "subject": "EE",
+    "topic": "Three-phase power",
+    "question": "A balanced three-phase load draws 26 A line current from a 460 V line-to-line supply at 0.84 lagging power factor. Determine total real power.\nA. 17.400875 kW\nB. 10.788543 kW\nC. 22.795147 kW\nD. 31.843602 kW",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2D-03",
+    "subject": "EE",
+    "topic": "Transformer efficiency",
+    "question": "A 65 kVA transformer operates at 70% rated load and 0.85 power factor. Core loss is 180 W and full-load copper loss is 950 W. Calculate efficiency.\nA. 60.982185 %\nB. 128.849455 %\nC. 179.995804 %\nD. 98.358363 %",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2D-04",
+    "subject": "EE",
+    "topic": "Induction motor",
+    "question": "A 10-pole, 60 Hz induction motor runs at 690 rpm. Calculate the rotor electrical frequency.\nA. 1.550000 Hz\nB. 3.275000 Hz\nC. 2.500000 Hz\nD. 4.575000 Hz",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2D-05",
+    "subject": "EE",
+    "topic": "BJT",
+    "question": "For a forward-active BJT, the base current is 55 µA and beta is 72. Determine collector current.\nA. 2.455200 mA\nB. 3.960000 mA\nC. 5.187600 mA\nD. 7.246800 mA",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2D-06",
+    "subject": "ESAS",
+    "topic": "Stress",
+    "question": "A rod carries an axial tensile force of 27 kN over an area of 240 mm². Calculate normal stress.\nA. 112.500000 MPa\nB. 69.750000 MPa\nC. 147.375000 MPa\nD. 205.875000 MPa",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2D-07",
+    "subject": "ESAS",
+    "topic": "Fluid flow",
+    "question": "Incompressible water flows through a pipe of area 85 cm² at speed 3.4 m/s. Determine volumetric flow.\nA. 17.918000 L/s\nB. 37.859000 L/s\nC. 52.887000 L/s\nD. 28.900000 L/s",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2D-08",
+    "subject": "ESAS",
+    "topic": "Kinetic energy",
+    "question": "An object of mass 13 kg moves at 5.5 m/s. Calculate kinetic energy.\nA. 121.907500 J\nB. 257.578750 J\nC. 196.625000 J\nD. 359.823750 J",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2D-09",
+    "subject": "ESAS",
+    "topic": "Hooke law",
+    "question": "A rod in axial tension has stress 85 MPa and Young’s modulus 170 GPa. Determine strain.\nA. 0.000310\nB. 0.000500\nC. 0.000655\nD. 0.000915",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2D-10",
+    "subject": "ESAS",
+    "topic": "Axial deformation",
+    "question": "A rod under axial tensile force 42 kN has area 350 mm² and Young’s modulus 210 GPa. Calculate axial strain.\nA. 0.000571\nB. 0.000354\nC. 0.000749\nD. 0.001046",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2D-11",
+    "subject": "MATH",
+    "topic": "Arithmetic nth term",
+    "question": "An arithmetic sequence has first term 11 and common difference 6. Determine the 19th term.\nA. 73.780000\nB. 155.890000\nC. 217.770000\nD. 119.000000",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2D-12",
+    "subject": "MATH",
+    "topic": "Arithmetic series",
+    "question": "An arithmetic sequence has first term 13 and common difference 7. Calculate the sum of the first 16 terms.\nA. 649.760000\nB. 1372.880000\nC. 1048.000000\nD. 1917.840000",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2D-13",
+    "subject": "MATH",
+    "topic": "Triangle area",
+    "question": "A triangle has base 19 cm and height 11 cm. Determine area.\nA. 64.790000 cm²\nB. 104.500000 cm²\nC. 136.895000 cm²\nD. 191.235000 cm²",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2D-14",
+    "subject": "MATH",
+    "topic": "Right triangle",
+    "question": "A right triangle has leg a 9 cm and leg b 12 cm. Calculate hypotenuse.\nA. 15.000000 cm\nB. 9.300000 cm\nC. 19.650000 cm\nD. 27.450000 cm",
+    "kind": "FORMULA"
+  },
+  {
+    "id": "S2D-15",
+    "subject": "MATH",
+    "topic": "Rectangle",
+    "question": "A rectangle has area 288 cm² and length 24 cm. Determine width.\nA. 7.440000 cm\nB. 15.720000 cm\nC. 21.960000 cm\nD. 12.000000 cm",
+    "kind": "FORMULA"
+  }
+]

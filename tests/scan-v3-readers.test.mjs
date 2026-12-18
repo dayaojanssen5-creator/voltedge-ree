@@ -415,10 +415,10 @@ test('400 safety rejection is not rerouted or recovered',async()=>{
  const r=await run([{provider:'groq',error:400,errorBody:{error:{code:'content_policy_violation',failed_generation:JSON.stringify(answer(plan))}}}],{typed:true,body:{quickAnswer:true}});
  assert.equal(r.status,422);assert.equal(r.seen.length,1);assert.equal(r.reply.attempts[0].reason,'provider-content-block');
 });
-test('invalid optional Groq quantity list does not lose a usable answer',async()=>{
+test('invalid Groq quantity list gets one plan repair without losing the original answer',async()=>{
  const item={...answer().problems[0],givens:'source data',interpretation:{target:'secondary_voltage',output_unit:'V',givens:[{name:'primary_turns',value:800,unit:'turns'},{name:'primary_turns',value:160,unit:'turns'}]}};
- const r=await run([{provider:'groq',payload:{problems:[item]}}],{typed:true,body:{quickAnswer:true}});
- assert.equal(r.status,200);assert.equal(r.reply.problems[0].answer,'C. 24 V');assert.equal(r.reply.problems[0].answerSource,'ai');assert.equal(r.reply.pythonComputed,0);assert.equal(r.seen.length,1);
+ const r=await run([{provider:'groq',payload:{problems:[item]}},{provider:'gemini',payload:{problems:[item]}}],{typed:true,body:{quickAnswer:true}});
+ assert.equal(r.status,200);assert.equal(r.reply.problems[0].answer,'C. 24 V');assert.equal(r.reply.problems[0].answerSource,'ai');assert.equal(r.reply.problems[0].reviewRequired,true);assert.equal(r.reply.pythonComputed,0);assert.equal(r.seen.length,2);
 });
 
 test('targeted reread excludes original reader even if independent free providers fail',async()=>{const r=await run([{provider:'groq',error:503},{provider:'openrouter',error:503}],{body:{targetQuestionNumber:4,ocrAvoidProvider:'gemini'}});assert.deepEqual(r.seen.map(x=>x.provider),['groq','openrouter']);assert.ok(r.status>=400);});
@@ -427,4 +427,24 @@ test('targeted reread with only original reader returns explicit unavailable',as
 test('V3 provider timing is reported for extraction and direct Python does not count AI dispatches',async()=>{
  const r=await run([{provider:'gemini',payload:extract()}]);const t=r.reply.performanceV3;assert.equal(t.schemaVersion,1);assert.equal(t.providerCalls,1);assert.equal(t.quotaReservations,1);assert.ok(t.requestMs>=0);assert.ok(t.providerHeaderWaitMs>=0);assert.equal(t.pythonRoundTripMs,0);
  const direct=await run([],{typed:true,realPython:true,body:{quickAnswer:true,batchQuestions:[{id:'t',question,needsImage:false}]}});assert.equal(direct.status,200);assert.equal(direct.reply.performanceV3.providerCalls,0);assert.equal(direct.reply.performanceV3.quotaReservations,0);assert.ok(direct.reply.performanceV3.pythonRoundTripMs>=0);assert.equal(direct.reply.pythonComputed,1);
+});
+
+
+test('supported numerical null plan retries just once and real Python overrides the original wrong candidate',async()=>{
+ const original={...answer().problems[0],answer:'B. 20 V',givens:'800 primary turns, 160 secondary turns, 120 V RMS',pythonPlan:null};
+ const repaired={...original,answer:'C. 24 V',pythonPlan:plan};
+ const r=await run([{provider:'groq',payload:{problems:[original]}},{provider:'gemini',payload:{problems:[repaired]}}],{typed:true,realPython:true,body:{quickAnswer:true}});
+ assert.equal(r.status,200);assert.equal(r.seen.length,2);assert.equal(r.reply.pythonComputed,1);
+ assert.equal(r.reply.problems[0].answer,'C. 24 V');assert.equal(r.reply.problems[0].aiCandidateAnswer,'B. 20 V');assert.equal(r.reply.problems[0].answerSource,'python');assert.equal(r.reply.problems[0].pythonInputEvidence.status,'source-matched');
+});
+test('numerical choice shapes and a supported target defeat erroneous THEORY classification',async()=>{
+ const original={...answer().problems[0],itemType:'THEORY',givens:'source data',pythonPlan:null};
+ const repaired={...original,itemType:'FORMULA',pythonPlan:plan};
+ const r=await run([{provider:'groq',payload:{problems:[original]}},{provider:'gemini',payload:{problems:[repaired]}}],{typed:true,realPython:true,body:{quickAnswer:true}});
+ assert.equal(r.status,200);assert.equal(r.reply.problems[0].itemType,'FORMULA');assert.equal(r.reply.problems[0].answerSource,'python');assert.equal(r.seen.length,2);
+});
+test('unavailable repair reader does not cascade into extra requests for a usable candidate',async()=>{
+ const item={...answer().problems[0],givens:'source data',pythonPlan:null};
+ const r=await run([{provider:'groq',payload:{problems:[item]}},{provider:'gemini',error:503}],{typed:true,body:{quickAnswer:true}});
+ assert.equal(r.status,200);assert.equal(r.seen.length,2);assert.equal(r.reply.problems[0].answer,'C. 24 V');assert.equal(r.reply.problems[0].reviewRequired,true);
 });

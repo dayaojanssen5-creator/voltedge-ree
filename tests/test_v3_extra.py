@@ -1,7 +1,7 @@
 import unittest,math,sys,pathlib
 import sympy as sp
-sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'api/_knowledge'))
-from v3_extra import EXTRA_RELATIONS as R, EXTRA_MODELS as M, extra_domain, EXTRA_UNITS
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
+from api._knowledge.v3_extra import EXTRA_RELATIONS as R, EXTRA_MODELS as M, extra_domain, EXTRA_UNITS
 
 def solve(name,target,**given):
     _,fields,fn=R[name]

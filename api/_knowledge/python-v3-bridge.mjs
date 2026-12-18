@@ -229,6 +229,53 @@ export function applyPythonCheck(candidate,computed){
  return {...candidate,pythonCheck:computed,verificationStatus,calculationChecked:false,reviewRequired:true};
 }
 
+// Topic/target hints only: the source-evidence and registered applicability gates
+// remain mandatory. Numeric option shape identifies calculation intent, never a value.
+const HINT_RULES=[
+ [/\b(?:ideal|single.phase)\b.*\btransformer\b/i,/\b(?:primary|secondary)\s+(?:rms\s+)?(?:voltage|current|turns|va)\b/i,['ideal_transformer_voltage','ideal_transformer_current','ideal_transformer_secondary_va']],
+ [/\btransformer\b/i,/\b(?:copper loss|efficiency|output power)\b/i,['transformer_output','transformer_copper_loss','transformer_efficiency']],
+ [/\b(?:induction (?:motor|machine)|synchronous (?:motor|generator)|alternator)\b/i,/\b(?:slip|poles|speed|frequency|developed power|rotor copper loss)\b/i,['synchronous_speed','motor_slip','rotor_frequency','rotor_copper_loss','rotor_developed_power']],
+ [/\bbalanced\b.*\b(?:three|3)[ -]?phase\b|\b(?:three|3)[ -]?phase\b.*\bbalanced\b/i,/\b(?:real|apparent|reactive|active) power\b|\b(?:kva|mva)\b/i,['three_phase_va','ac_real_power','ac_power_triangle']],
+ [/\bseries\b.*\bRLC\b/i,/\bimpedance\b/i,['series_rlc_magnitude']],
+ [/\b(?:capacitor|capacitance)\b/i,/\b(?:energy|capacitance)\b/i,['capacitor_energy']],
+ [/\b(?:RC|resistor.capacitor)\b/i,/\btime constant\b/i,['rc_time_constant']],
+ [/\b(?:BJT|transistor)\b/i,/\b(?:emitter|collector|base) current\b|\b(?:beta|current gain)\b/i,['bjt_gain','bjt_kcl']],
+ [/\b(?:resistor|ohm.s law|DC circuit)\b/i,/\b(?:voltage|current|resistance|power)\b/i,['dc_ohm','dc_power']],
+ [/\b(?:fluid|incompressible|water)\b/i,/\b(?:flow rate|volumetric flow|discharge|speed|velocity)\b/i,['incompressible_flow']],
+ [/\b(?:axial|tensile|tension|young.s modulus)\b/i,/\b(?:stress|strain|extension|elongation)\b/i,['axial_stress','axial_strain','hooke_axial']],
+ [/\b(?:mass|body|object|particle)\b/i,/\bkinetic energy\b/i,['kinetic_energy']],
+ [/\barithmetic (?:progression|sequence|series)\b/i,/\b(?:term|terms|sum)\b/i,['ap_nth','ap_sum']],
+ [/\bgeometric (?:progression|sequence|series)\b/i,/\b(?:sum|total)\b/i,['gp_sum']],
+ [/\bright[- ](?:triangle|angle[d]?)\b/i,/\b(?:hypotenuse|leg)\b/i,['right_triangle']],
+ [/\btriangle\b/i,/\barea\b/i,['triangle_area']],
+ [/\brectangle\b/i,/\b(?:area|length|width)\b/i,['rectangle_area']],
+ [/\b(?:pump|water turbine)\b/i,/\b(?:shaft input|mechanical output|shaft output) power\b/i,['pump_input','turbine_output']],
+ [/\b(?:linear inductor|inductance)\b/i,/\b(?:stored magnetic energy|magnetic energy|inductance)\b/i,['inductor_energy']],
+ [/\b(?:static liquid|hydrostatic)\b/i,/\b(?:gauge pressure|depth)\b/i,['hydrostatic_gauge_pressure']],
+ [/\b(?:reversible Carnot|Carnot heat engine)\b/i,/\b(?:thermal efficiency|Carnot efficiency)\b/i,['carnot_efficiency']],
+ [/\b(?:shaft|torque)\b/i,/\b(?:shaft power|mechanical power)\b/i,['shaft_power']],
+ [/\b(?:ellipse|hyperbola)\b/i,/\b(?:focus|focal distance|semiminor axis)\b/i,['ellipse_focal_distance','hyperbola_focal_distance']],
+ [/\bconditional probability\b|P\(A given B\)/i,/\bconditional probability\b|P\(A given B\)/i,['conditional_probability']],
+ [/\bper.unit\b|\bpu\b/i,/\bnew per.unit impedance\b/i,['per_unit_base_conversion']],
+ [/\b(?:LC|RLC)\b/i,/\b(?:resonant frequency|inductance)\b/i,['series_lc_resonance']],
+ [/\b(?:buck|boost) converter\b/i,/\b(?:output voltage|input voltage|duty cycle)\b/i,['buck_ideal','boost_ideal']],
+ [/\blossless\b.*\btransmission line\b/i,/\bcharacteristic impedance\b/i,['lossless_impedance']]
+];
+export function registeredMethodHints(question,choices){
+ if(question?.needsImage!==false||typeof question.question!=='string')return [];
+ const raw=question.question;
+ const marks=[...raw.matchAll(/(?:^|\s)([A-D])[.)]\s+/g)],tail=marks.slice(-4);
+ if(tail.length!==4||tail.map(m=>m[1]).join('')!=='ABCD')return [];
+ const stem=raw.slice(0,tail[0].index);
+ const opts=choices(raw);
+ if(opts.length!==4||opts.filter(o=>/^[+−-]?(?:[₱$]\s*)?(?:\d|\.\d)/u.test(String(o.text||'').trim())).length<3)return [];
+ const asks=[...stem.matchAll(/\b(?:find|calculate|determine|compute|evaluate|what is|how many|how much|estimate)\b/gi)];
+ const target=asks.length?stem.slice(asks.at(-1).index):'';
+ if(!/\d/.test(stem)||!target||/\b(?:not|except|which statement|which principle|why)\b/i.test(target))return [];
+ const ids=[...new Set(HINT_RULES.filter(([context,request])=>context.test(stem)&&request.test(target)).flatMap(r=>r[2]))];
+ return ids.slice(0,8).map(id=>{const f=SYMBOLIC_FAMILIES.find(f=>Object.hasOwn(f,id));return f?id+'('+f[id].join(',')+')':id;});
+}
+
 // Compact guidance for batches without electronics/mechanics/math expansion cues.
 // Core models remain available; unfamiliar language can still be solved by AI.
 export function pythonGuidanceForBatch(batch){

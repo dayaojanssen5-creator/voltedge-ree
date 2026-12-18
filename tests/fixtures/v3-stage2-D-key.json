@@ -1,0 +1,92 @@
+[
+  {
+    "id": "S2D-01",
+    "key": "B",
+    "expected": "72.000000 V",
+    "referenceValue": 72.0
+  },
+  {
+    "id": "S2D-02",
+    "key": "A",
+    "expected": "17.400875 kW",
+    "referenceValue": 17.400875233159965
+  },
+  {
+    "id": "S2D-03",
+    "key": "D",
+    "expected": "98.358363 %",
+    "referenceValue": 98.35836268613065
+  },
+  {
+    "id": "S2D-04",
+    "key": "C",
+    "expected": "2.500000 Hz",
+    "referenceValue": 2.499999999999998
+  },
+  {
+    "id": "S2D-05",
+    "key": "B",
+    "expected": "3.960000 mA",
+    "referenceValue": 3.96
+  },
+  {
+    "id": "S2D-06",
+    "key": "A",
+    "expected": "112.500000 MPa",
+    "referenceValue": 112.5
+  },
+  {
+    "id": "S2D-07",
+    "key": "D",
+    "expected": "28.900000 L/s",
+    "referenceValue": 28.900000000000002
+  },
+  {
+    "id": "S2D-08",
+    "key": "C",
+    "expected": "196.625000 J",
+    "referenceValue": 196.625
+  },
+  {
+    "id": "S2D-09",
+    "key": "B",
+    "expected": "0.000500",
+    "referenceValue": 0.0005
+  },
+  {
+    "id": "S2D-10",
+    "key": "A",
+    "expected": "0.000571",
+    "referenceValue": 0.0005714285714285714
+  },
+  {
+    "id": "S2D-11",
+    "key": "D",
+    "expected": "119.000000",
+    "referenceValue": 119
+  },
+  {
+    "id": "S2D-12",
+    "key": "C",
+    "expected": "1048.000000",
+    "referenceValue": 1048.0
+  },
+  {
+    "id": "S2D-13",
+    "key": "B",
+    "expected": "104.500000 cm²",
+    "referenceValue": 104.5
+  },
+  {
+    "id": "S2D-14",
+    "key": "A",
+    "expected": "15.000000 cm",
+    "referenceValue": 15.0
+  },
+  {
+    "id": "S2D-15",
+    "key": "D",
+    "expected": "12.000000 cm",
+    "referenceValue": 12.0
+  }
+]

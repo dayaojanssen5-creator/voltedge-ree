@@ -24,7 +24,7 @@ try{
  r=spawnSync(join(bin,'python'),['-m','pip','install','--disable-pip-version-check','--no-input','--no-cache-dir','sympy==1.14.0'],{env:{...minimal,PATH:bin+':'+minimal.PATH},stdio:'inherit',timeout:180000});
  if(r.status!==0)throw Error('Python dependency installation failed');
  console.log('STAGE2_BUILD_QA_START: synthetic questions only; mock auth; no production DB access');
- r=spawnSync(process.execPath,['tests/v3-stage2-live.mjs'],{env:{...minimal,PATH:bin+':'+minimal.PATH,...Object.fromEntries(Object.entries(keys).map(([k,v])=>[k,v||'']))},stdio:'inherit',timeout:1800000});
+ r=spawnSync(process.execPath,['tests/v3-stage2-live.mjs',...(process.argv.includes('--diagnostic')?['--diagnostic']:[])],{env:{...minimal,PATH:bin+':'+minimal.PATH,...Object.fromEntries(Object.entries(keys).map(([k,v])=>[k,v||'']))},stdio:'inherit',timeout:1800000});
  exitCode=r.status??1;
  console.log('STAGE2_BENCHMARK_EXIT '+exitCode);
 }catch(e){console.error('STAGE2_BUILD_QA_BLOCKED: '+(e?.message||'unknown build error'));}
