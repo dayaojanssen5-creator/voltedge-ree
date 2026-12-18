@@ -1290,7 +1290,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       v3Batch=batch.map(q=>({id:q.id,question:q.question,needsImage:q.needsImage===true,
         vaultGuidance:v3VaultGuidance(q,catalog),
         methodGuidance:retrieveV3MethodGuidance(q.question),registeredMethodHints:pythonV3.registeredMethodHints(q,printedChoices)}));
-      effectiveInstruction=v3.buildV3Prompt(quick,calculatorModel)+'\n'+(quick?pythonV3.quickInterpretationGuidance(batch):pythonV3.pythonGuidanceForBatch(batch));
+      effectiveInstruction=v3.buildV3Prompt(quick,calculatorModel)+'\n'+(quick?pythonV3.quickInterpretationGuidance(batch,printedChoices):pythonV3.pythonGuidanceForBatch(batch));
       effectiveInstruction+=quick?' For supported numerical items a source-grounded plan or interpretation is mandatory, even when an answer is obvious. Use registeredMethodHints as candidate families, not proof. Never supply a choice value as a given. Preserve original stated quantities.':' Prioritize the registered pythonPlan over optional explanation. Do not emit method proposals during solve-only scanning. For NOT/EXCEPT evaluate all options; preserve original givens and try deriving implicit quantities before flagging missing information.';
     }
     const parts = [{ text: effectiveInstruction }];
@@ -1668,7 +1668,8 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const pythonDurationMs=Date.now()-pythonStarted;
       const problems=measureSync('answerVerificationMs',()=>rawProblems.map(item=>{
         const original=batch.find(q=>q.id===item.batchId);
-        const subject=['EE','ESAS','MATH'].includes(item.subject)?item.subject:'EE';
+        const sourceSubject=quick&&item.itemType!=='THEORY'?pythonV3.registeredHintSubject(original,printedChoices):null;
+        const subject=sourceSubject||(['EE','ESAS','MATH'].includes(item.subject)?item.subject:'EE');
         const itemType=item.itemType==='THEORY'?'THEORY':'FORMULA';
         const candidate={batchId:item.batchId,subject,itemType,answer:String(item.answer||'').trim(),
           required:item.required,givens:item.givens,...(item.interpretationRepairStatus?{interpretationRepairStatus:item.interpretationRepairStatus}:{}), ...(quick?{quickOnly:true}:{

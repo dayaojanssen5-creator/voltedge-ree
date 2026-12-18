@@ -3,6 +3,7 @@ import {isExpansionPlan,matchesExpansionPlan} from './v3-expansion.mjs';
 export const PYTHON_GUIDANCE='When an exact supported model applies, supply pythonPlan: {model, givens: {quantity_name:{value:number,unit:string}}, output_unit:string}. Use original stated quantities and units, never choice values or executable code. Return null otherwise; never omit pythonPlan. Models and givens: electron_escape_speed(work_function in eV or J); center_tap_rectifier_dc_current(half_secondary_rms,load_resistance); center_tap_rectifier_piv(half_secondary_rms); bridge_rectifier_piv(secondary_rms); ohm_voltage(current,resistance); ohm_current(voltage,resistance); resistor_power_voltage(voltage,resistance); resistor_power_current(current,resistance). Rectifier models require ideal diodes, sinusoidal source and unfiltered output; half-secondary voltage means RMS of each half, not end-to-end. Distinguish average current and diode PIV. Resistor models require actual resistor voltage/current. Omit ambiguous or image-dependent models. Output unit must be the requested unit. Alternatively use model symbolic with relations:[one to three registered IDs], target:exact unknown variable name, givens and output_unit. Choose only related equations with stated applicability. DC circuit: dc_ohm(voltage,current,resistance), dc_power(power,voltage,current), constant_power_energy(energy,power,time). Ideal single-phase transformer: ideal_transformer_voltage(primary_voltage,secondary_voltage,primary_turns,secondary_turns), ideal_transformer_current(primary_current,secondary_current,primary_turns,secondary_turns), ideal_transformer_secondary_va(secondary_va,secondary_voltage,secondary_current). Induction motor in positive motoring slip below 1: synchronous_speed(synchronous_rpm,frequency,poles), motor_slip(synchronous_rpm,rotor_rpm,slip), rotor_frequency(rotor_frequency,frequency,slip). Lossless uniform transmission line: lossless_impedance(characteristic_impedance,inductance_per_length,capacitance_per_length), use H/km, mH/km, H/m, µH/m, F/km, nF/km, F/m, pF/m and Ω; never use for a lossy line. Incompressible flow: incompressible_flow(flow,area,speed). Rectangle: rectangle_area(area,length,width). Use turns and poles as count units, rpm, Hz, pu or %, VA/kVA, m² or cm², m³/s or L/s, s/h, J/Wh as appropriate. Supply only actual givens, not precomputed intermediates. Never supply formula strings or arbitrary expressions. Additional relations: balanced sinusoidal AC three_phase_va(apparent_power,line_voltage,line_current), ac_real_power(real_power,apparent_power,power_factor), ac_power_triangle(apparent_power,real_power,reactive_magnitude). For three-phase VA use explicitly balanced load and line RMS quantities; reactive magnitude is unsigned, not signed Q; do not use triangle for distortion. Transformer loss family: transformer_output(output_power,rated_va,load_fraction,power_factor), transformer_copper_loss(copper_loss,full_load_copper_loss,load_fraction), transformer_efficiency(efficiency,output_power,core_loss,copper_loss). Assume constant core loss and copper loss proportional to load fraction squared, rated-or-below operation; do not use for maximum-efficiency conditions without separate justification. Motor family: rotor_copper_loss(rotor_copper_loss,airgap_power,slip), rotor_developed_power(developed_power,airgap_power,slip); air-gap power is not electrical input; developed power excludes shaft rotational losses. Fractions efficiency, load_fraction and power_factor must be in (0,1]; use var/kvar for reactive magnitude.'+" Additional registered symbolic IDs (only use under their physical assumptions): bjt_gain(collector_current,base_current,beta_gain); bjt_kcl(emitter_current,collector_current,base_current); buck_ideal(output_voltage,input_voltage,duty_cycle); boost_ideal(output_voltage,input_voltage,duty_cycle); noninverting_gain(voltage_gain,feedback_resistance,ground_resistance); capacitor_energy(energy,capacitance,voltage); rc_time_constant(time_constant,resistance,capacitance); bridge_average_ideal(dc_voltage,secondary_rms); axial_stress(stress,force,area); axial_strain(strain,extension,original_length); hooke_axial(stress,strain,young_modulus); kinetic_energy(energy,mass,speed); right_triangle(hypotenuse,leg_a,leg_b); triangle_area(area,base,height); ap_nth(nth_term,first_term,term_count,common_difference); ap_sum(series_sum,first_term,nth_term,term_count). BJT forward-active current magnitudes; ideal buck/boost steady CCM; noninverting ideal linear negative-feedback opamp; linear capacitance, single RC time constant; ideal unfiltered sinusoidal full-wave bridge; uniform axial tension and linear elasticity for Hooke; nonrelativistic kinetic energy; right triangle; positive increasing arithmetic progression only, unit 1 for terms and difference, terms for count. Fixed models: halfwave_nonideal_avg(secondary_rms,forward_voltage,series_resistance,diode_resistance,load_resistance) uses constant forward drop and linear resistances, sinusoidal unfiltered half-wave; rotary_adjacent_voltage_ratio(phase_count) uses equally spaced rings and ideal sinusoidal induced voltage; rotary_line_current_ratio(phase_count,efficiency,power_factor) assumes balanced AC input to DC output, ring-neutral phase voltage and given efficiency/PF. Use phases for ring count (3/6/12), unit 1 or % for ratio. Units F/µF/nF/pF, Pa/MPa/GPa, N/kN, kg/g, mm/mm². If a plan lacks an input, omit that given rather than invent it. Do not claim full verification.";
 const TRIAL2_GUIDANCE=" Additional registered methods (positive quantities; preserve the precise given roles): series_rlc_magnitude(impedance_magnitude,resistance,inductive_reactance,capacitive_reactance), sinusoidal series RLC magnitude only; shunt_armature_current(armature_current,line_current,field_current) + shunt_back_emf(back_emf,terminal_voltage,armature_current,armature_resistance), DC shunt motor only, neglect brush drop only if unstated; loaded_divider(load_voltage,source_voltage,upper_resistance,lower_resistance,load_resistance), single source and two series resistors with one load across lower resistor only; delta_resistive_current(line_current,line_voltage,phase_resistance), balanced purely resistive delta; two_wire_loop(loop_resistance,resistivity,one_way_length,conductor_area), two equal DC wires and one-way length, not total length; pump_input(shaft_input_power,density,gravity,flow,head,efficiency), pump shaft input = hydraulic output / efficiency, NOT turbine output. gp_sum(series_sum,first_term,common_ratio,term_count), finite positive GP, 2–100 terms, ratio not 1, target series_sum only. Units Ω, Ω·m, kg/m³, m/s², m, mm², m³/s, kW, terms, 1. Do not use a computed intermediate as a given; select synchronous_speed to solve generator pole count or transformer_copper_loss for current fraction; express a written fraction like two-thirds as 0.6666666666666666 unit 1. ";
 const FIXED_TARGETS={halfwave_nonideal_avg:'dc_voltage',rotary_adjacent_voltage_ratio:'rotary_voltage_ratio',rotary_line_current_ratio:'rotary_current_ratio',electron_escape_speed:'speed',center_tap_rectifier_dc_current:'dc_current',center_tap_rectifier_piv:'piv',bridge_rectifier_piv:'piv',ohm_voltage:'voltage',ohm_current:'current',resistor_power_voltage:'power',resistor_power_current:'power'};
+export const V3_INTERPRETATION_MODELS=['','symbolic',...Object.keys(FIXED_TARGETS)];
 const MODELS=new Set(['halfwave_nonideal_avg','rotary_adjacent_voltage_ratio','rotary_line_current_ratio','symbolic','electron_escape_speed','center_tap_rectifier_dc_current','center_tap_rectifier_piv','bridge_rectifier_piv','ohm_voltage','ohm_current','resistor_power_voltage','resistor_power_current']);
 const SYMBOLIC_FAMILIES=[
  {"inductor_energy":["magnetic_energy","inductance","current"]},
@@ -109,6 +110,7 @@ function readQuantity(v){
 }
 function normalizeInterpretation(raw){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))return {issue:'missing-interpretation'};
+ if(raw.model!=null&&typeof raw.model!=='string')return {issue:'invalid-model-shape'};
  const target=typeof raw.target==='string'?keyAlias(keyName(raw.target)):'',unit=normUnit(raw.output_unit??raw.outputUnit);
  if(!target||!unit||unit.length>24)return {issue:'missing-target-or-output-unit'};
  if(!raw.givens||typeof raw.givens!=='object'||Array.isArray(raw.givens))return {issue:'givens-not-object'};
@@ -122,7 +124,11 @@ function normalizeInterpretation(raw){
   givens[k]=q;
  }
  for(const k of Object.keys(givens))if(['term_count','poles','primary_turns','secondary_turns'].includes(k)&&['1','count','pole','turn','term'].includes(givens[k].unit))givens[k].unit=({term_count:'terms',poles:'poles',primary_turns:'turns',secondary_turns:'turns'})[k];
- return {model:raw.model,target,givens,output_unit:target==='poles'&&['1','pole','count'].includes(unit)?'poles':unit};
+ // An arithmetic sequence value is dimensionless, unlike the number of terms.
+ for(const k of ['first_term','nth_term','series_sum','common_difference','common_ratio'])
+  if(givens[k]&&['term','terms'].includes(givens[k].unit))givens[k].unit='1';
+ const outputUnit=['first_term','nth_term','series_sum','common_difference','common_ratio'].includes(target)&&['term','terms'].includes(unit)?'1':unit;
+ return {model:typeof raw.model==='string'?keyName(raw.model):raw.model,target,givens,output_unit:target==='poles'&&['1','pole','count'].includes(unit)?'poles':outputUnit};
 }
 function registeredChains(p){
  const candidates=[];
@@ -149,10 +155,21 @@ export function resolveV3Interpretation(item,q,choices,checkEvidence){
  if(q.needsImage!==false)return {issues:['image-dependent']};
  if(item.itemType==='THEORY')return {issues:['theory-not-numeric']};
  // Explicit relation IDs may be repaired only through the same bounded, source-grounded selector.
- const fixed=Object.hasOwn(FIXED_TARGETS,normalized.model)&&FIXED_TARGETS[normalized.model]===normalized.target
-    ?[{model:normalized.model,givens:normalized.givens,output_unit:normalized.output_unit}]:[];
- if(normalized.model&&normalized.model!=='symbolic'&&!fixed.length)return {issues:['unregistered-or-conflicting-model']};
- const rows=[...fixed,...(fixed.length?[]:registeredChains(normalized))].flatMap(plan=>pythonRequests([{...item,pythonPlan:plan}],[q],choices));
+ const label=normalized.model;
+ const isFixed=Object.hasOwn(FIXED_TARGETS,label);
+ if(isFixed&&FIXED_TARGETS[label]!==normalized.target)return {issues:['unregistered-or-conflicting-model']};
+ const isRelation=SYMBOLIC_FAMILIES.some(f=>Object.hasOwn(f,label));
+ // Some readers put the named relationship or a plain descriptive family label
+ // in the model slot. It is never executable and never supplies a given.
+ // A noncanonical label can only be repaired with a strong stem-derived registry
+ // hint, a uniquely eligible chain and the same independent evidence screen.
+ const isAdvisory=!!label&&label!=='symbolic'&&!isFixed&&!isRelation;
+ if(isAdvisory&&(typeof label!=='string'||!/^[a-z][a-z_0-9]{0,63}$/.test(label)))return {issues:['unregistered-or-conflicting-model']};
+ const hintIds=new Set(registeredMethodHints(q,choices).map(h=>h.split('(')[0]));
+ if(isAdvisory&&!hintIds.size)return {issues:['unregistered-or-conflicting-model']};
+ const fixed=isFixed?[{model:label,givens:normalized.givens,output_unit:normalized.output_unit}]:[];
+ const chains=fixed.length?[]:registeredChains(normalized).filter(p=>!isAdvisory||p.relations.every(id=>hintIds.has(id)));
+ const rows=[...fixed,...chains].flatMap(plan=>pythonRequests([{...item,pythonPlan:plan}],[q],choices));
  if(!rows.length)return {issues:['no-compatible-registered-chain']};
  const evaluated=rows.map(r=>({row:r,evidence:checkEvidence(r.plan,q.question)}));
  const accepted=evaluated.filter(x=>x.evidence.status==='source-matched').map(x=>x.row);
@@ -160,6 +177,7 @@ export function resolveV3Interpretation(item,q,choices,checkEvidence){
  const min=Math.min(...accepted.map(r=>(r.plan.relations?.length??0)));
  const shortest=accepted.filter(r=>(r.plan.relations?.length??0)===min);
  if(shortest.length!==1)return {issues:['ambiguous-registered-chain']};
+ if(isRelation&&!shortest[0].plan.relations?.includes(label))return {issues:['unregistered-or-conflicting-model']};
  return {plan:shortest[0].plan,source:item.interpretation?'ai-interpretation':'ai-normalized',issues:[]};
 }
 export function pythonRequests(items,batch,choices){
@@ -281,11 +299,25 @@ export function registeredMethodHints(question,choices){
  return ids.slice(0,8).map(id=>{const f=SYMBOLIC_FAMILIES.find(f=>Object.hasOwn(f,id));return f?id+'('+f[id].join(',')+')':id;});
 }
 
+// Subject classification is also independent of the provider for strong,
+ // unambiguous registered numeric hints. Unknown or mixed families stay with AI.
+export function registeredHintSubject(question,choices){
+ const ids=registeredMethodHints(question,choices).map(h=>h.split('(')[0]);
+ const subjects=new Set(ids.map(id=>directPlanSubject({relations:[id]})));
+ return subjects.size===1?[...subjects][0]:null;
+}
+
 // Compact guidance for batches without electronics/mechanics/math expansion cues.
 // Core models remain available; unfamiliar language can still be solved by AI.
 // Keep quick interpretation format consistent with the provider schema; strip
 // legacy pythonPlan instructions while retaining applicability and registered names.
-export function quickInterpretationGuidance(batch){
+export function quickInterpretationGuidance(batch,choices){
+ // Avoid sending the full registry when every item already has precise source
+ // hints; use the original compact fallback for mixed or unfamiliar batches.
+ if(choices&&batch.length&&batch.every(q=>registeredMethodHints(q,choices).length)){
+  const hints=[...new Set(batch.flatMap(q=>registeredMethodHints(q,choices)))];
+  return 'Use model "symbolic" for all these relationships, NEVER the relation ID as model. Each parenthesized list contains the variables for that relation, not a list of mandatory givens. Only provide the exact requested variable and ORIGINAL named quantities; the server selects and solves the shortest registered chain. Candidate relationships: '+hints.join('; ')+'. Use the per-question hints, not the whole batch list. Keep percent values in % or exact source fractions in unit 1; first_term and common_difference use unit 1; term_count uses terms; distinguish primary/secondary, line/phase, full_load_copper_loss/copper_loss, named roles and original units. For transformer efficiency, provide rated_va, load_fraction, power_factor, core_loss and full_load_copper_loss when stated. Do not derive intermediate values or calculate the numerical answer as a given.';
+ }
  const guidance=pythonGuidanceForBatch(batch);
  const start=guidance.indexOf('Models and givens:');
  const prefix=guidance.indexOf('When an exact supported model applies');

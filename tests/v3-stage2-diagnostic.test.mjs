@@ -40,3 +40,44 @@ test('fresh E variants have source-matched unique Python results, independently 
  const r=spawnSync('python',['-c',code],{input:JSON.stringify(gold),encoding:'utf8'});assert.equal(r.status,0,r.stderr);
  for(const solved of JSON.parse(r.stdout)){const g=key.get(solved.id);assert.equal(solved.status,'unique-match',solved.id);assert.equal(solved.letter,g.key,solved.id);assert.ok(Math.abs(solved.value-g.referenceValue)<=1e-9*Math.max(1,Math.abs(g.referenceValue)),solved.id);}
 });
+
+test('all 30 numerical diagnostics recover relationship labels and plain family labels with verified source evidence',async()=>{
+ const {resolveV3Interpretation,registeredHintSubject,quickInterpretationGuidance}=await import('../api/_knowledge/python-v3-bridge.mjs');
+ const records=[];
+ for(const set of ['D','E']){
+  const {rows,key}=loadSets()[set];
+  const gold=JSON.parse(readFileSync(new URL('./fixtures/v3-stage2-'+set+'-gold.json',import.meta.url),'utf8'));
+  const compact=quickInterpretationGuidance(rows.map(q=>({...q,needsImage:false})),choices);
+  assert.ok(compact.includes('NEVER the relation ID as model'));
+  assert.ok(!compact.includes('center_tap_rectifier_piv'));
+  for(const row of rows){
+   const q={...row,needsImage:false};
+   const g=gold.find(r=>r.id===q.id),{target,output_unit,givens,relations}=g.plan;
+   assert.equal(registeredHintSubject(q,choices),row.subject,q.id);
+   for(const label of [relations.at(-1),'descriptive family']){
+    const item={batchId:q.id,itemType:'FORMULA',interpretation:{model:label,target,output_unit,givens}};
+    const resolved=resolveV3Interpretation(item,q,choices,checkPlanEvidence);
+    assert.ok(resolved.plan,JSON.stringify({id:q.id,label,issues:resolved.issues}));
+    assert.deepEqual(resolved.plan.relations,relations,q.id);
+    assert.equal(checkPlanEvidence(resolved.plan,q.question).status,'source-matched');
+    if(label==='descriptive family')records.push({id:q.id,plan:resolved.plan,choices:g.choices,expected:key.get(q.id)});
+   }
+  }
+ }
+ const code="import json,sys,importlib.util,pathlib\np=pathlib.Path('api/python-v3.py');s=importlib.util.spec_from_file_location('solver',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nout=[]\nfor r in json.load(sys.stdin):\n a=m.calculate(r['plan']);a.update(m.match_choices(a,r['choices']));out.append(dict(id=r['id'],**a))\nprint(json.dumps(out))";
+ const r=spawnSync('python',['-c',code],{input:JSON.stringify(records),encoding:'utf8'});assert.equal(r.status,0,r.stderr);
+ for(const solved of JSON.parse(r.stdout)){const expected=records.find(x=>x.id===solved.id).expected;assert.equal(solved.status,'unique-match',solved.id);assert.equal(solved.letter,expected.key,solved.id);assert.ok(Math.abs(solved.value-expected.referenceValue)<=1e-9*Math.max(1,Math.abs(expected.referenceValue)),solved.id);}
+});
+test('label recovery cannot bypass conflicting relation, invented input, image or unsupported stem',async()=>{
+ const {resolveV3Interpretation}=await import('../api/_knowledge/python-v3-bridge.mjs');
+ const q={id:'novel',needsImage:false,question:'A right triangle has leg a 9 cm and leg b 40 cm. Calculate its hypotenuse.\nA. 41 cm\nB. 49 cm\nC. 32 cm\nD. 43 cm'};
+ const interpretation={model:'Pythagorean theorem',target:'hypotenuse',output_unit:'cm',givens:{leg_a:{value:9,unit:'cm'},leg_b:{value:40,unit:'cm'}}};
+ const run=(raw,question=q)=>resolveV3Interpretation({batchId:q.id,itemType:'FORMULA',interpretation:raw},question,choices,checkPlanEvidence);
+ assert.ok(run(interpretation).plan);
+ assert.equal(run({...interpretation,model:'ap_nth'}).plan,undefined);
+ assert.equal(run({...interpretation,model:'ohm_current'}).plan,undefined);
+ assert.equal(run({...interpretation,model:'x = 9 + 40'}).plan,undefined);
+ assert.equal(run({...interpretation,givens:{...interpretation.givens,leg_b:{value:49,unit:'cm'}}}).plan,undefined);
+ assert.equal(run(interpretation,{...q,needsImage:true}).plan,undefined);
+ assert.equal(run(interpretation,{...q,question:q.question.replace('right triangle','shape')}).plan,undefined);
+});

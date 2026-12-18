@@ -462,3 +462,17 @@ test('all three quick readers use one interpretation contract; Gemini schema and
   if(provider==='openrouter'){assert.equal(request.model,'openrouter/free');assert.equal(request.response_format.type,'json_object');}
  }
 });
+
+test('relation labels recover on first reader and strong source classification corrects mislabeled math',async()=>{
+ const question='A right triangle has leg a 9 cm and leg b 40 cm. Determine the hypotenuse.\nA. 41 cm\nB. 49 cm\nC. 32 cm\nD. 43 cm';
+ const item={batchId:'tri',subject:'ESAS',itemType:'FORMULA',scanStatus:'OK',required:'hypotenuse',givens:'9 cm and 40 cm',answer:'B. 49 cm',interpretation:{model:'right_triangle',target:'hypotenuse',output_unit:'cm',givens:[{name:'leg_a',value:9,unit:'cm'},{name:'leg_b',value:40,unit:'cm'}]}};
+ for(const provider of ['groq','gemini','openrouter']){
+  const env=provider==='groq'?verified:provider==='gemini'?{V3_GEMINI_FREE_API_KEY:'free-gemini'}:{};
+  const r=await run([{provider,payload:{problems:[item]}}],{typed:true,realPython:true,env,body:{batchQuestions:[{id:'tri',question,needsImage:false}],quickAnswer:true}});
+  assert.equal(r.reply.pythonComputed,1,JSON.stringify(r.reply));
+  assert.equal(r.reply.problems[0].answer,'A. 41 cm');
+  assert.equal(r.reply.problems[0].subject,'MATH');
+  assert.equal(r.reply.problems[0].answerSource,'python');
+  assert.equal(r.seen.length,1);
+ }
+});
