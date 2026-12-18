@@ -68,7 +68,8 @@
 .ve-page-heading{text-align:center;display:block!important;margin-block:12px 16px}.ve-page-heading h2{font-size:clamp(20px,2vw,24px);line-height:1.3}.ve-page-heading p{font-size:13px;margin-top:4px}.ve-inline-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-block:12px}.ve-inline-heading h3{font-size:16px}.ve-inline-heading.hidden{display:none}.ve-inline-info{position:relative;font-size:13px;color:#cbd5e1;text-align:right}.ve-inline-info summary{cursor:pointer;list-style:none}.ve-inline-info p{position:absolute;z-index:20;right:0;width:min(260px,80vw);margin-top:6px;padding:12px;background:#112240;border:1px solid #475569;border-radius:10px;text-align:left;line-height:1.55}.ve-dashboard-stats{align-items:stretch}.ve-dashboard-stats>*{min-width:0;height:100%}
 @media(min-width:900px){#tab-home:has(>[data-ve-mock-monitor]:not([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-areas:"count count count ready ready ready" "stats stats stats stats goal goal" "topics topics topics topics topics topics" "review review review mock mock mock"!important}#tab-home:has(>[data-ve-mock-monitor]:not([hidden]))>[data-ve-mock-monitor]:not([hidden]){grid-area:mock!important;display:flex;flex-direction:column}#tab-home:has(>[data-ve-mock-monitor]:not([hidden]))>.ve-home-review{height:100%}}
 @media(max-width:899px){#tab-home>[data-ve-mock-monitor]:not([hidden]){grid-column:1/-1!important}}
-</style></head>
+</style>  <link rel="stylesheet" href="/css/analytics-panel.css?v=1">
+</head>
 <body class="pcb-pattern">
 
   <div class="w-full min-h-screen bg-[#0A192F]/95 flex flex-col relative overflow-x-hidden">
@@ -644,6 +645,8 @@
               <p>Regular Quiz practice and Mock Exam results are tracked separately.</p>
             </header>
 
+            <div id="ve-analytics-panel" aria-label="Assessment analytics"></div>
+            <div id="ve-analytics-legacy">
             <div class="ve-analytics-overview">
               <article class="ve-analytics-card" aria-labelledby="ve-analytics-quiz-title">
                 <h3 class="font-heading" id="ve-analytics-quiz-title">Regular Quiz</h3>
@@ -705,7 +708,6 @@
                 <p class="ve-analytics-muted">Timed exam scores stay separate from the projected REE rating.</p>
                 <p class="ve-analytics-copy">Open Mock Exam to start, resume, or view your result.</p>
                 <button type="button" class="ve-analytics-action" onclick="switchTab('mock')">Open Mock Exam →</button>
-                <details data-ve-mock-monitor hidden class="ve-mock-fold bg-[#112240] border border-violet-400/30 rounded-2xl p-3"><summary>Owner monitoring</summary><div class="space-y-3"><div class="flex items-center justify-between gap-2"><span class="text-xs text-slate-400">Exam statistics</span><button type="button" onclick="veRefreshMockMonitor()" class="text-xs text-sky-300">Refresh</button></div><p class="text-xs text-slate-400" data-mock="status">—</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Latest</p><strong class="text-lg text-violet-300" data-mock="latest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Average</p><strong class="text-lg text-violet-300" data-mock="average">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Highest</p><strong class="text-lg text-violet-300" data-mock="highest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Completed</p><strong class="text-lg text-violet-300" data-mock="completed">—</strong></div></div><p class="text-xs text-amber-300" data-mock="active">—</p><h4 class="text-xs font-bold text-white">Subject performance</h4><div data-mock="subjects"></div><details><summary class="text-xs font-bold text-white cursor-pointer">Recent completed exams (up to 20)</summary><div data-mock="history"></div></details><p class="text-[10px] text-slate-400">Elapsed time includes pauses. New timed exams save answers to the server. Unsynced answers may be lost at the deadline. Pilot scores are separate from projected board readiness.</p><button type="button" onclick="switchTab('mock')" class="text-xs text-violet-300">Open Mock Exam →</button></div></details>
               </article>
             </div>
             <!-- SUBJECT-BY-SUBJECT CIRCULAR GAUGE CARDS (SOLVING & THEORETICAL) -->
@@ -756,6 +758,8 @@
               <div id="analytics-topic-breakdown-list" class="space-y-2"></div>
             </div>
 
+            </div>
+                <details data-ve-mock-monitor hidden class="ve-mock-fold bg-[#112240] border border-violet-400/30 rounded-2xl p-3"><summary>Owner monitoring</summary><div class="space-y-3"><div class="flex items-center justify-between gap-2"><span class="text-xs text-slate-400">Exam statistics</span><button type="button" onclick="veRefreshMockMonitor()" class="text-xs text-sky-300">Refresh</button></div><p class="text-xs text-slate-400" data-mock="status">—</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Latest</p><strong class="text-lg text-violet-300" data-mock="latest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Average</p><strong class="text-lg text-violet-300" data-mock="average">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Highest</p><strong class="text-lg text-violet-300" data-mock="highest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Completed</p><strong class="text-lg text-violet-300" data-mock="completed">—</strong></div></div><p class="text-xs text-amber-300" data-mock="active">—</p><h4 class="text-xs font-bold text-white">Subject performance</h4><div data-mock="subjects"></div><details><summary class="text-xs font-bold text-white cursor-pointer">Recent completed exams (up to 20)</summary><div data-mock="history"></div></details><p class="text-[10px] text-slate-400">Elapsed time includes pauses. New timed exams save answers to the server. Unsynced answers may be lost at the deadline. Pilot scores are separate from projected board readiness.</p><button type="button" onclick="switchTab('mock')" class="text-xs text-violet-300">Open Mock Exam →</button></div></details>
             <div id="ve-account-settings" class="ve-analytics-card bg-[#112240] border border-[#1E3A5F] rounded-xl p-3 space-y-2.5">
               <h3 class="font-heading" id="ve-analytics-account-title">Account settings</h3>
               <div class="flex items-center gap-3">
@@ -1072,7 +1076,7 @@
       </div>
     </div>
   </dialog>
-  <script src="/js/portal-loader.js?v=vault-order-1"></script>
+  <script src="/js/portal-loader.js?v=analytics-1"></script>
 <dialog id="ve-exam-topics-dialog" aria-labelledby="ve-exam-topics-title" style="background:#112240;color:white;border:1px solid #d5aa42;border-radius:16px;padding:20px;width:min(92vw,640px);max-height:85vh;overflow:auto;margin:auto"><form method="dialog"><button class="text-sky-300 text-sm">← Back</button></form><h2 id="ve-exam-topics-title" class="text-amber-400 font-bold text-lg text-center my-3">Possible PRC Exam Topics</h2><p class="text-xs text-slate-300 mb-4">Study topic overview — historical frequency rankings are not yet verified.</p><h3 class="text-amber-300 font-semibold mt-4">Professional EE</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Electrical fundamentals</li><li>DC circuits</li><li>AC circuits</li><li>Three-phase circuits</li><li>Transformers</li><li>Electrical machines</li><li>Power systems</li><li>Protection</li></ul><h3 class="text-amber-300 font-semibold mt-4">Mathematics</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Algebra</li><li>Trigonometry</li><li>Geometry</li><li>Complex numbers</li><li>Matrices</li><li>Calculus</li><li>Differential equations</li><li>Probability and statistics</li></ul><h3 class="text-amber-300 font-semibold mt-4">ESAS</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Physics</li><li>Chemistry</li><li>Engineering materials</li><li>Mechanics</li><li>Fluid mechanics</li><li>Thermodynamics</li><li>Electronics</li><li>Engineering economics</li><li>Electrical code and ethics</li></ul><details class="mt-4"><summary class="text-sky-300 cursor-pointer text-sm">PRC reference</summary><a href="https://www.prc.gov.ph/" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline text-xs">Official PRC website</a><p class="text-xs text-slate-400">Exact REE coverage reference pending verification.</p></details></dialog>
 </body>
 </html>

@@ -28,10 +28,27 @@
     ]);
     await loadScript('/js/secure-quiz.js?v=quiz-paging-1');
     await loadScript('/js/app.js?v=vault-order-1');
+    // Analytics assets are needed only after the Analytics tab is opened.
+    const analytics=document.getElementById('tab-analytics');
+    if(analytics){
+      let loadingAnalytics=false,analyticsLoaded=false;
+      const ensureAnalytics=()=>{
+        if(analyticsLoaded||loadingAnalytics||analytics.classList.contains('hidden'))return;
+        loadingAnalytics=true;
+        Promise.all([loadScript('/js/analytics-panel.js?v=1'),loadScript('/js/analytics-vault.js?v=1')])
+          .then(()=>{analyticsLoaded=true;observer.disconnect();})
+          .catch(error=>console.warn('Analytics module unavailable:',error.message))
+          .finally(()=>{loadingAnalytics=false;});
+      };
+      const observer=new MutationObserver(ensureAnalytics);
+      observer.observe(analytics,{attributes:true,attributeFilter:['class']});
+      ensureAnalytics();
+    }
+
     // Optional modules cannot prevent sign-in or Home from rendering.
     for(const [src,ready] of [
       ['/js/owner-users.js',()=>{}],
-      ['/js/board-pilot.js?v=study-format-1',()=>globalThis.veShowBoardPilot?.()],
+      ['/js/board-pilot.js?v=analytics-review-1',()=>globalThis.veShowBoardPilot?.()],
       ['/js/mock-monitor.js?v=owner-mock-1',()=>globalThis.veRefreshMockMonitor?.()]
     ])loadScript(src).then(ready).catch(error=>console.warn('Optional section unavailable:',error.message));
     setInterval(()=>{const u=getActiveUser();if(u&&veExpireDeck(u)){persistUserProfile(u).catch(()=>{});updateExerciseProgressUI(u);if(!document.getElementById('tab-quiz')?.classList.contains('hidden'))renderExerciseQuestions(u);}},30000);

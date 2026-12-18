@@ -18,7 +18,7 @@ for(const [id,v] of Object.entries(patch))if(r.pending[id]===v)delete r.pending[
 async function finishExpired(r){if(!validRun(r))return;r.finishing=true;stopTimer();const body=$('ve-board-body');body.textContent=r.timed?'Time expired. Loading your server-graded review…':'Original 24-hour time limit expired.';try{if(!r.timed){run=null;window.veRefreshBoardStatus?.();return;}const {data,error}=await supabaseClient.rpc('ve_board_pilot',{p_action:'review',p_attempt:r.id});if(!validRun(r))return;if(error||!data)throw Error();try{localStorage.removeItem(key());localStorage.removeItem(pendingKey(r));}catch{}run=null;review(data);}catch{if(validRun(r)){body.textContent='Time expired. Reconnect to load your final score. Only answers received before the deadline count.';const b=add(body,'button','Load final review','text-xs text-sky-300');b.type='button';b.onclick=()=>finishExpired(r);}}}
 function tick(r){if(!validRun(r)){stopTimer();return;}const left=Math.max(0,Math.ceil((r.localDeadline-Date.now())/1000));const el=$('ve-board-timer');if(el)el.textContent=[Math.floor(left/3600),Math.floor(left/60)%60,left%60].map(n=>String(n).padStart(2,'0')).join(':');if(!left&&!r.finishing)finishExpired(r);}
 
-window.veResetBoardPilot=function(){seq++;statusSeq++;stopTimer();run=null;clearReserve();if($('ve-board-status'))$('ve-board-status').textContent='Checking availability…';if($('ve-board-reset'))$('ve-board-reset').textContent='';if($('ve-board-start')){$('ve-board-start').disabled=true;$('ve-board-start').textContent='Checking…';}if($('ve-mock-access'))$('ve-mock-access').hidden=false;const p=$('ve-board-pilot');if(p){p.hidden=true;p.open=false;}$('ve-board-body')?.replaceChildren();};
+window.veResetBoardPilot=function(){clearAnalyticsMockReview();seq++;statusSeq++;stopTimer();run=null;clearReserve();if($('ve-board-status'))$('ve-board-status').textContent='Checking availability…';if($('ve-board-reset'))$('ve-board-reset').textContent='';if($('ve-board-start')){$('ve-board-start').disabled=true;$('ve-board-start').textContent='Checking…';}if($('ve-mock-access'))$('ve-mock-access').hidden=false;const p=$('ve-board-pilot');if(p){p.hidden=true;p.open=false;}$('ve-board-body')?.replaceChildren();};
 const owner=()=>veAccountRole==='owner'&&!!currentAuthUser?.id;
 let reserveSeq=0,reserveRows=[],reservePage=0;
 let retiredSeq=0,retiredRows=[],retiredPage=0,retiredAnswers=new Map(),retiredLoaded=false,retiredLoading=false;
@@ -34,6 +34,54 @@ function nextDate(data){return new Date(data.next_available_at).toLocaleString('
 function setBoardStatus(data){const b=$('ve-board-start'),s=$('ve-board-status'),r=$('ve-board-reset');if(!b||!s||!r)return;const mode=data.status||'active';s.textContent=({available:'Available now',active:'Exam in progress',completed:'Exam completed',weekly_locked:'Next exam locked'})[mode]||'Available now';r.textContent=data.next_available_at?'Next reset: '+nextDate(data):'Resets 7 days after starting.';b.textContent=({available:'Start Exam',active:'Resume Exam',completed:'Review Exam',weekly_locked:'Not yet available'})[mode]||'Resume Exam';b.disabled=mode==='weekly_locked';}
 window.veRefreshBoardStatus=async function(){if(!allowed())return;const token=++statusSeq,uid=currentAuthUser.id,b=$('ve-board-start');if(!b)return;b.disabled=true;try{const {data,error}=await supabaseClient.rpc('ve_board_pilot',{p_action:'status'});if(token!==statusSeq||!allowed()||currentAuthUser.id!==uid)return;if(error||!data)throw Error();setBoardStatus(data);}catch{if(token===statusSeq&&allowed()){$('ve-board-status').textContent='Availability unavailable';b.textContent='Start / Resume / Review';b.disabled=false;}}};
 const subjectLabel={EE:'EE Professional',ESAS:'ESAS & PEC',MATH:'Mathematics'};
+// Analytics history uses the existing verified, per-account read-only Mock review.
+let historyReviewToken=0;
+function clearAnalyticsMockReview(){
+  historyReviewToken++;
+  const dlg=$('ve-analytics-mock-review');
+  if(dlg?.open)dlg.close();
+  dlg?.replaceChildren();
+}
+window.veOpenAnalyticsMockReview=async function(attemptId){
+  const analytics=$('tab-analytics');
+  if(!allowed()||!analytics||analytics.classList.contains('hidden')||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(attemptId||'')||
+    !supabaseClient?.rpc)return false;
+  const uid=currentAuthUser.id, token=++historyReviewToken;
+  const valid=()=>token===historyReviewToken&&allowed()&&currentAuthUser.id===uid&&!analytics.classList.contains('hidden');
+  try{
+    const {data,error}=await supabaseClient.rpc('ve_board_pilot',{p_action:'review',p_attempt:attemptId});
+    if(!valid()||error||data?.status!=='completed'||String(data.id)!==attemptId)return false;
+    const total=Number(data.total),score=Number(data.score);
+    if(!Number.isInteger(total)||total<=0||!Number.isInteger(score)||score<0||score>total)return false;
+    let dlg=$('ve-analytics-mock-review');
+    if(!dlg){
+      dlg=add(analytics,'dialog','','ve-analytics-card max-w-xl w-full max-h-[85vh] overflow-auto mx-auto my-auto');
+      dlg.id='ve-analytics-mock-review';
+      dlg.setAttribute('aria-labelledby','ve-analytics-mock-review-title');
+      dlg.addEventListener('close',()=>{if(!dlg.open)dlg.replaceChildren();});
+      new MutationObserver(()=>{if(analytics.classList.contains('hidden'))clearAnalyticsMockReview();})
+        .observe(analytics,{attributes:true,attributeFilter:['class']});
+    }
+    dlg.replaceChildren();
+    const header=add(dlg,'div','','flex items-center justify-between gap-2 pb-2');
+    const title=add(header,'h3','Mock Exam review','font-heading text-lg font-bold text-white');
+    title.id='ve-analytics-mock-review-title';
+    const close=add(header,'button','Close','ve-analytics-action');
+    close.type='button';close.onclick=()=>dlg.close();
+    add(dlg,'p',score+' of '+total+' correct · Read only','text-sm text-slate-200');
+    const outcomes=Array.isArray(data.review)?data.review.filter(x=>Number.isInteger(x?.number)&&['correct','incorrect','blank'].includes(x.outcome)):[];
+    if(outcomes.length){
+      const group=add(dlg,'details','','border-t border-[#1E3A5F] mt-2 pt-2');
+      add(group,'summary','Question-by-question status','text-sm font-semibold cursor-pointer text-sky-300');
+      const list=add(group,'ol','','space-y-1');
+      const labels={correct:'Correct',incorrect:'Incorrect',blank:'Blank'};
+      for(const q of outcomes)add(list,'li',q.number+'. '+[subjectLabel[q.subject],typeof q.topic==='string'?q.topic:'',labels[q.outcome]].filter(Boolean).join(' · '),'text-sm text-slate-300');
+    }
+    if(!dlg.open)dlg.showModal();
+    return true;
+  }catch{return false;}
+};
 function studyFormat(fn, value){
   try{return globalThis[fn]?.(value)??null;}
   catch{return null;}
