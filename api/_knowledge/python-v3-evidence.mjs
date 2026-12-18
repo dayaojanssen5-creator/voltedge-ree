@@ -1,3 +1,4 @@
+import {mathEvidence} from './v3-math-source.mjs';
 import {expansionPlan,isExpansionPlan,matchesExpansionPlan,REQUEST_WORDS} from './v3-expansion.mjs';
 // Checks explicit source evidence, not OCR correctness or semantic proof.
 const norm=s=>String(s??'').normalize('NFC').replace(/μ/g,'µ').replace(/[−–]/g,'-').replace(/([+-])[ \t]+(?=\d|\.\d)/g,'$1').replace(/\bX(?:_?[lLcC]|ₗ)(?=\s*=)/g,m=>'X_'+(/c/i.test(m)?'C':'L'));
@@ -109,6 +110,7 @@ function questionStem(question){
  return raw.replace(/^\s*\d+[.)]\s*/,'');
 }
 export function checkPlanEvidence(plan,question){
+ if(plan?.model==='math_registered')return mathEvidence(plan,question)?{status:'source-matched',matched:Object.keys(plan.givens),issues:[]}:{status:'source-unconfirmed',matched:[],issues:['math-source-or-assumption-unconfirmed']};
  if(isExpansionPlan(plan)||expansionPlan(question))return matchesExpansionPlan(plan,question)?{status:'source-matched',matched:Object.keys(plan.givens),issues:[]}:{status:'source-unconfirmed',matched:[],issues:['expanded-source-or-assumption-unconfirmed']};
  const stem=questionStem(question);
  const target=plan.model==='symbolic'?plan.target:fixed[plan.model];

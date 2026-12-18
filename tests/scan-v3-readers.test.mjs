@@ -486,3 +486,13 @@ test('Gemini keeps all nonempty categorical enums but does not constrain its mod
  assert.equal(g.interpretation.properties.model.enum,undefined);
  assert.ok(groqV3QuickSchema().json_schema.schema.properties.problems.items.properties.interpretation.properties.model.enum.includes('symbolic'));
 });
+
+test('fresh direct mathematics batch uses real local Python, makes no provider requests, preserves conditional review',async()=>{
+ const r=await run([],{typed:true,realPython:true,body:{quickAnswer:true,batchQuestions:[
+  {id:'math1',question:"If f(x)=-2x³+4x, find f′(-2).\nA. -20\nB. 20\nC. -16\nD. 0",needsImage:false},
+  {id:'math2',question:"A bag contains 3 red and 5 blue balls. Two balls are drawn without replacement. Find the probability that both are red.\nA. 1/8\nB. 3/28\nC. 3/8\nD. 9/64",needsImage:false},
+ ]}});
+ assert.equal(r.status,200);assert.equal(r.seen.length,0);assert.equal(r.reply.pythonDirectComputed,2);
+ assert.deepEqual(r.reply.problems.map(p=>p.answer),['A. -20','B. 3/28']);
+ for(const p of r.reply.problems){assert.equal(p.subject,'MATH');assert.equal(p.verificationStatus,'python-direct-source-conditional');assert.equal(p.reviewRequired,true);assert.ok(p.formula);}
+});

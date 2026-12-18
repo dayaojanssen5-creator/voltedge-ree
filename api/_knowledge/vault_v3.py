@@ -110,7 +110,46 @@ def _lookup_registered(ids):
     unlinked = [i for i in ids if MODEL_VAULT_TITLES.get(i) not in titles]
     return dict(metadata, linkedFormulaCount=len(linked), linkedModelCount=len(ids)-len(unlinked), linkedTitles=linked, linkStatus='complete' if not unlinked else 'partial')
 
+# Separate reference-only links for source-registered math; no question text or
+# values are used for retrieval. Missing exact references remain explicitly partial.
+MATH_REFERENCE_TITLES = {
+    'derivative': 'Derivatives of Common Functions & Chain Rule',
+    'integral': 'Standard Integration Formulas & Integration by Parts',
+    'determinant_2x2': "Matrices: 2×2 Determinant, Inverse & Cramer's Rule",
+    'larger_eigenvalue': 'Eigenvalues of a square matrix',
+    'die_exactly_one': 'Permutations, Combinations & Binomial Probability',
+    'two_red': 'Conditional probability and multiplication rule',
+    'sample_variance': 'Normal Distribution Z-Score & Sample Variance',
+    'complex_magnitude': 'Complex Number Polar & Rectangular Conversion',
+    'point_line_distance': 'Distance Between Two Points & Point-to-Line',
+    'point_distance': 'Distance Between Two Points & Point-to-Line',
+    'perpendicular_slope': 'Straight Lines and Slope',
+    'ap_sum': 'Arithmetic & Geometric Progressions (AP & GP)',
+    'ap_term': 'Arithmetic & Geometric Progressions (AP & GP)',
+    'gp_sum': 'Arithmetic & Geometric Progressions (AP & GP)',
+    'exponential_ode': 'First-Order Linear Differential Equation',
+    'cosine_rule': 'Law of Sines, Law of Cosines & Triangle Area',
+    'right_leg': 'Right Triangle and Fundamental Trigonometric Identities',
+    'combination': 'Permutations, Combinations & Binomial Probability',
+    'permutation': 'Permutations, Combinations & Binomial Probability',
+    'log_equation': 'Exponent, Radical and Logarithm Laws',
+    'positive_root': 'Quadratic Formula & Discriminant',
+    'rectangle_max': 'Critical Points, Extrema and Inflection Points',
+    'newton_step': 'Newton-Raphson iteration',
+    'quadratic_min': 'Critical Points, Extrema and Inflection Points',
+    'bisection_mid': 'Bisection root iteration',
+    'linear_system_x': "Matrices: 2×2 Determinant, Inverse & Cramer's Rule",
+}
 def lookup_for_plan(plan):
+    if plan['model']=='math_registered':
+        method=plan['method']
+        if method=='determinant' and len(plan['givens']['rows'])==2: method='determinant_2x2'
+        metadata=vault_lookup(method.replace('_',' '))
+        if metadata['status']!='available': return metadata
+        title=MATH_REFERENCE_TITLES.get(method)
+        linked=[title] if title and any(e['cat']=='MATH' and e['type']=='FORMULA' and e['title']==title for e in load_vault()['entries']) else []
+        return dict(metadata,linkedTitles=linked,linkedFormulaCount=len(linked),linkedModelCount=len(linked),linkStatus='complete' if linked else 'partial')
+
     # Use only validated registered identifiers, not original question text or values.
     ids = plan['relations'] if plan['model'] == 'symbolic' else [plan['model']]
     return dict(_lookup_registered(tuple(ids)))

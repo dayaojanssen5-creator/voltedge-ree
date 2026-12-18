@@ -161,6 +161,9 @@ def calculate_symbolic(plan):
     return {'model':'symbolic','target':target,'value':result,'unit':plan['output_unit'],'relations':ids,'derived':derived}
 
 def calculate(plan):
+    if isinstance(plan,dict) and plan.get('model')=='math_registered':
+        from .v3_math import calculate_math
+        return calculate_math(plan)
     if isinstance(plan,dict) and plan.get('model')=='symbolic': return calculate_symbolic(plan)
     if not isinstance(plan,dict) or set(plan)!={'model','givens','output_unit'}: raise ValueError('plan schema')
     if plan['model'] not in MODELS: raise ValueError('unsupported model')
@@ -179,6 +182,9 @@ SUPER=str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺','0123456789-+')
 NUM=re.compile(r'^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\s*(?:[eE]|[xX×*]\s*10\s*\^?)\s*([+-]?\d+))?\s*(.*?)\s*$')
 
 def match_choices(result,choices):
+    if result.get('model')=='math_registered':
+        from .v3_math import match_math_choices
+        return match_math_choices(result,choices)
     if not isinstance(choices,list) or len(choices)!=4: return {'status':'unparseable-choices'}
     dim,scale=unit(result['unit']); value=result['value']*scale
     hits=[]; seen=set()

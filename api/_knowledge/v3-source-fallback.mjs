@@ -45,6 +45,26 @@ export function sourceFallbackPlan(original){
 export function directStudyDetails(record,computed,evidence){
  if(evidence?.status!=='source-matched'||!Number.isFinite(computed?.value)||computed.status!=='unique-match'||computed.unit!==record?.plan?.output_unit)return {};
  const plan=record.plan,ids=plan.relations||[];
+ if(plan.model==='math_registered'){
+  const methods={
+   derivative:"f′(a) = (df/dx)|x=a",integral:"∫ₐᵇ f(x) dx = F(b) − F(a)",
+   determinant:"det(A) by cofactor expansion",larger_eigenvalue:"λmax = (tr A + √((tr A)² − 4 det A))/2 for real distinct 2×2 eigenvalues",trace:"tr(A) = Σ aᵢᵢ",
+   dice_sum:"P(sum = s) = number of ordered outcomes satisfying a+b=s / 36",die_exactly_one:"P(X=1) = 2p(1−p), p=1/6",two_red:"P = r/(r+b) × (r−1)/(r+b−1)",
+   population_variance:"σ² = Σ(xᵢ−μ)²/N",population_sd:"σ = √(Σ(xᵢ−μ)²/N)",sample_variance:"s² = Σ(xᵢ−x̄)²/(n−1)",
+   complex_magnitude:"|z| = √(Re(z)² + Im(z)²)",complex_real:"Simplify complex arithmetic and confirm Im(z)=0",
+   point_distance:"d = √((x₂−x₁)²+(y₂−y₁)²)",point_line_distance:"d = |Ax₀+By₀+C|/√(A²+B²)",perpendicular_slope:"m⊥ = B/A for Ax+By=C",
+   ap_sum:"Sₙ = n[2a+(n−1)d]/2",ap_term:"aₙ = a+(n−1)d",gp_sum:"Sₙ = Σ a rᵏ, k=0,…,n−1",
+   exponential_ode:"y(x) = y(0)e^(kx) for y′=ky",cosine_rule:"c = √(a²+b²−2ab cos C)",right_leg:"b = √(h²−a²)",
+   combination:"C(n,k) = n!/[k!(n−k)!]",permutation:"P(n,k) = n!/(n−k)!",
+   log_equation:"log_b(u)=k ⇒ u=bᵏ, b>0 and b≠1",positive_root:"x = (−b±√(b²−4ac))/(2a); select the unique positive root",
+   rectangle_max:"Amax = (P/4)² at equal side lengths",newton_step:"x₁ = x₀ − f(x₀)/f′(x₀)",quadratic_min:"fmin = c−b²/(4a), a>0",bisection_mid:"xmid = (a+b)/2 with a sign-changing bracket",
+   linear_system_x:"x = (c₁b₂−b₁c₂)/(a₁b₂−b₁a₂) for aᵢx+bᵢy=cᵢ",
+  };
+  const formula=methods[plan.method];if(!formula||computed.method!==plan.method)return {};
+  const givens=Object.entries(plan.givens).map(([k,v])=>k.replaceAll('_',' ')+': '+JSON.stringify(v)).join('; ');
+  const note='Python computed from the source-matched mathematical expression or data. Check transcription and method applicability; this is conditional verification.';
+  return {formula,steps:'Given: '+givens+'\nMethod: '+formula+'\nPython result: '+Number(computed.value.toPrecision(12))+(computed.unit==='1'?'':' '+computed.unit)+'\nVerification: '+note,keypoints:note,calculator:'N/A',shortcut:'N/A',distractors:[]};
+ }
  const formulas={
   inductor_energy:'W = ½LI²',
   per_unit_base_conversion:'Znew = Zold × (Vold / Vnew)² × (Snew / Sold)',
