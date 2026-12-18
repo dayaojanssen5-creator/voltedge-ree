@@ -65,6 +65,103 @@
     return element;
   }
   function addMath(parent,tag,value,cls){return showMath(add(parent,tag,value,cls),value);}
+  // Study math is display-only. The API remains the sole source of grading choices.
+  const mathElements=new Set('math mrow mi mn mo mtext mfrac msup msub msubsup msqrt mroot munder mover munderover mspace mtable mtr mtd'.split(' '));
+  const mathAttributes=new Set('xmlns display mathvariant stretchy fence separator accent accentunder aria-label role class'.split(' '));
+  function checkedMathFragment(markup){
+    if(typeof markup!=='string'||!/^\s*<math(?=\s|>)/i.test(markup))return null;
+    const template=document.createElement('template');template.innerHTML=markup;
+    const nodes=template.content.querySelectorAll('*'),root=template.content.firstElementChild;
+    if(!root||root.localName!=='math'||template.content.children.length!==1)return null;
+    for(const node of nodes){
+      if(node.namespaceURI!=='http://www.w3.org/1998/Math/MathML'||!mathElements.has(node.localName)||
+         [...node.attributes].some(a=>!mathAttributes.has(a.name)))return null;
+    }
+    return root;
+  }
+  function studyMathFragment(value){
+    try{return checkedMathFragment(globalThis.veStudyMathHtml?.(value));}
+    catch{return null;}
+  }
+  function studyFinanceStep(line){
+    try{
+      const formatted=globalThis.veStudyFinanceStep?.(line),expression=checkedMathFragment(formatted?.expression);
+      return expression&&typeof formatted.result==='string'?{expression,result:formatted.result,intro:formatted.intro}:null;
+    }catch{return null;}
+  }
+  function studySubstitution(line){
+    try{
+      const formatted=globalThis.veStudySubstitution?.(line),expression=checkedMathFragment(formatted?.expression);
+      return expression&&typeof formatted.label==='string'&&['=','≈'].includes(formatted.relation)&&typeof formatted.result==='string'
+        ? {expression,label:formatted.label,result:formatted.relation+' '+formatted.result}:null;
+    }catch{return null;}
+  }
+  function studyAnswerDisplay(value){
+    try{const formatted=globalThis.veStudyAnswerText?.(value);return typeof formatted==='string'&&formatted?formatted:value;}
+    catch{return value;}
+  }
+  function studyEquation(el,value){
+    const text=String(value??'');
+    const fragment=studyMathFragment(text);
+    if(fragment){el.replaceChildren(fragment);return el;}
+    // Explanations often put a quantity and unit after an equals sign.
+    // Render the recognized calculation but keep everything after it as text.
+    const split=text.search(/\s*[=≈]\s*/u);
+    if(split>0){
+      const part=studyMathFragment(text.slice(0,split));
+      if(part){el.replaceChildren(part,text.slice(split));return el;}
+    }
+    el.textContent=text;
+    return showMath(el,text);
+  }
+  function studySolution(parent,ex,answerText){
+    const panel=add(parent,'div',null,'space-y-3 mt-2 min-w-0 text-left');
+    const formula=typeof ex.formula==='string'?ex.formula.trim():'';
+    if(formula){
+      const block=add(panel,'div',null,'ve-study-block min-w-0 text-left');
+      add(block,'p','Formula','ve-study-label text-xs font-semibold');
+      studyEquation(add(block,'div',null,'ve-study-formula min-w-0 text-left rounded-lg whitespace-pre-wrap break-words'),formula);
+    }
+    const normalize=s=>String(s??'').trim().replace(/\s+/g,' ').replace(/[.。]$/u,'');
+    const key=normalize(answerText);
+    const lines=(typeof ex.solution==='string'?ex.solution:'').split(/\r?\n/).map(x=>x.trim()).filter(x=>{
+      if(!x)return false;
+      if(formula&&normalize(x.replace(/^(?:formula\s*:\s*|use\s+)/i,''))===normalize(formula))return false;
+      const final=x.match(/^(?:final answer\s*:|therefore\s*[:,]?)\s*(.+)$/i);
+      return !(final&&key&&normalize(final[1])===key);
+    });
+    if(lines.length||ex.commonTrap||ex.calTech?.input){
+      const steps=add(panel,'div',null,'ve-study-block min-w-0 text-left bg-[#0A192F] rounded-lg p-3 space-y-2');
+      if(lines.length)add(steps,'p','Solution','ve-study-label text-xs font-semibold');
+      for(const line of lines){
+        const row=add(steps,'p',null,'ve-study-copy text-sm text-slate-200 leading-relaxed whitespace-pre-wrap break-words');
+        const finance=studyFinanceStep(line),substitution=finance?null:studySubstitution(line);
+        const labeled=line.match(/^(Substitute|Substitution)\s*:\s*(.+)$/i);
+        if(finance||substitution){
+          const step=finance||substitution;
+          row.classList.add('ve-study-step');
+          add(row,'span',(step.label||'Substitute')+':','font-semibold');
+          if(typeof step.intro==='string')add(row,'span',step.intro,'ve-study-step-caption');
+          row.append(step.expression);
+          add(row,'span',step.result,'ve-study-copy');
+        }else if(labeled){
+          add(row,'span',labeled[1]+': ','font-semibold');
+          studyEquation(add(row,'span'),labeled[2]);
+        }else if(/^[\d(−-]|^[A-Za-z][\w₀-₉]*\s*[=≈]/u.test(line)){
+          studyEquation(row,line);
+        }else{
+          row.textContent=line;showMath(row,line);
+        }
+      }
+      if(ex.commonTrap)addMath(steps,'p','Common mistake: '+ex.commonTrap,'ve-study-copy text-sm text-amber-200');
+      if(ex.calTech?.input)add(steps,'p','Calculator input: '+ex.calTech.input+(ex.calTech.mode?' · '+ex.calTech.mode:'')+(ex.calTech.verification?' · '+ex.calTech.verification:''),'ve-study-copy text-sm text-slate-300 break-words');
+    }
+    if(typeof answerText==='string'){
+      const bottom=add(panel,'div',null,'ve-study-answer min-w-0 text-left rounded-lg p-3 text-emerald-300 bg-emerald-500/10 font-semibold');
+      add(bottom,'p','Final answer','ve-study-label text-xs font-semibold');
+      add(bottom,'strong',studyAnswerDisplay(answerText),'whitespace-pre-wrap break-words');
+    }
+  }
   function button(parent,label,fn,disabled=false){const b=add(parent,'button',label,'rounded-lg border border-[#1E3A5F] bg-[#0A192F] px-3 py-2 text-sm font-semibold text-slate-200');b.type='button';b.disabled=disabled;b.onclick=fn;return b;}
   function status(message){const el=$('ve-quiz-eval-note');if(el)el.textContent=message;}
   async function request(body,u=uid()){
@@ -144,12 +241,7 @@
         add(card,'p',q.selected===q.correctIndex?'Correct':'Incorrect · Correct answer: '+String.fromCharCode(65+q.correctIndex),'text-sm font-semibold '+(q.selected===q.correctIndex?'text-emerald-300':'text-rose-300'));
         const d=add(card,'details',null,'border-t border-[#1E3A5F] pt-2');d.open=expanded.has(q.position);
         add(d,'summary','View answer and solution','cursor-pointer text-sm font-semibold text-amber-300');
-        const ex=q.explanation||{};
-        if(ex.formula)addMath(d,'p','Formula: '+ex.formula,'text-sm text-amber-200 mt-2 whitespace-pre-wrap break-words');
-        addMath(d,'p',ex.solution||'','text-sm text-slate-200 leading-relaxed whitespace-pre-wrap break-words mt-2');
-        addMath(d,'p','Final answer: '+q.choices[q.correctIndex],'text-sm text-emerald-300 font-semibold mt-2');
-        if(ex.commonTrap)addMath(d,'p','Common mistake: '+ex.commonTrap,'text-sm text-amber-200 mt-2');
-        if(ex.calTech?.input)add(d,'p','Calculator input: '+ex.calTech.input+' · '+(ex.calTech.mode||'')+(ex.calTech.verification?' · '+ex.calTech.verification:''),'text-sm text-slate-300 mt-2');
+        studySolution(d,q.explanation||{},q.choices[q.correctIndex]);
         d.ontoggle=()=>{if(d.open){expanded.add(q.position);typesetMath(d);}else expanded.delete(q.position);};
       }
     }

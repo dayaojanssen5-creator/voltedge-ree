@@ -1040,3 +1040,35 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
   #tab-analytics .ve-analytics-overview .ve-analytics-card {align-content:start}
   #tab-analytics :is(.ve-analytics-heading>p:last-child,.ve-analytics-copy) {font-size:17px}
 }
+
+/* Readable study explanations. Local to the new classes; keep existing Vault SOLVE layout. */
+.ve-study-card {display:grid;gap:14px;min-width:0;padding:clamp(12px,2vw,18px);border:1px solid #2a4567;background:#12223d;border-radius:14px;color:#eaf1fb}
+.ve-study-block {min-width:0;text-align:left}
+.ve-study-block + .ve-study-block {border-top:1px solid #2a4567;padding-top:12px}
+.ve-study-label {color:#ffc95c;font-size:13px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px}
+.ve-study-formula {display:block;width:fit-content;max-width:100%;margin:0;padding:8px 12px;border-radius:8px;border-left:4px solid #ffbe21;background:#f5f7fb;color:#121d32;font-size:22px;line-height:1.35;overflow-x:auto;text-align:left}
+.ve-study-formula .ve-standalone-equation, .ve-study-copy .ve-standalone-equation,
+.ve-study-formula mjx-container, .ve-study-copy mjx-container[display="true"] {max-width:100%;margin-inline:0!important;text-align:left!important}
+.ve-study-formula mjx-container > svg, .ve-study-copy .ve-standalone-equation mjx-container > svg {margin-inline:0!important}
+.ve-study-formula math, .ve-study-copy math {margin:0;text-align:left}
+.ve-study-math {display:block;text-align:left;max-width:100%;font-size:1em}
+.ve-study-copy {min-width:0;max-width:100%;font-size:16px;line-height:1.55;color:#eaf1fb;text-align:left;overflow-wrap:anywhere}
+.ve-study-copy .ve-study-math {font-size:20px}
+.ve-study-copy .ve-solution-line + .ve-solution-line {margin-top:5px}
+.ve-study-step {display:grid;gap:6px}
+.ve-study-step-caption {font-size:14px;color:#c3d3e8}
+.ve-study-answer {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;min-width:0;padding:9px 12px;border:1px solid #297569;border-radius:9px;background:#113443;color:#9cecd1;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.ve-study-answer strong {font-size:18px;font-weight:750;font-variant-numeric:tabular-nums}
+@media (min-width: 760px) {
+  .ve-study-copy {font-size:17px}
+  .ve-study-formula {font-size:25px}
+  .ve-study-copy .ve-study-math {font-size:22px}
+  .ve-study-answer strong {font-size:20px}
+}
+.ve-study-step + .ve-study-step {margin-top:9px}
+.ve-study-answer .ve-study-label {color:inherit;margin:0;font-size:14px;letter-spacing:0;text-transform:none}
+.ve-study-formula.ve-study-copy {color:#121d32;font-size:22px;line-height:1.35}
+@media (min-width:760px) {.ve-study-formula.ve-study-copy {font-size:25px}}
+#tab-vault :is(.ve-study-formula,.ve-study-copy) .ve-standalone-equation {text-align:left!important}
+#tab-vault :is(.ve-study-formula,.ve-study-copy) .ve-standalone-equation mjx-container[jax="SVG"] {text-align:left!important}
+#tab-vault :is(.ve-study-formula,.ve-study-copy) .ve-standalone-equation mjx-container[jax="SVG"]>svg {margin-inline:0!important}

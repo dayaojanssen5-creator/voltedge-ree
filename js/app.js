@@ -286,7 +286,7 @@ globalThis.veAcceptVaultData=function(items){if(!veVaultDataReady&&Array.isArray
             <span class="text-[10px] font-heading font-bold uppercase tracking-wider text-emerald-400">⚡ Shortcut Formula</span>
             <span class="text-[9px] font-mono-code text-emerald-300">Board Time-Saver</span>
           </div>
-          <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(shortcutText)}</div>
+          <div class="math-sheet-box ve-study-formula text-xs">${veVaultStudyText(shortcutText,formatSolutionText,false)}</div>
           ${shortcutNote ? `<div class="ve-vault-study-copy text-[11px] text-emerald-200/90 leading-relaxed">${formatSolutionText(shortcutNote)}</div>` : ''}
         </div>` : ''}
 
@@ -1864,6 +1864,7 @@ function calculatorSymbols(value = '') {
         toggleBtn.textContent = 'Hide Answer & Breakdown ▲';
       }
       if (box && box.classList.contains('hidden')) {
+        if (item && !box.firstElementChild) box.innerHTML = veLegacyStudySolution(item);
         box.classList.remove('hidden');
         typesetMath(box);
       }
@@ -1980,6 +1981,45 @@ function calculatorSymbols(value = '') {
 
     let veQuizPage=0,veQuizPageKey='';
     function veQuizGoPage(delta){const u=getActiveUser();if(!u)return;veQuizPage=Math.max(0,Math.min(Math.ceil((u.dailyItems?.length||0)/5)-1,veQuizPage+delta));renderExerciseQuestions(u);document.getElementById('exercise-deck-header-card')?.scrollIntoView({block:'start',behavior:'auto'});}
+    function veLegacyStudyMath(text) {
+      return globalThis.veStudyMathHtml?.(text) || formatSolutionText(text);
+    }
+
+    function veLegacyStudySolution(item) {
+      const rawFormula=isApplicableField(item.formula)?String(item.formula):'';
+      const rawAnswer=String(item.answer??'').trim();
+      const formattedAnswer=globalThis.veStudyAnswerText?.(rawAnswer)??rawAnswer;
+      const key=text=>String(text??'').replace(/^Formula:\s*/i,'').replace(/\s+/g,'').replace(/\.$/,'');
+      const sameAnswer=text=>key(text)===key(rawAnswer)&&Boolean(rawAnswer);
+      const work=String(isApplicableField(item.solution)?item.solution:item.steps||'').trim();
+      const lines=work.split(/\r?\n/);
+      if (lines.length>1 && rawFormula && key(lines[0])===key(rawFormula)) lines.shift();
+      // Keep uncommon or explicitly delimited math intact.
+      let rendered;
+      const substitution=lines.length>0 && globalThis.veStudyFinanceStep?.(lines[0]);
+      if(substitution && (lines.length===1 || (lines.length===2 && /^Therefore,\s*/i.test(lines[1]) && sameAnswer(lines[1].replace(/^Therefore,\s*/i,''))))) {
+        rendered=(substitution.intro?'<div class="ve-study-step"><span class="ve-study-step-caption">1. Convert the annual rate to a decimal</span>'+escapeHtml(substitution.intro)+'</div>':'')+
+          '<div class="ve-study-step"><span class="ve-study-step-caption">'+(substitution.intro?'2. ':'')+'Substitute the values</span>'+substitution.expression+'</div>';
+        if (!rawAnswer) rendered+='<div class="ve-study-step">'+escapeHtml(substitution.result)+'</div>';
+      } else {
+        const last=lines.at(-1);
+        if (lines.length>1 && /^(?:Therefore,|Final answer:)\s*/i.test(last) && sameAnswer(last.replace(/^(?:Therefore,|Final answer:)\s*/i,''))) lines.pop();
+        const rows=lines.map(line=>globalThis.veStudySubstitution?.(line));
+        // Keep original multiline TeX intact unless every step can be independently rendered.
+        if(rows.length && rows.every(Boolean)) rendered=rows.map(r=>'<div class="ve-study-step"><span class="ve-study-step-caption">'+escapeHtml(r.label)+'</span>'+r.expression+
+          (sameAnswer(r.result)?'':'<span>'+escapeHtml(r.relation+' '+r.result)+'</span>')+'</div>').join('');
+        else rendered=formatSolutionText(lines.join('\n'));
+      }
+      const section=(title,b,cls='')=>'<div class="ve-study-block"><div class="ve-study-label">'+title+'</div><div class="'+cls+'">'+b+'</div></div>';
+      return '<div class="ve-study-card">'+
+        (rawFormula?section('Formula',veLegacyStudyMath(rawFormula),'ve-study-formula'):'')+
+        (isApplicableField(item.shortcut)?section('Shortcut formula',veLegacyStudyMath(item.shortcut),'ve-study-formula'):'')+
+        (isApplicableField(item.keypoints)?section('Key point',formatSolutionText(item.keypoints),'ve-study-copy'):'')+
+        (rendered?section('Solution',rendered,'ve-study-copy'):'')+
+        (isApplicableField(item.calculator)?section('Calculator input',formatCalculatorText(item.calculator),'ve-study-copy'):'')+
+        (rawAnswer?'<div class="ve-study-answer"><span>Correct answer</span><strong>'+escapeHtml(formattedAnswer)+'</strong></div>':'')+'</div>';
+    }
+
     function renderExerciseQuestions(user) {
       if(globalThis.veSecureQuiz?.use(user)){globalThis.veSecureQuiz.render();return;}
       const subj = normalizeSubject(user.dailySubject || activeExerciseSubject);
@@ -2121,45 +2161,8 @@ function calculatorSymbols(value = '') {
             ${toggleBtnLabel}
           </button>
 
-          <div id="exercise-detail-${idx}" class="${isDone ? '' : 'hidden'} space-y-2.5 pt-2 border-t border-[#1E3A5F]">
-            <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 text-xs font-mono-code font-bold text-emerald-300">
-              Right Answer: ${escapeHtml(item.answer)}
-            </div>
-
-            ${isApplicableField(item.formula) ? `
-            <div class="space-y-1">
-              <div class="text-[10px] font-bold uppercase text-amber-400">Formula</div>
-              <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(item.formula)}</div>
-            </div>` : ''}
-
-            ${isApplicableField(item.shortcut) ? `
-            <div class="space-y-1">
-              <div class="text-[10px] font-bold uppercase text-emerald-400">⚡ Shortcut Formula</div>
-              <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(item.shortcut)}</div>
-            </div>` : ''}
-
-            ${isApplicableField(item.keypoints) ? `
-            <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
-              <div class="text-[10px] font-bold uppercase text-sky-400">Keypoint</div>
-              <div class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.keypoints)}</div>
-            </div>` : ''}
-
-            <div class="space-y-1">
-              <div class="text-[10px] font-bold uppercase text-emerald-400">Solution</div>
-              <div class="math-sheet-box ve-fit-solution text-xs">
-                ${formatSolutionText(
-                  isApplicableField(item.solution)
-                    ? item.solution
-                    : [item.steps, item.answer ? `Answer: ${item.answer}` : ''].filter(Boolean).join('\n')
-                )}
-              </div>
-            </div>
-
-            ${isApplicableField(item.calculator) ? `
-            <div class="bg-[#0A192F] border border-purple-400/25 rounded-xl p-2.5 space-y-1">
-              <div class="text-[10px] font-bold uppercase text-purple-300">Calculator Input</div>
-              <div class="text-[11px] font-mono-code text-slate-300 leading-relaxed">${formatCalculatorText(item.calculator)}</div>
-            </div>` : ''}
+          <div id="exercise-detail-${idx}" class="${isDone ? '' : 'hidden'}">
+            ${isDone ? veLegacyStudySolution(item) : ''}
           </div>
           ${item.sourceStatus && isConceptual ? `<p class="text-[10px] text-slate-400">${escapeHtml(item.note || '')}</p>` : ''}
         `;
@@ -4382,6 +4385,46 @@ function veAnswersAgree(question,a,b) {
       if (user) renderWorkedSolutions(user);
     }
 
+    // Vault-only: use safe math for recognized rows; preserve the existing formatter for all other rows.
+    function veVaultStudyText(value,fallback=formatSolutionText,box=true){
+      const source=String(value??'');
+      const render=globalThis.veStudyMathHtml;
+      if(typeof render!=='function'||!globalThis.MathMLElement)return fallback(source);
+      const safe=text=>{
+        try{
+          const finance=globalThis.veStudyFinanceStep?.(text);
+          if(finance?.expression&&typeof finance.result==='string')return '<span class="ve-study-label">Substitution</span>'+(finance.intro?'<div class="ve-study-copy">'+escapeHtml(finance.intro)+'</div>':'')+finance.expression+'<div class="ve-study-answer">'+escapeHtml(finance.result)+'</div>';
+          const sub=globalThis.veStudySubstitution?.(text);
+          if(sub?.expression&&typeof sub.result==='string')return '<span class="ve-study-label">'+escapeHtml(sub.label)+'</span>'+sub.expression+'<div class="ve-study-answer">'+escapeHtml(sub.relation)+' '+escapeHtml(sub.result)+'</div>';
+          const direct=render(text);if(direct)return direct;
+          const row=text.match(/^(Formula|Derivation|Substitute|Substitution|Calculation|Verification|Final answer|Therefore)\s*([:,])\s*(.+)$/i);
+          if(!row)return '';
+          const suffix=row[3].match(/[.]$/)?.[0]||'';
+          const original=render(row[3]);const body=original||(suffix?render(row[3].slice(0,-1)):null);
+          return body?'<span class="ve-study-label">'+escapeHtml(row[1]+row[2])+'</span> '+body+(!original&&suffix?escapeHtml(suffix):''):'';
+        }catch{return '';}
+      };
+      const mathBlock=body=>'<div'+(box?' class="ve-study-formula"':'')+'>'+body+'</div>';
+      const whole=safe(source.trim());if(whole)return mathBlock(whole);
+      // A newline inside explicitly delimited TeX belongs to that expression.
+      const fragments=source.split(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+\$)/g);
+      const rows=[''];
+      fragments.forEach((part,i)=>{
+        if(i%2){rows[rows.length-1]+=part;return;}
+        const parts=part.split(/\r?\n/);rows[rows.length-1]+=parts.shift();
+        rows.push(...parts);
+      });
+      if(rows.length<2)return fallback(source);
+      const converted=rows.map(row=>safe(row.trim()));
+      if(!converted.some(Boolean))return fallback(source);
+      let html='',pending=[];
+      rows.forEach((row,i)=>{
+        if(!converted[i]){pending.push(row);return;}
+        if(pending.length){html+=fallback(pending.join('\n'));pending=[];}
+        html+=mathBlock(converted[i]);
+      });
+      return html+(pending.length?fallback(pending.join('\n')):'');
+    }
     function renderWorkedSolutions(user) {
       const ownsProfile = !!currentAuthUser?.id && user?.id === currentAuthUser.id;
       const personalItems = ownsProfile ? (user.workedItems || []).filter(i=>!/^w_(?:ee|math|esas)_\d+$/i.test(i.id||'')) : [];
@@ -4416,7 +4459,7 @@ function veAnswersAgree(question,a,b) {
                 ✎ Edit
               </button>`}
             </div>
-            <span class="text-[11px] font-mono-code font-bold text-amber-400">Ans: ${escapeHtml(item.answer)}</span>
+            <div class="ve-study-answer text-[11px] font-mono-code font-bold text-amber-400">Ans: ${veVaultStudyText(item.answer,escapeHtml)}</div>
           </div>
 
           <p class="text-xs text-white font-semibold leading-relaxed">${formatQuestionInline(item.question)}</p>
@@ -4424,13 +4467,13 @@ function veAnswersAgree(question,a,b) {
           ${isApplicableField(item.itemType==='THEORY'?item.keypoints:vePrefixKeypoints(item.question,item.keypoints)) ? `
           <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-2.5 space-y-1">
             <div class="text-[10px] font-bold uppercase text-sky-400">Keypoints &amp; Core Concept</div>
-            <div class="text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(item.itemType==='THEORY'?item.keypoints:vePrefixKeypoints(item.question,item.keypoints))}</div>
+            <div class="ve-study-copy text-[11px] text-slate-300 leading-relaxed">${veVaultStudyText(item.itemType==='THEORY'?item.keypoints:vePrefixKeypoints(item.question,item.keypoints))}</div>
           </div>` : ''}
 
           ${isApplicableField(item.formula) ? `
           <div class="space-y-1.5">
             <div class="text-[10px] font-bold uppercase text-amber-400">Formula</div>
-            <div class="math-sheet-box ve-centered-formula text-xs">${formatSolutionText(item.formula)}</div>
+            <div class="math-sheet-box ve-study-formula text-xs">${veVaultStudyText(item.formula,formatSolutionText,false)}</div>
             ${buildFormulaExtrasHtml({
               title: item.question,
               formula: item.formula,
@@ -4441,7 +4484,7 @@ function veAnswersAgree(question,a,b) {
 
           <div class="space-y-1">
             <div class="text-[10px] font-bold uppercase text-emerald-400">Solution Steps</div>
-            <div class="math-sheet-box ve-fit-solution text-xs">${formatSolutionText(item.steps)}</div>
+            <div class="math-sheet-box ve-study-block ve-study-copy text-xs">${veVaultStudyText(item.steps)}</div>
           </div>
 
           ${isApplicableField(item.calculator) ? `
@@ -4492,6 +4535,7 @@ function veAnswersAgree(question,a,b) {
     function veHandbookRemember(item){try{localStorage.setItem(veHandbookStorageKey(),veHandbookKey(item));}catch{}}
     function veHandbookSection(label,html,kind='',open=false){return html?'<details class="ve-handbook-section '+kind+'"'+(open?' open':'')+'><summary>'+escapeHtml(label)+'</summary><div class="ve-handbook-section-body">'+html+'</div></details>':'';}
     const VE_HANDBOOK_SHORTCUTS={
+      "Ohm's law and basic DC power":{standard:'$$V=IR$$\n$$P=VI=I^2R=\\frac{V^2}{R}$$',condition:'Use V = IR for an ohmic resistor in a DC circuit. The three power expressions all give the power dissipated by that same resistor.'},
       'Series and parallel resistance':{formula:'$R_p=\\frac{R_1R_2}{R_1+R_2}$',note:'Two positive parallel resistors only; for more, use the reciprocal sum or combine pairs successively.',example:'For 6 Ω and 3 Ω: (6 × 3) ÷ (6 + 3) = 2 Ω.',derive:'$\\left(\\frac1{R_1}+\\frac1{R_2}\\right)^{-1}=\\frac{R_1R_2}{R_1+R_2}$',solve:'Given Rp = 4 Ω and R1 = 6 Ω, find R2. Enter (6×X)÷(6+X)−4 as a zero expression, activate SOLVE in COMP if supported, and start at X=10. Expected positive root: 12 Ω. Check by substitution; exclude X=−6.'},
       'Equal-distance average speed':{formula:'$v_{avg}=\\frac{2v_1v_2}{v_1+v_2}$',standard:'$v_{avg}=\\frac{d_{total}}{t_{total}}$',note:'Two equal-distance legs at positive speeds, without stops. Use total distance / total elapsed time otherwise.',example:'2 × 30 × 60 ÷ (30 + 60) = 40 km/h.',derive:'$\\frac{2d}{d/v_1+d/v_2}=\\frac{2v_1v_2}{v_1+v_2}$'}
     };
@@ -4499,9 +4543,9 @@ function veAnswersAgree(question,a,b) {
       // Put explicitly separated, complete display equations on their own lines.
       // Never split a single expression, an alignment environment, or calculator input.
       const s=String(formula??''),display=s.trim().match(/^\$\$([^$]+)\$\$$/);
-      if(!display||/\\(?:begin|end|text)\b/.test(display[1]))return formatSolutionText(s);
+      if(!display||/\\(?:begin|end|text)\b/.test(display[1]))return veVaultStudyText(s,formatSolutionText,false);
       const parts=display[1].split(/,\s*\\(?:quad|qquad)\b\s*/);
-      if(parts.length<2||parts.length>6)return formatSolutionText(s);
+      if(parts.length<2||parts.length>6)return veVaultStudyText(s,formatSolutionText,false);
       const balanced=part=>{
         const pairs={')':'(',']':'[','}':'{'},stack=[];
         for(const c of part){
@@ -4510,26 +4554,26 @@ function veAnswersAgree(question,a,b) {
         }
         return stack.length===0;
       };
-      if(parts.some(part=>!/^\s*[^=,;]+\s*=\s*\S/.test(part)||!balanced(part)))return formatSolutionText(s);
-      return formatSolutionText(parts.map(part=>'$$'+part+'$$').join('\n'));
+      if(parts.some(part=>!/^\s*[^=,;]+\s*=\s*\S/.test(part)||!balanced(part)))return veVaultStudyText(s,formatSolutionText,false);
+      return veVaultStudyText(parts.map(part=>'$$'+part+'$$').join('\n'),formatSolutionText,false);
     }
     function veHandbookShortcutLayout(formula,note,special){
       const example=special?.example?'<p class="ve-shortcut-example">'+escapeHtml(special.example)+'</p>':'';
       const noteHtml=note?'<div class="ve-shortcut-note"><div class="ve-handbook-note ve-shortcut-label">Note</div><div class="ve-vault-study-copy text-amber-300">'+formatSolutionText(note)+'</div></div>':'';
-      const derivation=special?.derive?'<div class="ve-shortcut-derivation"><div class="ve-handbook-note ve-shortcut-label">Derivation</div><div>'+formatSolutionText(special.derive)+'</div></div>':'';
+      const derivation=special?.derive?'<div class="ve-shortcut-derivation"><div class="ve-handbook-note ve-shortcut-label">Derivation</div><div>'+veVaultStudyText(special.derive)+'</div></div>':'';
       const context=noteHtml+derivation;
       return '<div class="ve-shortcut-layout'+(context?' ve-shortcut-with-copy':'')+'">'
-        +'<div class="ve-shortcut-primary"><div class="ve-shortcut-formula" tabindex="0" role="region" aria-label="Shortcut equation">'+formatSolutionText(formula)+'</div>'+example+'</div>'
+        +'<div class="ve-shortcut-primary"><div class="ve-shortcut-formula" tabindex="0" role="region" aria-label="Shortcut equation">'+veVaultStudyText(formula)+'</div>'+example+'</div>'
         +(context?'<div class="ve-shortcut-copy">'+context+'</div>':'')+'</div>';
     }
     function veHandbookSolution(item,how){
       if(Array.isArray(item.workedSteps)&&item.workedSteps.length){
-        return '<div class="ve-handbook-computation">'+item.workedSteps.map(s=>'<div class="ve-computation-step'+(s.label==='Final answer'?' ve-computation-answer':'')+'"><div class="ve-computation-label">'+escapeHtml(s.label)+'</div><div class="ve-computation-value">'+formatSolutionText(s.value)+'</div></div>').join('')+'</div>';
+        return '<div class="ve-handbook-computation">'+item.workedSteps.map(s=>'<div class="ve-computation-step'+(s.label==='Final answer'?' ve-computation-answer':'')+'"><div class="ve-computation-label">'+escapeHtml(s.label)+'</div><div class="ve-computation-value">'+veVaultStudyText(s.value)+'</div></div>').join('')+'</div>';
       }
       if(!how)return '';
       const parts=String(how).split(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+\$)/g);
       const lines=parts.map((p,i)=>i%2?p:p.replace(/;\s+/g,';\n')).join('');
-      return '<div class="ve-handbook-computation ve-computation-existing">'+formatSolutionText(lines)+'</div>';
+      return '<div class="ve-handbook-computation ve-computation-existing">'+veVaultStudyText(lines)+'</div>';
     }
 
     function veHandbookSolveCompact(guide,title){
@@ -4549,7 +4593,7 @@ function veAnswersAgree(question,a,b) {
     // Original, static study diagrams and formula-selection cues. No network or AI calls.
     function veHandbookExtras(item){
       const enh=getFormulaEnhancement(item),special=VE_HANDBOOK_SHORTCUTS[item.title],shortcut=special?.formula||item.shortcut||enh.shortcut||'',note=special?.note||item.shortcutNote||enh.shortcutNote||'',practice=item.practiceQ||enh.practiceQ||'',how=item.howToUse||enh.howToUse||'';
-      const conditions=veFormulaConditionText(item,item.condition||item.note||'');
+      const conditions=(item.cat==='EE'&&special?.condition)||veFormulaConditionText(item,item.condition||item.note||'');
       const sharedFormula=item.type==='FORMULA'&&['EE','ESAS','MATH'].includes(item.cat)&&!veLabsFormulaItems.has(item);
       const sg=item.solveGuide;
       const solveHtml=sg?veHandbookSolveCompact(sg,item.title):'';
@@ -5056,7 +5100,7 @@ function veAnswersAgree(question,a,b) {
         const question=document.createElement('p');question.className='text-xs text-slate-200';question.textContent=a.question||item?.question||'Original question unavailable in older history.';card.append(question);
         const chosen=document.createElement('p');chosen.className='text-xs text-rose-300';chosen.textContent='Your answer: '+(a.chosenText||'Unavailable');card.append(chosen);
         const correct=document.createElement('p');correct.className='text-sm text-emerald-300';correct.textContent='Recorded correct answer: '+(a.correctAnswer||item?.answer||'Unavailable');card.append(correct);
-        if(a.solution){const steps=document.createElement('p');steps.className='text-sm text-slate-200 whitespace-pre-wrap break-words';steps.textContent=String(a.solution);card.append(steps);}
+        if(a.solution){const steps=document.createElement('div');steps.className='ve-study-block ve-study-copy text-sm text-slate-200 whitespace-pre-wrap break-words';steps.innerHTML=veVaultStudyText(a.solution,t=>escapeHtml(t));card.append(steps);}
         const review=document.createElement('button');review.type='button';review.className='text-xs text-amber-300 underline';review.textContent='Browse subject formulas';review.onclick=()=>{veVaultView('FORMULA');setVaultCategory(['EE','ESAS','MATH'].includes(a.subject)?a.subject:'ALL');};card.append(review);panel.append(card);
       }
       if(misses.length>100){const p=document.createElement('p');p.className='text-xs text-slate-400';p.textContent='Showing latest 100 incorrect attempts; earlier history retained.';panel.append(p);}
@@ -5207,7 +5251,7 @@ function veAnswersAgree(question,a,b) {
           ${item.sourceStatus && itemType === 'FORMULA' && item.answer ? `<p class="text-[11px] text-slate-200">${escapeHtml(item.answer)}</p><p class="text-[11px] text-amber-300">${escapeHtml(item.trap || '')}</p>` : ''}
 
           ${itemType === 'FORMULA' && isApplicableField(item.formula) ? `
-            <div class="math-sheet-box ve-centered-formula text-xs">${veHandbookFormulaText(VE_HANDBOOK_SHORTCUTS[item.title]?.standard||item.formula)}</div>
+            <div class="math-sheet-box ve-study-formula text-xs">${veHandbookFormulaText(VE_HANDBOOK_SHORTCUTS[item.title]?.standard||item.formula)}</div>
             ${veHandbookExtras(item)}
           ` : ''}
 
@@ -5349,8 +5393,12 @@ function veOwnerQuizMount(){
       feedback.textContent=correct?'Correct — '+String.fromCharCode(65+q.correctIndex):'Incorrect — Correct answer: '+String.fromCharCode(65+q.correctIndex);card.append(feedback);
       const details=document.createElement('details');details.className='ve-oq-solution';details.open=expanded.has(q.position);
       const summary=document.createElement('summary');summary.textContent=details.open?'Hide Solution':'View Solution';details.append(summary);
-      const work=document.createElement('div');work.className='ve-oq-work text-sm';work.innerHTML=formatSolutionText(q.explanation||'');details.append(work);
-      const final=document.createElement('p');final.className='ve-oq-final text-sm';final.textContent='Final answer: '+String.fromCharCode(65+q.correctIndex)+'. '+q.choices[q.correctIndex];details.append(final);
+      const work=document.createElement('div');
+      const rows=String(q.explanation??'').trim().split(/\r?\n/);
+      const first=rows[0]?.replace(/^Formula:\s*/i,'')||'';
+      const formula=rows.length>1&&globalThis.veStudyMathHtml?.(first)?rows.shift().replace(/^Formula:\s*/i,''):'';
+      work.innerHTML=veLegacyStudySolution({formula,solution:rows.join('\n'),answer:String.fromCharCode(65+q.correctIndex)+'. '+q.choices[q.correctIndex]});
+      details.append(work);
       details.addEventListener('toggle',()=>{summary.textContent=details.open?'Hide Solution':'View Solution';if(details.open){expanded.add(q.position);typesetMath(work);}else expanded.delete(q.position);});
       card.append(details);
     }

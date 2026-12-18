@@ -25,6 +25,54 @@
  const label=typeof x.label==='string'?x.label.trim():'';
  return body&&label?label+': '+body:body||label;
  }
+ // The shared helper returns only generated safe MathML, never original markup.
+ function studyFormula(p,text,cls){
+ const render=globalThis.veStudyMathHtml;
+ if(typeof render!=='function'||!globalThis.MathMLElement)return null;
+ const source=String(text??'').trim();
+ let html='',row=null,suffix='';
+ try{
+   const finance=globalThis.veStudyFinanceStep?.(source);
+   if(finance?.expression&&typeof finance.result==='string'){
+     const block=add(p,'div','','ve-study-formula '+cls);
+     add(block,'span','Substitution','ve-study-label');
+     if(finance.intro)add(block,'div',finance.intro,'ve-study-copy');
+     add(block,'div','').innerHTML=finance.expression;
+     add(block,'div',finance.result,'ve-study-answer');
+     return block;
+   }
+   const sub=globalThis.veStudySubstitution?.(source);
+   if(sub?.expression&&typeof sub.result==='string'){
+     const block=add(p,'div','','ve-study-formula '+cls);
+     add(block,'span',sub.label,'ve-study-label');
+     add(block,'div','').innerHTML=sub.expression;
+     add(block,'div',sub.relation+' '+sub.result,'ve-study-answer');
+     return block;
+   }
+   html=render(source);
+   if(!html){
+     row=source.match(/^(Formula|Derivation|Substitute|Substitution|Calculation|Verification|Final answer|Therefore)\s*([:,])\s*(.+)$/i);
+     if(!row)return null;
+     html=render(row[3]);
+     if(!html&&row[3].endsWith('.')){html=render(row[3].slice(0,-1));suffix=html?'.':'';}
+   }
+ }catch{return null;}
+ if(!html)return null;
+ const e=add(p,'div','','ve-study-formula '+cls);
+ if(row){add(e,'span',row[1]+row[2]+' ','ve-study-label');const b=add(e,'span','');b.innerHTML=html;if(suffix)add(e,'span',suffix);}else e.innerHTML=html;
+ return e;
+ }
+ function studyRows(p,text,cls){
+ const s=String(text??'');
+ const whole=studyFormula(p,s,cls);if(whole)return whole;
+ const parts=s.split(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+\$)/g);
+ const rows=[''];parts.forEach((part,i)=>{if(i%2){rows[rows.length-1]+=part;return;}const a=part.split(/\r?\n/);rows[rows.length-1]+=a.shift();rows.push(...a);});
+ if(rows.length<2||!globalThis.veStudyMathHtml)return equationRows(p,s,cls);
+ const block=add(p,'div','','ve-study-copy '+cls);let recognized=false;
+ for(const row of rows){if(studyFormula(block,row,cls)){recognized=true;}else if(row.trim())equationRows(block,row,cls);}
+ if(!recognized){block.remove();return equationRows(p,s,cls);}
+ return block;
+ }
  // Format only short, unambiguous equality chains; prose, TeX and calculator input stay literal.
  function equationRows(p,text,cls){
  const s=String(text??''),parts=s.trim().split(/([=≈])/);
@@ -102,23 +150,23 @@
  add(row,'dt',r.label,'font-bold text-xs text-slate-300');
  const val=add(row,'dd',typeof converted[i]==='string'?converted[i]:'','mt-1 min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]');
  if(typeof converted[i]!=='string'){
- val.classList.add('overflow-x-auto');
+ val.classList.add('overflow-x-auto','ve-study-formula');
  val.append(converted[i]);
  }
  });
  return;
  }
  }
- equationRows(p,v.solution,'mt-3 text-sm text-slate-200');
+ studyRows(p,v.solution,'mt-3 text-sm text-slate-200');
  }
  function practiceExplanation(p,x){
  const style='text-sm text-slate-200';
- if(typeof x==='string'){equationRows(p,x,style);return;}
+ if(typeof x==='string'){studyRows(p,x,style);return;}
  for(const key of ['solution','formula','steps','calTech']){
  const value=readable(x?.[key]);if(!value)continue;
+ if(key==='formula'&&readable(x?.solution).split(/\r?\n/).some(row=>row.trim()===value.trim()))continue;
  if(key==='calTech'){add(p,'p',value,style+' whitespace-pre-wrap [overflow-wrap:anywhere]');continue;}
- if(key==='steps'){typeset(add(p,'p',value,style+' whitespace-pre-wrap [overflow-wrap:anywhere]'));continue;}
- equationRows(p,value,style);
+ studyRows(p,value,style);
  }
  }
  function btn(p,t,fn){const b=add(p,'button',t,'rounded-lg border border-slate-600 px-3 py-2 text-sm text-slate-100');b.type='button';b.onclick=fn;return b;}

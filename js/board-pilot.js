@@ -34,6 +34,19 @@ function nextDate(data){return new Date(data.next_available_at).toLocaleString('
 function setBoardStatus(data){const b=$('ve-board-start'),s=$('ve-board-status'),r=$('ve-board-reset');if(!b||!s||!r)return;const mode=data.status||'active';s.textContent=({available:'Available now',active:'Exam in progress',completed:'Exam completed',weekly_locked:'Next exam locked'})[mode]||'Available now';r.textContent=data.next_available_at?'Next reset: '+nextDate(data):'Resets 7 days after starting.';b.textContent=({available:'Start Exam',active:'Resume Exam',completed:'Review Exam',weekly_locked:'Not yet available'})[mode]||'Resume Exam';b.disabled=mode==='weekly_locked';}
 window.veRefreshBoardStatus=async function(){if(!allowed())return;const token=++statusSeq,uid=currentAuthUser.id,b=$('ve-board-start');if(!b)return;b.disabled=true;try{const {data,error}=await supabaseClient.rpc('ve_board_pilot',{p_action:'status'});if(token!==statusSeq||!allowed()||currentAuthUser.id!==uid)return;if(error||!data)throw Error();setBoardStatus(data);}catch{if(token===statusSeq&&allowed()){$('ve-board-status').textContent='Availability unavailable';b.textContent='Start / Resume / Review';b.disabled=false;}}};
 const subjectLabel={EE:'EE Professional',ESAS:'ESAS & PEC',MATH:'Mathematics'};
+function studyFormat(fn, value){
+  try{return globalThis[fn]?.(value)??null;}
+  catch{return null;}
+}
+function addPracticeMath(parent, text, extraClass=''){
+  const value=String(text??'');
+  const line=add(parent,'p',value,'ve-study-copy whitespace-pre-wrap '+extraClass);
+  try{
+    const math=studyFormat('veStudyMathHtml',value);
+    if(math){line.classList.add('ve-study-formula');line.innerHTML=math;}
+  }catch{/* Keep the safely inserted text when the optional formatter is unavailable. */}
+  return line;
+}
 function review(data){
   setBoardStatus(data);
   const body=$('ve-board-body');body.replaceChildren();
@@ -82,11 +95,34 @@ function review(data){
             }
             const q=payload.question;
             add(practice,'p','Quiz practice · Does not count as an exam attempt','text-xs text-sky-300');
-            add(practice,'p',q.prompt,'text-sm text-white');
-            const solution=add(practice,'details','','text-sm text-slate-200');
+            addPracticeMath(practice,q.prompt,'text-sm text-white');
+            const solution=add(practice,'details','','ve-study-block text-sm text-slate-200');
             add(solution,'summary','Show practice solution','cursor-pointer text-sky-300');
-            add(solution,'p','Answer: '+q.answer,'font-semibold');
-            add(solution,'p',q.solution,'whitespace-pre-wrap');
+            const steps=add(solution,'div','','ve-study-card');
+            const lines=String(q.solution??'').split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
+            const first=lines[0]?.replace(/^Formula:\s*/i,'')||'';
+            if(lines.length>1&&studyFormat('veStudyMathHtml',first)){
+              const formula=add(steps,'div','','ve-study-block');
+              add(formula,'h5','Formula','ve-study-label');
+              addPracticeMath(formula,first);
+              lines.shift();
+            }
+            const copy=add(steps,'div','','ve-study-block');
+            add(copy,'h5','Worked solution','ve-study-label');
+            for(const line of lines){
+              const finance=studyFormat('veStudyFinanceStep',line);
+              const sub=finance||studyFormat('veStudySubstitution',line);
+              if(sub){
+                const step=add(copy,'div','','ve-study-step ve-study-copy');
+                add(step,'span',sub.label||'Substitute the values','ve-study-step-caption');
+                if(sub.intro)add(step,'span',sub.intro,'ve-study-step-caption');
+                add(step,'div','','').innerHTML=sub.expression;
+                add(step,'span',finance?sub.result:sub.relation+' '+sub.result,'ve-study-step-caption');
+              }else addPracticeMath(copy,line);
+            }
+            const answer=add(steps,'div','','ve-study-answer');
+            add(answer,'h5','Answer','ve-study-label');
+            add(answer,'strong',studyFormat('veStudyAnswerText',q.answer)??q.answer,'font-semibold');
           }catch{
             if(panel.isConnected&&allowed()&&currentAuthUser.id===uid)practice.textContent='Unable to load Quiz practice. Try again.';
           }finally{
